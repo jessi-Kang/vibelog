@@ -28,12 +28,16 @@ import {
 
 const API = "https://api.elevenlabs.io/v1";
 /**
- * 목소리 모델 — eleven_multilingual_v2 하나 (10/11 결정으로 v2로 되돌렸다).
- * 같은 날 Eleven v4를 먼저 부르고 실패하면 v2로 넘어가게 했다가 되돌렸다. v4로 돌아가려면
- * MODELS 앞에 { id: "eleven_v4", settings: style·speed를 뺀 설정 }을 다시 넣는다 — v4에는 style·speed가 없다.
+ * 목소리 모델 — Eleven v4로 만들고, 실패하면(크레딧을 다 쓴 경우 등) 예전 모델 v2로 다시 만든다 (12/10).
+ * 10/11에도 v4를 먼저 쓰게 했다가 같은 날 v2로 되돌렸는데, 12/10 v4를 설정값과 함께 다시 쓰기로 했다.
+ * v4에는 style·speed가 없어 보내지 않는다. 대신 clone_strength(복제 강도, 0–1)가 있다 —
+ * 전문가 복제 목소리(PVC)에만 먹는다. 한국어는 0.5, 영어는 0으로 둔다(ElevenLabs 문서도 0부터 시작하라고 한다).
  */
+const MODEL_V4 = "eleven_v4";
 const MODEL_V2 = "eleven_multilingual_v2";
-// docs/03-shorts-spec.md 승인 샘플 기준 확정값 (2026-09-09 갱신)
+const VOICE_SETTINGS_V4 = { stability: 1, similarity_boost: 1, use_speaker_boost: true };
+const CLONE_STRENGTH = { ko: 0.5, en: 0 } as const;
+// v2 대비용 — docs/03-shorts-spec.md 승인 샘플 기준값 (2026-09-09 갱신). v4가 실패할 때만 쓴다
 const VOICE_SETTINGS = {
   stability: 0.5,
   similarity_boost: 0.75,
@@ -42,7 +46,12 @@ const VOICE_SETTINGS = {
   speed: 1.0,
 };
 type Model = { id: string; settings: Record<string, number | boolean> };
-const MODELS: Model[] = [{ id: MODEL_V2, settings: VOICE_SETTINGS }];
+function modelsFor(lang: "ko" | "en"): Model[] {
+  return [
+    { id: MODEL_V4, settings: { ...VOICE_SETTINGS_V4, clone_strength: CLONE_STRENGTH[lang] } },
+    { id: MODEL_V2, settings: VOICE_SETTINGS },
+  ];
+}
 const MUSIC_PROMPT =
   "minimal lo-fi electronic, soft synth pad, muted plucked melody, " +
   "light percussion around 90 BPM, sits under narration, no vocals, no drops, " +
@@ -375,12 +384,13 @@ async function cachedTts(
   spoken: string,
 ): Promise<{ audio: Buffer; alignment: Alignment }> {
   let lastErr: unknown;
-  for (const [i, model] of MODELS.entries()) {
+  const models = modelsFor(lang);
+  for (const [i, model] of models.entries()) {
     try {
       return await cachedTtsWith(script, lang, spoken, model);
     } catch (err) {
       lastErr = err;
-      const next = MODELS[i + 1];
+      const next = models[i + 1];
       if (!next) break;
       // 응답 본문은 짧게만 — 실행 로그는 공개다
       console.warn(`[audio] ${lang} ${model.id}로 목소리를 못 만들었습니다 (${String((err as Error).message).slice(0, 160)}) — ${next.id}로 다시 만듭니다`);

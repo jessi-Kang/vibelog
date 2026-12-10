@@ -416,8 +416,8 @@ Opus 호출이 늘지 않는다. 대본 다음이 목소리 생성·녹화·렌�
   - 연음은 거기까지만. 숫자 읽기 안쪽까지 이으면 (`이배기시비`) 낱말 꼴이 사라지고, 고유어는 ㄴ첨가를 놓쳐 `열여섯`이 `여려섯`으로 틀린다.
   - 음절 수는 보존되므로 자막 정렬(alignment)에는 영향이 없다.
   - **목소리가 잘못 읽는 낱말은 들은 대로 모아 고쳐 보낸다** (`audio.ts`의 `MISREAD`). "외운"을 "오운"으로 읽어(apart 10/11 훅) `외우-·외운·외워`를 `웨-`로 적는다 — ㅚ를 [웨]로 읽는 것도 표준 발음이다. 음절 수가 같아 정렬은 그대로다. 새로 들리면 목록에 더한다.
-  - 확정 설정(승인된 샘플 기준): speed 1.00 / stability 0.50 / similarity_boost 0.75 / style 0 / speaker_boost on.
-  - 모델: `eleven_multilingual_v2`. 10/11에 Eleven v4를 먼저 쓰고 실패하면 v2로 넘어가게 했다가, 같은 날 v2로 되돌렸다 (`scripts/audio.ts`의 `MODELS`). 어느 모델로 만들었는지는 Actions 로그의 `[audio] … 목소리 모델` 줄에 남는다.
+  - 모델: `eleven_v4` (12/10부터). 설정은 stability 1.0 / similarity_boost 1.0 / speaker_boost on / clone_strength 한국어 0.5·영어 0. v4에는 style·speed가 없다. clone_strength는 v4에 맞춘 전문가 복제 목소리에만 먹는다.
+  - v4가 실패하면(크레딧 소진 등) `eleven_multilingual_v2`로 다시 만든다. 이때는 예전 승인 샘플 설정: speed 1.00 / stability 0.50 / similarity_boost 0.75 / style 0 / speaker_boost on (`scripts/audio.ts`의 `modelsFor`). 10/11에도 v4를 썼다가 같은 날 v2로 되돌린 적이 있다. 어느 모델로 만들었는지는 Actions 로그의 `[audio] … 목소리 모델` 줄에 남는다.
   - v4의 오디오 태그(`[sighs]`·`[excited]` 등)는 쓰지 않는다. 10/11 같은 문장을 태그 있이·없이 Jessi 클론 목소리로 만들어 비교했더니, 한숨·웃음은 실제로 들어갔지만 태그를 넣으면 완전히 다른 목소리가 됐다. 대본은 태그 없이 그대로 보낸다.
   - 같은 설정이라도 테이크마다 길이가 ±1초 정도 달라진다 → 타이밍은 항상 생성된 음성의 타임스탬프로 잡는다. 텍스트를 미리 자막에 박아두고 음성을 맞추지 않는다.
   - Secrets: `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID=pwjMkbtUbj1hBa0RkN5N`
