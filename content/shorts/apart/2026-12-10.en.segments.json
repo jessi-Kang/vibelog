@@ -1,0 +1,21 @@
+{
+  "screens": [
+    {
+      "path": "/",
+      "find": "Bug report",
+      "focusY": 0.958,
+      "start": 1.61,
+      "end": 13.13
+    },
+    {
+      "path": "/",
+      "start": 13.48,
+      "end": 25.92
+    },
+    {
+      "path": "/me",
+      "start": 26.75,
+      "end": 39.17
+    }
+  ]
+}

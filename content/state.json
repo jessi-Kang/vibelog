@@ -1,16 +1,16 @@
 {
   "vibelog": {
-    "lastSha": "6c64f787f34779c0741d86b259c622ba0dbbd95c",
-    "lastRun": "2026-11-14T14:03:52.443Z",
-    "lastDate": "2026-11-14",
-    "daySince": "2026-10-24T14:04:39.521Z",
+    "lastSha": "bf388489e3a549a9c006e7ac02d76456bf27ffab",
+    "lastRun": "2026-12-10T14:03:13.711Z",
+    "lastDate": "2026-12-10",
+    "daySince": "2026-11-14T14:03:52.443Z",
     "planSha": "3a095c7031ff3f7990d0d1508b882e5428765c71"
   },
   "apart": {
-    "lastSha": "298310896f8efd206cd837dfd51447ff855e6e02",
-    "lastRun": "2026-10-15T14:06:08.226Z",
-    "lastDate": "2026-10-15",
-    "daySince": "2026-10-11T14:05:43.746Z",
+    "lastSha": "b89f1c617c10d8cc2360f93250c113072a621e32",
+    "lastRun": "2026-12-10T14:07:58.880Z",
+    "lastDate": "2026-12-10",
+    "daySince": "2026-10-15T14:06:08.226Z",
     "planSha": "2eb4da133bbbb54fe51e43b39718711468f9adb3"
   },
   "Anchor": {
@@ -20,11 +20,11 @@
     "daySince": "2026-09-27T14:03:23.041Z"
   },
   "portfolio-tmp": {
-    "lastSha": "d8e247566e7ee61dbd5dce9853718bafbf2587d1",
-    "lastRun": "2026-09-24T14:03:31.462Z",
-    "lastDate": "2026-09-24",
-    "daySince": "2026-09-17T14:01:20.080Z",
-    "planSha": "dd4a44d6e93cd8c224e7dc93da0fa31167a6db90"
+    "lastSha": "7b5afc717b38ce4f6a8ca57a7cc0b86f8c8d4058",
+    "lastRun": "2026-12-10T14:05:43.464Z",
+    "lastDate": "2026-12-10",
+    "daySince": "2026-09-24T14:03:31.462Z",
+    "planSha": "9d9b05854d16c0cc3df0e5920fceddec7c942839"
   },
   "agency": {
     "lastSha": "c7cc41742884d3903d5a4684376aab1dbbb59c32",

@@ -1,0 +1,956 @@
+[
+ {
+  "section": "why",
+  "after": 0,
+  "alt": "확인을 한 번 통과하면 10분 동안 같은 답으로 낸 제보가 모두 통과하던 모습",
+  "altEn": "After passing the check once, every report sent with the same answer for 10 minutes got through",
+  "caption": "한 번 통과하면 10분 동안 확인란이 아무것도 막지 못했습니다",
+  "captionEn": "One pass, and for 10 minutes the check stopped nothing",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 150",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "확인을 한 번 통과하면 10분 동안 같은 답으로 낸 제보가 모두 통과했습니다"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "10",
+      "y": "52",
+      "width": "105",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "62",
+      "y": "77",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "확인 통과"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "115",
+      "y1": "72",
+      "x2": "129",
+      "y2": "72",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "136,72 128,67 128,77",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "polyline",
+     "attrs": {
+      "points": "138,48 138,40 366,40 366,48",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "252",
+      "y": "30",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "10분"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "138",
+      "y": "56",
+      "width": "54",
+      "height": "32",
+      "rx": "5",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "165",
+      "y": "77",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "제보"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "196",
+      "y": "56",
+      "width": "54",
+      "height": "32",
+      "rx": "5",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "223",
+      "y": "77",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "제보"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "254",
+      "y": "56",
+      "width": "54",
+      "height": "32",
+      "rx": "5",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "281",
+      "y": "77",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "제보"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "312",
+      "y": "56",
+      "width": "54",
+      "height": "32",
+      "rx": "5",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "339",
+      "y": "77",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "제보"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "252",
+      "y": "125",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "같은 답으로 모두 통과"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 150",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "After passing the check once, every report with the same answer got through for 10 minutes"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "10",
+      "y": "52",
+      "width": "105",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "62",
+      "y": "77",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Checked"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "115",
+      "y1": "72",
+      "x2": "129",
+      "y2": "72",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "136,72 128,67 128,77",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "polyline",
+     "attrs": {
+      "points": "138,48 138,40 366,40 366,48",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "252",
+      "y": "30",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "10 min"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "138",
+      "y": "56",
+      "width": "54",
+      "height": "32",
+      "rx": "5",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "165",
+      "y": "77",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Report"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "196",
+      "y": "56",
+      "width": "54",
+      "height": "32",
+      "rx": "5",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "223",
+      "y": "77",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Report"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "254",
+      "y": "56",
+      "width": "54",
+      "height": "32",
+      "rx": "5",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "281",
+      "y": "77",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Report"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "312",
+      "y": "56",
+      "width": "54",
+      "height": "32",
+      "rx": "5",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "339",
+      "y": "77",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Report"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "252",
+      "y": "125",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "all pass with the same answer"
+    }
+   ]
+  }
+ },
+ {
+  "section": "fail",
+  "after": 0,
+  "alt": "고치기 전에는 다시 보낸 제보도 받았지만, 고친 뒤에는 서버가 쓴 번호를 적어 두고 같은 번호를 거절하는 모습",
+  "altEn": "Before the fix a resent report was accepted; after it, the server logs used numbers and rejects a repeated one",
+  "caption": "브라우저에 지우라고 부탁하는 대신, 서버가 쓴 번호를 직접 기억합니다",
+  "captionEn": "Instead of asking the browser to delete the mark, the server remembers used numbers itself",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 260",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "고치기 전에는 다시 보낸 제보도 받았고, 고친 뒤에는 서버가 번호를 적어 두고 같은 번호를 거절합니다"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "10",
+      "y": "28",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "고치기 전"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "10",
+      "y": "60",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "첫 제보"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "100",
+      "y1": "55",
+      "x2": "328",
+      "y2": "55",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "336,55 328,50 328,60",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "380",
+      "y": "60",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "받음"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "10",
+      "y": "95",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "다시 보냄"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "100",
+      "y1": "90",
+      "x2": "328",
+      "y2": "90",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "336,90 328,85 328,95",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "380",
+      "y": "95",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "받음"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "10",
+      "y1": "118",
+      "x2": "380",
+      "y2": "118",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "10",
+      "y": "148",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "고친 뒤"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "150",
+      "y": "160",
+      "width": "120",
+      "height": "85",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "210",
+      "y": "194",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "서버"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "210",
+      "y": "220",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "번호 적어 둠"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "10",
+      "y": "185",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "첫 제보"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "100",
+      "y1": "180",
+      "x2": "142",
+      "y2": "180",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "150,180 142,175 142,185",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "270",
+      "y1": "180",
+      "x2": "328",
+      "y2": "180",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "336,180 328,175 328,185",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "380",
+      "y": "185",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "받음"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "10",
+      "y": "230",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "같은 번호"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "100",
+      "y1": "225",
+      "x2": "142",
+      "y2": "225",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "150,225 142,220 142,230",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "270",
+      "y1": "225",
+      "x2": "328",
+      "y2": "225",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "336,225 328,220 328,230",
+      "fill": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "380",
+      "y": "230",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "거절"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 260",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Before the fix a resent report was accepted; after it, the server logs numbers and rejects a repeated one"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "10",
+      "y": "28",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Before the fix"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "10",
+      "y": "60",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "First send"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "112",
+      "y1": "55",
+      "x2": "292",
+      "y2": "55",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "300,55 292,50 292,60",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "380",
+      "y": "60",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Accepted"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "10",
+      "y": "95",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Sent again"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "112",
+      "y1": "90",
+      "x2": "292",
+      "y2": "90",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "300,90 292,85 292,95",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "380",
+      "y": "95",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Accepted"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "10",
+      "y1": "118",
+      "x2": "380",
+      "y2": "118",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "10",
+      "y": "148",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "After the fix"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "150",
+      "y": "160",
+      "width": "120",
+      "height": "85",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "210",
+      "y": "194",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "Server"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "210",
+      "y": "220",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Logs numbers"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "10",
+      "y": "185",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "First send"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "112",
+      "y1": "180",
+      "x2": "142",
+      "y2": "180",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "150,180 142,175 142,185",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "270",
+      "y1": "180",
+      "x2": "292",
+      "y2": "180",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "300,180 292,175 292,185",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "380",
+      "y": "185",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Accepted"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "10",
+      "y": "230",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Same number"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "112",
+      "y1": "225",
+      "x2": "142",
+      "y2": "225",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "150,225 142,220 142,230",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "270",
+      "y1": "225",
+      "x2": "292",
+      "y2": "225",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "300,225 292,220 292,230",
+      "fill": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "380",
+      "y": "230",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "Rejected"
+    }
+   ]
+  }
+ }
+]

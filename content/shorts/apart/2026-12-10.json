@@ -1,0 +1,405 @@
+{
+  "template": "fail",
+  "music": "ship-it",
+  "theme": "paper",
+  "repo": "apart",
+  "date": "2026-12-10",
+  "day": 12,
+  "lines": [
+    {
+      "scene": "hook",
+      "ko": "버그 제보 확인란이 한 번만 막았습니다.",
+      "en": "The bug report check only worked once.",
+      "keywords": [
+        "한 번만"
+      ],
+      "keywordsEn": [
+        "once."
+      ],
+      "koLines": [
+        "버그 제보 확인란이",
+        "한 번만 막았습니다."
+      ],
+      "enLines": [
+        "The bug report check",
+        "only worked once."
+      ]
+    },
+    {
+      "scene": "fail",
+      "ko": "제보 전엔 확인란에 답을 적어야 합니다.",
+      "en": "Before reporting, you answer a check box.",
+      "keywords": [
+        "답을 적어야"
+      ],
+      "keywordsEn": [
+        "check box."
+      ],
+      "koLines": [
+        "제보 전엔 확인란에",
+        "답을 적어야 합니다."
+      ],
+      "enLines": [
+        "Before reporting,",
+        "you answer a check box."
+      ],
+      "screen": "/",
+      "find": "버그 제보",
+      "findEn": "Bug report",
+      "shot": "focus"
+    },
+    {
+      "scene": "fail",
+      "ko": "한 번 통과하면 10분간 계속 통했습니다.",
+      "en": "Pass it once, and it worked for 10 minutes.",
+      "keywords": [
+        "10분간",
+        "계속"
+      ],
+      "keywordsEn": [
+        "10 minutes."
+      ],
+      "koLines": [
+        "한 번 통과하면",
+        "10분간 계속 통했습니다."
+      ],
+      "enLines": [
+        "Pass it once, and it",
+        "worked for 10 minutes."
+      ],
+      "stat": "10분",
+      "statEn": "10 minutes",
+      "diagram": {
+        "kind": "numberline",
+        "labels": [
+          "통하는 시간",
+          "10분",
+          "한 번"
+        ],
+        "labelsEn": [
+          "Time it works",
+          "10 min",
+          "Once"
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "통과하면 브라우저에 통과 표시가 남습니다.",
+      "en": "Passing leaves a pass mark in your browser.",
+      "keywords": [
+        "통과 표시가"
+      ],
+      "keywordsEn": [
+        "pass mark"
+      ],
+      "koLines": [
+        "통과하면 브라우저에",
+        "통과 표시가 남습니다."
+      ],
+      "enLines": [
+        "Passing leaves a pass mark",
+        "in your browser."
+      ],
+      "diagram": {
+        "kind": "pipeline",
+        "labels": [
+          "답을 적고",
+          "확인 통과",
+          "브라우저에 표시"
+        ],
+        "labelsEn": [
+          "Answer",
+          "Check passed",
+          "Mark in browser"
+        ],
+        "icons": [
+          {
+            "name": "tabler:pencil",
+            "paths": [
+              {
+                "d": "M4 20h4L18.5 9.5a2.828 2.828 0 1 0-4-4L4 16zm9.5-13.5l4 4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:circle-check",
+            "paths": [
+              {
+                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"
+              },
+              {
+                "d": "m9 12l2 2l4-4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:browser",
+            "paths": [
+              {
+                "d": "M4 8h16M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm4-2v4"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "브라우저 없이 보내면 표시가 안 지워졌습니다.",
+      "en": "Sent without a browser, the mark never got deleted.",
+      "keywords": [
+        "브라우저 없이"
+      ],
+      "keywordsEn": [
+        "without a browser,"
+      ],
+      "koLines": [
+        "브라우저 없이 보내면",
+        "표시가 안 지워졌습니다."
+      ],
+      "enLines": [
+        "Sent without a browser,",
+        "the mark never got deleted."
+      ],
+      "diagram": {
+        "kind": "fork",
+        "labels": [
+          "통과 표시",
+          "지움",
+          "남음",
+          "브라우저",
+          "프로그램"
+        ],
+        "labelsEn": [
+          "Pass mark",
+          "Deleted",
+          "Kept",
+          "Browser",
+          "Script"
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "이제 표시마다 번호를 붙여 한 번만 받습니다.",
+      "en": "Now each mark gets a number and works only once.",
+      "keywords": [
+        "번호를",
+        "한 번만"
+      ],
+      "keywordsEn": [
+        "a number",
+        "only once."
+      ],
+      "koLines": [
+        "이제 표시마다 번호를 붙여",
+        "한 번만 받습니다."
+      ],
+      "enLines": [
+        "Now each mark gets a number",
+        "and works only once."
+      ],
+      "art": "a paper ticket with a number punched through its corner",
+      "icon": {
+        "name": "tabler:ticket",
+        "paths": [
+          {
+            "d": "M15 5v2m0 4v2m0 4v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "같은 제보를 또 보내는 시험을 만들었습니다.",
+      "en": "I built a test that sends the same report again.",
+      "keywords": [
+        "또 보내는"
+      ],
+      "keywordsEn": [
+        "same report"
+      ],
+      "koLines": [
+        "같은 제보를 또 보내는",
+        "시험을 만들었습니다."
+      ],
+      "enLines": [
+        "I built a test that sends",
+        "the same report again."
+      ],
+      "art": "a hand dropping the same envelope into a mailbox twice",
+      "icon": {
+        "name": "tabler:test-pipe",
+        "paths": [
+          {
+            "d": "M20 8.04L7.878 20.164a2.857 2.857 0 1 1-4.041-4.04L15.959 4M7 13h8m4 2l1.5 1.6a2 2 0 1 1-3 0zM15 3l6 6"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "고치기 전엔 받아 줬고, 이제는 거절합니다.",
+      "en": "The old version took it; now it's rejected.",
+      "keywords": [
+        "이제는"
+      ],
+      "keywordsEn": [
+        "old version"
+      ],
+      "koLines": [
+        "고치기 전엔 받아 줬고,",
+        "이제는 거절합니다."
+      ],
+      "enLines": [
+        "The old version took it;",
+        "now it's rejected."
+      ],
+      "motif": "fanin"
+    },
+    {
+      "scene": "next",
+      "ko": "배포한 뒤 버그 제보가 잘 들어오는지 봅니다.",
+      "en": "After deploying, I'll check bug reports still come in.",
+      "keywords": [
+        "버그 제보가"
+      ],
+      "keywordsEn": [
+        "bug reports"
+      ],
+      "koLines": [
+        "배포한 뒤 버그 제보가",
+        "잘 들어오는지 봅니다."
+      ],
+      "enLines": [
+        "After deploying, I'll check",
+        "bug reports still come in."
+      ],
+      "screen": "/",
+      "shot": "whole"
+    },
+    {
+      "scene": "end",
+      "ko": "이제 확인 한 번은 제보 한 건입니다.",
+      "en": "Now one check means one report.",
+      "keywords": [
+        "확인 한 번은"
+      ],
+      "keywordsEn": [
+        "one check"
+      ],
+      "koLines": [
+        "이제 확인 한 번은",
+        "제보 한 건입니다."
+      ],
+      "enLines": [
+        "Now one check",
+        "means one report."
+      ]
+    }
+  ],
+  "demo": {
+    "url": "https://apt-game.app",
+    "steps": []
+  },
+  "failCard": {
+    "title": "확인란이 계속 통과됐다",
+    "titleEn": "The check kept letting reports through",
+    "before": "같은 답으로 10분 동안 계속 제보",
+    "after": "통과 표시는 제보 한 건에만",
+    "beforeEn": "Same answer, reports for 10 minutes",
+    "afterEn": "One pass mark, one report"
+  },
+  "commits": [
+    [
+      "b89f1c6",
+      "chore: 배포 훅 작업의 저장소 토큰 권한을 끈다"
+    ],
+    [
+      "40882d5",
+      "fix: 이메일 확인 표시가 없는 구글 계정에는 운영자 권한을 주지 않는다"
+    ],
+    [
+      "8df1d38",
+      "fix: 버그 제보 본인 확인을 서버에서 한 번만 쓰게 한다"
+    ],
+    [
+      "7550ff1",
+      "fix: Next.js를 15.5.29로 올리고 PostCSS를 8.5로 덮는다"
+    ],
+    [
+      "32a6ded",
+      "docs: 대화 비공개 규칙을 비공개 레포와 제작 문서에도 맞게 고친다"
+    ],
+    [
+      "39b8947",
+      "docs: 커밋 규칙에 본문 기준을 더하고 대화 인용 금지 규칙을 보강한다"
+    ],
+    [
+      "8c9baf9",
+      "docs: 서비스 소개 한 줄을 설명하는 문장으로 다시 쓴다"
+    ],
+    [
+      "1384038",
+      "chore: 대화 원문이 따옴표 없이 들어오는 것까지 막고, 남아 있던 자리를 풀어 쓴다"
+    ]
+  ],
+  "commitsEn": [
+    [
+      "b89f1c6",
+      "chore: Disable repository token permissions for the deploy hook work"
+    ],
+    [
+      "40882d5",
+      "fix: Do not grant operator access to Google accounts without a verified email"
+    ],
+    [
+      "8df1d38",
+      "fix: Make bug report identity verification run only once on the server"
+    ],
+    [
+      "7550ff1",
+      "fix: Upgrade Next.js to 15.5.29 and override PostCSS to 8.5"
+    ],
+    [
+      "32a6ded",
+      "docs: Update the conversation privacy rules for private repos and production docs"
+    ],
+    [
+      "39b8947",
+      "docs: Add a body requirement to the commit rules and strengthen the ban on quoting conversations"
+    ],
+    [
+      "8c9baf9",
+      "docs: Rewrite the one-line service description as a descriptive sentence"
+    ],
+    [
+      "1384038",
+      "chore: Block raw conversation text entering without quotes and spell out remaining placeholders"
+    ]
+  ],
+  "commitCount": 8,
+  "handle": "apt-game.app",
+  "captions": {
+    "ko": "버그 제보 확인란을 한 번 통과하면 10분 동안 계속 제보할 수 있었습니다. 통과 표시마다 번호를 붙여 한 번만 쓰이게 고쳤습니다.",
+    "en": "Passing the bug report check once let you send reports for 10 minutes. Now every pass mark gets a number and works only once."
+  },
+  "hashtags": [
+    "#vibelog",
+    "#데브로그",
+    "#버그수정",
+    "#보안",
+    "#devlog",
+    "#webdev",
+    "#indiedev"
+  ],
+  "media": {
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/apart/2026-12-10.poster.jpg?v=mxhnjmt4",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/apart/2026-12-10.ko.mp4?v=mxhnjosr",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/apart/2026-12-10.ko.sm.mp4?v=mxhnjvhm",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/apart/2026-12-10.en.poster.jpg?v=mxhnl8g1",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/apart/2026-12-10.en.mp4?v=mxhnlasv",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/apart/2026-12-10.en.sm.mp4?v=mxhnlhcz"
+  }
+}
