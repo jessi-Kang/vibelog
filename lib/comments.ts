@@ -16,8 +16,10 @@ import { findByPostId } from "./post-id";
 import { projectName } from "./project-name";
 
 export const MAX_BODY = 1000;
-/** 한 사람이 1분에 쓸 수 있는 댓글 수 */
+/** 한 사람이 1분에 쓸 수 있는 댓글 수 — 안전 검사에 걸려 못 올린 시도도 센다 */
 export const PER_MINUTE = 3;
+/** 한 사람이 1시간에 안전 검사에 걸릴 수 있는 횟수 — 넘으면 그 시간 동안 검사도 하지 않는다 */
+export const BLOCKS_PER_HOUR = 10;
 
 export interface Viewer {
   id: string;
@@ -107,6 +109,12 @@ export class CommentError extends Error {
   }
 }
 
+/** 안전 검사에 걸린 시도를 남긴다 — 내용은 적지 않고 누가 언제만 (횟수 제한용) */
+export async function recordBlocked(viewer: Viewer): Promise<void> {
+  const sql = await db();
+  await sql`insert into comment_blocks (user_id) values (${viewer.id})`;
+}
+
 /** 관리자 계정 — 로그인한 적이 있어야 알림을 받을 수 있다 */
 async function adminIds(): Promise<string[]> {
   const sql = await db();
@@ -119,6 +127,8 @@ export async function addComment(
   postId: string,
   rawBody: string,
   parentId: number | null,
+  /** 글자·횟수 검사를 지난 뒤, 넣기 직전에 부른다 — 라우트가 안전 검사를 여기서 한다 */
+  gate?: (body: string) => Promise<void>,
 ): Promise<{ id: number; notify: { kind: "comment" | "reply"; to: string[] } }> {
   const post = findPost(postId);
   if (!post) throw new CommentError(404, "없는 글입니다");
@@ -128,10 +138,18 @@ export async function addComment(
   if (parentId !== null && !viewer.isAdmin) throw new CommentError(403, "답글은 만든 사람만 달 수 있습니다");
 
   const sql = await db();
-  const [{ n }] = await sql<{ n: number }[]>`
-    select count(*)::int as n from comments
-    where user_id = ${viewer.id} and created_at > now() - interval '1 minute'`;
-  if (n >= PER_MINUTE) throw new CommentError(429, "잠시 뒤에 다시 써 주세요");
+  // 안전 검사는 바깥 서비스(Jev)를 부르는 값이 드는 일이라, 횟수를 먼저 본다. 걸려서 못 올린
+  // 시도도 센다 — 올라간 댓글만 세던 때는 걸리는 글을 계속 보내면 제한 없이 검사를 부를 수 있었다
+  const [{ n, blocked }] = await sql<{ n: number; blocked: number }[]>`
+    select
+      (select count(*)::int from comments
+        where user_id = ${viewer.id} and created_at > now() - interval '1 minute')
+      + (select count(*)::int from comment_blocks
+        where user_id = ${viewer.id} and created_at > now() - interval '1 minute') as n,
+      (select count(*)::int from comment_blocks
+        where user_id = ${viewer.id} and created_at > now() - interval '1 hour') as blocked`;
+  if (n >= PER_MINUTE || blocked >= BLOCKS_PER_HOUR) throw new CommentError(429, "잠시 뒤에 다시 써 주세요");
+  await gate?.(body);
 
   let parentAuthor: string | null = null;
   if (parentId !== null) {

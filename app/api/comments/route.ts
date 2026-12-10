@@ -6,7 +6,7 @@
 import { after } from "next/server";
 import { checkSafety, fmtSafety } from "@/scripts/safety";
 import { mailAfterComment } from "@/lib/comment-mail";
-import { addComment, CommentError, findPost, listComments, MAX_BODY, viewerInfo } from "@/lib/comments";
+import { addComment, CommentError, findPost, listComments, MAX_BODY, recordBlocked, viewerInfo } from "@/lib/comments";
 import { hasDb } from "@/lib/db";
 import { sameOrigin, viewer } from "@/lib/session";
 
@@ -35,11 +35,14 @@ export async function POST(req: Request) {
   }
   const body = typeof j.body === "string" ? j.body.slice(0, MAX_BODY * 2) : "";
   const parentId = typeof j.parentId === "number" && Number.isInteger(j.parentId) ? j.parentId : null;
-  const safety = await checkSafety(body);
-  if (safety.flags.length)
-    return Response.json({ error: `올릴 수 없는 내용이 있습니다 (${fmtSafety(safety.flags)})` }, { status: 422 });
   try {
-    const r = await addComment(v, String(j.post ?? ""), body, parentId);
+    // 안전 검사는 글·길이·횟수 검사를 지난 뒤에만 돈다 (lib/comments.ts addComment)
+    const r = await addComment(v, String(j.post ?? ""), body, parentId, async (clean) => {
+      const safety = await checkSafety(clean);
+      if (!safety.flags.length) return;
+      await recordBlocked(v);
+      throw new CommentError(422, `올릴 수 없는 내용이 있습니다 (${fmtSafety(safety.flags)})`);
+    });
     after(() => mailAfterComment(r.notify.kind, r.id));
     return Response.json({ id: r.id });
   } catch (e) {

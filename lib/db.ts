@@ -4,7 +4,7 @@
  * 1단계는 파일 기반(content/)이었는데, 댓글은 방문자가 쓰는 것이라 파일로 둘 수 없다.
  * Neon은 2단계 승인 큐에서 쓰기로 했던 것을 여기서 먼저 쓴다.
  *
- * 표는 셋이다 — 사람(users), 댓글(comments), 알림(notifications). 표가 없으면 처음
+ * 표는 사람(users), 댓글(comments), 알림(notifications)과 보조 표 둘(mail_log, comment_blocks)이다. 표가 없으면 처음
  * 부를 때 만든다. 이전 판을 고치는 일은 `ALTER … IF NOT EXISTS`로만 더한다.
  */
 import postgres from "postgres";
@@ -58,6 +58,13 @@ async function migrate(db: Sql): Promise<void> {
       read_at timestamptz
     )`;
   await db`create index if not exists notifications_user on notifications(user_id, created_at desc)`;
+  // 안전 검사에 걸린 댓글 시도 — 횟수 제한에만 쓴다. 내용은 남기지 않는다
+  await db`
+    create table if not exists comment_blocks (
+      user_id text not null references users(id),
+      created_at timestamptz not null default now()
+    )`;
+  await db`create index if not exists comment_blocks_user on comment_blocks(user_id, created_at)`;
   await db`
     create table if not exists mail_log (
       kind text primary key,
