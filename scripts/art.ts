@@ -10,7 +10,7 @@
  * 된다 (Gemini 최신 모델은 JPEG만 낸다). 그래서 투명 배경을 달라고 하면 OpenAI만 부르고,
  * 실패하면 그 장면은 그림 없이 간다 — 남색 바탕이 박힌 그림이 밝은 테마에 얹히는 것보다 낫다.
  * 각 회사 안에서는 최신 모델부터 부르고, 모델을 못 찾으면(404) 다음 모델로 간다.
- * 모델 이름은 2026-10-11 공식 문서 기준이다 — 바뀌면 아래 목록만 고친다.
+ * 모델 이름은 2026-12-11 공식 문서 기준이다 — 바뀌면 아래 목록만 고친다.
  *
  * 출력: content/shorts/<repo>/<date>.art/<scene>.jpg (Gemini) 또는 .png (OpenAI)
  * 필요 환경변수: GEMINI_API_KEY, OPENAI_API_KEY (비밀값, 둘 다 없으면 통째로 건너뜀)
@@ -28,8 +28,11 @@ import { noteUsage } from "./usage";
 
 /** Gemini — Interactions API. Nano Banana 2.1 → Nano Banana 2 */
 const GEMINI_MODELS = ["gemini-nano-banana-2.1", "gemini-3.1-flash-image"];
-/** OpenAI — Image API. Flare(빠른 생성용) → Sunburst(편집 정밀도용, 같은 세대) */
-const OPENAI_MODELS = ["gpt-image-2.5-flare", "gpt-image-2.5-sunburst"];
+/**
+ * OpenAI — Image API. 2.6 Flare → 2.5 Flare → 2.5 Sunburst (12/11). OpenAI 문서는 2.5 Flare를 쓰던 곳에
+ * 2.6 Flare를 시험해 보라고 한다. 이 키로 2.6을 못 찾으면(404) 예전 모델로 넘어간다
+ */
+const OPENAI_MODELS = ["gpt-image-2.6-flare", "gpt-image-2.5-flare", "gpt-image-2.5-sunburst"];
 
 type Provider = "gemini" | "openai";
 
@@ -124,7 +127,7 @@ export function artDir(repo: string, date: string): string {
 
 class ModelNotFound extends Error {}
 
-type Image = { data: Buffer; ext: "png" | "jpg" };
+type Image = { data: Buffer; ext: "png" | "jpg" | "svg" };
 
 async function geminiOnce(model: string, prompt: string, wide = false): Promise<Image> {
   const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
@@ -161,7 +164,7 @@ async function geminiOnce(model: string, prompt: string, wide = false): Promise<
   return { data: Buffer.from(b64, "base64"), ext: "jpg" };
 }
 
-async function openaiOnce(model: string, prompt: string, transparent = false, wide = false): Promise<Image> {
+async function openaiOnce(model: string, prompt: string, transparent = false, wide = false, svg = false): Promise<Image> {
   const res = await fetch("https://api.openai.com/v1/images/generations", {
     method: "POST",
     headers: {
@@ -173,9 +176,10 @@ async function openaiOnce(model: string, prompt: string, transparent = false, wi
       prompt,
       // OpenAI의 가장 넓은 판형이 3:2라 위아래를 비우게 그리고, 화면은 16:9 판에 맞춰 넣는다
       size: wide ? "1536x1024" : "1024x1024",
-      output_format: "png",
+      // SVG는 2.6부터 낸다 (12/11 시안용). SVG는 바탕을 그리지 않으면 그대로 투명이라 background를 보내지 않는다
+      output_format: svg ? "svg" : "png",
       n: 1,
-      ...(transparent ? { background: "transparent" } : {}),
+      ...(transparent && !svg ? { background: "transparent" } : {}),
     }),
   });
   if (res.status === 404) throw new ModelNotFound(`OpenAI ${model} 없음`);
@@ -192,7 +196,7 @@ async function openaiOnce(model: string, prompt: string, transparent = false, wi
   }
   const b64 = json.data?.[0]?.b64_json;
   if (!b64) throw new Error("OpenAI 응답에 이미지가 없습니다");
-  return { data: Buffer.from(b64, "base64"), ext: "png" };
+  return { data: Buffer.from(b64, "base64"), ext: svg ? "svg" : "png" };
 }
 
 /** 한 회사 안에서 최신 모델부터 — 모델을 못 찾을 때만 다음 모델로 */
@@ -201,12 +205,14 @@ async function fromProvider(
   prompt: string,
   transparent: boolean,
   wide = false,
+  svg = false,
 ): Promise<Image & { model: string }> {
-  const models = provider === "gemini" ? GEMINI_MODELS : OPENAI_MODELS;
+  // SVG는 2.6만 낸다 — 예전 모델로 넘어가 PNG를 받으면 시안 비교가 틀어진다
+  const models = provider === "gemini" ? GEMINI_MODELS : svg ? OPENAI_MODELS.filter((m) => m.includes("2.6")) : OPENAI_MODELS;
   let last: unknown;
   for (const model of models) {
     try {
-      const img = provider === "gemini" ? await geminiOnce(model, prompt, wide) : await openaiOnce(model, prompt, transparent, wide);
+      const img = provider === "gemini" ? await geminiOnce(model, prompt, wide) : await openaiOnce(model, prompt, transparent, wide, svg);
       return { ...img, model };
     } catch (err) {
       last = err;
@@ -227,15 +233,15 @@ export function providerOrder(): Provider[] {
 export async function generateImage(
   prompt: string,
   order: Provider[] = providerOrder(),
-  { transparent = false, wide = false }: { transparent?: boolean; wide?: boolean } = {},
+  { transparent = false, wide = false, svg = false }: { transparent?: boolean; wide?: boolean; svg?: boolean } = {},
 ): Promise<Image & { provider: Provider; model: string }> {
-  // 투명 배경은 OpenAI만 된다
-  const usable = transparent ? order.filter((p) => p === "openai") : order;
+  // 투명 배경과 SVG는 OpenAI만 된다
+  const usable = transparent || svg ? order.filter((p) => p === "openai") : order;
   if (usable.length === 0) throw new Error(transparent ? "투명 배경은 OPENAI_API_KEY가 있어야 합니다" : "GEMINI_API_KEY·OPENAI_API_KEY가 둘 다 없습니다");
   let last: unknown;
   for (const provider of usable) {
     try {
-      const r = await fromProvider(provider, prompt, transparent, wide);
+      const r = await fromProvider(provider, prompt, transparent, wide, svg);
       return { ...r, provider };
     } catch (err) {
       last = err;
