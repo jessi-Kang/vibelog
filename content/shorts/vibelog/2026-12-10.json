@@ -27,7 +27,7 @@
     },
     {
       "scene": "fail",
-      "ko": "댓글은 한 사람이 1분에 3개까지만 쓸 수 있습니다",
+      "ko": "댓글은 한 사람이 1분에 3개까지만 쓸 수 있거든요",
       "en": "Each person can post only 3 comments a minute.",
       "keywords": [
         "1분에 3개까지만"
@@ -37,7 +37,7 @@
       ],
       "koLines": [
         "댓글은 한 사람이",
-        "1분에 3개까지만 쓸 수 있습니다"
+        "1분에 3개까지만 쓸 수 있거든요"
       ],
       "enLines": [
         "Each person can post",
@@ -59,17 +59,17 @@
     },
     {
       "scene": "fail",
-      "ko": "그런데 검사에 걸려 안 올라간 댓글은 이 3개에 포함되지 않았습니다",
+      "ko": "그런데 검사에 걸려 안 올라간 댓글은 이 3개에 들어가지 않았어요",
       "en": "But comments blocked by the check didn't count toward those 3.",
       "keywords": [
-        "포함되지 않았습니다"
+        "들어가지 않았어요"
       ],
       "keywordsEn": [
         "didn't count"
       ],
       "koLines": [
         "그런데 검사에 걸려 안 올라간 댓글은",
-        "이 3개에 포함되지 않았습니다"
+        "이 3개에 들어가지 않았어요"
       ],
       "enLines": [
         "But comments blocked by the check",
@@ -96,7 +96,7 @@
     },
     {
       "scene": "fail",
-      "ko": "그래서 걸리는 댓글을 계속 보내면, 보낼 때마다 검사를 새로 했습니다",
+      "ko": "그래서 걸리는 댓글을 계속 보내면, 보낼 때마다 검사를 새로 했죠",
       "en": "So if someone kept sending them, every one was checked all over again.",
       "keywords": [
         "보낼 때마다"
@@ -106,7 +106,7 @@
       ],
       "koLines": [
         "그래서 걸리는 댓글을 계속 보내면,",
-        "보낼 때마다 검사를 새로 했습니다"
+        "보낼 때마다 검사를 새로 했죠"
       ],
       "enLines": [
         "So if someone kept sending them,",
@@ -160,7 +160,7 @@
     },
     {
       "scene": "build",
-      "ko": "이제는 3개를 넘었는지부터 보고, 그다음에 검사합니다",
+      "ko": "이제는 3개를 넘었는지부터 보고, 그다음에 검사해요",
       "en": "Now it first sees whether you're past 3, and only then checks.",
       "keywords": [
         "넘었는지부터"
@@ -170,7 +170,7 @@
       ],
       "koLines": [
         "이제는 3개를 넘었는지부터 보고,",
-        "그다음에 검사합니다"
+        "그다음에 검사해요"
       ],
       "enLines": [
         "Now it first sees whether you're past 3,",
@@ -240,7 +240,7 @@
     },
     {
       "scene": "build",
-      "ko": "검사에 걸린 댓글도 3개 안에 포함됩니다",
+      "ko": "검사에 걸린 댓글도 3개 안에 들어가고요",
       "en": "Blocked comments now count toward the 3 too.",
       "keywords": [
         "걸린 댓글도"
@@ -257,7 +257,15 @@
             "d": "M8 9h1m4 0h3m-8 4h5M8 4h10a3 3 0 0 1 3 3v8c0 .577-.163 1.116-.445 1.573M18 18h-5l-5 3v-3H6a3 3 0 0 1-3-3V7c0-1.085.576-2.036 1.439-2.562M3 3l18 18"
           }
         ]
-      }
+      },
+      "koLines": [
+        "검사에 걸린 댓글도",
+        "3개 안에 들어가고요"
+      ],
+      "enLines": [
+        "Blocked comments now",
+        "count toward the 3 too."
+      ]
     },
     {
       "scene": "demo",
@@ -324,7 +332,7 @@
     },
     {
       "scene": "demo",
-      "ko": "걸린 댓글은 누가 언제 보냈는지만 남깁니다",
+      "ko": "걸린 댓글은 누가 언제 보냈는지만 남겨 둬요",
       "en": "For blocked comments, I keep only who sent them and when.",
       "keywords": [
         "누가 언제"
@@ -335,7 +343,7 @@
       ],
       "koLines": [
         "걸린 댓글은",
-        "누가 언제 보냈는지만 남깁니다"
+        "누가 언제 보냈는지만 남겨 둬요"
       ],
       "enLines": [
         "For blocked comments, I keep",
