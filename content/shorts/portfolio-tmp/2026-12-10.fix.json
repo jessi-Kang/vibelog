@@ -1,0 +1,32 @@
+{
+  "lines": {
+    "1": [
+      {
+        "ko": "포트폴리오는 미리 받은 입장 코드, 토큰을 넣어야 열립니다.",
+        "en": "The portfolio only opens after you enter a token, an entry code you get in advance.",
+        "keywords": ["입장 코드"],
+        "keywordsEn": ["entry code"],
+        "koLines": ["포트폴리오는 미리 받은 입장 코드,", "토큰을 넣어야 열립니다."],
+        "enLines": ["The portfolio only opens after you enter a token,", "an entry code you get in advance."]
+      },
+      {
+        "ko": "그런데 토큰이 맞는지 확인은 방문자의 브라우저가 했습니다.",
+        "en": "But the visitor's own browser checked whether the token was right.",
+        "keywords": ["방문자의 브라우저가"],
+        "keywordsEn": ["visitor's own browser"],
+        "koLines": ["그런데 토큰이 맞는지 확인은", "방문자의 브라우저가 했습니다."],
+        "enLines": ["But the visitor's own browser checked", "whether the token was right."]
+      }
+    ],
+    "5": [
+      {
+        "ko": "이 포트폴리오 템플릿은 제 포트폴리오 레포에서 갈라져 나왔습니다.",
+        "en": "This portfolio template was split off from my own portfolio repo.",
+        "keywords": ["갈라져 나왔습니다"],
+        "keywordsEn": ["split off"],
+        "koLines": ["이 포트폴리오 템플릿은", "제 포트폴리오 레포에서 갈라져 나왔습니다."],
+        "enLines": ["This portfolio template was split off", "from my own portfolio repo."]
+      }
+    ]
+  }
+}

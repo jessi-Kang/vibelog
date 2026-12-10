@@ -1,0 +1,40 @@
+{
+  "lines": {
+    "3": [
+      {
+        "ko": "통과했다는 표시는 브라우저의 쿠키에 남습니다.",
+        "en": "A mark saying you passed is kept in your browser as a cookie.",
+        "keywords": ["쿠키에"],
+        "keywordsEn": ["cookie"],
+        "koLines": ["통과했다는 표시는", "브라우저의 쿠키에 남습니다."],
+        "enLines": ["A mark saying you passed is kept", "in your browser as a cookie."]
+      },
+      {
+        "ko": "제보를 보내고 나면 브라우저가 그 표시를 지웁니다.",
+        "en": "After a report, the browser deletes that mark.",
+        "keywords": ["지웁니다"],
+        "keywordsEn": ["deletes"],
+        "koLines": ["제보를 보내고 나면", "브라우저가 그 표시를 지웁니다."],
+        "enLines": ["After a report,", "the browser deletes that mark."]
+      }
+    ],
+    "5": [
+      {
+        "ko": "이제는 통과 표시마다 번호를 하나씩 붙입니다.",
+        "en": "Now every pass mark gets its own number.",
+        "keywords": ["번호를"],
+        "keywordsEn": ["its own number"],
+        "koLines": ["이제는 통과 표시마다", "번호를 하나씩 붙입니다."],
+        "enLines": ["Now every pass mark", "gets its own number."]
+      },
+      {
+        "ko": "서버는 이미 쓰인 번호가 오면 제보를 거절합니다.",
+        "en": "If a number has been used before, the server rejects the report.",
+        "keywords": ["거절합니다"],
+        "keywordsEn": ["rejects"],
+        "koLines": ["서버는 이미 쓰인 번호가 오면", "제보를 거절합니다."],
+        "enLines": ["If a number has been used before,", "the server rejects the report."]
+      }
+    ]
+  }
+}
