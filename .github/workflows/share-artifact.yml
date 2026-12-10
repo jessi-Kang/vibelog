@@ -1,0 +1,44 @@
+name: share-artifact
+
+# 다른 실행의 아티팩트를 Blob에 올려 폰에서 바로 열리는 주소로 만든다 (scripts/share-files.ts).
+# 손으로만 돌린다. 아무것도 커밋하지 않는다. 비공개로 둘 파일에는 쓰지 않는다 — 주소가 실행 기록에 찍힌다.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "아티팩트가 있는 실행 번호"
+        required: true
+      name:
+        description: "아티팩트 이름"
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Download artifact
+        run: gh run download "$RUN_ID" -n "$NAME" -D shared
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+          NAME: ${{ inputs.name }}
+
+      - name: Upload to Blob
+        run: npx tsx scripts/share-files.ts shared "share/$RUN_ID"
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
