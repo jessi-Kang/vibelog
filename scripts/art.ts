@@ -39,11 +39,21 @@ type Provider = "gemini" | "openai";
  * 회사 이름(듀오링고)은 지시문에 넣지 않는다 — 넣으면 그 마스코트를 그대로 그리기 쉽다.
  * 쇼츠 테마 바탕 위에 얹으므로 색은 그 레포의 테마를 따른다: 강조색 한 군데 + 무채색.
  */
+/**
+ * 그림 뒤 그림자·흐림 금지 (12/11). 면 안의 어두운 면(입체감)은 그림체라 남기고, 물건 바깥으로
+ * 떨어지는 그림자·번짐·흐린 가장자리는 전부 막는다 — 쇼츠 바탕 위에 얹으면 뿌연 테로 보였다.
+ * 지시문으로 막고, 그래도 남으면 hazyBackground의 셋째 기준이 버린다
+ */
+const NO_SHADOW =
+  "No drop shadow, no cast shadow, no contact shadow, no shadow on the ground or behind the object, " +
+  "no blur, no soft or feathered edges, no glow, no gradients. Every edge is crisp and fully opaque. ";
+
 const STYLE_BASE =
   "Friendly flat vector illustration: chunky rounded geometric shapes, no outlines, " +
   "shading only as one flat darker shade of each color, soft rounded corners everywhere, playful slightly stubby proportions, " +
   "clean and simple like a modern learning app illustration. " +
   "Isolated object on a fully transparent background: no backdrop, no floor, no frame, no vignette. " +
+  NO_SHADOW +
   "Absolutely no text, no letters, no numbers, no logos, no people, no hands, no animals, no mascots. " +
   "One centered subject with generous empty space around it. Square composition. ";
 
@@ -66,8 +76,9 @@ export const THEME_PAPER: Record<string, { accent: string; light: boolean }> = {
  */
 const PAPERCUT_BASE =
   "Flat paper cutout collage: the subject is made of a few hand-cut paper shapes with slightly irregular scissor edges " +
-  "and visible paper fiber texture, glued flat, with only a faint shadow along the edges. " +
+  "and visible paper fiber texture, glued flat. " +
   "Isolated object on a fully transparent background: no backdrop, no floor, no frame, no vignette. " +
+  NO_SHADOW +
   "Absolutely no text, no letters, no numbers, no logos, no people, no hands. " +
   "One centered subject with generous empty space around it. Square composition. ";
 
@@ -86,7 +97,7 @@ export function styleFor(
   // 이 색은 paper의 강조색(#0F7B5F)을 푼 것이라, 밝은 테마를 더하면 그 강조색으로 다시 정한다.
   // 색 후보는 그림을 만들기 전에 바탕 위에서 먼저 견준다
   const neutrals = t.light
-    ? "pure white (#FFFFFF) main surfaces, shadow sides in a very pale tint of the accent color (#D6EDE6), " +
+    ? "pure white (#FFFFFF) main surfaces, darker side faces in a very pale tint of the accent color (#D6EDE6), " +
       "small details in a soft tint (#A8D5C7); no gray areas at all"
     : "off-white, light gray and slate gray";
   // 블로그 글에 넣는 그림은 가로로 긴 판형이다 — 쇼츠처럼 가운데 물건 하나를 세로로 세우면
@@ -245,25 +256,50 @@ export async function generateImage(
  * 그래서 그림이 차지한 자리(반투명 + 불투명) 가운데 반투명 몫으로 다시 잰다. 깨끗하게 오린 그림은
  * 가장자리 한두 픽셀뿐이라 그 몫이 작다. 시험 그림으로 재 보니 깨끗하게 오린 그림 3%, 얇은 그림자 10%, 두꺼운 번짐 26%였다.
  * 15%를 넘으면 버린다. 알파는 256×256으로 줄여 센다 — 128로 줄이면 가장자리가 뭉개져 반투명 몫이 커진다.
+ *
+ * 셋째 기준 (12/11): 그림 뒤 그림자·흐림은 아주 옅어도 버린다. 위 두 값은 가장자리를 매끄럽게 하는
+ * 반투명 한두 픽셀까지 세서 깨끗한 그림도 0이 되지 않았고(3–5%), 옅은 그림자(10%)가 15% 아래로 지나갔다.
+ * 가장자리 픽셀은 불투명 픽셀 바로 옆에 붙어 있고, 그림자·흐림은 불투명 픽셀에서 떨어진 곳까지 번진다.
+ * 그래서 불투명 픽셀에서 2픽셀(256 기준) 넘게 떨어진 반투명 픽셀만 따로 센다 — 깨끗한 그림은 0에 가깝다.
+ * 그림이 차지한 자리의 1%를 넘으면 버린다.
  * ffmpeg으로 알파만 뽑는다 (러너에 이미 있다). 알파가 없는 그림(jpg)은 재지 않는다
  */
 const HAZE_MAX = 0.25;
 const HALO_MAX = 0.15;
+const SPREAD_MAX = 0.01;
+const SIDE = 256;
+/** 가장자리로 치는 거리 — 불투명 픽셀에서 이만큼 안의 반투명은 매끄럽게 하는 가장자리다 */
+const EDGE_PX = 2;
 
-export function hazeOf(data: Buffer): { canvas: number; halo: number } | null {
+export function hazeOf(data: Buffer): { canvas: number; halo: number; spread: number } | null {
   const alpha = execFileSync(
     "ffmpeg",
-    ["-v", "error", "-i", "pipe:0", "-vf", "alphaextract,scale=256:256", "-f", "rawvideo", "-pix_fmt", "gray", "pipe:1"],
+    ["-v", "error", "-i", "pipe:0", "-vf", `alphaextract,scale=${SIDE}:${SIDE}`, "-f", "rawvideo", "-pix_fmt", "gray", "pipe:1"],
     { input: data, maxBuffer: 1 << 20 },
   );
-  if (alpha.length === 0) return null;
+  if (alpha.length !== SIDE * SIDE) return null;
   let half = 0;
   let solid = 0;
   for (const v of alpha) {
     if (v > 10 && v < 217) half++;
     else if (v >= 217) solid++;
   }
-  return { canvas: half / alpha.length, halo: half + solid ? half / (half + solid) : 0 };
+  // 불투명 픽셀 둘레 EDGE_PX 안을 가장자리로 칠하고, 그 밖에 남은 반투명을 센다
+  const near = new Uint8Array(alpha.length);
+  for (let y = 0; y < SIDE; y++)
+    for (let x = 0; x < SIDE; x++) {
+      if (alpha[y * SIDE + x] < 217) continue;
+      for (let dy = -EDGE_PX; dy <= EDGE_PX; dy++)
+        for (let dx = -EDGE_PX; dx <= EDGE_PX; dx++) {
+          const yy = y + dy;
+          const xx = x + dx;
+          if (yy >= 0 && yy < SIDE && xx >= 0 && xx < SIDE) near[yy * SIDE + xx] = 1;
+        }
+    }
+  let far = 0;
+  for (let i = 0; i < alpha.length; i++) if (alpha[i] > 2 && alpha[i] < 217 && !near[i]) far++;
+  const body = half + solid;
+  return { canvas: half / alpha.length, halo: body ? half / body : 0, spread: body ? far / body : 0 };
 }
 
 /** 실행 기록에 남기는 잰 값 — 기준을 다시 정할 때 쓴다 */
@@ -271,7 +307,9 @@ export function hazeNote(data: Buffer, ext: string): string {
   if (ext !== "png") return "";
   try {
     const h = hazeOf(data);
-    return h ? ` 반투명 ${(h.canvas * 100).toFixed(1)}% · 둘레 번짐 ${(h.halo * 100).toFixed(1)}%` : "";
+    return h
+      ? ` 반투명 ${(h.canvas * 100).toFixed(1)}% · 가장자리 포함 ${(h.halo * 100).toFixed(1)}% · 그림자·흐림 ${(h.spread * 100).toFixed(1)}%`
+      : "";
   } catch {
     return "";
   }
@@ -281,7 +319,7 @@ export function hazyBackground(data: Buffer, ext: string): boolean {
   if (ext !== "png") return false;
   try {
     const h = hazeOf(data);
-    return !!h && (h.canvas > HAZE_MAX || h.halo > HALO_MAX);
+    return !!h && (h.canvas > HAZE_MAX || h.halo > HALO_MAX || h.spread > SPREAD_MAX);
   } catch {
     // 잴 수 없으면 막지 않는다 — 예전처럼 쓴다
     return false;
