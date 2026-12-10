@@ -317,7 +317,7 @@ export function PostClient({
             <span className="w-[3px] flex-1 rounded-sm opacity-55" style={{ background: color }} />
           </span>
           <span className="flex flex-col gap-1">
-            <span className="text-sm leading-relaxed text-ink-soft">{about}</span>
+            <span className="text-sm leading-relaxed text-muted">{about}</span>
             {/* 상자 전체가 링크라 이 줄은 갈 곳만 알린다 — 프로젝트 색으로 칠하면 본문보다 눈에 띄어
                 옅은 회색으로 두고, 누르려 할 때만 프로젝트 색이 든다 (10/17). 한글이라 고정폭 글꼴을 쓰지 않는다 */}
             <span className="font-sans text-xs text-muted transition-colors duration-150 group-hover:text-[var(--pc)]" style={{ ["--pc" as string]: color }}>
