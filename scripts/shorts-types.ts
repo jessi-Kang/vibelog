@@ -523,6 +523,49 @@ export function mergeHookLines(lines: string[] | undefined, max: number): string
   }
 }
 
+/**
+ * 자막 한 줄의 폭 어림값 — 52px 굵은 자막 글자 하나(한글)를 1로 센다. 자막 칸은 940px라 한글 18자 남짓이 든다.
+ * 실제 렌더(Noto Sans KR 900, 52px)로 지난 대본의 자막 줄 1,189개를 재서 맞춘 값이다 (12/10): 영문 대문자
+ * 0.62·소문자 0.58·숫자 0.55·공백 0.22·문장부호 0.25. 어림이라 위아래 6% 안팎 틀리므로 기준을 17에 둔다 —
+ * 그러면 폭을 넘은 줄 24개를 모두 잡고, 넘지 않은 줄 18개를 덤으로 잡는다(다시 쓰면 되는 쪽으로 틀린다).
+ */
+export function captionWidth(text: string): number {
+  let n = 0;
+  for (const ch of text) {
+    if (/[ᄀ-ᇿ㄰-㆏가-힯一-鿿]/.test(ch)) n += 1;
+    else if (ch === " ") n += 0.22;
+    else if (/[A-Z]/.test(ch)) n += 0.62;
+    else if (/[a-z]/.test(ch)) n += 0.58;
+    else if (/[0-9]/.test(ch)) n += 0.55;
+    else n += 0.25;
+  }
+  return n;
+}
+
+/** 자막 한 줄에 드는 폭 (captionWidth 단위) */
+export const CAPTION_LINE_MAX = 17;
+
+/**
+ * 자막이 두 줄에 안 드는 문장 — 언어별로. 줄 나눔(koLines·enLines)이 있으면 줄마다, 없으면 문장 전체를
+ * 두 줄 폭과 비교한다. 대본의 줄 하나가 폭을 넘으면 렌더에서 그 줄이 다시 접혀 세 줄이 된다 —
+ * 12/10 세 편에서 영어 16문장·한국어 1문장이 세 줄 이상으로 나갔다. 줄 폭을 재는 검사가 없어서
+ * 사람이 영상을 보고 손으로 고쳤다. 훅은 따로 크게 뜨므로 뺀다.
+ */
+export function overflowCaptions(lines: ShortsLine[]): { index: number; lang: "ko" | "en"; widest: number }[] {
+  const out: { index: number; lang: "ko" | "en"; widest: number }[] = [];
+  lines.forEach((l, index) => {
+    if (l.scene === "hook") return;
+    for (const lang of ["ko", "en"] as const) {
+      const text = l[lang] ?? "";
+      const split = lang === "ko" ? l.koLines : l.enLines;
+      const ok = split && split.length > 0 && split.join("").replace(/\s/g, "") === text.replace(/\s/g, "");
+      const widest = ok ? Math.max(...split.map(captionWidth)) : captionWidth(text) / 2;
+      if ((ok && split.length > 2) || widest > CAPTION_LINE_MAX) out.push({ index, lang, widest });
+    }
+  });
+  return out;
+}
+
 export function lineStarts(words: string[], lines: string[] | undefined): number[] | null {
   if (!lines || lines.length < 2) return null;
   const squash = (x: string) => x.replace(/\s+/g, "");

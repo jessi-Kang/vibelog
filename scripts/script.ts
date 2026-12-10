@@ -33,6 +33,8 @@ import {
   type ShortsScript,
   type ShortsTemplate,
   validDiagram,
+  CAPTION_LINE_MAX,
+  overflowCaptions,
 } from "./shorts-types";
 
 /** 녹화할 화면이 없어 대본을 쓰지 않은 경우 — run.ts가 실패가 아니라 skip으로 적는다 */
@@ -834,6 +836,37 @@ ${CORE_TERMS_REVIEW}
 반드시 JSON 배열 하나만 출력합니다 (코드펜스 없이):
 [{"sentence": "내레이션 문장 그대로", "why": "어디서 왜 막혔는지 한 문장"}]`;
 
+/**
+ * 영어 내레이션 듣기 검사 — 한국어만 듣던 때는 같은 호출에서 쓰인 영어 문장이 아무 검사도 거치지 않고
+ * 목소리가 됐다 (12/10 영어 편 문제가 반복된 이유 중 하나). 기준은 한국어 검사와 같고 영어 말투에 맞췄다.
+ */
+const LISTEN_SYSTEM_EN = `You don't know anything about software development. You are watching a short
+vertical video on your phone and hear the narration below once. Subtitles are shown. You never rewind.
+You don't know this project or this channel.
+
+Pick the sentences where you would stop and lose the thread. Reasons:
+1. A technical term or internal name that appears for the first time without being explained
+2. Nouns stacked together so you can't tell how they relate
+3. A word like "it" or "that issue" whose referent was never mentioned
+4. A sentence that does not follow from the previous one
+5. Too much packed into one sentence to follow by ear
+6. Wording that sounds translated rather than natural spoken English
+7. A metaphor that hides what actually happened
+
+Do not comment on style, sentence length or spelling. Only pick sentences that actually block understanding.
+If nothing blocks you, output an empty array. At most 6, the worst first.
+
+Output exactly one JSON array and nothing else (no code fence):
+[{"sentence": "the narration sentence verbatim", "why": "one sentence on where and why you got stuck"}]`;
+
+function listenToEn(title: string, lines: ShortsLine[]): Promise<Unclear[]> {
+  return askReader(
+    LISTEN_SYSTEM_EN,
+    [`Video title: ${title}`, "", ...lines.map((l, i) => `${i + 1}. ${l.en}`)].join("\n"),
+    "listen",
+  );
+}
+
 /** 내레이션(한국어)만 순서대로 들려준다 — 화면 지시는 듣는 사람이 모른다 */
 function listenTo(title: string, lines: ShortsLine[]): Promise<Unclear[]> {
   return askReader(
@@ -1030,6 +1063,8 @@ export async function generateScript(
   let runs = graphicRuns(lines);
   // 같은 화면을 비율만 바꿔 두 번 보여 줄 문장 — 정식 공개 전이면 화면을 쓰지 않으니 볼 것이 없다
   let repeats = live ? repeatedScreens(lines) : [];
+  // 자막이 두 줄에 안 드는 문장 (overflowCaptions) — 같은 한 번의 다시 쓰기에 합친다
+  let wides = overflowCaptions(lines);
   // 듣기 검사가 고른 문장이 대본의 몇 번째인지 — 검사 모델이 문장을 조금 다르게 옮겨 올 수 있다
   const lineOf = (sentence: string): number => {
     const t = sentence.trim();
@@ -1052,7 +1087,20 @@ export async function generateScript(
       `[listen] 알아듣기 막힌 문장 ${unclear.length}개`,
     );
   }
-  if (blanks.length > 0 || unclear.length > 0 || longs.length > 0 || runs.length > 0 || extras.length > 0 || repeats.length > 0) {
+  // 영어 듣기 검사 — 실패해도 영상을 막지 않는다
+  const lineOfEn = (sentence: string): number => {
+    const t = sentence.trim();
+    return lines.findIndex((l) => l.en.includes(t) || t.includes(l.en.trim()));
+  };
+  let unclearEn: Unclear[] = [];
+  try {
+    unclearEn = await listenToEn(title, lines);
+    if (unclearEn.length > 0) console.warn(`[listen] 영어 내레이션에서 알아듣기 막힌 문장 ${unclearEn.length}개`);
+  } catch (err) {
+    console.warn(`[listen] 영어 듣기 검사 실패 — 영상은 막지 않는다:`, (err as Error).message);
+  }
+  if (wides.length > 0) console.warn(`[script] 자막이 두 줄에 안 드는 문장 ${wides.length}개 — 다시 씁니다`);
+  if (blanks.length > 0 || unclear.length > 0 || unclearEn.length > 0 || wides.length > 0 || longs.length > 0 || runs.length > 0 || extras.length > 0 || repeats.length > 0) {
     if (blanks.length > 0) {
       // 문장은 적지 않는다 — 공개 로그이고 안전 검사 전의 대본이다
       console.warn(`[script] 빈 화면 ${blanks.length}문장 — 다시 씁니다: ${blanks.map((l) => `#${lines.indexOf(l)} ${l.scene}`).join(", ")}`);
@@ -1153,6 +1201,31 @@ export async function generateScript(
         "",
       );
     }
+    if (unclearEn.length > 0) {
+      ask.push(
+        "영어를 쓰는 사람이 영어 내레이션(en)을 처음 들으며 아래 문장에서 막혔습니다.",
+        ...unclearEn.map((u) => {
+          const i = lineOfEn(u.sentence);
+          return `  - ${i >= 0 ? `#${i} ` : ""}"${u.sentence}" → ${u.why}`;
+        }),
+        "",
+        "이 문장들의 en을 귀로 한 번에 알아듣는 자연스러운 영어로 고치세요. 한국어 문장(ko)과 뜻이 같아야 합니다.",
+        "고친 문장의 keywordsEn·enLines도 맞춥니다. 화면·그림 지정은 유지합니다.",
+        "",
+      );
+    }
+    if (wides.length > 0) {
+      ask.push(
+        `아래 문장의 자막이 두 줄에 안 들어갑니다. 자막 한 줄에는 한글 ${CAPTION_LINE_MAX}자, 영어 30자 안팎까지 들어갑니다.`,
+        "줄 나눔(koLines·enLines)의 한 줄이 이보다 길면 화면에서 그 줄이 다시 접혀 세 줄이 됩니다.",
+        ...wides.map((w) => `  - #${w.index} (${w.lang}) ${w.lang === "ko" ? lines[w.index].ko : lines[w.index].en}`),
+        "",
+        "뜻을 줄이지 말고 문장을 둘로 나누세요. 나눈 두 문장 모두 원래 문장의 화면·그림 지정을 받습니다.",
+        "나눌 때는 ko와 en을 같이 나눕니다 — 한쪽만 길어도 두 언어 문장 수가 같아야 합니다.",
+        "줄 나눔은 줄마다 위 폭 안에서 뜻 덩어리로 끊고, 두 줄을 넘지 않습니다.",
+        "",
+      );
+    }
     ask.push(
       "지금 문장 번호 —",
       ...lines.map((l, i) => `  #${i} [${l.scene}] ${l.ko}`),
@@ -1182,6 +1255,8 @@ export async function generateScript(
     runs = graphicRuns(lines);
     extras = extraHooks(lines);
     repeats = live ? repeatedScreens(lines) : [];
+    wides = overflowCaptions(lines);
+    if (wides.length > 0) console.warn(`[script] 자막이 아직 두 줄에 안 드는 문장 ${wides.length}개 (${wides.map((w) => `#${w.index} ${w.lang}`).join(", ")})`);
     if (repeats.length > 0) console.warn(`[script] 같은 화면 반복이 아직 ${repeats.length}문장입니다 — 녹화 뒤 검사가 실행 기록에 남긴다`);
     if (extras.length > 0) console.warn(`[script] 훅이 아직 ${extras.length + 1}문장입니다`);
     if (longs.length > 0) console.warn(`[script] 훅이 아직 ${HOOK_MAX}자를 넘습니다 (${longs.length}문장) — 렌더가 글자를 줄여 받는다`);
