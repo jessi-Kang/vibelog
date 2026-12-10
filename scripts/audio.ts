@@ -489,16 +489,74 @@ export function trimTail(mp3: string, lastEnd: number): void {
   fs.renameSync(tmp, mp3);
 }
 
-export function padNarration(mp3: string, timing: ShortsTiming, gaps: number[]): void {
+/** 10ms마다의 소리 크기(dB) — 자를 자리를 소리로 확인할 때 쓴다 */
+function loudness(mp3: string): number[] {
+  const RATE = 16000;
+  const FRAME = 160;
+  const pcm = execFileSync("ffmpeg", ["-v", "error", "-i", mp3, "-ac", "1", "-ar", String(RATE), "-f", "s16le", "-"], {
+    maxBuffer: 1 << 28,
+  });
+  const n = Math.floor(pcm.length / 2 / FRAME);
+  const db: number[] = [];
+  for (let f = 0; f < n; f++) {
+    let sum = 0;
+    for (let i = 0; i < FRAME; i++) {
+      const v = pcm.readInt16LE((f * FRAME + i) * 2) / 32768;
+      sum += v * v;
+    }
+    db.push(10 * Math.log10(sum / FRAME + 1e-12));
+  }
+  return db;
+}
+
+/** 말이 멎은 자리로 치는 크기와, 글자 시각에서 그 자리를 찾아볼 거리 */
+const QUIET_DB = -40;
+const SEARCH_SEC = 0.4;
+
+/**
+ * 글자 시각 t 가까이에서 실제로 소리가 가장 작은 곳(초). 그 근처에 말이 멎은 곳이 없으면 null.
+ * 가장 작은 곳이 여럿이면 t에 가까운 쪽.
+ */
+export function quietPoint(db: number[], t: number): number | null {
+  const c = Math.round(t * 100);
+  const lo = Math.max(0, c - SEARCH_SEC * 100);
+  const hi = Math.min(db.length - 1, c + SEARCH_SEC * 100);
+  let best = -1;
+  for (let f = lo; f <= hi; f++) {
+    if (best < 0 || db[f] < db[best] - 0.5 || (Math.abs(db[f] - db[best]) <= 0.5 && Math.abs(f - c) < Math.abs(best - c))) best = f;
+  }
+  return best >= 0 && db[best] < QUIET_DB ? (best + 0.5) / 100 : null;
+}
+
+/**
+ * 문장 사이에 무음을 넣는다. 돌려주는 값은 실제로 넣은 무음 — 넣지 못한 자리는 0이다.
+ * 자르는 자리는 글자 시각이 아니라 실제 소리로 고른다 (12/11). 글자 시각(앞 문장 끝과 다음 문장 시작의
+ * 가운데)에서 자르던 때, Eleven v4 녹음은 그 시각이 실제 말이 멎은 자리와 맞지 않아 12/10 세 편의 영어
+ * 음성이 말하는 도중에 잘리고 무음이 끼어 렉 걸린 것처럼 끊겼다(자를 자리 8–11곳 중 4–9곳이 말소리 위).
+ * v2 녹음은 0곳이었다. 그래서 그 시각 가까이(±0.4초)에서 소리가 가장 작은 곳을 찾아 거기서 자르고,
+ * 근처에 말이 멎은 곳이 없으면 그 자리에는 무음을 넣지 않는다 — 말을 자르는 것보다 쉼이 짧은 편이 낫다.
+ */
+export function padNarration(mp3: string, timing: ShortsTiming, gaps: number[]): number[] {
   const ss = timing.sentences;
+  const db = loudness(mp3);
+  const used = gaps.map(() => 0);
   const cuts = [0];
-  for (let i = 0; i + 1 < ss.length; i++) cuts.push((ss[i].end + ss[i + 1].start) / 2);
+  const cutGaps: number[] = [];
+  for (let i = 0; i + 1 < ss.length; i++) {
+    if (!(gaps[i] > 0.05)) continue;
+    const at = quietPoint(db, (ss[i].end + ss[i + 1].start) / 2);
+    if (at === null || at <= cuts[cuts.length - 1]) continue;
+    cuts.push(at);
+    cutGaps.push(gaps[i]);
+    used[i] = gaps[i];
+  }
+  if (cuts.length === 1) return used;
   const parts: string[] = [];
   const labels: string[] = [];
   cuts.forEach((from, k) => {
     const to = cuts[k + 1];
     const trim = to === undefined ? `atrim=start=${from.toFixed(3)}` : `atrim=start=${from.toFixed(3)}:end=${to.toFixed(3)}`;
-    const pad = gaps[k] > 0.05 ? `,apad=pad_dur=${gaps[k].toFixed(3)}` : "";
+    const pad = to !== undefined ? `,apad=pad_dur=${cutGaps[k].toFixed(3)}` : "";
     parts.push(`[0:a]${trim},asetpts=PTS-STARTPTS${pad}[s${k}]`);
     labels.push(`[s${k}]`);
   });
@@ -506,6 +564,7 @@ export function padNarration(mp3: string, timing: ShortsTiming, gaps: number[]):
   const tmp = mp3.replace(/\.mp3$/, ".padded.mp3");
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", mp3, "-filter_complex", filter, "-map", "[out]", "-c:a", "libmp3lame", "-q:a", "2", tmp]);
   fs.renameSync(tmp, mp3);
+  return used;
 }
 
 /**
@@ -563,12 +622,15 @@ async function generateNarration(
   fs.writeFileSync(mp3, audio);
   trimTail(mp3, lastLetterEnd(alignment) ?? timing.duration);
   // 그림이 다 그려지기 전에 다음 문장으로 넘어가는 자리에 틈을 넣는다 (shorts-types의 holdGaps)
-  const gaps = holdGaps(script.lines, timing);
-  if (gaps.some((g) => g > 0.05)) {
-    padNarration(mp3, timing, gaps);
+  const want = holdGaps(script.lines, timing);
+  if (want.some((g) => g > 0.05)) {
+    // 실제로 넣은 무음만큼만 뒤 문장을 민다 — 말이 멎은 곳을 못 찾은 자리는 넣지 않는다
+    const gaps = padNarration(mp3, timing, want);
     timing = shiftTiming(timing, gaps);
+    const skipped = want.filter((g, i) => g > 0.05 && !(gaps[i] > 0.05)).length;
     console.log(
-      `${lang} 그림을 읽을 틈 ${gaps.reduce((a, b) => a + b, 0).toFixed(1)}초 (${gaps.filter((g) => g > 0.05).length}곳)`,
+      `${lang} 그림을 읽을 틈 ${gaps.reduce((a, b) => a + b, 0).toFixed(1)}초 (${gaps.filter((g) => g > 0.05).length}곳)` +
+        (skipped ? ` — 말이 멎은 곳을 못 찾아 넣지 않은 자리 ${skipped}곳` : ""),
     );
   }
   fs.writeFileSync(
