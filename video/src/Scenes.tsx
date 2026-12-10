@@ -12,6 +12,7 @@ import {
 } from "remotion";
 import {
   fitHookLines,
+  mergeHookLines,
   lineStarts,
   templateBadge,
   type ShortsScript,
@@ -69,12 +70,20 @@ export const HookCard: React.FC<{
   // 132px 한 줄에 안 드는 줄은 먼저 낱말 경계에서 둘로 나눠 본다 — 나눠서 들면 글자를 줄이지 않는다
   const lines = fitHookLines(lang === "ko" ? hook.koLines : hook.enLines, 7.6, 3);
   // 뜻으로 끊은 줄이 132px에서 폭(920)을 넘으면 그 줄 안에서 접혀 낱말 하나가 혼자 남았다.
-  // 글자를 줄에 맞춰 계속 줄이지는 않는다(영어 훅이 68px까지 작아졌다) — 긴 훅에 쓰던 104px로 한 단계만 내린다.
   // 104px에서도 넘치는 줄이 있으면 그 줄 나눔은 버리고 폭으로 자른다.
-  // 굵은 한글 한 자는 글자 크기의 0.89배 폭이다 (10/12 영상에서 잰 값) — 132px면 한 줄 7.7자, 104px면 9.8자
   const longestLine = lines?.length ? Math.max(...lines.map((x) => visualLen(x))) : 0;
-  const hookSize = visualLen(hook[lang]) > 24 || longestLine > 7.6 ? 104 : 132;
-  const breaks = longestLine > 9.6 ? null : lineStarts(words, lines);
+  // 8자를 조금 넘는 줄 하나 때문에 104px로 떨어지면 다른 편보다 눈에 띄게 작았다 (12/10 apart·vibelog,
+  // "제한 밖이었습니다."가 visualLen 9). 104px로 렌더해 재 보니 visualLen 1이 글자 크기의 0.86배라,
+  // 가장 긴 줄이 900px 안에 드는 가장 큰 크기를 104–132 사이에서 고른다 (짝수로 내림).
+  // 104 아래로는 내리지 않는다 — 영어 훅이 68px까지 작아졌던 일 (10/11)
+  // 마커 테마는 강조 낱말마다 좌우 여백이 붙어, 같은 폭으로 재면 강조 줄이 넘쳐 접혔다 — 폭을 덜 잡는다
+  const budget = th.keyword === "marker" ? 780 : 900;
+  const fitSize = (len: number) =>
+    Math.max(104, Math.min(132, Math.floor(budget / (len * 0.86) / 2) * 2));
+  const hookSize = visualLen(hook[lang]) > 24 ? 104 : fitSize(Math.max(longestLine, 1));
+  const lineCap = budget / (hookSize * 0.86);
+  // 크기가 정해지면 그 크기 한 줄에 드는 이웃 줄은 합친다 — 짧은 줄 둘 + 긴 줄로 들쭉날쭉하지 않게
+  const breaks = longestLine > 900 / (104 * 0.86) ? null : lineStarts(words, mergeHookLines(lines, lineCap));
   // "두 번" 같은 여러 단어 구 키워드도 통째로 켜진다
   const kwOn = keywordIndices(
     words,
