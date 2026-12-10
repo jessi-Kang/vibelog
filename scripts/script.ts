@@ -650,6 +650,41 @@ export function graphicRuns(lines: ShortsLine[]): ShortsLine[] {
   return lines.filter((l, i) => i > 0 && graphicOnly(l) && graphicOnly(lines[i - 1]));
 }
 
+/**
+ * 같은 화면을 두 번 보여 주게 될 문장 — 녹화 전에, 대본만 보고 찾는다.
+ *
+ * 녹화 뒤에 도는 `checkDemoScreens`(check-screens.ts)와 같은 판정이다. 같은
+ * 화면(screen)에 정류장이 둘 이상인데 그중 하나가 화면 전체(find 없음, 또는
+ * shot "whole")면, 나머지는 그 안의 한 곳이라 같은 화면이 비율만 바꿔 두 번
+ * 나온다. 그 검사는 영상을 다 만들어 올린 뒤에 돌아 기록만 남겼고, 그사이
+ * 12/10 apart 편은 40초 중 27초가 홈이었다(확대 한 번, 전체 한 번). 목소리를
+ * 사기 전에 여기서 잡아 같은 한 번의 다시 쓰기에 합친다.
+ *
+ * 정류장은 녹화와 같은 열쇠(screen + find)로 묶는다 — 같은 열쇠의 문장은 이미 한
+ * 정류장이다. screen 없이 find만 있는 문장은 녹화기가 화면을 찾으므로 여기서는
+ * 어느 화면인지 모른다 — 보지 않는다. 돌려주는 것은 그 화면의 **둘째 정류장부터**의
+ * 문장들이다 (첫 정류장은 그대로 둔다).
+ */
+export function repeatedScreens(lines: ShortsLine[]): ShortsLine[] {
+  const byPath = new Map<string, { key: string; whole: boolean; lines: ShortsLine[] }[]>();
+  for (const l of lines) {
+    if (HAS_OWN_CARD.has(l.scene) || !l.screen) continue;
+    const p = l.screen.split("?")[0];
+    const key = l.find ?? "";
+    const stops = byPath.get(p) ?? [];
+    const st = stops.find((s) => s.key === key);
+    if (st) st.lines.push(l);
+    else stops.push({ key, whole: !l.find || l.shot === "whole", lines: [l] });
+    byPath.set(p, stops);
+  }
+  const out: ShortsLine[] = [];
+  for (const stops of byPath.values()) {
+    if (stops.length < 2 || !stops.some((s) => s.whole)) continue;
+    for (const s of stops.slice(1)) out.push(...s.lines);
+  }
+  return lines.filter((l) => out.includes(l));
+}
+
 export function blankScenes(lines: ShortsLine[]): ShortsLine[] {
   return lines.filter(
     (l) =>
@@ -977,6 +1012,8 @@ export async function generateScript(
   // 아이콘·모티프만 있는 장면이 연달아 오는 문장 — 가운데 그림 하나가 이어져 같은 화면처럼 보였다
   // (10/11 vibelog). 같은 한 번의 다시 쓰기에 합친다
   let runs = graphicRuns(lines);
+  // 같은 화면을 비율만 바꿔 두 번 보여 줄 문장 — 정식 공개 전이면 화면을 쓰지 않으니 볼 것이 없다
+  let repeats = live ? repeatedScreens(lines) : [];
   // 듣기 검사가 고른 문장이 대본의 몇 번째인지 — 검사 모델이 문장을 조금 다르게 옮겨 올 수 있다
   const lineOf = (sentence: string): number => {
     const t = sentence.trim();
@@ -999,7 +1036,7 @@ export async function generateScript(
       `[listen] 알아듣기 막힌 문장 ${unclear.length}개`,
     );
   }
-  if (blanks.length > 0 || unclear.length > 0 || longs.length > 0 || runs.length > 0 || extras.length > 0) {
+  if (blanks.length > 0 || unclear.length > 0 || longs.length > 0 || runs.length > 0 || extras.length > 0 || repeats.length > 0) {
     if (blanks.length > 0) {
       // 문장은 적지 않는다 — 공개 로그이고 안전 검사 전의 대본이다
       console.warn(`[script] 빈 화면 ${blanks.length}문장 — 다시 씁니다: ${blanks.map((l) => `#${lines.indexOf(l)} ${l.scene}`).join(", ")}`);
@@ -1045,6 +1082,20 @@ export async function generateScript(
               "되도록 다이어그램이나 그림(art)으로 바꾸세요 (정식 공개 전이라 사이트 화면은 쓰지 않습니다).",
               "원리를 말하면 다이어그램을 고릅니다. 정말 그럴 것이 없으면 그대로 둡니다.",
             ]),
+        "",
+      );
+    }
+    if (repeats.length > 0) {
+      console.warn(`[script] 같은 화면 반복 ${repeats.length}문장 — 다시 씁니다: ${repeats.map((l) => `#${lines.indexOf(l)} ${l.scene}`).join(", ")}`);
+      ask.push(
+        "아래 문장은 앞 문장이 이미 보여 준 화면(screen)을 다시 고릅니다. 한쪽은 화면 전체, 다른 쪽은 그 안의 한 곳이라",
+        "영상에서는 같은 화면이 크기만 바뀌어 두 번 나옵니다.",
+        ...repeats.map((l) => `  - #${lines.indexOf(l)} [${l.scene}] ${l.ko} (screen ${l.screen}${l.find ? `, find "${l.find}"` : ""})`),
+        "",
+        "각 문장에 대해 하나를 고르세요 —",
+        "① 다른 화면에서 보여 줄 수 있는 것을 말한다면 다른 screen(+find)을 고릅니다.",
+        "② 원리·구조·전후를 말한다면 screen·find를 빼고 diagram을 넣습니다. 무언가 하나를 크게 보여 줄 자리면 art를 넣습니다.",
+        "③ 앞 문장과 정말 같은 것을 이어서 말한다면 앞 문장과 똑같은 screen·find·shot을 씁니다 — 한 화면이 끊기지 않고 이어집니다.",
         "",
       );
     }
@@ -1114,6 +1165,8 @@ export async function generateScript(
     longs = longHooks(lines);
     runs = graphicRuns(lines);
     extras = extraHooks(lines);
+    repeats = live ? repeatedScreens(lines) : [];
+    if (repeats.length > 0) console.warn(`[script] 같은 화면 반복이 아직 ${repeats.length}문장입니다 — 녹화 뒤 검사가 실행 기록에 남긴다`);
     if (extras.length > 0) console.warn(`[script] 훅이 아직 ${extras.length + 1}문장입니다`);
     if (longs.length > 0) console.warn(`[script] 훅이 아직 ${HOOK_MAX}자를 넘습니다 (${longs.length}문장) — 렌더가 글자를 줄여 받는다`);
     if (unclear.length > 0) {
