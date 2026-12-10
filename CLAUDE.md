@@ -56,7 +56,7 @@ scripts/devlog-preview.ts   지난 글을 지금 지시문으로 다시 써서 �
 scripts/run.ts              collect → generate → 파일 쓰기
 scripts/usage.ts            모든 Opus 호출의 토큰 합 — 홈 "지난 실행" 줄에 찍는다 (비용의 자)
 scripts/blob-cache.ts       쇼츠 대본 초안·내레이션 음성·화면 녹화를 Blob에 저장해 다시 쓴다 — 다시 만들기가 앞 단계를 또 사지 않게
-scripts/audio.ts            내레이션(eleven_multilingual_v2) + 타이밍 + 문장 사이 쉼·그림을 읽을 틈 채우기 (holdGaps·padNarration)
+scripts/audio.ts            내레이션(eleven_v4, 실패하면 eleven_multilingual_v2) + 타이밍 + 문장 사이 쉼·그림을 읽을 틈 채우기 (holdGaps·padNarration)
 scripts/art.ts              쇼츠 그림 — 둥근 평면·강조색 한 군데·투명 배경(OpenAI). 비슷한 그림은 Blob에서 다시 쓴다 (art-try.yml로 시안)
 video/assets/commit/        커밋 장면 그림(연필이 놓인 메모) 테마별 한 장 — git 아이콘 하나만 뜨던 장면을 대신한다 (art-try의 commit 모드로 다시 그린다)
 scripts/small-video.ts      데스크톱 팝업용 540×960 사본 (Run workflow의 `small` 입력은 scripts/small-backfill.ts)
@@ -187,7 +187,7 @@ video/                      (2단계) Remotion 프로젝트, 템플릿 3종
 - **대본은 목소리를 만들기 전에 한 번 듣는다.** 대본을 쓴 직후 작은 모델이 "영상을 한 번만 듣는 사람"으로 내레이션을 듣고 막히는 문장을 고른다. 걸리면 빈 화면 검사와 같은 한 번의 다시 쓰기에 합친다 (Opus 호출이 늘지 않는다). 대본 뒤가 목소리·녹화·렌더라 돈이 가장 많이 드는 구간이다. 홈 "지난 실행"의 `listen ·` 줄. 상세는 docs/03-shorts-spec.md "듣기 검사".
 - **내레이션은 두 명사를 붙여 새 말을 만들지 않는다.** 자막 24자에 맞추려고 압축하면 관계가 사라져 못 알아듣는 말이 된다 — `미리보기 도장`은 미리보기가 도장인지 도장을 미리 보는 것인지 알 수 없다. 데브로그 본문은 "미리보기 그림에 도장을 찍었는데"로 제대로 썼는데 대본이 줄이면서 관계를 지웠다. 조사를 살려 관계를 밝히고, 기준은 하나 — **데브로그 본문에 없는 복합명사를 새로 만들지 않는다.** 길이가 안 맞으면 문장을 쪼갠다. 상세는 docs/03-shorts-spec.md "말".
 - **TTS 발음용 텍스트는 소리 나는 대로 적는다** — 숫자는 전부 한글로 풀고(자릿수 무관), 단위는 붙여 쓰고 된소리·연음까지 반영 (`222건이` → `이백이십이꺼니`). 목소리를 안 바꾸고 읽기를 고칠 수 있는 방법은 이것 하나다. 표기(자막·글)는 아라비아 숫자 그대로. **목소리가 잘못 읽는 낱말은 들은 대로 모아 고쳐 보낸다** (`audio.ts`의 `MISREAD` — "외운"을 "오운"으로 읽어 `웨운`으로 적는다, apart 10/11). 상세는 docs/03-shorts-spec.md.
-- 오디오: 내레이션은 Jessi 클론 보이스(`ELEVENLABS_VOICE_ID=pwjMkbtUbj1hBa0RkN5N`, 설정은 스펙 문서)를 **`eleven_multilingual_v2`**로 만든다 — 10/11 Eleven v4를 먼저 쓰게 했다가 같은 날 결정으로 v2로 되돌렸다 (`scripts/audio.ts`의 `MODELS`). **v4의 오디오 태그(`[sighs]`·`[excited]` 등)는 쓰지 않는다** — 10/11 같은 문장을 태그 있이·없이 Jessi 목소리로 들어 보니 태그를 넣으면 완전히 다른 목소리가 됐다. 다시 제안하지 않는다. 0.5초 뒤 시작, 음악 volume 0.20 + 사이드체인 더킹, 끝 3.5초 페이드아웃.
+- 오디오: 내레이션은 Jessi 클론 보이스(`ELEVENLABS_VOICE_ID=pwjMkbtUbj1hBa0RkN5N`, 설정은 스펙 문서)를 **`eleven_v4`**로 만든다 — 안정성 1.0·유사성 1.0, 복제 강도(`clone_strength`) 한국어 0.5·영어 0 (12/10). v4가 실패하면 예전 설정의 `eleven_multilingual_v2`로 다시 만든다 (`scripts/audio.ts`의 `modelsFor`). 10/11에도 v4를 썼다가 같은 날 v2로 되돌린 적이 있다. **v4의 오디오 태그(`[sighs]`·`[excited]` 등)는 쓰지 않는다** — 10/11 같은 문장을 태그 있이·없이 Jessi 목소리로 들어 보니 태그를 넣으면 완전히 다른 목소리가 됐다. 다시 제안하지 않는다. 0.5초 뒤 시작, 음악 volume 0.20 + 사이드체인 더킹, 끝 3.5초 페이드아웃.
 
 ## 하지 말 것
 
