@@ -561,11 +561,13 @@ const FADE_SEC = 0.45;
  * 한 음절을 읽는 빠르기는 9월과 같았다(초당 5.3–6.4음절) — 빨라진 것은 쉼이었다
  */
 const MIN_PAUSE = 0.55;
-/** 한 문장 뒤에 넣는 틈의 상한과 한 편 전체 상한 — 영상 규격(45초)을 넘기지 않게 */
+/**
+ * 한 문장 뒤에 넣는 틈의 상한과 한 편 전체 상한. 영상 길이 상한(45초)을 걷어낸 뒤로는(12/11)
+ * 영상이 길어도 틈을 깎지 않는다 — 45초에 맞춰 틈을 깎던 때는 문장이 많은 편일수록 쉼이 사라져
+ * 말이 빨라진 것처럼 들렸다. 한 편 전체 상한은 문장 10개의 숨 쉴 틈과 그림 몇 장이 들어갈 만큼이다
+ */
 const GAP_MAX = 1.5;
-const GAPS_TOTAL_MAX = 5;
-/** 내레이션 앞뒤로 붙는 콜드오픈·시작 지연·엔드카드 (docs/03 "포맷") */
-const OUTSIDE_NARRATION = 5.5;
+const GAPS_TOTAL_MAX = 8;
 
 /**
  * 문장 뒤에 넣을 틈(초) — 문장 번호(timing.sentences 순서)마다. 숨 쉴 틈(MIN_PAUSE)과 그림을 읽을 틈 중 큰 쪽.
@@ -598,7 +600,7 @@ export function holdGaps(lines: Pick<ShortsLine, "diagram" | "motif">[], timing:
     return Math.min(GAP_MAX, Math.max(pause, read));
   });
   // 한 편 전체 상한 — 큰 틈부터 깎지 않고 같은 비율로 줄인다
-  const room = Math.max(0, Math.min(GAPS_TOTAL_MAX, 45 - OUTSIDE_NARRATION - timing.duration));
+  const room = GAPS_TOTAL_MAX;
   const sum = gaps.reduce((a, b) => a + b, 0);
   return sum > room ? gaps.map((g) => (g * room) / sum) : gaps;
 }
