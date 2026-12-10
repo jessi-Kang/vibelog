@@ -23,16 +23,50 @@
       "JavaScript"
     ],
     "repoUrl": "https://github.com/jessi-Kang/portfolio-tmp",
-    "branch": "claude/project-thread-p7p735",
+    "branch": "claude/project-thread-065bzu",
     "language": "JavaScript",
     "lastActivity": "2026-12-10",
-    "weekCommits": 6,
-    "todayCommits": 6,
-    "totalCommits": 10,
+    "weekCommits": 11,
+    "todayCommits": 11,
+    "totalCommits": 15,
     "countsDate": "2026-12-10",
     "theme": "blueprint",
     "hidden": true,
     "alias": "B"
+  },
+  {
+    "slug": "apart",
+    "color": "#B9A7FF",
+    "name": "아파트 감별사",
+    "nameEn": "Apartment Authenticator",
+    "serviceName": "아파트 감별사",
+    "serviceNameEn": "Apartment Authenticator",
+    "about": "진짜 아파트 이름과 AI가 지은 이름을 가려내는 데일리 퀴즈입니다.",
+    "aboutEn": "A daily quiz where you tell real apartment names from ones made up by AI.",
+    "icon": {
+      "name": "tabler:building-community",
+      "paths": [
+        {
+          "d": "m8 9l5 5v7H8v-4m0 4H3v-7l5-5m1 1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17h-8m0-14v.01M17 7v.01M17 11v.01M17 15v.01"
+        }
+      ]
+    },
+    "description": "\"이거 진짜 있는 아파트야, AI가 지어낸 거야?\" 데일리 퀴즈 '아파트 감별사' ",
+    "descriptionEn": "\"Is this a real apartment or AI-generated?\" Daily Quiz 'Apartment Authenticator'",
+    "status": "live",
+    "stack": [
+      "TypeScript"
+    ],
+    "repoUrl": "https://github.com/jessi-Kang/apart",
+    "branch": "claude/project-thread-3a1n26",
+    "homepage": "https://apt-game.app",
+    "language": "TypeScript",
+    "lastActivity": "2026-12-10",
+    "weekCommits": 4,
+    "todayCommits": 4,
+    "totalCommits": 289,
+    "countsDate": "2026-12-10",
+    "theme": "paper"
   },
   {
     "slug": "vibelog",
@@ -60,43 +94,10 @@
     "homepage": "https://vibelog.space",
     "language": "TypeScript",
     "lastActivity": "2026-12-10",
-    "weekCommits": 1,
-    "todayCommits": 1,
-    "totalCommits": 595,
+    "weekCommits": 2,
+    "todayCommits": 2,
+    "totalCommits": 596,
     "countsDate": "2026-12-10"
-  },
-  {
-    "slug": "apart",
-    "color": "#B9A7FF",
-    "name": "아파트 감별사",
-    "nameEn": "Apartment Authenticator",
-    "serviceName": "아파트 감별사",
-    "serviceNameEn": "Apartment Authenticator",
-    "about": "진짜 아파트 이름과 AI가 지은 이름을 가려내는 데일리 퀴즈입니다.",
-    "aboutEn": "A daily quiz where you tell real apartment names from ones made up by AI.",
-    "icon": {
-      "name": "tabler:building-community",
-      "paths": [
-        {
-          "d": "m8 9l5 5v7H8v-4m0 4H3v-7l5-5m1 1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17h-8m0-14v.01M17 7v.01M17 11v.01M17 15v.01"
-        }
-      ]
-    },
-    "description": "\"이거 진짜 있는 아파트야, AI가 지어낸 거야?\" 데일리 퀴즈 '아파트 감별사' ",
-    "descriptionEn": "\"Is this a real apartment or AI-generated?\" Daily Quiz 'Apartment Authenticator'",
-    "status": "live",
-    "stack": [
-      "TypeScript"
-    ],
-    "repoUrl": "https://github.com/jessi-Kang/apart",
-    "homepage": "https://apt-game.app",
-    "language": "TypeScript",
-    "lastActivity": "2026-12-07",
-    "weekCommits": 0,
-    "todayCommits": 0,
-    "totalCommits": 285,
-    "countsDate": "2026-12-10",
-    "theme": "paper"
   },
   {
     "slug": "lie-detective",
