@@ -53,15 +53,21 @@ export default function Home() {
   // 프로젝트 열이 아주 짧을 때만 판이 최소 높이를 지키고 오른쪽이 조금 길어진다
   const runSection = (
     <section className="flex flex-col gap-3.5 lg:grow">
-      <SectionHeader
-        title={<T ko="지난 실행" en="Last run" />}
-        // 날짜·시각을 같은 KST 시계로 — UTC 날짜 + KST 시각이 섞여 하루 어긋나 보였다
-        aside={run ? fmtKstStamp(run.at) : undefined}
-      />
+      {/* 기록이 있으면 제목 줄을 두지 않는다 — 판 위 탭 줄이 이름(run.log)과 실행 시각을 함께 보여 준다
+          (12/11). 제목은 화면 읽기 프로그램을 위해서만 남긴다 */}
+      {run ? (
+        <h2 className="sr-only">
+          <T ko="지난 실행" en="Last run" />
+        </h2>
+      ) : (
+        <SectionHeader title={<T ko="지난 실행" en="Last run" />} />
+      )}
       {run ? (
         <RunLog
           lines={run.lines}
-          className="lg:min-h-[8.5rem] lg:grow lg:basis-0"
+          // 날짜·시각을 같은 KST 시계로 — UTC 날짜 + KST 시각이 섞여 하루 어긋나 보였다
+          stamp={fmtKstStamp(run.at)}
+          className="lg:min-h-[11rem] lg:grow lg:basis-0"
         />
       ) : devlogs.length > 0 ? (
         // 글은 있는데 실행 로그가 없는 과도기 — "기록 없음"이라고 하면 자기모순이 된다

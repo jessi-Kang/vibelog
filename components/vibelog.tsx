@@ -3,7 +3,7 @@
  * 라벨은 전역 언어 설정을 따르고, 데이터 텍스트(제목 등)는 호출부가
  * <T>로 언어별 값을 넘긴다 (props가 ReactNode인 이유). */
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { Project, RunLogLine } from "@/lib/content";
 import { publicHomepage } from "@/lib/public-homepage";
 import { fmtNum, humanizeLastActive } from "@/lib/format";
@@ -142,6 +142,10 @@ function emphasizeRepo(text: string): ReactNode {
   );
 }
 
+/** 모바일 실행 기록 — 처음 보이는 줄 수와 "더 보기" 한 번에 더 펴는 줄 수 */
+const RUN_FIRST = 6;
+const RUN_STEP = 8;
+
 /* 실행 기록의 단계 이름 색 — 에디터의 구문 색처럼 단계 종류만 가른다 (12/11 B안).
    눈이 피곤하지 않게 사이트 상태색을 한 단계 눌러 쓴다. 없는 단계는 본문색 그대로 */
 const STEP_COLOR: Record<string, string> = {
@@ -176,9 +180,12 @@ export function LastActive({ iso }: { iso: string }) {
 
 export function RunLog({
   lines: publicLines,
+  stamp,
   className = "",
 }: {
   lines: RunLogLine[];
+  /** 실행 시각(KST) — 탭 줄 오른쪽에 줄 수와 함께 */
+  stamp?: string;
   /** 바깥 판 크기 — 홈 데스크톱은 옆 프로젝트 열 높이에 맞춰 줄인다 (app/page.tsx) */
   className?: string;
 }) {
@@ -186,6 +193,10 @@ export function RunLog({
   // 관리자에게는 미공개 프로젝트 이름을 가리지 않은 원래 줄 (components/private-data.tsx)
   const priv = usePrivate();
   const lines = priv?.run?.lines ?? publicLines;
+  // 모바일은 처음 몇 줄만 보이고 "더 보기"로 조금씩 편다 — 다 펼치면 기록 판이 화면 몇 개
+  // 길이가 되어 아래 최근 데브로그까지 한참 내려가야 했다 (12/11). 데스크톱은 판 안 스크롤이라 전부 그린다
+  const [shown, setShown] = useState(RUN_FIRST);
+  const rest = lines.length - shown;
   return (
     // 판은 테두리만, 줄은 안쪽에서 스크롤한다 — 높이가 줄어도 테두리와 탭 줄은 제자리에 남는다.
     // 코드 에디터처럼 위에 파일 탭, 왼쪽에 줄 번호 (12/11, 시안 B안). 실행 시각은 제목 줄에
@@ -202,6 +213,7 @@ export function RunLog({
           run.log
         </span>
         <span className="ml-auto flex items-center px-3.5 text-2xs tabular-nums text-muted">
+          {stamp && <>{stamp} · </>}
           {lang === "en" ? `${fmtNum(lines.length)} lines` : `${fmtNum(lines.length)}줄`}
         </span>
       </div>
@@ -223,7 +235,7 @@ export function RunLog({
               <span className="text-accent/80">✓</span>
             );
           return (
-            <div key={i} className="flex">
+            <div key={i} className={`flex ${i >= shown ? "max-lg:hidden" : ""}`}>
               {/* 줄 번호는 꾸밈 — 화면 읽기 프로그램에는 읽히지 않는다 */}
               <span
                 aria-hidden
@@ -254,6 +266,22 @@ export function RunLog({
           );
         })}
       </div>
+      {lines.length > RUN_FIRST && (
+        <button
+          type="button"
+          onClick={() => setShown(rest > 0 ? Math.min(lines.length, shown + RUN_STEP) : RUN_FIRST)}
+          aria-expanded={rest <= 0}
+          className="flex min-h-11 flex-none cursor-pointer items-center justify-center gap-1.5 border-t border-line font-sans text-xs text-muted transition-colors duration-150 hover:text-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent lg:hidden"
+        >
+          {rest > 0
+            ? lang === "en"
+              ? `Show more · ${fmtNum(rest)} lines left`
+              : `더 보기 · ${fmtNum(rest)}줄 남음`
+            : lang === "en"
+              ? "Collapse"
+              : "접기"}
+        </button>
+      )}
     </Card>
   );
 }
