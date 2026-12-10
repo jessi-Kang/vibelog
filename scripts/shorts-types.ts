@@ -492,6 +492,30 @@ export function fitHookLines(lines: string[] | undefined, max: number, maxLines 
   return out.length > maxLines ? lines : out;
 }
 
+/**
+ * 글자 크기가 정해진 뒤, 이어 붙여도 한 줄에 드는 이웃 줄을 합친다. 대본이 "검사에 막힌 / 댓글은 /
+ * 제한 …"처럼 짧은 줄 둘 뒤에 긴 줄을 두면, 긴 줄 때문에 104px로 내려간 뒤에도 짧은 줄이 그대로
+ * 남아 줄 길이가 들쭉날쭉했다 (12/10 vibelog). 104px면 한 줄에 드는 "검사에 막힌 댓글은"을 굳이
+ * 끊을 까닭이 없다. 합친 줄이 가장 짧아지는 쌍부터 하나씩 합친다.
+ */
+export function mergeHookLines(lines: string[] | undefined, max: number): string[] | undefined {
+  if (!lines || lines.length < 2) return lines;
+  const out = [...lines];
+  for (;;) {
+    let at = -1;
+    let bestLen = Infinity;
+    for (let i = 0; i + 1 < out.length; i++) {
+      const len = hookLen(`${out[i]} ${out[i + 1]}`);
+      if (len <= max && len < bestLen) {
+        at = i;
+        bestLen = len;
+      }
+    }
+    if (at < 0) return out;
+    out.splice(at, 2, `${out[at]} ${out[at + 1]}`);
+  }
+}
+
 export function lineStarts(words: string[], lines: string[] | undefined): number[] | null {
   if (!lines || lines.length < 2) return null;
   const squash = (x: string) => x.replace(/\s+/g, "");
