@@ -29,7 +29,8 @@
   /* type — web scale */
   --font-sans: "Noto Sans KR", "Noto Sans CJK KR", ui-sans-serif, system-ui,
     sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  /* 한글은 고정폭 글꼴에 없다 — 기기 기본 글꼴로 바뀌어 높이가 흔들리지 않게 Noto Sans KR로 받는다 */
+  --font-mono: "JetBrains Mono", "Noto Sans KR", ui-monospace, Menlo, monospace;
   --text-2xs: 11px;
   --text-xs: 12px;
   --text-sm: 13px;
