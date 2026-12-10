@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* 사이트 글자의 영문·숫자만 고정폭으로 보이게 하는 글꼴 (12/11).
+   JetBrains Mono(OFL)의 라틴 파일을 그대로 두고, 영문 대소문자와 숫자에만 쓰이게 범위를 좁혔다.
+   띄어쓰기·문장부호까지 고정폭이면 한글 문장의 낱말 사이와 마침표 뒤가 크게 벌어졌다 —
+   그 글자들은 다음 글꼴인 Noto Sans KR이 그린다 */
+@font-face {
+  font-family: "VL Mono Alnum";
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+0041-005A, U+0061-007A;
+}
+
 /*
  * 디자인 토큰 — .claude/skills/vibelog-design/tokens/*.css 1:1 매핑.
  * 값을 새로 만들지 않는다 (핸드오프 하드 룰).
@@ -27,7 +40,11 @@
   --color-danger-soft: rgba(255, 107, 107, 0.15);
 
   /* type — web scale */
-  --font-sans: "Noto Sans KR", "Noto Sans CJK KR", ui-sans-serif, system-ui,
+  /* 영문·숫자는 고정폭, 한글·띄어쓰기·문장부호는 Noto Sans KR (12/11, 위 @font-face).
+     긴 글 본문은 --font-text로 되돌린다 — 영어 본문이 고정폭이면 읽기 어렵다 */
+  --font-sans: "VL Mono Alnum", "Noto Sans KR", "Noto Sans CJK KR",
+    ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Noto Sans KR", "Noto Sans CJK KR", ui-sans-serif, system-ui,
     sans-serif;
   /* 한글은 고정폭 글꼴에 없다 — 기기 기본 글꼴로 바뀌어 높이가 흔들리지 않게 Noto Sans KR로 받는다 */
   --font-mono: "JetBrains Mono", "Noto Sans KR", ui-monospace, Menlo, monospace;
@@ -174,6 +191,11 @@ html {
    제목·요약·카드는 그대로 keep-all이다. 용어와 그 조사는 .term-word로 묶어 띄어쓰기에서만 끊는다 */
 .post-body :where(p, li) {
   word-break: normal;
+}
+/* 글 본문 문단은 고정폭을 쓰지 않는다 — 영어 글은 본문 전체가 고정폭이 되어 읽기 어려웠다 */
+.post-body :where(p, li),
+.prose-devlog {
+  font-family: var(--font-text);
 }
 /* 영어 본문은 낱말 가운데를 글자 단위로 자르면 읽을 수 없으니, 사전에 맞춰 하이픈을 넣어 끊는다.
    본문 감싸개의 lang="en"이 있어야 브라우저가 영어 사전을 쓴다 (html은 lang="ko") */
