@@ -77,9 +77,9 @@ jobs:
       # secrets 컨텍스트는 if: 조건에서 직접 못 쓴다 — env로 우회
       HAS_ELEVENLABS: ${{ secrets.ELEVENLABS_API_KEY != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -182,7 +182,7 @@ jobs:
       # Blob 토큰이 없어도 mp4를 받아볼 수 있게 아티팩트로 업로드
       - name: Upload shorts artifacts
         if: ${{ always() && env.HAS_ELEVENLABS == 'true' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: shorts-${{ github.run_id }}
           path: content/shorts/**/*.mp4
