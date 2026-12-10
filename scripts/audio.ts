@@ -284,7 +284,9 @@ function speakable(sentence: string, lang: "ko" | "en"): string {
 async function tts(
   text: string,
   model: Model,
-): Promise<{ audio: Buffer; alignment: Alignment }> {
+  /** 바로 앞 문장들의 요청 ID(가까운 것이 끝, 최대 3개) — 문장마다 따로 만들 때 억양을 잇는다 */
+  previousRequestIds: string[] = [],
+): Promise<{ audio: Buffer; alignment: Alignment; requestId: string | null }> {
   const voiceId = process.env.ELEVENLABS_VOICE_ID;
   if (!voiceId) throw new Error("ELEVENLABS_VOICE_ID가 없습니다");
   const res = await fetch(
@@ -296,6 +298,7 @@ async function tts(
         text,
         model_id: model.id,
         voice_settings: model.settings,
+        ...(previousRequestIds.length ? { previous_request_ids: previousRequestIds.slice(-3) } : {}),
       }),
     },
   );
@@ -309,6 +312,7 @@ async function tts(
   return {
     audio: Buffer.from(data.audio_base64, "base64"),
     alignment: data.alignment,
+    requestId: res.headers.get("request-id"),
   };
 }
 
@@ -409,6 +413,35 @@ async function cachedTts(
   throw lastErr;
 }
 
+/** 한 번에 읽힌 녹음의 Blob 위치. v2 지문은 예전과 같은 모양으로 둔다 — 그래야 이미 저장해 둔 녹음을 그대로 받아 쓴다 */
+function takeBase(script: ShortsScript, lang: "ko" | "en", spoken: string, model: Model): string {
+  const key = createHash("sha256")
+    .update(JSON.stringify({ spoken, voice: process.env.ELEVENLABS_VOICE_ID, MODEL_ID: model.id, VOICE_SETTINGS: model.settings }))
+    .digest("hex")
+    .slice(0, 16);
+  return `shorts/${script.repo}/${script.date}.${lang}.narration.${key}`;
+}
+
+/**
+ * 12/11 전에 내레이션 전체를 한 번에 읽혀 저장해 둔 녹음이 있으면 받는다 — 없으면 null이고 새로 녹음하지 않는다.
+ * 이미 목소리를 산 편을 다시 만들 때 문장별로 또 사지 않게 한다.
+ */
+async function savedWholeTake(script: ShortsScript, lang: "ko" | "en", spoken: string): Promise<Take | null> {
+  for (const model of modelsFor(lang)) {
+    const base = takeBase(script, lang, spoken, model);
+    const [audio, align] = await Promise.all([blobGet(`${base}.mp3`), blobGet(`${base}.json`)]);
+    if (!audio || !align) continue;
+    try {
+      const alignment = JSON.parse(align.toString("utf8")) as Alignment;
+      console.log(`[audio] ${lang} 저장해 둔 한 번에 읽힌 내레이션을 씁니다 (${model.id}) — 목소리를 새로 만들지 않습니다`);
+      return { audio, alignment, base, cached: true };
+    } catch {
+      // 타임스탬프가 깨졌으면 없는 것으로 본다
+    }
+  }
+  return null;
+}
+
 async function cachedTtsWith(
   script: ShortsScript,
   lang: "ko" | "en",
@@ -420,12 +453,7 @@ async function cachedTtsWith(
    */
   skipCache = false,
 ): Promise<Take> {
-  // v2 지문은 예전과 같은 모양으로 둔다 — 그래야 이미 저장해 둔 v2 녹음을 그대로 받아 쓴다
-  const key = createHash("sha256")
-    .update(JSON.stringify({ spoken, voice: process.env.ELEVENLABS_VOICE_ID, MODEL_ID: model.id, VOICE_SETTINGS: model.settings }))
-    .digest("hex")
-    .slice(0, 16);
-  const base = `shorts/${script.repo}/${script.date}.${lang}.narration.${key}`;
+  const base = takeBase(script, lang, spoken, model);
   const [audio, align] = skipCache
     ? [null, null]
     : await Promise.all([blobGet(`${base}.mp3`), blobGet(`${base}.json`)]);
@@ -574,6 +602,126 @@ export function choppySentences(timing: ShortsTiming): { index: number; share: n
   return out;
 }
 
+/**
+ * 문장 하나의 녹음. 문장마다 따로 읽혀 이어 붙인다 (12/11). 내레이션 전체를 한 번에 읽혀 글자 시각으로
+ * 문장 사이를 자르던 때는, Eleven v4가 준 글자 시각이 실제 소리와 맞지 않아 말 도중이 잘렸다.
+ * 따로 읽히면 문장 사이를 자를 일이 없어 쉼을 정확한 길이로 넣는다. 문장마다 억양이 끊기지 않게
+ * 바로 앞 문장들의 요청 ID를 넘긴다(ElevenLabs request stitching, 최대 3개·두 시간 안).
+ * 읽는 글자 수는 한 번에 읽힐 때와 같아 크레딧도 같다.
+ */
+export type Clip = { audio: Buffer; alignment: Alignment; requestId: string | null; cached: boolean };
+
+async function sentenceClip(
+  script: ShortsScript,
+  lang: "ko" | "en",
+  spoken: string,
+  model: Model,
+  previousRequestIds: string[],
+): Promise<Clip> {
+  const key = createHash("sha256")
+    .update(JSON.stringify({ unit: "sentence", spoken, voice: process.env.ELEVENLABS_VOICE_ID, model: model.id, settings: model.settings }))
+    .digest("hex")
+    .slice(0, 16);
+  const base = `shorts/${script.repo}/${script.date}.${lang}.sentence.${key}`;
+  const [audio, align] = await Promise.all([blobGet(`${base}.mp3`), blobGet(`${base}.json`)]);
+  if (audio && align) {
+    try {
+      return { audio, alignment: JSON.parse(align.toString("utf8")) as Alignment, requestId: null, cached: true };
+    } catch {
+      // 깨졌으면 새로 녹음한다
+    }
+  }
+  const fresh = await tts(spoken, model, previousRequestIds);
+  await Promise.all([blobPut(`${base}.mp3`, fresh.audio), blobPut(`${base}.json`, JSON.stringify(fresh.alignment))]);
+  return { ...fresh, cached: false };
+}
+
+/** 모든 문장을 같은 모델로 읽힌다 — 문장마다 모델이 섞이면 목소리가 달라지므로, 한 문장이라도 실패하면 다음 모델로 처음부터 */
+async function sentenceClips(script: ShortsScript, lang: "ko" | "en", spoken: string[]): Promise<Clip[]> {
+  let lastErr: unknown;
+  const models = modelsFor(lang);
+  for (const [i, model] of models.entries()) {
+    try {
+      const clips: Clip[] = [];
+      const ids: string[] = [];
+      for (const text of spoken) {
+        const clip = await sentenceClip(script, lang, text, model, ids.slice(-3));
+        if (clip.requestId) ids.push(clip.requestId);
+        clips.push(clip);
+      }
+      const made = clips.filter((c) => !c.cached).length;
+      console.log(`[audio] ${lang} 목소리 모델 ${model.id} — 문장 ${clips.length}개 중 새로 읽힌 것 ${made}개`);
+      return clips;
+    } catch (err) {
+      lastErr = err;
+      const next = models[i + 1];
+      if (!next) break;
+      console.warn(`[audio] ${lang} ${model.id}로 목소리를 못 만들었습니다 (${String((err as Error).message).slice(0, 160)}) — ${next.id}로 다시 만듭니다`);
+    }
+  }
+  throw lastErr;
+}
+
+/** 소리 파일의 길이(초) */
+function durationOf(file: string): number {
+  const out = execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file]).toString().trim();
+  return Number(out) || 0;
+}
+
+/**
+ * 문장 녹음들을 쉼과 함께 이어 붙인다. 각 녹음은 마지막 글자 뒤를 잘라 낸 뒤(trimTail과 같은 이유) 무손실로
+ * 풀어 두고, 문장 사이에 holdGaps가 정한 무음을 넣어 한 번만 mp3로 묶는다.
+ */
+export function joinClips(
+  script: ShortsScript,
+  lang: "ko" | "en",
+  sentences: string[],
+  clips: Clip[],
+  mp3: string,
+): ShortsTiming {
+  const tmpDir = fs.mkdtempSync(path.join(path.dirname(mp3), `.${lang}-clips-`));
+  try {
+    const wavs: string[] = [];
+    const parts: TimedSentence[] = [];
+    let offset = 0;
+    clips.forEach((clip, i) => {
+      const src = path.join(tmpDir, `${i}.mp3`);
+      const wav = path.join(tmpDir, `${i}.wav`);
+      fs.writeFileSync(src, clip.audio);
+      const last = lastLetterEnd(clip.alignment);
+      const af = last && last > 0 ? ["-af", `atrim=end=${(last + 0.12).toFixed(3)},afade=t=out:st=${(last + 0.04).toFixed(3)}:d=0.08`] : [];
+      execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", src, ...af, "-ac", "1", "-ar", "44100", wav]);
+      const t = toTiming([sentences[i]], [i], clip.alignment, lang);
+      const len = durationOf(wav);
+      for (const s of t.sentences) {
+        parts.push({
+          ...s,
+          start: s.start + offset,
+          end: Math.min(s.end, len) + offset,
+          words: s.words.map((w) => ({ ...w, start: w.start + offset, end: Math.min(w.end, len) + offset })),
+        });
+      }
+      wavs.push(wav);
+      offset += len;
+    });
+    let timing: ShortsTiming = { lang, duration: offset, sentences: parts };
+    // 문장 사이 쉼과 그림을 읽을 틈 (shorts-types의 holdGaps). 자르는 자리가 문장 녹음의 경계라 말을 자를 일이 없다
+    const gaps = holdGaps(script.lines, timing);
+    const inputs = wavs.flatMap((w) => ["-i", w]);
+    const chain = wavs
+      .map((_, i) => `[${i}:a]${gaps[i] > 0.005 ? `apad=pad_dur=${gaps[i].toFixed(3)}` : "anull"}[s${i}]`)
+      .join(";");
+    const filter = `${chain};${wavs.map((_, i) => `[s${i}]`).join("")}concat=n=${wavs.length}:v=0:a=1[out]`;
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...inputs, "-filter_complex", filter, "-map", "[out]", "-c:a", "libmp3lame", "-q:a", "2", mp3]);
+    timing = shiftTiming(timing, gaps);
+    const added = gaps.filter((g) => g > 0.05);
+    console.log(`${lang} 문장 사이 쉼·그림을 읽을 틈 ${added.reduce((a, b) => a + b, 0).toFixed(1)}초 (${added.length}곳)`);
+    return timing;
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
 async function generateNarration(
   script: ShortsScript,
   lang: "ko" | "en",
@@ -581,23 +729,44 @@ async function generateNarration(
   const sentences = script.lines.map((l) => l[lang]);
   const lineIndexes = script.lines.map((_, i) => i);
   // 발음 교정본으로 녹음하고, 자막(timing.words)은 표시용 원문을 유지한다
-  const spoken = sentences.map((s) => speakable(s, lang)).join(SENTENCE_GAP);
-  const first = await cachedTts(script, lang, spoken);
-  let { audio, alignment } = first;
-  let timing = toTiming(sentences, lineIndexes, alignment, lang);
-  // 낱말 사이가 끊겨 보이는 문장은 기록만 남기고 다시 녹음하지 않는다 (12/11). 이 판정은 글자 시각으로
-  // 재는데, v4 녹음은 글자 시각 자체가 소리와 맞지 않았다 — 실제로 들린 끊김은 그 시각으로 녹음을 자른
-  // 탓이었고(padNarration), 원본 녹음에는 없었다. 다시 녹음해도 같은 판정이 나와 크레딧만 썼다
+  const spokenEach = sentences.map((s) => speakable(s, lang));
+  const mp3 = path.join(process.cwd(), narrationPath(script.repo, script.date, lang));
+  fs.mkdirSync(path.dirname(mp3), { recursive: true });
+
+  // 12/11 전에 한 번에 읽혀 둔 녹음이 있으면 그대로 쓴다(예전 방식: 소리가 멎은 자리를 찾아 자른다)
+  const whole = await savedWholeTake(script, lang, spokenEach.join(SENTENCE_GAP));
+  let timing: ShortsTiming;
+  if (whole) {
+    timing = wholeTakeTiming(script, lang, sentences, lineIndexes, whole, mp3);
+  } else {
+    const clips = await sentenceClips(script, lang, spokenEach);
+    timing = joinClips(script, lang, sentences, clips, mp3);
+  }
+  fs.writeFileSync(
+    path.join(process.cwd(), timingJsonPath(script.repo, script.date, lang)),
+    JSON.stringify(timing, null, 2) + "\n",
+  );
+  console.log(
+    `${lang} 내레이션 ${timing.duration.toFixed(1)}초, 문장 ${timing.sentences.length}개`,
+  );
+}
+
+/** 예전 방식 — 한 번에 읽힌 녹음을 글자 시각 근처의 조용한 자리에서 잘라 쉼을 넣는다 */
+function wholeTakeTiming(
+  script: ShortsScript,
+  lang: "ko" | "en",
+  sentences: string[],
+  lineIndexes: number[],
+  take: Take,
+  mp3: string,
+): ShortsTiming {
+  let timing = toTiming(sentences, lineIndexes, take.alignment, lang);
   const choppy = choppySentences(timing);
   if (choppy.length > 0) {
     console.warn(`[audio] ${lang} 글자 시각으로 보면 낱말 사이가 벌어진 문장 ${choppy.length}개 — 다시 녹음하지 않습니다`);
   }
-
-  const mp3 = path.join(process.cwd(), narrationPath(script.repo, script.date, lang));
-  fs.mkdirSync(path.dirname(mp3), { recursive: true });
-  fs.writeFileSync(mp3, audio);
-  trimTail(mp3, lastLetterEnd(alignment) ?? timing.duration);
-  // 그림이 다 그려지기 전에 다음 문장으로 넘어가는 자리에 틈을 넣는다 (shorts-types의 holdGaps)
+  fs.writeFileSync(mp3, take.audio);
+  trimTail(mp3, lastLetterEnd(take.alignment) ?? timing.duration);
   const want = holdGaps(script.lines, timing);
   if (want.some((g) => g > 0.05)) {
     // 실제로 넣은 무음만큼만 뒤 문장을 민다 — 말이 멎은 곳을 못 찾은 자리는 넣지 않는다
@@ -609,13 +778,7 @@ async function generateNarration(
         (skipped ? ` — 말이 멎은 곳을 못 찾아 넣지 않은 자리 ${skipped}곳` : ""),
     );
   }
-  fs.writeFileSync(
-    path.join(process.cwd(), timingJsonPath(script.repo, script.date, lang)),
-    JSON.stringify(timing, null, 2) + "\n",
-  );
-  console.log(
-    `${lang} 내레이션 ${timing.duration.toFixed(1)}초, 문장 ${timing.sentences.length}개`,
-  );
+  return timing;
 }
 
 export function musicPath(template: string): string {
