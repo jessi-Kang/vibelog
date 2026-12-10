@@ -142,6 +142,9 @@ function emphasizeRepo(text: string): ReactNode {
   );
 }
 
+/** 줄 끝 낱말을 앞 낱말과 붙인다 — 넘친 줄에 "B"·"배포" 같은 짧은 조각만 혼자 떨어지지 않게 */
+const glueTail = (t: string) => t.replace(/ (\S+)$/, "\u00a0$1");
+
 /** 모바일 실행 기록 — 처음 보이는 줄 수와 "더 보기" 한 번에 더 펴는 줄 수 */
 const RUN_FIRST = 6;
 const RUN_STEP = 8;
@@ -221,7 +224,7 @@ export function RunLog({
         tabIndex={0}
         role="region"
         aria-label={lang === "en" ? "Last run log" : "지난 실행 기록"}
-        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain py-2.5 font-mono text-[12.5px] leading-[1.9] text-muted focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain py-2.5 font-mono text-[12px] leading-[1.9] sm:text-[12.5px] text-muted focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
       >
         {lines.map((l, i) => {
           const text = lang === "en" ? (l.textEn ?? l.text) : l.text;
@@ -239,12 +242,12 @@ export function RunLog({
               {/* 줄 번호는 꾸밈 — 화면 읽기 프로그램에는 읽히지 않는다 */}
               <span
                 aria-hidden
-                className="w-9 flex-none select-none pr-3 text-right tabular-nums text-muted/45 sm:w-10"
+                className="w-7 flex-none select-none pr-2 text-right tabular-nums text-muted/45 sm:w-10 sm:pr-3"
               >
                 {i + 1}
               </span>
               {l.kind === "cmd" ? (
-                <span className="min-w-0 pr-4 text-ink">$ {text}</span>
+                <span className="min-w-0 break-words pl-[2ch] pr-4 -indent-[2ch] text-ink">$ {glueTail(text)}</span>
               ) : (
                 // 넘친 줄은 단계 이름 다음 자리에 맞춰 들여 쓴다(내어쓰기). 좁은 화면은
                 // 들여 쓸 폭이 아까워 표시 글자(✓) 다음 자리까지만 들인다
@@ -252,9 +255,13 @@ export function RunLog({
                   {mark}{" "}
                   {step ? (
                     <>
-                      <span className={STEP_COLOR[step] ?? "text-ink-soft/90"}>{step.padEnd(9)}</span>
-                      <span className="text-line-strong">·</span> {emphasizeRepo(body)}
-                      {cost && <span className="text-muted/80">{cost}</span>}
+                      <span className={STEP_COLOR[step] ?? "text-ink-soft/90"}>{step}</span>
+                      {/* 단계 이름 칸 맞춤은 넓은 화면에서만 — 좁은 화면은 그 빈칸만큼 글자 칸이 모자라
+                          줄이 잘게 꺾였다 (12/11) */}
+                      <span className="max-sm:hidden">{" ".repeat(Math.max(0, 8 - step.length))}</span>{" "}
+                      <span className="text-line-strong">·</span>{" "}
+                      {emphasizeRepo(cost ? body : glueTail(body))}
+                      {cost && <span className="text-muted/80">{glueTail(cost)}</span>}
                     </>
                   ) : (
                     emphasizeRepo(body)
