@@ -8,42 +8,40 @@
   "lines": [
     {
       "scene": "hook",
-      "ko": "막힌 댓글은 횟수 제한이 없었습니다",
-      "en": "Blocked comments had no rate limit",
+      "ko": "검사에 걸린 댓글은 끝없이 보낼 수 있었습니다",
+      "en": "Comments that failed the check could be sent endlessly.",
       "keywords": [
-        "없었습니다"
+        "끝없이"
       ],
       "keywordsEn": [
-        "had no"
+        "endlessly"
       ],
       "koLines": [
-        "막힌 댓글은",
-        "횟수 제한이",
-        "없었습니다"
+        "검사에 걸린 댓글은",
+        "끝없이 보낼 수 있었습니다"
       ],
       "enLines": [
-        "Blocked comments",
-        "had no",
-        "rate limit"
+        "Comments that failed the check",
+        "could be sent endlessly."
       ]
     },
     {
       "scene": "fail",
-      "ko": "댓글은 1분에 3개까지만 올릴 수 있습니다",
-      "en": "Comments are limited to 3 per minute.",
+      "ko": "댓글은 한 사람이 1분에 3개까지만 쓸 수 있습니다",
+      "en": "Each person can post only 3 comments a minute.",
       "keywords": [
         "1분에 3개까지만"
       ],
       "keywordsEn": [
-        "3 per minute"
+        "3 comments a minute"
       ],
       "koLines": [
-        "댓글은 1분에 3개까지만",
-        "올릴 수 있습니다"
+        "댓글은 한 사람이",
+        "1분에 3개까지만 쓸 수 있습니다"
       ],
       "enLines": [
-        "Comments are limited",
-        "to 3 per minute."
+        "Each person can post",
+        "only 3 comments a minute."
       ],
       "diagram": {
         "kind": "numberline",
@@ -61,21 +59,21 @@
     },
     {
       "scene": "fail",
-      "ko": "그런데 3개 안에는 게시된 댓글만 들어갔습니다",
-      "en": "But only posted comments counted toward those 3.",
+      "ko": "그런데 검사에 걸려 안 올라간 댓글은 이 3개에 포함되지 않았습니다",
+      "en": "But comments blocked by the check didn't count toward those 3.",
       "keywords": [
-        "게시된 댓글만"
+        "포함되지 않았습니다"
       ],
       "keywordsEn": [
-        "only posted comments"
+        "didn't count"
       ],
       "koLines": [
-        "그런데 3개 안에는",
-        "게시된 댓글만 들어갔습니다"
+        "그런데 검사에 걸려 안 올라간 댓글은",
+        "이 3개에 포함되지 않았습니다"
       ],
       "enLines": [
-        "But only posted comments",
-        "counted toward those 3."
+        "But comments blocked by the check",
+        "didn't count toward those 3."
       ],
       "diagram": {
         "kind": "fork",
@@ -98,21 +96,21 @@
     },
     {
       "scene": "fail",
-      "ko": "막힌 댓글을 보낼 때마다 검사가 실행됐습니다",
-      "en": "Every blocked comment ran the check again.",
+      "ko": "그래서 걸리는 댓글을 계속 보내면, 보낼 때마다 검사를 새로 했습니다",
+      "en": "So if someone kept sending them, every one was checked all over again.",
       "keywords": [
         "보낼 때마다"
       ],
       "keywordsEn": [
-        "Every blocked comment"
+        "every one"
       ],
       "koLines": [
-        "막힌 댓글을 보낼 때마다",
-        "검사가 실행됐습니다"
+        "그래서 걸리는 댓글을 계속 보내면,",
+        "보낼 때마다 검사를 새로 했습니다"
       ],
       "enLines": [
-        "Every blocked comment",
-        "ran the check again."
+        "So if someone kept sending them,",
+        "every one was checked all over again."
       ],
       "diagram": {
         "kind": "pipeline",
@@ -162,21 +160,21 @@
     },
     {
       "scene": "build",
-      "ko": "순서를 바꿔 개수를 검사보다 먼저 봅니다",
-      "en": "I flipped it to count before the check.",
+      "ko": "이제는 3개를 넘었는지부터 보고, 그다음에 검사합니다",
+      "en": "Now it first sees whether you're past 3, and only then checks.",
       "keywords": [
-        "먼저"
+        "넘었는지부터"
       ],
       "keywordsEn": [
-        "before the check"
+        "first"
       ],
       "koLines": [
-        "순서를 바꿔 개수를",
-        "검사보다 먼저 봅니다"
+        "이제는 3개를 넘었는지부터 보고,",
+        "그다음에 검사합니다"
       ],
       "enLines": [
-        "I flipped it to count",
-        "before the check."
+        "Now it first sees whether you're past 3,",
+        "and only then checks."
       ],
       "diagram": {
         "kind": "beforeafter",
@@ -242,21 +240,13 @@
     },
     {
       "scene": "build",
-      "ko": "막힌 댓글도 1분에 3개 안에 들어갑니다",
-      "en": "Blocked comments now count toward 3 per minute.",
+      "ko": "검사에 걸린 댓글도 3개 안에 포함됩니다",
+      "en": "Blocked comments now count toward the 3 too.",
       "keywords": [
-        "막힌 댓글도"
+        "걸린 댓글도"
       ],
       "keywordsEn": [
         "Blocked comments"
-      ],
-      "koLines": [
-        "막힌 댓글도 1분에",
-        "3개 안에 들어갑니다"
-      ],
-      "enLines": [
-        "Blocked comments now count",
-        "toward 3 per minute."
       ],
       "stat": "3개",
       "statEn": "3 comments",
@@ -271,21 +261,13 @@
     },
     {
       "scene": "demo",
-      "ko": "제한을 넘으면 검사는 아예 실행되지 않습니다",
-      "en": "Past the limit, the check doesn't run at all.",
+      "ko": "3개를 넘으면 검사 없이 바로 막습니다",
+      "en": "Past 3, it blocks right away without checking.",
       "keywords": [
-        "아예 실행되지 않습니다"
+        "바로 막습니다"
       ],
       "keywordsEn": [
-        "doesn't run"
-      ],
-      "koLines": [
-        "제한을 넘으면 검사는",
-        "아예 실행되지 않습니다"
-      ],
-      "enLines": [
-        "Past the limit,",
-        "the check doesn't run at all."
+        "right away"
       ],
       "diagram": {
         "kind": "pipeline",
@@ -342,21 +324,22 @@
     },
     {
       "scene": "demo",
-      "ko": "막힌 댓글은 누가 언제 보냈는지만 기록합니다",
-      "en": "For blocked comments, I log only who and when.",
+      "ko": "걸린 댓글은 누가 언제 보냈는지만 남깁니다",
+      "en": "For blocked comments, I keep only who sent them and when.",
       "keywords": [
         "누가 언제"
       ],
       "keywordsEn": [
-        "who and when"
+        "who",
+        "when"
       ],
       "koLines": [
-        "막힌 댓글은 누가 언제",
-        "보냈는지만 기록합니다"
+        "걸린 댓글은",
+        "누가 언제 보냈는지만 남깁니다"
       ],
       "enLines": [
-        "For blocked comments,",
-        "I log only who and when."
+        "For blocked comments, I keep",
+        "only who sent them and when."
       ],
       "art": "a small notebook page listing only names and times, with the message lines left blank",
       "icon": {
@@ -373,20 +356,20 @@
     },
     {
       "scene": "end",
-      "ko": "이제 검사는 1분에 3번까지만 실행됩니다",
-      "en": "Now the check runs at most 3 times a minute.",
+      "ko": "이제 한 사람의 댓글을 검사하는 건 1분에 3번까지입니다",
+      "en": "Now one person's comments get checked at most 3 times a minute.",
       "keywords": [
-        "3번까지만"
+        "3번까지입니다"
       ],
       "keywordsEn": [
         "at most 3 times"
       ],
       "koLines": [
-        "이제 검사는",
-        "1분에 3번까지만 실행됩니다"
+        "이제 한 사람의 댓글을 검사하는 건",
+        "1분에 3번까지입니다"
       ],
       "enLines": [
-        "Now the check runs",
+        "Now one person's comments get checked",
         "at most 3 times a minute."
       ],
       "stat": "3번",
@@ -398,12 +381,12 @@
     "steps": []
   },
   "failCard": {
-    "title": "막힌 댓글이 제한에 안 걸렸다",
-    "titleEn": "Blocked comments skipped the limit",
-    "before": "막힌 댓글은 보낼 때마다 검사를 불렀다",
-    "after": "막힌 댓글도 1분에 3개 안에 들어간다",
-    "beforeEn": "Every blocked comment called the check again",
-    "afterEn": "Blocked comments now count toward 3 per minute"
+    "title": "걸린 댓글은 3개 제한에 안 들어갔다",
+    "titleEn": "Blocked comments skipped the 3-a-minute limit",
+    "before": "걸린 댓글을 보낼 때마다 검사를 새로 했다",
+    "after": "걸린 댓글도 1분에 3개 안에 포함된다",
+    "beforeEn": "Every blocked comment was checked all over again",
+    "afterEn": "Blocked comments now count toward 3 a minute"
   },
   "commits": [
     [
@@ -460,8 +443,8 @@
   "commitCount": 6,
   "handle": "vibelog.space",
   "captions": {
-    "ko": "검사에 막힌 댓글은 1분에 3개 제한에 들어가지 않아 보낼 때마다 바깥 검사를 불렀습니다. 순서를 바꿔 개수를 먼저 보게 했습니다.",
-    "en": "Comments blocked by the safety check didn't count toward the 3-per-minute limit, so each one called the outside check again. I flipped the order so the count comes first."
+    "ko": "검사에 걸려 안 올라간 댓글은 1분에 3개 제한에 포함되지 않아, 보낼 때마다 검사를 새로 했습니다. 이제는 개수를 먼저 보고 그다음에 검사합니다.",
+    "en": "Comments blocked by the safety check didn't count toward the 3-a-minute limit, so each one was checked all over again. Now the count comes first, then the check."
   },
   "hashtags": [
     "#vibelog",
@@ -471,5 +454,14 @@
     "#ratelimit",
     "#devlog",
     "#webdev"
-  ]
+  ],
+  "edited": true,
+  "media": {
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.poster.jpg?v=mxhn133m",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.ko.mp4?v=mxhn15da",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.ko.sm.mp4?v=mxhn1cix",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.en.poster.jpg?v=mxhn2uas",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.en.mp4?v=mxhn2wh5",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.en.sm.mp4?v=mxhn337c"
+  }
 }

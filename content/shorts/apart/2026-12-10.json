@@ -1,6 +1,6 @@
 {
   "template": "fail",
-  "music": "tense",
+  "music": "ship-it",
   "theme": "paper",
   "repo": "apart",
   "date": "2026-12-10",
@@ -8,41 +8,39 @@
   "lines": [
     {
       "scene": "hook",
-      "ko": "확인 한 번에 제보가 계속 통과됐습니다.",
-      "en": "One check let reports through again and again.",
+      "ko": "버그 제보 확인란이 한 번만 막았습니다.",
+      "en": "The bug report check only worked once.",
       "keywords": [
-        "계속"
+        "한 번만"
       ],
       "keywordsEn": [
-        "again and again"
+        "once."
       ],
       "koLines": [
-        "확인 한 번에",
-        "제보가 계속",
-        "통과됐습니다."
+        "버그 제보 확인란이",
+        "한 번만 막았습니다."
       ],
       "enLines": [
-        "One check let",
-        "reports through",
-        "again and again."
+        "The bug report check",
+        "only worked once."
       ]
     },
     {
       "scene": "fail",
-      "ko": "버그 제보 전에 확인란에 답을 적는데요.",
-      "en": "Before a bug report, you answer a check box.",
+      "ko": "제보 전엔 확인란에 답을 적어야 합니다.",
+      "en": "Before reporting, you answer a check box.",
       "keywords": [
-        "확인란에"
+        "답을 적어야"
       ],
       "keywordsEn": [
-        "check box"
+        "check box."
       ],
       "koLines": [
-        "버그 제보 전에",
-        "확인란에 답을 적는데요."
+        "제보 전엔 확인란에",
+        "답을 적어야 합니다."
       ],
       "enLines": [
-        "Before a bug report,",
+        "Before reporting,",
         "you answer a check box."
       ],
       "screen": "/",
@@ -52,40 +50,75 @@
     },
     {
       "scene": "fail",
-      "ko": "통과하면 브라우저에 쿠키로 표시가 남습니다.",
-      "en": "Pass it, and your browser keeps a mark as a cookie.",
+      "ko": "한 번 통과하면 10분간 계속 통했습니다.",
+      "en": "Pass it once, and it worked for 10 minutes.",
       "keywords": [
-        "쿠키로"
+        "10분간",
+        "계속"
       ],
       "keywordsEn": [
-        "as a cookie"
+        "10 minutes."
+      ],
+      "koLines": [
+        "한 번 통과하면",
+        "10분간 계속 통했습니다."
+      ],
+      "enLines": [
+        "Pass it once, and it",
+        "worked for 10 minutes."
+      ],
+      "stat": "10분",
+      "statEn": "10 minutes",
+      "diagram": {
+        "kind": "numberline",
+        "labels": [
+          "통하는 시간",
+          "10분",
+          "한 번"
+        ],
+        "labelsEn": [
+          "Time it works",
+          "10 min",
+          "Once"
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "통과하면 브라우저에 통과 표시가 남습니다.",
+      "en": "Passing leaves a pass mark in your browser.",
+      "keywords": [
+        "통과 표시가"
+      ],
+      "keywordsEn": [
+        "pass mark"
       ],
       "koLines": [
         "통과하면 브라우저에",
-        "쿠키로 표시가 남습니다."
+        "통과 표시가 남습니다."
       ],
       "enLines": [
-        "Pass it, and your browser",
-        "keeps a mark as a cookie."
+        "Passing leaves a pass mark",
+        "in your browser."
       ],
       "diagram": {
         "kind": "pipeline",
         "labels": [
-          "확인란에 답",
-          "통과",
-          "쿠키에 표시"
+          "답을 적고",
+          "확인 통과",
+          "브라우저에 표시"
         ],
         "labelsEn": [
-          "Answer the check",
-          "Pass",
-          "Mark in a cookie"
+          "Answer",
+          "Check passed",
+          "Mark in browser"
         ],
         "icons": [
           {
-            "name": "tabler:forms",
+            "name": "tabler:pencil",
             "paths": [
               {
-                "d": "M12 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3M6 3a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3m7-14h7a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-7M5 7H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h1m12-5h.01M13 12h.01"
+                "d": "M4 20h4L18.5 9.5a2.828 2.828 0 1 0-4-4L4 16zm9.5-13.5l4 4"
               }
             ]
           },
@@ -101,68 +134,10 @@
             ]
           },
           {
-            "name": "tabler:cookie",
+            "name": "tabler:browser",
             "paths": [
               {
-                "d": "M8 13v.01M12 17v.01M12 12v.01M16 14v.01M11 8v.01m2.148-4.534l2.667 1.104a4 4 0 0 0 4.656 6.14l.053.132a3 3 0 0 1 0 2.296Q19.779 14.328 19.5 15q-.283.684-.66 2.216a3 3 0 0 1-1.624 1.623q-1.572.394-2.216.661q-.712.295-1.852 1.024a3 3 0 0 1-2.296 0Q9.649 19.77 9 19.5q-.707-.292-2.216-.66a3 3 0 0 1-1.623-1.624Q4.764 15.639 4.5 15q-.298-.718-1.024-1.852a3 3 0 0 1 0-2.296Q4.195 9.736 4.5 9q.257-.62.66-2.216a3 3 0 0 1 1.624-1.623Q8.331 4.777 9 4.5q.687-.285 1.852-1.024a3 3 0 0 1 2.296 0"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "제보가 끝나면 이 표시를 지우게 했는데요.",
-      "en": "After a report, the site asked to delete that mark.",
-      "keywords": [
-        "지우게"
-      ],
-      "keywordsEn": [
-        "delete"
-      ],
-      "koLines": [
-        "제보가 끝나면",
-        "이 표시를 지우게 했는데요."
-      ],
-      "enLines": [
-        "After a report, the site",
-        "asked to delete that mark."
-      ],
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "제보 끝",
-          "지우라고 요청",
-          "표시 삭제"
-        ],
-        "labelsEn": [
-          "Report sent",
-          "Ask to delete",
-          "Mark deleted"
-        ],
-        "icons": [
-          {
-            "name": "tabler:send",
-            "paths": [
-              {
-                "d": "M10 14L21 3m0 0l-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1z"
-              }
-            ]
-          },
-          {
-            "name": "tabler:message-circle",
-            "paths": [
-              {
-                "d": "m3 20l1.3-3.9C1.976 12.663 2.874 8.228 6.4 5.726c3.526-2.501 8.59-2.296 11.845.48c3.255 2.777 3.695 7.266 1.029 10.501S11.659 20.922 7.7 19z"
-              }
-            ]
-          },
-          {
-            "name": "tabler:trash",
-            "paths": [
-              {
-                "d": "M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"
+                "d": "M4 8h16M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm4-2v4"
               }
             ]
           }
@@ -174,10 +149,10 @@
       "ko": "브라우저 없이 보내면 표시가 안 지워졌습니다.",
       "en": "Sent without a browser, the mark never got deleted.",
       "keywords": [
-        "안 지워졌습니다."
+        "브라우저 없이"
       ],
       "keywordsEn": [
-        "never got deleted"
+        "without a browser,"
       ],
       "koLines": [
         "브라우저 없이 보내면",
@@ -191,114 +166,69 @@
         "kind": "fork",
         "labels": [
           "통과 표시",
-          "지워짐",
-          "계속 남음",
+          "지움",
+          "남음",
           "브라우저",
           "프로그램"
         ],
         "labelsEn": [
           "Pass mark",
           "Deleted",
-          "Stays",
+          "Kept",
           "Browser",
-          "Program"
+          "Script"
         ]
       }
     },
     {
       "scene": "build",
-      "ko": "그래서 통과 표시마다 번호를 붙였습니다.",
-      "en": "So now every pass mark gets its own number.",
+      "ko": "이제 표시마다 번호를 붙여 한 번만 받습니다.",
+      "en": "Now each mark gets a number and works only once.",
       "keywords": [
-        "번호를"
+        "번호를",
+        "한 번만"
       ],
       "keywordsEn": [
-        "own number"
+        "a number",
+        "only once."
       ],
       "koLines": [
-        "그래서 통과 표시마다",
-        "번호를 붙였습니다."
+        "이제 표시마다 번호를 붙여",
+        "한 번만 받습니다."
       ],
       "enLines": [
-        "So now every pass mark",
-        "gets its own number."
+        "Now each mark gets a number",
+        "and works only once."
       ],
-      "art": "a row of paper tickets, each printed with a different serial number",
+      "art": "a paper ticket with a number punched through its corner",
       "icon": {
-        "name": "tabler:hash",
+        "name": "tabler:ticket",
         "paths": [
           {
-            "d": "M5 9h14M5 15h14M11 4L7 20M17 4l-4 16"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "build",
-      "ko": "한 번 쓰인 번호는 서버가 거절합니다.",
-      "en": "The server rejects a number that's already been used.",
-      "keywords": [
-        "거절합니다"
-      ],
-      "keywordsEn": [
-        "rejects"
-      ],
-      "koLines": [
-        "한 번 쓰인 번호는",
-        "서버가 거절합니다."
-      ],
-      "enLines": [
-        "The server rejects a number",
-        "that's already been used."
-      ],
-      "icon": {
-        "name": "tabler:server",
-        "paths": [
-          {
-            "d": "M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm0 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm4-7v.01M7 16v.01"
+            "d": "M15 5v2m0 4v2m0 4v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2"
           }
         ]
       }
     },
     {
       "scene": "demo",
-      "ko": "배포 직후엔 확인을 다시 해야 합니다.",
-      "en": "Right after the deploy, you answer the check once more.",
+      "ko": "같은 제보를 또 보내는 시험을 만들었습니다.",
+      "en": "I built a test that sends the same report again.",
       "keywords": [
-        "다시"
+        "또 보내는"
       ],
       "keywordsEn": [
-        "once more"
+        "same report"
       ],
       "koLines": [
-        "배포 직후엔",
-        "확인을 다시 해야 합니다."
+        "같은 제보를 또 보내는",
+        "시험을 만들었습니다."
       ],
       "enLines": [
-        "Right after the deploy,",
-        "you answer the check once more."
+        "I built a test that sends",
+        "the same report again."
       ],
-      "screen": "/",
-      "shot": "whole"
-    },
-    {
-      "scene": "demo",
-      "ko": "두 번째 제보가 막히는지 시험으로 봅니다.",
-      "en": "A test checks that the second report gets blocked.",
-      "keywords": [
-        "두 번째 제보가"
-      ],
-      "keywordsEn": [
-        "second report"
-      ],
-      "koLines": [
-        "두 번째 제보가 막히는지",
-        "시험으로 봅니다."
-      ],
-      "enLines": [
-        "A test checks that",
-        "the second report gets blocked."
-      ],
+      "art": "a hand dropping the same envelope into a mailbox twice",
       "icon": {
         "name": "tabler:test-pipe",
         "paths": [
@@ -309,22 +239,63 @@
       }
     },
     {
-      "scene": "end",
-      "ko": "확인 한 번에 제보는 한 건만 들어갑니다.",
-      "en": "One check now lets in just one report.",
+      "scene": "demo",
+      "ko": "고치기 전엔 받아 줬고, 이제는 거절합니다.",
+      "en": "The old version took it; now it's rejected.",
       "keywords": [
-        "한 건만"
+        "이제는"
       ],
       "keywordsEn": [
-        "one report"
+        "old version"
       ],
       "koLines": [
-        "확인 한 번에",
-        "제보는 한 건만 들어갑니다."
+        "고치기 전엔 받아 줬고,",
+        "이제는 거절합니다."
       ],
       "enLines": [
-        "One check now lets in",
-        "just one report."
+        "The old version took it;",
+        "now it's rejected."
+      ],
+      "motif": "fanin"
+    },
+    {
+      "scene": "next",
+      "ko": "배포한 뒤 버그 제보가 잘 들어오는지 봅니다.",
+      "en": "After deploying, I'll check bug reports still come in.",
+      "keywords": [
+        "버그 제보가"
+      ],
+      "keywordsEn": [
+        "bug reports"
+      ],
+      "koLines": [
+        "배포한 뒤 버그 제보가",
+        "잘 들어오는지 봅니다."
+      ],
+      "enLines": [
+        "After deploying, I'll check",
+        "bug reports still come in."
+      ],
+      "screen": "/",
+      "shot": "whole"
+    },
+    {
+      "scene": "end",
+      "ko": "이제 확인 한 번은 제보 한 건입니다.",
+      "en": "Now one check means one report.",
+      "keywords": [
+        "확인 한 번은"
+      ],
+      "keywordsEn": [
+        "one check"
+      ],
+      "koLines": [
+        "이제 확인 한 번은",
+        "제보 한 건입니다."
+      ],
+      "enLines": [
+        "Now one check",
+        "means one report."
       ]
     }
   ],
@@ -333,12 +304,12 @@
     "steps": []
   },
   "failCard": {
-    "title": "확인이 계속 통과됐다",
-    "titleEn": "One check kept passing",
-    "before": "한 번 통과하면 10분 동안 제보를 계속 낼 수 있었다",
-    "after": "통과 표시마다 번호를 붙여 한 번만 쓰게 했다",
-    "beforeEn": "Pass once, and you could send reports for 10 minutes",
-    "afterEn": "Each pass mark gets a number and works only once"
+    "title": "확인란이 계속 통과됐다",
+    "titleEn": "The check kept letting reports through",
+    "before": "같은 답으로 10분 동안 계속 제보",
+    "after": "통과 표시는 제보 한 건에만",
+    "beforeEn": "Same answer, reports for 10 minutes",
+    "afterEn": "One pass mark, one report"
   },
   "commits": [
     [
@@ -411,16 +382,24 @@
   "commitCount": 8,
   "handle": "apt-game.app",
   "captions": {
-    "ko": "아파트 이름 퀴즈의 버그 제보 확인을 한 번 통과하면 10분 동안 제보를 계속 낼 수 있었습니다. 통과 표시마다 번호를 붙여 이제 확인 한 번에 제보 한 건만 들어갑니다.",
-    "en": "On my apartment name quiz, passing the bug report check once let you send reports for 10 minutes. Now every pass mark gets a number, so one check means one report."
+    "ko": "버그 제보 확인란을 한 번 통과하면 10분 동안 계속 제보할 수 있었습니다. 통과 표시마다 번호를 붙여 한 번만 쓰이게 고쳤습니다.",
+    "en": "Passing the bug report check once let you send reports for 10 minutes. Now every pass mark gets a number and works only once."
   },
   "hashtags": [
     "#vibelog",
-    "#개발일지",
+    "#데브로그",
     "#버그수정",
-    "#웹개발",
-    "#security",
-    "#cookies",
+    "#보안",
+    "#devlog",
+    "#webdev",
     "#indiedev"
-  ]
+  ],
+  "media": {
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/apart/2026-12-10.poster.jpg?v=mxhnjmt4",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/apart/2026-12-10.ko.mp4?v=mxhnjosr",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/apart/2026-12-10.ko.sm.mp4?v=mxhnjvhm",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/apart/2026-12-10.en.poster.jpg?v=mxhnl8g1",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/apart/2026-12-10.en.mp4?v=mxhnlasv",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/apart/2026-12-10.en.sm.mp4?v=mxhnlhcz"
+  }
 }
