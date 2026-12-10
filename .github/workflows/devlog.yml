@@ -29,6 +29,11 @@ on:
         required: false
         type: boolean
         default: false
+      script_only:
+        description: "regen에서 대본만 새로 쓰고 멈추기 — 목소리(ElevenLabs)를 만들기 전에 실행 요약에서 문장을 본다. 괜찮으면 같은 regen을 이 칸과 new_script 없이 다시 돌리면 그 대본으로 목소리부터 만든다"
+        required: false
+        type: boolean
+        default: false
       rewrite:
         description: "지난 글을 그날 커밋 전부로 다시 쓰고 쇼츠도 대본부터 다시 만들기 — 예: vibelog/2026-10-11. 창은 바로 앞 글의 마지막 커밋 뒤부터 이 글의 마지막 커밋까지. 글(Opus)·삽화·대본·목소리 비용이 든다"
         required: false
@@ -137,7 +142,9 @@ jobs:
             # 여러 편이면 한 실행 안에서 차례로 — 따로 띄우면 같은 concurrency 그룹에서 기다리던 실행이
             # 뒤에 띄운 실행에 밀려 취소된다. 한 편이 실패해도 나머지는 만들고 커밋한 뒤, 맨 끝 단계에서 실패로 표시한다
             for t in $(echo "$REGEN" | tr ',' ' '); do
-              if [ "$NEW_SCRIPT" = "true" ]; then
+              if [ "$SCRIPT_ONLY" = "true" ]; then
+                npx tsx scripts/shorts.ts "$t" --script-only || echo "REGEN_FAILED=$REGEN_FAILED $t" >> "$GITHUB_ENV"
+              elif [ "$NEW_SCRIPT" = "true" ]; then
                 npx tsx scripts/shorts.ts "$t" --new-script || echo "REGEN_FAILED=$REGEN_FAILED $t" >> "$GITHUB_ENV"
               else
                 npx tsx scripts/shorts.ts "$t" || echo "REGEN_FAILED=$REGEN_FAILED $t" >> "$GITHUB_ENV"
@@ -149,6 +156,7 @@ jobs:
         env:
           REGEN: ${{ inputs.regen }}
           NEW_SCRIPT: ${{ inputs.new_script }}
+          SCRIPT_ONLY: ${{ inputs.script_only }}
           POSTER: ${{ inputs.poster }}
           SMALL: ${{ inputs.small }}
           FIGURES: ${{ inputs.figures }}
