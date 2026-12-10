@@ -378,12 +378,21 @@ function toTiming(
  * 모델·설정을 묶은 지문을 Blob 경로에 넣어 두므로, 하나라도 바뀌면 경로가 달라져
  * 저절로 새로 녹음한다. 타이밍은 저장한 문자 타임스탬프에서 매번 다시 계산한다.
  */
+type Take = {
+  audio: Buffer;
+  alignment: Alignment;
+  /** Blob 저장 위치(확장자 뺀 것) */
+  base: string;
+  /** 저장해 둔 녹음을 받았는가 */
+  cached: boolean;
+};
+
 async function cachedTts(
   script: ShortsScript,
   lang: "ko" | "en",
   spoken: string,
   fresh = false,
-): Promise<{ audio: Buffer; alignment: Alignment }> {
+): Promise<Take> {
   let lastErr: unknown;
   const models = modelsFor(lang);
   for (const [i, model] of models.entries()) {
@@ -405,9 +414,12 @@ async function cachedTtsWith(
   lang: "ko" | "en",
   spoken: string,
   model: Model,
-  /** 저장해 둔 녹음을 건너뛰고 새로 녹음한다 — 저장본이 끊겨 들릴 때 */
+  /**
+   * 저장해 둔 녹음을 건너뛰고 새로 녹음한다 — 저장본이 끊겨 들릴 때. 새 녹음은 저장하지 않는다:
+   * 저장본보다 나은지 부른 쪽이 비교한 뒤 saveTake로 저장한다
+   */
   skipCache = false,
-): Promise<{ audio: Buffer; alignment: Alignment }> {
+): Promise<Take> {
   // v2 지문은 예전과 같은 모양으로 둔다 — 그래야 이미 저장해 둔 v2 녹음을 그대로 받아 쓴다
   const key = createHash("sha256")
     .update(JSON.stringify({ spoken, voice: process.env.ELEVENLABS_VOICE_ID, MODEL_ID: model.id, VOICE_SETTINGS: model.settings }))
@@ -421,19 +433,31 @@ async function cachedTtsWith(
     try {
       const alignment = JSON.parse(align.toString("utf8")) as Alignment;
       console.log(`[audio] ${lang} 저장해 둔 내레이션을 씁니다 (${model.id}) — 목소리를 새로 만들지 않습니다`);
-      return { audio, alignment };
+      return { audio, alignment, base, cached: true };
     } catch {
       // 타임스탬프가 깨졌으면 새로 녹음한다
     }
   }
   const fresh = await tts(spoken, model);
   console.log(`[audio] ${lang} 목소리 모델 ${model.id}`);
-  await Promise.all([
-    blobPut(`${base}.mp3`, fresh.audio),
-    blobPut(`${base}.json`, JSON.stringify(fresh.alignment)),
-  ]);
-  return fresh;
+  const take: Take = { ...fresh, base, cached: false };
+  if (!skipCache) await saveTake(take);
+  return take;
 }
+
+async function saveTake(take: Take): Promise<void> {
+  await Promise.all([
+    blobPut(`${take.base}.mp3`, take.audio),
+    blobPut(`${take.base}.json`, JSON.stringify(take.alignment)),
+  ]);
+}
+
+/**
+ * 이 녹음은 끊김 검사로 이미 한 번 새로 녹음해 본 것이다 — 표시. 표시가 있으면 다시 만들기에서 또 새로
+ * 녹음하지 않는다. 끊겨 보이는 녹음은 저장본을 받아도 또 걸려서, 대본을 그대로 쓰는 다시 만들기도
+ * 실행마다 목소리를 새로 샀다 (12/10). 끊김 지표 자체가 0.08초짜리 낱말처럼 믿기 어려운 값을 낸다.
+ */
+const retakenMark = (base: string) => `${base}.retaken`;
 
 /**
  * 내레이션 mp3의 문장 사이에 무음을 넣는다. 자르는 자리는 앞 문장 끝과 다음 문장 시작의 가운데 —
@@ -510,21 +534,28 @@ async function generateNarration(
   const lineIndexes = script.lines.map((_, i) => i);
   // 발음 교정본으로 녹음하고, 자막(timing.words)은 표시용 원문을 유지한다
   const spoken = sentences.map((s) => speakable(s, lang)).join(SENTENCE_GAP);
-  let { audio, alignment } = await cachedTts(script, lang, spoken);
+  const first = await cachedTts(script, lang, spoken);
+  let { audio, alignment } = first;
   let timing = toTiming(sentences, lineIndexes, alignment, lang);
-  // 낱말 사이가 뚝뚝 끊긴 녹음이면 한 번 새로 녹음한다 (choppySentences)
+  // 낱말 사이가 뚝뚝 끊긴 녹음이면 한 번 새로 녹음한다 (choppySentences) — 한 녹음에 한 번만
   const choppy = choppySentences(timing);
-  if (choppy.length > 0) {
+  const tried = choppy.length > 0 && first.cached && (await blobGet(retakenMark(first.base))) !== null;
+  if (choppy.length > 0 && tried) {
+    console.warn(`[audio] ${lang} 끊겨 보이는 문장 ${choppy.length}개 — 이 녹음은 이미 한 번 새로 녹음해 봤으므로 그대로 씁니다`);
+  } else if (choppy.length > 0) {
     console.warn(`[audio] ${lang} 낱말 사이가 끊겨 들리는 문장 ${choppy.length}개 (말하는 몫 ${choppy.map((c) => `${Math.round(c.share * 100)}%`).join(", ")}) — 한 번 새로 녹음합니다`);
     const retake = await cachedTts(script, lang, spoken, true);
     const retakeTiming = toTiming(sentences, lineIndexes, retake.alignment, lang);
     const still = choppySentences(retakeTiming);
-    // 새 녹음이 더 나으면 그것을 쓴다. 저장본은 새 녹음으로 바뀌었으므로 다음 실행도 그것을 받는다
-    if (still.length <= choppy.length) {
+    // 새 녹음이 나을 때만 그것을 쓰고 저장본을 바꾼다. 더 나쁜 새 녹음이 저장본을 덮어쓰면
+    // 다음 실행은 그 나쁜 녹음을 받는다
+    if (still.length < choppy.length) {
       ({ audio, alignment } = retake);
       timing = retakeTiming;
+      await saveTake(retake);
     }
-    if (still.length > 0) console.warn(`[audio] ${lang} 새로 녹음해도 끊겨 들리는 문장 ${still.length}개 — 그대로 씁니다`);
+    await blobPut(retakenMark(retake.base), "1");
+    if (still.length > 0) console.warn(`[audio] ${lang} 새로 녹음해도 끊겨 보이는 문장 ${Math.min(still.length, choppy.length)}개 — 그대로 씁니다`);
   }
 
   const mp3 = path.join(process.cwd(), narrationPath(script.repo, script.date, lang));
