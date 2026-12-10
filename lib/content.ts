@@ -325,6 +325,95 @@ function readVideos(dir: string, mdFile: string): PostVideo[] {
   }
 }
 
+/**
+ * 한 레포의 글 파일을 읽어 고친다. 배포된 서버(production)에서는 content/가 바뀌지 않으므로
+ * 한 번 읽은 것을 다시 쓴다 — 글 목록이 필요한 곳(댓글 API 요청마다, 빌드 중 페이지마다)이
+ * 부를 때마다 모든 글을 디스크에서 다시 읽고 파싱했다. 밤 파이프라인(tsx, NODE_ENV 없음)과
+ * 개발 서버는 실행 중에 글을 쓰므로 캐시하지 않는다.
+ */
+const repoCache = new Map<string, DevlogEntry[]>();
+const cacheContent = process.env.NODE_ENV === "production";
+
+function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
+  const key = path.join(devlogDir, r);
+  const hit = cacheContent ? repoCache.get(key) : undefined;
+  if (hit) return hit;
+  const entries: DevlogEntry[] = [];
+  const dir = path.join(devlogDir, r);
+  if (!fs.existsSync(dir)) return [];
+  const files = fs
+    .readdirSync(dir)
+    .filter((f) => /\.mdx?$/.test(f))
+    .sort(); // 오래된 순 — day 번호 계산용
+  let dayNo = 0;
+  files.forEach((f) => {
+    const raw = fs.readFileSync(path.join(dir, f), "utf8");
+    const { data, content } = matter(raw);
+    const intro = data.intro === true;
+    if (!intro) dayNo++;
+    const date = String(data.date ?? f.replace(/\.mdx?$/, ""));
+    const [ko, en] = content.split(/<!--\s*en\s*-->/);
+    // 같은 용어의 설명 표시([[용어|설명]])는 글에서 처음 한 번만 — 언어마다 따로 센다
+    const body = firstTermsOnly(ko.trim());
+    const bodyEn = en ? firstTermsOnly(en.trim()) : undefined;
+    const sections = parseSections(body);
+    const sectionsEn = bodyEn ? parseSections(bodyEn) : {};
+    const parseShas = (v: unknown): [string, string][] | undefined =>
+      Array.isArray(v)
+        ? (v
+            .filter((s: unknown) => Array.isArray(s) && s.length >= 2)
+            .map((s: unknown[]) => [String(s[0]), String(s[1])]) as [
+            string,
+            string,
+          ][])
+        : undefined;
+    const shas = parseShas(data.shas);
+    const shasEn = parseShas(data.shasEn);
+    // 삽화는 사이드카 JSON이다 — SVG를 frontmatter에 넣으면 글이 안 읽힌다.
+    // 파이프라인이 검증을 통과한 것만 쓴다 (scripts/figure-types.ts).
+    const figures = readFigures(dir, f);
+    const videos = readVideos(dir, f);
+    entries.push({
+      repo: r,
+      date,
+      title: termsOnly(String(data.title ?? date)),
+      ...(data.titleEn ? { titleEn: termsOnly(String(data.titleEn)) } : {}),
+      manual: data.manual === true,
+      body,
+      ...(bodyEn ? { bodyEn } : {}),
+      sections,
+      sectionsEn,
+      // 목록의 "삽질" 배지 — 그날 이야기의 중심이 삽질이었나 (글 모델이 정한
+      // frontmatter failStory). 전에는 삽질 섹션이 있으면 붙였는데, 형식상 늘
+      // 채워져 27편 전부에 붙었다. 값이 없는 글은 안 붙인다.
+      hasFail: data.failStory === true,
+      // 요약은 목록·RSS·링크 미리보기 카드에 쓰여 말풍선을 못 띄운다 — 괄호 표기로
+      // 글 모델이 따로 쓴 요약(frontmatter summary)이 먼저다 — 제목이 말하지 않은 것을
+      // 말하라고 시킨 한 문장이다. 없는 글은 "뭘 했나"에서 제목과 다른 첫 문장을 쓴다
+      summary:
+        typeof data.summary === "string" && data.summary
+          ? plainTerms(data.summary)
+          : firstSentence(sections.did && plainTerms(sections.did), String(data.title ?? "")),
+      ...(typeof data.summaryEn === "string" && data.summaryEn
+        ? { summaryEn: plainTerms(data.summaryEn) }
+        : sectionsEn.did
+          ? { summaryEn: firstSentence(plainTerms(sectionsEn.did), data.titleEn ? String(data.titleEn) : undefined) }
+          : {}),
+      ...(typeof data.commits === "number" ? { commits: data.commits } : {}),
+      ...(typeof data.prs === "number" ? { prs: data.prs } : {}),
+      ...(shas ? { shas } : {}),
+      ...(shasEn ? { shasEn } : {}),
+      ...(figures?.length ? { figures } : {}),
+      ...(videos.length ? { videos } : {}),
+      ...(typeof data.continues === "string" ? { continues: data.continues } : {}),
+      day: intro ? 0 : dayNo,
+      ...(intro ? { intro: true } : {}),
+    });
+  });
+  if (cacheContent) repoCache.set(key, entries);
+  return entries;
+}
+
 export function getDevlogs(repo?: string, opts: ContentOpts = {}): DevlogEntry[] {
   const devlogDir = path.join(CONTENT_DIR, "devlog");
   if (!fs.existsSync(devlogDir)) return [];
@@ -338,80 +427,8 @@ export function getDevlogs(repo?: string, opts: ContentOpts = {}): DevlogEntry[]
           .map((d) => d.name)
   ).filter((r) => visible(r, opts.all));
 
-  const entries: DevlogEntry[] = [];
-  for (const r of repos) {
-    const dir = path.join(devlogDir, r);
-    if (!fs.existsSync(dir)) continue;
-    const files = fs
-      .readdirSync(dir)
-      .filter((f) => /\.mdx?$/.test(f))
-      .sort(); // 오래된 순 — day 번호 계산용
-    let dayNo = 0;
-    files.forEach((f) => {
-      const raw = fs.readFileSync(path.join(dir, f), "utf8");
-      const { data, content } = matter(raw);
-      const intro = data.intro === true;
-      if (!intro) dayNo++;
-      const date = String(data.date ?? f.replace(/\.mdx?$/, ""));
-      const [ko, en] = content.split(/<!--\s*en\s*-->/);
-      // 같은 용어의 설명 표시([[용어|설명]])는 글에서 처음 한 번만 — 언어마다 따로 센다
-      const body = firstTermsOnly(ko.trim());
-      const bodyEn = en ? firstTermsOnly(en.trim()) : undefined;
-      const sections = parseSections(body);
-      const sectionsEn = bodyEn ? parseSections(bodyEn) : {};
-      const parseShas = (v: unknown): [string, string][] | undefined =>
-        Array.isArray(v)
-          ? (v
-              .filter((s: unknown) => Array.isArray(s) && s.length >= 2)
-              .map((s: unknown[]) => [String(s[0]), String(s[1])]) as [
-              string,
-              string,
-            ][])
-          : undefined;
-      const shas = parseShas(data.shas);
-      const shasEn = parseShas(data.shasEn);
-      // 삽화는 사이드카 JSON이다 — SVG를 frontmatter에 넣으면 글이 안 읽힌다.
-      // 파이프라인이 검증을 통과한 것만 쓴다 (scripts/figure-types.ts).
-      const figures = readFigures(dir, f);
-      const videos = readVideos(dir, f);
-      entries.push({
-        repo: r,
-        date,
-        title: termsOnly(String(data.title ?? date)),
-        ...(data.titleEn ? { titleEn: termsOnly(String(data.titleEn)) } : {}),
-        manual: data.manual === true,
-        body,
-        ...(bodyEn ? { bodyEn } : {}),
-        sections,
-        sectionsEn,
-        // 목록의 "삽질" 배지 — 그날 이야기의 중심이 삽질이었나 (글 모델이 정한
-        // frontmatter failStory). 전에는 삽질 섹션이 있으면 붙였는데, 형식상 늘
-        // 채워져 27편 전부에 붙었다. 값이 없는 글은 안 붙인다.
-        hasFail: data.failStory === true,
-        // 요약은 목록·RSS·링크 미리보기 카드에 쓰여 말풍선을 못 띄운다 — 괄호 표기로
-        // 글 모델이 따로 쓴 요약(frontmatter summary)이 먼저다 — 제목이 말하지 않은 것을
-        // 말하라고 시킨 한 문장이다. 없는 글은 "뭘 했나"에서 제목과 다른 첫 문장을 쓴다
-        summary:
-          typeof data.summary === "string" && data.summary
-            ? plainTerms(data.summary)
-            : firstSentence(sections.did && plainTerms(sections.did), String(data.title ?? "")),
-        ...(typeof data.summaryEn === "string" && data.summaryEn
-          ? { summaryEn: plainTerms(data.summaryEn) }
-          : sectionsEn.did
-            ? { summaryEn: firstSentence(plainTerms(sectionsEn.did), data.titleEn ? String(data.titleEn) : undefined) }
-            : {}),
-        ...(typeof data.commits === "number" ? { commits: data.commits } : {}),
-        ...(typeof data.prs === "number" ? { prs: data.prs } : {}),
-        ...(shas ? { shas } : {}),
-        ...(shasEn ? { shasEn } : {}),
-        ...(figures?.length ? { figures } : {}),
-        ...(videos.length ? { videos } : {}),
-        ...(typeof data.continues === "string" ? { continues: data.continues } : {}),
-        day: intro ? 0 : dayNo,
-        ...(intro ? { intro: true } : {}),
-      });
-    });
-  }
+  // 얕은 복사 — 아래에서 continues·short를 글마다 고쳐 쓰므로 캐시한 것을 건드리지 않게
+  const entries: DevlogEntry[] = repos.flatMap((r) => repoDevlogs(devlogDir, r).map((e) => ({ ...e })));
   const sorted = entries.sort(
     (a, b) => b.date.localeCompare(a.date) || a.repo.localeCompare(b.repo),
   );
