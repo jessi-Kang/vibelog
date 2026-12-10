@@ -11,6 +11,7 @@ import { askReader, mergeUnclear, styleUnclear, type Readability, type Unclear }
 import { plainTerms } from "../lib/term-marker";
 import { CORE_TERMS_REVIEW, CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
 import { plainReviewItems, plainWriteRules } from "./plain-meaning";
+import { recentDevlogShapes, REPEAT_TAG, repeatReviewBlock, repeatWriteBlock } from "./recent-shapes";
 
 export type { Readability, Unclear };
 import type { RepoActivity } from "./collect";
@@ -176,6 +177,13 @@ export type DevlogMaterial = Pick<
 /** 독자가 이미 본 이야기 — 같은 레포의 지난 글 제목과 "다음 할 것" (최근 것부터) */
 export interface PostContext {
   recent: { date: string; title: string; next?: string }[];
+  /** 모든 프로젝트의 최근 글이 어떻게 시작하고 끝났는지 — 같은 틀을 되풀이하지 않게 (scripts/recent-shapes.ts) */
+  shapes?: string[];
+}
+
+/** 글을 쓸 때 넘기는 재료 — 같은 레포의 지난 글 + 모든 프로젝트의 최근 글 첫·끝 문장 */
+export function postContext(recent: PostContext["recent"], date: string): PostContext {
+  return { recent, shapes: recentDevlogShapes(date) };
 }
 
 function buildUserPrompt(
@@ -200,6 +208,7 @@ function buildUserPrompt(
       ...ctx.recent.map((r) => `- ${r.date} ${r.title}${r.next ? `\n  다음 할 것: ${r.next}` : ""}`),
     );
   }
+  if (ctx?.shapes?.length) parts.push(repeatWriteBlock(ctx.shapes, "글"));
   if (a.devlogFiles.length > 0) {
     parts.push(
       "## 세션 요약 (devlog/*.md — 가장 신뢰할 만한 재료)",
@@ -283,9 +292,10 @@ function textOf(content: Anthropic.ContentBlock[]): string {
 }
 
 /** 처음 읽는 독자 역할로 한국어 원고를 읽고, 막히는 문장을 돌려준다 */
-export function reviewReadability(d: GeneratedDevlog): Promise<Unclear[]> {
-  // 독자에게는 화면에서 말풍선이 뜨는 자리를 괄호로 풀어 보여 준다 — 설명이 붙은 용어를 막힌 말로 고르지 않게
-  return askReader(REVIEW_SYSTEM, `# ${d.title}\n\n${plainTerms(d.ko)}`, "review");
+export function reviewReadability(d: GeneratedDevlog, shapes: string[] = []): Promise<Unclear[]> {
+  // 독자에게는 화면에서 말풍선이 뜨는 자리를 괄호로 풀어 보여 준다 — 설명이 붙은 용어를 막힌 말로 고르지 않게.
+  // 최근 글의 첫·끝 문장을 같이 주어 같은 틀을 되풀이한 문장도 고르게 한다 (12/11)
+  return askReader(REVIEW_SYSTEM, `# ${d.title}\n\n${plainTerms(d.ko)}${repeatReviewBlock(shapes, "글")}`, "review");
 }
 
 const GROUND_SYSTEM = `당신은 공개 블로그 글의 검수자입니다. 아래에 [재료]와 [글]이 있습니다.
@@ -344,6 +354,7 @@ function rewriteAsk(unclear: Unclear[]): string {
     "- 이야기에 꼭 필요하지 않은 내부 설명(기준값, 프로그램이 안에서 판단하는 방식)이면 고치지 말고 뺍니다.",
     "- 기술 용어(커밋, 레포, 배포, 도구 이름 등)는 다른 말로 바꾸거나 빼지 않습니다. 설명이 필요하면 처음 나올 때 표시로 붙입니다: \"[[커밋|작업을 한 덩어리씩 저장하는 지점]]\".",
     `- \`${GROUND_TAG}\`가 붙은 문장은 커밋 메시지보다 구체적으로 밝힌 것입니다. 커밋 메시지가 쓴 일반적인 이름으로 되돌리거나 그 내용을 빼고, 제목·요약·영어(en)에서도 같은 것을 지웁니다.`,
+    `- \`${REPEAT_TAG}\`가 붙은 문장은 독자가 최근 다른 글에서 이미 본 첫마디·끝맺음·이야기 순서입니다. 낱말만 바꾸지 말고, 그날 일어난 일 자체에서 시작하거나 달라진 것을 그대로 말하는 다른 문장 모양으로 고칩니다.`,
     "- 재료에 없는 사실을 새로 넣지 않습니다. 첫 문장 길이와 섹션 구조 규칙은 그대로입니다.",
     "- 영어(en)도 같이 맞춥니다.",
     "같은 JSON 형식 하나만 출력합니다.",
@@ -385,7 +396,7 @@ export async function generateDevlog(
   // 두 가지를 합친다: 처음 읽는 사람 역할의 모델이 막힌 문장과, 목록에 있는
   // 어색한 표현이 든 문장(모델 없이 찾는다). 검사 모델이 실패해도 목록 검사는 남는다.
   let reviewError: string | undefined;
-  const reviewed = await reviewReadability(draft).catch((err: Error) => {
+  const reviewed = await reviewReadability(draft, ctx?.shapes).catch((err: Error) => {
     reviewError = err.message;
     return [] as Unclear[];
   });
@@ -434,7 +445,7 @@ export async function generateDevlog(
       },
     };
   }
-  const left = await reviewReadability(fixed).catch(() => null);
+  const left = await reviewReadability(fixed, ctx?.shapes).catch(() => null);
   const leftStyle = styleUnclear(`${fixed.title}\n${plainTerms(fixed.ko)}`);
   const groundLeft = grounded?.length ? await reviewGrounding(activity, fixed).catch(() => null) : grounded ? [] : null;
   return {
