@@ -51,10 +51,10 @@ export function dropouts(db: number[]): { at: number; ms: number }[] {
 }
 
 /** 소리가 갑자기 뚝 끊기는 곳 — 10ms 사이에 30dB 넘게 떨어진 곳 (페이드 없이 잘림) */
-export function cliffs(db: number[]): number {
-  let n = 0;
-  for (let i = 1; i < db.length; i++) if (db[i - 1] > -25 && db[i - 1] - db[i] > 30) n++;
-  return n;
+export function cliffs(db: number[]): number[] {
+  const at: number[] = [];
+  for (let i = 1; i < db.length; i++) if (db[i - 1] > -25 && db[i - 1] - db[i] > 30) at.push(i / 100);
+  return at;
 }
 
 function report(label: string, file: string): void {
@@ -63,7 +63,7 @@ function report(label: string, file: string): void {
   const d = dropouts(db);
   const c = cliffs(db);
   console.log(
-    `${label.padEnd(46)} ${sec.toFixed(1).padStart(5)}초 · 깊은 무음 끼어듦 ${String(d.length).padStart(3)}곳 (분당 ${((d.length / sec) * 60).toFixed(0).padStart(3)}) · 뚝 잘림 ${String(c).padStart(3)}곳` +
+    `${label.padEnd(46)} ${sec.toFixed(1).padStart(5)}초 · 깊은 무음 끼어듦 ${String(d.length).padStart(3)}곳 (분당 ${((d.length / sec) * 60).toFixed(0).padStart(3)}) · 뚝 잘림 ${String(c.length).padStart(3)}곳${c.length ? ` (${c.map((x) => `${x.toFixed(2)}s`).join(" ")})` : ""}` +
       (d.length ? ` · 예: ${d.slice(0, 6).map((x) => `${x.at.toFixed(2)}s/${x.ms}ms`).join(" ")}` : ""),
   );
 }
