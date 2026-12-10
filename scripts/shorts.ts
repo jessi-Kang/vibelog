@@ -156,9 +156,15 @@ export async function runShorts(
   let script: ShortsScript;
   if (newScript) {
     console.log(`[shorts] ${repo}/${date} 대본 생성`);
+    // 대본 생성은 발행된 쇼츠 JSON을 덮어쓴다. 대본만 쓰는 실행은 영상(media)이 없는 그 파일이
+    // 그대로 커밋돼, 사이트 쇼츠 목록이 영상 없는 검은 카드로 바뀌었다 (12/10) — 원래 파일을 되돌린다
+    const published = path.join(process.cwd(), shortsJsonPath(repo, date));
+    const before = scriptOnly && fs.existsSync(published) ? fs.readFileSync(published, "utf8") : null;
     script = await generateScript(repo, date);
     await blobPut(draftPath(repo, date), JSON.stringify(script));
     if (scriptOnly) {
+      if (before !== null) fs.writeFileSync(published, before);
+      else fs.rmSync(published, { force: true });
       writeScriptSummary(repo, date, script);
       return;
     }
