@@ -2,10 +2,12 @@
  * shorts.ts — 데브로그 한 편에 대한 쇼츠 전체 단계 오케스트레이터.
  * script → audio(ko/en) → record → render(ko/en) → upload → JSON에 URL 기록.
  *
- * 사용: npx tsx scripts/shorts.ts <repo>[/<date>] [--new-script]
+ * 사용: npx tsx scripts/shorts.ts <repo>[/<date>] [--new-script | --script-only]
  *   기본은 저장된 대본을 그대로 쓰고 목소리부터 다시 만든다 — 목소리도 같은 문장이면
  *   저장분을 받아 쓰므로, 디자인·자막을 고친 다시 만들기는 모델·TTS 비용이 들지 않는다.
  *   --new-script면 대본부터 새로 쓴다 (밤 실행은 늘 이쪽).
+ *   --script-only면 대본만 새로 쓰고 멈춘다 — 실행 요약에서 문장을 보고, 괜찮으면 같은 글을
+ *   new_script 없이 다시 만들면 그 초안으로 목소리부터 만든다.
  * 필요 환경변수: ANTHROPIC_API_KEY, ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID
  * 선택: BLOB_READ_WRITE_TOKEN (없으면 업로드 생략, mp4는 로컬에만 남음)
  */
@@ -15,7 +17,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { generateArt } from "./art";
-import { generateScript, getProjectMeta } from "./script";
+import { generateScript, getProjectMeta, takeListenCheck } from "./script";
 import { generateAudio } from "./audio";
 import { blobDel, blobGet, blobPut } from "./blob-cache";
 import { record } from "./record";
@@ -121,16 +123,45 @@ async function restoreRecording(script: ShortsScript, repo: string, date: string
   }
 }
 
+/**
+ * 대본만 쓰고 멈춘다 — 목소리를 사기 전에 사람이 문장을 본다 (12/10). 다시 만들기에서 대본부터 새로
+ * 쓰면 대본과 목소리·녹화·렌더가 한 실행에 묶여, 문장이 어색해도 목소리가 이미 만들어져 있었다.
+ * 초안은 Blob에 두고(다음 다시 만들기가 그대로 이어 쓴다, loadScript) 문장만 실행 요약에 적는다.
+ * 대본은 generateScript 안의 안전 검사를 지난 것이라 공개 로그에 적어도 된다 — 듣기 검사가 고른
+ * 막힌 문장은 적지 않고 개수만 적는다 (CLAUDE.md "Actions 로그도 공개다").
+ */
+function writeScriptSummary(repo: string, date: string, script: ShortsScript): void {
+  const listen = takeListenCheck(repo, date);
+  const left = listen ? (listen.after ?? listen.before) : null;
+  const rows = script.lines.map((l, i) => `| ${i + 1} | ${l.scene} | ${l.ko.replace(/\|/g, "\\|")} | ${l.en.replace(/\|/g, "\\|")} |`);
+  const md = [
+    `### ${repo}/${date} 대본 초안 (${script.template})`,
+    "",
+    `듣기 검사: ${left === null ? "결과 없음" : `남은 막힌 문장 ${left}개`} · 목소리는 아직 만들지 않았습니다`,
+    "",
+    "| # | 장면 | ko | en |",
+    "|---|---|---|---|",
+    ...rows,
+    "",
+  ].join("\n");
+  console.log(md);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");
+}
+
 export async function runShorts(
   repo: string,
   date: string,
-  { newScript = true }: { newScript?: boolean } = {},
+  { newScript = true, scriptOnly = false }: { newScript?: boolean; scriptOnly?: boolean } = {},
 ): Promise<void> {
   let script: ShortsScript;
   if (newScript) {
     console.log(`[shorts] ${repo}/${date} 대본 생성`);
     script = await generateScript(repo, date);
     await blobPut(draftPath(repo, date), JSON.stringify(script));
+    if (scriptOnly) {
+      writeScriptSummary(repo, date, script);
+      return;
+    }
   } else {
     script = await loadScript(repo, date);
   }
@@ -258,7 +289,9 @@ if (process.argv[1]?.endsWith("shorts.ts")) {
   // 영상을 통째로 다시 만드는 재생성 진입점을 CLI에 둔다.
   // 사용: npx tsx scripts/shorts.ts <repo>[/<date>]  (날짜 생략 = 최신 글)
   const argv = process.argv.slice(2);
-  const newScript = argv.includes("--new-script");
+  // --script-only는 대본부터 새로 쓰는 경우에만 뜻이 있다 — 대본만 쓰고 목소리 앞에서 멈춘다
+  const scriptOnly = argv.includes("--script-only");
+  const newScript = argv.includes("--new-script") || scriptOnly;
   const args = argv.filter((a) => !a.startsWith("--")).join("/").split("/").filter(Boolean);
   const repo = args[0];
   let date = args[1];
@@ -286,8 +319,8 @@ if (process.argv[1]?.endsWith("shorts.ts")) {
     console.error(`글이 없습니다: content/devlog/${repo}/${date}.md`);
     process.exit(1);
   }
-  runShorts(repo, date, { newScript })
-    .then(() => writeRegenRunLog(repo, date, newScript))
+  runShorts(repo, date, { newScript, scriptOnly })
+    .then(() => (scriptOnly ? undefined : writeRegenRunLog(repo, date, newScript)))
     .catch((err) => {
       console.error(hideHosts(err));
       process.exit(1);
