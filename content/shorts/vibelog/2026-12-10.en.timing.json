@@ -1,479 +1,532 @@
 {
   "lang": "en",
-  "duration": 29.972000000000005,
+  "duration": 36.44999999999999,
   "sentences": [
     {
       "index": 0,
       "start": 0,
-      "end": 2.287,
+      "end": 2.96,
       "words": [
         {
           "text": "Comments",
           "start": 0,
-          "end": 0.406
+          "end": 0.4
         },
         {
-          "text": "blocked",
-          "start": 0.453,
-          "end": 0.731
+          "text": "that",
+          "start": 0.48,
+          "end": 0.56
         },
         {
-          "text": "by",
-          "start": 0.766,
-          "end": 0.871
+          "text": "failed",
+          "start": 0.72,
+          "end": 0.96
         },
         {
           "text": "the",
-          "start": 0.929,
-          "end": 0.998
+          "start": 1,
+          "end": 1.04
         },
         {
           "text": "check",
-          "start": 1.045,
-          "end": 1.312
+          "start": 1.12,
+          "end": 1.44
         },
         {
-          "text": "skipped",
-          "start": 1.393,
-          "end": 1.707
+          "text": "could",
+          "start": 1.52,
+          "end": 1.68
         },
         {
-          "text": "the",
-          "start": 1.73,
-          "end": 1.8
+          "text": "be",
+          "start": 1.72,
+          "end": 1.76
         },
         {
-          "text": "limit.",
-          "start": 1.846,
-          "end": 2.287
+          "text": "sent",
+          "start": 1.84,
+          "end": 2.08
+        },
+        {
+          "text": "endlessly.",
+          "start": 2.24,
+          "end": 2.96
         }
       ]
     },
     {
       "index": 1,
-      "start": 2.8369999999999997,
-      "end": 5.357,
+      "start": 3.52,
+      "end": 6.32,
       "words": [
         {
-          "text": "An",
-          "start": 2.8369999999999997,
-          "end": 2.965
+          "text": "Each",
+          "start": 3.52,
+          "end": 3.68
         },
         {
-          "text": "outside",
-          "start": 3.0229999999999997,
-          "end": 3.383
+          "text": "person",
+          "start": 3.76,
+          "end": 4.08
         },
         {
-          "text": "service",
-          "start": 3.418,
-          "end": 3.755
+          "text": "can",
+          "start": 4.16,
+          "end": 4.32
         },
         {
-          "text": "checks",
-          "start": 3.7779999999999996,
-          "end": 4.103
+          "text": "post",
+          "start": 4.4,
+          "end": 4.64
         },
         {
-          "text": "if",
-          "start": 4.149,
-          "end": 4.265
+          "text": "only",
+          "start": 4.72,
+          "end": 4.96
+        },
+        {
+          "text": "3",
+          "start": 5.12,
+          "end": 5.36
+        },
+        {
+          "text": "comments",
+          "start": 5.44,
+          "end": 5.76
         },
         {
           "text": "a",
-          "start": 4.323,
-          "end": 4.347
+          "start": 5.84,
+          "end": 5.88
         },
         {
-          "text": "comment",
-          "start": 4.393,
-          "end": 4.672
-        },
-        {
-          "text": "is",
-          "start": 4.718,
-          "end": 4.799
-        },
-        {
-          "text": "safe.",
-          "start": 4.834,
-          "end": 5.357
+          "text": "minute.",
+          "start": 5.92,
+          "end": 6.32
         }
       ]
     },
     {
       "index": 2,
-      "start": 5.907,
-      "end": 7.776,
+      "start": 7.619999999999999,
+      "end": 10.9,
       "words": [
         {
-          "text": "Comments",
-          "start": 5.907,
-          "end": 6.255
+          "text": "But",
+          "start": 7.619999999999999,
+          "end": 7.699999999999999
         },
         {
-          "text": "are",
-          "start": 6.29,
-          "end": 6.383
+          "text": "comments",
+          "start": 7.779999999999999,
+          "end": 8.18
         },
         {
-          "text": "limited",
-          "start": 6.418,
-          "end": 6.742999999999999
+          "text": "blocked",
+          "start": 8.26,
+          "end": 8.58
         },
         {
-          "text": "to",
-          "start": 6.778,
-          "end": 6.835999999999999
+          "text": "by",
+          "start": 8.66,
+          "end": 8.74
         },
         {
-          "text": "3",
-          "start": 6.928999999999999,
-          "end": 7.079
+          "text": "the",
+          "start": 8.78,
+          "end": 8.82
         },
         {
-          "text": "per",
-          "start": 7.149,
-          "end": 7.265
+          "text": "check",
+          "start": 8.9,
+          "end": 9.22
         },
         {
-          "text": "minute.",
-          "start": 7.3,
-          "end": 7.776
+          "text": "didn't",
+          "start": 9.38,
+          "end": 9.620000000000001
+        },
+        {
+          "text": "count",
+          "start": 9.700000000000001,
+          "end": 9.94
+        },
+        {
+          "text": "toward",
+          "start": 10.02,
+          "end": 10.26
+        },
+        {
+          "text": "those",
+          "start": 10.38,
+          "end": 10.5
+        },
+        {
+          "text": "3.",
+          "start": 10.58,
+          "end": 10.9
         }
       ]
     },
     {
       "index": 3,
-      "start": 9.600999999999999,
-      "end": 11.690999999999999,
+      "start": 11.45,
+      "end": 15.61,
       "words": [
         {
-          "text": "But",
-          "start": 9.600999999999999,
-          "end": 9.764
+          "text": "So",
+          "start": 11.45,
+          "end": 11.69
         },
         {
-          "text": "blocked",
-          "start": 9.81,
-          "end": 10.077
+          "text": "if",
+          "start": 11.77,
+          "end": 11.929999999999998
         },
         {
-          "text": "comments",
-          "start": 10.124,
-          "end": 10.449
+          "text": "someone",
+          "start": 12.089999999999998,
+          "end": 12.249999999999998
         },
         {
-          "text": "weren't",
-          "start": 10.495,
-          "end": 10.716
+          "text": "kept",
+          "start": 12.329999999999998,
+          "end": 12.569999999999999
         },
         {
-          "text": "counted",
-          "start": 10.751,
-          "end": 11.076
+          "text": "sending",
+          "start": 12.649999999999999,
+          "end": 12.969999999999999
         },
         {
-          "text": "at",
-          "start": 11.122,
-          "end": 11.192
+          "text": "them,",
+          "start": 13.049999999999999,
+          "end": 13.53
         },
         {
-          "text": "all.",
-          "start": 11.273,
-          "end": 11.690999999999999
+          "text": "every",
+          "start": 13.61,
+          "end": 13.85
+        },
+        {
+          "text": "one",
+          "start": 13.929999999999998,
+          "end": 14.089999999999998
+        },
+        {
+          "text": "was",
+          "start": 14.169999999999998,
+          "end": 14.249999999999998
+        },
+        {
+          "text": "checked",
+          "start": 14.329999999999998,
+          "end": 14.649999999999999
+        },
+        {
+          "text": "all",
+          "start": 14.729999999999999,
+          "end": 14.889999999999999
+        },
+        {
+          "text": "over",
+          "start": 14.969999999999999,
+          "end": 15.209999999999999
+        },
+        {
+          "text": "again.",
+          "start": 15.37,
+          "end": 15.61
         }
       ]
     },
     {
       "index": 4,
-      "start": 13.201,
-      "end": 15.581,
+      "start": 16.57,
+      "end": 20.89,
       "words": [
         {
-          "text": "Every",
-          "start": 13.201,
-          "end": 13.503
+          "text": "Now",
+          "start": 16.57,
+          "end": 16.73
         },
         {
-          "text": "send",
-          "start": 13.537,
-          "end": 13.758000000000001
+          "text": "it",
+          "start": 16.89,
+          "end": 16.97
         },
         {
-          "text": "made",
-          "start": 13.804,
-          "end": 13.967
+          "text": "first",
+          "start": 17.21,
+          "end": 17.29
         },
         {
-          "text": "the",
-          "start": 13.99,
-          "end": 14.06
+          "text": "sees",
+          "start": 17.37,
+          "end": 17.61
         },
         {
-          "text": "outside",
-          "start": 14.106,
-          "end": 14.431000000000001
+          "text": "whether",
+          "start": 17.77,
+          "end": 17.85
         },
         {
-          "text": "service",
-          "start": 14.466000000000001,
-          "end": 14.780000000000001
+          "text": "you're",
+          "start": 17.93,
+          "end": 18.17
         },
         {
-          "text": "check",
-          "start": 14.803,
-          "end": 15
+          "text": "past",
+          "start": 18.330000000000002,
+          "end": 18.41
         },
         {
-          "text": "again.",
-          "start": 15.047,
-          "end": 15.581
+          "text": "3,",
+          "start": 18.73,
+          "end": 19.05
+        },
+        {
+          "text": "and",
+          "start": 19.13,
+          "end": 19.29
+        },
+        {
+          "text": "only",
+          "start": 19.45,
+          "end": 19.57
+        },
+        {
+          "text": "then",
+          "start": 19.69,
+          "end": 19.77
+        },
+        {
+          "text": "checks.",
+          "start": 20.17,
+          "end": 20.89
         }
       ]
     },
     {
       "index": 5,
-      "start": 16.501,
-      "end": 18.544,
+      "start": 21.439999999999998,
+      "end": 24.32,
       "words": [
         {
-          "text": "Now",
-          "start": 16.501,
-          "end": 16.663
+          "text": "Blocked",
+          "start": 21.439999999999998,
+          "end": 21.519999999999996
         },
         {
-          "text": "the",
-          "start": 16.71,
-          "end": 16.779
+          "text": "comments",
+          "start": 21.92,
+          "end": 22
+        },
+        {
+          "text": "now",
+          "start": 22.240000000000002,
+          "end": 22.32
         },
         {
           "text": "count",
-          "start": 16.826,
-          "end": 17.023
+          "start": 22.479999999999997,
+          "end": 22.560000000000002
         },
         {
-          "text": "is",
-          "start": 17.081,
-          "end": 17.151
-        },
-        {
-          "text": "checked",
-          "start": 17.186,
-          "end": 17.43
-        },
-        {
-          "text": "before",
-          "start": 17.464,
-          "end": 17.72
+          "text": "toward",
+          "start": 22.68,
+          "end": 22.839999999999996
         },
         {
           "text": "the",
-          "start": 17.743,
-          "end": 17.813
+          "start": 22.880000000000003,
+          "end": 22.96
         },
         {
-          "text": "content",
-          "start": 17.848,
-          "end": 18.161
+          "text": "3",
+          "start": 23.200000000000003,
+          "end": 23.36
         },
         {
-          "text": "check.",
-          "start": 18.184,
-          "end": 18.544
+          "text": "too.",
+          "start": 23.519999999999996,
+          "end": 24.32
         }
       ]
     },
     {
       "index": 6,
-      "start": 19.951,
-      "end": 22.366,
+      "start": 24.869999999999997,
+      "end": 28.069999999999997,
       "words": [
         {
-          "text": "Blocked",
-          "start": 19.951,
-          "end": 20.253
+          "text": "Past",
+          "start": 24.869999999999997,
+          "end": 24.95
         },
         {
-          "text": "comments",
-          "start": 20.276000000000003,
-          "end": 20.590000000000003
+          "text": "3,",
+          "start": 25.189999999999998,
+          "end": 25.59
         },
         {
-          "text": "are",
-          "start": 20.625,
-          "end": 20.706000000000003
+          "text": "it",
+          "start": 25.669999999999998,
+          "end": 25.749999999999996
         },
         {
-          "text": "recorded",
-          "start": 20.741,
-          "end": 21.17
+          "text": "blocks",
+          "start": 26.069999999999997,
+          "end": 26.15
         },
         {
-          "text": "and",
-          "start": 21.205,
-          "end": 21.286
+          "text": "right",
+          "start": 26.31,
+          "end": 26.389999999999997
         },
         {
-          "text": "count",
-          "start": 21.345,
-          "end": 21.552999999999997
+          "text": "away",
+          "start": 26.63,
+          "end": 26.79
         },
         {
-          "text": "toward",
-          "start": 21.588,
-          "end": 21.796999999999997
+          "text": "without",
+          "start": 26.95,
+          "end": 27.029999999999998
         },
         {
-          "text": "the",
-          "start": 21.820999999999998,
-          "end": 21.89
-        },
-        {
-          "text": "limit.",
-          "start": 21.936999999999998,
-          "end": 22.366
+          "text": "checking.",
+          "start": 27.43,
+          "end": 28.069999999999997
         }
       ]
     },
     {
       "index": 7,
-      "start": 22.916,
-      "end": 24.89,
+      "start": 28.619999999999997,
+      "end": 32.379999999999995,
       "words": [
         {
-          "text": "The",
-          "start": 22.916,
-          "end": 23.032
+          "text": "For",
+          "start": 28.619999999999997,
+          "end": 28.779999999999998
         },
         {
-          "text": "record",
-          "start": 23.09,
-          "end": 23.334
+          "text": "blocked",
+          "start": 28.939999999999998,
+          "end": 29.019999999999996
         },
         {
-          "text": "keeps",
-          "start": 23.369,
-          "end": 23.578
+          "text": "comments,",
+          "start": 29.419999999999998,
+          "end": 29.659999999999997
+        },
+        {
+          "text": "I",
+          "start": 29.74,
+          "end": 29.859999999999996
+        },
+        {
+          "text": "keep",
+          "start": 29.979999999999997,
+          "end": 30.139999999999997
         },
         {
           "text": "only",
-          "start": 23.624,
-          "end": 23.81
+          "start": 30.379999999999995,
+          "end": 30.499999999999996
         },
         {
           "text": "who",
-          "start": 23.845,
-          "end": 23.961
+          "start": 30.619999999999997,
+          "end": 30.74
         },
         {
           "text": "sent",
-          "start": 24.031,
-          "end": 24.251
+          "start": 30.859999999999996,
+          "end": 31.019999999999996
         },
         {
-          "text": "it",
-          "start": 24.298,
-          "end": 24.368
+          "text": "them",
+          "start": 31.179999999999996,
+          "end": 31.259999999999998
         },
         {
           "text": "and",
-          "start": 24.414,
-          "end": 24.483999999999998
+          "start": 31.339999999999996,
+          "end": 31.419999999999998
         },
         {
           "text": "when.",
-          "start": 24.53,
-          "end": 24.89
+          "start": 31.659999999999997,
+          "end": 32.379999999999995
         }
       ]
     },
     {
       "index": 8,
-      "start": 25.44,
-      "end": 27.472,
+      "start": 32.92999999999999,
+      "end": 36.44999999999999,
       "words": [
         {
-          "text": "After",
-          "start": 25.44,
-          "end": 25.696
+          "text": "Now",
+          "start": 32.92999999999999,
+          "end": 33.00999999999999
         },
         {
-          "text": "deploying,",
-          "start": 25.742,
-          "end": 26.16
+          "text": "one",
+          "start": 33.169999999999995,
+          "end": 33.25
         },
         {
-          "text": "I'll",
-          "start": 26.183,
-          "end": 26.288
+          "text": "person's",
+          "start": 33.489999999999995,
+          "end": 33.849999999999994
         },
         {
-          "text": "post",
-          "start": 26.334000000000003,
-          "end": 26.508000000000003
+          "text": "comments",
+          "start": 34.05,
+          "end": 34.129999999999995
         },
         {
-          "text": "a",
-          "start": 26.543000000000003,
-          "end": 26.566000000000003
+          "text": "get",
+          "start": 34.28999999999999,
+          "end": 34.44999999999999
         },
         {
-          "text": "comment",
-          "start": 26.613000000000003,
-          "end": 26.868000000000002
+          "text": "checked",
+          "start": 34.61,
+          "end": 34.72999999999999
         },
         {
-          "text": "myself.",
-          "start": 26.915000000000003,
-          "end": 27.472
-        }
-      ]
-    },
-    {
-      "index": 9,
-      "start": 28.022000000000002,
-      "end": 29.972000000000005,
-      "words": [
-        {
-          "text": "Blocked",
-          "start": 28.022000000000002,
-          "end": 28.335000000000004
+          "text": "at",
+          "start": 34.849999999999994,
+          "end": 34.92999999999999
         },
         {
-          "text": "or",
-          "start": 28.382,
-          "end": 28.452
-        },
-        {
-          "text": "not,",
-          "start": 28.521000000000004,
-          "end": 28.742000000000004
-        },
-        {
-          "text": "it's",
-          "start": 28.777000000000005,
-          "end": 28.928000000000004
+          "text": "most",
+          "start": 35.25,
+          "end": 35.36999999999999
         },
         {
           "text": "3",
-          "start": 28.986000000000004,
-          "end": 29.137000000000004
+          "start": 35.489999999999995,
+          "end": 35.64999999999999
+        },
+        {
+          "text": "times",
+          "start": 35.81,
+          "end": 35.849999999999994
         },
         {
           "text": "a",
-          "start": 29.183000000000003,
-          "end": 29.206000000000003
+          "start": 35.89,
+          "end": 35.97
         },
         {
-          "text": "minute",
-          "start": 29.253000000000004,
-          "end": 29.496000000000002
-        },
-        {
-          "text": "now.",
-          "start": 29.520000000000003,
-          "end": 29.972000000000005
+          "text": "minute.",
+          "start": 36.209999999999994,
+          "end": 36.44999999999999
         }
       ]
     }
