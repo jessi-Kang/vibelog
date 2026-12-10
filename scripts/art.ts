@@ -239,29 +239,55 @@ export async function generateImage(
  * 거짓말 탐정 10/18 편의 초상화 두 장 그림이 회색 안개 판 위에 놓여 나갔다. 깨끗한 그림은 픽셀이 거의
  * 다 완전히 투명하거나 완전히 불투명하고, 반투명은 가장자리뿐이다. 그때 재 보니 반투명 픽셀이 문제
  * 그림은 58%, 나머지 그림은 0.2–2%, 은은한 빛 번짐이 있는 그림이 12%였다 — 25%를 넘으면 버린다.
- * ffmpeg으로 알파만 128×128로 줄여 센다 (러너에 이미 있다). 알파가 없는 그림(jpg)은 재지 않는다
+ *
+ * 둘째 기준 (12/11): 그림 둘레에 빛 번짐이 두껍게 둘린 것도 버린다. portfolio 12/10 편의 퍼즐 그림이
+ * 둘레에 뿌연 테가 두껍게 둘린 채 나갔다. 테는 그림 크기만 하지 않아서 전체 칸의 25%에는 못 미친다.
+ * 그래서 그림이 차지한 자리(반투명 + 불투명) 가운데 반투명 몫으로 다시 잰다. 깨끗하게 오린 그림은
+ * 가장자리 한두 픽셀뿐이라 그 몫이 작다. 시험 그림으로 재 보니 깨끗하게 오린 그림 3%, 얇은 그림자 10%, 두꺼운 번짐 26%였다.
+ * 15%를 넘으면 버린다. 알파는 256×256으로 줄여 센다 — 128로 줄이면 가장자리가 뭉개져 반투명 몫이 커진다.
+ * ffmpeg으로 알파만 뽑는다 (러너에 이미 있다). 알파가 없는 그림(jpg)은 재지 않는다
  */
 const HAZE_MAX = 0.25;
+const HALO_MAX = 0.15;
+
+export function hazeOf(data: Buffer): { canvas: number; halo: number } | null {
+  const alpha = execFileSync(
+    "ffmpeg",
+    ["-v", "error", "-i", "pipe:0", "-vf", "alphaextract,scale=256:256", "-f", "rawvideo", "-pix_fmt", "gray", "pipe:1"],
+    { input: data, maxBuffer: 1 << 20 },
+  );
+  if (alpha.length === 0) return null;
+  let half = 0;
+  let solid = 0;
+  for (const v of alpha) {
+    if (v > 10 && v < 217) half++;
+    else if (v >= 217) solid++;
+  }
+  return { canvas: half / alpha.length, halo: half + solid ? half / (half + solid) : 0 };
+}
+
+/** 실행 기록에 남기는 잰 값 — 기준을 다시 정할 때 쓴다 */
+export function hazeNote(data: Buffer, ext: string): string {
+  if (ext !== "png") return "";
+  try {
+    const h = hazeOf(data);
+    return h ? ` 반투명 ${(h.canvas * 100).toFixed(1)}% · 둘레 번짐 ${(h.halo * 100).toFixed(1)}%` : "";
+  } catch {
+    return "";
+  }
+}
 
 export function hazyBackground(data: Buffer, ext: string): boolean {
   if (ext !== "png") return false;
   try {
-    const alpha = execFileSync(
-      "ffmpeg",
-      ["-v", "error", "-i", "pipe:0", "-vf", "alphaextract,scale=128:128", "-f", "rawvideo", "-pix_fmt", "gray", "pipe:1"],
-      { input: data, maxBuffer: 1 << 20 },
-    );
-    if (alpha.length === 0) return false;
-    let half = 0;
-    for (const v of alpha) if (v > 10 && v < 217) half++;
-    return half / alpha.length > HAZE_MAX;
+    const h = hazeOf(data);
+    return !!h && (h.canvas > HAZE_MAX || h.halo > HALO_MAX);
   } catch {
     // 잴 수 없으면 막지 않는다 — 예전처럼 쓴다
     return false;
   }
 }
 
-/** 대본의 art 프롬프트들을 이미지로. 실패는 장면 단위로 건너뛴다(치명적 아님) */
 export async function generateArt(repo: string, date: string): Promise<void> {
   if (providerOrder().length === 0) {
     console.log("[art] 이미지 API 키 없음 — 그래픽 없이 진행");
@@ -297,10 +323,10 @@ export async function generateArt(repo: string, date: string): Promise<void> {
     if (hit) {
       const data = await blobGet(`${ART_DIR}/${hit.entry.id}.${hit.entry.ext}`);
       if (data && hazyBackground(data, hit.entry.ext)) {
-        console.warn(`[art] ${name} 다시 쓰려던 그림의 배경이 덜 지워져 있어 새로 그립니다`);
+        console.warn(`[art] ${name} 다시 쓰려던 그림의 배경이 덜 지워져 있어 새로 그립니다 —${hazeNote(data, hit.entry.ext)}`);
       } else if (data) {
         fs.writeFileSync(path.join(dir, `${name}.${hit.entry.ext}`), data);
-        console.log(`[art] ${name}.${hit.entry.ext} 비슷한 그림을 다시 씀 (낱말 겹침 ${hit.score.toFixed(2)})`);
+        console.log(`[art] ${name}.${hit.entry.ext} 비슷한 그림을 다시 씀 (낱말 겹침 ${hit.score.toFixed(2)}${hazeNote(data, hit.entry.ext)})`);
         continue;
       }
     }
@@ -308,12 +334,12 @@ export async function generateArt(repo: string, date: string): Promise<void> {
       let r = await generateImage(styleFor(theme) + art, undefined, { transparent: true });
       // 배경이 덜 지워졌으면 한 번 더 그린다. 두 번째도 그러면 그 문장은 함께 고른 아이콘·모티프로 간다
       if (hazyBackground(r.data, r.ext)) {
-        console.warn(`[art] ${name} 배경이 덜 지워져 한 번 더 그립니다`);
+        console.warn(`[art] ${name} 배경이 덜 지워져 한 번 더 그립니다 —${hazeNote(r.data, r.ext)}`);
         r = await generateImage(styleFor(theme) + art, undefined, { transparent: true });
         if (hazyBackground(r.data, r.ext)) throw new Error("두 번 그려도 배경이 덜 지워졌습니다");
       }
       fs.writeFileSync(path.join(dir, `${name}.${r.ext}`), r.data);
-      console.log(`[art] ${name}.${r.ext} 생성 (${r.provider} ${r.model})`);
+      console.log(`[art] ${name}.${r.ext} 생성 (${r.provider} ${r.model}${hazeNote(r.data, r.ext)})`);
       const id = createHash("sha256").update(`${theme}|${style}|${art}`).digest("hex").slice(0, 16);
       await blobPut(`${ART_DIR}/${id}.${r.ext}`, r.data);
       // 같은 묘사로 다시 그린 그림은 같은 id라 Blob 파일을 덮어쓴다 — 목록에도 한 줄만 남긴다
