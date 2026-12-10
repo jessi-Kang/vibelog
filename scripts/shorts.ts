@@ -57,6 +57,15 @@ const draftPath = (repo: string, date: string) => `shorts/${repo}/${date}.draft.
 
 async function loadScript(repo: string, date: string): Promise<ShortsScript> {
   const file = path.join(process.cwd(), shortsJsonPath(repo, date));
+  // 사람이 문장을 고쳐 커밋한 대본(edited: true)은 Blob 초안보다 앞선다 — 초안은 고치기 전 문장이다.
+  // 대본을 검토하다 한두 문장만 고칠 때 대본 전체를 다시 사지 않으려는 것이다 (12/10)
+  if (fs.existsSync(file)) {
+    const committed: ShortsScript & { edited?: boolean } = JSON.parse(fs.readFileSync(file, "utf8"));
+    if (committed.edited) {
+      console.log(`[shorts] 고친 대본을 그대로 씁니다 — 대본을 새로 쓰지 않습니다`);
+      return committed;
+    }
+  }
   const draft = await blobGet(draftPath(repo, date));
   if (draft) {
     // 지난번에 대본까지 쓰고 죽은 실행이 있다 — 그 대본으로 이어 간다
