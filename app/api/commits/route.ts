@@ -63,9 +63,11 @@ export async function GET() {
     return Response.json(body);
   } catch (e) {
     // 못 세면 화면은 파이프라인 저장값을 그대로 쓴다 — 여기서 502를 내면
-    // 캐시가 그 실패를 5분간 물고 있으므로, 200으로 "없다"고만 알린다
+    // 캐시가 그 실패를 5분간 물고 있으므로, 200으로 "없다"고만 알린다.
+    // 오류 문장은 함수 로그에만 남긴다 — 요청 주소에 숨긴 프로젝트의 레포 이름이 들어 있다
+    console.error(`[commits] ${e instanceof Error ? e.message : e}`);
     return Response.json(
-      { date, error: e instanceof Error ? e.message : "unknown" },
+      { date, error: "unavailable" },
       { headers: { "cache-control": "public, s-maxage=30" } },
     );
   }
