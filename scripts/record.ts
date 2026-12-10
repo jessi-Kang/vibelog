@@ -11,6 +11,7 @@
  * 사용: npx tsx scripts/record.ts <repo> <date> [durationSec]
  */
 import { hideHosts, resolveHomepage } from "./homepage";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { chromium, type Page } from "playwright";
@@ -25,6 +26,68 @@ import {
 
 const VIEWPORT = { width: 390, height: 844 };
 const SCALE = 3;
+
+/**
+ * 녹화 프레임 크기 (12/11). recordVideo로 찍던 때는 화면 배율 3과 상관없이 390×844, 낮은 화질(VP8)로만
+ * 남아서, 1080×1920 영상의 폰 화면에 키워 넣고 focus 샷에서 한 번 더 키우면 글자가 흐려졌다.
+ * Playwright Screencast(1.59부터)는 화질과 크기를 정해 프레임을 받는다(화면 배율은 launch의 --force-device-scale-factor가 있어야
+ * 프레임에 반영된다). 가로 1080으로 받아
+ * 프레임마다 JPEG로 적어 두고, 끝나면 ffmpeg로 같은 시각표대로 묶는다.
+ */
+const CAST_SIZE = { width: 1080, height: Math.round((1080 * VIEWPORT.height) / VIEWPORT.width) };
+const CAST_QUALITY = 92;
+const CAST_FPS = 30;
+
+/**
+ * 화면 녹화 — 프레임이 도착한 시각(브라우저가 화면에 낸 시각)을 지키며 30fps 영상으로 묶는다.
+ * 화면이 바뀔 때만 프레임이 오므로, 한 프레임은 다음 프레임이 올 때까지 화면에 머문다.
+ * 영상의 0초는 start를 부른 시각이다 — recordVideo가 페이지를 만들 때부터 찍던 것과 같다.
+ */
+export async function startCast(page: Page, dir: string): Promise<{ stop: (out: string) => Promise<void> }> {
+  const framesDir = fs.mkdtempSync(path.join(dir, ".frames-"));
+  const frames: { file: string; ts: number }[] = [];
+  const t0 = Date.now();
+  await page.screencast.start({
+    size: CAST_SIZE,
+    quality: CAST_QUALITY,
+    onFrame: ({ data, timestamp }) => {
+      const file = path.join(framesDir, `${String(frames.length).padStart(6, "0")}.jpg`);
+      fs.writeFileSync(file, data);
+      frames.push({ file, ts: timestamp });
+    },
+  });
+  return {
+    async stop(out: string) {
+      await page.screencast.stop();
+      const tEnd = Date.now();
+      try {
+        if (frames.length === 0) throw new Error("녹화 프레임이 하나도 오지 않았습니다");
+        // 프레임 i는 자기 시각부터 다음 프레임 시각까지 보인다. 첫 프레임은 0초부터
+        const list: string[] = [];
+        frames.forEach((f, i) => {
+          const from = i === 0 ? t0 : Math.max(t0, f.ts);
+          const to = Math.max(from, frames[i + 1] ? frames[i + 1].ts : tEnd);
+          list.push(`file '${f.file}'`, `duration ${((to - from) / 1000).toFixed(4)}`);
+        });
+        // concat은 마지막 줄의 duration을 버리므로 마지막 프레임을 한 번 더 적는다
+        list.push(`file '${frames[frames.length - 1].file}'`);
+        const listFile = path.join(framesDir, "list.txt");
+        fs.writeFileSync(listFile, list.join("\n") + "\n");
+        execFileSync("ffmpeg", [
+          "-y", "-loglevel", "error",
+          "-f", "concat", "-safe", "0", "-i", listFile,
+          // 크기가 홀수로 오는 프레임이 있어도 인코더가 받게 짝수로 맞춘다
+          "-vf", `fps=${CAST_FPS},scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p`,
+          "-c:v", "libvpx-vp9", "-crf", "20", "-b:v", "0",
+          "-deadline", "realtime", "-cpu-used", "8", "-row-mt", "1",
+          "-an", out,
+        ]);
+      } finally {
+        fs.rmSync(framesDir, { recursive: true, force: true });
+      }
+    },
+  };
+}
 
 async function shot(page: Page, dir: string, n: number): Promise<number> {
   await page.screenshot({
@@ -358,6 +421,9 @@ export async function record(
   // 설치된 브라우저 빌드가 playwright 기대 버전과 다른 환경(샌드박스 등)용 오버라이드
   const browser = await chromium.launch({
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined,
+    // 이 값이 없으면 headless Chromium은 화면 배율을 3으로 줘도 녹화 프레임을 390×844로만 낸다 (12/11 실측).
+    // 배치(CSS 폭 390)는 그대로고 그리는 화소만 3배가 된다
+    args: [`--force-device-scale-factor=${SCALE}`],
   });
   const context = await browser.newContext({
     viewport: VIEWPORT,
@@ -365,10 +431,7 @@ export async function record(
     isMobile: true,
     hasTouch: true,
     ignoreHTTPSErrors: process.env.RECORD_IGNORE_HTTPS === "1", // TLS 인터셉트 환경(샌드박스)용
-
-    // 주의: recordVideo 크기가 뷰포트보다 크면 Playwright는 확대하지 않고
-    // 좌상단 배치 + 회색 패딩을 넣는다. 반드시 뷰포트와 동일하게.
-    recordVideo: { dir: shotsDir, size: VIEWPORT },
+    // 녹화는 recordVideo가 아니라 Screencast로 한다 (startCast — 화면 배율대로 받는다)
   });
   if (process.env.RECORD_IGNORE_HTTPS === "1") {
     // 브라우저의 외부 호스트 접근이 막힌 환경에서는 폰트 CDN 요청이 타임아웃까지
@@ -395,6 +458,7 @@ export async function record(
   await warm.close();
 
   const page = await context.newPage();
+  const cast = await startCast(page, shotsDir);
 
   // networkidle은 서드파티 요청(폰트 등)이 하나만 막혀도 수십 초를 기다린다.
   // load + 짧은 안정화 대기가 소재 녹화에는 충분하다.
@@ -722,12 +786,9 @@ export async function record(
   const remain = durationSec * 1000 - (Date.now() - ready);
   if (remain > 0) await page.waitForTimeout(remain);
 
-  const video = page.video();
-  await context.close(); // 여기서 webm이 파일로 저장된다
+  await cast.stop(webm);
+  await context.close();
   await browser.close();
-  if (!video) throw new Error("녹화 파일이 만들어지지 않았습니다");
-  const saved = await video.path();
-  fs.renameSync(saved, webm);
   console.log(`녹화 완료: ${webm} (${durationSec}s), 스크린샷 ${shotsDir}/`);
   return webm;
 }
