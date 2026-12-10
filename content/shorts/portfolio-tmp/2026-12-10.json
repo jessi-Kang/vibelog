@@ -102,42 +102,6 @@
     {
       "scene": "fail",
       "diagram": {
-        "kind": "fork",
-        "labels": [
-          "토큰 확인",
-          "서버",
-          "브라우저",
-          "맡아야 할 곳",
-          "실제로 한 곳"
-        ],
-        "labelsEn": [
-          "Token check",
-          "Server",
-          "Browser",
-          "Should do it",
-          "Actually did it"
-        ]
-      },
-      "ko": "확인하려면 브라우저가 토큰 기록을 읽어 와야 했고요",
-      "en": "To check it, the browser had to read the token records.",
-      "keywords": [
-        "토큰 기록을"
-      ],
-      "keywordsEn": [
-        "token records"
-      ],
-      "koLines": [
-        "확인하려면 브라우저가",
-        "토큰 기록을 읽어 와야 했고요"
-      ],
-      "enLines": [
-        "To check it, the browser",
-        "had to read the token records."
-      ]
-    },
-    {
-      "scene": "fail",
-      "diagram": {
         "kind": "pipeline",
         "labels": [
           "브라우저",
@@ -185,21 +149,21 @@
           }
         ]
       },
-      "ko": "그래서 데이터베이스를 누구나 읽을 수 있게 열어 뒀던 거죠",
-      "en": "So the database was left open for anyone to read.",
+      "ko": "확인하려면 브라우저가 토큰 기록을 읽어 와야 했고요",
+      "en": "To check it, the browser had to read the token records.",
       "keywords": [
-        "누구나 읽을 수 있게"
+        "토큰 기록을"
       ],
       "keywordsEn": [
-        "anyone to read"
+        "token records"
       ],
       "koLines": [
-        "그래서 데이터베이스를",
-        "누구나 읽을 수 있게 열어 뒀던 거죠"
+        "확인하려면 브라우저가",
+        "토큰 기록을 읽어 와야 했고요"
       ],
       "enLines": [
-        "So the database was left open",
-        "for anyone to read."
+        "To check it, the browser",
+        "had to read the token records."
       ]
     },
     {
@@ -221,21 +185,21 @@
           "Actually open to"
         ]
       },
-      "ko": "이제는 서버가 토큰을 확인한 사람만 내용을 읽을 수 있어요",
-      "en": "Now only people whose token the server has checked can read the content.",
+      "ko": "그래서 데이터베이스를 누구나 읽을 수 있게 열어 뒀던 거죠",
+      "en": "So the database was left open for anyone to read.",
       "keywords": [
-        "서버가"
+        "누구나 읽을 수 있게"
       ],
       "keywordsEn": [
-        "the server"
+        "anyone to read"
       ],
       "koLines": [
-        "이제는 서버가 토큰을 확인한 사람만",
-        "내용을 읽을 수 있어요"
+        "그래서 데이터베이스를",
+        "누구나 읽을 수 있게 열어 뒀던 거죠"
       ],
       "enLines": [
-        "Now only people whose token the server has checked",
-        "can read the content."
+        "So the database was left open",
+        "for anyone to read."
       ]
     },
     {
@@ -289,6 +253,42 @@
           }
         ]
       },
+      "ko": "이제는 서버가 토큰을 확인한 사람만 내용을 읽을 수 있어요",
+      "en": "Now only people whose token the server has checked can read the content.",
+      "keywords": [
+        "서버가"
+      ],
+      "keywordsEn": [
+        "the server"
+      ],
+      "koLines": [
+        "이제는 서버가 토큰을 확인한 사람만",
+        "내용을 읽을 수 있어요"
+      ],
+      "enLines": [
+        "Now only people whose token the server has checked",
+        "can read the content."
+      ]
+    },
+    {
+      "scene": "build",
+      "diagram": {
+        "kind": "fork",
+        "labels": [
+          "제 레포",
+          "제 포트폴리오",
+          "템플릿",
+          "원래 쓰던 것",
+          "남이 쓸 것"
+        ],
+        "labelsEn": [
+          "My repo",
+          "My portfolio",
+          "Template",
+          "Original",
+          "For others"
+        ]
+      },
       "ko": "이 포트폴리오 템플릿은 제 포트폴리오 레포에서 갈라져 나왔는데요",
       "en": "This portfolio template was split off from my own portfolio repo.",
       "keywords": [
@@ -308,23 +308,19 @@
     },
     {
       "scene": "build",
-      "diagram": {
-        "kind": "fork",
-        "labels": [
-          "제 레포",
-          "제 포트폴리오",
-          "템플릿",
-          "원래 쓰던 것",
-          "남이 쓸 것"
-        ],
-        "labelsEn": [
-          "My repo",
-          "My portfolio",
-          "Template",
-          "Original",
-          "For others"
+      "art": "a puzzle piece being lifted from one finished puzzle and fitted into a second puzzle",
+      "icon": {
+        "name": "tabler:git-merge",
+        "paths": [
+          {
+            "d": "M5 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0m10 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 8v8"
+          },
+          {
+            "d": "M7 8a4 4 0 0 0 4 4h4"
+          }
         ]
       },
+      "motif": "merge",
       "ko": "그 레포는 이미 서버에서 토큰을 확인하고 있었거든요",
       "en": "That repo was already checking tokens on the server.",
       "keywords": [
@@ -344,23 +340,19 @@
     },
     {
       "scene": "build",
-      "diagram": {
-        "kind": "fork",
-        "labels": [
-          "제 레포",
-          "제 포트폴리오",
-          "템플릿",
-          "원래 쓰던 것",
-          "남이 쓸 것"
-        ],
-        "labelsEn": [
-          "My repo",
-          "My portfolio",
-          "Template",
-          "Original",
-          "For others"
+      "art": "a puzzle piece being lifted from one finished puzzle and fitted into a second puzzle",
+      "icon": {
+        "name": "tabler:git-merge",
+        "paths": [
+          {
+            "d": "M5 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0m10 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 8v8"
+          },
+          {
+            "d": "M7 8a4 4 0 0 0 4 4h4"
+          }
         ]
       },
+      "motif": "merge",
       "ko": "그래서 그 코드를 그대로 가져왔습니다",
       "en": "So I brought that code over as is.",
       "keywords": [
@@ -379,20 +371,16 @@
       ]
     },
     {
-      "scene": "build",
-      "art": "a puzzle piece being lifted from one finished puzzle and fitted into a second puzzle",
+      "scene": "demo",
       "icon": {
-        "name": "tabler:git-merge",
+        "name": "tabler:checklist",
         "paths": [
           {
-            "d": "M5 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0m10 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 8v8"
-          },
-          {
-            "d": "M7 8a4 4 0 0 0 4 4h4"
+            "d": "M9.615 20H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8m-3 5l2 2l4-4M9 8h4m-4 4h2"
           }
         ]
       },
-      "motif": "merge",
+      "motif": "watch",
       "ko": "PR을 올릴 때마다 토큰 없이 내용이 읽히는지 테스트가 확인해요",
       "en": "Every pull request, a test checks whether the content can be read without a token.",
       "keywords": [
@@ -408,34 +396,6 @@
       "enLines": [
         "Every pull request, a test checks whether",
         "the content can be read without a token."
-      ]
-    },
-    {
-      "scene": "demo",
-      "icon": {
-        "name": "tabler:checklist",
-        "paths": [
-          {
-            "d": "M9.615 20H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8m-3 5l2 2l4-4M9 8h4m-4 4h2"
-          }
-        ]
-      },
-      "motif": "watch",
-      "ko": "이제 템플릿을 자기 계정에 포크해 써도 토큰 없이는 안 보입니다",
-      "en": "Now even if you fork the template to your own account, nothing shows without a token.",
-      "keywords": [
-        "토큰 없이는"
-      ],
-      "keywordsEn": [
-        "without a token"
-      ],
-      "koLines": [
-        "이제 템플릿을 자기 계정에 포크해 써도",
-        "토큰 없이는 안 보입니다"
-      ],
-      "enLines": [
-        "Now even if you fork the template to your own account,",
-        "nothing shows without a token."
       ]
     },
     {
@@ -585,5 +545,6 @@
     "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.en.poster.jpg?v=mxhwp28q",
     "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.en.mp4?v=mxhwp4p6",
     "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.en.sm.mp4?v=mxhwpj0o"
-  }
+  },
+  "fixesApplied": true
 }
