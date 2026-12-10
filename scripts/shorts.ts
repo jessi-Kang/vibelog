@@ -28,6 +28,7 @@ import {
   shortsDir,
   shortsJsonPath,
   timingJsonPath,
+  type ShortsLine,
   type ShortsScript,
   type ShortsTiming,
 } from "./shorts-types";
@@ -55,7 +56,42 @@ export async function upload(file: string, key: string): Promise<string | null> 
  */
 const draftPath = (repo: string, date: string) => `shorts/${repo}/${date}.draft.json`;
 
+/**
+ * 대본 문장 고치기 — content/shorts/<repo>/<date>.fix.json. 대본을 검토하다 몇 문장만 고칠 때 쓴다 (12/10).
+ * 초안은 Blob에만 있어 손으로 고칠 수 없고, 대본을 다시 쓰게 하면 고치지 않은 문장까지 바뀐다.
+ * { "lines": { "3": [{ "ko": …, "en": …, "koLines": […], … }, …] } } — 그 번호(0부터)의 문장을 배열의
+ * 문장들로 바꾼다. 둘 이상이면 문장을 나눈 것이고, 바꾼 문장은 원래 문장의 화면·그림 지정을 그대로 받는다.
+ * 고친 문장의 koLines·enLines·keywords는 함께 적는다 — 안 적으면 원래 문장 것을 지운다(문장과 안 맞으므로).
+ */
+function applyLineFixes(repo: string, date: string, script: ShortsScript): ShortsScript {
+  const fixFile = path.join(process.cwd(), shortsJsonPath(repo, date).replace(/\.json$/, ".fix.json"));
+  if (!fs.existsSync(fixFile)) return script;
+  const fix: { lines?: Record<string, Partial<ShortsLine>[]> } = JSON.parse(fs.readFileSync(fixFile, "utf8"));
+  const textKeys = ["ko", "en", "koLines", "enLines", "keywords", "keywordsEn", "stat"] as const;
+  const out: ShortsLine[] = [];
+  script.lines.forEach((line, i) => {
+    const repl = fix.lines?.[String(i)];
+    if (!repl?.length) return void out.push(line);
+    for (const r of repl) {
+      const base: ShortsLine = { ...line };
+      for (const k of textKeys) delete (base as Partial<ShortsLine>)[k];
+      out.push({ ...base, ...r } as ShortsLine);
+    }
+  });
+  console.log(`[shorts] 고친 문장을 반영했습니다 — ${Object.keys(fix.lines ?? {}).length}곳`);
+  // 뒤 단계(목소리·녹화·렌더)는 쇼츠 JSON 파일을 읽으므로 고친 대본을 파일에도 쓴다
+  const file = path.join(process.cwd(), shortsJsonPath(repo, date));
+  const committed: ShortsScript | null = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+  const fixed: ShortsScript = { ...script, lines: out, media: committed?.media ?? script.media };
+  fs.writeFileSync(file, JSON.stringify(fixed, null, 2) + "\n");
+  return fixed;
+}
+
 async function loadScript(repo: string, date: string): Promise<ShortsScript> {
+  return applyLineFixes(repo, date, await loadScriptRaw(repo, date));
+}
+
+async function loadScriptRaw(repo: string, date: string): Promise<ShortsScript> {
   const file = path.join(process.cwd(), shortsJsonPath(repo, date));
   // 사람이 문장을 고쳐 커밋한 대본(edited: true)은 Blob 초안보다 앞선다 — 초안은 고치기 전 문장이다.
   // 대본을 검토하다 한두 문장만 고칠 때 대본 전체를 다시 사지 않으려는 것이다 (12/10)
@@ -171,8 +207,13 @@ export async function runShorts(
     const before = scriptOnly && fs.existsSync(published) ? fs.readFileSync(published, "utf8") : null;
     script = await generateScript(repo, date);
     await blobPut(draftPath(repo, date), JSON.stringify(script));
+    // 새 대본에는 지난 대본에 맞춰 둔 문장 고치기(fix.json)·사람이 고친 대본 표시(edited)가 맞지 않는다
+    fs.rmSync(published.replace(/\.json$/, ".fix.json"), { force: true });
     if (scriptOnly) {
-      if (before !== null) fs.writeFileSync(published, before);
+      if (before !== null) {
+        const { edited: _drop, ...rest } = JSON.parse(before) as ShortsScript & { edited?: boolean };
+        fs.writeFileSync(published, JSON.stringify(rest, null, 2) + "\n");
+      }
       else fs.rmSync(published, { force: true });
       writeScriptSummary(repo, date, script);
       return;
