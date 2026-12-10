@@ -15,6 +15,7 @@ import matter from "gray-matter";
 import { MIN_HUMAN_COMMITS, collect, getCommits, getMergedPRs, getOwner, getReadme, HOURS_DAYS, isMaterialCommit, type RepoActivity, type State } from "./collect";
 import {
   generateDevlog,
+  postContext,
   type Readability,
   translateCommitLines,
   translateLine,
@@ -637,7 +638,7 @@ async function rewritePosts(arg: string): Promise<void> {
       const input = await screenInput(a);
       console.log(input.line.text);
       if (!input.material) throw new Error("안전 검사로 빼고 나니 글을 쓸 커밋이 모자라다");
-      const devlog = await generateDevlog(input.material, date, { recent: recentPosts(repo, date) });
+      const devlog = await generateDevlog(input.material, date, postContext(recentPosts(repo, date), date));
       const out = await checkSafety([devlog.title, devlog.titleEn, devlog.summary ?? "", devlog.summaryEn ?? "", devlog.ko, devlog.en].join("\n\n"));
       if (out.flags.length > 0) throw new SafetyBlockError("글", out.flags);
       if (meta.private && devlog.grounding.before !== 0 && devlog.grounding.after !== 0) {
@@ -903,7 +904,7 @@ async function main(): Promise<void> {
         const input = await screenInput(a);
         runLines.push(input.line);
         if (!input.material) continue; // 걸러 내고 나니 글을 쓸 만큼 안 남았다 — 다음 밤에 다시 본다
-        const devlog = await generateDevlog(input.material, date, { recent: recentPosts(a.repo, date) });
+        const devlog = await generateDevlog(input.material, date, postContext(recentPosts(a.repo, date), date));
         // 안전 검사 ② — 완성된 글을 발행하기 전에 본다. 걸리면 그날 글을 내지 않는다
         const out = await checkSafety([devlog.title, devlog.titleEn, devlog.summary ?? "", devlog.summaryEn ?? "", devlog.ko, devlog.en].join("\n\n"));
         if (out.flags.length > 0) throw new SafetyBlockError("글", out.flags);

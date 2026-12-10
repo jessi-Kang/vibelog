@@ -17,7 +17,7 @@ import fs from "node:fs";
 import { Octokit } from "@octokit/rest";
 import { getDevlog, getProject, recentPosts, includeHiddenProjects } from "../lib/content";
 import { getOwner, getReadme, githubClient, type RepoCommit } from "./collect";
-import { generateDevlog } from "./generate";
+import { generateDevlog, postContext } from "./generate";
 import { fmtReadability } from "./readability";
 import { fmtTally, takeUsage } from "./usage";
 
@@ -71,7 +71,7 @@ async function main() {
           devlogFiles: [],
         },
         date,
-        { recent },
+        postContext(recent, date),
       );
       const r = next.readability;
       const gen = fmtTally(takeUsage("generate"));
