@@ -54,8 +54,7 @@ export function ShortsClient({
     <section className="flex flex-col gap-3.5">
       <SectionHeader
         title={en ? "Shorts" : "쇼츠"}
-        // 개수는 메뉴 옆 숫자가 이미 말한다
-        aside={shorts.length ? (en ? "30–45s" : "30–45초") : undefined}
+        // 개수는 메뉴 옆 숫자가 이미 말하고, 영상 길이 안내는 보는 사람에게 쓸모가 없어 뺐다
       />
       <ProjectFilter
         projects={projects}
