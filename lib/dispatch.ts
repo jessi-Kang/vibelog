@@ -20,7 +20,7 @@
 import { timingSafeEqual } from "node:crypto";
 
 const REPO = "jessi-Kang/vibelog";
-const REF = "claude/file-analysis-dpnhw1";
+const REF = "main";
 
 /**
  * 호출자 확인. 막을 때 **왜** 막았는지 사람 말로 알려 준다.

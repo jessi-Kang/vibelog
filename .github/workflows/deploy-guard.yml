@@ -5,7 +5,7 @@ name: deploy-guard
 
 on:
   push:
-    branches: [claude/file-analysis-dpnhw1]
+    branches: [main]
 
 # Vercel 토큰만 쓰고 레포에는 손대지 않는다 — 기본 토큰 권한을 읽기로 묶는다
 permissions:
