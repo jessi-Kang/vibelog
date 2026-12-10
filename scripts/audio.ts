@@ -453,17 +453,6 @@ async function saveTake(take: Take): Promise<void> {
 }
 
 /**
- * 이 녹음은 끊김 검사로 이미 한 번 새로 녹음해 본 것이다 — 표시. 표시가 있으면 다시 만들기에서 또 새로
- * 녹음하지 않는다. 끊겨 보이는 녹음은 저장본을 받아도 또 걸려서, 대본을 그대로 쓰는 다시 만들기도
- * 실행마다 목소리를 새로 샀다 (12/10). 끊김 지표 자체가 0.08초짜리 낱말처럼 믿기 어려운 값을 낸다.
- */
-const retakenMark = (base: string) => `${base}.retaken`;
-
-/**
- * 내레이션 mp3의 문장 사이에 무음을 넣는다. 자르는 자리는 앞 문장 끝과 다음 문장 시작의 가운데 —
- * 숨소리가 반쪽으로 잘리지 않게. 녹음은 다시 사지 않고 받은 파일만 고친다.
- */
-/**
  * 마지막 글자 뒤의 소리를 잘라 낸다. 목소리가 대본에 없는 말을 끝에 덧붙일 때가 있다 —
  * 10/15 vibelog 편은 "남깁니다."를 "남깁니다만."으로 읽었다. 타이밍은 대본 글자에 맞춘 것이라
  * 덧붙은 소리는 자막에 없고 소리로만 튀어나온다. 마지막 글자(마침표 말고 소리 나는 글자)가 끝난
@@ -596,25 +585,12 @@ async function generateNarration(
   const first = await cachedTts(script, lang, spoken);
   let { audio, alignment } = first;
   let timing = toTiming(sentences, lineIndexes, alignment, lang);
-  // 낱말 사이가 뚝뚝 끊긴 녹음이면 한 번 새로 녹음한다 (choppySentences) — 한 녹음에 한 번만
+  // 낱말 사이가 끊겨 보이는 문장은 기록만 남기고 다시 녹음하지 않는다 (12/11). 이 판정은 글자 시각으로
+  // 재는데, v4 녹음은 글자 시각 자체가 소리와 맞지 않았다 — 실제로 들린 끊김은 그 시각으로 녹음을 자른
+  // 탓이었고(padNarration), 원본 녹음에는 없었다. 다시 녹음해도 같은 판정이 나와 크레딧만 썼다
   const choppy = choppySentences(timing);
-  const tried = choppy.length > 0 && first.cached && (await blobGet(retakenMark(first.base))) !== null;
-  if (choppy.length > 0 && tried) {
-    console.warn(`[audio] ${lang} 끊겨 보이는 문장 ${choppy.length}개 — 이 녹음은 이미 한 번 새로 녹음해 봤으므로 그대로 씁니다`);
-  } else if (choppy.length > 0) {
-    console.warn(`[audio] ${lang} 낱말 사이가 끊겨 들리는 문장 ${choppy.length}개 (말하는 몫 ${choppy.map((c) => `${Math.round(c.share * 100)}%`).join(", ")}) — 한 번 새로 녹음합니다`);
-    const retake = await cachedTts(script, lang, spoken, true);
-    const retakeTiming = toTiming(sentences, lineIndexes, retake.alignment, lang);
-    const still = choppySentences(retakeTiming);
-    // 새 녹음이 나을 때만 그것을 쓰고 저장본을 바꾼다. 더 나쁜 새 녹음이 저장본을 덮어쓰면
-    // 다음 실행은 그 나쁜 녹음을 받는다
-    if (still.length < choppy.length) {
-      ({ audio, alignment } = retake);
-      timing = retakeTiming;
-      await saveTake(retake);
-    }
-    await blobPut(retakenMark(retake.base), "1");
-    if (still.length > 0) console.warn(`[audio] ${lang} 새로 녹음해도 끊겨 보이는 문장 ${Math.min(still.length, choppy.length)}개 — 그대로 씁니다`);
+  if (choppy.length > 0) {
+    console.warn(`[audio] ${lang} 글자 시각으로 보면 낱말 사이가 벌어진 문장 ${choppy.length}개 — 다시 녹음하지 않습니다`);
   }
 
   const mp3 = path.join(process.cwd(), narrationPath(script.repo, script.date, lang));
