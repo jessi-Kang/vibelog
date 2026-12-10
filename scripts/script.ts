@@ -16,6 +16,7 @@ import { askReader, mergeUnclear, styleUnclear, type Readability, type Unclear }
 import { checkSafety, SafetyBlockError } from "./safety";
 import { CORE_TERMS_REVIEW, CORE_TERMS_RULE_SPOKEN, styleRulesForPrompt } from "./korean-style";
 import { plainReviewItems, plainWriteRules } from "./plain-meaning";
+import { recentShortsShapes, REPEAT_TAG, repeatReviewBlock, repeatWriteBlock } from "./recent-shapes";
 import matter from "gray-matter";
 import { plainTerms } from "../lib/term-marker";
 import { pickIcon } from "./icons";
@@ -868,10 +869,11 @@ function listenToEn(title: string, lines: ShortsLine[]): Promise<Unclear[]> {
 }
 
 /** 내레이션(한국어)만 순서대로 들려준다 — 화면 지시는 듣는 사람이 모른다 */
-function listenTo(title: string, lines: ShortsLine[]): Promise<Unclear[]> {
+function listenTo(title: string, lines: ShortsLine[], shapes: string[] = []): Promise<Unclear[]> {
   return askReader(
     LISTEN_SYSTEM,
-    [`영상 제목: ${title}`, "", ...lines.map((l, i) => `${i + 1}. ${l.ko}`)].join("\n"),
+    // 최근 편의 훅·끝 문장을 같이 주어 같은 틀을 되풀이한 문장도 고르게 한다 (12/11, scripts/recent-shapes.ts)
+    [`영상 제목: ${title}`, "", ...lines.map((l, i) => `${i + 1}. ${l.ko}`)].join("\n") + repeatReviewBlock(shapes, "영상"),
     "listen",
   );
 }
@@ -936,6 +938,8 @@ export async function generateScript(
   }
 
   const client = new Anthropic();
+  // 모든 프로젝트의 최근 편이 어떻게 시작하고 끝났는지 — 쇼츠 끝 문장 50편 중 19편이 "이제"로 시작했다 (12/11)
+  const shapes = recentShortsShapes(date);
   const userPrompt = [
     `레포: ${repo}`,
     `날짜: ${date}`,
@@ -1006,6 +1010,7 @@ export async function generateScript(
           ].join("\n"),
         ]
       : []),
+    ...(shapes.length ? [repeatWriteBlock(shapes, "영상")] : []),
     `데브로그 제목: ${data.title ?? ""}`,
     "데브로그 본문:",
     content,
@@ -1075,7 +1080,7 @@ export async function generateScript(
   // 목록에 있는 어색한 표현은 모델 없이 찾는다 — 검사 모델이 실패해도 이것은 걸린다
   const styleOf = (ls: ShortsLine[]) => styleUnclear(ls.map((l) => l.ko).join("\n"));
   try {
-    unclear = mergeUnclear(await listenTo(title, lines), styleOf(lines));
+    unclear = mergeUnclear(await listenTo(title, lines, shapes), styleOf(lines));
     listen = { before: unclear.length, after: null, rewritten: false, unclear };
   } catch (err) {
     unclear = styleOf(lines);
@@ -1197,6 +1202,7 @@ export async function generateScript(
         "  살려 관계를 밝힙니다. 데브로그 본문에 없는 복합명사를 새로 만들지 않습니다.",
         "- 자막 길이가 넘치면 줄이지 말고 문장을 쪼갭니다. 문장 수 상한은 그대로입니다.",
         "- 기술 용어(커밋, 레포, 배포, 도구 이름 등)는 다른 말로 바꾸거나 빼지 않습니다. 처음 나올 때만 짧게 풀어 말합니다.",
+        `- \`${REPEAT_TAG}\`로 시작하는 이유가 붙은 문장은 시청자가 최근 다른 영상에서 이미 들은 첫마디·끝맺음입니다. 낱말만 바꾸지 말고 그날 일어난 일 자체로 시작하거나, 달라진 것을 그대로 말하는 다른 문장 모양으로 고칩니다.`,
         "- 고친 문장의 keywords·stat·en·koLines·enLines도 고친 문장에 맞춥니다. 화면·그림 지정은 유지합니다.",
         "",
       );
@@ -1261,7 +1267,7 @@ export async function generateScript(
     if (extras.length > 0) console.warn(`[script] 훅이 아직 ${extras.length + 1}문장입니다`);
     if (longs.length > 0) console.warn(`[script] 훅이 아직 ${HOOK_MAX}자를 넘습니다 (${longs.length}문장) — 렌더가 글자를 줄여 받는다`);
     if (unclear.length > 0) {
-      const left = await listenTo(title, lines).catch(() => null);
+      const left = await listenTo(title, lines, shapes).catch(() => null);
       listen = {
         before: unclear.length,
         after: left ? mergeUnclear(left, styleOf(lines)).length : null,
