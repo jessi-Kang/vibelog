@@ -353,17 +353,22 @@ export async function generateArt(repo: string, date: string): Promise<void> {
   const style: ArtStyle = process.env.ART_STYLE === "papercut" ? "papercut" : "flat";
   const index = await loadArtIndex();
   let added = false;
+  // 이 편에서 이미 쓴 그림 — 한 편 안에서는 같은 그림을 두 번 쓰지 않는다 (12/10). 비슷하면 다시 쓰는
+  // 목록에는 방금 이 편에서 그린 그림도 들어가서, 묘사가 비슷한 다음 문장이 그 그림을 그대로 받아
+  // 같은 그림이 한 편에 두 번 나왔다
+  const usedHere = new Set<string>();
   for (const { l, index: lineIndex } of targets) {
     const name = `line-${lineIndex}`;
     const art = l.art as string;
     // 비슷한 그림을 이미 만들었으면 그것을 다시 쓴다 — 같은 테마·그림체에서 묘사의 낱말이 많이 겹치면
-    const hit = findSimilarArt(index, theme, style, art);
+    const hit = findSimilarArt(index.filter((e) => !usedHere.has(e.id)), theme, style, art);
     if (hit) {
       const data = await blobGet(`${ART_DIR}/${hit.entry.id}.${hit.entry.ext}`);
       if (data && hazyBackground(data, hit.entry.ext)) {
         console.warn(`[art] ${name} 다시 쓰려던 그림의 배경이 덜 지워져 있어 새로 그립니다 —${hazeNote(data, hit.entry.ext)}`);
       } else if (data) {
         fs.writeFileSync(path.join(dir, `${name}.${hit.entry.ext}`), data);
+        usedHere.add(hit.entry.id);
         console.log(`[art] ${name}.${hit.entry.ext} 비슷한 그림을 다시 씀 (낱말 겹침 ${hit.score.toFixed(2)}${hazeNote(data, hit.entry.ext)})`);
         continue;
       }
@@ -379,6 +384,7 @@ export async function generateArt(repo: string, date: string): Promise<void> {
       fs.writeFileSync(path.join(dir, `${name}.${r.ext}`), r.data);
       console.log(`[art] ${name}.${r.ext} 생성 (${r.provider} ${r.model}${hazeNote(r.data, r.ext)})`);
       const id = createHash("sha256").update(`${theme}|${style}|${art}`).digest("hex").slice(0, 16);
+      usedHere.add(id);
       await blobPut(`${ART_DIR}/${id}.${r.ext}`, r.data);
       // 같은 묘사로 다시 그린 그림은 같은 id라 Blob 파일을 덮어쓴다 — 목록에도 한 줄만 남긴다
       const at = index.findIndex((e) => e.id === id);
