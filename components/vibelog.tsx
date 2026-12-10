@@ -6,7 +6,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Project, RunLogLine } from "@/lib/content";
 import { publicHomepage } from "@/lib/public-homepage";
-import { humanizeLastActive } from "@/lib/format";
+import { fmtNum, humanizeLastActive } from "@/lib/format";
 import { projectColor } from "@/lib/project-color";
 import { T, useLang } from "./lang";
 import { projectBlurb, projectIconOf, projectName } from "@/lib/project-name";
@@ -131,15 +131,40 @@ export function ProjectCard({ project }: { project: Project }) {
 /** "generate · vibelog/2026-09-10.md" — 여러 프로젝트가 섞이는 실행에서
  * 어느 프로젝트의 줄인지 한눈에 갈리게, "· 레포/" 의 레포 이름만 띄운다 */
 function emphasizeRepo(text: string): ReactNode {
-  const m = text.match(/^(.*· )([A-Za-z0-9._-]+)(\/.*)$/);
+  const m = text.match(/^(.*· )?([A-Za-z0-9._-]+)(\/.*)$/);
   if (!m) return text;
   return (
     <>
-      {m[1]}
+      {m[1] ?? ""}
       <span className="font-medium text-ink">{m[2]}</span>
       {m[3]}
     </>
   );
+}
+
+/* 실행 기록의 단계 이름 색 — 에디터의 구문 색처럼 단계 종류만 가른다 (12/11 B안).
+   눈이 피곤하지 않게 사이트 상태색을 한 단계 눌러 쓴다. 없는 단계는 본문색 그대로 */
+const STEP_COLOR: Record<string, string> = {
+  generate: "text-accent/80",
+  publish: "text-accent/80",
+  safety: "text-accent/80",
+  review: "text-rest/85",
+  ground: "text-rest/85",
+  listen: "text-rest/85",
+  name: "text-rest/85",
+  figures: "text-preview/85",
+  shorts: "text-preview/85",
+  warn: "text-warn/85",
+  block: "text-danger/85",
+};
+
+/** "review   · vibelog/… · 토큰 in 3,393 · out 1,131" → 단계 이름 / 본문 / 토큰 수치.
+ * 토큰 수치는 비용을 재는 자라 본문보다 한 발 물러나게 따로 뗀다 */
+function splitRunLine(text: string) {
+  const m = text.match(/^([a-z]+)\s*· (.*)$/);
+  if (!m) return { step: null, body: text, cost: "" };
+  const c = m[2].match(/^(.*?)( · (?:(?:대본|script) )?(?:토큰|tokens) .*| · Jev (?:토큰|tokens) .*)$/);
+  return { step: m[1], body: c ? c[1] : m[2], cost: c ? c[2] : "" };
 }
 
 /** "오늘/어제/N일 전"을 방문 시점 기준으로 — 정적 빌드 값은 자정이 지나면
@@ -161,44 +186,70 @@ export function RunLog({
   // 관리자에게는 미공개 프로젝트 이름을 가리지 않은 원래 줄 (components/private-data.tsx)
   const priv = usePrivate();
   const lines = priv?.run?.lines ?? publicLines;
-  const pick = (l: RunLogLine) =>
-    emphasizeRepo(lang === "en" ? (l.textEn ?? l.text) : l.text);
   return (
-    // 판은 테두리만, 줄은 안쪽에서 스크롤한다 — 높이가 줄어도 테두리는 제자리에 남는다.
-    // 스크롤 영역은 키보드로도 내릴 수 있게 포커스를 받는다
+    // 판은 테두리만, 줄은 안쪽에서 스크롤한다 — 높이가 줄어도 테두리와 탭 줄은 제자리에 남는다.
+    // 코드 에디터처럼 위에 파일 탭, 왼쪽에 줄 번호 (12/11, 시안 B안). 실행 시각은 제목 줄에
+    // 이미 있어 탭 줄에는 줄 수만 둔다. 스크롤 영역은 키보드로도 내릴 수 있게 포커스를 받는다
     <Card
       inset
       className={`flex min-h-0 flex-col overflow-hidden ${className}`}
     >
+      <div className="flex h-8 flex-none items-stretch border-b border-line bg-bg-deep font-mono text-xs">
+        <span className="-mb-px flex items-center gap-1.5 border-r border-line bg-bg px-3.5 text-ink-soft shadow-[inset_0_1px_0_var(--color-accent)]">
+          <span aria-hidden className="text-accent/80">
+            ›_
+          </span>
+          run.log
+        </span>
+        <span className="ml-auto flex items-center px-3.5 text-2xs tabular-nums text-muted">
+          {lang === "en" ? `${fmtNum(lines.length)} lines` : `${fmtNum(lines.length)}줄`}
+        </span>
+      </div>
       <div
         tabIndex={0}
         role="region"
         aria-label={lang === "en" ? "Last run log" : "지난 실행 기록"}
-        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain rounded-lg px-5 py-[18px] font-mono text-[12.5px] leading-[1.9] text-muted focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain py-2.5 font-mono text-[12.5px] leading-[1.9] text-muted focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
       >
         {lines.map((l, i) => {
-          if (l.kind === "cmd")
-            return (
-              <div key={i} className="text-ink">
-                $ {pick(l)}
-              </div>
-            );
-          if (l.kind === "fail")
-            return (
-              <div key={i}>
-                <span className="text-danger">✗</span> {pick(l)}
-              </div>
-            );
-          if (l.kind === "cur")
-            return (
-              <div key={i} className="text-accent">
-                → {pick(l)}
-                <span className="vl-blink">▍</span>
-              </div>
+          const text = lang === "en" ? (l.textEn ?? l.text) : l.text;
+          const { step, body, cost } = splitRunLine(text);
+          const mark =
+            l.kind === "fail" ? (
+              <span className="text-danger">✗</span>
+            ) : l.kind === "cur" ? (
+              <span className="text-accent">→</span>
+            ) : (
+              <span className="text-accent/80">✓</span>
             );
           return (
-            <div key={i}>
-              <span className="text-accent">✓</span> {pick(l)}
+            <div key={i} className="flex">
+              {/* 줄 번호는 꾸밈 — 화면 읽기 프로그램에는 읽히지 않는다 */}
+              <span
+                aria-hidden
+                className="w-9 flex-none select-none pr-3 text-right tabular-nums text-muted/45 sm:w-10"
+              >
+                {i + 1}
+              </span>
+              {l.kind === "cmd" ? (
+                <span className="min-w-0 pr-4 text-ink">$ {text}</span>
+              ) : (
+                // 넘친 줄은 단계 이름 다음 자리에 맞춰 들여 쓴다(내어쓰기). 좁은 화면은
+                // 들여 쓸 폭이 아까워 표시 글자(✓) 다음 자리까지만 들인다
+                <span className="min-w-0 whitespace-pre-wrap break-words pr-4 pl-[2ch] -indent-[2ch] sm:pl-[13ch] sm:-indent-[13ch]">
+                  {mark}{" "}
+                  {step ? (
+                    <>
+                      <span className={STEP_COLOR[step] ?? "text-ink-soft/90"}>{step.padEnd(9)}</span>
+                      <span className="text-line-strong">·</span> {emphasizeRepo(body)}
+                      {cost && <span className="text-muted/80">{cost}</span>}
+                    </>
+                  ) : (
+                    emphasizeRepo(body)
+                  )}
+                  {l.kind === "cur" && <span className="vl-blink">▍</span>}
+                </span>
+              )}
             </div>
           );
         })}
