@@ -1,6 +1,6 @@
 {
   "template": "fail",
-  "music": "ship-it",
+  "music": "tense",
   "theme": "terminal",
   "repo": "vibelog",
   "date": "2026-12-10",
@@ -8,86 +8,24 @@
   "lines": [
     {
       "scene": "hook",
-      "ko": "검사에 막힌 댓글은 제한 밖이었습니다.",
-      "en": "Comments blocked by the check skipped the limit.",
+      "ko": "검사에 막힌 댓글은 제한 없이 보내졌습니다",
+      "en": "Blocked comments could be sent without limit",
       "keywords": [
-        "제한 밖이었습니다."
+        "제한 없이"
       ],
       "keywordsEn": [
-        "skipped the limit."
+        "without limit"
       ],
       "koLines": [
-        "검사에 막힌",
-        "댓글은",
-        "제한 밖이었습니다."
+        "검사에 막힌 댓글은",
+        "제한 없이",
+        "보내졌습니다"
       ],
       "enLines": [
-        "Comments blocked",
-        "by the check",
-        "skipped the limit."
+        "Blocked comments",
+        "could be sent",
+        "without limit"
       ]
-    },
-    {
-      "scene": "fail",
-      "ko": "바깥 서비스가 댓글이 안전한지 검사합니다.",
-      "en": "An outside service checks if a comment is safe.",
-      "keywords": [
-        "바깥 서비스가"
-      ],
-      "keywordsEn": [
-        "outside service",
-        "safe."
-      ],
-      "koLines": [
-        "바깥 서비스가",
-        "댓글이 안전한지 검사합니다."
-      ],
-      "enLines": [
-        "An outside service checks",
-        "if a comment is safe."
-      ],
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "댓글을 보내면",
-          "바깥 서비스가 검사",
-          "통과하면 올라감"
-        ],
-        "labelsEn": [
-          "Comment sent",
-          "Outside service checks",
-          "Passes, goes up"
-        ],
-        "icons": [
-          {
-            "name": "tabler:message",
-            "paths": [
-              {
-                "d": "M8 9h8m-8 4h6m4-9a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"
-              }
-            ]
-          },
-          {
-            "name": "tabler:shield-search",
-            "paths": [
-              {
-                "d": "M12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3c.539 1.832.627 3.747.283 5.588"
-              },
-              {
-                "d": "M15 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.2 2.2L22 22"
-              }
-            ]
-          },
-          {
-            "name": "tabler:message-check",
-            "paths": [
-              {
-                "d": "M8 9h8m-8 4h6m-3.01 6.206L8 21v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6m-6 6l2 2l4-4"
-              }
-            ]
-          }
-        ]
-      }
     },
     {
       "scene": "fail",
@@ -97,7 +35,7 @@
         "1분에 3개까지만"
       ],
       "keywordsEn": [
-        "3 per minute."
+        "3 per minute"
       ],
       "koLines": [
         "댓글은 1분에 3개까지만",
@@ -107,163 +45,128 @@
         "Comments are limited",
         "to 3 per minute."
       ],
+      "stat": "3개",
+      "statEn": "3 per minute",
       "diagram": {
-        "kind": "numberline",
+        "kind": "fork",
         "labels": [
-          "1분에 올릴 수 있는 개수",
-          "3개",
-          "4개째"
+          "보낸 댓글",
+          "개수에 셈",
+          "안 셈",
+          "통과",
+          "막힘"
         ],
         "labelsEn": [
-          "Comments allowed per minute",
-          "3",
-          "4th"
-        ]
+          "Sent comment",
+          "Counted",
+          "Not counted",
+          "Passed",
+          "Blocked"
+        ],
+        "pick": 2
       }
     },
     {
       "scene": "fail",
-      "ko": "그런데 막힌 댓글은 개수에 안 들어갔습니다.",
-      "en": "But blocked comments weren't counted at all.",
+      "ko": "개수에는 검사를 통과한 댓글만 셌습니다.",
+      "en": "But only comments that passed the check were counted.",
       "keywords": [
-        "안 들어갔습니다."
+        "통과한 댓글만"
       ],
       "keywordsEn": [
-        "weren't counted"
+        "only",
+        "passed the check"
       ],
       "koLines": [
-        "그런데 막힌 댓글은",
-        "개수에 안 들어갔습니다."
+        "개수에는",
+        "검사를 통과한 댓글만 셌습니다."
       ],
       "enLines": [
-        "But blocked comments",
-        "weren't counted at all."
+        "But only comments that passed",
+        "the check were counted."
       ],
       "diagram": {
         "kind": "fork",
         "labels": [
           "보낸 댓글",
+          "개수에 셈",
           "안 셈",
-          "셈",
-          "막힌 댓글",
-          "올라간 댓글"
+          "통과",
+          "막힘"
         ],
         "labelsEn": [
           "Sent comment",
-          "Not counted",
           "Counted",
-          "Blocked",
-          "Posted"
+          "Not counted",
+          "Passed",
+          "Blocked"
         ],
-        "pick": 1
+        "pick": 2
       }
     },
     {
       "scene": "fail",
-      "ko": "보낼 때마다 바깥 서비스가 또 검사했습니다.",
-      "en": "Every send made the outside service check again.",
+      "ko": "그래서 바깥 서비스가 매번 다시 검사했습니다.",
+      "en": "So the outside service checked them again every time.",
       "keywords": [
-        "보낼 때마다"
+        "매번 다시"
       ],
       "keywordsEn": [
-        "Every send",
-        "check again."
+        "every time"
       ],
       "koLines": [
-        "보낼 때마다",
-        "바깥 서비스가 또 검사했습니다."
+        "그래서 바깥 서비스가",
+        "매번 다시 검사했습니다."
       ],
       "enLines": [
-        "Every send made the outside",
-        "service check again."
+        "So the outside service",
+        "checked them again every time."
       ],
       "diagram": {
-        "kind": "pipeline",
+        "kind": "numberline",
         "labels": [
-          "막힌 댓글 보냄",
-          "바깥 서비스 검사",
-          "또 보냄",
-          "또 검사"
+          "1분에 3개까지",
+          "늘 0개",
+          "4개째 멈춤"
         ],
         "labelsEn": [
-          "Blocked comment sent",
-          "Outside check",
-          "Sent again",
-          "Checked again"
-        ],
-        "icons": [
-          {
-            "name": "tabler:message-off",
-            "paths": [
-              {
-                "d": "M8 9h1m4 0h3m-8 4h5M8 4h10a3 3 0 0 1 3 3v8c0 .577-.163 1.116-.445 1.573M18 18h-5l-5 3v-3H6a3 3 0 0 1-3-3V7c0-1.085.576-2.036 1.439-2.562M3 3l18 18"
-              }
-            ]
-          },
-          {
-            "name": "tabler:shield-search",
-            "paths": [
-              {
-                "d": "M12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3c.539 1.832.627 3.747.283 5.588"
-              },
-              {
-                "d": "M15 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.2 2.2L22 22"
-              }
-            ]
-          },
-          {
-            "name": "tabler:message-off",
-            "paths": [
-              {
-                "d": "M8 9h1m4 0h3m-8 4h5M8 4h10a3 3 0 0 1 3 3v8c0 .577-.163 1.116-.445 1.573M18 18h-5l-5 3v-3H6a3 3 0 0 1-3-3V7c0-1.085.576-2.036 1.439-2.562M3 3l18 18"
-              }
-            ]
-          },
-          {
-            "name": "tabler:shield-search",
-            "paths": [
-              {
-                "d": "M12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3c.539 1.832.627 3.747.283 5.588"
-              },
-              {
-                "d": "M15 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.2 2.2L22 22"
-              }
-            ]
-          }
+          "3 per minute",
+          "always 0",
+          "4th stops"
         ]
       }
     },
     {
       "scene": "build",
-      "ko": "검사 전에 개수부터 확인하게 바꿨습니다.",
-      "en": "Now the count is checked before the content check.",
+      "ko": "검사보다 개수를 먼저 세도록 순서를 바꿨습니다.",
+      "en": "I changed the order so the count runs before the check.",
       "keywords": [
-        "개수부터"
+        "개수를 먼저"
       ],
       "keywordsEn": [
-        "count is checked before"
+        "before the check"
       ],
       "koLines": [
-        "검사 전에 개수부터",
-        "확인하게 바꿨습니다."
+        "검사보다 개수를 먼저 세도록",
+        "순서를 바꿨습니다."
       ],
       "enLines": [
-        "Now the count is checked",
-        "before the content check."
+        "I changed the order so the count",
+        "runs before the check."
       ],
       "diagram": {
         "kind": "beforeafter",
         "labels": [
-          "검사 먼저",
-          "막히면 안 셈",
-          "개수 먼저",
-          "막혀도 셈"
+          "내용 검사",
+          "개수 세기",
+          "개수 세기",
+          "내용 검사"
         ],
         "labelsEn": [
-          "Check first",
-          "Blocked: uncounted",
-          "Count first",
-          "Blocked: counted"
+          "Content check",
+          "Count",
+          "Count",
+          "Content check"
         ],
         "icons": [
           {
@@ -271,14 +174,6 @@
             "paths": [
               {
                 "d": "M11.46 20.846A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3a12 12 0 0 1-.09 7.06M15 19l2 2l4-4"
-              }
-            ]
-          },
-          {
-            "name": "tabler:message-off",
-            "paths": [
-              {
-                "d": "M8 9h1m4 0h3m-8 4h5M8 4h10a3 3 0 0 1 3 3v8c0 .577-.163 1.116-.445 1.573M18 18h-5l-5 3v-3H6a3 3 0 0 1-3-3V7c0-1.085.576-2.036 1.439-2.562M3 3l18 18"
               }
             ]
           },
@@ -291,10 +186,18 @@
             ]
           },
           {
-            "name": "tabler:message-check",
+            "name": "tabler:list-numbers",
             "paths": [
               {
-                "d": "M8 9h8m-8 4h6m-3.01 6.206L8 21v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6m-6 6l2 2l4-4"
+                "d": "M11 6h9m-9 6h9m-8 6h8M4 16a2 2 0 1 1 4 0c0 .591-.5 1-1 1.5L4 20h4M6 10V4L4 6"
+              }
+            ]
+          },
+          {
+            "name": "tabler:shield-check",
+            "paths": [
+              {
+                "d": "M11.46 20.846A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3a12 12 0 0 1-.09 7.06M15 19l2 2l4-4"
               }
             ]
           }
@@ -303,31 +206,28 @@
     },
     {
       "scene": "build",
-      "ko": "막힌 댓글도 따로 기록해 1분 제한에 셉니다.",
-      "en": "Blocked comments are recorded and count toward the limit.",
+      "ko": "막힌 댓글도 따로 기록해 두고 같이 셉니다.",
+      "en": "Blocked comments are logged and counted too.",
       "keywords": [
         "따로 기록해"
       ],
       "keywordsEn": [
-        "recorded"
+        "logged"
       ],
       "koLines": [
-        "막힌 댓글도 따로 기록해",
-        "1분 제한에 셉니다."
+        "막힌 댓글도 따로 기록해 두고",
+        "같이 셉니다."
       ],
       "enLines": [
-        "Blocked comments are recorded",
-        "and count toward the limit."
+        "Blocked comments are logged",
+        "and counted too."
       ],
-      "art": "a hand making tally marks next to a small stack of returned envelopes",
+      "art": "a hand placing a rejected envelope onto a tally sheet",
       "icon": {
-        "name": "tabler:clipboard-list",
+        "name": "tabler:notes",
         "paths": [
           {
-            "d": "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"
-          },
-          {
-            "d": "M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2m0 7h.01M13 12h2m-6 4h.01M13 16h2"
+            "d": "M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zm4 2h6m-6 4h6m-6 4h4"
           }
         ]
       }
@@ -335,22 +235,21 @@
     {
       "scene": "demo",
       "ko": "기록에는 누가 언제 보냈는지만 남깁니다.",
-      "en": "The record keeps only who sent it and when.",
+      "en": "The log keeps only who sent it and when.",
       "keywords": [
         "누가 언제"
       ],
       "keywordsEn": [
-        "who sent it and when."
+        "who sent it"
       ],
       "koLines": [
-        "기록에는 누가 언제",
-        "보냈는지만 남깁니다."
+        "기록에는",
+        "누가 언제 보냈는지만 남깁니다."
       ],
       "enLines": [
-        "The record keeps only",
+        "The log keeps only",
         "who sent it and when."
       ],
-      "art": "a small notebook page with only a person silhouette and a clock drawn on it",
       "icon": {
         "name": "tabler:user",
         "paths": [
@@ -361,43 +260,50 @@
       }
     },
     {
-      "scene": "next",
-      "ko": "배포한 뒤 글에 댓글을 직접 달아 보겠습니다.",
-      "en": "After deploying, I'll post a comment myself.",
+      "scene": "demo",
+      "ko": "이제 막힌 댓글도 1분에 3개까지입니다.",
+      "en": "Now blocked comments also stop at 3 per minute.",
       "keywords": [
-        "배포한 뒤"
+        "막힌 댓글도"
       ],
       "keywordsEn": [
-        "After deploying,"
+        "also stop"
       ],
       "koLines": [
-        "배포한 뒤 글에",
-        "댓글을 직접 달아 보겠습니다."
+        "이제 막힌 댓글도",
+        "1분에 3개까지입니다."
       ],
       "enLines": [
-        "After deploying,",
-        "I'll post a comment myself."
+        "Now blocked comments also",
+        "stop at 3 per minute."
       ],
-      "screen": "/log",
-      "shot": "whole"
+      "art": "three envelopes passing through a mail slot while a fourth envelope is held back outside the door",
+      "icon": {
+        "name": "tabler:message-circle-off",
+        "paths": [
+          {
+            "d": "M8.595 4.577c3.223-1.176 7.025-.61 9.65 1.63c2.982 2.543 3.601 6.523 1.636 9.66m-1.908 2.109C15.186 20.166 11.083 20.642 7.7 19L3 20l1.3-3.9C2.071 12.804 2.806 8.589 5.98 6.043M3 3l18 18"
+          }
+        ]
+      }
     },
     {
       "scene": "end",
-      "ko": "이제는 막혀도 1분에 3번까지입니다.",
-      "en": "Blocked or not, it's 3 a minute now.",
+      "ko": "막힌 댓글을 계속 보내도 검사 전에 멈춥니다.",
+      "en": "Repeated blocked comments now stop before the check.",
       "keywords": [
-        "막혀도"
+        "검사 전에"
       ],
       "keywordsEn": [
-        "Blocked or not,"
+        "before"
       ],
       "koLines": [
-        "이제는 막혀도",
-        "1분에 3번까지입니다."
+        "막힌 댓글을 계속 보내도",
+        "검사 전에 멈춥니다."
       ],
       "enLines": [
-        "Blocked or not,",
-        "it's 3 a minute now."
+        "Repeated blocked comments",
+        "now stop before the check."
       ]
     }
   ],
@@ -408,10 +314,10 @@
   "failCard": {
     "title": "막힌 댓글은 안 셌다",
     "titleEn": "Blocked comments weren't counted",
-    "before": "막힌 댓글은 1분 제한에 안 들어갔다",
-    "after": "막힌 댓글도 1분 제한에 같이 센다",
-    "beforeEn": "Blocked comments skipped the per-minute limit",
-    "afterEn": "Blocked comments now count toward the limit"
+    "before": "막힌 댓글은 개수에 안 들어감",
+    "after": "막힌 댓글도 1분 제한에 같이 셈",
+    "beforeEn": "Blocked comments never entered the count",
+    "afterEn": "Blocked comments now count toward the per-minute limit"
   },
   "commits": [
     [
@@ -468,24 +374,16 @@
   "commitCount": 6,
   "handle": "vibelog.space",
   "captions": {
-    "ko": "검사에 막힌 댓글은 1분에 3개 제한에 들어가지 않아, 보낼 때마다 바깥 서비스를 불렀습니다. 개수를 먼저 세도록 순서를 바꾸고 막힌 댓글도 같이 세게 했습니다.",
-    "en": "Comments blocked by the safety check didn't count toward the 3-per-minute limit, so every send called the outside service. I moved the count before the check and now blocked comments count too."
+    "ko": "검사에 막힌 댓글은 1분에 3개 제한에 세지 않아서, 보낼 때마다 바깥 서비스가 다시 검사했습니다. 순서를 바꿔 개수를 먼저 세고, 막힌 댓글도 같이 세게 했습니다.",
+    "en": "Comments blocked by the safety check didn't count toward the 3-per-minute limit, so each one triggered the outside service again. I flipped the order so the count comes first and blocked comments count too."
   },
   "hashtags": [
     "#vibelog",
     "#데브로그",
-    "#댓글",
+    "#개발일지",
     "#ratelimit",
-    "#삽질기록",
-    "#devlog",
-    "#webdev"
-  ],
-  "media": {
-    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.poster.jpg?v=mxhn133m",
-    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.ko.mp4?v=mxhn15da",
-    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.ko.sm.mp4?v=mxhn1cix",
-    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.en.poster.jpg?v=mxhn2uas",
-    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.en.mp4?v=mxhn2wh5",
-    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.en.sm.mp4?v=mxhn337c"
-  }
+    "#댓글",
+    "#webdev",
+    "#삽질"
+  ]
 }

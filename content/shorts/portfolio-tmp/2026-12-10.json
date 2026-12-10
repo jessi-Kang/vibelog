@@ -9,7 +9,7 @@
     {
       "scene": "hook",
       "ko": "토큰 없이도 포트폴리오가 보였습니다.",
-      "en": "My portfolio was readable without a token.",
+      "en": "My portfolio showed up without a token.",
       "keywords": [
         "토큰 없이도"
       ],
@@ -22,50 +22,100 @@
         "보였습니다."
       ],
       "enLines": [
-        "My portfolio was",
-        "readable",
+        "My portfolio",
+        "showed up",
         "without a token."
       ]
     },
     {
       "scene": "fail",
-      "ko": "토큰은 방문자마다 주는 입장 코드입니다.",
-      "en": "A token is an entry code each visitor gets.",
+      "ko": "방문자는 따로 받은 토큰을 넣어야 들어오게 했습니다.",
+      "en": "Each visitor had to enter their own token to get in.",
       "keywords": [
-        "입장 코드입니다."
+        "따로 받은 토큰을"
       ],
       "keywordsEn": [
-        "entry code"
+        "their own token"
       ],
       "koLines": [
-        "토큰은 방문자마다 주는",
-        "입장 코드입니다."
+        "방문자는 따로 받은 토큰을",
+        "넣어야 들어오게 했습니다."
       ],
       "enLines": [
-        "A token is an entry code",
-        "each visitor gets."
+        "Each visitor had to enter",
+        "their own token to get in."
       ],
       "diagram": {
         "kind": "pipeline",
         "labels": [
-          "방문자",
-          "토큰 입력",
+          "토큰 받기",
+          "입력창에 넣기",
           "포트폴리오 열림"
         ],
         "labelsEn": [
-          "Visitor",
-          "Enters token",
+          "Get a token",
+          "Enter it",
           "Portfolio opens"
         ],
         "icons": [
           {
-            "name": "tabler:user",
+            "name": "tabler:ticket",
             "paths": [
               {
-                "d": "M8 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"
+                "d": "M15 5v2m0 4v2m0 4v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2"
               }
             ]
           },
+          {
+            "name": "tabler:forms",
+            "paths": [
+              {
+                "d": "M12 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3M6 3a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3m7-14h7a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-7M5 7H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h1m12-5h.01M13 12h.01"
+              }
+            ]
+          },
+          {
+            "name": "tabler:door-enter",
+            "paths": [
+              {
+                "d": "M13 12v.01M3 21h18M5 21V5a2 2 0 0 1 2-2h6m4 10.5V21m4-14h-7m3-3l-3 3l3 3"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "토큰 확인을 방문자의 브라우저가 했습니다.",
+      "en": "The visitor's browser did the token check.",
+      "keywords": [
+        "브라우저가"
+      ],
+      "keywordsEn": [
+        "browser"
+      ],
+      "koLines": [
+        "토큰 확인을",
+        "방문자의 브라우저가 했습니다."
+      ],
+      "enLines": [
+        "The visitor's browser",
+        "did the token check."
+      ],
+      "diagram": {
+        "kind": "pipeline",
+        "labels": [
+          "토큰 입력",
+          "브라우저가 확인",
+          "포트폴리오 열림"
+        ],
+        "labelsEn": [
+          "Enter token",
+          "Browser checks",
+          "Portfolio opens"
+        ],
+        "icons": [
           {
             "name": "tabler:key",
             "paths": [
@@ -75,51 +125,6 @@
             ]
           },
           {
-            "name": "tabler:lock-open",
-            "paths": [
-              {
-                "d": "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"
-              },
-              {
-                "d": "M11 16a1 1 0 1 0 2 0a1 1 0 1 0-2 0m-3-5V6a4 4 0 0 1 8 0"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "토큰 확인을 브라우저가 직접 했습니다.",
-      "en": "The visitor's browser checked the token itself.",
-      "keywords": [
-        "브라우저가"
-      ],
-      "keywordsEn": [
-        "browser"
-      ],
-      "koLines": [
-        "토큰 확인을",
-        "브라우저가 직접 했습니다."
-      ],
-      "enLines": [
-        "The visitor's browser",
-        "checked the token itself."
-      ],
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "방문자 브라우저",
-          "토큰 기록 읽기",
-          "직접 확인"
-        ],
-        "labelsEn": [
-          "Visitor's browser",
-          "Reads token records",
-          "Checks it itself"
-        ],
-        "icons": [
-          {
             "name": "tabler:browser",
             "paths": [
               {
@@ -128,24 +133,10 @@
             ]
           },
           {
-            "name": "tabler:database",
+            "name": "tabler:folder-open",
             "paths": [
               {
-                "d": "M4 6a8 3 0 1 0 16 0A8 3 0 1 0 4 6"
-              },
-              {
-                "d": "M4 6v6a8 3 0 0 0 16 0V6"
-              },
-              {
-                "d": "M4 12v6a8 3 0 0 0 16 0v-6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:check",
-            "paths": [
-              {
-                "d": "m5 12l5 5L20 7"
+                "d": "m5 19l2.757-7.351A1 1 0 0 1 8.693 11H21a1 1 0 0 1 .986 1.164l-.996 5.211A2 2 0 0 1 19.026 19za2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v2"
               }
             ]
           }
@@ -154,71 +145,67 @@
     },
     {
       "scene": "fail",
-      "ko": "데이터베이스가 누구에게나 열려 있었습니다.",
-      "en": "So the database was open to everyone.",
+      "ko": "그런데 내용을 담은 Firestore에 누구든 요청하면 다 보였습니다.",
+      "en": "But anyone asking Firestore, where the content lives, could see it all.",
       "keywords": [
-        "누구에게나"
+        "누구든"
       ],
       "keywordsEn": [
-        "open to everyone."
+        "anyone"
       ],
       "koLines": [
-        "데이터베이스가",
-        "누구에게나 열려 있었습니다."
+        "그런데 내용을 담은 Firestore에",
+        "누구든 요청하면 다 보였습니다."
       ],
       "enLines": [
-        "So the database",
-        "was open to everyone."
+        "But anyone asking Firestore,",
+        "where the content lives, could see it all."
       ],
       "diagram": {
         "kind": "fork",
         "labels": [
-          "데이터베이스",
+          "Firestore",
+          "토큰 확인",
           "내용 보임",
-          "내용 보임",
-          "토큰 있음",
-          "토큰 없음"
+          "입력창",
+          "바로 요청"
         ],
         "labelsEn": [
-          "Database",
-          "Content shown",
-          "Content shown",
-          "With token",
-          "No token"
+          "Firestore",
+          "token checked",
+          "content shown",
+          "input box",
+          "direct request"
         ]
       }
     },
     {
       "scene": "build",
-      "ko": "이제는 서버가 토큰을 확인합니다.",
-      "en": "Now the server checks the token.",
+      "ko": "토큰 확인을 서버로 옮겼습니다.",
+      "en": "I moved the token check to the server.",
       "keywords": [
-        "서버가"
+        "서버로"
       ],
       "keywordsEn": [
-        "server"
-      ],
-      "koLines": [
-        "이제는 서버가",
-        "토큰을 확인합니다."
+        "to the server."
       ],
       "enLines": [
-        "Now the server",
-        "checks the token."
+        "I moved the token check",
+        "to the server."
       ],
       "diagram": {
         "kind": "beforeafter",
         "labels": [
-          "브라우저가 확인",
+          "브라우저",
           "누구나 읽음",
-          "서버가 확인",
-          "토큰 있어야 읽음"
+          "서버",
+          "확인 후 읽음"
         ],
         "labelsEn": [
-          "Browser checks",
-          "Anyone reads",
-          "Server checks",
-          "Token required"
+          "Browser",
+          "anyone reads",
+          "Server",
+          "read after check"
         ],
         "icons": [
           {
@@ -264,23 +251,23 @@
     },
     {
       "scene": "build",
-      "ko": "확인된 방문자만 내용을 읽을 수 있습니다.",
-      "en": "Only checked visitors can read the content.",
+      "ko": "그래서 토큰을 확인한 방문자만 내용을 읽습니다.",
+      "en": "So only checked visitors can read it.",
       "keywords": [
-        "확인된 방문자만"
+        "방문자만"
       ],
       "keywordsEn": [
-        "Only checked visitors"
+        "only checked visitors"
       ],
       "koLines": [
-        "확인된 방문자만",
-        "내용을 읽을 수 있습니다."
+        "그래서 토큰을 확인한 방문자만",
+        "내용을 읽습니다."
       ],
       "enLines": [
-        "Only checked visitors",
-        "can read the content."
+        "So only checked visitors",
+        "can read it."
       ],
-      "art": "a guard at a single door looking at a ticket before letting one visitor through",
+      "art": "a door that opens only for a visitor holding up a ticket",
       "icon": {
         "name": "tabler:user-check",
         "paths": [
@@ -292,53 +279,130 @@
     },
     {
       "scene": "demo",
-      "ko": "PR을 올릴 때마다 테스트가 돌게 했습니다.",
-      "en": "Tests now run on every PR.",
+      "ko": "토큰 기록과 방문 기록은 소유자만 봅니다.",
+      "en": "Token and visit records are owner-only.",
       "keywords": [
-        "테스트가"
+        "소유자만"
       ],
       "keywordsEn": [
-        "Tests"
+        "owner-only."
+      ],
+      "koLines": [
+        "토큰 기록과 방문 기록은",
+        "소유자만 봅니다."
+      ],
+      "enLines": [
+        "Token and visit records",
+        "are owner-only."
+      ],
+      "icon": {
+        "name": "tabler:lock",
+        "paths": [
+          {
+            "d": "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"
+          },
+          {
+            "d": "M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "PR을 올릴 때마다 토큰 없이 읽히는지 테스트합니다.",
+      "en": "Every PR now runs a test for tokenless reads.",
+      "keywords": [
+        "토큰 없이"
+      ],
+      "keywordsEn": [
+        "tokenless"
       ],
       "koLines": [
         "PR을 올릴 때마다",
-        "테스트가 돌게 했습니다."
+        "토큰 없이 읽히는지 테스트합니다."
       ],
-      "icon": {
-        "name": "tabler:git-pull-request",
-        "paths": [
+      "enLines": [
+        "Every PR now runs a test",
+        "for tokenless reads."
+      ],
+      "diagram": {
+        "kind": "pipeline",
+        "labels": [
+          "PR 올림",
+          "테스트 실행",
+          "토큰 없이 읽기",
+          "막히면 통과"
+        ],
+        "labelsEn": [
+          "Open a PR",
+          "Run test",
+          "Read, no token",
+          "Pass if blocked"
+        ],
+        "icons": [
           {
-            "d": "M4 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0m12 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M6 8v8"
+            "name": "tabler:git-pull-request",
+            "paths": [
+              {
+                "d": "M4 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0m12 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M6 8v8"
+              },
+              {
+                "d": "M11 6h5a2 2 0 0 1 2 2v8"
+              },
+              {
+                "d": "m14 9l-3-3l3-3"
+              }
+            ]
           },
           {
-            "d": "M11 6h5a2 2 0 0 1 2 2v8"
+            "name": "tabler:test-pipe",
+            "paths": [
+              {
+                "d": "M20 8.04L7.878 20.164a2.857 2.857 0 1 1-4.041-4.04L15.959 4M7 13h8m4 2l1.5 1.6a2 2 0 1 1-3 0zM15 3l6 6"
+              }
+            ]
           },
           {
-            "d": "m14 9l-3-3l3-3"
+            "name": "tabler:key-off",
+            "paths": [
+              {
+                "d": "m10.17 6.159l2.316-2.316a2.877 2.877 0 0 1 4.069 0l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.33 2.33m-2.896 1.104a2.86 2.86 0 0 1-1.486-.79l-.301-.302l-6.558 6.558a2 2 0 0 1-1.239.578L5.172 21H4a1 1 0 0 1-.993-.883L3 20v-1.172a2 2 0 0 1 .467-1.284l.119-.13L4 17h2v-2h2v-2l2.144-2.144l-.301-.301a2.86 2.86 0 0 1-.794-1.504M15 9h.01M3 3l18 18"
+              }
+            ]
+          },
+          {
+            "name": "tabler:circle-check",
+            "paths": [
+              {
+                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"
+              },
+              {
+                "d": "m9 12l2 2l4-4"
+              }
+            ]
           }
         ]
-      },
-      "motif": "loop"
+      }
     },
     {
       "scene": "next",
-      "ko": "README는 설치 안내 문서입니다.",
-      "en": "The README is the install guide.",
+      "ko": "설치 방법을 적은 새 README대로 처음부터 배포해 보겠습니다.",
+      "en": "Next, I'll deploy from scratch following the new README install guide.",
       "keywords": [
-        "설치 안내"
+        "처음부터"
       ],
       "keywordsEn": [
-        "install guide."
+        "from scratch"
       ],
       "koLines": [
-        "README는",
-        "설치 안내 문서입니다."
+        "설치 방법을 적은 새 README대로",
+        "처음부터 배포해 보겠습니다."
       ],
       "enLines": [
-        "The README is",
-        "the install guide."
+        "Next, I'll deploy from scratch",
+        "following the new README install guide."
       ],
-      "art": "an open instruction booklet with numbered steps lying beside an unopened box",
+      "art": "a person following a step-by-step instruction sheet while assembling a small house from the ground up",
       "icon": {
         "name": "tabler:file-text",
         "paths": [
@@ -352,86 +416,22 @@
       }
     },
     {
-      "scene": "next",
-      "ko": "처음부터 따라 해 빠진 설정을 찾겠습니다.",
-      "en": "I'll follow it from scratch and find missing settings.",
-      "keywords": [
-        "빠진 설정을"
-      ],
-      "keywordsEn": [
-        "missing settings."
-      ],
-      "koLines": [
-        "처음부터 따라 해",
-        "빠진 설정을 찾겠습니다."
-      ],
-      "enLines": [
-        "I'll follow it from scratch",
-        "and find missing settings."
-      ],
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "README 읽기",
-          "처음부터 배포",
-          "빠진 설정 찾기"
-        ],
-        "labelsEn": [
-          "Read README",
-          "Deploy from scratch",
-          "Find missing settings"
-        ],
-        "icons": [
-          {
-            "name": "tabler:file-text",
-            "paths": [
-              {
-                "d": "M14 3v4a1 1 0 0 0 1 1h4"
-              },
-              {
-                "d": "M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2M9 9h1m-1 4h6m-6 4h6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:rocket",
-            "paths": [
-              {
-                "d": "M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3-5a9 9 0 0 0 6-8a3 3 0 0 0-3-3a9 9 0 0 0-8 6a6 6 0 0 0-5 3"
-              },
-              {
-                "d": "M7 14a6 6 0 0 0-3 6a6 6 0 0 0 6-3m4-8a1 1 0 1 0 2 0a1 1 0 1 0-2 0"
-              }
-            ]
-          },
-          {
-            "name": "tabler:search",
-            "paths": [
-              {
-                "d": "M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m18 11l-6-6"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
       "scene": "end",
-      "ko": "이제 토큰 없이는 내용이 안 보입니다.",
-      "en": "Now nothing shows without a token.",
+      "ko": "이제 토큰을 받은 사람만 포트폴리오를 봅니다.",
+      "en": "Now only people with a token see the portfolio.",
       "keywords": [
-        "안 보입니다."
+        "토큰을 받은 사람만"
       ],
       "keywordsEn": [
-        "nothing shows"
+        "people with a token"
       ],
       "koLines": [
-        "이제 토큰 없이는",
-        "내용이 안 보입니다."
+        "이제 토큰을 받은 사람만",
+        "포트폴리오를 봅니다."
       ],
       "enLines": [
-        "Now nothing shows",
-        "without a token."
+        "Now only people with a token",
+        "see the portfolio."
       ]
     }
   ],
@@ -440,12 +440,12 @@
     "steps": []
   },
   "failCard": {
-    "title": "토큰 없이 열렸다",
-    "titleEn": "Open without a token",
-    "before": "Firestore에 바로 요청하면 내용이 다 보였다",
-    "after": "서버가 토큰을 확인한 방문자만 읽는다",
-    "beforeEn": "A direct Firestore request showed everything",
-    "afterEn": "Only visitors the server has checked can read"
+    "title": "토큰 없이 보였다",
+    "titleEn": "Readable without a token",
+    "before": "입력창을 건너뛰면 내용이 다 보임",
+    "after": "서버가 확인한 방문자만 읽음",
+    "beforeEn": "Skip the input box and everything shows",
+    "afterEn": "Only server-checked visitors can read"
   },
   "commits": [
     [
@@ -542,25 +542,17 @@
   "commitCount": 11,
   "handle": "portfolio-tmp",
   "captions": {
-    "ko": "토큰을 넣어야 열리는 포트폴리오 템플릿인데, 데이터베이스에 바로 요청하면 내용이 다 보였습니다. 이제 서버가 토큰을 확인하고, PR마다 테스트가 이를 확인합니다.",
-    "en": "My portfolio template was supposed to open only with a token, but a direct database request showed everything. Now the server checks the token, and tests verify it on every PR."
+    "ko": "토큰을 넣어야 열리는 포트폴리오였는데, Firestore에 바로 요청하면 내용이 그대로 보였습니다. 토큰 확인을 서버로 옮기고 PR마다 테스트가 돌게 했습니다.",
+    "en": "The portfolio was supposed to open only with a token, but asking Firestore directly showed everything. I moved the token check to the server and added a test on every PR."
   },
   "hashtags": [
     "#vibelog",
-    "#데브로그",
-    "#포트폴리오",
+    "#개발일지",
     "#Firestore",
     "#보안",
-    "#devlog",
+    "#포트폴리오",
     "#webdev",
-    "#security"
-  ],
-  "media": {
-    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.poster.jpg?v=mxhn9bec",
-    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.ko.mp4?v=mxhn9dv0",
-    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.ko.sm.mp4?v=mxhn9mtl",
-    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.en.poster.jpg?v=mxhnbs3t",
-    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.en.mp4?v=mxhnbu1d",
-    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.en.sm.mp4?v=mxhnc1xp"
-  }
+    "#security",
+    "#buildinpublic"
+  ]
 }
