@@ -147,8 +147,8 @@
           "second one"
         ],
         "koLines": [
-          "같은 제보를 두 번 보내는 자동 시험에서도",
-          "두 번째는 거절됩니다"
+          "같은 제보를 두 번 보내는",
+          "자동 시험에서도 두 번째는 거절됩니다"
         ],
         "enLines": [
           "In an automated test that sends the same report twice,",

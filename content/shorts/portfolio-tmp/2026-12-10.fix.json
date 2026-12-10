@@ -109,8 +109,8 @@
           "split off"
         ],
         "koLines": [
-          "이 포트폴리오 템플릿은",
-          "제 포트폴리오 레포에서 갈라져 나왔는데요"
+          "이 포트폴리오 템플릿은 제 포트폴리오",
+          "레포에서 갈라져 나왔는데요"
         ],
         "enLines": [
           "This portfolio template was split off",
@@ -120,21 +120,39 @@
     ],
     "6": [
       {
-        "ko": "그 레포는 이미 서버에서 토큰을 확인하고 있어서, 그 코드를 가져왔습니다",
-        "en": "That repo already checked tokens on the server, so I brought that code over.",
+        "ko": "그 레포는 이미 서버에서 토큰을 확인하고 있었거든요",
+        "en": "That repo was already checking tokens on the server.",
         "keywords": [
-          "그 코드를 가져왔습니다"
+          "서버에서"
         ],
         "keywordsEn": [
-          "brought that code over"
+          "on the server"
         ],
         "koLines": [
-          "그 레포는 이미 서버에서 토큰을 확인하고 있어서,",
-          "그 코드를 가져왔습니다"
+          "그 레포는 이미 서버에서",
+          "토큰을 확인하고 있었거든요"
         ],
         "enLines": [
-          "That repo already checked tokens on the server,",
-          "so I brought that code over."
+          "That repo was already checking",
+          "tokens on the server."
+        ]
+      },
+      {
+        "ko": "그래서 그 코드를 그대로 가져왔습니다",
+        "en": "So I brought that code over as is.",
+        "keywords": [
+          "그대로 가져왔습니다"
+        ],
+        "keywordsEn": [
+          "as is"
+        ],
+        "koLines": [
+          "그래서 그 코드를",
+          "그대로 가져왔습니다"
+        ],
+        "enLines": [
+          "So I brought",
+          "that code over as is."
         ]
       }
     ],
@@ -149,8 +167,8 @@
           "a test"
         ],
         "koLines": [
-          "PR을 올릴 때마다",
-          "토큰 없이 내용이 읽히는지 테스트가 확인해요"
+          "PR을 올릴 때마다 토큰 없이",
+          "내용이 읽히는지 테스트가 확인해요"
         ],
         "enLines": [
           "Every pull request, a test checks whether",
