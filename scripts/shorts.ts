@@ -123,7 +123,7 @@ async function loadScript(repo: string, date: string): Promise<ShortsScript> {
 async function loadScriptRaw(repo: string, date: string): Promise<ShortsScript> {
   const file = path.join(process.cwd(), shortsJsonPath(repo, date));
   // 사람이 문장을 고쳐 커밋한 대본(edited: true)은 Blob 초안보다 앞선다 — 초안은 고치기 전 문장이다.
-  // 대본을 검토하다 한두 문장만 고칠 때 대본 전체를 다시 사지 않으려는 것이다 (12/10)
+  // 대본을 검토하다 한두 문장만 고칠 때 대본 전체를 다시 써서 비용이 들지 않게 하려는 것이다 (12/10)
   if (fs.existsSync(file)) {
     const committed: ShortsScript & { edited?: boolean } = JSON.parse(fs.readFileSync(file, "utf8"));
     if (committed.edited) {
@@ -336,7 +336,7 @@ async function buildShorts(
 
   // 영상은 실행마다 새 주소에 올린다 (12/10). 같은 주소에 덮어쓰던 때는 올리는 순간 발행본이 바뀌었다 —
   // 한국어를 올린 뒤 영어가 실패하면 두 언어가 다른 대본의 영상이 됐고, 새 영상이 더 나빠도 이전 영상이
-  // 남지 않아 되돌리려면 다시 사야 했다. 이제 이전 영상은 Blob에 그대로 있고, JSON만 새 주소를 가리킨다.
+  // 남지 않아 되돌리려면 다시 만들어 비용을 또 들여야 했다. 이제 이전 영상은 Blob에 그대로 있고, JSON만 새 주소를 가리킨다.
   const stamp = Date.now().toString(36);
   const hasBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
   const media: Record<string, string> = {};
