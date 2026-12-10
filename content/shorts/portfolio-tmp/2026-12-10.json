@@ -102,6 +102,42 @@
     {
       "scene": "fail",
       "diagram": {
+        "kind": "fork",
+        "labels": [
+          "토큰 확인",
+          "서버",
+          "브라우저",
+          "맡아야 할 곳",
+          "실제로 한 곳"
+        ],
+        "labelsEn": [
+          "Token check",
+          "Server",
+          "Browser",
+          "Should do it",
+          "Actually did it"
+        ]
+      },
+      "ko": "확인하려면 브라우저가 토큰 기록을 읽어 와야 했고요",
+      "en": "To check it, the browser had to read the token records.",
+      "keywords": [
+        "토큰 기록을"
+      ],
+      "keywordsEn": [
+        "token records"
+      ],
+      "koLines": [
+        "확인하려면 브라우저가",
+        "토큰 기록을 읽어 와야 했고요"
+      ],
+      "enLines": [
+        "To check it, the browser",
+        "had to read the token records."
+      ]
+    },
+    {
+      "scene": "fail",
+      "diagram": {
         "kind": "pipeline",
         "labels": [
           "브라우저",
@@ -149,21 +185,21 @@
           }
         ]
       },
-      "ko": "확인하려면 브라우저가 토큰 기록을 읽어 와야 했고요",
-      "en": "To check it, the browser had to read the token records.",
+      "ko": "그래서 데이터베이스를 누구나 읽을 수 있게 열어 뒀던 거죠",
+      "en": "So the database was left open for anyone to read.",
       "keywords": [
-        "토큰 기록을"
+        "누구나 읽을 수 있게"
       ],
       "keywordsEn": [
-        "token records"
+        "anyone to read"
       ],
       "koLines": [
-        "확인하려면 브라우저가",
-        "토큰 기록을 읽어 와야 했고요"
+        "그래서 데이터베이스를",
+        "누구나 읽을 수 있게 열어 뒀던 거죠"
       ],
       "enLines": [
-        "To check it, the browser",
-        "had to read the token records."
+        "So the database was left open",
+        "for anyone to read."
       ]
     },
     {
@@ -185,21 +221,21 @@
           "Actually open to"
         ]
       },
-      "ko": "그래서 데이터베이스를 누구나 읽을 수 있게 열어 뒀던 거죠",
-      "en": "So the database was left open for anyone to read.",
+      "ko": "이제는 서버가 토큰을 확인한 사람만 내용을 읽을 수 있어요",
+      "en": "Now only people whose token the server has checked can read the content.",
       "keywords": [
-        "누구나 읽을 수 있게"
+        "서버가"
       ],
       "keywordsEn": [
-        "anyone to read"
+        "the server"
       ],
       "koLines": [
-        "그래서 데이터베이스를",
-        "누구나 읽을 수 있게 열어 뒀던 거죠"
+        "이제는 서버가 토큰을 확인한 사람만",
+        "내용을 읽을 수 있어요"
       ],
       "enLines": [
-        "So the database was left open",
-        "for anyone to read."
+        "Now only people whose token the server has checked",
+        "can read the content."
       ]
     },
     {
@@ -253,21 +289,21 @@
           }
         ]
       },
-      "ko": "이제는 서버가 토큰을 확인한 사람만 내용을 읽을 수 있어요",
-      "en": "Now only people whose token the server has checked can read the content.",
+      "ko": "이 포트폴리오 템플릿은 제 포트폴리오 레포에서 갈라져 나왔는데요",
+      "en": "This portfolio template was split off from my own portfolio repo.",
       "keywords": [
-        "서버가"
+        "갈라져 나왔는데요"
       ],
       "keywordsEn": [
-        "the server"
+        "split off"
       ],
       "koLines": [
-        "이제는 서버가 토큰을 확인한 사람만",
-        "내용을 읽을 수 있어요"
+        "이 포트폴리오 템플릿은 제 포트폴리오",
+        "레포에서 갈라져 나왔는데요"
       ],
       "enLines": [
-        "Now only people whose token the server has checked",
-        "can read the content."
+        "This portfolio template was split off",
+        "from my own portfolio repo."
       ]
     },
     {
@@ -289,21 +325,57 @@
           "For others"
         ]
       },
-      "ko": "이 포트폴리오 템플릿은 제 포트폴리오 레포에서 갈라져 나왔는데요",
-      "en": "This portfolio template was split off from my own portfolio repo.",
+      "ko": "그 레포는 이미 서버에서 토큰을 확인하고 있었거든요",
+      "en": "That repo was already checking tokens on the server.",
       "keywords": [
-        "갈라져 나왔는데요"
+        "서버에서"
       ],
       "keywordsEn": [
-        "split off"
+        "on the server"
       ],
       "koLines": [
-        "이 포트폴리오 템플릿은",
-        "제 포트폴리오 레포에서 갈라져 나왔는데요"
+        "그 레포는 이미 서버에서",
+        "토큰을 확인하고 있었거든요"
       ],
       "enLines": [
-        "This portfolio template was split off",
-        "from my own portfolio repo."
+        "That repo was already checking",
+        "tokens on the server."
+      ]
+    },
+    {
+      "scene": "build",
+      "diagram": {
+        "kind": "fork",
+        "labels": [
+          "제 레포",
+          "제 포트폴리오",
+          "템플릿",
+          "원래 쓰던 것",
+          "남이 쓸 것"
+        ],
+        "labelsEn": [
+          "My repo",
+          "My portfolio",
+          "Template",
+          "Original",
+          "For others"
+        ]
+      },
+      "ko": "그래서 그 코드를 그대로 가져왔습니다",
+      "en": "So I brought that code over as is.",
+      "keywords": [
+        "그대로 가져왔습니다"
+      ],
+      "keywordsEn": [
+        "as is"
+      ],
+      "koLines": [
+        "그래서 그 코드를",
+        "그대로 가져왔습니다"
+      ],
+      "enLines": [
+        "So I brought",
+        "that code over as is."
       ]
     },
     {
@@ -321,21 +393,21 @@
         ]
       },
       "motif": "merge",
-      "ko": "그 레포는 이미 서버에서 토큰을 확인하고 있어서, 그 코드를 가져왔습니다",
-      "en": "That repo already checked tokens on the server, so I brought that code over.",
+      "ko": "PR을 올릴 때마다 토큰 없이 내용이 읽히는지 테스트가 확인해요",
+      "en": "Every pull request, a test checks whether the content can be read without a token.",
       "keywords": [
-        "그 코드를 가져왔습니다"
+        "테스트가"
       ],
       "keywordsEn": [
-        "brought that code over"
+        "a test"
       ],
       "koLines": [
-        "그 레포는 이미 서버에서 토큰을 확인하고 있어서,",
-        "그 코드를 가져왔습니다"
+        "PR을 올릴 때마다 토큰 없이",
+        "내용이 읽히는지 테스트가 확인해요"
       ],
       "enLines": [
-        "That repo already checked tokens on the server,",
-        "so I brought that code over."
+        "Every pull request, a test checks whether",
+        "the content can be read without a token."
       ]
     },
     {
@@ -349,21 +421,21 @@
         ]
       },
       "motif": "watch",
-      "ko": "PR을 올릴 때마다 토큰 없이 내용이 읽히는지 테스트가 확인해요",
-      "en": "Every pull request, a test checks whether the content can be read without a token.",
+      "ko": "이제 템플릿을 자기 계정에 포크해 써도 토큰 없이는 안 보입니다",
+      "en": "Now even if you fork the template to your own account, nothing shows without a token.",
       "keywords": [
-        "테스트가"
+        "토큰 없이는"
       ],
       "keywordsEn": [
-        "a test"
+        "without a token"
       ],
       "koLines": [
-        "PR을 올릴 때마다",
-        "토큰 없이 내용이 읽히는지 테스트가 확인해요"
+        "이제 템플릿을 자기 계정에 포크해 써도",
+        "토큰 없이는 안 보입니다"
       ],
       "enLines": [
-        "Every pull request, a test checks whether",
-        "the content can be read without a token."
+        "Now even if you fork the template to your own account,",
+        "nothing shows without a token."
       ]
     },
     {
@@ -507,11 +579,11 @@
     "#security"
   ],
   "media": {
-    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.poster.jpg?v=mxhutjbs",
-    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.ko.mp4?v=mxhutll5",
-    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.ko.sm.mp4?v=mxhutvm5",
-    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.en.poster.jpg?v=mxhuwuw5",
-    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.en.mp4?v=mxhuwy1t",
-    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.en.sm.mp4?v=mxhux8il"
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.poster.jpg?v=mxhwlod0",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.ko.mp4?v=mxhwlqgp",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.ko.sm.mp4?v=mxhwm5pc",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.en.poster.jpg?v=mxhwp28q",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.en.mp4?v=mxhwp4p6",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.en.sm.mp4?v=mxhwpj0o"
   }
 }
