@@ -58,7 +58,7 @@ scripts/devlog-preview.ts   지난 글을 지금 지시문으로 다시 써서 �
 scripts/run.ts              collect → generate → 파일 쓰기
 scripts/usage.ts            모든 Opus 호출의 토큰 합 — 홈 "지난 실행" 줄에 찍는다 (비용의 자)
 scripts/blob-cache.ts       쇼츠 대본 초안·내레이션 음성·화면 녹화를 Blob에 저장해 다시 쓴다 — 다시 만들기가 앞 단계에 비용을 또 들이지 않게
-scripts/audio.ts            내레이션(eleven_v4, 실패하면 eleven_multilingual_v2) + 타이밍 + 문장 사이 쉼·그림을 읽을 틈 채우기 (holdGaps·padNarration)
+scripts/audio.ts            내레이션(eleven_v4, 실패하면 eleven_multilingual_v2)을 문장마다 따로 읽혀 쉼과 함께 이어 붙인다 + 타이밍 (sentenceClips·joinClips·holdGaps)
 scripts/art.ts              쇼츠 그림 — 둥근 평면·강조색 한 군데·투명 배경(OpenAI). 비슷한 그림은 Blob에서 다시 쓴다 (art-try.yml로 시안)
 video/assets/commit/        커밋 장면 그림(연필이 놓인 메모) 테마별 한 장 — git 아이콘 하나만 뜨던 장면을 대신한다 (art-try의 commit 모드로 다시 그린다)
 scripts/small-video.ts      데스크톱 팝업용 540×960 사본 (Run workflow의 `small` 입력은 scripts/small-backfill.ts)
