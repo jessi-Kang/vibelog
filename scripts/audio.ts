@@ -382,12 +382,13 @@ async function cachedTts(
   script: ShortsScript,
   lang: "ko" | "en",
   spoken: string,
+  fresh = false,
 ): Promise<{ audio: Buffer; alignment: Alignment }> {
   let lastErr: unknown;
   const models = modelsFor(lang);
   for (const [i, model] of models.entries()) {
     try {
-      return await cachedTtsWith(script, lang, spoken, model);
+      return await cachedTtsWith(script, lang, spoken, model, fresh);
     } catch (err) {
       lastErr = err;
       const next = models[i + 1];
@@ -404,6 +405,8 @@ async function cachedTtsWith(
   lang: "ko" | "en",
   spoken: string,
   model: Model,
+  /** 저장해 둔 녹음을 건너뛰고 새로 녹음한다 — 저장본이 끊겨 들릴 때 */
+  skipCache = false,
 ): Promise<{ audio: Buffer; alignment: Alignment }> {
   // v2 지문은 예전과 같은 모양으로 둔다 — 그래야 이미 저장해 둔 v2 녹음을 그대로 받아 쓴다
   const key = createHash("sha256")
@@ -411,7 +414,9 @@ async function cachedTtsWith(
     .digest("hex")
     .slice(0, 16);
   const base = `shorts/${script.repo}/${script.date}.${lang}.narration.${key}`;
-  const [audio, align] = await Promise.all([blobGet(`${base}.mp3`), blobGet(`${base}.json`)]);
+  const [audio, align] = skipCache
+    ? [null, null]
+    : await Promise.all([blobGet(`${base}.mp3`), blobGet(`${base}.json`)]);
   if (audio && align) {
     try {
       const alignment = JSON.parse(align.toString("utf8")) as Alignment;
@@ -479,6 +484,24 @@ export function padNarration(mp3: string, timing: ShortsTiming, gaps: number[]):
   fs.renameSync(tmp, mp3);
 }
 
+/**
+ * 낱말 사이가 뚝뚝 끊겨 들리는 문장 (12/11). vibelog 12/10 영어 녹음은 뒤쪽 다섯 문장에서 낱말마다
+ * 0.3–0.4초씩 멎어, 문장 시간 가운데 말하는 몫이 45–55%였다(앞 문장들은 73–76%). 그때까지 쌓인 녹음
+ * 939문장을 재 보니 이 다섯 문장만 60% 아래였고, 나머지는 가장 낮은 1%가 68%였다.
+ * 낱말 넷 이상인 문장에서 말하는 몫이 60% 아래면 끊긴 문장으로 본다.
+ */
+export function choppySentences(timing: ShortsTiming): { index: number; share: number }[] {
+  const out: { index: number; share: number }[] = [];
+  for (const s of timing.sentences) {
+    if (s.words.length < 4) continue;
+    const span = s.end - s.start;
+    if (span <= 0) continue;
+    const share = s.words.reduce((a, w) => a + (w.end - w.start), 0) / span;
+    if (share < 0.6) out.push({ index: s.index, share });
+  }
+  return out;
+}
+
 async function generateNarration(
   script: ShortsScript,
   lang: "ko" | "en",
@@ -487,8 +510,22 @@ async function generateNarration(
   const lineIndexes = script.lines.map((_, i) => i);
   // 발음 교정본으로 녹음하고, 자막(timing.words)은 표시용 원문을 유지한다
   const spoken = sentences.map((s) => speakable(s, lang)).join(SENTENCE_GAP);
-  const { audio, alignment } = await cachedTts(script, lang, spoken);
+  let { audio, alignment } = await cachedTts(script, lang, spoken);
   let timing = toTiming(sentences, lineIndexes, alignment, lang);
+  // 낱말 사이가 뚝뚝 끊긴 녹음이면 한 번 새로 녹음한다 (choppySentences)
+  const choppy = choppySentences(timing);
+  if (choppy.length > 0) {
+    console.warn(`[audio] ${lang} 낱말 사이가 끊겨 들리는 문장 ${choppy.length}개 (말하는 몫 ${choppy.map((c) => `${Math.round(c.share * 100)}%`).join(", ")}) — 한 번 새로 녹음합니다`);
+    const retake = await cachedTts(script, lang, spoken, true);
+    const retakeTiming = toTiming(sentences, lineIndexes, retake.alignment, lang);
+    const still = choppySentences(retakeTiming);
+    // 새 녹음이 더 나으면 그것을 쓴다. 저장본은 새 녹음으로 바뀌었으므로 다음 실행도 그것을 받는다
+    if (still.length <= choppy.length) {
+      ({ audio, alignment } = retake);
+      timing = retakeTiming;
+    }
+    if (still.length > 0) console.warn(`[audio] ${lang} 새로 녹음해도 끊겨 들리는 문장 ${still.length}개 — 그대로 씁니다`);
+  }
 
   const mp3 = path.join(process.cwd(), narrationPath(script.repo, script.date, lang));
   fs.mkdirSync(path.dirname(mp3), { recursive: true });
