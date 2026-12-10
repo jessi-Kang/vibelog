@@ -47,11 +47,42 @@ async function commitSamples(dir: string): Promise<string[]> {
   return failed;
 }
 
+/**
+ * PNG와 SVG 나란히 (12/11). gpt-image 2.6은 SVG를 낸다. 지금 그림체(둥근 평면·외곽선 없음·강조색 한 군데)는
+ * 벡터로 그리기 좋은 그림체라, SVG면 반투명 픽셀이 생기지 않아 그림자·번짐(hazyBackground)이 원래 없다.
+ * 그림체를 지키는지 보려고 같은 묘사를 두 형식으로 그린다 — 어두운 테마 하나, 밝은 테마 하나 × 장면 2.
+ */
+async function svgSamples(dir: string): Promise<string[]> {
+  const failed: string[] = [];
+  for (const theme of ["terminal", "paper"]) {
+    for (const [scene, sc] of Object.entries(SCENES)) {
+      for (const svg of [false, true]) {
+        const id = `${svg ? "svg" : "png"}-${theme}-${scene}`;
+        try {
+          const r = await generateImage(styleFor(theme) + sc, ["openai"], { transparent: true, svg });
+          fs.writeFileSync(path.join(dir, `${id}.${r.ext}`), r.data);
+          console.log(`- ${id} (${r.model}, ${r.ext}, ${(r.data.length / 1024).toFixed(0)}KB)`);
+        } catch (err) {
+          failed.push(id);
+          console.warn(`- ${id} 실패:`, err instanceof Error ? err.message : err);
+        }
+      }
+    }
+  }
+  return failed;
+}
+
 async function main(): Promise<void> {
   const dir = path.join(process.cwd(), "art-samples");
   fs.mkdirSync(dir, { recursive: true });
   const failed: string[] = [];
   let made = 0;
+  if (process.env.ART_SET === "svg") {
+    const bad = await svgSamples(dir);
+    console.log(`실패 ${bad.length}장${bad.length ? ` — ${bad.join(", ")}` : ""}`);
+    if (bad.length) process.exit(1);
+    return;
+  }
   if (process.env.ART_SET === "commit") {
     const bad = await commitSamples(dir);
     console.log(`실패 ${bad.length}장${bad.length ? ` — ${bad.join(", ")}` : ""}`);
