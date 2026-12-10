@@ -56,6 +56,8 @@ export async function upload(file: string, key: string): Promise<string | null> 
  * 사라졌다. Blob에 먼저 남겨 두고 다음 다시 만들기가 이어 쓴다. 다 끝나면 지운다.
  */
 const draftPath = (repo: string, date: string) => `shorts/${repo}/${date}.draft.json`;
+/** 초안을 이어 쓰는 기한 — 대본만 쓰고 검토해 목소리를 만드는 데 넉넉한 사흘 */
+const DRAFT_TTL_MS = 3 * 86_400_000;
 
 /**
  * 문장 고치기를 대본에 적용한다 — 순수 함수. 언제나 고치기 전 문장(fixBase)에 적용하므로 몇 번을 돌려도
@@ -130,9 +132,17 @@ async function loadScriptRaw(repo: string, date: string): Promise<ShortsScript> 
     }
   }
   const draft = await blobGet(draftPath(repo, date));
-  if (draft) {
+  const { draftAt, ...fromDraft } = draft ? (JSON.parse(draft.toString("utf8")) as ShortsScript & { draftAt?: string }) : { draftAt: undefined };
+  // 오래된 초안은 버린 것으로 본다 (12/10). 대본만 써 보고 그만둔 초안이 Blob에 남아 있으면, 몇 주 뒤
+  // 디자인만 고치려고 돌린 다시 만들기가 발행된 대본 대신 그 초안을 집어 목소리까지 만들었다
+  const stale = draft !== null && (!draftAt || Date.now() - Date.parse(draftAt) > DRAFT_TTL_MS);
+  if (stale) {
+    console.log(`[shorts] ${DRAFT_TTL_MS / 86_400_000}일이 지난 대본 초안은 버립니다 — 발행된 대본을 씁니다`);
+    await blobDel(draftPath(repo, date));
+  }
+  if (draft && !stale) {
     // 지난번에 대본까지 쓰고 죽은 실행이 있다 — 그 대본으로 이어 간다
-    const script: ShortsScript = JSON.parse(draft.toString("utf8"));
+    const script = fromDraft as ShortsScript;
     const committed: ShortsScript | null = fs.existsSync(file)
       ? JSON.parse(fs.readFileSync(file, "utf8"))
       : null;
@@ -269,7 +279,7 @@ async function buildShorts(
     const published = path.join(process.cwd(), shortsJsonPath(repo, date));
     const before = scriptOnly && fs.existsSync(published) ? fs.readFileSync(published, "utf8") : null;
     script = await generateScript(repo, date);
-    await blobPut(draftPath(repo, date), JSON.stringify(script));
+    await blobPut(draftPath(repo, date), JSON.stringify({ ...script, draftAt: new Date().toISOString() }));
     // 새 대본에는 지난 대본에 맞춰 둔 문장 고치기(fix.json)·사람이 고친 대본 표시(edited)가 맞지 않는다
     fs.rmSync(published.replace(/\.json$/, ".fix.json"), { force: true });
     if (scriptOnly) {
