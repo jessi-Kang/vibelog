@@ -34,6 +34,9 @@ const GEMINI_MODELS = ["gemini-nano-banana-2.1", "gemini-3.1-flash-image"];
  */
 const OPENAI_MODELS = ["gpt-image-2.6-flare", "gpt-image-2.5-flare", "gpt-image-2.5-sunburst"];
 
+/** SVG를 옮겨 적는 모델 (12/11 SVG 시안용) */
+const SVG_AUTHOR = process.env.ART_SVG_AUTHOR || "gpt-5.4-mini";
+
 type Provider = "gemini" | "openai";
 
 /**
@@ -180,6 +183,9 @@ async function openaiOnce(model: string, prompt: string, transparent = false, wi
       output_format: svg ? "svg" : "png",
       n: 1,
       ...(transparent && !svg ? { background: "transparent" } : {}),
+      // SVG는 그림을 먼저 그린 뒤 다른 모델이 벡터로 옮겨 적는다 — 그 모델을 정해 줘야 한다(없으면 400).
+      // 값은 OpenAI 문서의 예시 그대로, 단순한 그림이라 생각은 low로 둔다
+      ...(svg ? { svg: { model: SVG_AUTHOR, reasoning: { effort: "low" } } } : {}),
     }),
   });
   if (res.status === 404) throw new ModelNotFound(`OpenAI ${model} 없음`);

@@ -56,7 +56,8 @@ async function svgSamples(dir: string): Promise<string[]> {
   const failed: string[] = [];
   for (const theme of ["terminal", "paper"]) {
     for (const [scene, sc] of Object.entries(SCENES)) {
-      for (const svg of [false, true]) {
+      // PNG만 다시 그리지 않으려면 ART_ONLY_SVG=1
+      for (const svg of process.env.ART_ONLY_SVG ? [true] : [false, true]) {
         const id = `${svg ? "svg" : "png"}-${theme}-${scene}`;
         try {
           const r = await generateImage(styleFor(theme) + sc, ["openai"], { transparent: true, svg });
