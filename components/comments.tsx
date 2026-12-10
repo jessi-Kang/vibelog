@@ -146,7 +146,7 @@ function NameMenu({ name, items, label }: { name: ReactNode; items: MenuItem[]; 
         <span
           id={id}
           role="menu"
-          className="absolute left-[-6px] top-[calc(100%+4px)] z-20 flex min-w-[148px] flex-col rounded-[10px] border border-line-strong bg-panel2 p-1 shadow-[0_8px_20px_rgba(5,8,12,.5)]"
+          className="absolute left-[-6px] top-[calc(100%+4px)] z-20 flex min-w-[148px] flex-col rounded-md border border-line-strong bg-panel2 p-1 shadow-[0_8px_20px_rgba(5,8,12,.5)]"
         >
           {items.map((it, i) => (
             <button
@@ -158,7 +158,7 @@ function NameMenu({ name, items, label }: { name: ReactNode; items: MenuItem[]; 
                 setOpen(false);
                 it.onSelect();
               }}
-              className={`flex min-h-10 cursor-pointer items-center whitespace-nowrap rounded-[7px] px-3 text-left text-sm transition-colors duration-150 hover:bg-line focus-visible:bg-line ${it.danger ? "text-danger" : "text-ink-soft hover:text-ink"}`}
+              className={`flex min-h-10 cursor-pointer items-center whitespace-nowrap rounded-sm px-3 text-left text-sm transition-colors duration-150 hover:bg-line focus-visible:bg-line ${it.danger ? "text-danger" : "text-ink-soft hover:text-ink"}`}
             >
               {asking === i ? it.confirm : it.label}
             </button>

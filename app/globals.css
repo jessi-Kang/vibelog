@@ -39,11 +39,13 @@
   --text-xl: 22px;
   --text-2xl: 34px;
 
-  /* radius */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 12px;
+  /* radius — 카드·판이 둥글어 보여 한 단계씩 줄였다 (12/11). xl은 Tailwind 기본(12px)을
+     쓰던 댓글 칸·알림 판·설치 안내를 lg와 같게 맞춘다 */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
 
   /* breakpoints — 핸드오프 720 / 1024 */
   --breakpoint-sm: 480px;

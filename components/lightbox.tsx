@@ -113,7 +113,7 @@ export function MediaLightbox({
               }}
               // 태블릿·데스크탑에서는 크게 — 큰 화면에 폰만큼 작은 버튼이
               // 떠 있어 눌러야 할 것으로 안 읽혔다 (모바일은 그대로)
-              className={`min-h-7 cursor-pointer rounded-[7px] px-2.5 font-sans text-sm font-bold transition-colors duration-150 md:min-h-13 md:px-4 md:text-md ${
+              className={`min-h-7 cursor-pointer rounded-sm px-2.5 font-sans text-sm font-bold transition-colors duration-150 md:min-h-13 md:px-4 md:text-md ${
                 lang === v
                   ? "bg-panel2 text-ink"
                   : "text-muted hover:text-ink-soft"
