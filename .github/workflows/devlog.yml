@@ -93,7 +93,7 @@ jobs:
 
       # ---- 쇼츠 툴체인 (ELEVENLABS 키가 있을 때만 — 없으면 run.ts가 쇼츠를 건너뜀) ----
       - name: Install shorts toolchain (ffmpeg, CJK fonts, Chromium)
-        if: ${{ env.HAS_ELEVENLABS == 'true' && !inputs.preview }}
+        if: ${{ env.HAS_ELEVENLABS == 'true' && !inputs.preview && !inputs.script_only }}
         run: |
           # 러너에 기본 등록된 크롬·엣지 저장소는 쓰지 않는데, 갱신 경합
           # (Hash Sum mismatch)으로 실행을 두 번 죽였다(run #14·#15 — .list만
@@ -106,7 +106,7 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Install video (Remotion) deps
-        if: ${{ env.HAS_ELEVENLABS == 'true' && !inputs.preview }}
+        if: ${{ env.HAS_ELEVENLABS == 'true' && !inputs.preview && !inputs.script_only }}
         working-directory: video
         run: npm ci
 
