@@ -17,7 +17,18 @@ import { HiddenChip, usePrivate } from "./private-data";
 /** 자물쇠 (Tabler lock) — 미공개 프로젝트 카드 */
 function LockIcon({ size = 20 }: { size?: number }) {
   return (
-    <svg aria-hidden width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="block shrink-0">
+    <svg
+      aria-hidden
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="block shrink-0"
+    >
       <path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zm6 3a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4" />
     </svg>
   );
@@ -36,12 +47,17 @@ export function AnonProjectCard({ project }: { project: Project }) {
         <span className="text-muted">
           <LockIcon />
         </span>
-        <span className="truncate">{lang === "en" ? (project.nameEn ?? project.name) : project.name}</span>
+        <span className="truncate">
+          {lang === "en" ? (project.nameEn ?? project.name) : project.name}
+        </span>
       </h3>
       <div className="mt-auto flex items-baseline gap-3 pt-0.5 font-sans text-xs tabular-nums text-muted">
         <StatusBadge status={project.status} />
         <span className="min-w-0 flex-1 truncate">
-          {[project.stack.join(" · ").toLowerCase(), humanizeLastActive(project.lastActivity, lang)]
+          {[
+            project.stack.join(" · ").toLowerCase(),
+            humanizeLastActive(project.lastActivity, lang),
+          ]
             .filter(Boolean)
             .join(" · ")}
         </span>
@@ -59,9 +75,7 @@ export function ProjectCard({ project }: { project: Project }) {
     humanizeLastActive(project.lastActivity, lang),
   ].filter(Boolean) as string[];
   return (
-    <Card
-      className="relative flex h-full flex-col gap-2.5 px-5 py-[18px] transition-colors duration-150 hover:border-line-strong"
-    >
+    <Card className="relative flex h-full flex-col gap-2.5 px-5 py-[18px] transition-colors duration-150 hover:border-line-strong">
       {/* 카드 전체 = 상세 링크(스트레치). "열기 ↗"만 그 위로 떠서 실제 외부 링크.
           **z는 카드 안에서만 다투는 값이다 (z-[1])** — z-10으로 뒀더니 고정
           탭바(같은 z-10)와 같은 층에서 DOM 순서로 이겨, 카드가 탭바 위로
@@ -78,7 +92,11 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className="flex flex-col gap-0.5">
         <div className="flex items-center justify-between gap-3">
           <h3 className="m-0 flex min-w-0 items-center gap-2 text-lg font-semibold text-ink">
-            <ProjectIcon icon={project.icon} size={20} style={{ color: project.color ?? projectColor(project.slug) }} />
+            <ProjectIcon
+              icon={project.icon}
+              size={20}
+              style={{ color: project.color ?? projectColor(project.slug) }}
+            />
             <span className="truncate">
               {lang === "en" ? (project.nameEn ?? project.name) : project.name}
             </span>
@@ -128,12 +146,17 @@ function emphasizeRepo(text: string): ReactNode {
  * 어긋난다 ("오늘 커밋"과 같은 문제). 서버 렌더 값과 다를 수 있어 경고 억제. */
 export function LastActive({ iso }: { iso: string }) {
   const { lang } = useLang();
-  return (
-    <span suppressHydrationWarning>{humanizeLastActive(iso, lang)}</span>
-  );
+  return <span suppressHydrationWarning>{humanizeLastActive(iso, lang)}</span>;
 }
 
-export function RunLog({ lines: publicLines }: { lines: RunLogLine[] }) {
+export function RunLog({
+  lines: publicLines,
+  className = "",
+}: {
+  lines: RunLogLine[];
+  /** 바깥 판 크기 — 홈 데스크톱은 옆 프로젝트 열 높이에 맞춰 줄인다 (app/page.tsx) */
+  className?: string;
+}) {
   const { lang } = useLang();
   // 관리자에게는 미공개 프로젝트 이름을 가리지 않은 원래 줄 (components/private-data.tsx)
   const priv = usePrivate();
@@ -141,28 +164,45 @@ export function RunLog({ lines: publicLines }: { lines: RunLogLine[] }) {
   const pick = (l: RunLogLine) =>
     emphasizeRepo(lang === "en" ? (l.textEn ?? l.text) : l.text);
   return (
-    <Card inset className="flex flex-col px-5 py-[18px] font-mono text-[12.5px] leading-[1.9] text-muted">
-      {lines.map((l, i) => {
-        if (l.kind === "cmd") return <div key={i} className="text-ink">$ {pick(l)}</div>;
-        if (l.kind === "fail")
+    // 판은 테두리만, 줄은 안쪽에서 스크롤한다 — 높이가 줄어도 테두리는 제자리에 남는다.
+    // 스크롤 영역은 키보드로도 내릴 수 있게 포커스를 받는다
+    <Card
+      inset
+      className={`flex min-h-0 flex-col overflow-hidden ${className}`}
+    >
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={lang === "en" ? "Last run log" : "지난 실행 기록"}
+        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain rounded-lg px-5 py-[18px] font-mono text-[12.5px] leading-[1.9] text-muted focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+      >
+        {lines.map((l, i) => {
+          if (l.kind === "cmd")
+            return (
+              <div key={i} className="text-ink">
+                $ {pick(l)}
+              </div>
+            );
+          if (l.kind === "fail")
+            return (
+              <div key={i}>
+                <span className="text-danger">✗</span> {pick(l)}
+              </div>
+            );
+          if (l.kind === "cur")
+            return (
+              <div key={i} className="text-accent">
+                → {pick(l)}
+                <span className="vl-blink">▍</span>
+              </div>
+            );
           return (
             <div key={i}>
-              <span className="text-danger">✗</span> {pick(l)}
+              <span className="text-accent">✓</span> {pick(l)}
             </div>
           );
-        if (l.kind === "cur")
-          return (
-            <div key={i} className="text-accent">
-              → {pick(l)}
-              <span className="vl-blink">▍</span>
-            </div>
-          );
-        return (
-          <div key={i}>
-            <span className="text-accent">✓</span> {pick(l)}
-          </div>
-        );
-      })}
+        })}
+      </div>
     </Card>
   );
 }
@@ -254,9 +294,7 @@ export function DevlogCompactEntry({
         {date}
       </div>
       <div className="flex min-w-0 flex-col gap-1">
-        <div className="text-md font-medium leading-snug text-ink">
-          {title}
-        </div>
+        <div className="text-md font-medium leading-snug text-ink">{title}</div>
         {/* 프로젝트 이름은 전체 피드와 같은 식별색 — 여러 프로젝트가 섞인 목록에서 색만 봐도 구분된다 */}
         <MonoMeta
           items={[
@@ -278,7 +316,10 @@ export function DevlogCompactEntry({
 /** 글 목록의 프로젝트 이름 — 앞에 작은 프로젝트 아이콘, 둘 다 프로젝트 색 (10/11, 시안 A안) */
 function ProjectTag({ repo }: { repo: string }) {
   return (
-    <span className="inline-flex items-center gap-1" style={{ color: projectColor(repo) }}>
+    <span
+      className="inline-flex items-center gap-1"
+      style={{ color: projectColor(repo) }}
+    >
       <ProjectIcon icon={projectIconOf(repo)} size={12} />
       <T ko={projectName(repo)} en={projectName(repo, true)} />
     </span>

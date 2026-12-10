@@ -46,15 +46,23 @@ export default function Home() {
     weekCommits: p.weekCommits,
   }));
 
+  // 데스크톱에서는 오른쪽 열(지난 실행 + 최근 데브로그)의 끝을 왼쪽 프로젝트 열의
+  // 끝에 맞춘다. 실행 줄이 많은 밤에 오른쪽만 몇 배로 길어져 화면이 깨져 보였다.
+  // 지난 실행 판은 높이 0에서 시작해 남는 높이를 채우고(flex-1), 넘치는 줄은 판 안에서
+  // 스크롤한다. 프로젝트 열이 접히고 펼쳐져도 같은 그리드 줄이라 따라 바뀐다.
+  // 프로젝트 열이 아주 짧을 때만 판이 최소 높이를 지키고 오른쪽이 조금 길어진다
   const runSection = (
-    <section className="flex flex-col gap-3.5">
+    <section className="flex flex-col gap-3.5 lg:grow">
       <SectionHeader
         title={<T ko="지난 실행" en="Last run" />}
         // 날짜·시각을 같은 KST 시계로 — UTC 날짜 + KST 시각이 섞여 하루 어긋나 보였다
         aside={run ? fmtKstStamp(run.at) : undefined}
       />
       {run ? (
-        <RunLog lines={run.lines} />
+        <RunLog
+          lines={run.lines}
+          className="lg:min-h-[8.5rem] lg:grow lg:basis-0"
+        />
       ) : devlogs.length > 0 ? (
         // 글은 있는데 실행 로그가 없는 과도기 — "기록 없음"이라고 하면 자기모순이 된다
         <EmptyState
@@ -172,7 +180,7 @@ export default function Home() {
           컨테이너 gap(40px)이 정하므로, 선↔내용 거리가 위(24) / 아래(40)로
           갈려 블록이 위로 치우쳐 보였다. 선을 섹션에 두면
           양쪽 거리를 여기서 같게 줄 수 있다 */}
-      <div className="flex flex-col gap-10 lg:grid lg:grid-cols-2 lg:items-start lg:gap-10">
+      <div className="flex flex-col gap-10 lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-10">
         <HomeProjects projects={projects} buildDate={todayKST()} />
         {/* md:items-start는 md 2열 그리드용 — lg 세로 flex에서는 stretch로 되돌려야 카드 폭이 열에 맞는다 */}
         <div className="flex flex-col gap-10 md:grid md:grid-cols-2 md:items-start md:gap-6 lg:flex lg:flex-col lg:items-stretch lg:gap-12">
