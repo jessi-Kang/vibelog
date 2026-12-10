@@ -80,7 +80,7 @@ export const HookCard: React.FC<{
   const budget = th.keyword === "marker" ? 780 : 900;
   const fitSize = (len: number) =>
     Math.max(104, Math.min(132, Math.floor(budget / (len * 0.86) / 2) * 2));
-  const hookSize = visualLen(hook[lang]) > 24 ? 104 : fitSize(Math.max(longestLine, 1));
+  const hookSize = visualLen(hook[lang]) > 28 ? 104 : fitSize(Math.max(longestLine, 1));
   const lineCap = budget / (hookSize * 0.86);
   // 크기가 정해지면 그 크기 한 줄에 드는 이웃 줄은 합친다 — 짧은 줄 둘 + 긴 줄로 들쭉날쭉하지 않게
   const breaks = longestLine > 900 / (104 * 0.86) ? null : lineStarts(words, mergeHookLines(lines, lineCap));
@@ -110,7 +110,7 @@ export const HookCard: React.FC<{
           fontFamily: FONT_SANS,
           fontWeight: 900,
           // 긴 훅은 줄여서 — 132px 고정이면 25자 넘는 문장이 글자 벽이 된다.
-          // 대본 규칙은 20자 안팎이지만 렌더도 방어한다.
+          // 대본 규칙은 24자 안팎(26자까지)이지만 렌더도 방어한다.
           // 기준은 시각 폭(한글 1·영문 0.5) — 영어가 억울하게 줄지 않게.
           // 줄 나눔이 있어도 글자 크기는 줄이지 않는다 — 가장 긴 줄에 맞춰 줄였더니 영어 훅이 68px까지
           // 작아졌다 (10/11). 폭을 넘는 줄은 그 줄 안에서 낱말 단위로 접힌다
