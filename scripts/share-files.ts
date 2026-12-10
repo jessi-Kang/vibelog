@@ -10,7 +10,9 @@ async function main() {
   const [dir, prefix] = process.argv.slice(2);
   if (!dir || !prefix) throw new Error("폴더와 Blob 앞부분을 주세요");
   const { put } = await import("@vercel/blob");
-  for (const name of fs.readdirSync(dir).sort()) {
+  // 아티팩트는 폴더째 올라오기도 한다(art-try는 art-samples/ 밑에) — 하위 폴더까지 연다
+  const names = (fs.readdirSync(dir, { recursive: true }) as string[]).sort();
+  for (const name of names) {
     const file = path.join(dir, name);
     if (!fs.statSync(file).isFile()) continue;
     const { url } = await put(`${prefix}/${name}`, fs.readFileSync(file), {
