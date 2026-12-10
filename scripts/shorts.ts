@@ -219,10 +219,46 @@ function writeScriptSummary(repo: string, date: string, script: ShortsScript): v
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");
 }
 
+/**
+ * 발행된 쇼츠의 커밋되는 파일들(대본 JSON·타이밍·화면 구간) — 실행 앞에 그대로 떠 두었다가, 실행이
+ * 중간에 죽으면 되돌린다. 대본을 새로 쓰면 발행 JSON이 영상 주소 없이 바로 덮어써지는데, 뒤 단계가
+ * 실패해도 워크플로는 content/를 커밋해서 사이트에 영상 없는 검은 카드가 떴다 (12/10, 그때는 대본만
+ * 쓰는 실행만 막았다). 새 대본은 Blob 초안에 남아 있으므로 다시 돌리면 거기서 이어 간다.
+ */
+function publishedFiles(repo: string, date: string): string[] {
+  return [
+    shortsJsonPath(repo, date),
+    timingJsonPath(repo, date, "ko"),
+    timingJsonPath(repo, date, "en"),
+    segmentsJsonPath(repo, date, "ko"),
+    segmentsJsonPath(repo, date, "en"),
+  ].map((f) => path.join(process.cwd(), f));
+}
+
 export async function runShorts(
   repo: string,
   date: string,
-  { newScript = true, scriptOnly = false }: { newScript?: boolean; scriptOnly?: boolean } = {},
+  opts: { newScript?: boolean; scriptOnly?: boolean } = {},
+): Promise<void> {
+  const snapshot = new Map(
+    publishedFiles(repo, date).map((f) => [f, fs.existsSync(f) ? fs.readFileSync(f) : null] as const),
+  );
+  try {
+    await buildShorts(repo, date, opts);
+  } catch (err) {
+    for (const [f, data] of snapshot) {
+      if (data) fs.writeFileSync(f, data);
+      else fs.rmSync(f, { force: true });
+    }
+    console.warn(`[shorts] ${repo}/${date} 실패 — 발행된 대본·타이밍을 실행 전으로 되돌렸습니다`);
+    throw err;
+  }
+}
+
+async function buildShorts(
+  repo: string,
+  date: string,
+  { newScript = true, scriptOnly = false }: { newScript?: boolean; scriptOnly?: boolean },
 ): Promise<void> {
   let script: ShortsScript;
   if (newScript) {
@@ -281,6 +317,11 @@ export async function runShorts(
     console.warn("[shorts] demo.url 없음 — 플레이스홀더로 렌더");
   }
 
+  // 영상은 실행마다 새 주소에 올린다 (12/10). 같은 주소에 덮어쓰던 때는 올리는 순간 발행본이 바뀌었다 —
+  // 한국어를 올린 뒤 영어가 실패하면 두 언어가 다른 대본의 영상이 됐고, 새 영상이 더 나빠도 이전 영상이
+  // 남지 않아 되돌리려면 다시 사야 했다. 이제 이전 영상은 Blob에 그대로 있고, JSON만 새 주소를 가리킨다.
+  const stamp = Date.now().toString(36);
+  const hasBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
   const media: Record<string, string> = {};
   for (const lang of ["ko", "en"] as const) {
     console.log(`[shorts] 렌더 (${lang})`);
@@ -290,7 +331,7 @@ export async function runShorts(
     // 첫 프레임은 안 된다: 콜드오픈이 있으면 타이핑이 막 시작된 빈 터미널이다.
     {
       const posterKey =
-        lang === "ko" ? `${date}.poster.jpg` : `${date}.en.poster.jpg`;
+        lang === "ko" ? `${date}.${stamp}.poster.jpg` : `${date}.${stamp}.en.poster.jpg`;
       const poster = mp4.replace(/\.mp4$/, ".poster.jpg");
       try {
         const posterTiming: ShortsTiming = JSON.parse(
@@ -307,35 +348,33 @@ export async function runShorts(
         console.warn(`[shorts] 포스터 추출·업로드 실패(${lang}) — 썸네일은 CSS 폴백:`, err);
       }
     }
-    // 업로드 실패(스토어 설정 등)가 나머지 언어 렌더를 막지 않게 격리 —
-    // mp4는 어차피 Actions 아티팩트로도 올라간다
+    if (!hasBlob) {
+      console.log(`[shorts] BLOB_READ_WRITE_TOKEN 없음 — 로컬 파일만: ${mp4}`);
+      continue;
+    }
+    // 업로드가 실패하면 실행 전체를 실패로 둔다 — 한쪽 언어만 새 영상인 채로 발행하지 않는다.
+    // 발행 JSON은 runShorts가 되돌리고, 대본·목소리·녹화는 저장해 두었으니 다시 돌리면 렌더부터다
+    const url = await upload(mp4, `shorts/${repo}/${date}.${stamp}.${lang}.mp4`);
+    if (!url) throw new Error(`영상 업로드 결과가 비었습니다 (${lang})`);
+    media[lang] = url;
+    console.log(`[shorts] 업로드: ${url}`);
+    // 작게 보는 화면(데스크톱 팝업)용 사본 — 실패해도 원본으로 재생된다
     try {
-      const url = await upload(mp4, `shorts/${repo}/${date}.${lang}.mp4`);
-      if (url) {
-        media[lang] = url;
-        console.log(`[shorts] 업로드: ${url}`);
-        // 작게 보는 화면(데스크톱 팝업)용 사본 — 실패해도 원본으로 재생된다
-        try {
-          const small = mp4.replace(/\.mp4$/, ".sm.mp4");
-          makeSmall(mp4, small);
-          const smUrl = await upload(small, `shorts/${repo}/${date}.${lang}.sm.mp4`);
-          if (smUrl) media[`${lang}Sm`] = smUrl;
-        } catch (err) {
-          console.warn(`[shorts] 작은 사본 실패(${lang}) — 원본만:`, err instanceof Error ? err.message : err);
-        }
-      } else {
-        console.log(`[shorts] BLOB_READ_WRITE_TOKEN 없음 — 로컬 파일만: ${mp4}`);
-      }
+      const small = mp4.replace(/\.mp4$/, ".sm.mp4");
+      makeSmall(mp4, small);
+      const smUrl = await upload(small, `shorts/${repo}/${date}.${stamp}.${lang}.sm.mp4`);
+      if (smUrl) media[`${lang}Sm`] = smUrl;
     } catch (err) {
-      console.error(`[shorts] 업로드 실패(${lang}) — 아티팩트로만 제공:`, err);
+      console.warn(`[shorts] 작은 사본 실패(${lang}) — 원본만:`, err instanceof Error ? err.message : err);
     }
   }
 
-  // 업로드 URL을 대본 JSON에 기록 (승인 큐·블로그 임베드가 이걸 읽는다)
+  // 두 언어가 다 올라간 뒤에 한 번에 바꾼다 (승인 큐·블로그 임베드가 이걸 읽는다).
+  // 이전 실행의 작은 사본·썸네일이 새 영상과 섞이지 않게 media는 통째로 바꾼다
   if (Object.keys(media).length > 0) {
     const jsonPath = path.join(process.cwd(), shortsJsonPath(repo, date));
     const saved: ShortsScript = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
-    saved.media = { ...saved.media, ...media };
+    saved.media = media;
     fs.writeFileSync(jsonPath, JSON.stringify(saved, null, 2) + "\n");
   }
   await blobDel(draftPath(repo, date));
