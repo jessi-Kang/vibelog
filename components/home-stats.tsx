@@ -45,14 +45,16 @@ function Fact({ n, label }: { n: number | string; label: ReactNode }) {
     <span className="inline-flex items-baseline gap-1.5 md:flex-col md:items-start md:gap-1">
       <b
         suppressHydrationWarning // 실시간 값은 클라이언트에서 갱신된다
-        className={`font-sans text-md font-semibold leading-none tabular-nums tracking-[-.01em] md:text-xl lg:text-2xl ${
+        className={`font-mono text-md font-bold leading-none tabular-nums tracking-[-.02em] md:text-xl lg:text-2xl ${
           zero ? "text-muted" : "text-accent"
         }`}
       >
         {typeof n === "number" ? fmtNum(n) : n}
       </b>
-      {/* 이름은 한글 글꼴로 — 코딩용 글꼴엔 한글이 없어 기기마다 다른 글꼴로 바뀌었다. 데스크톱은 숫자를 키운 만큼 이름도 키운다 (시안 docs/home-stats-size.html A안) */}
-      <span className="font-sans md:text-2xs lg:text-sm">{label}</span>
+      {/* 숫자와 이름 모두 고정폭 글꼴 — 터미널 같은 통계 줄로 맞춘다 (12/11).
+          고정폭 글꼴엔 한글이 없지만, --font-mono가 한글을 Noto Sans KR로 받게 해 두어
+          기기마다 다른 한글 글꼴로 바뀌지 않는다. 데스크톱은 숫자를 키운 만큼 이름도 키운다 */}
+      <span className="font-mono md:text-2xs lg:text-sm">{label}</span>
     </span>
   );
 }
