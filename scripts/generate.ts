@@ -10,6 +10,7 @@ import { createInOrder, createMessage, HAIKU_MODELS } from "./models";
 import { askReader, mergeUnclear, styleUnclear, type Readability, type Unclear } from "./readability";
 import { plainTerms } from "../lib/term-marker";
 import { CORE_TERMS_REVIEW, CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
+import { plainReviewItems, plainWriteRules } from "./plain-meaning";
 
 export type { Readability, Unclear };
 import type { RepoActivity } from "./collect";
@@ -130,6 +131,7 @@ ${CORE_TERMS_RULE}
   말합니다. 역할을 설명할 수 없는 세부 값이면 숫자를 빼고 현상만 씁니다.
 - 영어를 옮긴 말투를 쓰지 않습니다. 한국어로 말할 때 안 쓰는 꼴입니다.
 ${styleRulesForPrompt()}
+${plainWriteRules()}
 - 무언가를 끄거나 미루거나 뺐다고 쓰면 이유를 붙입니다. 이유가 재료에 없으면 그
   결정 언급을 뺍니다.
 - 커밋 본문의 "왜"를 가장 먼저 봅니다. 재료에 없는 사실은 지어내지 않습니다.
@@ -256,7 +258,7 @@ function parseJson(text: string, ctx?: PostContext): GeneratedDevlog {
 const REVIEW_SYSTEM = `당신은 개발을 전혀 모르는 독자입니다. 이 블로그에 처음 들어와 아래 글 한 편을
 읽습니다. 이 프로젝트도, 지난 글도 모릅니다.
 
-읽다가 멈추게 되는 문장을 찾습니다. 멈추는 이유는 일곱 중 하나입니다.
+읽다가 멈추게 되는 문장을 찾습니다. 멈추는 이유는 아래 중 하나입니다.
 1. 뜻을 모르는 말 — 처음 나왔는데 설명이 없는 기술 용어, 내부에서만 쓰는 이름, 처음 보는 줄임말이나 붙여 만든 말
 2. 무엇을 가리키는지 모르는 말 — "그 판정", "그 대목", "세 군데"처럼 앞에서 소개된 적 없는 것
 3. 왜 알아야 하는지 모르는 내부 설명 — 프로그램이 어떤 기준으로 판단하는지, 기준값이 몇인지
@@ -264,6 +266,7 @@ const REVIEW_SYSTEM = `당신은 개발을 전혀 모르는 독자입니다. 이
 5. 누가 말하는지 헷갈리는 문장 — 글쓴이("저")와 다른 이름이 같은 사람인지 다른 사람인지 모를 때
 6. 영어를 옮긴 듯한 말투 — "~를 통해", "~에 의해", "가지고 있다", "되어지다"처럼 한국어로 말할 때 안 쓰는 꼴
 7. 다른 것에 빗댄 말 — 일어난 일을 물이 새는 것, 경주, 사람의 행동 같은 다른 것에 빗대어 실제로 무엇이 어떻게 됐는지 알 수 없는 문장
+${plainReviewItems().map((t, i) => `${i + 8}. ${t}`).join("\n")}
 
 문체 취향, 문장 길이, 맞춤법은 지적하지 않습니다. 실제로 이해가 막히는 문장만 고릅니다.
 ${CORE_TERMS_REVIEW}
