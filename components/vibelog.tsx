@@ -3,7 +3,7 @@
  * 라벨은 전역 언어 설정을 따르고, 데이터 텍스트(제목 등)는 호출부가
  * <T>로 언어별 값을 넘긴다 (props가 ReactNode인 이유). */
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { Project, RunLogLine } from "@/lib/content";
 import { publicHomepage } from "@/lib/public-homepage";
 import { fmtNum, humanizeLastActive } from "@/lib/format";
@@ -200,6 +200,30 @@ export function RunLog({
   // 길이가 되어 아래 최근 데브로그까지 한참 내려가야 했다 (12/11). 데스크톱은 판 안 스크롤이라 전부 그린다
   const [shown, setShown] = useState(RUN_FIRST);
   const rest = lines.length - shown;
+  // 줄이 적은 밤에는 판을 내용 높이까지만 — 넉넉한 높이를 고정해 두면 3줄짜리 기록 밑이
+  // 텅 비었다 (12/11). 내용 높이를 재서 판을 감싼 칸(app/page.tsx)의 최대 높이로 넘기고,
+  // 그보다 줄이 많으면 지금처럼 프로젝트 열 끝까지 늘어나 안에서 스크롤한다
+  const barRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const bar = barRef.current;
+    const body = bodyRef.current;
+    const card = bar?.parentElement;
+    const holder = card?.parentElement;
+    const region = body?.parentElement;
+    if (!bar || !body || !card || !holder || !region) return;
+    const fit = () => {
+      const cs = getComputedStyle(region);
+      const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      const border = card.offsetHeight - card.clientHeight;
+      const h = Math.ceil(bar.offsetHeight + body.offsetHeight + pad + border);
+      holder.style.setProperty("--run-fit", `${h}px`);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(body);
+    return () => ro.disconnect();
+  }, []);
   return (
     // 판은 테두리만, 줄은 안쪽에서 스크롤한다 — 높이가 줄어도 테두리와 탭 줄은 제자리에 남는다.
     // 코드 에디터처럼 위에 파일 탭, 왼쪽에 줄 번호 (12/11, 시안 B안). 실행 시각은 제목 줄에
@@ -208,7 +232,7 @@ export function RunLog({
       inset
       className={`flex min-h-0 flex-col overflow-hidden ${className}`}
     >
-      <div className="flex h-8 flex-none items-stretch border-b border-line bg-bg-deep font-mono text-xs">
+      <div ref={barRef} className="flex h-8 flex-none items-stretch border-b border-line bg-bg-deep font-mono text-xs">
         <span className="-mb-px flex items-center gap-1.5 border-r border-line bg-bg px-3.5 text-ink-soft shadow-[inset_0_1px_0_var(--color-accent)]">
           <span aria-hidden className="text-accent/80">
             ›_
@@ -226,6 +250,7 @@ export function RunLog({
         aria-label={lang === "en" ? "Last run log" : "지난 실행 기록"}
         className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain py-2.5 font-mono text-[12px] leading-[1.9] sm:text-[12.5px] text-muted focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
       >
+        <div ref={bodyRef}>
         {lines.map((l, i) => {
           const text = lang === "en" ? (l.textEn ?? l.text) : l.text;
           const { step, body, cost } = splitRunLine(text);
@@ -272,6 +297,7 @@ export function RunLog({
             </div>
           );
         })}
+        </div>
       </div>
       {lines.length > RUN_FIRST && (
         <button
