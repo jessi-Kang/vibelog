@@ -57,38 +57,60 @@ export async function upload(file: string, key: string): Promise<string | null> 
 const draftPath = (repo: string, date: string) => `shorts/${repo}/${date}.draft.json`;
 
 /**
- * 대본 문장 고치기 — content/shorts/<repo>/<date>.fix.json. 대본을 검토하다 몇 문장만 고칠 때 쓴다 (12/10).
- * 초안은 Blob에만 있어 손으로 고칠 수 없고, 대본을 다시 쓰게 하면 고치지 않은 문장까지 바뀐다.
- * { "lines": { "3": [{ "ko": …, "en": …, "koLines": […], … }, …] } } — 그 번호(0부터)의 문장을 배열의
- * 문장들로 바꾼다. 둘 이상이면 문장을 나눈 것이고, 바꾼 문장은 원래 문장의 화면·그림 지정을 그대로 받는다.
- * 고친 문장의 koLines·enLines·keywords는 함께 적는다 — 안 적으면 원래 문장 것을 지운다(문장과 안 맞으므로).
+ * 문장 고치기를 대본에 적용한다 — 순수 함수. 언제나 고치기 전 문장(fixBase)에 적용하므로 몇 번을 돌려도
+ * 결과가 같고, 처음 적용한 뒤 fix.json을 다시 고쳐도 그대로 맞는다.
+ * 고친 대본을 쇼츠 JSON에 써 두면서 fix.json을 남겨 두던 때는, 다음 다시 만들기가 이미 고친 대본에
+ * 같은 번호로 한 번 더 적용했다. 문장을 나눈 곳이 있으면 번호가 밀려 뒤 문장을 엉뚱한 문장으로 덮어써,
+ * 12/10 apart·portfolio 편의 마지막 두 문장이 앞 문장과 같은 글이 됐고 내레이션이 같은 말을 두 번 했다.
  */
-function applyLineFixes(repo: string, date: string, script: ShortsScript & { fixesApplied?: boolean }): ShortsScript {
-  const fixFile = path.join(process.cwd(), shortsJsonPath(repo, date).replace(/\.json$/, ".fix.json"));
-  if (!fs.existsSync(fixFile)) return script;
-  // 이미 고친 대본에 또 고치면 번호가 밀려 엉뚱한 문장이 바뀐다. 초안은 실행이 끝나면 지워져서, 두 번째
-  // 다시 만들기는 고쳐서 커밋한 대본을 읽는다 — 거기에 같은 고치기를 또 얹어 portfolio·apart 12/10 편의
-  // 마지막 문장들이 두 번씩 나왔다. 고친 대본에는 표시를 남기고, 표시가 있으면 그대로 쓴다
-  if (script.fixesApplied) return script;
-  const fix: { lines?: Record<string, Partial<ShortsLine>[]> } = JSON.parse(fs.readFileSync(fixFile, "utf8"));
+export function applyFix(script: ShortsScript & { fixesApplied?: boolean }, raw: string): ShortsScript {
+  // fixBase를 두기 전 방식(fixesApplied 표시)으로 이미 고친 대본 — 고치기 전 문장이 없으니 그대로 쓴다
+  if (script.fixesApplied && !script.fixBase) return script;
+  const base = script.fixBase ?? script.lines;
+  const fix: { lines?: Record<string, Partial<ShortsLine>[]> } = JSON.parse(raw);
   const textKeys = ["ko", "en", "koLines", "enLines", "keywords", "keywordsEn", "stat"] as const;
   const out: ShortsLine[] = [];
-  script.lines.forEach((line, i) => {
+  base.forEach((line, i) => {
     const repl = fix.lines?.[String(i)];
     if (!repl?.length) return void out.push(line);
     for (const r of repl) {
-      const base: ShortsLine = { ...line };
-      for (const k of textKeys) delete (base as Partial<ShortsLine>)[k];
-      out.push({ ...base, ...r } as ShortsLine);
+      const kept: ShortsLine = { ...line };
+      for (const k of textKeys) delete (kept as Partial<ShortsLine>)[k];
+      out.push({ ...kept, ...r } as ShortsLine);
     }
   });
-  console.log(`[shorts] 고친 문장을 반영했습니다 — ${Object.keys(fix.lines ?? {}).length}곳`);
+  return { ...script, lines: out, fixBase: base };
+}
+
+/**
+ * 대본 문장 고치기 — content/shorts/<repo>/<date>.fix.json. 대본을 검토하다 몇 문장만 고칠 때 쓴다 (12/10).
+ * 초안은 Blob에만 있어 손으로 고칠 수 없고, 대본을 다시 쓰게 하면 고치지 않은 문장까지 바뀐다.
+ * { "lines": { "3": [{ "ko": …, "en": …, "koLines": […], … }, …] } } — 그 번호(0부터)의 문장을 배열의
+ * 문장들로 바꾼다. 번호는 고치기 전 대본(대본만 쓴 실행의 요약 표 번호에서 1을 뺀 것)을 가리킨다.
+ * 둘 이상이면 문장을 나눈 것이고, 바꾼 문장은 원래 문장의 화면·그림 지정을 그대로 받는다.
+ * 고친 문장의 koLines·enLines·keywords는 함께 적는다 — 안 적으면 원래 문장 것을 지운다(문장과 안 맞으므로).
+ * 사람이 대본 전체를 고친 것(edited)에는 적용하지 않는다 — 그 대본의 번호가 어느 판을 가리키는지 모른다.
+ */
+function applyLineFixes(repo: string, date: string, script: ShortsScript): ShortsScript {
+  const fixFile = path.join(process.cwd(), shortsJsonPath(repo, date).replace(/\.json$/, ".fix.json"));
+  if (!fs.existsSync(fixFile)) return script;
+  if (script.edited) {
+    console.log(`[shorts] 손으로 고친 대본이라 문장 고치기(fix.json)는 적용하지 않습니다`);
+    return script;
+  }
+  const raw = fs.readFileSync(fixFile, "utf8");
+  const fixed = applyFix(script, raw);
+  if (fixed === script) {
+    console.log(`[shorts] 문장 고치기가 이미 들어간 대본입니다 — 다시 적용하지 않습니다`);
+    return script;
+  }
+  console.log(`[shorts] 고친 문장을 반영했습니다 — 고치기 전 대본 ${fixed.fixBase?.length}문장 → ${fixed.lines.length}문장`);
   // 뒤 단계(목소리·녹화·렌더)는 쇼츠 JSON 파일을 읽으므로 고친 대본을 파일에도 쓴다
   const file = path.join(process.cwd(), shortsJsonPath(repo, date));
   const committed: ShortsScript | null = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
-  const fixed: ShortsScript & { fixesApplied: true } = { ...script, lines: out, media: committed?.media ?? script.media, fixesApplied: true };
-  fs.writeFileSync(file, JSON.stringify(fixed, null, 2) + "\n");
-  return fixed;
+  const out: ShortsScript = { ...fixed, media: committed?.media ?? script.media };
+  fs.writeFileSync(file, JSON.stringify(out, null, 2) + "\n");
+  return out;
 }
 
 async function loadScript(repo: string, date: string): Promise<ShortsScript> {

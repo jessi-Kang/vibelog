@@ -363,6 +363,13 @@ export interface ShortsScript {
   /** 8단계에서 업로드 후 기록. poster/posterEn = 훅 헤드라인이 다 켜진 순간의 프레임(썸네일용) */
   /** koSm·enSm: 작게 보는 화면용 540×960 사본 (scripts/small-video.ts) */
   media?: { ko?: string; en?: string; koSm?: string; enSm?: string; poster?: string; posterEn?: string };
+  /** 사람이 문장을 고쳐 커밋한 대본 — Blob 초안보다 앞선다 (scripts/shorts.ts loadScript) */
+  edited?: boolean;
+  /**
+   * 문장 고치기(fix.json)를 적용하기 전 문장. 고치기는 언제나 이것에 적용한다 — 이미 고친 문장에
+   * 같은 번호로 또 적용하면 번호가 밀려 문장이 겹친다 (12/10 apart·portfolio 끝 문장 반복)
+   */
+  fixBase?: ShortsLine[];
 }
 
 export interface TimedWord {
