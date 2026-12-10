@@ -246,7 +246,7 @@ export function PostClient({
     <section className="flex flex-col gap-3">
       {post.intro && (
         <span
-          className="self-start rounded-full border px-2.5 py-0.5 text-2xs font-bold"
+          className="self-start rounded-xs border px-2.5 py-0.5 text-2xs font-bold"
           style={{ color, borderColor: withAlpha(color, 0.4) }}
         >
           {en ? "Project intro" : "프로젝트 소개"}

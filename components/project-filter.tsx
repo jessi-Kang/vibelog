@@ -86,7 +86,7 @@ export function ProjectFilter({
             type="button"
             aria-pressed={on}
             onClick={() => onChange(p.slug)}
-            className={`hit min-h-8 flex-none cursor-pointer whitespace-nowrap rounded-full border px-3 font-sans text-xs transition-colors duration-150 ${
+            className={`hit min-h-8 flex-none cursor-pointer whitespace-nowrap rounded-sm border px-3 font-sans text-xs transition-colors duration-150 ${
               on
                 ? "border-line-strong bg-panel2 font-bold text-ink"
                 : "border-line bg-transparent font-medium text-muted"
