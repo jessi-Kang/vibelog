@@ -220,9 +220,13 @@ export function buildSegments(
   }[] = [];
   // 커밋 콜드오픈 — 내레이션 전 무음 구간을 터미널 장면이 채운다
   if (coldOpen > 0) raw.push({ kind: "cold", from: 0 });
+  /** 마지막 그림 블록이 그린 그림 묘사 — 같은 묘사를 이어 고른 문장은 그 블록을 잇는다 */
+  let prevArtDesc: string | undefined;
   for (const s of timing.sentences) {
     const line = script.lines[s.index];
     const art = line?.diagram ? undefined : artFor(s.index);
+    // 다른 종류의 장면이 끼면 같은 그림이라도 새로 들어온다
+    if (raw[raw.length - 1]?.kind !== "art") prevArtDesc = undefined;
     const kind = kindOf(
       line?.scene ?? "build",
       !!art,
@@ -256,9 +260,13 @@ export function buildSegments(
         from: raw.length === 0 ? 0 : from,
         diagram: dia,
       });
+    } else if (kind === "art" && art && prevRaw?.kind === "art" && !!line?.art && prevArtDesc === line.art) {
+      // 바로 앞 문장과 같은 그림이면 앞 블록을 이어 둔다 — 같은 그림이 다시 들어오며 두 번 나온 것처럼
+      // 보였다 (apart 12/10 편, 한 문장을 둘로 나누자 두 문장이 같은 그림을 이어받았다)
     } else if (kind === "art" && art) {
       // 그림도 문장마다 제 블록을 가진다 — 앞 블록에 합치면 그림이 버려진다
       raw.push({ kind: "art", from: raw.length === 0 ? 0 : from, art });
+      prevArtDesc = line?.art;
     } else if (kind === "plain" && (line?.icon || line?.motif)) {
       // 아이콘·모티프가 붙은 문장도 제 그림을 가진다 — 앞 블록에 합치면 그림이 버려진다.
       // 둘 다 있으면 아이콘이 이긴다 (대상이 분명한 문장이다). 다만 바로 앞 장면도 아이콘이었으면
