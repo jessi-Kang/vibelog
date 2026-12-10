@@ -68,6 +68,39 @@ function report(label: string, file: string): void {
   );
 }
 
+type Alignment = { characters: string[]; character_start_times_seconds: number[]; character_end_times_seconds: number[] };
+
+/**
+ * 글자 시각이 실제 소리와 맞는가. 문장 사이를 늘릴 때 녹음을 "앞 문장 끝과 다음 문장 시작의 가운데"에서
+ * 자르는데, 그 시각은 ElevenLabs가 돌려준 글자 시각이다. 시각이 소리보다 밀려 있으면 말하는 도중에 잘린다.
+ * 문장 사이로 잡은 자리마다 ±30ms 안에 말소리(-40dB 위)가 있는지 보고, 마지막 글자 시각과 실제 말이
+ * 끝나는 시각의 차이를 잰다
+ */
+function alignCheck(db: number[], a: Alignment): string {
+  const cuts: number[] = [];
+  const ch = a.characters;
+  for (let i = 0; i + 1 < ch.length; i++) {
+    if (ch[i] === "\n" && ch[i + 1] === "\n") {
+      let p = i - 1;
+      while (p >= 0 && /\s/.test(ch[p])) p--;
+      let q = i + 2;
+      while (q < ch.length && /\s/.test(ch[q])) q++;
+      if (p >= 0 && q < ch.length) cuts.push((a.character_end_times_seconds[p] + a.character_start_times_seconds[q]) / 2);
+    }
+  }
+  const onSpeech = cuts.filter((t) => {
+    const f = Math.round(t * 100);
+    return Math.max(...db.slice(Math.max(0, f - 3), f + 4)) > -40;
+  });
+  let lastLetter = ch.length - 1;
+  while (lastLetter > 0 && !/[\p{L}\p{N}]/u.test(ch[lastLetter])) lastLetter--;
+  const alignEnd = a.character_end_times_seconds[lastLetter];
+  let k = db.length - 1;
+  while (k > 0 && db[k] < -40) k--;
+  const soundEnd = k / 100;
+  return `자를 자리 ${cuts.length}곳 중 말소리 위 ${onSpeech.length}곳${onSpeech.length ? ` (${onSpeech.map((t) => t.toFixed(2)).join(" ")})` : ""} · 말 끝 소리 ${soundEnd.toFixed(2)}초 / 글자 시각 ${alignEnd.toFixed(2)}초`;
+}
+
 async function download(url: string, to: string): Promise<boolean> {
   const res = await fetch(url);
   if (!res.ok) return false;
@@ -89,7 +122,13 @@ async function main() {
       const mp3s = page.blobs.filter((b) => b.pathname.endsWith(".mp3")).sort((a, b) => +a.uploadedAt - +b.uploadedAt);
       for (const b of mp3s) {
         const f = path.join(dir, path.basename(b.pathname));
-        if (await download(b.url, f)) report(`${repo} ${date} ${lang} 원본 녹음 ${b.pathname.split(".").at(-2)} (${b.uploadedAt.toISOString().slice(5, 16)})`, f);
+        if (!(await download(b.url, f))) continue;
+        report(`${repo} ${date} ${lang} 원본 녹음 ${b.pathname.split(".").at(-2)} (${b.uploadedAt.toISOString().slice(5, 16)})`, f);
+        const jb = page.blobs.find((x) => x.pathname === b.pathname.replace(/\.mp3$/, ".json"));
+        if (jb) {
+          const res = await fetch(jb.url);
+          if (res.ok) console.log(`    └ ${alignCheck(frames(f), (await res.json()) as Alignment)}`);
+        }
       }
       // ② 완성 영상 — 섞기(mux)까지 끝난 소리, ③ 팝업용 작은 사본
       for (const key of [lang, `${lang}Sm`]) {
