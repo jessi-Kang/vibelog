@@ -146,7 +146,7 @@ function NameMenu({ name, items, label }: { name: ReactNode; items: MenuItem[]; 
         <span
           id={id}
           role="menu"
-          className="absolute left-[-6px] top-[calc(100%+4px)] z-20 flex min-w-[148px] flex-col rounded-[10px] border border-line-strong bg-panel2 p-1 shadow-[0_8px_20px_rgba(5,8,12,.5)]"
+          className="absolute left-[-6px] top-[calc(100%+4px)] z-20 flex min-w-[148px] flex-col rounded-md border border-line-strong bg-panel2 p-1 shadow-[0_8px_20px_rgba(5,8,12,.5)]"
         >
           {items.map((it, i) => (
             <button
@@ -158,7 +158,7 @@ function NameMenu({ name, items, label }: { name: ReactNode; items: MenuItem[]; 
                 setOpen(false);
                 it.onSelect();
               }}
-              className={`flex min-h-10 cursor-pointer items-center whitespace-nowrap rounded-[7px] px-3 text-left text-sm transition-colors duration-150 hover:bg-line focus-visible:bg-line ${it.danger ? "text-danger" : "text-ink-soft hover:text-ink"}`}
+              className={`flex min-h-10 cursor-pointer items-center whitespace-nowrap rounded-sm px-3 text-left text-sm transition-colors duration-150 hover:bg-line focus-visible:bg-line ${it.danger ? "text-danger" : "text-ink-soft hover:text-ink"}`}
             >
               {asking === i ? it.confirm : it.label}
             </button>
@@ -175,7 +175,7 @@ function NameMenu({ name, items, label }: { name: ReactNode; items: MenuItem[]; 
 function Pill({ children, tone }: { children: ReactNode; tone: "accent" | "muted" }) {
   return (
     <span
-      className={`inline-flex h-[18px] flex-none items-center rounded-full border px-[7px] text-2xs font-bold leading-none ${
+      className={`inline-flex h-[18px] flex-none items-center rounded-xs border px-[7px] text-2xs font-bold leading-none ${
         tone === "accent" ? "border-accent text-accent" : "border-line-strong text-muted"
       }`}
     >
@@ -331,7 +331,7 @@ function ReplyBox({ comment, onDone, onCancel }: { comment: C; onDone: () => voi
             type="button"
             disabled={ai !== null || busy}
             onClick={() => askAi(m)}
-            className="relative inline-flex min-h-[30px] cursor-pointer items-center gap-1.5 rounded-full border border-line-strong px-2.5 text-xs text-ink-soft transition-colors duration-150 after:absolute after:-inset-1.5 hover:border-ink-soft hover:text-ink disabled:cursor-default disabled:opacity-60"
+            className="relative inline-flex min-h-[30px] cursor-pointer items-center gap-1.5 rounded-sm border border-line-strong px-2.5 text-xs text-ink-soft transition-colors duration-150 after:absolute after:-inset-1.5 hover:border-ink-soft hover:text-ink disabled:cursor-default disabled:opacity-60"
           >
             {m === "draft" && (
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

@@ -75,7 +75,7 @@ export function LangSwitch() {
           type="button"
           aria-pressed={lang === v}
           onClick={() => setLang(v)}
-          className={`hit min-h-7 cursor-pointer rounded-[6px] px-2 font-mono text-xs font-bold transition-colors duration-150 ${
+          className={`hit min-h-7 cursor-pointer rounded-sm px-2 font-mono text-xs font-bold transition-colors duration-150 ${
             lang === v ? "bg-panel2 text-ink" : "text-muted hover:text-ink-soft"
           }`}
         >

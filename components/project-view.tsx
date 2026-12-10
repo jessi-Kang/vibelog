@@ -128,8 +128,8 @@ export function ProjectView({ project, logs, hidden = false }: { project: Projec
     <section className="flex flex-col gap-3.5">
       <SectionHeader
         title={<T ko="데브로그" en="Devlog" />}
-        // 개수는 위 사실 목록의 "데브로그"가 이미 말한다
-        aside={logs.length ? <T ko="하루 한 글" en="one per day" /> : undefined}
+        // 개수는 위 사실 목록의 "데브로그"가 이미 말한다. 옆에 붙이던 규칙 문구는
+        // 정보 없이 꾸미기만 하는 말이라 뺐다
       />
       {logs.length === 0 ? (
         <EmptyState

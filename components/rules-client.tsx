@@ -279,7 +279,7 @@ export function RulesClient({
                       </span>
                       <span aria-hidden className="flex gap-1">
                         {[th.bg, th.panel, th.ink, th.accent].map((c) => (
-                          <i key={c} className="block size-4 rounded-[4px] border border-line-strong" style={{ background: c }} />
+                          <i key={c} className="block size-4 rounded-xs border border-line-strong" style={{ background: c }} />
                         ))}
                       </span>
                     </div>

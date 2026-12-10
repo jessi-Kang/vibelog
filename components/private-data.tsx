@@ -66,7 +66,7 @@ export function usePrivate(): PrivateData | null {
 export function HiddenChip() {
   const { lang } = useLang();
   return (
-    <span className="inline-flex shrink-0 items-center rounded-full border border-line-strong px-1.5 py-px font-sans text-2xs font-medium leading-normal text-muted">
+    <span className="inline-flex shrink-0 items-center rounded-xs border border-line-strong px-1.5 py-px font-sans text-2xs font-medium leading-normal text-muted">
       {lang === "en" ? "hidden" : "숨김"}
     </span>
   );
