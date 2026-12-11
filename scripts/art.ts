@@ -103,8 +103,8 @@ export function styleFor(
   // 이 색은 paper의 강조색(#0F7B5F)을 푼 것이라, 밝은 테마를 더하면 그 강조색으로 다시 정한다.
   // 색 후보는 그림을 만들기 전에 바탕 위에서 먼저 견준다
   const neutrals = neutralsOverride ?? (t.light
-    ? "pure white (#FFFFFF) main surfaces, darker side faces in a very pale tint of the accent color (#D6EDE6), " +
-      "small details in a soft tint (#A8D5C7); no gray areas at all"
+    ? "pure white (#FFFFFF) main surfaces, darker side faces in a medium gray-green (#9FB5AD), " +
+      "small details in a deeper gray-green (#6F8780)"
     : "off-white, light gray and slate gray");
   // 블로그 글에 넣는 그림은 가로로 긴 판형이다 — 쇼츠처럼 가운데 물건 하나를 세로로 세우면
   // 글 칼럼에서 위아래로 길쭉해졌다 (10/11). 글의 삽화(가로 390 × 세로 가운데값
@@ -431,7 +431,8 @@ type ArtEntry = { id: string; ext: string; theme: string; style: ArtStyle; art: 
  * 회색 그림을 "비슷하다"고 다시 쓰면 바꾼 색이 나오지 않는다. 판이 다른 그림은 다시 쓰지 않는다
  */
 function paletteOf(theme: string): number {
-  return THEME_PAPER[theme]?.light ? 2 : 1;
+  // 밝은 테마는 12/11에 그림자 면 색을 바꿨다(옅은 민트 → 짙은 회녹색) — 그 전 그림은 다시 쓰지 않는다
+  return THEME_PAPER[theme]?.light ? 3 : 1;
 }
 
 /**
