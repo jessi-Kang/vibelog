@@ -93,7 +93,7 @@ export type ArtStyle = "flat" | "papercut";
 export function styleFor(
   theme?: string | null,
   style: ArtStyle = process.env.ART_STYLE === "papercut" ? "papercut" : "flat",
-  { wide = false }: { wide?: boolean } = {},
+  { wide = false, neutrals: neutralsOverride }: { wide?: boolean; neutrals?: string } = {},
 ): string {
   const t = THEME_PAPER[theme ?? ""] ?? THEME_PAPER.terminal;
   // 밝은 테마는 흰 면에 강조색을 아주 옅게 푼 그림자 면이다 (10/17). 그 전에는 회색만 썼다 — 흰색이 밝은
@@ -102,10 +102,10 @@ export function styleFor(
   // 같았다. 흰 면에 옅은 초록 그림자를 붙이자 바탕에서 떠오르고 면도 갈렸다 (시안 docs/shorts-commit-art.html).
   // 이 색은 paper의 강조색(#0F7B5F)을 푼 것이라, 밝은 테마를 더하면 그 강조색으로 다시 정한다.
   // 색 후보는 그림을 만들기 전에 바탕 위에서 먼저 견준다
-  const neutrals = t.light
+  const neutrals = neutralsOverride ?? (t.light
     ? "pure white (#FFFFFF) main surfaces, darker side faces in a very pale tint of the accent color (#D6EDE6), " +
       "small details in a soft tint (#A8D5C7); no gray areas at all"
-    : "off-white, light gray and slate gray";
+    : "off-white, light gray and slate gray");
   // 블로그 글에 넣는 그림은 가로로 긴 판형이다 — 쇼츠처럼 가운데 물건 하나를 세로로 세우면
   // 글 칼럼에서 위아래로 길쭉해졌다 (10/11). 글의 삽화(가로 390 × 세로 가운데값
   // 225, 약 16:9)와 같은 판에 같은 비율로 놓이므로 16:9로 그리고, 물건 두세 개를 옆으로 늘어놓는다

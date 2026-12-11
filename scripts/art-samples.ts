@@ -73,6 +73,40 @@ async function svgSamples(dir: string): Promise<string[]> {
   return failed;
 }
 
+/**
+ * 밝은 테마(paper) 그림 색 후보 (12/11). 흰 면 + 아주 옅은 초록 옆면은 거의 흰 영상 바탕(#EFF1F4)에 묻혀
+ * 옅은 초록 조각만 떠 그림이 빛바래 보였다. 그 전의 회색은 칙칙했다. 그 사이 밝기를 견준다.
+ */
+const PAPER_TONES: Record<string, string> = {
+  now: "pure white (#FFFFFF) main surfaces, darker side faces in a very pale tint of the accent color (#D6EDE6), small details in a soft tint (#A8D5C7); no gray areas at all",
+  graygreen: "light gray-green (#DCE3E0) main surfaces, darker side faces in a medium gray-green (#AEBDB7), small details in a deeper gray-green (#7F948C)",
+  mint: "pale mint (#C9E4DA) main surfaces, darker side faces in a medium mint (#8FC4B2), small details in a deeper mint (#5E9E89)",
+  whitedeep: "pure white (#FFFFFF) main surfaces, darker side faces in a medium gray-green (#9FB5AD), small details in a deeper gray-green (#6F8780)",
+};
+const TONE_SCENES: Record<string, string> = {
+  review: SCENES.review,
+  // apart 12/10 "사이트 뒤에서 요청을 받는 서버가 한 번 쓰인 번호를 적어 둬요."
+  ledger: "an open ring-bound notebook next to a small stack of numbered paper tickets",
+};
+
+async function paperTones(dir: string): Promise<string[]> {
+  const failed: string[] = [];
+  for (const [tone, neutrals] of Object.entries(PAPER_TONES)) {
+    for (const [scene, sc] of Object.entries(TONE_SCENES)) {
+      const id = `paper-${tone}-${scene}`;
+      try {
+        const r = await generateImage(styleFor("paper", undefined, { neutrals }) + sc, ["openai"], { transparent: true });
+        fs.writeFileSync(path.join(dir, `${id}.${r.ext}`), r.data);
+        console.log(`- ${id} (${r.model})`);
+      } catch (err) {
+        failed.push(id);
+        console.warn(`- ${id} 실패:`, err instanceof Error ? err.message : err);
+      }
+    }
+  }
+  return failed;
+}
+
 async function main(): Promise<void> {
   const dir = path.join(process.cwd(), "art-samples");
   fs.mkdirSync(dir, { recursive: true });
@@ -80,6 +114,12 @@ async function main(): Promise<void> {
   let made = 0;
   if (process.env.ART_SET === "svg") {
     const bad = await svgSamples(dir);
+    console.log(`실패 ${bad.length}장${bad.length ? ` — ${bad.join(", ")}` : ""}`);
+    if (bad.length) process.exit(1);
+    return;
+  }
+  if (process.env.ART_SET === "paper-tones") {
+    const bad = await paperTones(dir);
     console.log(`실패 ${bad.length}장${bad.length ? ` — ${bad.join(", ")}` : ""}`);
     if (bad.length) process.exit(1);
     return;
