@@ -12,7 +12,7 @@
  */
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import type { DiagramSpec } from "../../scripts/shorts-types";
+import { DIAGRAM_TIMELINE, type DiagramSpec } from "../../scripts/shorts-types";
 import { FONT_MONO, FONT_SANS, type ShortsTheme } from "./theme";
 import { BoxIcon } from "./IconScene";
 import { fitLines, Fitted, textWidth } from "./fit-label";
@@ -157,11 +157,13 @@ export const DiagramScene: React.FC<{
 
   if (spec.kind === "numberline") {
     // [범위 이름, 문제였던 값, 고친 값] — 범위 밖으로 옮겨 해결했다는 그림
-    const axis = seg(t, 0.1, 0.5);
-    const band = seg(t, 0.5, 0.45);
-    const bad = seg(t, 1.0, 0.5);
-    const arrow = seg(t, 1.7, 0.6);
-    const good = seg(t, 2.2, 0.45);
+    const T = DIAGRAM_TIMELINE.numberline;
+    const at = (k: keyof typeof T) => seg(t, T[k][0], T[k][1]);
+    const axis = at("axis");
+    const band = at("band");
+    const bad = at("bad");
+    const arrow = at("arrow");
+    const good = at("good");
     return (
       <>
         <svg
@@ -215,7 +217,7 @@ export const DiagramScene: React.FC<{
             textAlign: "center",
             fontWeight: 700,
             fontSize: fitLines(l(0), 30, 420).size,
-            ...rise(seg(t, 0.7, 0.4), 16),
+            ...rise(at("rangeLabel"), 16),
           }}
         >
           <Fitted fit={fitLines(l(0), 30, 420)} />
@@ -231,7 +233,7 @@ export const DiagramScene: React.FC<{
             textAlign: "center",
             fontWeight: 700,
             fontSize: fitLines(l(1), 42, 400).size,
-            ...rise(seg(t, 1.45, 0.4), 16),
+            ...rise(at("badLabel"), 16),
           }}
         >
           <Fitted fit={fitLines(l(1), 42, 400)} />
@@ -245,7 +247,7 @@ export const DiagramScene: React.FC<{
             textAlign: "center",
             fontWeight: 700,
             fontSize: fitLines(l(2), 42, 400).size,
-            ...rise(seg(t, 2.3, 0.4), 16),
+            ...rise(at("goodLabel"), 16),
           }}
         >
           <Fitted fit={fitLines(l(2), 42, 400)} />
@@ -260,11 +262,13 @@ export const DiagramScene: React.FC<{
     // 그림이 반대로 읽혔다 — "방문자가 백 명이어도 요청은 한 번"인데 "요청
     // 백 번"이 민트색이었다. 기본은 오른쪽(pick 2).
     const pick = spec.pick ?? 2;
-    const src = seg(t, 0.2, 0.45);
-    const path = seg(t, 0.7, 0.8);
-    const arrow = seg(t, 1.4, 0.3);
-    const b1 = seg(t, 1.55, 0.4);
-    const b2 = seg(t, 1.75, 0.4);
+    const T = DIAGRAM_TIMELINE.fork;
+    const at = (k: keyof typeof T) => seg(t, T[k][0], T[k][1]);
+    const src = at("src");
+    const path = at("path");
+    const arrow = at("arrow");
+    const b1 = at("b1");
+    const b2 = at("b2");
     // pathLength=1로 길이를 정규화해 dashoffset을 0~1로 쓴다 — 경로 길이를
     // 손으로 적어 넣으면 실제 길이와 어긋나 선이 토막 난다 (검수에서 발견)
     const draw = (p: number): React.CSSProperties => ({
@@ -376,10 +380,12 @@ export const DiagramScene: React.FC<{
 
   if (spec.kind === "beforeafter") {
     // [전-시작, 전-결과, 후-시작, 후-결과] — 전이 흐려지고 후가 들어온다
-    const a = seg(t, 0.2, 0.4);
-    const ar1 = seg(t, 0.45, 0.5);
-    const b = seg(t, 1.3, 0.45);
-    const ar2 = seg(t, 1.6, 0.5);
+    const T = DIAGRAM_TIMELINE.beforeafter;
+    const at = (k: keyof typeof T) => seg(t, T[k][0], T[k][1]);
+    const a = at("a");
+    const ar1 = at("ar1");
+    const b = at("b");
+    const ar2 = at("ar2");
     // 전 줄은 흐려지되 **읽히는 선에서** 멈춘다. muted 색에 opacity 0.5까지
     // 겹쳐 두었더니 paper 테마에서 글자 대비가 1.6:1이라 사실상 안 보였다.
     // 색은 본문색(th.ink) 그대로
@@ -390,7 +396,7 @@ export const DiagramScene: React.FC<{
     // 박스 테두리·화살표는 가장 옅은 선 색(th.line) 대신 중간 회색(th.muted)으로 그리고, 줄 전체(박스·글자·화살표)를
     // **아주 조금만**(0.8까지) 흐린다 — 0.55는 박스가 사라졌고, 글자만 0.7로 흐리면 아직 연하다고 했고,
     // 테두리를 진하게 하자 이번엔 물러나는 느낌이 너무 약하다고 했다 (10/11).
-    const dim = 1 - 0.2 * seg(t, 1.4, 0.5);
+    const dim = 1 - 0.2 * at("dim");
     const TOP = 800;
     const BOT = 1120;
     return (
@@ -504,10 +510,12 @@ export const DiagramScene: React.FC<{
     // 두 원이 만나는 높이 — 중심 사이 280의 절반 140에서 √(230²−140²). 190으로 박아 두었을 때는
     // 겹친 자리 색이 원 밖으로 삐져나와 테두리가 두 겹으로 보였다
     const LENS_H = Math.sqrt(R * R - 140 * 140);
-    const a = seg(t, 0.2, 0.5);
-    const b = seg(t, 0.6, 0.5);
-    const inter = seg(t, 1.3, 0.5);
-    const num = seg(t, 1.5, 0.45);
+    const T = DIAGRAM_TIMELINE.sets;
+    const at = (k: keyof typeof T) => seg(t, T[k][0], T[k][1]);
+    const a = at("a");
+    const b = at("b");
+    const inter = at("inter");
+    const num = at("num");
     // 겹친 값이 숫자 몇 자면 겹친 자리 안에 크게 쓴다. 그보다 길면 원 아래 가운데에 쓰고,
     // 겹친 자리 한가운데의 점에서 곧은 세로선으로 잇는다 (10/11, 시안 B). 사선을 꺾어
     // 왼쪽 아래로 끌어내던 때는 보기 안 좋았다. 길 때는 집합 이름 둘을 원 위로 올려 아래를 비운다.
@@ -581,7 +589,7 @@ export const DiagramScene: React.FC<{
             top: CY - 316,
             fontWeight: 700,
             fontSize: fitLines(l(0), 30, inside ? 520 : 420).size,
-            ...rise(seg(t, 0.5, 0.4), 16),
+            ...rise(at("leftLabel"), 16),
           }}
         >
           <Fitted fit={fitLines(l(0), 30, inside ? 520 : 420)} />
@@ -596,7 +604,7 @@ export const DiagramScene: React.FC<{
             fontWeight: 700,
             textAlign: "right",
             fontSize: fitLines(l(1), 30, inside ? 520 : 420).size,
-            ...rise(seg(t, 0.9, 0.4), 16),
+            ...rise(at("rightLabel"), 16),
           }}
         >
           <Fitted fit={fitLines(l(1), 30, inside ? 520 : 420)} />
@@ -647,7 +655,8 @@ export const DiagramScene: React.FC<{
   const top = CY - ((steps.length - 1) * PITCH + H) / 2;
   const ys = steps.map((_, i) => top + i * PITCH);
   const railEnd = ys.length ? ys[ys.length - 1] : top;
-  const rail = seg(t, 0.3, 0.9);
+  const P = DIAGRAM_TIMELINE.pipeline;
+  const rail = seg(t, P.rail[0], P.rail[1]);
   return (
     <>
       <svg
@@ -675,7 +684,7 @@ export const DiagramScene: React.FC<{
               top: ys[i],
               width: 540,
               height: H,
-              ...popIn(seg(t, 0.4 + i * 0.35, 0.4)),
+              ...popIn(seg(t, P.box[0] + i * P.step, P.box[1])),
             }}
           >
             <BoxIcon icon={ic(i)} color={last ? th.accent : th.ink} />
