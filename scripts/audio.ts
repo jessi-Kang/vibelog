@@ -617,10 +617,12 @@ export function choppySentences(timing: ShortsTiming): { index: number; share: n
  * 문장마다 따로 읽힐 때 넘기는 맥락 — 한국어 v4만 (12/11).
  * 문장 하나씩 읽히자 문장마다 첫머리에 힘이 들어가고 끝을 이야기가 끝나는 억양으로 맺어 한국어가 들떠 들렸다.
  * 바로 다음 문장(next_text)을 넘기면 이어지는 말로 읽고, language_code는 한국어 억양으로 고정한다.
- * v2는 language_code를 받지 않고, 영어는 이 변경 전 녹음으로 들어 본 문제가 없어 그대로 둔다.
+ * 영어도 같은 날부터 language_code=en을 넣는다 — 다음 문장은 넘기지 않는다(영어 억양은 문제로 들리지 않았다).
+ * v2는 language_code를 받지 않는다.
  */
 function sentenceContext(lang: "ko" | "en", model: Model, nextText?: string): { languageCode?: string; nextText?: string } {
-  if (lang !== "ko" || model.id !== MODEL_V4) return {};
+  if (model.id !== MODEL_V4) return {};
+  if (lang === "en") return { languageCode: "en" };
   return { languageCode: "ko", ...(nextText ? { nextText } : {}) };
 }
 
