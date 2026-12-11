@@ -129,7 +129,9 @@ export function hookLayout(opts: {
   const leans = (i: number) =>
     /^(수|것|줄|때|데|뿐|만큼|적)([^가-힣]|$|[이을를은도가])/.test(words[i]) ||
     // "남아 / 있었습니다"처럼 보조 용언을 앞 낱말과 떼지 않는다
-    (/[아어여고]$/.test(words[i - 1] ?? "") && /^(있|없|보|주|두|놓|버리|오|가)/.test(words[i]));
+    (/[아어여고]$/.test(words[i - 1] ?? "") && /^(있|없|보|주|두|놓|버리|오|가)/.test(words[i])) ||
+    // 수 다음 낱말과 떼지 않는다 — "두 / 번", "둘 / 다"처럼 수와 세는 말이 갈리면 뜻이 끊긴다
+    /^(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|몇|둘|셋|넷|[\d,]+)$/.test(words[i - 1] ?? "");
   const bestAt = (size: number) => {
     let best: { cuts: number[]; score: number[] } | null = null;
     for (const cuts of splits) {
