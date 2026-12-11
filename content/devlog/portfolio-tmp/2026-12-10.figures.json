@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "예전에는 입력창을 거치지 않고 Firestore에 바로 요청해도 내용이 보였고, 지금은 서버가 토큰을 확인해야 Firestore에 닿습니다.",
   "altEn": "Before, a direct request to Firestore that skipped the input box still showed the content. Now the server must check the token before Firestore is reached.",
-  "caption": "입력창은 앞문일 뿐이었습니다. 이제는 서버가 지킵니다.",
-  "captionEn": "The input box was only a front door. Now the server guards it.",
+  "caption": "입력창을 거치지 않은 요청도 내용을 받았는데, 지금은 서버가 토큰을 확인한 뒤에만 Firestore에 닿습니다.",
+  "captionEn": "Requests that skipped the input box used to get the content; now they reach Firestore only after the server checks the token.",
   "node": {
    "tag": "svg",
    "attrs": {

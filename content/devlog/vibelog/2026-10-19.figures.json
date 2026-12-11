@@ -838,8 +838,8 @@
   "after": 1,
   "alt": "브랜치마다 마지막 커밋 시각을 비교해, 가장 최근인 preview 브랜치를 읽습니다.",
   "altEn": "Each branch's last commit time is compared, and the most recent one, preview, gets read.",
-  "caption": "이제는 마지막 커밋이 가장 최근인 브랜치를 읽습니다",
-  "captionEn": "Now the branch with the newest last commit gets read",
+  "caption": "브랜치마다 마지막 커밋 시각을 비교해 가장 최근인 브랜치를 읽습니다",
+  "captionEn": "Each branch's last commit time is compared, and the newest branch is read",
   "node": {
    "tag": "svg",
    "attrs": {

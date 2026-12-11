@@ -522,8 +522,8 @@
   "after": 0,
   "alt": "프로그램이 남긴 커밋은 세지 않고, 내가 쓴 커밋만 센다는 것을 보여 주는 두 갈래 그림",
   "altEn": "Two lanes: commits left by a program are not counted, only commits I wrote are counted",
-  "caption": "이제 프로그램이 남긴 커밋은 세지 않습니다",
-  "captionEn": "Commits left by a program no longer count",
+  "caption": "커밋 수에는 제가 쓴 커밋만 들어가고 프로그램이 만든 커밋은 빠집니다",
+  "captionEn": "Only commits I wrote are counted; commits made by a program are left out",
   "node": {
    "tag": "svg",
    "attrs": {

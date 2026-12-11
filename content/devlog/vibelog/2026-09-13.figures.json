@@ -332,8 +332,8 @@
   "after": 0,
   "alt": "화면 속 글자를 먼저 찾고, 없으면 낭독기용 그림 이름을, 그것도 없으면 가장 큰 그림을 가리키는 차례",
   "altEn": "The recording looks for on-screen text first, then a picture's screen-reader name, then falls back to the largest picture",
-  "caption": "글자가 없는 도장 그림도 이제 마지막 단계에서 잡힙니다",
-  "captionEn": "A stamp with no text is now caught by the last fallback",
+  "caption": "글자가 없는 도장 그림은 마지막 차례인 가장 큰 그림 찾기에서 잡힙니다",
+  "captionEn": "A stamp with no text is caught at the last step, by picking the largest image",
   "node": {
    "tag": "svg",
    "attrs": {

@@ -316,8 +316,8 @@
   "after": 0,
   "alt": "서버가 정답을 보관하고 문제만 사람들에게 내려보내는 그림",
   "altEn": "A server keeps the answers and sends only the questions down to players",
-  "caption": "같은 날, 전국이 같은 문제. 정답은 서버에만 남습니다.",
-  "captionEn": "Same day, same questions for everyone. The answers stay on the server.",
+  "caption": "같은 날 전국에 같은 문제를 내고, 정답은 서버에만 저장합니다.",
+  "captionEn": "Everyone gets the same questions on the same day; the answers are stored only on the server.",
   "node": {
    "tag": "svg",
    "attrs": {
