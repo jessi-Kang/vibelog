@@ -26,6 +26,8 @@ export interface GeneratedDevlog {
   en: string;
   /** 그날 이야기의 중심이 삽질이었나 — 목록의 "삽질" 배지 (docs/post-project-and-kind.html C안) */
   failStory: boolean;
+  /** 처음 보는 사람이 화면에서 달라진 것을 볼 수 있는 날인가 — 밤 자동 실행이 쇼츠를 만들지 정한다 (scripts/shorts-gate.ts) */
+  shortWorthy: boolean;
   /** 이 글이 이어 가는 지난 글의 날짜 — 글 끝 "이 이야기의 앞뒤" (docs/post-thread.html). 없으면 null */
   continues: string | null;
 }
@@ -159,6 +161,17 @@ ${plainExamples()}
 고쳤습니다" 같은 꼴). 만든 것·들인 것·바꾼 것이 줄기이고 삽질은 곁가지였으면 false.
 삽질 섹션은 형식이라 늘 채워지므로, 섹션이 있다고 true가 아닙니다.
 
+## shortWorthy
+이 글과 함께 30–50초 세로 영상(쇼츠)을 만들 만한 날이면 true. 영상은 실제 사이트 화면
+녹화가 중심이고, 한 편마다 목소리·그림에 비용이 듭니다. 이 프로젝트를 처음 보는 사람이
+영상으로 봤을 때 **화면에서 달라진 것**이 있어야 true입니다:
+- 방문자·사용자가 새로 할 수 있게 된 일(새 화면, 새 기능, 새 조작)
+- 화면에서 눈에 띄게 바뀐 모습(디자인, 보이는 결과)
+- 사용자가 겪던 고장이 화면에 보였고, 고친 뒤 모습도 화면에 보이는 날
+false인 날: 사용자 눈에 안 보이는 안쪽 일이 줄기인 날 — 검사·규칙·지시문·문서·도구·
+워크플로·비용·테스트를 고친 날, 코드 정리, 작은 문구·여백 손질, 만든 사람만 보는 관리
+화면. 커밋이 많다는 것만으로 true가 아닙니다. 애매하면 false.
+
 ## continues
 재료에 "이 프로젝트의 지난 글"이 있으면, 오늘 글이 그중 한 편의 이야기를 **바로 이어
 가는지** 봅니다. 그 글이 "다음 할 것"에 적어 둔 일을 오늘 했거나, 그 글에서 만든 것을
@@ -167,7 +180,7 @@ ${plainExamples()}
 이야기이거나 확실하지 않으면 null — 잘못 이은 링크는 링크가 없는 것보다 나쁩니다.
 
 반드시 아래 JSON 하나만 출력합니다 (코드펜스 없이):
-{"title": "한국어 제목 (…했습니다 체)", "titleEn": "English title", "summary": "한국어 요약 한 문장", "summaryEn": "English summary sentence", "ko": "한국어 마크다운", "en": "English markdown", "failStory": false, "continues": null}`;
+{"title": "한국어 제목 (…했습니다 체)", "titleEn": "English title", "summary": "한국어 요약 한 문장", "summaryEn": "English summary sentence", "ko": "한국어 마크다운", "en": "English markdown", "failStory": false, "shortWorthy": false, "continues": null}`;
 
 /** 글 재료 중 생성에 쓰는 부분 — 지난 글을 다시 써 보는 미리보기도 같은 꼴로 만든다 */
 export type DevlogMaterial = Pick<
@@ -257,6 +270,8 @@ function parseJson(text: string, ctx?: PostContext): GeneratedDevlog {
   }
   // 빠졌거나 이상한 값이면 false — 배지는 확실할 때만 붙인다
   parsed.failStory = parsed.failStory === true;
+  // 빠졌으면 false — 쇼츠는 비용이 들어서, 판단이 없으면 만들지 않는 쪽으로 둔다
+  parsed.shortWorthy = parsed.shortWorthy === true;
   // 보기에 없는 날짜는 버린다 — 모델이 날짜를 지어내면 없는 글로 가는 링크가 된다
   parsed.continues =
     typeof parsed.continues === "string" && ctx?.recent.some((r) => r.date === parsed.continues)

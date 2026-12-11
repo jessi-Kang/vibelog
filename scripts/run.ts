@@ -26,6 +26,7 @@ import { fmtNum } from "../lib/format";
 import { getDevlog, getDevlogs, getProject, parseSections, recentPosts, includeHiddenProjects } from "../lib/content";
 import { hasRealFail } from "../lib/has-fail";
 import { runShorts } from "./shorts";
+import { shortsGate } from "./shorts-gate";
 import { NoScreensError, takeListenCheck } from "./script";
 import { checkSafety, checkSafetyMany, fmtSafety, inputFlags, SafetyBlockError, withoutTrailers, type SafetyKind } from "./safety";
 import { followsCommitRule } from "./commit-rule";
@@ -453,6 +454,7 @@ async function writeDevlog(
     ko: string;
     en: string;
     failStory?: boolean;
+    shortWorthy?: boolean;
     continues?: string | null;
   },
   a: RepoActivity,
@@ -504,6 +506,7 @@ async function writeDevlog(
     `repo: ${JSON.stringify(repo)}`,
     `commits: ${a.commits.length}`,
     `failStory: ${d.failStory === true}`,
+    ...(typeof d.shortWorthy === "boolean" ? [`shortWorthy: ${d.shortWorthy}`] : []),
     ...(d.continues ? [`continues: "${d.continues}"`] : []),
     `prs: ${a.mergedPRs.length}`,
     `shas: ${JSON.stringify(shas)}`,
@@ -1008,6 +1011,13 @@ async function main(): Promise<void> {
     console.log("쇼츠: ELEVENLABS_API_KEY/VOICE_ID 없음 — 건너뜀");
   } else {
     for (const repo of published) {
+      // 만들 만한 날인지 먼저 본다 — 대본·목소리·그림에 돈을 쓰기 전이다 (scripts/shorts-gate.ts)
+      const gate = shortsGate(repo, date);
+      if (!gate.make) {
+        console.log(`- ${repo} ${gate.reason}`);
+        runLines.push({ text: `skip     · ${repo} ${gate.reason}`, textEn: `skip     · ${repo} ${gate.reasonEn}` });
+        continue;
+      }
       try {
         await runShorts(repo, date);
         const scriptUsed = takeUsage("script");
