@@ -10,9 +10,8 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { hookLayout } from "./fit-label";
 import {
-  fitHookLines,
-  mergeHookLines,
   lineStarts,
   templateBadge,
   type ShortsScript,
@@ -66,29 +65,25 @@ export const HookCard: React.FC<{
     sent ??= timing.sentences.find((s) => s.index === hookLines[0].i);
   }
   const words = hook[lang].split(/\s+/);
-  // 대본이 뜻 덩어리로 끊어 둔 줄 — 있으면 그대로 끊고, 가장 긴 줄이 폭에 들어가게 글자를 맞춘다
-  // 132px 한 줄에 안 드는 줄은 먼저 낱말 경계에서 둘로 나눠 본다 — 나눠서 들면 글자를 줄이지 않는다
-  const lines = fitHookLines(lang === "ko" ? hook.koLines : hook.enLines, 7.6, 3);
-  // 뜻으로 끊은 줄이 132px에서 폭(920)을 넘으면 그 줄 안에서 접혀 낱말 하나가 혼자 남았다.
-  // 104px에서도 넘치는 줄이 있으면 그 줄 나눔은 버리고 폭으로 자른다.
-  const longestLine = lines?.length ? Math.max(...lines.map((x) => visualLen(x))) : 0;
-  // 8자를 조금 넘는 줄 하나 때문에 104px로 떨어지면 다른 편보다 눈에 띄게 작았다 (12/10 apart·vibelog,
-  // "제한 밖이었습니다."가 visualLen 9). 104px로 렌더해 재 보니 visualLen 1이 글자 크기의 0.86배라,
-  // 가장 긴 줄이 900px 안에 드는 가장 큰 크기를 104–132 사이에서 고른다 (짝수로 내림).
-  // 104 아래로는 내리지 않는다 — 영어 훅이 68px까지 작아졌던 일 (10/11)
-  // 마커 테마는 강조 낱말마다 좌우 여백이 붙어, 같은 폭으로 재면 강조 줄이 넘쳐 접혔다 — 폭을 덜 잡는다
-  const budget = th.keyword === "marker" ? 780 : 900;
-  const fitSize = (len: number) =>
-    Math.max(104, Math.min(132, Math.floor(budget / (len * 0.86) / 2) * 2));
-  const hookSize = visualLen(hook[lang]) > 28 ? 104 : fitSize(Math.max(longestLine, 1));
-  const lineCap = budget / (hookSize * 0.86);
-  // 크기가 정해지면 그 크기 한 줄에 드는 이웃 줄은 합친다 — 짧은 줄 둘 + 긴 줄로 들쭉날쭉하지 않게
-  const breaks = longestLine > 900 / (104 * 0.86) ? null : lineStarts(words, mergeHookLines(lines, lineCap));
   // "두 번" 같은 여러 단어 구 키워드도 통째로 켜진다
   const kwOn = keywordIndices(
     words,
     lang === "ko" ? hook.keywords : hook.keywordsEn,
   );
+  // 크기와 줄은 실제 글꼴 폭으로 한 번 정하고, 렌더는 그 줄대로만 쓴다 (fit-label.tsx의 hookLayout).
+  // 대본이 뜻으로 끊은 자리는 되도록 지키고, 한 줄에 드는 짧은 줄은 합친다.
+  // 마커 테마는 강조 낱말 좌우 여백(12px)을 처음부터 자리 잡아 둔다 — 켜지는 순간 여백이 붙어 줄이 다시 접혔다
+  const pad = th.keyword === "marker" ? 12 : 0;
+  const layout = hookLayout({
+    words,
+    semanticStarts: lineStarts(words, lang === "ko" ? hook.koLines : hook.enLines),
+    keywords: kwOn,
+    keywordPad: pad,
+    width: 920,
+    base: 132,
+    min: 104,
+  });
+  const hookSize = layout.size;
   // 단어별 발화 시각 — ElevenLabs 토큰 수가 표기 단어 수와 같을 때만
   // (다르면 정적 표시 폴백). 말하는 순간 떠오르는 모션의 기준.
   const starts =
@@ -121,13 +116,13 @@ export const HookCard: React.FC<{
           letterSpacing: "-0.01em",
           margin: 0,
           wordBreak: "keep-all",
-          // balance는 줄 길이를 고르게 맞추느라 "추리 게임 / 속 용의자의"처럼 한 덩어리 말을
-          // 갈랐다 (10/11). 앞에서부터 채우고, 마지막 줄에 낱말 하나만 남는 것만 막는다
-          textWrap: "pretty",
           color: th.ink,
         }}
       >
-        {words.map((w, i) => {
+        {layout.rows.map((row, r) => (
+          <div key={r} style={{ whiteSpace: "nowrap" }}>
+            {row.map((i) => {
+          const w = words[i];
           // 말하는 순간 14px 아래서 떠오르며 켜진다 — 자막과 같은 문법
           const at = starts && motion !== "still" ? starts[i] : -Infinity;
           const p = Math.min(1, Math.max(0, (t - at) / 0.3));
@@ -151,15 +146,19 @@ export const HookCard: React.FC<{
                   opacity: 0.25 + 0.75 * p,
                   transform: motion === "rise" ? `translateY(${14 * (1 - p)}px) scale(${pop})` : undefined,
                   transformOrigin: "50% 80%",
+                  // 여백은 켜지기 전부터 둔다 — 켜질 때 폭이 늘어 줄이 바뀌지 않게
+                  ...(isKw && pad ? { padding: `0 ${pad}px` } : {}),
                   ...(isKw && p > 0 ? keywordStyle(th, 1) : {}),
                 }}
               >
                 {w}
               </span>
-              {i < words.length - 1 ? (breaks?.includes(i + 1) ? <br /> : " ") : null}
+              {i < row[row.length - 1] ? " " : null}
             </React.Fragment>
           );
         })}
+          </div>
+        ))}
       </h1>
       <p
         style={{
