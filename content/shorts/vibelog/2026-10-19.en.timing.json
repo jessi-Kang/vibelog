@@ -1,432 +1,467 @@
 {
   "lang": "en",
-  "duration": 27.29,
+  "duration": 32.61,
   "sentences": [
     {
       "index": 0,
       "start": 0,
-      "end": 1.509,
+      "end": 2.44,
       "words": [
         {
           "text": "One",
           "start": 0,
-          "end": 0.174
+          "end": 0.32
         },
         {
           "text": "project",
-          "start": 0.209,
-          "end": 0.546
+          "start": 0.56,
+          "end": 0.8
         },
         {
-          "text": "vanished",
-          "start": 0.604,
-          "end": 0.906
+          "text": "was",
+          "start": 0.88,
+          "end": 0.96
+        },
+        {
+          "text": "missing",
+          "start": 1.12,
+          "end": 1.44
         },
         {
           "text": "from",
-          "start": 0.929,
-          "end": 1.057
+          "start": 1.52,
+          "end": 1.6
         },
         {
           "text": "the",
-          "start": 1.103,
-          "end": 1.173
+          "start": 1.64,
+          "end": 1.68
         },
         {
-          "text": "log",
-          "start": 1.231,
-          "end": 1.509
+          "text": "run",
+          "start": 1.76,
+          "end": 1.92
+        },
+        {
+          "text": "log.",
+          "start": 2,
+          "end": 2.44
         }
       ]
     },
     {
       "index": 1,
-      "start": 2.059,
-      "end": 4.242,
+      "start": 3.44,
+      "end": 6.84,
       "words": [
         {
           "text": "The",
-          "start": 2.059,
-          "end": 2.21
+          "start": 3.44,
+          "end": 3.6
+        },
+        {
+          "text": "run",
+          "start": 3.6799999999999997,
+          "end": 3.84
+        },
+        {
+          "text": "log",
+          "start": 3.92,
+          "end": 4.08
+        },
+        {
+          "text": "on",
+          "start": 4.16,
+          "end": 4.24
+        },
+        {
+          "text": "my",
+          "start": 4.32,
+          "end": 4.4
         },
         {
           "text": "home",
-          "start": 2.268,
-          "end": 2.4539999999999997
+          "start": 4.48,
+          "end": 4.64
         },
         {
           "text": "page",
-          "start": 2.4769999999999994,
-          "end": 2.721
+          "start": 4.72,
+          "end": 5.04
         },
         {
-          "text": "shows",
-          "start": 2.7439999999999998,
-          "end": 2.9879999999999995
+          "text": "has",
+          "start": 5.12,
+          "end": 5.359999999999999
         },
         {
           "text": "one",
-          "start": 3.058,
-          "end": 3.2199999999999998
+          "start": 5.4399999999999995,
+          "end": 5.6
         },
         {
           "text": "line",
-          "start": 3.2669999999999995,
-          "end": 3.4530000000000003
+          "start": 5.68,
+          "end": 5.92
         },
         {
           "text": "per",
-          "start": 3.487,
-          "end": 3.5919999999999996
+          "start": 6,
+          "end": 6.08
         },
         {
           "text": "project.",
-          "start": 3.638,
-          "end": 4.242
+          "start": 6.16,
+          "end": 6.84
         }
       ]
     },
     {
       "index": 2,
-      "start": 5.194,
-      "end": 7.795,
+      "start": 7.39,
+      "end": 10.39,
       "words": [
         {
           "text": "Only",
-          "start": 5.194,
-          "end": 5.518999999999999
+          "start": 7.39,
+          "end": 7.71
         },
         {
           "text": "my",
-          "start": 5.5889999999999995,
-          "end": 5.6819999999999995
+          "start": 7.79,
+          "end": 7.87
         },
         {
           "text": "project,",
-          "start": 5.7509999999999994,
-          "end": 6.2509999999999994
+          "start": 7.95,
+          "end": 8.67
         },
         {
           "text": "Lie",
-          "start": 6.308999999999999,
-          "end": 6.483
+          "start": 8.75,
+          "end": 8.91
         },
         {
           "text": "Detective,",
-          "start": 6.505999999999999,
-          "end": 6.994
+          "start": 8.99,
+          "end": 9.603000000000002
         },
         {
           "text": "was",
-          "start": 7.0169999999999995,
-          "end": 7.133
+          "start": 9.657,
+          "end": 9.71
         },
         {
           "text": "missing.",
-          "start": 7.191,
-          "end": 7.795
+          "start": 9.790000000000001,
+          "end": 10.39
         }
       ]
     },
     {
       "index": 3,
-      "start": 8.594000000000001,
-      "end": 11.102,
+      "start": 10.94,
+      "end": 13.06,
       "words": [
         {
           "text": "It",
-          "start": 8.594000000000001,
-          "end": 8.734000000000002
+          "start": 10.94,
+          "end": 11.1
         },
         {
           "text": "had",
-          "start": 8.780000000000001,
-          "end": 8.896
-        },
-        {
-          "text": "saved",
-          "start": 8.966000000000001,
-          "end": 9.291
+          "start": 11.18,
+          "end": 11.34
         },
         {
           "text": "103",
-          "start": 9.361,
-          "end": 10.092
+          "start": 11.42,
+          "end": 12.219999999999999
         },
         {
-          "text": "commits",
-          "start": 10.162,
-          "end": 10.464
-        },
-        {
-          "text": "of",
-          "start": 10.498000000000001,
-          "end": 10.568000000000001
-        },
-        {
-          "text": "work.",
-          "start": 10.638000000000002,
-          "end": 11.102
+          "text": "commits.",
+          "start": 12.299999999999999,
+          "end": 13.06
         }
       ]
     },
     {
       "index": 4,
-      "start": 12.194,
-      "end": 14.899,
+      "start": 14.54,
+      "end": 16.74,
       "words": [
         {
           "text": "I",
-          "start": 12.194,
-          "end": 12.264
+          "start": 14.54,
+          "end": 14.7
+        },
+        {
+          "text": "was",
+          "start": 14.780000000000001,
+          "end": 14.86
         },
         {
           "text": "only",
-          "start": 12.38,
-          "end": 12.566
+          "start": 14.940000000000001,
+          "end": 15.18
         },
         {
-          "text": "counted",
-          "start": 12.624,
-          "end": 12.914
+          "text": "reading",
+          "start": 15.260000000000002,
+          "end": 15.5
         },
         {
           "text": "the",
-          "start": 12.949,
-          "end": 13.018
+          "start": 15.54,
+          "end": 15.579999999999998
         },
         {
           "text": "default",
-          "start": 13.065,
-          "end": 13.39
+          "start": 15.66,
+          "end": 16.06
         },
         {
-          "text": "branch,",
-          "start": 13.413,
-          "end": 13.854
-        },
-        {
-          "text": "the",
-          "start": 13.982,
-          "end": 14.086
-        },
-        {
-          "text": "main",
-          "start": 14.145,
-          "end": 14.319
-        },
-        {
-          "text": "line.",
-          "start": 14.377,
-          "end": 14.899
+          "text": "branch.",
+          "start": 16.14,
+          "end": 16.74
         }
       ]
     },
     {
       "index": 5,
-      "start": 15.494,
-      "end": 17.793,
+      "start": 17.84,
+      "end": 21.16,
       "words": [
         {
-          "text": "Now",
-          "start": 15.494,
-          "end": 15.68
+          "text": "After",
+          "start": 17.84,
+          "end": 18.16
+        },
+        {
+          "text": "the",
+          "start": 18.2,
+          "end": 18.240000000000002
+        },
+        {
+          "text": "fix,",
+          "start": 18.4,
+          "end": 18.96
         },
         {
           "text": "it",
-          "start": 15.738,
-          "end": 15.808
+          "start": 19.04,
+          "end": 19.119999999999997
         },
         {
           "text": "reads",
-          "start": 15.866,
-          "end": 16.075
+          "start": 19.2,
+          "end": 19.439999999999998
         },
         {
           "text": "the",
-          "start": 16.121000000000002,
-          "end": 16.191
+          "start": 19.48,
+          "end": 19.52
         },
         {
           "text": "branch",
-          "start": 16.237000000000002,
-          "end": 16.528000000000002
+          "start": 19.6,
+          "end": 19.92
         },
         {
           "text": "with",
-          "start": 16.586000000000002,
-          "end": 16.714
+          "start": 20,
+          "end": 20.08
         },
         {
           "text": "the",
-          "start": 16.748,
-          "end": 16.818
+          "start": 20.119999999999997,
+          "end": 20.16
         },
         {
           "text": "latest",
-          "start": 16.865,
-          "end": 17.19
+          "start": 20.240000000000002,
+          "end": 20.560000000000002
         },
         {
           "text": "commit.",
-          "start": 17.248,
-          "end": 17.793
+          "start": 20.8,
+          "end": 21.16
         }
       ]
     },
     {
       "index": 6,
-      "start": 18.397,
-      "end": 21.009,
+      "start": 21.71,
+      "end": 25.19,
       "words": [
         {
           "text": "Projects",
-          "start": 18.397,
-          "end": 18.815
+          "start": 21.71,
+          "end": 22.19
         },
         {
           "text": "without",
-          "start": 18.838,
-          "end": 19.094
+          "start": 22.35,
+          "end": 22.51
         },
         {
           "text": "a",
-          "start": 19.128,
-          "end": 19.152
+          "start": 22.563000000000002,
+          "end": 22.617
         },
         {
           "text": "post",
-          "start": 19.21,
-          "end": 19.523
+          "start": 22.67,
+          "end": 23.07
         },
         {
           "text": "now",
-          "start": 19.581,
-          "end": 19.721
+          "start": 23.470000000000002,
+          "end": 23.63
         },
         {
           "text": "write",
-          "start": 19.767,
-          "end": 19.988
+          "start": 23.71,
+          "end": 23.95
         },
         {
           "text": "why",
-          "start": 20.022,
-          "end": 20.22
+          "start": 24.03,
+          "end": 24.35
         },
         {
           "text": "on",
-          "start": 20.289,
-          "end": 20.358999999999998
+          "start": 24.43,
+          "end": 24.51
         },
         {
           "text": "their",
-          "start": 20.394,
-          "end": 20.533
+          "start": 24.59,
+          "end": 24.67
         },
         {
           "text": "line.",
-          "start": 20.58,
-          "end": 21.009
+          "start": 24.87,
+          "end": 25.19
         }
       ]
     },
     {
       "index": 7,
-      "start": 21.822,
-      "end": 24.352999999999998,
+      "start": 25.740000000000002,
+      "end": 28.660000000000004,
       "words": [
         {
           "text": "Tonight",
-          "start": 21.822,
-          "end": 22.159
+          "start": 25.740000000000002,
+          "end": 26.299999999999997
         },
         {
           "text": "I'll",
-          "start": 22.193,
-          "end": 22.320999999999998
+          "start": 26.340000000000003,
+          "end": 26.54
         },
         {
           "text": "see",
-          "start": 22.355999999999998,
-          "end": 22.461
+          "start": 26.619999999999997,
+          "end": 26.700000000000003
         },
         {
           "text": "if",
-          "start": 22.495,
-          "end": 22.565
+          "start": 26.740000000000002,
+          "end": 26.78
         },
         {
           "text": "a",
-          "start": 22.611,
-          "end": 22.634999999999998
+          "start": 26.86,
+          "end": 26.939999999999998
         },
         {
           "text": "Lie",
-          "start": 22.704,
-          "end": 22.867
+          "start": 27.020000000000003,
+          "end": 27.18
         },
         {
           "text": "Detective",
-          "start": 22.89,
-          "end": 23.331
+          "start": 27.340000000000003,
+          "end": 27.660000000000004
         },
         {
           "text": "post",
-          "start": 23.366,
-          "end": 23.61
+          "start": 27.740000000000002,
+          "end": 27.980000000000004
         },
         {
           "text": "comes",
-          "start": 23.656,
-          "end": 23.865
+          "start": 28.060000000000002,
+          "end": 28.22
         },
         {
           "text": "out.",
-          "start": 23.923,
-          "end": 24.352999999999998
+          "start": 28.299999999999997,
+          "end": 28.660000000000004
         }
       ]
     },
     {
       "index": 8,
-      "start": 25.05,
-      "end": 27.29,
+      "start": 29.21,
+      "end": 32.61,
       "words": [
         {
-          "text": "One",
-          "start": 25.05,
-          "end": 25.293
+          "text": "Even",
+          "start": 29.21,
+          "end": 29.53
         },
         {
-          "text": "missing",
-          "start": 25.34,
-          "end": 25.618
+          "text": "on",
+          "start": 29.61,
+          "end": 29.69
         },
         {
-          "text": "line",
-          "start": 25.676,
-          "end": 25.955
+          "text": "nights",
+          "start": 29.77,
+          "end": 30.01
         },
         {
-          "text": "gave",
-          "start": 26.002,
-          "end": 26.176
+          "text": "with",
+          "start": 30.09,
+          "end": 30.17
+        },
+        {
+          "text": "no",
+          "start": 30.330000000000002,
+          "end": 30.490000000000002
+        },
+        {
+          "text": "new",
+          "start": 30.57,
+          "end": 30.650000000000002
+        },
+        {
+          "text": "commits,",
+          "start": 30.73,
+          "end": 31.53
         },
         {
           "text": "the",
-          "start": 26.211,
-          "end": 26.28
+          "start": 31.57,
+          "end": 31.61
         },
         {
-          "text": "problem",
-          "start": 26.326999999999998,
-          "end": 26.64
+          "text": "line",
+          "start": 31.69,
+          "end": 31.93
         },
         {
-          "text": "away.",
-          "start": 26.698,
-          "end": 27.29
+          "text": "shows",
+          "start": 32.050000000000004,
+          "end": 32.17
+        },
+        {
+          "text": "up.",
+          "start": 32.25,
+          "end": 32.61
         }
       ]
     }
