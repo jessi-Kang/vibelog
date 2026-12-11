@@ -59,6 +59,7 @@ scripts/devlog-preview.ts   지난 글을 지금 지시문으로 다시 써서 �
 scripts/run.ts              collect → generate → 파일 쓰기
 scripts/usage.ts            모든 Opus 호출의 토큰 합 — 홈 "지난 실행" 줄에 찍는다 (비용의 자)
 scripts/blob-cache.ts       쇼츠 대본 초안·내레이션 음성·화면 녹화를 Blob에 저장해 다시 쓴다 — 다시 만들기가 앞 단계에 비용을 또 들이지 않게
+scripts/shorts-gate.ts      밤 자동 실행이 쇼츠를 만들지 정한다 — 글 모델이 고른 shortWorthy(화면에서 달라진 것이 있는 날)와 같은 레포의 앞 쇼츠에서 7일. 다시 만들기는 거치지 않는다
 scripts/audio.ts            내레이션(eleven_v4, 실패하면 eleven_multilingual_v2)을 문장마다 따로 읽혀 쉼과 함께 이어 붙인다 + 타이밍 (sentenceClips·joinClips·holdGaps)
 scripts/art.ts              쇼츠 그림 — 둥근 평면·강조색 한 군데·투명 배경(OpenAI). 비슷한 그림은 Blob에서 다시 쓰고, 흐릿하면 지우고 새로 그린다 (art-try.yml로 시안)
 scripts/recording-ready.ts  저장해 둔 화면 녹화의 Blob 경로와 준비 시점(readyAt) — 다시 쓸 때 렌더가 녹화를 이만큼 건너뛰어 재생한다. 12/11 전에 저장한 녹화는 값이 없어 녹화에서 찾는다 (scripts/ready-check.ts로 확인)
@@ -170,6 +171,7 @@ video/                      (2단계) Remotion 프로젝트, 템플릿 3종
 
 ## 쇼츠 (2단계) — 요약. 상세는 docs/03-shorts-spec.md
 
+- **글이 나간 밤마다 쇼츠를 만들지 않는다** (12/11, `scripts/shorts-gate.ts`). 글 모델이 같은 호출에서 `shortWorthy`(처음 보는 사람이 화면에서 달라진 것을 볼 수 있는 날인가 — 검사·규칙·문서·도구를 고친 날은 false, 애매하면 false)를 정하고, 같은 레포의 앞 쇼츠에서 7일이 지나야 만든다. 9/9–12/11의 52편 중 27편이 vibelog였고 대부분 화면에 보여 줄 것이 없는 안쪽 일이었다. 7일 조건만으로 52편이 18편이 된다. 다시 만들기(regen·rewrite)는 거치지 않는다. 상세는 docs/03 "만들 날 고르기".
 - 1080×1920, 30fps. **길이 상한은 없다** (12/11부터 — 45초에 맞추려고 말을 줄이다 뜻이 빠졌다. 보통 30–50초). **구성 템플릿 3종**(ship-it/fail/before-after) — 서사 순서·콜드오픈 문법이 다르고, 대본 생성이 직전 편과 다른 것을 골라 자동 로테이션한다 (docs/03-shorts-spec.md 표).
 - **테마 5종**(terminal 기본/blueprint/signal/paper/highlighter) — 레포가 topic `vibelog-theme-<이름>` 하나로 고른다 (`vibelog.json`의 `"theme"`이 있으면 그게 우선). 채널 문법은 공유, 팔레트·키워드 강조·카드 형태만 바뀐다 (`video/src/theme.ts`).
 - 자막: 문장 단위, 최대 두 줄 — 한 줄에 한글 18자 남짓·영어 30자 안팎이라, 대본 검사(`overflowCaptions`)가 넘치는 문장을 다시 쓰기에서 나누게 한다 (12/10 영어 16문장이 세 줄로 나갔다). 단어가 말하는 속도에 맞춰 흐림→또렷. 문장당 키워드 1–3개 민트색, **켜지면 유지**(단어별 색 반전 금지). 음성 끝나도 다음 문장 직전까지 잔류. **강조는 문장의 절반을 넘지 않는다** — 훅은 하나만 (전체가 칠해지면 강조가 아니라 배경이다). 다이어그램이 붙은 문장엔 숫자 카운터를 띄우지 않는다 — 화면 가운데에서 겹친다.
