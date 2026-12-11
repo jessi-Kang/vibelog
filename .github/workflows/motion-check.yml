@@ -47,3 +47,9 @@ jobs:
           TARGETS: ${{ inputs.targets }}
           RANGE: ${{ inputs.range }}
           LANG_CODE: ${{ inputs.lang }}
+
+      - name: Check saved recording start
+        run: npx tsx scripts/ready-check.ts "$TARGETS"
+        env:
+          TARGETS: ${{ inputs.targets }}
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}

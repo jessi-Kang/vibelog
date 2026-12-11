@@ -13,7 +13,6 @@
  */
 import { hideHosts, isPublicStatus, resolveHomepage } from "./homepage";
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { generateArt } from "./art";
@@ -21,6 +20,7 @@ import { generateScript, getProjectMeta, takeListenCheck } from "./script";
 import { generateAudio } from "./audio";
 import { blobDel, blobGet, blobPut } from "./blob-cache";
 import { record } from "./record";
+import { findReadyAt, recordingBase } from "./recording-ready";
 import { posterAtSec, renderShort } from "./render";
 import { makeSmall } from "./small-video";
 import {
@@ -32,6 +32,7 @@ import {
   type ShortsLine,
   type ShortsScript,
   type ShortsTiming,
+  type DemoSegment,
 } from "./shorts-types";
 
 export async function upload(file: string, key: string): Promise<string | null> {
@@ -164,12 +165,6 @@ async function loadScriptRaw(repo: string, date: string): Promise<ShortsScript> 
  * 받아 쓴다. 키는 문장마다 고른 화면(screen·find·shot)이다 — 대본을 새로 써서 화면이 바뀌면 새로 찍는다.
  * 녹화 길이가 모자라면(목소리 틈이 늘어 영상이 길어지면) 새로 찍는다.
  */
-function recordingBase(script: ShortsScript, repo: string, date: string, lang: "ko" | "en"): string {
-  const stops = script.lines.map((l) => [l.screen ?? "", (lang === "en" ? (l.findEn ?? l.find) : l.find) ?? "", l.shot ?? ""]);
-  const key = createHash("sha256").update(JSON.stringify({ lang, steps: script.demo.steps, stops })).digest("hex").slice(0, 16);
-  return `shorts/${repo}/${date}.${lang}.rec.${key}`;
-}
-
 function recordingFile(repo: string, date: string, lang: "ko" | "en"): string {
   return path.join(process.cwd(), shortsDir(repo), lang === "ko" ? `${date}.webm` : `${date}.en.webm`);
 }
@@ -177,9 +172,18 @@ function recordingFile(repo: string, date: string, lang: "ko" | "en"): string {
 async function saveRecording(script: ShortsScript, repo: string, date: string, lang: "ko" | "en", sec: number): Promise<void> {
   const base = recordingBase(script, repo, date, lang);
   const segFile = path.join(process.cwd(), segmentsJsonPath(repo, date, lang));
+  const webm = recordingFile(repo, date, lang);
+  // 준비 시점(readyAt)도 같이 적는다 — 정류장 시각이 이 시점부터 잰 값이라, 없으면 다시 쓸 때 렌더가 녹화를 0초부터
+  // 재생해 페이지를 여는 중인 화면이 나갔다 (recording-ready.ts)
+  let readyAt: number | null = null;
+  try {
+    readyAt = JSON.parse(fs.readFileSync(`${webm}.meta.json`, "utf8")).readyAt;
+  } catch {
+    // 메타가 없으면 적지 않는다
+  }
   await Promise.all([
-    blobPut(`${base}.webm`, fs.readFileSync(recordingFile(repo, date, lang))),
-    blobPut(`${base}.json`, JSON.stringify({ sec, segments: fs.existsSync(segFile) ? fs.readFileSync(segFile, "utf8") : null })),
+    blobPut(`${base}.webm`, fs.readFileSync(webm)),
+    blobPut(`${base}.json`, JSON.stringify({ sec, readyAt, segments: fs.existsSync(segFile) ? fs.readFileSync(segFile, "utf8") : null })),
   ]);
 }
 
@@ -188,7 +192,11 @@ async function restoreRecording(script: ShortsScript, repo: string, date: string
   const meta = await blobGet(`${base}.json`);
   if (!meta) return false;
   try {
-    const { sec, segments } = JSON.parse(meta.toString("utf8")) as { sec: number; segments: string | null };
+    const { sec, segments, readyAt } = JSON.parse(meta.toString("utf8")) as {
+      sec: number;
+      segments: string | null;
+      readyAt?: number | null;
+    };
     if (sec < need) {
       console.log(`[shorts] 저장해 둔 화면 녹화(${lang})가 ${sec}초라 ${need}초에 모자랍니다 — 새로 찍습니다`);
       return false;
@@ -196,8 +204,21 @@ async function restoreRecording(script: ShortsScript, repo: string, date: string
     const webm = await blobGet(`${base}.webm`);
     if (!webm) return false;
     fs.mkdirSync(path.dirname(recordingFile(repo, date, lang)), { recursive: true });
-    fs.writeFileSync(recordingFile(repo, date, lang), webm);
+    const file = recordingFile(repo, date, lang);
+    fs.writeFileSync(file, webm);
     if (segments) fs.writeFileSync(path.join(process.cwd(), segmentsJsonPath(repo, date, lang)), segments);
+    // 준비 시점 — 렌더가 녹화를 이만큼 건너뛰어 재생한다. 12/11 전에 저장한 녹화는 적혀 있지 않아 녹화에서 찾고,
+    // 못 찾으면 새로 찍는다 (0초부터 재생하면 정류장마다 페이지를 여는 중인 화면이 나간다)
+    let ready = typeof readyAt === "number" ? readyAt : null;
+    if (ready == null && segments) {
+      ready = findReadyAt(file, (JSON.parse(segments) as { screens: DemoSegment[] }).screens);
+      if (ready != null) console.log(`[shorts] 저장해 둔 녹화(${lang})의 준비 시점을 녹화에서 찾았습니다: ${ready.toFixed(1)}초`);
+    }
+    if (ready == null) {
+      console.log(`[shorts] 저장해 둔 녹화(${lang})의 준비 시점을 알 수 없어 새로 찍습니다`);
+      return false;
+    }
+    fs.writeFileSync(`${file}.meta.json`, JSON.stringify({ readyAt: Number(ready.toFixed(2)) }) + "\n");
     console.log(`[shorts] 저장해 둔 화면 녹화를 씁니다 (${lang}) — 그날 찍은 화면이 그대로 나갑니다`);
     return true;
   } catch {
