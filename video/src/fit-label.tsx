@@ -75,3 +75,112 @@ export const Fitted: React.FC<{ fit: Fit }> = ({ fit }) => (
     ))}
   </span>
 );
+
+/**
+ * 첫 화면 훅의 글자 크기와 줄 나눔 (12/11).
+ *
+ * 전에는 크기를 글자 수 어림으로 104–132px 사이에서 편마다 따로 골랐고, 줄은 대본이 뜻으로 끊은 줄을
+ * 그대로 쓰거나(없거나 안 맞으면) 브라우저가 폭으로 접었다. 그래서 ① 편마다 글자 크기가 달랐고
+ * ② "버튼이 / 그림을 / 가렸습니다."처럼 짧은 줄이 셋으로 쌓였고 ③ 강조 낱말이 켜지는 순간 마커 여백이
+ * 붙어 폭이 늘면서 브라우저가 줄을 다시 접었다 — 말하는 도중에 줄바꿈이 바뀌었다.
+ *
+ * 지금은 캔버스로 실제 폭을 재서 줄을 정해 두고, 렌더는 줄마다 nowrap으로 그 줄대로만 쓴다. 강조 낱말의
+ * 여백은 켜지기 전부터 자리를 잡아 둔다(폭을 잴 때도 넣는다). 크기는 기본 크기 하나를 쓰고, 세 줄에
+ * 안 들 때만 한 단계씩 내린다.
+ *
+ * 줄 고르는 순서: 줄 수가 적은 쪽 → 마지막 줄에 낱말 하나만 남지 않는 쪽 → 앞 낱말에 기대는 말(수·것, 보조 용언)을
+ * 줄 첫머리에 두지 않는 쪽 → 대본이 뜻으로 끊은 자리를 지키는 쪽 → 줄 길이가 고른 쪽. 앞 낱말에 기대는 말을
+ * 떼어야만 들어가면 4px씩 줄여 본다. 다른 까닭으로는 크기를 줄이지 않는다.
+ */
+export type HookLayout = { size: number; rows: number[][] };
+
+/** 앞 항목부터 견줘 작은 쪽이 낫다 */
+function better(a: number[], b: number[]): boolean {
+  for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) return a[k] < b[k];
+  return false;
+}
+
+export function hookLayout(opts: {
+  words: string[];
+  /** 대본이 뜻으로 끊은 줄의 첫 낱말 번호 (없으면 null) */
+  semanticStarts: number[] | null;
+  /** 강조 낱말 — 마커 여백만큼 폭을 더 잡는다 */
+  keywords: Set<number>;
+  keywordPad: number;
+  width: number;
+  base: number;
+  min: number;
+  maxLines?: number;
+}): HookLayout {
+  const { words, semanticStarts, keywords, keywordPad, width, base, min, maxLines = 3 } = opts;
+  const n = words.length;
+  const rowWidth = (from: number, to: number, size: number) =>
+    textWidth(words.slice(from, to).join(" "), size, 900) +
+    words.slice(from, to).reduce((a, _, k) => a + (keywords.has(from + k) ? keywordPad * 2 : 0), 0);
+  // 끊는 자리 조합을 모두 본다 — 훅은 26자 안팎이라 낱말이 많아야 10개 남짓이다
+  let splits: number[][] = [];
+  const walk = (start: number, acc: number[], lines: number) => {
+    splits.push(acc);
+    if (acc.length + 1 >= lines) return;
+    for (let i = start; i < n; i++) walk(i + 1, [...acc, i], lines);
+  };
+  walk(1, [], maxLines);
+  // 한국어에서 앞 낱말에 기대는 말 — 줄 첫머리에 오면 "끝없이 보낼 / 수 있었습니다"처럼 말이 끊겨 읽힌다
+  const leans = (i: number) =>
+    /^(수|것|줄|때|데|뿐|만큼|적)([^가-힣]|$|[이을를은도가])/.test(words[i]) ||
+    // "남아 / 있었습니다"처럼 보조 용언을 앞 낱말과 떼지 않는다
+    (/[아어여고]$/.test(words[i - 1] ?? "") && /^(있|없|보|주|두|놓|버리|오|가)/.test(words[i]));
+  const bestAt = (size: number) => {
+    let best: { cuts: number[]; score: number[] } | null = null;
+    for (const cuts of splits) {
+      const bounds = [0, ...cuts, n];
+      const widths = bounds.slice(0, -1).map((b, k) => rowWidth(b, bounds[k + 1], size));
+      if (Math.max(...widths) > width) continue;
+      const lastAlone = cuts.length > 0 && n - cuts[cuts.length - 1] === 1 ? 1 : 0;
+      const badCut = cuts.filter(leans).length;
+      const offMeaning = semanticStarts ? cuts.filter((c) => !semanticStarts.includes(c)).length : 0;
+      const ragged = Math.max(...widths) - Math.min(...widths);
+      // 줄 길이 차이는 글자 두 개 폭 단위로 먼저 본다 — 대본이 끊은 자리를 지키느라 "끝없이" 한 낱말만 가운데 줄에
+      // 남는 것보다 고른 줄이 낫다. 차이가 비슷하면 대본이 끊은 자리를 따른다
+      const score = [cuts.length, badCut, lastAlone, Math.round(ragged / (size * 2)), offMeaning, ragged];
+      if (!best || better(score, best.score)) best = { cuts, score };
+    }
+    return best;
+  };
+  // 큰 크기에서 앞 낱말에 기대는 말을 떼어 놓아야만 들어가면 한 단계씩 줄여 본다. 그 밖의 까닭으로는
+  // 줄이지 않는다 — 편마다 글자 크기가 달라 보이는 것이 이 일을 시작한 까닭이다.
+  // 끝내 없으면 들어가는 가장 큰 크기의 가장 나은 나눔을 쓴다
+  let fallback: { size: number; cuts: number[] } | null = null;
+  for (let size = base; size >= min; size -= 4) {
+    const best = bestAt(size);
+    if (!best) continue;
+    fallback ??= { size, cuts: best.cuts };
+    if (best.score[1] === 0) {
+      fallback = { size, cuts: best.cuts };
+      break;
+    }
+  }
+  if (fallback) {
+    const bounds = [0, ...fallback.cuts, n];
+    return {
+      size: fallback.size,
+      rows: bounds.slice(0, -1).map((b, k) => Array.from({ length: bounds[k + 1] - b }, (_, j) => b + j)),
+    };
+  }
+  // 가장 작은 크기로도 세 줄에 안 드는 훅(긴 영어 훅) — 한 줄 더 써서 고르게 나눈다
+  splits = [];
+  walk(1, [], maxLines + 1);
+  const wider = bestAt(min);
+  if (wider) {
+    const bounds = [0, ...wider.cuts, n];
+    return { size: min, rows: bounds.slice(0, -1).map((b, k) => Array.from({ length: bounds[k + 1] - b }, (_, j) => b + j)) };
+  }
+  // 그래도 안 되면 — 앞에서부터 채운다 (대본 검사가 26자를 넘으면 다시 쓰게 하므로 드물다)
+  const rows: number[][] = [[]];
+  for (let i = 0; i < n; i++) {
+    const row = rows[rows.length - 1];
+    if (row.length && rowWidth(row[0], i + 1, min) > width) rows.push([i]);
+    else row.push(i);
+  }
+  return { size: min, rows };
+}
