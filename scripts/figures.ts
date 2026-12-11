@@ -16,6 +16,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { plainTerms } from "../lib/term-marker";
 import { noteUsage } from "./usage";
 import { streamMessage } from "./models";
+import { plainWriteRules } from "./plain-meaning";
 import {
   FIG_COLOR_TOKENS,
   FIG_H_MAX,
@@ -106,6 +107,16 @@ const SYSTEM = `당신은 "vibelog" 데브로그의 삽화가입니다. 다 써�
 - **수는 아라비아 숫자로** — "4회차", "20건", "6시". "네 회차", "스무 건"처럼
   한글로 풀지 않습니다. alt·caption도 같습니다. 그리고 본문에 없는 수는 한글로도
   적지 않습니다 — 본문이 "여러 회차"라고만 했으면 그림도 수를 세지 않습니다.
+
+## alt·caption 문장
+
+caption은 그림 아래 한 줄이고, 글 본문과 같은 사람이 쓰는 문장입니다. 그림이 보여 주는
+일을 그대로 말합니다. 빗대거나("입력창은 앞문", "서버가 지킵니다") "~일 뿐이었습니다"로
+깎아내렸다가 "이제 ~"로 뒤집는 한 줄 요약을 쓰지 않습니다 — 12/10 그림 설명이 그렇게
+나갔고, 지난 그림 설명 140개 중 12개가 "이제 ~", "~가 남습니다" 같은 꼴이었습니다.
+아래 규칙을 alt·caption에도 그대로 지킵니다.
+
+${plainWriteRules()}
 
 ## 출력
 
