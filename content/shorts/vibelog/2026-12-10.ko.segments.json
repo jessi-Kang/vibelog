@@ -2,8 +2,8 @@
   "screens": [
     {
       "path": "/log",
-      "start": 0.87,
-      "end": 41
+      "start": 0.84,
+      "end": 50.31
     }
   ]
 }
