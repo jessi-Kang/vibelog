@@ -411,6 +411,9 @@ function fmt(sec: number): string {
   return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 }
 
+/** 그림 장면을 화면 가운데에서 위로 올리는 거리 (px). 자막 세 줄의 윗선(약 1520)과 머리글(150) 사이 가운데에 맞춘다 */
+const STAGE_LIFT = 120;
+
 export const ShipIt: React.FC<ShipItProps> = ({
   script,
   timing,
@@ -560,6 +563,10 @@ export const ShipIt: React.FC<ShipItProps> = ({
                 motion={hookMotion}
               />
             )}
+            {/* 그림 장면(다이어그램·아이콘·모티프·생성 그림)은 화면 가운데(1020)보다 위에 둔다 —
+                자막이 세 줄까지 올라오면 그림 아래 라벨에 붙어 보였고, 위쪽 머리글 아래는 비어
+                그림이 아래로 쏠려 보였다 (12/11). 장면마다 박아 둔 좌표는 두고 통째로 올린다 */}
+            <AbsoluteFill style={{ transform: `translateY(${-STAGE_LIFT}px)` }}>
             {seg.kind === "diagram" && seg.diagram && (
               <DiagramScene
                 spec={seg.diagram}
@@ -587,6 +594,7 @@ export const ShipIt: React.FC<ShipItProps> = ({
                 <ArtCard file={seg.art} th={th} />
               </AbsoluteFill>
             )}
+            </AbsoluteFill>
             {seg.kind === "phone" && (
               <PhoneFrame
                 videoFile={videoFile}
