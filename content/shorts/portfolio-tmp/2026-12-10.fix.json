@@ -1,0 +1,84 @@
+{
+  "lines": {
+    "1": [
+      {
+        "ko": "포트폴리오는 토큰을 넣어야 열려요.",
+        "koLines": [
+          "포트폴리오는",
+          "토큰을 넣어야 열려요."
+        ],
+        "keywords": [
+          "토큰"
+        ],
+        "en": "The portfolio opens only with a token.",
+        "enLines": [
+          "The portfolio opens",
+          "only with a token."
+        ],
+        "keywordsEn": [
+          "token"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "ko": "이 템플릿은 제 포트폴리오 레포에서 나왔어요.",
+        "koLines": [
+          "이 템플릿은",
+          "제 포트폴리오 레포에서 나왔어요."
+        ],
+        "keywords": [
+          "포트폴리오 레포"
+        ],
+        "en": "This template started as my own portfolio.",
+        "enLines": [
+          "This template started",
+          "as my own portfolio."
+        ],
+        "keywordsEn": [
+          "my own portfolio"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "ko": "PR을 올릴 때마다 테스트가 돌아요.",
+        "koLines": [
+          "PR을 올릴 때마다",
+          "테스트가 돌아요."
+        ],
+        "keywords": [
+          "테스트"
+        ],
+        "en": "Every PR I send now runs a test.",
+        "enLines": [
+          "Every PR I send",
+          "now runs a test."
+        ],
+        "keywordsEn": [
+          "runs a test"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "ko": "README에 꼭 바꿔야 할 설정값을 적었어요.",
+        "koLines": [
+          "README에",
+          "꼭 바꿔야 할 설정값을 적었어요."
+        ],
+        "keywords": [
+          "설정값"
+        ],
+        "en": "The README now lists the settings you must change.",
+        "enLines": [
+          "The README now lists",
+          "the settings you must change."
+        ],
+        "keywordsEn": [
+          "settings"
+        ]
+      }
+    ]
+  }
+}
