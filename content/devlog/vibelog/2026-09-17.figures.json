@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "실행 중 기록은 2주 뒤 지워지고 홈 기록은 계속 남는 것을 보여 주는 두 개의 막대",
   "altEn": "Two bars showing run logs ending after 2 weeks while the home record keeps going",
-  "caption": "한쪽은 2주에서 끊기고, 한쪽은 남습니다.",
-  "captionEn": "One stops at 2 weeks, the other stays.",
+  "caption": "실행 기록은 2주 뒤 지워지고, 홈 기록은 지워지지 않습니다.",
+  "captionEn": "Run logs are deleted after 2 weeks; the home log is kept.",
   "node": {
    "tag": "svg",
    "attrs": {

@@ -304,8 +304,8 @@
   "after": 0,
   "alt": "전에는 위아래 불투명한 띠가 인물 그림을 가렸고, 지금은 메뉴를 열어도 인물이 흐리게 보이는 비교 그림",
   "altEn": "Before, opaque bars at top and bottom covered the portrait; now the portrait stays visible, blurred, behind the menu",
-  "caption": "띠가 가리던 인물이 이제는 흐린 채로 보입니다",
-  "captionEn": "The portrait the bars used to hide now shows through, blurred",
+  "caption": "메뉴를 열어도 인물이 흐리게 보입니다",
+  "captionEn": "With the menu open, the portrait still shows, blurred",
   "node": {
    "tag": "svg",
    "attrs": {

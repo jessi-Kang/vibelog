@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "오늘의 AI와 내일의 AI 사이는 기억이 끊겨 있고, 두 쪽 모두 프로젝트 안의 글에서 기준을 받아옵니다.",
   "altEn": "Today's AI and tomorrow's AI are cut off from each other, and both draw their standards from writing kept inside the project.",
-  "caption": "AI는 작업이 끝나면 기억이 지워지고, 글로 적어 둔 기준만 남습니다.",
-  "captionEn": "The AI forgets when a session ends; only written standards stay.",
+  "caption": "AI는 작업이 끝나면 대화를 기억하지 못해서, 프로젝트 안에 적어 둔 기준을 매번 다시 읽습니다.",
+  "captionEn": "The AI forgets the conversation when a session ends, so it rereads the standards written in the project each time.",
   "node": {
    "tag": "svg",
    "attrs": {

@@ -608,8 +608,8 @@
   "after": 0,
   "alt": "비공개 레포 안에서 커밋 메시지만 AI에게 가고 파일 이름은 막혔으며, 밖으로 나가는 길은 공개 글 하나뿐인 그림.",
   "altEn": "Inside the private repo, only commit messages reach the AI and file names are blocked; the public post is the only way out.",
-  "caption": "AI가 증거물을 알아낸 단서는 파일 이름이었습니다. 이제 비공개 레포는 파일 이름을 넘기지 않습니다.",
-  "captionEn": "The AI figured out the evidence from file names. Private repos no longer pass them along.",
+  "caption": "비공개 레포는 커밋 메시지만 AI에게 보내고 파일 이름은 보내지 않습니다.",
+  "captionEn": "Private repos send only commit messages to the AI, not file names.",
   "node": {
    "tag": "svg",
    "attrs": {

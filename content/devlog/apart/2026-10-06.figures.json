@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "진짜 아파트 이름은 평균 8.1자, 고친 뒤 가짜 이름은 평균 7.9자로 길이가 거의 같아졌음을 보여 주는 막대 그림",
   "altEn": "Bar chart showing real apartment names average 8.1 characters and fake names now average 7.9, almost the same length",
-  "caption": "이제 길이만 보고는 진짜와 가짜를 가를 수 없습니다",
-  "captionEn": "Length alone no longer tells real from fake",
+  "caption": "고친 뒤에는 진짜 이름과 가짜 이름의 길이가 거의 같습니다",
+  "captionEn": "After the fix, real and fake names are almost the same length",
   "node": {
    "tag": "svg",
    "attrs": {
