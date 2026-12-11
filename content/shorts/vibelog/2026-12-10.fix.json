@@ -1,0 +1,104 @@
+{
+  "lines": {
+    "0": [
+      {
+        "ko": "검사에 걸린 댓글은 끝없이 보낼 수 있었어요.",
+        "koLines": [
+          "검사에 걸린 댓글은",
+          "끝없이 보낼 수 있었어요."
+        ],
+        "keywords": [
+          "끝없이"
+        ],
+        "en": "Comments my safety check blocked had no per-minute limit.",
+        "enLines": [
+          "Comments my safety check blocked",
+          "had no per-minute limit."
+        ],
+        "keywordsEn": [
+          "no per-minute limit"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "ko": "검사에 걸린 댓글을 또 보내면 검사를 매번 다시 했거든요.",
+        "koLines": [
+          "검사에 걸린 댓글을 또 보내면",
+          "검사를 매번 다시 했거든요."
+        ],
+        "keywords": [
+          "매번"
+        ],
+        "en": "Resend a blocked comment, and the check ran again.",
+        "enLines": [
+          "Resend a blocked comment,",
+          "and the check ran again."
+        ],
+        "keywordsEn": [
+          "ran again"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "ko": "검사에 걸려 못 올라간 댓글은 3개에 들어가지 않았어요.",
+        "koLines": [
+          "검사에 걸려 못 올라간 댓글은",
+          "3개에 들어가지 않았어요."
+        ],
+        "keywords": [
+          "들어가지 않았어요"
+        ],
+        "en": "Blocked comments weren't counted toward those 3.",
+        "enLines": [
+          "Blocked comments weren't",
+          "counted toward those 3."
+        ],
+        "keywordsEn": [
+          "weren't counted"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "ko": "검사에 걸린 댓글도 기록해 두고, 1분에 3개 안에 같이 넣어요.",
+        "koLines": [
+          "검사에 걸린 댓글도 기록해 두고,",
+          "1분에 3개 안에 같이 넣어요."
+        ],
+        "keywords": [
+          "같이"
+        ],
+        "en": "I log blocked comments too, so they count toward the 3.",
+        "enLines": [
+          "I log blocked comments too,",
+          "so they count toward the 3."
+        ],
+        "keywordsEn": [
+          "count toward the 3"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "ko": "같은 댓글을 계속 보내도 검사는 1분에 3번까지만 돌아요.",
+        "koLines": [
+          "같은 댓글을 계속 보내도",
+          "검사는 1분에 3번까지만 돌아요."
+        ],
+        "keywords": [
+          "3번까지만"
+        ],
+        "en": "Resend it all you like: still 3 checks a minute.",
+        "enLines": [
+          "Resend it all you like:",
+          "still 3 checks a minute."
+        ],
+        "keywordsEn": [
+          "3 checks a minute"
+        ]
+      }
+    ]
+  }
+}
