@@ -584,18 +584,46 @@ export function lineStarts(words: string[], lines: string[] | undefined): number
 
 
 /**
- * 그림이 다 그려지는 시각(장면 시작부터 초) — video/src/Diagram.tsx·Motif.tsx의 시간표와 같은 값.
- * 그쪽 박자를 바꾸면 여기도 고친다.
+ * 다이어그램 시간표 — 칸마다 [시작(초), 걸리는 시간(초)]. video/src/Diagram.tsx가 이 값으로 그리고,
+ * 아래 sceneDrawnSec이 같은 값에서 "다 그려지는 시각"을 계산한다 (12/11). 전에는 두 파일에 숫자를 따로 적어
+ * 두었다가 어긋났다 — 숫자선의 고친 값 라벨은 2.7초에 다 떴는데 틈은 2.65초 기준, 전후 그림의 아래 화살표는
+ * 2.1초에 다 그려졌는데 틈은 2.0초 기준이었다.
+ */
+export const DIAGRAM_TIMELINE = {
+  numberline: {
+    axis: [0.1, 0.5], band: [0.5, 0.45], bad: [1.0, 0.5], arrow: [1.7, 0.6], good: [2.2, 0.45],
+    rangeLabel: [0.7, 0.4], badLabel: [1.45, 0.4], goodLabel: [2.3, 0.4],
+  },
+  fork: { src: [0.2, 0.45], path: [0.7, 0.8], arrow: [1.4, 0.3], b1: [1.55, 0.4], b2: [1.75, 0.4] },
+  beforeafter: { a: [0.2, 0.4], ar1: [0.45, 0.5], b: [1.3, 0.45], ar2: [1.6, 0.5], dim: [1.4, 0.5] },
+  sets: {
+    a: [0.2, 0.5], b: [0.6, 0.5], inter: [1.3, 0.5], num: [1.5, 0.45],
+    leftLabel: [0.5, 0.4], rightLabel: [0.9, 0.4],
+  },
+  // pipeline 칸은 첫 칸 시작에서 칸마다 step초씩 늦게 얹힌다
+  pipeline: { rail: [0.3, 0.9], box: [0.4, 0.4], step: 0.35 },
+} as const;
+
+/** 시간표 한 종류에서 마지막 칸이 끝나는 시각 */
+function timelineEnd(steps: Record<string, readonly [number, number] | number>): number {
+  let end = 0;
+  for (const v of Object.values(steps)) if (typeof v !== "number") end = Math.max(end, v[0] + v[1]);
+  return end;
+}
+
+/**
+ * 그림이 다 그려지는 시각(장면 시작부터 초) — 다이어그램은 위 시간표에서 계산한다.
+ * 모티프는 video/src/Motif.tsx의 박자와 같은 값이라, 그쪽 박자를 바꾸면 여기도 고친다.
  */
 export function sceneDrawnSec(line: Pick<ShortsLine, "diagram" | "motif">): number {
   const d = line.diagram;
   if (d) {
-    if (d.kind === "numberline") return 2.65;
-    if (d.kind === "fork") return 2.15;
-    if (d.kind === "beforeafter") return 2.0;
-    if (d.kind === "sets") return 1.95;
-    // pipeline — 칸마다 0.35초씩 늦게 얹힌다
-    return 0.4 + (Math.min(d.labels.length, 5) - 1) * 0.35 + 0.4;
+    if (d.kind === "pipeline") {
+      const P = DIAGRAM_TIMELINE.pipeline;
+      const last = P.box[0] + (Math.min(d.labels.length, 5) - 1) * P.step + P.box[1];
+      return Math.max(last, P.rail[0] + P.rail[1]);
+    }
+    return timelineEnd(DIAGRAM_TIMELINE[d.kind]);
   }
   // 모티프는 한 편 2.2초 중 70%에서 뜻이 박힌다
   if (line.motif) return 1.55;
