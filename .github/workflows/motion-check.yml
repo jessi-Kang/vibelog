@@ -1,0 +1,39 @@
+name: motion-check
+
+# 쇼츠 화면 움직임 검사 — 손으로만 돌린다. 완성 영상의 폰 화면 자리가 프레임마다 얼마나 바뀌는지 잰다
+# (scripts/motion-check.ts). 영상을 새로 만들지 않아 비용이 없고, 아무것도 커밋하지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "repo/date"
+        required: true
+        default: "apart/2026-12-10"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install ffmpeg
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/google-chrome* /etc/apt/sources.list.d/microsoft-edge*
+          sudo apt-get update || (sleep 15 && sudo apt-get update) || true
+          sudo apt-get install -y ffmpeg
+
+      - name: Check motion
+        run: npx tsx scripts/motion-check.ts "$TARGETS" ko
+        env:
+          TARGETS: ${{ inputs.targets }}
