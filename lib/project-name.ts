@@ -1,6 +1,7 @@
 // 숨긴 프로젝트를 뺀 사본 — 이 파일은 브라우저로 내려간다 (scripts/public-projects.ts)
 import projects from "../content/projects.public.json";
 import type { ProjectIcon } from "./project-icon";
+import { CHANNEL_ICONS, channelOf } from "./channels";
 
 /**
  * 화면에 쓰는 프로젝트 이름 — 레포 이름이 아니라 서비스 이름 ("lie-detective" → "거짓말 탐정").
@@ -14,12 +15,14 @@ const BY_SLUG = new Map(
 
 export function projectName(slug: string, en = false): string {
   const p = BY_SLUG.get(slug);
-  return (en ? (p?.nameEn ?? p?.name) : p?.name) ?? slug;
+  // 채널(인스타그램 등)은 projects.json에 없다 — 채널 목록의 이름을 쓴다 (lib/channels.ts)
+  return (en ? (p?.nameEn ?? p?.name) : p?.name) ?? channelOf(slug)?.name ?? slug;
 }
 
 /** 프로젝트 아이콘 — 글 목록처럼 레포 이름만 들고 있는 자리가 쓴다. 없으면 undefined (그리는 쪽이 기본 아이콘) */
 export function projectIconOf(slug: string): ProjectIcon | undefined {
-  return BY_SLUG.get(slug)?.icon;
+  const ch = channelOf(slug);
+  return BY_SLUG.get(slug)?.icon ?? (ch ? CHANNEL_ICONS[ch.platform] : undefined);
 }
 
 /**

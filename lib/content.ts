@@ -5,6 +5,7 @@ import type { PostFigure } from "../scripts/figure-types";
 import { cleanVideos, type PostVideo } from "./post-video";
 import { firstTermsOnly, plainTerms, termsOnly } from "./term-marker";
 import { aliasName, hiddenSlugs, isHiddenProject } from "./hidden-projects";
+import { allChannels, platformUrl } from "./channels";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -92,6 +93,50 @@ export interface DevlogEntry {
    * 넣은 프로젝트는 번호가 밀려, 이미 만든 쇼츠에 박힌 DAY 번호와 어긋나기 때문이다.
    */
   intro?: boolean;
+  /** 채널 로그 — GitHub 없이 운영하는 채널의 기록으로 쓴 글 (scripts/channel-log.ts). 커밋 대신 게시물이 원료다 */
+  channel?: ChannelPostInfo;
+}
+
+export interface ChannelPostRef {
+  postedAt: string;
+  /** 그 플랫폼 주소만 남긴다 (lib/channels.ts platformUrl) */
+  permalink?: string;
+  /** Blob에 떠 둔 이미지 사본 — 이 사이트 저장소 주소만 */
+  image?: string;
+  caption: string;
+}
+
+export interface ChannelPostInfo {
+  platform: string;
+  posts: ChannelPostRef[];
+}
+
+/** 이미지 사본은 우리 Blob 저장소 주소만 그린다 — 다른 주소는 방문자 접속을 남에게 알리는 추적 그림이 될 수 있다 */
+function blobImage(v: unknown): string | undefined {
+  if (typeof v !== "string") return undefined;
+  try {
+    const u = new URL(v);
+    return u.protocol === "https:" && u.hostname.endsWith(".public.blob.vercel-storage.com") ? u.toString() : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function parseChannel(data: Record<string, unknown>): ChannelPostInfo | undefined {
+  if (typeof data.platform !== "string" || typeof data.channel !== "string") return undefined;
+  const posts = (Array.isArray(data.posts) ? data.posts : [])
+    .filter((p): p is Record<string, unknown> => Boolean(p) && typeof p === "object")
+    .map((p) => {
+      const permalink = platformUrl(p.permalink);
+      const image = blobImage(p.image);
+      return {
+        postedAt: String(p.postedAt ?? ""),
+        ...(permalink ? { permalink } : {}),
+        ...(image ? { image } : {}),
+        caption: String(p.caption ?? "").slice(0, 200),
+      };
+    });
+  return { platform: data.platform, posts };
 }
 
 export interface ShortsMeta {
@@ -373,6 +418,7 @@ function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
     // 파이프라인이 검증을 통과한 것만 쓴다 (scripts/figure-types.ts).
     const figures = readFigures(dir, f);
     const videos = readVideos(dir, f);
+    const channel = parseChannel(data);
     entries.push({
       repo: r,
       date,
@@ -408,6 +454,7 @@ function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
       ...(typeof data.continues === "string" ? { continues: data.continues } : {}),
       day: intro ? 0 : dayNo,
       ...(intro ? { intro: true } : {}),
+      ...(channel ? { channel } : {}),
     });
   });
   if (cacheContent) repoCache.set(key, entries);
@@ -415,20 +462,15 @@ function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
 }
 
 export function getDevlogs(repo?: string, opts: ContentOpts = {}): DevlogEntry[] {
-  const devlogDir = path.join(CONTENT_DIR, "devlog");
-  if (!fs.existsSync(devlogDir)) return [];
-
-  const repos = (
-    repo
-      ? [repo]
-      : fs
-          .readdirSync(devlogDir, { withFileTypes: true })
-          .filter((d) => d.isDirectory())
-          .map((d) => d.name)
-  ).filter((r) => visible(r, opts.all));
+  // 채널 로그(content/channel/<slug>/)도 같은 목록에 섞는다 — 홈·피드·글 주소·댓글·RSS가 그대로 쓴다
+  const dirs = [path.join(CONTENT_DIR, "devlog"), path.join(CONTENT_DIR, "channel")].filter((d) => fs.existsSync(d));
+  const names = (dir: string) =>
+    (repo ? [repo] : fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)).filter((r) =>
+      visible(r, opts.all),
+    );
 
   // 얕은 복사 — 아래에서 continues·short를 글마다 고쳐 쓰므로 캐시한 것을 건드리지 않게
-  const entries: DevlogEntry[] = repos.flatMap((r) => repoDevlogs(devlogDir, r).map((e) => ({ ...e })));
+  const entries: DevlogEntry[] = dirs.flatMap((dir) => names(dir).flatMap((r) => repoDevlogs(dir, r).map((e) => ({ ...e }))));
   const sorted = entries.sort(
     (a, b) => b.date.localeCompare(a.date) || a.repo.localeCompare(b.repo),
   );
@@ -569,4 +611,33 @@ export function getRunLog(opts: ContentOpts = {}): RunLog | null {
 /** 그 프로젝트의 소개 글 — 없으면 undefined. 글 제목 아래 프로젝트 설명이 이 글로 간다 */
 export function introPost(repo: string, opts: ContentOpts = {}): DevlogEntry | undefined {
   return getDevlogs(repo, opts).find((d) => d.intro);
+}
+
+/** 홈 "채널" 칸 — 채널 로그가 한 편이라도 있는 채널만 (시안 docs 채널 로그 B안) */
+export interface ChannelCard {
+  slug: string;
+  name: string;
+  platform: string;
+  /** 지금까지 채널 로그가 읽은 게시물 수 */
+  posts: number;
+  logs: number;
+  lastDate: string;
+}
+
+export function getChannelCards(): ChannelCard[] {
+  const logs = getDevlogs().filter((d) => d.channel);
+  return allChannels()
+    .map((c) => {
+      const mine = logs.filter((d) => d.repo === c.slug);
+      return {
+        slug: c.slug,
+        name: c.name,
+        platform: c.platform,
+        posts: mine.reduce((n, d) => n + (d.channel?.posts.length ?? 0), 0),
+        logs: mine.length,
+        lastDate: mine[0]?.date ?? "",
+      };
+    })
+    .filter((c) => c.logs > 0)
+    .sort((a, b) => b.lastDate.localeCompare(a.lastDate));
 }

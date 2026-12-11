@@ -3,6 +3,7 @@ import { PageContainer } from "@/components/page-container";
 import { FeedClient } from "@/components/feed-client";
 import {
   fmtDate,
+  getChannelCards,
   getDevlogs,
   getProjects,
   humanizeLastActive,
@@ -38,6 +39,16 @@ export default function LogPage() {
     lastActive: humanizeLastActive(p.lastActivity),
     lastActiveEn: humanizeLastActive(p.lastActivity, "en"),
   }));
+  // 채널도 칩으로 고를 수 있게 — 홈 채널 칸과 글 머리의 채널 이름이 ?project=<채널>로 온다
+  for (const c of getChannelCards()) {
+    projects.push({
+      slug: c.slug,
+      name: c.name,
+      status: "building",
+      lastActive: humanizeLastActive(c.lastDate),
+      lastActiveEn: humanizeLastActive(c.lastDate, "en"),
+    });
+  }
 
   return (
     <PageContainer>

@@ -6,6 +6,7 @@ import { ldJson } from "@/lib/ld-json";
 import { PostClient } from "@/components/post-client";
 import { fmtDate, fmtShort, getProject, type DevlogEntry } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
+import { projectIconOf, projectName } from "@/lib/project-name";
 
 export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: DevlogEntry[]; hidden?: boolean }) {
   const project = getProject(d.repo, { all: hidden });
@@ -27,6 +28,7 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
           prs: x.prs,
           intro: x.intro,
           hasFail: x.hasFail,
+          ...(x.channel ? { channelPosts: x.channel.posts.length } : {}),
         }));
   // 소개 글 — 이 글 제목 아래 프로젝트 설명이 여기로 간다. 소개 글 자신에는 붙이지 않는다
   const intro = d.intro ? undefined : all.find((x) => x.repo === d.repo && x.intro);
@@ -71,13 +73,14 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
           figures: d.figures,
           videos: d.videos,
           intro: d.intro,
+          ...(d.channel ? { channel: d.channel } : {}),
           project: {
-            name: project?.name ?? d.repo,
+            name: project?.name ?? projectName(d.repo),
             nameEn: project?.nameEn,
             about: project?.about,
             aboutEn: project?.aboutEn,
             introHref: intro ? href(intro) : undefined,
-            icon: project?.icon,
+            icon: project?.icon ?? projectIconOf(d.repo),
           },
           short: d.short
             ? {

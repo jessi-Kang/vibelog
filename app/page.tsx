@@ -1,6 +1,7 @@
 import { PageContainer } from "@/components/page-container";
 import { HomeStats } from "@/components/home-stats";
 import { HomeProjects } from "@/components/home-projects";
+import { HomeChannels } from "@/components/home-channels";
 import { HomeRecent } from "@/components/home-recent";
 import { T } from "@/components/lang";
 import { EmptyState, SectionHeader } from "@/components/ui";
@@ -8,6 +9,7 @@ import { RunLog } from "@/components/vibelog";
 import {
   fmtShort,
   getCommitHours,
+  getChannelCards,
   getDevlogs,
   getAllProjects,
   getProjectCards,
@@ -188,7 +190,11 @@ export default function Home() {
           갈려 블록이 위로 치우쳐 보였다. 선을 섹션에 두면
           양쪽 거리를 여기서 같게 줄 수 있다 */}
       <div className="flex flex-col gap-10 lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-10">
-        <HomeProjects projects={projects} buildDate={todayKST()} />
+        {/* 채널 칸은 프로젝트 바로 아래 — 같은 왼쪽 열 (시안 B안) */}
+        <div className="flex flex-col gap-10">
+          <HomeProjects projects={projects} buildDate={todayKST()} />
+          <HomeChannels channels={getChannelCards()} />
+        </div>
         {/* md:items-start는 md 2열 그리드용 — lg 세로 flex에서는 stretch로 되돌려야 카드 폭이 열에 맞는다 */}
         <div className="flex flex-col gap-10 md:grid md:grid-cols-2 md:items-start md:gap-6 lg:flex lg:flex-col lg:items-stretch lg:gap-12">
           {runSection}
