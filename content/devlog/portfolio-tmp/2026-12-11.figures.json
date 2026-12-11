@@ -2,53 +2,29 @@
  {
   "section": "did",
   "after": 0,
-  "alt": "들어온 링크 상태에 따라 첫 화면에 보이는 것이 갈래로 나뉘고, 링크 없이 온 사람에게는 인사와 요청 카드가 보이는 그림.",
-  "altEn": "A branching diagram where the first screen shows different things depending on the link, and visitors without a link see a greeting and request cards.",
-  "caption": "링크 없이 온 사람에게는 인사와 요청 카드가 보이고, 링크 기간이 지났거나 취소됐으면 그렇다고 알려 주고, 확인 중에 문제가 생기면 다른 안내가 뜹니다.",
-  "captionEn": "Visitors without a link see a greeting and request cards, an expired or revoked link gets a message saying so, and a problem while checking shows a different message.",
+  "alt": "인사 화면에서 링크로 온 방문자와 링크 없이 온 방문자가 서로 다른 길로 나뉘는 그림",
+  "altEn": "A diagram where visitors who came through a link and visitors who came without one take different paths from the greeting screen",
+  "caption": "링크로 온 사람은 확인 단계를 보며 본문으로 들어가고, 링크 없이 온 사람은 인사 화면에서 이메일이나 LinkedIn으로 열람을 요청합니다.",
+  "captionEn": "People with a link see the check step and go on to the main page, while people without one ask for access by email or LinkedIn from the greeting screen.",
   "node": {
    "tag": "svg",
    "attrs": {
-    "viewBox": "0 0 390 310",
+    "viewBox": "0 0 390 320",
     "role": "img"
    },
    "children": [
     {
      "tag": "title",
      "attrs": {},
-     "text": "링크 상태에 따라 첫 화면에 보이는 것이 달라지는 갈래 그림"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "90",
-      "y": "32",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "들어온 방법"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "295",
-      "y": "32",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "첫 화면"
+     "text": "링크가 있는 방문자는 확인 단계를 거쳐 본문으로, 링크가 없는 방문자는 열람 요청 카드로 가는 흐름"
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "10",
-      "y": "50",
-      "width": "160",
-      "height": "50",
+      "x": "15",
+      "y": "15",
+      "width": "170",
+      "height": "45",
       "rx": "8",
       "fill": "var(--color-panel)",
       "stroke": "var(--color-line-strong)"
@@ -57,22 +33,46 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "90",
-      "y": "81",
+      "x": "100",
+      "y": "43",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "받은 링크"
+     "text": "링크로 온 사람"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "205",
+      "y": "15",
+      "width": "170",
+      "height": "45",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "290",
+      "y": "43",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "링크 없이 온 사람"
     },
     {
      "tag": "line",
      "attrs": {
-      "x1": "172",
-      "y1": "75",
-      "x2": "200",
-      "y2": "75",
+      "x1": "100",
+      "y1": "60",
+      "x2": "100",
+      "y2": "92",
       "stroke": "var(--color-muted)",
       "stroke-width": "2"
      }
@@ -80,65 +80,17 @@
     {
      "tag": "polygon",
      "attrs": {
-      "points": "200,70 208,75 200,80",
+      "points": "95,87 105,87 100,95",
       "fill": "var(--color-muted)"
      }
     },
     {
-     "tag": "rect",
-     "attrs": {
-      "x": "210",
-      "y": "50",
-      "width": "170",
-      "height": "50",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "295",
-      "y": "81",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "포트폴리오 내용"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "10",
-      "y": "115",
-      "width": "160",
-      "height": "50",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "90",
-      "y": "146",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "링크 없음"
-    },
-    {
      "tag": "line",
      "attrs": {
-      "x1": "172",
-      "y1": "140",
-      "x2": "200",
-      "y2": "140",
+      "x1": "290",
+      "y1": "60",
+      "x2": "290",
+      "y2": "92",
       "stroke": "var(--color-muted)",
       "stroke-width": "2"
      }
@@ -146,18 +98,18 @@
     {
      "tag": "polygon",
      "attrs": {
-      "points": "200,135 208,140 200,145",
+      "points": "285,87 295,87 290,95",
       "fill": "var(--color-muted)"
      }
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "210",
-      "y": "115",
-      "width": "170",
-      "height": "50",
-      "rx": "8",
+      "x": "15",
+      "y": "95",
+      "width": "360",
+      "height": "65",
+      "rx": "10",
       "fill": "var(--color-panel2)",
       "stroke": "var(--color-accent)",
       "stroke-width": "2"
@@ -166,46 +118,34 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "295",
+      "x": "195",
+      "y": "120",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "인사 화면"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
       "y": "146",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
-      "font-size": "15",
+      "font-size": "17",
       "fill": "var(--color-accent)"
      },
-     "text": "인사 + 요청 카드"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "10",
-      "y": "180",
-      "width": "160",
-      "height": "50",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "90",
-      "y": "211",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "기간 지남·취소"
+     "text": "Hi, I'm 이름."
     },
     {
      "tag": "line",
      "attrs": {
-      "x1": "172",
-      "y1": "205",
-      "x2": "200",
-      "y2": "205",
+      "x1": "100",
+      "y1": "160",
+      "x2": "100",
+      "y2": "192",
       "stroke": "var(--color-muted)",
       "stroke-width": "2"
      }
@@ -213,65 +153,17 @@
     {
      "tag": "polygon",
      "attrs": {
-      "points": "200,200 208,205 200,210",
+      "points": "95,187 105,187 100,195",
       "fill": "var(--color-muted)"
      }
     },
     {
-     "tag": "rect",
-     "attrs": {
-      "x": "210",
-      "y": "180",
-      "width": "170",
-      "height": "50",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "295",
-      "y": "211",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "그렇다고 알림"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "10",
-      "y": "245",
-      "width": "160",
-      "height": "50",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "90",
-      "y": "276",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "확인 중 문제"
-    },
-    {
      "tag": "line",
      "attrs": {
-      "x1": "172",
-      "y1": "270",
-      "x2": "200",
-      "y2": "270",
+      "x1": "290",
+      "y1": "160",
+      "x2": "290",
+      "y2": "192",
       "stroke": "var(--color-muted)",
       "stroke-width": "2"
      }
@@ -279,17 +171,17 @@
     {
      "tag": "polygon",
      "attrs": {
-      "points": "200,265 208,270 200,275",
+      "points": "285,187 295,187 290,195",
       "fill": "var(--color-muted)"
      }
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "210",
-      "y": "245",
+      "x": "15",
+      "y": "195",
       "width": "170",
-      "height": "50",
+      "height": "45",
       "rx": "8",
       "fill": "var(--color-panel)",
       "stroke": "var(--color-line-strong)"
@@ -298,102 +190,144 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "295",
-      "y": "276",
+      "x": "100",
+      "y": "223",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "다른 안내"
+     "text": "확인 단계 표시"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "205",
+      "y": "195",
+      "width": "170",
+      "height": "45",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "290",
+      "y": "223",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "열람 요청 카드"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "100",
+      "y1": "240",
+      "x2": "100",
+      "y2": "262",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "95,257 105,257 100,265",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "290",
+      "y1": "240",
+      "x2": "290",
+      "y2": "262",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "285,257 295,257 290,265",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "15",
+      "y": "265",
+      "width": "170",
+      "height": "45",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "293",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "본문"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "205",
+      "y": "265",
+      "width": "170",
+      "height": "45",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "290",
+      "y": "293",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "이메일 · LinkedIn"
     }
    ]
   },
   "nodeEn": {
    "tag": "svg",
    "attrs": {
-    "viewBox": "0 0 390 310",
+    "viewBox": "0 0 390 320",
     "role": "img"
    },
    "children": [
     {
      "tag": "title",
      "attrs": {},
-     "text": "A branching diagram of what the first screen shows depending on the link"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "90",
-      "y": "32",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "How they arrive"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "295",
-      "y": "32",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "First screen"
+     "text": "Visitors with a link go through the check step to the main page, while visitors without a link go to the access request cards"
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "10",
-      "y": "50",
-      "width": "160",
-      "height": "50",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "90",
-      "y": "81",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "With a link"
-    },
-    {
-     "tag": "line",
-     "attrs": {
-      "x1": "172",
-      "y1": "75",
-      "x2": "200",
-      "y2": "75",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "2"
-     }
-    },
-    {
-     "tag": "polygon",
-     "attrs": {
-      "points": "200,70 208,75 200,80",
-      "fill": "var(--color-muted)"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "210",
-      "y": "50",
+      "x": "15",
+      "y": "15",
       "width": "170",
-      "height": "50",
+      "height": "45",
       "rx": "8",
       "fill": "var(--color-panel)",
       "stroke": "var(--color-line-strong)"
@@ -402,22 +336,22 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "295",
-      "y": "81",
+      "x": "100",
+      "y": "43",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "Portfolio content"
+     "text": "Came via link"
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "10",
-      "y": "115",
-      "width": "160",
-      "height": "50",
+      "x": "205",
+      "y": "15",
+      "width": "170",
+      "height": "45",
       "rx": "8",
       "fill": "var(--color-panel)",
       "stroke": "var(--color-line-strong)"
@@ -426,8 +360,8 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "90",
-      "y": "146",
+      "x": "290",
+      "y": "43",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -438,10 +372,10 @@
     {
      "tag": "line",
      "attrs": {
-      "x1": "172",
-      "y1": "140",
-      "x2": "200",
-      "y2": "140",
+      "x1": "100",
+      "y1": "60",
+      "x2": "100",
+      "y2": "92",
       "stroke": "var(--color-muted)",
       "stroke-width": "2"
      }
@@ -449,18 +383,36 @@
     {
      "tag": "polygon",
      "attrs": {
-      "points": "200,135 208,140 200,145",
+      "points": "95,87 105,87 100,95",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "290",
+      "y1": "60",
+      "x2": "290",
+      "y2": "92",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "285,87 295,87 290,95",
       "fill": "var(--color-muted)"
      }
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "210",
-      "y": "115",
-      "width": "170",
-      "height": "50",
-      "rx": "8",
+      "x": "15",
+      "y": "95",
+      "width": "360",
+      "height": "65",
+      "rx": "10",
       "fill": "var(--color-panel2)",
       "stroke": "var(--color-accent)",
       "stroke-width": "2"
@@ -469,46 +421,34 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "295",
+      "x": "195",
+      "y": "120",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Greeting screen"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
       "y": "146",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
-      "font-size": "15",
+      "font-size": "17",
       "fill": "var(--color-accent)"
      },
-     "text": "Greeting + request"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "10",
-      "y": "180",
-      "width": "160",
-      "height": "50",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "90",
-      "y": "211",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Expired / revoked"
+     "text": "Hi, I'm name."
     },
     {
      "tag": "line",
      "attrs": {
-      "x1": "172",
-      "y1": "205",
-      "x2": "200",
-      "y2": "205",
+      "x1": "100",
+      "y1": "160",
+      "x2": "100",
+      "y2": "192",
       "stroke": "var(--color-muted)",
       "stroke-width": "2"
      }
@@ -516,65 +456,17 @@
     {
      "tag": "polygon",
      "attrs": {
-      "points": "200,200 208,205 200,210",
+      "points": "95,187 105,187 100,195",
       "fill": "var(--color-muted)"
      }
     },
     {
-     "tag": "rect",
-     "attrs": {
-      "x": "210",
-      "y": "180",
-      "width": "170",
-      "height": "50",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "295",
-      "y": "211",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Says so"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "10",
-      "y": "245",
-      "width": "160",
-      "height": "50",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "90",
-      "y": "276",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Check problem"
-    },
-    {
      "tag": "line",
      "attrs": {
-      "x1": "172",
-      "y1": "270",
-      "x2": "200",
-      "y2": "270",
+      "x1": "290",
+      "y1": "160",
+      "x2": "290",
+      "y2": "192",
       "stroke": "var(--color-muted)",
       "stroke-width": "2"
      }
@@ -582,17 +474,17 @@
     {
      "tag": "polygon",
      "attrs": {
-      "points": "200,265 208,270 200,275",
+      "points": "285,187 295,187 290,195",
       "fill": "var(--color-muted)"
      }
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "210",
-      "y": "245",
+      "x": "15",
+      "y": "195",
       "width": "170",
-      "height": "50",
+      "height": "45",
       "rx": "8",
       "fill": "var(--color-panel)",
       "stroke": "var(--color-line-strong)"
@@ -601,14 +493,122 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "295",
-      "y": "276",
+      "x": "100",
+      "y": "223",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "Different message"
+     "text": "Check step shown"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "205",
+      "y": "195",
+      "width": "170",
+      "height": "45",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "290",
+      "y": "223",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Request cards"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "100",
+      "y1": "240",
+      "x2": "100",
+      "y2": "262",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "95,257 105,257 100,265",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "290",
+      "y1": "240",
+      "x2": "290",
+      "y2": "262",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "285,257 295,257 290,265",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "15",
+      "y": "265",
+      "width": "170",
+      "height": "45",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "293",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Main page"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "205",
+      "y": "265",
+      "width": "170",
+      "height": "45",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "290",
+      "y": "293",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Email · LinkedIn"
     }
    ]
   }
@@ -616,75 +616,113 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "전에는 기본 서체가 필기체로 바뀌며 글자 크기와 자리가 달라졌고, 지금은 같은 크기의 스켈레톤 자리에 필기체가 들어가는 그림.",
-  "altEn": "Before, the default font switched to the script font and the text changed size and position; now the script font appears in the spot held by a same-sized skeleton.",
-  "caption": "망이 느리면 기본 서체가 필기체로 바뀌면서 글자 크기와 자리가 달라졌는데, 서체를 다 받기 전까지 같은 크기의 스켈레톤을 보여 줘서 지금은 글자가 나타나도 자리가 바뀌지 않습니다.",
-  "captionEn": "On a slow connection, switching from the default font to the script font changed the text's size and position; a same-sized skeleton now shows until the font loads, so the text stays put when it appears.",
+  "alt": "필기체 글꼴을 따로 받을 때와 레포에 넣었을 때 인사 문구가 화면에 나오는 순서를 나란히 비교한 그림",
+  "altEn": "A side-by-side comparison of how the greeting appears when the script font is fetched separately and when it is in the repo",
+  "caption": "필기체 글꼴을 따로 받을 때는 글꼴이 도착하는 순간 문구가 들썩였는데, 글꼴 파일을 레포에 넣은 뒤로는 같은 높이의 빈 틀이 먼저 자리를 잡아서 문구가 움직이지 않습니다.",
+  "captionEn": "When the script font was fetched separately, the greeting jumped the moment it arrived; with the font files in the repo, a frame of the same height holds the space first and the greeting stays put.",
   "node": {
    "tag": "svg",
    "attrs": {
-    "viewBox": "0 0 390 310",
+    "viewBox": "0 0 390 250",
     "role": "img"
    },
    "children": [
     {
      "tag": "title",
      "attrs": {},
-     "text": "서체를 받기 전후로 글자 자리가 바뀌던 때와 스켈레톤으로 자리가 고정된 지금을 비교한 그림"
+     "text": "글꼴을 따로 받으면 세리프에서 필기체로 바뀌며 문구가 들썩이고, 레포에 넣으면 빈 틀이 자리를 잡아 문구가 움직이지 않는 비교"
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "10",
-      "y": "28",
+      "x": "100",
+      "y": "25",
+      "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "느린 망, 전"
+     "text": "따로 받을 때"
     },
     {
-     "tag": "rect",
+     "tag": "text",
      "attrs": {
-      "x": "10",
-      "y": "40",
-      "width": "160",
-      "height": "100",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line)"
+      "x": "290",
+      "y": "25",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "레포에 넣은 뒤"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "10",
+      "x2": "195",
+      "y2": "240",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
      }
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "30",
-      "y": "62",
-      "width": "120",
-      "height": "30",
-      "rx": "4",
-      "fill": "var(--color-panel2)"
+      "x": "15",
+      "y": "40",
+      "width": "170",
+      "height": "45",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
      }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "90",
-      "y": "83",
+      "x": "100",
+      "y": "68",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "기본 서체"
+     "text": "기본 세리프"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "205",
+      "y": "40",
+      "width": "170",
+      "height": "45",
+      "rx": "8",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-dasharray": "5 4"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "290",
+      "y": "68",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "같은 높이 빈 틀"
     },
     {
      "tag": "line",
      "attrs": {
-      "x1": "175",
-      "y1": "90",
-      "x2": "205",
-      "y2": "90",
+      "x1": "100",
+      "y1": "85",
+      "x2": "100",
+      "y2": "112",
       "stroke": "var(--color-muted)",
       "stroke-width": "2"
      }
@@ -692,156 +730,145 @@
     {
      "tag": "polygon",
      "attrs": {
-      "points": "205,85 213,90 205,95",
+      "points": "95,107 105,107 100,115",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "290",
+      "y1": "85",
+      "x2": "290",
+      "y2": "112",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "285,107 295,107 290,115",
       "fill": "var(--color-muted)"
      }
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "220",
-      "y": "40",
-      "width": "160",
-      "height": "100",
+      "x": "15",
+      "y": "115",
+      "width": "170",
+      "height": "45",
       "rx": "8",
       "fill": "var(--color-panel)",
-      "stroke": "var(--color-line)"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "240",
-      "y": "62",
-      "width": "120",
-      "height": "30",
-      "rx": "4",
-      "fill": "none",
-      "stroke": "var(--color-warn)",
-      "stroke-dasharray": "4 4"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "252",
-      "y": "74",
-      "width": "118",
-      "height": "34",
-      "rx": "4",
-      "fill": "var(--color-panel2)"
+      "stroke": "var(--color-line-strong)"
      }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "311",
-      "y": "97",
+      "x": "100",
+      "y": "143",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "필기체"
+     "text": "필기체 늦게 도착"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "205",
+      "y": "115",
+      "width": "170",
+      "height": "45",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "300",
-      "y": "130",
+      "x": "290",
+      "y": "143",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "사이트와 같이 받음"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "100",
+      "y1": "160",
+      "x2": "100",
+      "y2": "187",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "95,182 105,182 100,190",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "290",
+      "y1": "160",
+      "x2": "290",
+      "y2": "187",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "285,182 295,182 290,190",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "15",
+      "y": "190",
+      "width": "170",
+      "height": "45",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "218",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-warn)"
      },
-     "text": "크기·자리 바뀜"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "10",
-      "y": "188",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "지금"
+     "text": "크기·자리 들썩임"
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "10",
-      "y": "200",
-      "width": "160",
-      "height": "100",
+      "x": "205",
+      "y": "190",
+      "width": "170",
+      "height": "45",
       "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line)"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "30",
-      "y": "228",
-      "width": "120",
-      "height": "34",
-      "rx": "4",
-      "fill": "var(--color-panel2)",
-      "stroke": "var(--color-line-strong)",
-      "stroke-dasharray": "4 4"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "90",
-      "y": "251",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "스켈레톤"
-    },
-    {
-     "tag": "line",
-     "attrs": {
-      "x1": "175",
-      "y1": "250",
-      "x2": "205",
-      "y2": "250",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "2"
-     }
-    },
-    {
-     "tag": "polygon",
-     "attrs": {
-      "points": "205,245 213,250 205,255",
-      "fill": "var(--color-muted)"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "220",
-      "y": "200",
-      "width": "160",
-      "height": "100",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line)"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "240",
-      "y": "228",
-      "width": "120",
-      "height": "34",
-      "rx": "4",
       "fill": "var(--color-panel2)",
       "stroke": "var(--color-accent)",
       "stroke-width": "2"
@@ -850,94 +877,120 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "300",
-      "y": "251",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "필기체"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "300",
-      "y": "288",
+      "x": "290",
+      "y": "218",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-accent)"
      },
-     "text": "같은 자리"
+     "text": "필기체, 움직임 없음"
     }
    ]
   },
   "nodeEn": {
    "tag": "svg",
    "attrs": {
-    "viewBox": "0 0 390 310",
+    "viewBox": "0 0 390 250",
     "role": "img"
    },
    "children": [
     {
      "tag": "title",
      "attrs": {},
-     "text": "Comparing text that shifted when the font loaded with text held in place by a skeleton now"
+     "text": "Fetched separately, the greeting switches from serif to script and jumps; with the fonts in the repo, an empty frame holds the space and the greeting does not move"
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "10",
-      "y": "28",
+      "x": "100",
+      "y": "25",
+      "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "Slow connection, before"
+     "text": "Fetched separately"
     },
     {
-     "tag": "rect",
+     "tag": "text",
      "attrs": {
-      "x": "10",
-      "y": "40",
-      "width": "160",
-      "height": "100",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line)"
+      "x": "290",
+      "y": "25",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Fonts in repo"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "10",
+      "x2": "195",
+      "y2": "240",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
      }
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "30",
-      "y": "62",
-      "width": "120",
-      "height": "30",
-      "rx": "4",
-      "fill": "var(--color-panel2)"
+      "x": "15",
+      "y": "40",
+      "width": "170",
+      "height": "45",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
      }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "90",
-      "y": "83",
+      "x": "100",
+      "y": "68",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "Default font"
+     "text": "Plain serif"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "205",
+      "y": "40",
+      "width": "170",
+      "height": "45",
+      "rx": "8",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-dasharray": "5 4"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "290",
+      "y": "68",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Same-height frame"
     },
     {
      "tag": "line",
      "attrs": {
-      "x1": "175",
-      "y1": "90",
-      "x2": "205",
-      "y2": "90",
+      "x1": "100",
+      "y1": "85",
+      "x2": "100",
+      "y2": "112",
       "stroke": "var(--color-muted)",
       "stroke-width": "2"
      }
@@ -945,156 +998,145 @@
     {
      "tag": "polygon",
      "attrs": {
-      "points": "205,85 213,90 205,95",
+      "points": "95,107 105,107 100,115",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "290",
+      "y1": "85",
+      "x2": "290",
+      "y2": "112",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "285,107 295,107 290,115",
       "fill": "var(--color-muted)"
      }
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "220",
-      "y": "40",
-      "width": "160",
-      "height": "100",
+      "x": "15",
+      "y": "115",
+      "width": "170",
+      "height": "45",
       "rx": "8",
       "fill": "var(--color-panel)",
-      "stroke": "var(--color-line)"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "240",
-      "y": "62",
-      "width": "120",
-      "height": "30",
-      "rx": "4",
-      "fill": "none",
-      "stroke": "var(--color-warn)",
-      "stroke-dasharray": "4 4"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "252",
-      "y": "74",
-      "width": "118",
-      "height": "34",
-      "rx": "4",
-      "fill": "var(--color-panel2)"
+      "stroke": "var(--color-line-strong)"
      }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "311",
-      "y": "97",
+      "x": "100",
+      "y": "143",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "Script font"
+     "text": "Script arrives late"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "205",
+      "y": "115",
+      "width": "170",
+      "height": "45",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "300",
-      "y": "130",
+      "x": "290",
+      "y": "143",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Comes with site"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "100",
+      "y1": "160",
+      "x2": "100",
+      "y2": "187",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "95,182 105,182 100,190",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "290",
+      "y1": "160",
+      "x2": "290",
+      "y2": "187",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "285,182 295,182 290,190",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "15",
+      "y": "190",
+      "width": "170",
+      "height": "45",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "218",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-warn)"
      },
-     "text": "Size, place shift"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "10",
-      "y": "188",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "Now"
+     "text": "Size, spot jump"
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "10",
-      "y": "200",
-      "width": "160",
-      "height": "100",
+      "x": "205",
+      "y": "190",
+      "width": "170",
+      "height": "45",
       "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line)"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "30",
-      "y": "228",
-      "width": "120",
-      "height": "34",
-      "rx": "4",
-      "fill": "var(--color-panel2)",
-      "stroke": "var(--color-line-strong)",
-      "stroke-dasharray": "4 4"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "90",
-      "y": "251",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "Skeleton"
-    },
-    {
-     "tag": "line",
-     "attrs": {
-      "x1": "175",
-      "y1": "250",
-      "x2": "205",
-      "y2": "250",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "2"
-     }
-    },
-    {
-     "tag": "polygon",
-     "attrs": {
-      "points": "205,245 213,250 205,255",
-      "fill": "var(--color-muted)"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "220",
-      "y": "200",
-      "width": "160",
-      "height": "100",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line)"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "240",
-      "y": "228",
-      "width": "120",
-      "height": "34",
-      "rx": "4",
       "fill": "var(--color-panel2)",
       "stroke": "var(--color-accent)",
       "stroke-width": "2"
@@ -1103,26 +1145,14 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "300",
-      "y": "251",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Script font"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "300",
-      "y": "288",
+      "x": "290",
+      "y": "218",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-accent)"
      },
-     "text": "Same place"
+     "text": "Script, no shift"
     }
    ]
   }

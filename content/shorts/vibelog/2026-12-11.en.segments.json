@@ -2,15 +2,13 @@
   "screens": [
     {
       "path": "/shorts",
-      "find": "Shorts 48",
-      "focusY": 0.37,
-      "start": 1.04,
-      "end": 25.6
+      "start": 0.96,
+      "end": 32.11
     },
     {
       "path": "/",
-      "start": 26.44,
-      "end": 51.87
+      "start": 32.97,
+      "end": 63.72
     }
   ]
 }

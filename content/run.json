@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11T07:21:57.651Z",
+  "at": "2026-12-11T07:54:12.291Z",
   "lines": [
     {
       "text": "npx tsx scripts/run.ts",
@@ -25,60 +25,60 @@
       "textEn": "skip     · agency only 2 of 2 commits have a body — a post comes at 5"
     },
     {
-      "text": "safety   · portfolio-tmp 재료 5개 통과 · Jev 토큰 5,558",
-      "textEn": "safety   · portfolio-tmp 5 inputs passed · Jev tokens 5,558"
-    },
-    {
-      "text": "generate · portfolio-tmp/2026-12-11.md (ko, en) · 토큰 in 22,325 · out 9,837 · cache 14,261",
-      "textEn": "generate · portfolio-tmp/2026-12-11.md (ko, en) · tokens in 22,325 · out 9,837 · cache 14,261"
-    },
-    {
-      "text": "review   · portfolio-tmp/2026-12-11 막힌 문장 6개 → 다시 씀 → 남은 것 5개 · 토큰 in 10,045 · out 1,544",
-      "textEn": "review   · portfolio-tmp/2026-12-11 6 unclear → rewritten → 5 left · tokens in 10,045 · out 1,544"
-    },
-    {
-      "text": "ground   · portfolio-tmp/2026-12-11 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 5,981 · out 416",
-      "textEn": "ground   · portfolio-tmp/2026-12-11 nothing beyond the commits · tokens in 5,981 · out 416"
-    },
-    {
-      "text": "figures  · portfolio-tmp/2026-12-11 2장 · 토큰 in 10,262 · out 17,063 · cache 7,825",
-      "textEn": "figures  · portfolio-tmp/2026-12-11 2 figures · tokens in 10,262 · out 17,063 · cache 7,825"
-    },
-    {
       "text": "safety   · vibelog 재료 96개 통과 · Jev 토큰 75,309",
       "textEn": "safety   · vibelog 96 inputs passed · Jev tokens 75,309"
     },
     {
-      "text": "generate · vibelog/2026-12-11.md (ko, en) · 토큰 in 95,356 · out 9,764 · cache 28,522",
-      "textEn": "generate · vibelog/2026-12-11.md (ko, en) · tokens in 95,356 · out 9,764 · cache 28,522"
+      "text": "generate · vibelog/2026-12-11.md (ko, en) · 토큰 in 94,873 · out 9,966 · cache 14,261",
+      "textEn": "generate · vibelog/2026-12-11.md (ko, en) · tokens in 94,873 · out 9,966 · cache 14,261"
     },
     {
-      "text": "review   · vibelog/2026-12-11 막힌 문장 6개 → 다시 씀 → 남은 것 6개 · 토큰 in 10,612 · out 1,913",
-      "textEn": "review   · vibelog/2026-12-11 6 unclear → rewritten → 6 left · tokens in 10,612 · out 1,913"
+      "text": "review   · vibelog/2026-12-11 막힌 문장 6개 → 다시 씀 → 남은 것 6개 · 토큰 in 10,507 · out 1,607",
+      "textEn": "review   · vibelog/2026-12-11 6 unclear → rewritten → 6 left · tokens in 10,507 · out 1,607"
     },
     {
-      "text": "ground   · vibelog/2026-12-11 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 36,580 · out 510",
-      "textEn": "ground   · vibelog/2026-12-11 nothing beyond the commits · tokens in 36,580 · out 510"
+      "text": "ground   · vibelog/2026-12-11 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 36,500 · out 351",
+      "textEn": "ground   · vibelog/2026-12-11 nothing beyond the commits · tokens in 36,500 · out 351"
     },
     {
-      "text": "figures  · vibelog/2026-12-11 2장 · 토큰 in 1,783 · out 5,770 · cache 7,825",
-      "textEn": "figures  · vibelog/2026-12-11 2 figures · tokens in 1,783 · out 5,770 · cache 7,825"
+      "text": "figures  · vibelog/2026-12-11 2장 · 토큰 in 1,934 · out 5,124",
+      "textEn": "figures  · vibelog/2026-12-11 2 figures · tokens in 1,934 · out 5,124"
     },
     {
-      "text": "shorts   · portfolio-tmp/2026-12-11 (ko, en) · 대본 토큰 in 11,770 · out 19,442 · cache 17,682",
-      "textEn": "shorts   · portfolio-tmp/2026-12-11 (ko, en) · script tokens in 11,770 · out 19,442 · cache 17,682"
+      "text": "safety   · portfolio-tmp 재료 5개 통과 · Jev 토큰 5,766",
+      "textEn": "safety   · portfolio-tmp 5 inputs passed · Jev tokens 5,766"
     },
     {
-      "text": "listen   · portfolio-tmp/2026-12-11 막힌 문장 2개 → 다시 씀 → 남은 것 6개 · 토큰 in 6,861 · out 1,923",
-      "textEn": "listen   · portfolio-tmp/2026-12-11 2 unclear → rewritten → 6 left · tokens in 6,861 · out 1,923"
+      "text": "generate · portfolio-tmp/2026-12-11.md (ko, en) · 토큰 in 23,383 · out 8,057 · cache 28,522",
+      "textEn": "generate · portfolio-tmp/2026-12-11.md (ko, en) · tokens in 23,383 · out 8,057 · cache 28,522"
     },
     {
-      "text": "shorts   · vibelog/2026-12-11 (ko, en) · 대본 토큰 in 14,766 · out 16,727 · cache 17,682",
-      "textEn": "shorts   · vibelog/2026-12-11 (ko, en) · script tokens in 14,766 · out 16,727 · cache 17,682"
+      "text": "review   · portfolio-tmp/2026-12-11 막힌 문장 4개 → 다시 씀 → 남은 것 5개 · 토큰 in 20,855 · out 5,266",
+      "textEn": "review   · portfolio-tmp/2026-12-11 4 unclear → rewritten → 5 left · tokens in 20,855 · out 5,266"
     },
     {
-      "text": "listen   · vibelog/2026-12-11 막힌 문장 4개 → 다시 씀 → 남은 것 1개 · 토큰 in 6,780 · out 1,694",
-      "textEn": "listen   · vibelog/2026-12-11 4 unclear → rewritten → 1 left · tokens in 6,780 · out 1,694"
+      "text": "ground   · portfolio-tmp/2026-12-11 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 6,721 · out 619",
+      "textEn": "ground   · portfolio-tmp/2026-12-11 nothing beyond the commits · tokens in 6,721 · out 619"
+    },
+    {
+      "text": "figures  · portfolio-tmp/2026-12-11 2장 · 토큰 in 2,122 · out 9,703 · cache 7,825",
+      "textEn": "figures  · portfolio-tmp/2026-12-11 2 figures · tokens in 2,122 · out 9,703 · cache 7,825"
+    },
+    {
+      "text": "shorts   · vibelog/2026-12-11 (ko, en) · 대본 토큰 in 15,630 · out 22,016 · cache 17,682",
+      "textEn": "shorts   · vibelog/2026-12-11 (ko, en) · script tokens in 15,630 · out 22,016 · cache 17,682"
+    },
+    {
+      "text": "listen   · vibelog/2026-12-11 막힌 문장 6개 → 다시 씀 → 남은 것 6개 · 토큰 in 7,013 · out 1,871",
+      "textEn": "listen   · vibelog/2026-12-11 6 unclear → rewritten → 6 left · tokens in 7,013 · out 1,871"
+    },
+    {
+      "text": "shorts   · portfolio-tmp/2026-12-11 (ko, en) · 대본 토큰 in 12,655 · out 19,378 · cache 17,682",
+      "textEn": "shorts   · portfolio-tmp/2026-12-11 (ko, en) · script tokens in 12,655 · out 19,378 · cache 17,682"
+    },
+    {
+      "text": "listen   · portfolio-tmp/2026-12-11 막힌 문장 5개 → 다시 씀 → 남은 것 1개 · 토큰 in 6,963 · out 1,882",
+      "textEn": "listen   · portfolio-tmp/2026-12-11 5 unclear → rewritten → 1 left · tokens in 6,963 · out 1,882"
     },
     {
       "text": "publish  · content 커밋 → vercel 자동 배포",

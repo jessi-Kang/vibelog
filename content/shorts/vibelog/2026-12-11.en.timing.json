@@ -1,678 +1,809 @@
 {
   "lang": "en",
-  "duration": 46.18,
+  "duration": 57.269999999999996,
   "sentences": [
     {
       "index": 0,
       "start": 0,
-      "end": 2.48,
+      "end": 2.64,
       "words": [
         {
-          "text": "I",
+          "text": "The",
           "start": 0,
           "end": 0.16
         },
         {
-          "text": "heard",
-          "start": 0.28,
-          "end": 0.4
-        },
-        {
-          "text": "the",
-          "start": 0.44,
+          "text": "voice",
+          "start": 0.32,
           "end": 0.48
         },
         {
+          "text": "in",
+          "start": 0.52,
+          "end": 0.56
+        },
+        {
+          "text": "my",
+          "start": 0.64,
+          "end": 0.8
+        },
+        {
           "text": "English",
-          "start": 0.56,
-          "end": 0.88
+          "start": 1,
+          "end": 1.2
         },
         {
-          "text": "voice",
-          "start": 0.96,
-          "end": 1.28
-        },
-        {
-          "text": "stop",
-          "start": 1.44,
+          "text": "shorts",
+          "start": 1.36,
           "end": 1.6
         },
         {
-          "text": "mid-sentence",
-          "start": 1.72,
-          "end": 2.48
+          "text": "kept",
+          "start": 1.68,
+          "end": 1.84
+        },
+        {
+          "text": "cutting",
+          "start": 1.92,
+          "end": 2.24
+        },
+        {
+          "text": "out",
+          "start": 2.32,
+          "end": 2.64
         }
       ]
     },
     {
       "index": 1,
-      "start": 3.48,
-      "end": 7.4399999999999995,
+      "start": 3.64,
+      "end": 6.800000000000001,
       "words": [
         {
-          "text": "The",
-          "start": 3.48,
-          "end": 3.64
+          "text": "ElevenLabs",
+          "start": 3.64,
+          "end": 4.36
         },
         {
-          "text": "raw",
-          "start": 3.7199999999999998,
-          "end": 3.88
-        },
-        {
-          "text": "recording",
-          "start": 3.96,
-          "end": 4.4399999999999995
-        },
-        {
-          "text": "had",
-          "start": 4.52,
+          "text": "reads",
+          "start": 4.44,
           "end": 4.68
         },
         {
-          "text": "no",
+          "text": "my",
           "start": 4.76,
-          "end": 4.92
+          "end": 4.84
         },
         {
-          "text": "gaps,",
-          "start": 5,
-          "end": 5.8
+          "text": "script",
+          "start": 4.92,
+          "end": 5.24
         },
         {
-          "text": "only",
-          "start": 5.88,
-          "end": 6.12
+          "text": "aloud",
+          "start": 5.36,
+          "end": 5.800000000000001
         },
         {
-          "text": "the",
+          "text": "and",
+          "start": 5.880000000000001,
+          "end": 5.96
+        },
+        {
+          "text": "records",
           "start": 6.2,
-          "end": 6.279999999999999
+          "end": 6.4399999999999995
         },
         {
-          "text": "finished",
-          "start": 6.48,
-          "end": 6.68
-        },
-        {
-          "text": "video",
-          "start": 6.84,
-          "end": 7
-        },
-        {
-          "text": "did.",
-          "start": 7.08,
-          "end": 7.4399999999999995
+          "text": "it.",
+          "start": 6.5600000000000005,
+          "end": 6.800000000000001
         }
       ]
     },
     {
       "index": 2,
-      "start": 7.989999999999999,
-      "end": 11.71,
+      "start": 7.3500000000000005,
+      "end": 11.310000000000002,
       "words": [
         {
+          "text": "It",
+          "start": 7.3500000000000005,
+          "end": 7.510000000000001
+        },
+        {
+          "text": "reports",
+          "start": 7.750000000000001,
+          "end": 7.99
+        },
+        {
+          "text": "each",
+          "start": 8.07,
+          "end": 8.23
+        },
+        {
+          "text": "letter's",
+          "start": 8.31,
+          "end": 8.71
+        },
+        {
+          "text": "time,",
+          "start": 8.950000000000001,
+          "end": 9.430000000000001
+        },
+        {
+          "text": "and",
+          "start": 9.47,
+          "end": 9.510000000000002
+        },
+        {
           "text": "I",
-          "start": 7.989999999999999,
-          "end": 8.15
+          "start": 9.590000000000002,
+          "end": 9.750000000000002
         },
         {
           "text": "cut",
-          "start": 8.27,
-          "end": 8.39
+          "start": 9.870000000000001,
+          "end": 9.990000000000002
         },
         {
-          "text": "the",
-          "start": 8.47,
-          "end": 8.55
+          "text": "where",
+          "start": 10.070000000000002,
+          "end": 10.23
         },
         {
-          "text": "one",
-          "start": 8.629999999999999,
-          "end": 8.79
+          "text": "sentences",
+          "start": 10.350000000000001,
+          "end": 10.790000000000001
         },
         {
-          "text": "long",
-          "start": 8.87,
-          "end": 9.11
-        },
-        {
-          "text": "recording",
-          "start": 9.23,
-          "end": 9.75
-        },
-        {
-          "text": "to",
-          "start": 9.83,
-          "end": 9.91
-        },
-        {
-          "text": "add",
-          "start": 10.030000000000001,
-          "end": 10.15
-        },
-        {
-          "text": "pauses",
-          "start": 10.23,
-          "end": 10.63
-        },
-        {
-          "text": "between",
-          "start": 10.71,
-          "end": 11.030000000000001
-        },
-        {
-          "text": "lines.",
-          "start": 11.11,
-          "end": 11.71
+          "text": "end.",
+          "start": 10.870000000000001,
+          "end": 11.310000000000002
         }
       ]
     },
     {
       "index": 3,
-      "start": 12.26,
-      "end": 16.3,
+      "start": 11.860000000000001,
+      "end": 16.060000000000002,
       "words": [
         {
-          "text": "In",
-          "start": 12.26,
-          "end": 12.42
+          "text": "But",
+          "start": 11.860000000000001,
+          "end": 12.100000000000001
         },
         {
-          "text": "v4,",
-          "start": 12.5,
-          "end": 13.38
+          "text": "with",
+          "start": 12.180000000000001,
+          "end": 12.340000000000002
         },
         {
-          "text": "the",
-          "start": 13.42,
-          "end": 13.459999999999999
+          "text": "its",
+          "start": 12.420000000000002,
+          "end": 12.500000000000002
         },
         {
-          "text": "newer",
-          "start": 13.54,
-          "end": 13.78
-        },
-        {
-          "text": "voice",
-          "start": 13.86,
-          "end": 14.1
+          "text": "new",
+          "start": 12.580000000000002,
+          "end": 12.740000000000002
         },
         {
           "text": "model,",
-          "start": 14.18,
-          "end": 14.9
+          "start": 12.820000000000002,
+          "end": 13.3
+        },
+        {
+          "text": "v4,",
+          "start": 13.38,
+          "end": 14.340000000000002
         },
         {
           "text": "the",
-          "start": 14.94,
-          "end": 14.98
-        },
-        {
-          "text": "cut",
-          "start": 15.06,
-          "end": 15.22
+          "start": 14.420000000000002,
+          "end": 14.500000000000002
         },
         {
           "text": "times",
-          "start": 15.299999999999999,
-          "end": 15.54
+          "start": 14.700000000000001,
+          "end": 14.9
         },
         {
-          "text": "were",
-          "start": 15.62,
-          "end": 15.78
+          "text": "didn't",
+          "start": 14.980000000000002,
+          "end": 15.14
         },
         {
-          "text": "wrong.",
-          "start": 15.98,
-          "end": 16.3
+          "text": "match",
+          "start": 15.260000000000002,
+          "end": 15.38
+        },
+        {
+          "text": "speech.",
+          "start": 15.46,
+          "end": 16.060000000000002
         }
       ]
     },
     {
       "index": 4,
-      "start": 16.85,
-      "end": 19.85,
+      "start": 16.61,
+      "end": 20.25,
       "words": [
         {
           "text": "So",
-          "start": 16.85,
-          "end": 17.09
+          "start": 16.61,
+          "end": 16.85
         },
         {
-          "text": "the",
-          "start": 17.33,
-          "end": 17.41
+          "text": "cuts",
+          "start": 16.93,
+          "end": 17.25
         },
         {
-          "text": "voice",
-          "start": 17.490000000000002,
-          "end": 17.73
+          "text": "landed",
+          "start": 17.330000000000002,
+          "end": 17.65
         },
         {
-          "text": "got",
-          "start": 17.85,
-          "end": 17.97
-        },
-        {
-          "text": "chopped",
-          "start": 18.049999999999997,
-          "end": 18.29
-        },
-        {
-          "text": "off",
-          "start": 18.369999999999997,
-          "end": 18.61
-        },
-        {
-          "text": "in",
-          "start": 18.65,
+          "text": "mid-word,",
+          "start": 17.730000000000004,
           "end": 18.689999999999998
         },
         {
+          "text": "and",
+          "start": 18.730000000000004,
+          "end": 18.770000000000003
+        },
+        {
           "text": "the",
-          "start": 18.769999999999996,
-          "end": 18.85
+          "start": 18.85,
+          "end": 18.89
         },
         {
-          "text": "middle",
-          "start": 18.97,
-          "end": 19.089999999999996
-        },
-        {
-          "text": "of",
-          "start": 19.130000000000003,
-          "end": 19.17
-        },
-        {
-          "text": "a",
-          "start": 19.25,
+          "text": "voice",
+          "start": 18.93,
           "end": 19.33
         },
         {
-          "text": "word.",
+          "text": "stopped",
           "start": 19.53,
-          "end": 19.85
+          "end": 19.730000000000004
+        },
+        {
+          "text": "dead.",
+          "start": 19.93,
+          "end": 20.25
         }
       ]
     },
     {
       "index": 5,
-      "start": 21,
-      "end": 23.2,
+      "start": 20.8,
+      "end": 24.36,
       "words": [
         {
-          "text": "Now",
-          "start": 21,
-          "end": 21.4
+          "text": "So",
+          "start": 20.8,
+          "end": 21.2
         },
         {
           "text": "I",
-          "start": 21.48,
-          "end": 21.64
+          "start": 21.36,
+          "end": 21.44
         },
         {
-          "text": "don't",
-          "start": 21.72,
-          "end": 21.88
+          "text": "recorded",
+          "start": 21.64,
+          "end": 22
         },
         {
-          "text": "cut",
-          "start": 21.96,
-          "end": 22.04
-        },
-        {
-          "text": "the",
+          "text": "each",
           "start": 22.12,
-          "end": 22.16
+          "end": 22.240000000000002
         },
         {
-          "text": "recording",
-          "start": 22.2,
-          "end": 22.6
+          "text": "sentence",
+          "start": 22.32,
+          "end": 22.720000000000002
         },
         {
-          "text": "at",
-          "start": 22.68,
-          "end": 22.76
+          "text": "separately",
+          "start": 22.8,
+          "end": 23.44
         },
         {
-          "text": "all.",
-          "start": 22.84,
-          "end": 23.2
+          "text": "and",
+          "start": 23.52,
+          "end": 23.68
+        },
+        {
+          "text": "joined",
+          "start": 23.84,
+          "end": 24
+        },
+        {
+          "text": "them.",
+          "start": 24.12,
+          "end": 24.36
         }
       ]
     },
     {
       "index": 6,
-      "start": 23.75,
-      "end": 26.67,
+      "start": 24.91,
+      "end": 28.71,
       "words": [
         {
-          "text": "I",
-          "start": 23.75,
-          "end": 23.909999999999997
+          "text": "Recorded",
+          "start": 24.91,
+          "end": 25.39
         },
         {
-          "text": "record",
-          "start": 24.11,
-          "end": 24.309999999999995
+          "text": "alone,",
+          "start": 25.47,
+          "end": 26.19
         },
         {
-          "text": "each",
-          "start": 24.39,
-          "end": 24.549999999999997
+          "text": "Korean",
+          "start": 26.27,
+          "end": 26.59
         },
         {
-          "text": "sentence",
-          "start": 24.629999999999995,
-          "end": 25.03
+          "text": "lines",
+          "start": 26.67,
+          "end": 27.07
+        },
+        {
+          "text": "ended",
+          "start": 27.15,
+          "end": 27.47
         },
         {
           "text": "on",
-          "start": 25.07,
-          "end": 25.11
+          "start": 27.55,
+          "end": 27.63
         },
         {
-          "text": "its",
-          "start": 25.189999999999998,
-          "end": 25.35
+          "text": "a",
+          "start": 27.67,
+          "end": 27.71
         },
         {
-          "text": "own",
-          "start": 25.43,
-          "end": 25.75
+          "text": "rising",
+          "start": 27.79,
+          "end": 28.19
         },
         {
-          "text": "and",
-          "start": 25.83,
-          "end": 25.990000000000002
-        },
-        {
-          "text": "join",
-          "start": 26.07,
-          "end": 26.309999999999995
-        },
-        {
-          "text": "them.",
-          "start": 26.43,
-          "end": 26.67
+          "text": "tone.",
+          "start": 28.27,
+          "end": 28.71
         }
       ]
     },
     {
       "index": 7,
-      "start": 27.22,
-      "end": 30.299999999999997,
+      "start": 29.26,
+      "end": 32.98,
       "words": [
         {
-          "text": "The",
-          "start": 27.22,
-          "end": 27.38
+          "text": "So",
+          "start": 29.26,
+          "end": 29.5
         },
         {
-          "text": "new",
-          "start": 27.459999999999997,
-          "end": 27.619999999999997
+          "text": "each",
+          "start": 29.66,
+          "end": 29.82
         },
         {
-          "text": "English",
-          "start": 27.7,
-          "end": 28.02
+          "text": "request",
+          "start": 29.900000000000002,
+          "end": 30.380000000000003
         },
         {
-          "text": "shorts",
-          "start": 28.22,
-          "end": 28.459999999999997
+          "text": "also",
+          "start": 30.46,
+          "end": 30.78
         },
         {
-          "text": "don't",
-          "start": 28.5,
-          "end": 28.74
+          "text": "sends",
+          "start": 30.860000000000003,
+          "end": 31.1
         },
         {
-          "text": "cut",
-          "start": 28.82,
-          "end": 28.9
+          "text": "the",
+          "start": 31.180000000000003,
+          "end": 31.26
         },
         {
-          "text": "off",
-          "start": 28.98,
-          "end": 29.14
+          "text": "next",
+          "start": 31.34,
+          "end": 31.580000000000002
         },
         {
-          "text": "mid-word",
-          "start": 29.22,
-          "end": 29.619999999999997
+          "text": "sentence",
+          "start": 31.82,
+          "end": 32.06
         },
         {
-          "text": "anymore.",
-          "start": 29.7,
-          "end": 30.299999999999997
+          "text": "for",
+          "start": 32.14,
+          "end": 32.22
+        },
+        {
+          "text": "context.",
+          "start": 32.54,
+          "end": 32.98
         }
       ]
     },
     {
       "index": 8,
-      "start": 30.849999999999998,
-      "end": 34.41,
+      "start": 33.53,
+      "end": 37.65,
       "words": [
         {
-          "text": "Tonight,",
-          "start": 30.849999999999998,
-          "end": 31.569999999999997
+          "text": "The",
+          "start": 33.53,
+          "end": 33.69
         },
         {
-          "text": "new",
-          "start": 31.65,
-          "end": 31.81
+          "text": "voice",
+          "start": 33.769999999999996,
+          "end": 34.01
         },
         {
-          "text": "shorts",
-          "start": 31.889999999999997,
-          "end": 32.17
+          "text": "reads",
+          "start": 34.089999999999996,
+          "end": 34.33
         },
         {
-          "text": "go",
-          "start": 32.209999999999994,
-          "end": 32.37
+          "text": "the",
+          "start": 34.37,
+          "end": 34.41
         },
         {
-          "text": "up",
-          "start": 32.45,
-          "end": 32.61
+          "text": "big",
+          "start": 34.49,
+          "end": 34.65
         },
         {
-          "text": "in",
-          "start": 32.69,
-          "end": 32.769999999999996
+          "text": "title,",
+          "start": 34.73,
+          "end": 35.45
         },
         {
-          "text": "both",
-          "start": 32.89,
-          "end": 33.01
+          "text": "pauses",
+          "start": 35.53,
+          "end": 35.85
         },
         {
-          "text": "Korean",
-          "start": 33.05,
-          "end": 33.489999999999995
+          "text": "1",
+          "start": 35.93,
+          "end": 36.089999999999996
+        },
+        {
+          "text": "second,",
+          "start": 36.17,
+          "end": 36.81
         },
         {
           "text": "and",
-          "start": 33.56999999999999,
-          "end": 33.73
+          "start": 36.89,
+          "end": 36.97
         },
         {
-          "text": "English.",
-          "start": 33.81,
-          "end": 34.41
+          "text": "goes",
+          "start": 37.050000000000004,
+          "end": 37.21
+        },
+        {
+          "text": "on.",
+          "start": 37.29,
+          "end": 37.65
         }
       ]
     },
     {
       "index": 9,
-      "start": 34.959999999999994,
-      "end": 37.559999999999995,
+      "start": 38.199999999999996,
+      "end": 40.879999999999995,
       "words": [
         {
-          "text": "I'll",
-          "start": 34.959999999999994,
-          "end": 35.12
+          "text": "Each",
+          "start": 38.199999999999996,
+          "end": 38.44
         },
         {
-          "text": "listen",
-          "start": 35.239999999999995,
-          "end": 35.35999999999999
+          "text": "sentence",
+          "start": 38.519999999999996,
+          "end": 38.919999999999995
         },
         {
-          "text": "to",
-          "start": 35.44,
-          "end": 35.599999999999994
+          "text": "in",
+          "start": 38.959999999999994,
+          "end": 38.99999999999999
         },
         {
-          "text": "both",
-          "start": 35.72,
-          "end": 35.839999999999996
+          "text": "a",
+          "start": 39.08,
+          "end": 39.16
         },
         {
-          "text": "of",
-          "start": 35.919999999999995,
-          "end": 35.99999999999999
+          "text": "short",
+          "start": 39.239999999999995,
+          "end": 39.63999999999999
         },
         {
-          "text": "them",
-          "start": 36.12,
-          "end": 36.239999999999995
+          "text": "comes",
+          "start": 39.72,
+          "end": 39.959999999999994
         },
         {
-          "text": "from",
-          "start": 36.35999999999999,
-          "end": 36.48
+          "text": "with",
+          "start": 40.04,
+          "end": 40.12
         },
         {
-          "text": "start",
-          "start": 36.559999999999995,
-          "end": 36.8
+          "text": "a",
+          "start": 40.16,
+          "end": 40.199999999999996
         },
         {
-          "text": "to",
-          "start": 36.879999999999995,
-          "end": 36.959999999999994
-        },
-        {
-          "text": "finish.",
-          "start": 37.199999999999996,
-          "end": 37.559999999999995
+          "text": "drawing.",
+          "start": 40.279999999999994,
+          "end": 40.879999999999995
         }
       ]
     },
     {
       "index": 10,
-      "start": 38.11,
-      "end": 41.83,
+      "start": 41.42999999999999,
+      "end": 44.75,
       "words": [
         {
-          "text": "Each",
-          "start": 38.11,
-          "end": 38.349999999999994
+          "text": "On",
+          "start": 41.42999999999999,
+          "end": 41.58999999999999
         },
         {
-          "text": "ElevenLabs",
-          "start": 38.43,
-          "end": 38.989999999999995
+          "text": "the",
+          "start": 41.629999999999995,
+          "end": 41.67
         },
         {
-          "text": "recording",
-          "start": 39.06999999999999,
-          "end": 39.55
+          "text": "light",
+          "start": 41.75,
+          "end": 41.989999999999995
         },
         {
-          "text": "costs",
-          "start": 39.629999999999995,
-          "end": 40.029999999999994
+          "text": "theme,",
+          "start": 42.06999999999999,
+          "end": 42.629999999999995
         },
         {
-          "text": "credits,",
-          "start": 40.11,
-          "end": 40.79
+          "text": "the",
+          "start": 42.709999999999994,
+          "end": 42.78999999999999
         },
         {
-          "text": "a",
-          "start": 40.91,
-          "end": 40.989999999999995
+          "text": "white",
+          "start": 42.86999999999999,
+          "end": 43.11
         },
         {
-          "text": "usage",
-          "start": 41.06999999999999,
-          "end": 41.38999999999999
+          "text": "parts",
+          "start": 43.19,
+          "end": 43.50999999999999
         },
         {
-          "text": "fee.",
-          "start": 41.47,
-          "end": 41.83
+          "text": "almost",
+          "start": 43.59,
+          "end": 43.989999999999995
+        },
+        {
+          "text": "disappear.",
+          "start": 44.06999999999999,
+          "end": 44.75
         }
       ]
     },
     {
       "index": 11,
-      "start": 42.38,
-      "end": 46.18,
+      "start": 45.3,
+      "end": 48.379999999999995,
       "words": [
         {
-          "text": "There's",
-          "start": 42.38,
-          "end": 42.620000000000005
+          "text": "I've",
+          "start": 45.3,
+          "end": 45.54
+        },
+        {
+          "text": "filmed",
+          "start": 45.62,
+          "end": 45.86
+        },
+        {
+          "text": "real",
+          "start": 45.94,
+          "end": 46.18
+        },
+        {
+          "text": "short",
+          "start": 46.26,
+          "end": 46.5
+        },
+        {
+          "text": "scenes",
+          "start": 46.58,
+          "end": 46.9
+        },
+        {
+          "text": "with",
+          "start": 46.98,
+          "end": 47.059999999999995
+        },
+        {
+          "text": "a",
+          "start": 47.099999999999994,
+          "end": 47.14
+        },
+        {
+          "text": "few",
+          "start": 47.22,
+          "end": 47.379999999999995
+        },
+        {
+          "text": "color",
+          "start": 47.459999999999994,
+          "end": 47.699999999999996
+        },
+        {
+          "text": "options.",
+          "start": 47.779999999999994,
+          "end": 48.379999999999995
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 48.92999999999999,
+      "end": 50.56999999999999,
+      "words": [
+        {
+          "text": "I'll",
+          "start": 48.92999999999999,
+          "end": 49.08999999999999
+        },
+        {
+          "text": "pick",
+          "start": 49.169999999999995,
+          "end": 49.24999999999999
+        },
+        {
+          "text": "a",
+          "start": 49.32999999999999,
+          "end": 49.40999999999999
+        },
+        {
+          "text": "color",
+          "start": 49.489999999999995,
+          "end": 49.72999999999999
+        },
+        {
+          "text": "from",
+          "start": 49.809999999999995,
+          "end": 49.88999999999999
+        },
+        {
+          "text": "those.",
+          "start": 49.96999999999999,
+          "end": 50.56999999999999
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 51.12,
+      "end": 54.519999999999996,
+      "words": [
+        {
+          "text": "The",
+          "start": 51.12,
+          "end": 51.279999999999994
+        },
+        {
+          "text": "shorts'",
+          "start": 51.36,
+          "end": 51.72
+        },
+        {
+          "text": "voice",
+          "start": 51.76,
+          "end": 52.08
         },
         {
           "text": "no",
-          "start": 42.7,
-          "end": 42.78
+          "start": 52.239999999999995,
+          "end": 52.4
         },
         {
-          "text": "broken",
-          "start": 42.86,
-          "end": 43.18
+          "text": "longer",
+          "start": 52.48,
+          "end": 52.72
         },
         {
-          "text": "recording",
-          "start": 43.300000000000004,
-          "end": 43.660000000000004
+          "text": "stops",
+          "start": 52.879999999999995,
+          "end": 53.279999999999994
+        },
+        {
+          "text": "in",
+          "start": 53.32,
+          "end": 53.36
+        },
+        {
+          "text": "the",
+          "start": 53.44,
+          "end": 53.48
+        },
+        {
+          "text": "middle",
+          "start": 53.519999999999996,
+          "end": 53.68
+        },
+        {
+          "text": "of",
+          "start": 53.76,
+          "end": 53.839999999999996
+        },
+        {
+          "text": "a",
+          "start": 53.879999999999995,
+          "end": 53.919999999999995
+        },
+        {
+          "text": "word.",
+          "start": 54,
+          "end": 54.519999999999996
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 55.06999999999999,
+      "end": 57.269999999999996,
+      "words": [
+        {
+          "text": "Each",
+          "start": 55.06999999999999,
+          "end": 55.38999999999999
+        },
+        {
+          "text": "sentence",
+          "start": 55.669999999999995,
+          "end": 55.949999999999996
+        },
+        {
+          "text": "plays",
+          "start": 56.029999999999994,
+          "end": 56.42999999999999
         },
         {
           "text": "to",
-          "start": 43.74,
-          "end": 43.82
+          "start": 56.46999999999999,
+          "end": 56.50999999999999
         },
         {
-          "text": "redo,",
-          "start": 44.06,
-          "end": 44.54
+          "text": "the",
+          "start": 56.589999999999996,
+          "end": 56.669999999999995
         },
         {
-          "text": "so",
-          "start": 44.620000000000005,
-          "end": 44.86
-        },
-        {
-          "text": "no",
-          "start": 45.1,
-          "end": 45.260000000000005
-        },
-        {
-          "text": "fee",
-          "start": 45.34,
-          "end": 45.5
-        },
-        {
-          "text": "goes",
-          "start": 45.580000000000005,
-          "end": 45.74
-        },
-        {
-          "text": "out.",
-          "start": 45.82,
-          "end": 46.18
+          "text": "end.",
+          "start": 56.74999999999999,
+          "end": 57.269999999999996
         }
       ]
     }

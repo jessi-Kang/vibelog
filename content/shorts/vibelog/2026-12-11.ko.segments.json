@@ -2,15 +2,13 @@
   "screens": [
     {
       "path": "/shorts",
-      "find": "쇼츠 48",
-      "focusY": 0.37,
-      "start": 0.92,
-      "end": 25.99
+      "start": 0.84,
+      "end": 33.02
     },
     {
       "path": "/",
-      "start": 26.76,
-      "end": 52.13
+      "start": 33.8,
+      "end": 65.85
     }
   ]
 }

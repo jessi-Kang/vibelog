@@ -1,11 +1,11 @@
 {
   "lang": "en",
-  "duration": 49.9,
+  "duration": 57.96000000000001,
   "sentences": [
     {
       "index": 0,
       "start": 0,
-      "end": 3.68,
+      "end": 2.88,
       "words": [
         {
           "text": "Open",
@@ -20,744 +20,885 @@
         {
           "text": "portfolio",
           "start": 0.56,
-          "end": 1.2
-        },
-        {
-          "text": "without",
-          "start": 1.28,
-          "end": 1.6
-        },
-        {
-          "text": "a",
-          "start": 1.627,
-          "end": 1.653
-        },
-        {
-          "text": "link,",
-          "start": 1.68,
-          "end": 2.32
+          "end": 1.28
         },
         {
           "text": "and",
-          "start": 2.36,
-          "end": 2.4
+          "start": 1.44,
+          "end": 1.68
         },
         {
-          "text": "I",
-          "start": 2.48,
-          "end": 2.56
+          "text": "it",
+          "start": 1.76,
+          "end": 1.84
         },
         {
-          "text": "say",
-          "start": 2.64,
-          "end": 2.88
+          "text": "says",
+          "start": 1.96,
+          "end": 2.08
         },
         {
           "text": "hi",
-          "start": 3.36,
-          "end": 3.68
+          "start": 2.16,
+          "end": 2.4
+        },
+        {
+          "text": "first",
+          "start": 2.48,
+          "end": 2.88
         }
       ]
     },
     {
       "index": 1,
-      "start": 4.68,
-      "end": 8.4,
+      "start": 3.88,
+      "end": 7.4399999999999995,
       "words": [
         {
-          "text": "Content",
-          "start": 4.68,
-          "end": 5.16
+          "text": "Every",
+          "start": 3.88,
+          "end": 4.199999999999999
         },
         {
-          "text": "opens",
-          "start": 5.24,
-          "end": 5.5600000000000005
-        },
-        {
-          "text": "only",
-          "start": 5.720000000000001,
-          "end": 6.04
-        },
-        {
-          "text": "through",
-          "start": 6.12,
-          "end": 6.28
-        },
-        {
-          "text": "a",
-          "start": 6.32,
-          "end": 6.36
-        },
-        {
-          "text": "token",
-          "start": 6.44,
-          "end": 6.76
-        },
-        {
-          "text": "link,",
-          "start": 6.84,
-          "end": 7.4
-        },
-        {
-          "text": "a",
-          "start": 7.4399999999999995,
-          "end": 7.48
-        },
-        {
-          "text": "code",
-          "start": 7.5600000000000005,
-          "end": 7.800000000000001
+          "text": "link",
+          "start": 4.32,
+          "end": 4.4399999999999995
         },
         {
           "text": "I",
-          "start": 7.880000000000001,
-          "end": 7.96
+          "start": 4.52,
+          "end": 4.6
         },
         {
-          "text": "send.",
-          "start": 8.120000000000001,
-          "end": 8.4
+          "text": "send",
+          "start": 4.68,
+          "end": 5
+        },
+        {
+          "text": "carries",
+          "start": 5.16,
+          "end": 5.48
+        },
+        {
+          "text": "a",
+          "start": 5.5329999999999995,
+          "end": 5.587
+        },
+        {
+          "text": "token,",
+          "start": 5.64,
+          "end": 6.359999999999999
+        },
+        {
+          "text": "an",
+          "start": 6.4399999999999995,
+          "end": 6.52
+        },
+        {
+          "text": "access",
+          "start": 6.72,
+          "end": 6.92
+        },
+        {
+          "text": "code.",
+          "start": 7,
+          "end": 7.4399999999999995
         }
       ]
     },
     {
       "index": 2,
-      "start": 8.950000000000001,
-      "end": 13.310000000000002,
+      "start": 7.989999999999999,
+      "end": 11.71,
       "words": [
         {
-          "text": "Before,",
-          "start": 8.950000000000001,
+          "text": "Still,",
+          "start": 7.989999999999999,
+          "end": 8.709999999999999
+        },
+        {
+          "text": "the",
+          "start": 8.79,
+          "end": 8.95
+        },
+        {
+          "text": "first",
+          "start": 9.07,
+          "end": 9.19
+        },
+        {
+          "text": "screen",
+          "start": 9.39,
+          "end": 9.59
+        },
+        {
+          "text": "had",
+          "start": 9.67,
+          "end": 9.75
+        },
+        {
+          "text": "a",
+          "start": 9.83,
           "end": 9.91
         },
         {
-          "text": "visitors",
-          "start": 9.990000000000002,
-          "end": 10.47
-        },
-        {
-          "text": "without",
-          "start": 10.670000000000002,
-          "end": 10.870000000000001
-        },
-        {
-          "text": "one",
-          "start": 10.950000000000001,
-          "end": 11.190000000000001
-        },
-        {
-          "text": "only",
-          "start": 11.350000000000001,
-          "end": 11.670000000000002
-        },
-        {
-          "text": "saw",
-          "start": 11.723,
-          "end": 11.830000000000002
-        },
-        {
-          "text": "a",
-          "start": 11.91,
-          "end": 11.990000000000002
-        },
-        {
           "text": "box",
-          "start": 12.150000000000002,
-          "end": 12.31
+          "start": 10.07,
+          "end": 10.23
         },
         {
           "text": "to",
-          "start": 12.39,
-          "end": 12.47
+          "start": 10.31,
+          "end": 10.39
         },
         {
           "text": "type",
-          "start": 12.590000000000002,
-          "end": 12.71
+          "start": 10.51,
+          "end": 10.63
         },
         {
-          "text": "a",
-          "start": 12.75,
-          "end": 12.790000000000001
+          "text": "that",
+          "start": 10.71,
+          "end": 10.79
         },
         {
-          "text": "code.",
-          "start": 12.990000000000002,
-          "end": 13.310000000000002
+          "text": "token",
+          "start": 10.870000000000001,
+          "end": 11.190000000000001
+        },
+        {
+          "text": "into.",
+          "start": 11.39,
+          "end": 11.71
         }
       ]
     },
     {
       "index": 3,
-      "start": 13.860000000000001,
-      "end": 17.660000000000004,
+      "start": 12.26,
+      "end": 15.26,
       "words": [
         {
-          "text": "Now",
-          "start": 13.860000000000001,
-          "end": 14.180000000000001
+          "text": "Anyone",
+          "start": 12.26,
+          "end": 12.66
+        },
+        {
+          "text": "without",
+          "start": 12.82,
+          "end": 12.98
         },
         {
           "text": "a",
-          "start": 14.260000000000002,
-          "end": 14.340000000000002
+          "start": 13.02,
+          "end": 13.06
         },
         {
-          "text": "greeting",
-          "start": 14.420000000000002,
-          "end": 14.740000000000002
+          "text": "link",
+          "start": 13.14,
+          "end": 13.459999999999999
         },
         {
-          "text": "in",
-          "start": 14.780000000000001,
-          "end": 14.820000000000002
+          "text": "had",
+          "start": 13.54,
+          "end": 13.78
         },
         {
-          "text": "script",
-          "start": 14.9,
-          "end": 15.38
+          "text": "no",
+          "start": 13.86,
+          "end": 14.02
         },
         {
-          "text": "and",
-          "start": 15.540000000000001,
-          "end": 15.700000000000001
+          "text": "token",
+          "start": 14.1,
+          "end": 14.5
         },
         {
-          "text": "a",
-          "start": 15.780000000000001,
-          "end": 15.860000000000001
+          "text": "to",
+          "start": 14.58,
+          "end": 14.66
         },
         {
-          "text": "one-line",
-          "start": 15.940000000000001,
-          "end": 16.340000000000003
+          "text": "type",
+          "start": 14.78,
+          "end": 14.9
         },
         {
-          "text": "intro",
-          "start": 16.42,
-          "end": 16.740000000000002
-        },
-        {
-          "text": "come",
-          "start": 16.820000000000004,
-          "end": 16.980000000000004
-        },
-        {
-          "text": "first.",
-          "start": 17.060000000000002,
-          "end": 17.660000000000004
+          "text": "in.",
+          "start": 14.98,
+          "end": 15.26
         }
       ]
     },
     {
       "index": 4,
-      "start": 18.21,
-      "end": 22.090000000000003,
+      "start": 15.86,
+      "end": 20.06,
       "words": [
         {
-          "text": "Cards",
-          "start": 18.21,
-          "end": 18.610000000000003
+          "text": "In",
+          "start": 15.86,
+          "end": 16.02
         },
         {
-          "text": "to",
-          "start": 18.650000000000006,
-          "end": 18.690000000000005
+          "text": "place",
+          "start": 16.1,
+          "end": 16.34
         },
         {
-          "text": "request",
-          "start": 18.770000000000003,
-          "end": 19.17
+          "text": "of",
+          "start": 16.38,
+          "end": 16.42
         },
         {
-          "text": "access",
-          "start": 19.25,
-          "end": 19.650000000000006
+          "text": "the",
+          "start": 16.5,
+          "end": 16.580000000000002
         },
         {
-          "text": "by",
-          "start": 19.730000000000004,
-          "end": 19.89
+          "text": "box,",
+          "start": 16.66,
+          "end": 17.22
         },
         {
-          "text": "email",
-          "start": 20.050000000000004,
-          "end": 20.450000000000003
+          "text": "I",
+          "start": 17.3,
+          "end": 17.38
         },
         {
-          "text": "or",
-          "start": 20.53,
-          "end": 20.61
+          "text": "say",
+          "start": 17.46,
+          "end": 17.54
         },
         {
-          "text": "LinkedIn",
-          "start": 20.690000000000005,
-          "end": 21.17
+          "text": "hi",
+          "start": 17.7,
+          "end": 17.86
         },
         {
-          "text": "show",
-          "start": 21.25,
-          "end": 21.410000000000004
+          "text": "with",
+          "start": 17.94,
+          "end": 18.1
         },
         {
-          "text": "up",
-          "start": 21.490000000000002,
-          "end": 21.57
+          "text": "my",
+          "start": 18.18,
+          "end": 18.26
         },
         {
-          "text": "too.",
-          "start": 21.650000000000006,
-          "end": 22.090000000000003
+          "text": "name",
+          "start": 18.34,
+          "end": 18.66
+        },
+        {
+          "text": "and",
+          "start": 18.74,
+          "end": 18.82
+        },
+        {
+          "text": "a",
+          "start": 18.9,
+          "end": 18.98
+        },
+        {
+          "text": "one-line",
+          "start": 19.06,
+          "end": 19.38
+        },
+        {
+          "text": "intro.",
+          "start": 19.46,
+          "end": 20.06
         }
       ]
     },
     {
       "index": 5,
-      "start": 22.64,
-      "end": 26.52,
+      "start": 20.61,
+      "end": 23.13,
       "words": [
         {
-          "text": "On",
-          "start": 22.64,
-          "end": 22.8
+          "text": "I",
+          "start": 20.61,
+          "end": 20.77
         },
         {
-          "text": "a",
-          "start": 22.84,
-          "end": 22.88
+          "text": "also",
+          "start": 20.93,
+          "end": 21.09
         },
         {
-          "text": "slow",
-          "start": 22.96,
-          "end": 23.2
+          "text": "added",
+          "start": 21.169999999999998,
+          "end": 21.41
         },
         {
-          "text": "connection,",
-          "start": 23.28,
-          "end": 24.080000000000002
+          "text": "cards",
+          "start": 21.49,
+          "end": 21.81
         },
         {
-          "text": "the",
-          "start": 24.12,
-          "end": 24.16
+          "text": "for",
+          "start": 21.89,
+          "end": 21.97
         },
         {
-          "text": "hello",
-          "start": 24.240000000000002,
-          "end": 24.64
+          "text": "asking",
+          "start": 22.05,
+          "end": 22.37
         },
         {
-          "text": "first",
-          "start": 24.8,
-          "end": 25.04
+          "text": "to",
+          "start": 22.45,
+          "end": 22.53
         },
         {
-          "text": "showed",
-          "start": 25.12,
-          "end": 25.36
+          "text": "see",
+          "start": 22.61,
+          "end": 22.689999999999998
         },
         {
-          "text": "in",
-          "start": 25.44,
-          "end": 25.52
-        },
-        {
-          "text": "a",
-          "start": 25.573,
-          "end": 25.627
-        },
-        {
-          "text": "plain",
-          "start": 25.68,
-          "end": 25.92
-        },
-        {
-          "text": "font.",
-          "start": 26,
-          "end": 26.52
+          "text": "it.",
+          "start": 22.77,
+          "end": 23.13
         }
       ]
     },
     {
       "index": 6,
-      "start": 27.07,
-      "end": 30.87,
+      "start": 23.68,
+      "end": 26.52,
       "words": [
         {
-          "text": "When",
-          "start": 27.07,
-          "end": 27.23
+          "text": "You",
+          "start": 23.68,
+          "end": 23.84
         },
         {
-          "text": "it",
-          "start": 27.31,
-          "end": 27.39
+          "text": "can",
+          "start": 23.919999999999998,
+          "end": 24
         },
         {
-          "text": "switched",
-          "start": 27.55,
-          "end": 27.75
-        },
-        {
-          "text": "to",
-          "start": 27.79,
-          "end": 27.87
-        },
-        {
-          "text": "script,",
-          "start": 27.95,
-          "end": 28.67
+          "text": "send",
+          "start": 24.12,
+          "end": 24.24
         },
         {
           "text": "the",
-          "start": 28.75,
-          "end": 28.830000000000002
+          "start": 24.267,
+          "end": 24.293
         },
         {
-          "text": "letters",
-          "start": 29.03,
-          "end": 29.23
+          "text": "request",
+          "start": 24.32,
+          "end": 24.8
         },
         {
-          "text": "changed",
-          "start": 29.43,
-          "end": 29.63
+          "text": "by",
+          "start": 24.88,
+          "end": 25.04
         },
         {
-          "text": "size",
-          "start": 29.71,
-          "end": 30.11
+          "text": "email",
+          "start": 25.12,
+          "end": 25.599999999999998
         },
         {
-          "text": "and",
-          "start": 30.19,
-          "end": 30.27
+          "text": "or",
+          "start": 25.68,
+          "end": 25.76
         },
         {
-          "text": "moved.",
-          "start": 30.51,
-          "end": 30.87
+          "text": "LinkedIn.",
+          "start": 25.84,
+          "end": 26.52
         }
       ]
     },
     {
       "index": 7,
-      "start": 31.42,
-      "end": 35.06,
+      "start": 27.07,
+      "end": 29.67,
       "words": [
         {
           "text": "The",
-          "start": 31.42,
-          "end": 31.580000000000002
+          "start": 27.07,
+          "end": 27.229999999999997
         },
         {
-          "text": "script",
-          "start": 31.740000000000002,
-          "end": 31.900000000000002
+          "text": "greeting",
+          "start": 27.269999999999996,
+          "end": 27.629999999999995
         },
         {
-          "text": "font",
-          "start": 31.98,
-          "end": 32.22
+          "text": "is",
+          "start": 27.71,
+          "end": 27.79
         },
         {
-          "text": "came",
-          "start": 32.34,
-          "end": 32.46
+          "text": "meant",
+          "start": 27.83,
+          "end": 28.03
+        },
+        {
+          "text": "to",
+          "start": 28.11,
+          "end": 28.189999999999998
+        },
+        {
+          "text": "show",
+          "start": 28.35,
+          "end": 28.509999999999998
         },
         {
           "text": "in",
-          "start": 32.54,
-          "end": 32.62
+          "start": 28.549999999999997,
+          "end": 28.589999999999996
         },
         {
-          "text": "late,",
-          "start": 32.82,
-          "end": 33.26
+          "text": "a",
+          "start": 28.67,
+          "end": 28.75
         },
         {
-          "text": "so",
-          "start": 33.339999999999996,
-          "end": 33.5
+          "text": "script",
+          "start": 28.909999999999997,
+          "end": 29.07
         },
         {
-          "text": "the",
-          "start": 33.58,
-          "end": 33.66
-        },
-        {
-          "text": "site",
-          "start": 33.78,
-          "end": 33.9
-        },
-        {
-          "text": "keeps",
-          "start": 33.98,
-          "end": 34.14
-        },
-        {
-          "text": "its",
-          "start": 34.22,
-          "end": 34.3
-        },
-        {
-          "text": "own",
-          "start": 34.38,
-          "end": 34.54
-        },
-        {
-          "text": "copy.",
-          "start": 34.74,
-          "end": 35.06
+          "text": "font.",
+          "start": 29.15,
+          "end": 29.67
         }
       ]
     },
     {
       "index": 8,
-      "start": 35.61,
-      "end": 39.17,
+      "start": 30.22,
+      "end": 33.94,
       "words": [
         {
-          "text": "I'll",
-          "start": 35.61,
-          "end": 35.77
+          "text": "With",
+          "start": 30.22,
+          "end": 30.459999999999997
         },
         {
-          "text": "follow",
-          "start": 35.85,
-          "end": 36.09
+          "text": "slow",
+          "start": 30.54,
+          "end": 30.779999999999998
         },
         {
-          "text": "my",
-          "start": 36.17,
-          "end": 36.25
-        },
-        {
-          "text": "new",
-          "start": 36.33,
-          "end": 36.49
-        },
-        {
-          "text": "README",
-          "start": 36.57,
-          "end": 36.89
-        },
-        {
-          "text": "guide",
-          "start": 36.970000000000006,
-          "end": 37.290000000000006
-        },
-        {
-          "text": "and",
-          "start": 37.410000000000004,
-          "end": 37.53
-        },
-        {
-          "text": "set",
-          "start": 37.690000000000005,
-          "end": 37.77
+          "text": "internet,",
+          "start": 30.86,
+          "end": 31.66
         },
         {
           "text": "it",
-          "start": 37.85,
-          "end": 37.93
+          "start": 31.74,
+          "end": 31.9
         },
         {
-          "text": "all",
-          "start": 38.010000000000005,
-          "end": 38.09
+          "text": "stayed",
+          "start": 31.98,
+          "end": 32.22
         },
         {
-          "text": "up",
-          "start": 38.17,
-          "end": 38.25
+          "text": "in",
+          "start": 32.26,
+          "end": 32.3
         },
         {
-          "text": "from",
-          "start": 38.330000000000005,
-          "end": 38.410000000000004
+          "text": "a",
+          "start": 32.38,
+          "end": 32.46
         },
         {
-          "text": "scratch.",
-          "start": 38.49,
-          "end": 39.17
+          "text": "plain",
+          "start": 32.62,
+          "end": 32.78
+        },
+        {
+          "text": "font",
+          "start": 32.94,
+          "end": 33.18
+        },
+        {
+          "text": "for",
+          "start": 33.26,
+          "end": 33.34
+        },
+        {
+          "text": "a",
+          "start": 33.42,
+          "end": 33.46
+        },
+        {
+          "text": "while.",
+          "start": 33.5,
+          "end": 33.94
         }
       ]
     },
     {
       "index": 9,
-      "start": 39.72,
-      "end": 42.08,
+      "start": 34.489999999999995,
+      "end": 38.05,
       "words": [
         {
-          "text": "I",
-          "start": 39.72,
-          "end": 39.879999999999995
+          "text": "The",
+          "start": 34.489999999999995,
+          "end": 34.65
         },
         {
-          "text": "want",
-          "start": 39.96,
-          "end": 40.04
+          "text": "font",
+          "start": 34.73,
+          "end": 34.97
         },
         {
-          "text": "to",
-          "start": 40.12,
-          "end": 40.199999999999996
+          "text": "came",
+          "start": 35.05,
+          "end": 35.209999999999994
         },
         {
-          "text": "check",
-          "start": 40.32,
-          "end": 40.44
+          "text": "from",
+          "start": 35.29,
+          "end": 35.37
         },
         {
-          "text": "that",
-          "start": 40.56,
-          "end": 40.68
+          "text": "Google",
+          "start": 35.53,
+          "end": 35.769999999999996
         },
         {
-          "text": "no",
-          "start": 40.76,
-          "end": 40.92
+          "text": "Fonts",
+          "start": 35.849999999999994,
+          "end": 36.25
         },
         {
-          "text": "setting",
-          "start": 41,
-          "end": 41.32
+          "text": "only",
+          "start": 36.41,
+          "end": 36.65
         },
         {
-          "text": "is",
-          "start": 41.36,
-          "end": 41.4
+          "text": "after",
+          "start": 36.730000000000004,
+          "end": 36.97
         },
         {
-          "text": "missing.",
-          "start": 41.48,
-          "end": 42.08
+          "text": "the",
+          "start": 37.05,
+          "end": 37.129999999999995
+        },
+        {
+          "text": "page",
+          "start": 37.209999999999994,
+          "end": 37.45
+        },
+        {
+          "text": "appeared.",
+          "start": 37.69,
+          "end": 38.05
         }
       ]
     },
     {
       "index": 10,
-      "start": 42.629999999999995,
-      "end": 46.269999999999996,
+      "start": 38.6,
+      "end": 42,
       "words": [
         {
-          "text": "Once",
-          "start": 42.629999999999995,
-          "end": 42.95
+          "text": "So",
+          "start": 38.6,
+          "end": 39
         },
         {
-          "text": "you're",
-          "start": 42.989999999999995,
-          "end": 43.11
+          "text": "I",
+          "start": 39.08,
+          "end": 39.160000000000004
         },
         {
-          "text": "in,",
-          "start": 43.19,
-          "end": 43.59
+          "text": "put",
+          "start": 39.24,
+          "end": 39.32
         },
         {
           "text": "the",
-          "start": 43.67,
-          "end": 43.75
+          "start": 39.4,
+          "end": 39.480000000000004
         },
         {
-          "text": "top",
-          "start": 43.83,
-          "end": 43.989999999999995
+          "text": "font",
+          "start": 39.56,
+          "end": 39.72
         },
         {
-          "text": "line",
-          "start": 44.06999999999999,
-          "end": 44.230000000000004
+          "text": "files",
+          "start": 39.800000000000004,
+          "end": 40.120000000000005
         },
         {
-          "text": "starts",
-          "start": 44.31,
-          "end": 44.629999999999995
+          "text": "in",
+          "start": 40.160000000000004,
+          "end": 40.2
         },
         {
-          "text": "with",
-          "start": 44.709999999999994,
-          "end": 44.790000000000006
+          "text": "the",
+          "start": 40.24,
+          "end": 40.28
         },
         {
-          "text": "\"I'm\"",
-          "start": 44.95,
-          "end": 45.510000000000005
-        },
-        {
-          "text": "and",
-          "start": 45.59,
-          "end": 45.67
+          "text": "repo,",
+          "start": 40.36,
+          "end": 41
         },
         {
           "text": "my",
-          "start": 45.75,
-          "end": 45.83
+          "start": 41.08,
+          "end": 41.160000000000004
         },
         {
-          "text": "name.",
-          "start": 45.91,
-          "end": 46.269999999999996
+          "text": "code",
+          "start": 41.28,
+          "end": 41.4
+        },
+        {
+          "text": "storage.",
+          "start": 41.480000000000004,
+          "end": 42
         }
       ]
     },
     {
       "index": 11,
-      "start": 46.82,
-      "end": 49.9,
+      "start": 42.55,
+      "end": 45.15,
       "words": [
         {
-          "text": "So",
-          "start": 46.82,
-          "end": 47.06
+          "text": "Now",
+          "start": 42.55,
+          "end": 42.87
         },
         {
-          "text": "it",
-          "start": 47.3,
+          "text": "the",
+          "start": 42.949999999999996,
+          "end": 43.029999999999994
+        },
+        {
+          "text": "font",
+          "start": 43.11,
+          "end": 43.349999999999994
+        },
+        {
+          "text": "downloads",
+          "start": 43.43,
+          "end": 43.91
+        },
+        {
+          "text": "together",
+          "start": 43.989999999999995,
+          "end": 44.23
+        },
+        {
+          "text": "with",
+          "start": 44.309999999999995,
+          "end": 44.39
+        },
+        {
+          "text": "the",
+          "start": 44.47,
+          "end": 44.55
+        },
+        {
+          "text": "site.",
+          "start": 44.629999999999995,
+          "end": 45.15
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 46.1,
+      "end": 49.82,
+      "words": [
+        {
+          "text": "Next,",
+          "start": 46.1,
+          "end": 46.74
+        },
+        {
+          "text": "I'll",
+          "start": 46.82,
+          "end": 46.9
+        },
+        {
+          "text": "deploy",
+          "start": 46.980000000000004,
+          "end": 47.300000000000004
+        },
+        {
+          "text": "from",
+          "start": 47.38,
           "end": 47.46
         },
         {
-          "text": "reads",
-          "start": 47.62,
-          "end": 47.78
+          "text": "scratch",
+          "start": 47.620000000000005,
+          "end": 48.02
         },
         {
-          "text": "like",
-          "start": 47.86,
-          "end": 47.94
+          "text": "with",
+          "start": 48.14,
+          "end": 48.260000000000005
         },
         {
-          "text": "the",
-          "start": 48.02,
-          "end": 48.1
-        },
-        {
-          "text": "next",
-          "start": 48.18,
-          "end": 48.42
-        },
-        {
-          "text": "line",
-          "start": 48.5,
-          "end": 48.82
-        },
-        {
-          "text": "after",
-          "start": 48.9,
-          "end": 49.14
+          "text": "only",
+          "start": 48.34,
+          "end": 48.58
         },
         {
           "text": "the",
-          "start": 49.22,
-          "end": 49.3
+          "start": 48.660000000000004,
+          "end": 48.74
         },
         {
-          "text": "hello.",
-          "start": 49.38,
-          "end": 49.9
+          "text": "README's",
+          "start": 48.82,
+          "end": 49.22
+        },
+        {
+          "text": "steps.",
+          "start": 49.300000000000004,
+          "end": 49.82
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 50.37,
+      "end": 53.53,
+      "words": [
+        {
+          "text": "I",
+          "start": 50.37,
+          "end": 50.529999999999994
+        },
+        {
+          "text": "want",
+          "start": 50.61,
+          "end": 50.69
+        },
+        {
+          "text": "to",
+          "start": 50.769999999999996,
+          "end": 50.849999999999994
+        },
+        {
+          "text": "see",
+          "start": 50.93,
+          "end": 51.089999999999996
+        },
+        {
+          "text": "if",
+          "start": 51.169999999999995,
+          "end": 51.41
+        },
+        {
+          "text": "any",
+          "start": 51.529999999999994,
+          "end": 51.65
+        },
+        {
+          "text": "needed",
+          "start": 51.809999999999995,
+          "end": 51.97
+        },
+        {
+          "text": "setting",
+          "start": 52.05,
+          "end": 52.37
+        },
+        {
+          "text": "is",
+          "start": 52.449999999999996,
+          "end": 52.53
+        },
+        {
+          "text": "missing",
+          "start": 52.61,
+          "end": 52.93
+        },
+        {
+          "text": "from",
+          "start": 53.05,
+          "end": 53.169999999999995
+        },
+        {
+          "text": "it.",
+          "start": 53.29,
+          "end": 53.53
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 54.080000000000005,
+      "end": 57.96000000000001,
+      "words": [
+        {
+          "text": "With",
+          "start": 54.080000000000005,
+          "end": 54.32000000000001
+        },
+        {
+          "text": "no",
+          "start": 54.400000000000006,
+          "end": 54.56
+        },
+        {
+          "text": "link,",
+          "start": 54.64000000000001,
+          "end": 55.120000000000005
+        },
+        {
+          "text": "the",
+          "start": 55.2,
+          "end": 55.28000000000001
+        },
+        {
+          "text": "first",
+          "start": 55.36000000000001,
+          "end": 55.60000000000001
+        },
+        {
+          "text": "page",
+          "start": 55.68000000000001,
+          "end": 55.92000000000001
+        },
+        {
+          "text": "shows",
+          "start": 56.00000000000001,
+          "end": 56.24
+        },
+        {
+          "text": "whose",
+          "start": 56.32000000000001,
+          "end": 56.56
+        },
+        {
+          "text": "portfolio",
+          "start": 56.64000000000001,
+          "end": 57.2
+        },
+        {
+          "text": "this",
+          "start": 57.28000000000001,
+          "end": 57.440000000000005
+        },
+        {
+          "text": "is.",
+          "start": 57.52,
+          "end": 57.96000000000001
         }
       ]
     }

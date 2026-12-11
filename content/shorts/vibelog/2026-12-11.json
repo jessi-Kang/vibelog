@@ -8,90 +8,265 @@
   "lines": [
     {
       "scene": "hook",
-      "ko": "영어 쇼츠를 듣는데 말이 중간에 끊겼어요",
-      "en": "I heard the English voice stop mid-sentence",
+      "ko": "어제 나간 영어 쇼츠를 보니 목소리가 끊겼어요",
+      "en": "The voice in my English shorts kept cutting out",
       "keywords": [
         "끊겼어요"
       ],
       "keywordsEn": [
-        "mid-sentence"
+        "cutting out"
       ],
       "koLines": [
-        "영어 쇼츠를",
-        "듣는데 말이",
-        "중간에 끊겼어요"
+        "어제 나간",
+        "영어 쇼츠를 보니",
+        "목소리가 끊겼어요"
       ],
       "enLines": [
-        "I heard the",
-        "English voice",
-        "stop mid-sentence"
+        "The voice in my",
+        "English shorts",
+        "kept cutting out"
       ]
     },
     {
       "scene": "fail",
-      "ko": "끊김은 원본 녹음에는 없고 완성 영상에만 있었어요.",
-      "en": "The raw recording had no gaps, only the finished video did.",
+      "ko": "ElevenLabs가 대본을 소리 내 읽어 녹음해 줘요.",
+      "en": "ElevenLabs reads my script aloud and records it.",
       "keywords": [
-        "완성 영상에만"
+        "ElevenLabs가"
       ],
       "keywordsEn": [
-        "finished video"
+        "ElevenLabs"
       ],
       "koLines": [
-        "끊김은 원본 녹음에는 없고",
-        "완성 영상에만 있었어요."
+        "ElevenLabs가 대본을",
+        "소리 내 읽어 녹음해 줘요."
       ],
       "enLines": [
-        "The raw recording had no gaps,",
-        "only the finished video did."
+        "ElevenLabs reads my script",
+        "aloud and records it."
       ],
       "diagram": {
-        "kind": "fork",
+        "kind": "pipeline",
         "labels": [
-          "같은 목소리",
-          "끊김 없음",
-          "끊김 있음",
-          "원본 녹음",
-          "완성 영상"
+          "녹음 하나",
+          "글자마다 시각",
+          "문장 끝에서 자름",
+          "쉬는 틈 넣기"
         ],
         "labelsEn": [
-          "Same voice",
-          "No gaps",
-          "Gaps",
-          "Raw recording",
-          "Finished video"
+          "One recording",
+          "Timing per character",
+          "Cut at sentence end",
+          "Insert a pause"
+        ],
+        "icons": [
+          {
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:clock",
+            "paths": [
+              {
+                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"
+              },
+              {
+                "d": "M12 7v5l3 3"
+              }
+            ]
+          },
+          {
+            "name": "tabler:scissors",
+            "paths": [
+              {
+                "d": "M3 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0m0 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.6-8.4L19 19M8.6 15.4L19 5"
+              }
+            ]
+          },
+          null
         ]
       }
     },
     {
       "scene": "fail",
-      "ko": "긴 녹음 하나를 잘라서 문장 사이에 쉼을 넣었거든요.",
-      "en": "I cut the one long recording to add pauses between lines.",
+      "ko": "글자마다 읽은 시각을 받아서 문장 끝에서 녹음을 잘랐거든요.",
+      "en": "It reports each letter's time, and I cut where sentences end.",
       "keywords": [
-        "잘라서"
+        "글자마다",
+        "문장 끝에서"
       ],
       "keywordsEn": [
-        "cut"
+        "each letter's time"
       ],
       "koLines": [
-        "긴 녹음 하나를 잘라서",
-        "문장 사이에 쉼을 넣었거든요."
+        "글자마다 읽은 시각을 받아서",
+        "문장 끝에서 녹음을 잘랐거든요."
       ],
       "enLines": [
-        "I cut the one long recording",
-        "to add pauses between lines."
+        "It reports each letter's time,",
+        "and I cut where sentences end."
       ],
       "diagram": {
         "kind": "pipeline",
         "labels": [
-          "한 번에 녹음",
-          "문장 사이를 자름",
-          "쉼을 넣음"
+          "녹음 하나",
+          "글자마다 시각",
+          "문장 끝에서 자름",
+          "쉬는 틈 넣기"
         ],
         "labelsEn": [
-          "Record at once",
-          "Cut between lines",
-          "Insert pauses"
+          "One recording",
+          "Timing per character",
+          "Cut at sentence end",
+          "Insert a pause"
+        ],
+        "icons": [
+          {
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:clock",
+            "paths": [
+              {
+                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"
+              },
+              {
+                "d": "M12 7v5l3 3"
+              }
+            ]
+          },
+          {
+            "name": "tabler:scissors",
+            "paths": [
+              {
+                "d": "M3 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0m0 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.6-8.4L19 19M8.6 15.4L19 5"
+              }
+            ]
+          },
+          null
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "새 모델 Eleven v4에서는 그 시각이 소리와 어긋났어요.",
+      "en": "But with its new model, v4, the times didn't match speech.",
+      "keywords": [
+        "어긋났어요"
+      ],
+      "keywordsEn": [
+        "didn't match"
+      ],
+      "koLines": [
+        "새 모델 Eleven v4에서는",
+        "그 시각이 소리와 어긋났어요."
+      ],
+      "enLines": [
+        "But with its new model, v4,",
+        "the times didn't match speech."
+      ],
+      "diagram": {
+        "kind": "fork",
+        "labels": [
+          "같은 시각",
+          "문장 끝",
+          "말하는 중",
+          "알려 준 시각",
+          "실제 소리"
+        ],
+        "labelsEn": [
+          "Same moment",
+          "Sentence end",
+          "Still talking",
+          "Reported timing",
+          "Actual sound"
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "말하는 도중에 녹음이 잘려서 낱말 중간에서 소리가 멎었어요.",
+      "en": "So cuts landed mid-word, and the voice stopped dead.",
+      "keywords": [
+        "낱말 중간에서"
+      ],
+      "keywordsEn": [
+        "mid-word"
+      ],
+      "koLines": [
+        "말하는 도중에 녹음이 잘려서",
+        "낱말 중간에서 소리가 멎었어요."
+      ],
+      "enLines": [
+        "So cuts landed mid-word, and",
+        "the voice stopped dead."
+      ],
+      "diagram": {
+        "kind": "fork",
+        "labels": [
+          "같은 시각",
+          "문장 끝",
+          "말하는 중",
+          "알려 준 시각",
+          "실제 소리"
+        ],
+        "labelsEn": [
+          "Same moment",
+          "Sentence end",
+          "Still talking",
+          "Reported timing",
+          "Actual sound"
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "그래서 문장마다 녹음을 따로 받아서 이어 붙였어요.",
+      "en": "So I recorded each sentence separately and joined them.",
+      "keywords": [
+        "문장마다",
+        "이어 붙였어요"
+      ],
+      "keywordsEn": [
+        "each sentence",
+        "joined them"
+      ],
+      "koLines": [
+        "그래서 문장마다 녹음을",
+        "따로 받아서 이어 붙였어요."
+      ],
+      "enLines": [
+        "So I recorded each sentence",
+        "separately and joined them."
+      ],
+      "diagram": {
+        "kind": "beforeafter",
+        "labels": [
+          "녹음 하나",
+          "중간이 잘림",
+          "문장마다 녹음",
+          "끊김 없음"
+        ],
+        "labelsEn": [
+          "One recording",
+          "Cut mid-word",
+          "One per sentence",
+          "No gaps"
         ],
         "icons": [
           {
@@ -114,10 +289,21 @@
             ]
           },
           {
-            "name": "tabler:player-pause",
+            "name": "tabler:microphone",
             "paths": [
               {
-                "d": "M6 6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:check",
+            "paths": [
+              {
+                "d": "m5 12l5 5L20 7"
               }
             ]
           }
@@ -125,246 +311,226 @@
       }
     },
     {
-      "scene": "fail",
-      "ko": "새 목소리 모델인 v4로 바꾸자 녹음을 자를 시각이 어긋났어요.",
-      "en": "In v4, the newer voice model, the cut times were wrong.",
-      "keywords": [
-        "어긋났어요."
-      ],
-      "keywordsEn": [
-        "were wrong."
-      ],
-      "koLines": [
-        "새 목소리 모델인 v4로 바꾸자",
-        "녹음을 자를 시각이 어긋났어요."
-      ],
-      "enLines": [
-        "In v4, the newer voice model,",
-        "the cut times were wrong."
-      ],
-      "diagram": {
-        "kind": "numberline",
-        "labels": [
-          "한 문장의 소리",
-          "자른 자리",
-          "말 멎은 곳"
-        ],
-        "labelsEn": [
-          "One sentence of audio",
-          "Cut point",
-          "Where speech stops"
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "그래서 말하는 도중에 소리가 뚝 잘렸어요.",
-      "en": "So the voice got chopped off in the middle of a word.",
-      "keywords": [
-        "말하는 도중에"
-      ],
-      "keywordsEn": [
-        "chopped off"
-      ],
-      "koLines": [
-        "그래서 말하는 도중에",
-        "소리가 뚝 잘렸어요."
-      ],
-      "enLines": [
-        "So the voice got chopped off",
-        "in the middle of a word."
-      ],
-      "diagram": {
-        "kind": "numberline",
-        "labels": [
-          "한 문장의 소리",
-          "자른 자리",
-          "말 멎은 곳"
-        ],
-        "labelsEn": [
-          "One sentence of audio",
-          "Cut point",
-          "Where speech stops"
-        ]
-      }
-    },
-    {
       "scene": "build",
-      "ko": "지금은 녹음을 자르지 않아요.",
-      "en": "Now I don't cut the recording at all.",
+      "ko": "따로 녹음하니 한국어 억양이 문장마다 끝맺듯 들떴어요.",
+      "en": "Recorded alone, Korean lines ended on a rising tone.",
       "keywords": [
-        "자르지 않아요."
+        "들떴어요"
       ],
       "keywordsEn": [
-        "don't cut"
+        "a rising tone"
+      ],
+      "koLines": [
+        "따로 녹음하니 한국어 억양이",
+        "문장마다 끝맺듯 들떴어요."
       ],
       "enLines": [
-        "Now I don't cut",
-        "the recording at all."
+        "Recorded alone, Korean lines",
+        "ended on a rising tone."
       ],
-      "art": "a row of short pieces of audio tape placed end to end in a straight line",
+      "art": "a microphone recording one speech bubble while the next speech bubble waits right beside it",
       "icon": {
-        "name": "tabler:microphone",
+        "name": "tabler:language",
         "paths": [
           {
-            "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+            "d": "M9 6.371C9 10.789 6.761 13 4 13m0-6.629h7"
           },
           {
-            "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+            "d": "M5 9c0 2.144 2.252 3.908 6 4m1 7l4-9l4 9m-.9-2h-6.2M6.694 3l.793.582"
           }
         ]
       }
     },
     {
       "scene": "build",
-      "ko": "문장을 하나씩 따로 녹음해서 이어 붙여요.",
-      "en": "I record each sentence on its own and join them.",
+      "ko": "녹음할 때 다음 문장도 보내서 억양이 이어지게 맞췄어요.",
+      "en": "So each request also sends the next sentence for context.",
       "keywords": [
-        "하나씩 따로"
+        "다음 문장도"
       ],
       "keywordsEn": [
-        "on its own"
+        "the next sentence"
       ],
       "koLines": [
-        "문장을 하나씩 따로 녹음해서",
-        "이어 붙여요."
+        "녹음할 때 다음 문장도 보내서",
+        "억양이 이어지게 맞췄어요."
       ],
       "enLines": [
-        "I record each sentence",
-        "on its own and join them."
+        "So each request also sends",
+        "the next sentence for context."
       ],
-      "art": "a row of short pieces of audio tape placed end to end in a straight line",
+      "art": "a microphone recording one speech bubble while the next speech bubble waits right beside it",
       "icon": {
-        "name": "tabler:microphone",
+        "name": "tabler:language",
         "paths": [
           {
-            "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+            "d": "M9 6.371C9 10.789 6.761 13 4 13m0-6.629h7"
           },
           {
-            "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+            "d": "M5 9c0 2.144 2.252 3.908 6 4m1 7l4-9l4 9m-.9-2h-6.2M6.694 3l.793.582"
           }
         ]
       }
     },
     {
       "scene": "demo",
-      "ko": "새 영어 쇼츠를 들어 보면 말 중간에 끊기는 곳이 없어요.",
-      "en": "The new English shorts don't cut off mid-word anymore.",
+      "ko": "목소리는 큰 제목을 읽고 나서 1초 쉬고 다음 장면으로 가요.",
+      "en": "The voice reads the big title, pauses 1 second, and goes on.",
       "keywords": [
-        "끊기는 곳이 없어요."
+        "1초 쉬고"
       ],
       "keywordsEn": [
-        "don't cut off"
+        "pauses 1 second"
       ],
       "koLines": [
-        "새 영어 쇼츠를 들어 보면",
-        "말 중간에 끊기는 곳이 없어요."
+        "목소리는 큰 제목을 읽고 나서",
+        "1초 쉬고 다음 장면으로 가요."
       ],
       "enLines": [
-        "The new English shorts",
-        "don't cut off mid-word anymore."
+        "The voice reads the big title,",
+        "pauses 1 second, and goes on."
       ],
+      "stat": "1초",
+      "statEn": "1 second",
       "screen": "/shorts",
-      "find": "쇼츠 48",
-      "findEn": "Shorts 48",
-      "shot": "focus"
+      "shot": "whole"
     },
     {
       "scene": "next",
-      "ko": "오늘 밤에도 한국어와 영어 쇼츠가 새로 올라와요.",
-      "en": "Tonight, new shorts go up in both Korean and English.",
+      "ko": "쇼츠에는 문장마다 그림이 들어가는데요.",
+      "en": "Each sentence in a short comes with a drawing.",
       "keywords": [
-        "오늘 밤에도"
+        "그림이"
       ],
       "keywordsEn": [
-        "Tonight,"
+        "a drawing"
       ],
       "koLines": [
-        "오늘 밤에도 한국어와",
-        "영어 쇼츠가 새로 올라와요."
+        "쇼츠에는 문장마다",
+        "그림이 들어가는데요."
       ],
       "enLines": [
-        "Tonight, new shorts go up",
-        "in both Korean and English."
+        "Each sentence in a short",
+        "comes with a drawing."
       ],
+      "art": "a cube on a blank page whose top faces fade into the page so only its side faces show",
       "icon": {
-        "name": "tabler:headphones",
+        "name": "tabler:cube",
         "paths": [
           {
-            "d": "M4 15a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm11 0a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z"
-          },
-          {
-            "d": "M4 15v-3a8 8 0 0 1 16 0v3"
+            "d": "M21 16.008V7.99a1.98 1.98 0 0 0-1-1.717l-7-4.008a2.02 2.02 0 0 0-2 0L4 6.273c-.619.355-1 1.01-1 1.718v8.018c0 .709.381 1.363 1 1.717l7 4.008a2.02 2.02 0 0 0 2 0l7-4.008c.619-.355 1-1.01 1-1.718M12 22V12m0 0l8.73-5.04m-17.46 0L12 12"
           }
         ]
       }
     },
     {
       "scene": "next",
-      "ko": "두 언어 모두 처음부터 끝까지 들어 볼게요.",
-      "en": "I'll listen to both of them from start to finish.",
+      "ko": "밝은 테마에선 그림의 흰 면이 바탕과 거의 구분이 안 돼요.",
+      "en": "On the light theme, the white parts almost disappear.",
       "keywords": [
-        "처음부터 끝까지"
+        "흰 면이"
       ],
       "keywordsEn": [
-        "start to finish."
+        "white parts"
       ],
       "koLines": [
-        "두 언어 모두",
-        "처음부터 끝까지 들어 볼게요."
+        "밝은 테마에선 그림의 흰 면이",
+        "바탕과 거의 구분이 안 돼요."
       ],
       "enLines": [
-        "I'll listen to both of them",
-        "from start to finish."
+        "On the light theme, the white",
+        "parts almost disappear."
       ],
+      "art": "a cube on a blank page whose top faces fade into the page so only its side faces show",
       "icon": {
-        "name": "tabler:headphones",
+        "name": "tabler:cube",
         "paths": [
           {
-            "d": "M4 15a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm11 0a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z"
+            "d": "M21 16.008V7.99a1.98 1.98 0 0 0-1-1.717l-7-4.008a2.02 2.02 0 0 0-2 0L4 6.273c-.619.355-1 1.01-1 1.718v8.018c0 .709.381 1.363 1 1.717l7 4.008a2.02 2.02 0 0 0 2 0l7-4.008c.619-.355 1-1.01 1-1.718M12 22V12m0 0l8.73-5.04m-17.46 0L12 12"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "next",
+      "ko": "그래서 그림에 쓸 색 후보를 쇼츠 장면에 넣어 찍어 뒀어요.",
+      "en": "I've filmed real short scenes with a few color options.",
+      "keywords": [
+        "색 후보를"
+      ],
+      "keywordsEn": [
+        "color options"
+      ],
+      "koLines": [
+        "그래서 그림에 쓸 색 후보를",
+        "쇼츠 장면에 넣어 찍어 뒀어요."
+      ],
+      "enLines": [
+        "I've filmed real short scenes",
+        "with a few color options."
+      ],
+      "icon": {
+        "name": "tabler:palette",
+        "paths": [
+          {
+            "d": "M12 21a9 9 0 0 1 0-18c4.97 0 9 3.582 9 8c0 1.06-.474 2.078-1.318 2.828S17.693 15 16.5 15H14a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"
           },
           {
-            "d": "M4 15v-3a8 8 0 0 1 16 0v3"
+            "d": "M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4-3a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4 3a1 1 0 1 0 2 0a1 1 0 1 0-2 0"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "next",
+      "ko": "그 영상을 보고 색을 고를게요.",
+      "en": "I'll pick a color from those.",
+      "keywords": [
+        "고를게요"
+      ],
+      "keywordsEn": [
+        "pick a color"
+      ],
+      "icon": {
+        "name": "tabler:palette",
+        "paths": [
+          {
+            "d": "M12 21a9 9 0 0 1 0-18c4.97 0 9 3.582 9 8c0 1.06-.474 2.078-1.318 2.828S17.693 15 16.5 15H14a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"
+          },
+          {
+            "d": "M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4-3a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4 3a1 1 0 1 0 2 0a1 1 0 1 0-2 0"
           }
         ]
       }
     },
     {
       "scene": "end",
-      "ko": "ElevenLabs에서 녹음하면 크레딧이라는 사용료가 들어요.",
-      "en": "Each ElevenLabs recording costs credits, a usage fee.",
+      "ko": "지금 쇼츠 목소리는 낱말 중간에서 멎지 않아요.",
+      "en": "The shorts' voice no longer stops in the middle of a word.",
       "keywords": [
-        "사용료가"
+        "멎지 않아요"
       ],
       "keywordsEn": [
-        "usage fee."
+        "no longer stops"
       ],
       "koLines": [
-        "ElevenLabs에서 녹음하면",
-        "크레딧이라는 사용료가 들어요."
+        "지금 쇼츠 목소리는",
+        "낱말 중간에서 멎지 않아요."
       ],
       "enLines": [
-        "Each ElevenLabs recording",
-        "costs credits, a usage fee."
+        "The shorts' voice no longer",
+        "stops in the middle of a word."
       ]
     },
     {
       "scene": "end",
-      "ko": "끊긴 녹음을 다시 만들 일이 없어서 사용료가 나가지 않아요.",
-      "en": "There's no broken recording to redo, so no fee goes out.",
+      "ko": "문장 끝까지 이어서 읽어요.",
+      "en": "Each sentence plays to the end.",
       "keywords": [
-        "다시 만들 일이"
+        "문장 끝까지"
       ],
       "keywordsEn": [
-        "no fee"
-      ],
-      "koLines": [
-        "끊긴 녹음을 다시 만들 일이",
-        "없어서 사용료가 나가지 않아요."
-      ],
-      "enLines": [
-        "There's no broken recording",
-        "to redo, so no fee goes out."
+        "to the end"
       ]
     }
   ],
@@ -373,12 +539,12 @@
     "steps": []
   },
   "failCard": {
-    "title": "목소리가 문장 중간에 끊겼다",
-    "titleEn": "The voice cut out mid-sentence",
-    "before": "쉼을 넣으려고 자른 자리가 말하는 도중이었다",
-    "after": "문장을 하나씩 따로 녹음해 이어 붙인다",
-    "beforeEn": "Cuts made for pauses landed mid-word",
-    "afterEn": "Each sentence is recorded alone, then joined"
+    "title": "목소리가 낱말 중간에서 끊겼다",
+    "titleEn": "The voice cut out mid-word",
+    "before": "알려 준 시각에 맞춰 잘랐더니 말하는 중에 잘림",
+    "after": "문장마다 녹음을 따로 받아 이어 붙임",
+    "beforeEn": "Cutting at the reported timings sliced through words",
+    "afterEn": "Each sentence recorded separately, then joined"
   },
   "commits": [
     [
@@ -726,373 +892,28 @@
       "feat: 쇼츠 목소리를 Eleven v4 설정으로 다시 만든다"
     ]
   ],
-  "commitsEn": [
-    [
-      "9e7cb0f",
-      "chore: workflow that composites the drawn storyboard onto actual Shorts scenes"
-    ],
-    [
-      "62dc495",
-      "chore: English narration also passes the next sentence along so it reads continuously"
-    ],
-    [
-      "0890d88",
-      "feat: add a 1-second pause after the Shorts hook sentence"
-    ],
-    [
-      "2316db8",
-      "chore: add a mode that draws light-theme color candidates as mockups"
-    ],
-    [
-      "2d85b9b",
-      "chore: also specify English as the language for English narration requests"
-    ],
-    [
-      "18ca8f5",
-      "fix: Korean narration read sentence by sentence sounded bouncy"
-    ],
-    [
-      "8b84b79",
-      "docs: note that hook line breaking does not split a number from the word it modifies"
-    ],
-    [
-      "9a173a3",
-      "fix: multi-word emphasis in the Shorts hook was painted as separate boxes per word"
-    ],
-    [
-      "13cc35f",
-      "fix: Shorts hook broke lines right after numbers, as in \"두 / 번\" and \"둘 / 다\""
-    ],
-    [
-      "cd8c491",
-      "chore: revise three sentences of the new apart 12/10 Shorts script"
-    ],
-    [
-      "00922a2",
-      "docs: align the size and line rules for the Shorts opening hook with the docs"
-    ],
-    [
-      "52f0a5f",
-      "fix: font size and line breaks of the Shorts opening hook varied across episodes, now corrected"
-    ],
-    [
-      "e18e9ba",
-      "design: make diagram cells and labels settle into place after slightly overflowing"
-    ],
-    [
-      "5f68b57",
-      "feat: include revised examples from the dictionary in the instructions for text, script, and illustration descriptions"
-    ],
-    [
-      "c41d5c5",
-      "docs: create a dictionary of AI sentence patterns"
-    ],
-    [
-      "56a7d83",
-      "fix: when a Shorts image being redrawn is blurry, remove it from the list and Blob and draw it anew"
-    ],
-    [
-      "d71ad9f",
-      "feat: start the Shorts hook from a different position for each composition type"
-    ],
-    [
-      "22e02b3",
-      "feat: keep the diagram timeline in one place and calculate the time for reading the image there"
-    ],
-    [
-      "e16f540",
-      "fix: diagram labels that fit their cells still dropped a single word onto the next line"
-    ],
-    [
-      "7a4da85",
-      "fix: when splitting artifacts by URL, also upload files inside folders"
-    ],
-    [
-      "6d97e74",
-      "feat: record Shorts screen capture at 1080 width in landscape"
-    ],
-    [
-      "7c1c1b5",
-      "feat: add plain-meaning rules to illustration descriptions and block the belittle-then-reverse frame"
-    ],
-    [
-      "dda3220",
-      "docs: rewrite the 12 published illustration descriptions without metaphors or reversal patterns"
-    ],
-    [
-      "d55635e",
-      "docs: add idioms like 'remains,' 'spilled,' and 'metaphor' to the AI writing style rules"
-    ],
-    [
-      "80ac7b4",
-      "docs: add a sentence rule to the commit rules block so it does not reveal AI authorship"
-    ],
-    [
-      "c33b74f",
-      "feat: check at commit time whether the commit rules block and the plain-meaning skill change together"
-    ],
-    [
-      "860a2ec",
-      "fix: add a model to transcribe SVG when requesting an SVG mockup"
-    ],
-    [
-      "c6ba114",
-      "chore: pin the Remotion package version to 4.0.523 only"
-    ],
-    [
-      "909c567",
-      "feat: upgrade the Shorts image model to gpt-image 2.6 and add an SVG mockup mode"
-    ],
-    [
-      "bec6113",
-      "feat: generate Shorts voice separately per sentence and concatenate them"
-    ],
-    [
-      "86bd9fb",
-      "docs: add a sentence rule against describing costly actions as 'buying,' and fix it in the docs"
-    ],
-    [
-      "4e00fa2",
-      "docs: document how to block the same frame as recent episodes"
-    ],
-    [
-      "627f9f1",
-      "feat: pass the hook and closing sentences of recent episodes to the Shorts script to avoid the same ending"
-    ],
-    [
-      "99c9254",
-      "feat: pass the first and last sentences of recent posts when writing so it avoids the same frame"
-    ],
-    [
-      "34498a9",
-      "docs: add LinkedIn-style AI post patterns and 'as it turns out' to the sentence rules"
-    ],
-    [
-      "3583749",
-      "fix: stop re-buying voice when an unreliable cut detection flags it"
-    ],
-    [
-      "0e58259",
-      "fix: stop cutting mid-speech when inserting pauses between sentences, which made English audio stutter like lag"
-    ],
-    [
-      "5052917",
-      "docs: add rules to sentence guidelines against closing with 'now ~ do' and revealing answers in an explanatory way"
-    ],
-    [
-      "e931d26",
-      "chore: add a check to the audio-cut inspection that verifies caption timestamps match actual sound"
-    ],
-    [
-      "c45d7d2",
-      "chore: record the timestamp of abrupt cuts in the audio-cut inspection"
-    ],
-    [
-      "2e7f6a0",
-      "chore: Add a run that uploads result files to a URL that opens directly on phones"
-    ],
-    [
-      "c1e4efc",
-      "chore: Add a check run that measures at which stage shorts audio cuts out"
-    ],
-    [
-      "70eab71",
-      "docs: Add to the AI-writing traits list the habit of overusing phrases like \"~is leaking\" and \"~is left\""
-    ],
-    [
-      "c7d57ff",
-      "docs: Document keeping published shorts intact and checking subtitle width and English listening"
-    ],
-    [
-      "a0ee59b",
-      "fix: Prevent an abandoned shorts script draft from being picked up and reused weeks later"
-    ],
-    [
-      "d66708d",
-      "fix: Prevent the same image from appearing twice in one short"
-    ],
-    [
-      "c0e88fd",
-      "fix: Catch shorts subtitles that overflow to three lines at the script stage, and run a listening check on English narration too"
-    ],
-    [
-      "315b061",
-      "fix: Stop audio-cut re-recording from replacing saved audio with worse takes and charging credits on every regeneration"
-    ],
-    [
-      "92ce816",
-      "fix: Keep a published short from becoming a card without video if the shorts run dies midway"
-    ],
-    [
-      "65ab6ca",
-      "fix: Fix the final sentence repeating in shorts because sentence edits were applied twice"
-    ],
-    [
-      "2b9853e",
-      "chore: Add a run that records the same English sentence under each voice setting to compare pauses between words"
-    ],
-    [
-      "597f9f3",
-      "fix: Fix the final sentence repeating on regeneration because sentence edits were layered twice"
-    ],
-    [
-      "262a58e",
-      "fix: Prevent a residual faint shadow and blur from remaining behind shorts images"
-    ],
-    [
-      "94a46ee",
-      "fix: Fix the same image being inserted twice when two consecutive sentences pick the same image"
-    ],
-    [
-      "d94ed5d",
-      "fix: Re-record shorts narration where the audio sounded choppy between words"
-    ],
-    [
-      "b3e95da",
-      "design: On the run log board, keep the height to content only for nights with few lines"
-    ],
-    [
-      "b40331c",
-      "chore: Shorten the subtitle on 12/10 shorts that overflowed to three lines so it fits two"
-    ],
-    [
-      "06052b9",
-      "fix: Filter out the thick blurred halo around shorts images"
-    ],
-    [
-      "5245e54",
-      "design: Prevent run log lines from wrapping into fragments on narrow screens"
-    ],
-    [
-      "aec4eb0",
-      "design: Remove the run log title row and collapse it on mobile"
-    ],
-    [
-      "fd5e436",
-      "design: Make past run logs look like a code editor"
-    ],
-    [
-      "07168fa",
-      "design: Make secondary caption text one step lighter"
-    ],
-    [
-      "81f2c0b",
-      "chore: Vary the endings of the three 12/10 shorts scripts"
-    ],
-    [
-      "9ba6ead",
-      "feat: Remove the 45-second upper limit on shorts video length"
-    ],
-    [
-      "b85f247",
-      "fix: Fix background music stopping and restarting from the beginning when the video is longer than the track"
-    ],
-    [
-      "395b383",
-      "feat: Vary script endings in shorts so they sound spoken"
-    ],
-    [
-      "4446665",
-      "design: Keep the monospace font for English letters and numbers only in the home stats line and the contribution graph ticks"
-    ],
-    [
-      "5b88968",
-      "chore: Split long sentences and unpack jargon in the 12/10 apart and portfolio shorts scripts"
-    ],
-    [
-      "2b9ae7b",
-      "feat: Allow hand-editing only a few sentences of a shorts script to shape the voice"
-    ],
-    [
-      "bd125c0",
-      "design: Switch only the English letters and numbers in site text to monospace"
-    ],
-    [
-      "1b83b23",
-      "fix: Fix shorts scripts cutting words to fit the length, which made the meaning unclear"
-    ],
-    [
-      "8409df6",
-      "fix: Restore three 12/10 shorts that were published without video back to their existing videos"
-    ],
-    [
-      "a6e8a8b",
-      "feat: Write hand-edited shorts scripts before the Blob draft"
-    ],
-    [
-      "b0edcb0",
-      "fix: Fix the script-only run turning site shorts into cards without video"
-    ],
-    [
-      "ee72536",
-      "design: Switch numbers and names in the home stats line to monospace (#10)"
-    ],
-    [
-      "722b891",
-      "chore: The script-only rewrite run does not install video tools"
-    ],
-    [
-      "ff781bf",
-      "fix: Fix the English home title wrapping only its last word to the next line even on wide screens (#8)"
-    ],
-    [
-      "8d62558",
-      "design: Reduce corner rounding and remove decorative copy (#6)"
-    ],
-    [
-      "4e22e9b",
-      "fix: Fix the shorts first-screen headline showing as two short lines with small text"
-    ],
-    [
-      "3186862",
-      "feat: Add to the expression check the \"counting\" phrasing for counts and the \"was outside the limit\" pattern"
-    ],
-    [
-      "bc503ca",
-      "feat: Allow redoing a Shorts script to write only the script first and pause before voice generation"
-    ],
-    [
-      "bf8a13d",
-      "fix: Prevent Shorts scripts that show the same screen twice by correcting them before voice generation"
-    ],
-    [
-      "c242a5e",
-      "design: Match the home past-run panel height to the project column (#3)"
-    ],
-    [
-      "4768542",
-      "feat: Consolidate rules that prevent meaning-lost abbreviations and AI-sounding phrasing into one skill"
-    ],
-    [
-      "9d6a91b",
-      "fix: Stop Shorts scripts from stating the hook backwards and inserting definition sentences"
-    ],
-    [
-      "c8c7a18",
-      "feat: Regenerate Shorts voice using Eleven v4 settings"
-    ]
-  ],
   "commitCount": 86,
   "handle": "vibelog.space",
   "captions": {
-    "ko": "영어 쇼츠 목소리가 문장 중간에 끊기던 문제를 고쳤어요. 녹음을 자르지 않고 문장을 하나씩 따로 녹음해 이어 붙입니다.",
-    "en": "The English shorts narration kept cutting out mid-sentence. Now each sentence is recorded on its own and joined, so nothing gets cut while talking."
+    "ko": "어제 나간 영어 쇼츠에서 목소리가 낱말 중간에 끊겼어요. 녹음 하나를 자르던 방식을 버리고 문장마다 따로 받아 이어 붙였습니다.",
+    "en": "Yesterday's English shorts cut out mid-word. I stopped slicing one recording and now generate each sentence separately, then join them."
   },
   "hashtags": [
     "#vibelog",
     "#데브로그",
+    "#쇼츠",
     "#ElevenLabs",
-    "#AI음성",
+    "#TTS",
     "#devlog",
-    "#buildinpublic",
-    "#shorts"
+    "#삽질기록",
+    "#buildinpublic"
   ],
   "media": {
-    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxinnbos.poster.jpg?v=mxinp25c",
-    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxinnbos.ko.mp4?v=mxinp4nf",
-    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxinnbos.ko.sm.mp4?v=mxinpazg",
-    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxinnbos.en.poster.jpg?v=mxinqxn5",
-    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxinnbos.en.mp4?v=mxinqzlt",
-    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxinnbos.en.sm.mp4?v=mxinr624"
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxiochyh.poster.jpg?v=mxiof707",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxiochyh.ko.mp4?v=mxiof9bo",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxiochyh.ko.sm.mp4?v=mxiofifu",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxiochyh.en.poster.jpg?v=mxiohwxz",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxiochyh.en.mp4?v=mxiohz3r",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxiochyh.en.sm.mp4?v=mxioi891"
   }
 }
