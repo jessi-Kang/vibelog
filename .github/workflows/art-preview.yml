@@ -1,0 +1,69 @@
+name: art-preview
+
+# 그림 시안(art-try 아티팩트)을 발행된 쇼츠 한 편의 그림 장면에 끼워 한 장씩 찍고,
+# 폰에서 열리는 주소로 올린다 (scripts/art-preview.ts → scripts/share-files.ts).
+# 그림을 새로 그리지 않는다 — 비용이 들지 않는다. 손으로만 돌린다. 아무것도 커밋하지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "시안 아티팩트가 있는 art-try 실행 번호"
+        required: true
+      name:
+        description: "아티팩트 이름"
+        required: true
+        default: art-paper-tones
+      short:
+        description: "그림을 끼울 쇼츠 (repo/date)"
+        required: true
+        default: apart/2026-12-10
+      tones:
+        description: "시안 이름 앞부분, 띄어쓰기로 여럿 (예: paper-now paper-whitedeep)"
+        required: true
+        default: paper-now paper-whitedeep
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install ffmpeg, CJK fonts
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/google-chrome* /etc/apt/sources.list.d/microsoft-edge*
+          sudo apt-get update || (sleep 15 && sudo apt-get update) || true
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+
+      - name: Install video (Remotion) deps
+        working-directory: video
+        run: npm ci
+
+      - name: Download artifact
+        run: gh run download "$RUN_ID" -n "$NAME" -D drafts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+          NAME: ${{ inputs.name }}
+
+      - name: Render stills
+        run: npx tsx scripts/art-preview.ts drafts "$SHORT" preview $TONES
+        env:
+          SHORT: ${{ inputs.short }}
+          TONES: ${{ inputs.tones }}
+
+      - name: Upload to Blob
+        run: npx tsx scripts/share-files.ts preview "share/preview-$GITHUB_RUN_ID"
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
