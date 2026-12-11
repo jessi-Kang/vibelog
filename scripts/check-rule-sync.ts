@@ -4,14 +4,26 @@
  * 지문(해시)을 docs/02에 적어 두고, 스킬이 바뀌었는데 지문이 그대로면 커밋을 막는다.
  * 블록을 확인해 고친 뒤 `npx tsx scripts/check-rule-sync.ts --update`로 지문을 새로 적는다.
  * /about/rules 페이지는 빌드할 때 docs/02를 읽으므로 블록만 맞으면 페이지도 같다.
+ *
+ * AI 문장 패턴 사전(patterns.md)의 `검사:` 줄이 korean-style.ts에 실제로 있는 검사를 가리키는지도 본다 —
+ * 사전에는 검사가 있다고 적혀 있는데 검사가 없으면 그 틀은 아무도 막지 않는다.
  */
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { plainWriteRules } from "./plain-meaning";
+import { STYLE_RULES } from "./korean-style";
+import { plainExamples, plainPatterns, plainWriteRules } from "./plain-meaning";
 
 const DOC = path.join(process.cwd(), "docs", "02-pipeline-and-setup.md");
 const MARK = /<!-- plain-meaning-sync: ([0-9a-f]{12}) -->/;
+
+const ids = new Set(STYLE_RULES.map((r) => r.id));
+const missing = plainPatterns().flatMap((p) => p.checks.filter((c) => !ids.has(c)).map((c) => `${p.name} → ${c}`));
+if (missing.length) {
+  console.error(`AI 문장 패턴 사전의 검사 id가 korean-style.ts에 없습니다:\n${missing.join("\n")}`);
+  process.exit(1);
+}
+plainExamples(); // 고쳐 쓴 예가 하나도 안 읽히면 여기서 멈춘다
 
 const hash = crypto.createHash("sha256").update(plainWriteRules()).digest("hex").slice(0, 12);
 const doc = fs.readFileSync(DOC, "utf8");
