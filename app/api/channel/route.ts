@@ -33,7 +33,7 @@ export async function POST(req: Request) {
     return json({ error: "unauthorized" }, 401);
   }
   if (!hasBlob()) {
-    console.warn("[channel] BLOB_READ_WRITE_TOKEN 없음 — Vercel 프로젝트에 Blob 저장소를 연결해야 합니다");
+    console.warn("[channel] Blob 저장소 정보(BLOB_STORE_ID 또는 BLOB_READ_WRITE_TOKEN) 없음 — Vercel 프로젝트에 Blob 저장소를 연결해야 합니다");
     return json({ error: "저장소가 연결되어 있지 않습니다" }, 503);
   }
 
