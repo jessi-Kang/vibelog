@@ -679,7 +679,10 @@ export function holdGaps(lines: Pick<ShortsLine, "diagram" | "motif" | "scene">[
     const pause = Math.max(0, MIN_PAUSE - (next.start - s.end));
     // 그림을 읽을 틈 — 그림이 다 그려지고 읽히기 전에 문장이 끝나면
     // 다음 문장이 같은 그림을 이어 말하면 그림이 화면에 남으므로 기다리지 않는다
-    const sameNext = sameDiagram(lines[s.index]?.diagram, lines[next.index]?.diagram);
+    const a = lines[s.index];
+    const b = lines[next.index];
+    const sameNext =
+      sameDiagram(a?.diagram, b?.diagram) || (!a?.diagram && !b?.diagram && !!a?.motif && a.motif === b?.motif);
     const drawn = sameNext ? 0 : sceneDrawnSec(lines[s.index] ?? {});
     const read = drawn ? Math.max(0, drawn + READ_SEC + FADE_SEC - (next.start - s.start)) : 0;
     return Math.min(GAP_MAX, Math.max(pause, read));

@@ -274,9 +274,16 @@ export function buildSegments(
       // (10/11 vibelog 편)
       const prev = raw[raw.length - 1];
       const useMotif = !!line.motif && (!line.icon || (prev?.kind === "plain" && !!prev.icon));
+      // 바로 앞 장면이 같은 모티프이거나, 앞도 이 문장도 아이콘이면 새 장면을 만들지 않고 앞 장면을 잇는다
+      // — 가운데 판 위 아이콘·모티프가 다시 들어오며 같은 그림이 두 번 나온 것처럼 보였다
+      // (apart 12/10 fanin 두 번, vibelog·portfolio 12/11 아이콘 두 번 연속)
+      const continuesPrev =
+        prev?.kind === "plain" && (useMotif ? prev.motif === line.motif : !!prev.icon);
       // git 아이콘(git-commit 등)은 세로선과 동그라미뿐이라 판 위에 혼자 크게 뜨면 오류 표시처럼
       // 보였다 (10/17). 그 장면만 미리 만든 메모 그림으로 바꾼다 — 다이어그램 칸 안의 작은 아이콘은 그대로
-      if (!useMotif && commitArt && line.icon?.name.startsWith("tabler:git-")) {
+      if (continuesPrev) {
+        // 앞 블록이 이 문장 끝까지 이어진다
+      } else if (!useMotif && commitArt && line.icon?.name.startsWith("tabler:git-")) {
         raw.push({ kind: "art", from: raw.length === 0 ? 0 : from, art: commitArt });
       } else {
         raw.push({
