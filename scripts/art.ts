@@ -365,13 +365,27 @@ export async function generateArt(repo: string, date: string): Promise<void> {
   const style: ArtStyle = process.env.ART_STYLE === "papercut" ? "papercut" : "flat";
   const index = await loadArtIndex();
   let added = false;
+  // 이번 실행이 더하고 지운 것만 따로 적어 두었다가, 저장할 때 목록을 새로 받아 거기에 얹는다
+  const putHere: ArtEntry[] = [];
+  const goneHere = new Set<string>();
   // 이 편에서 이미 쓴 그림 — 한 편 안에서는 같은 그림을 두 번 쓰지 않는다 (12/10). 비슷하면 다시 쓰는
   // 목록에는 방금 이 편에서 그린 그림도 들어가서, 묘사가 비슷한 다음 문장이 그 그림을 그대로 받아
   // 같은 그림이 한 편에 두 번 나왔다
   const usedHere = new Set<string>();
+  // 바로 앞 문장과 묘사가 같은 그림 — 렌더는 앞 장면을 이어 두고 이 문장의 그림을 쓰지 않는다(ShipIt
+  // buildSegments). 그런데도 새로 그리면 돈만 들고, 같은 묘사라 id가 같아 앞 그림을 덮어써서 다시 만들
+  // 때마다 또 그렸다 (12/11 — 다섯 편을 다시 렌더하자 6장을 새로 그렸다). 앞 문장의 파일을 그대로 쓴다
+  let prevDone: { lineIndex: number; art: string; file: string } | null = null;
   for (const { l, index: lineIndex } of targets) {
     const name = `line-${lineIndex}`;
     const art = l.art as string;
+    if (prevDone && prevDone.lineIndex === lineIndex - 1 && prevDone.art === art) {
+      const ext = path.extname(prevDone.file);
+      fs.copyFileSync(path.join(dir, prevDone.file), path.join(dir, `${name}${ext}`));
+      console.log(`[art] ${name}${ext} 앞 문장과 같은 그림이라 이어 씀`);
+      prevDone = { lineIndex, art, file: `${name}${ext}` };
+      continue;
+    }
     // 비슷한 그림을 이미 만들었으면 그것을 다시 쓴다 — 같은 테마·그림체에서 묘사의 낱말이 많이 겹치면
     const hit = findSimilarArt(index.filter((e) => !usedHere.has(e.id)), theme, style, art);
     if (hit) {
@@ -383,11 +397,13 @@ export async function generateArt(repo: string, date: string): Promise<void> {
         console.warn(`[art] ${name} 다시 쓰려던 그림이 흐릿해 지우고 새로 그립니다 —${hazeNote(data, hit.entry.ext)}`);
         const at = index.findIndex((e) => e.id === hit.entry.id);
         if (at >= 0) index.splice(at, 1);
+        goneHere.add(hit.entry.id);
         await blobDel(`${ART_DIR}/${hit.entry.id}.${hit.entry.ext}`);
         added = true;
       } else if (data) {
         fs.writeFileSync(path.join(dir, `${name}.${hit.entry.ext}`), data);
         usedHere.add(hit.entry.id);
+        prevDone = { lineIndex, art, file: `${name}.${hit.entry.ext}` };
         console.log(`[art] ${name}.${hit.entry.ext} 비슷한 그림을 다시 씀 (낱말 겹침 ${hit.score.toFixed(2)}${hazeNote(data, hit.entry.ext)})`);
         continue;
       }
@@ -401,6 +417,7 @@ export async function generateArt(repo: string, date: string): Promise<void> {
         if (hazyBackground(r.data, r.ext)) throw new Error("두 번 그려도 배경이 덜 지워졌습니다");
       }
       fs.writeFileSync(path.join(dir, `${name}.${r.ext}`), r.data);
+      prevDone = { lineIndex, art, file: `${name}.${r.ext}` };
       console.log(`[art] ${name}.${r.ext} 생성 (${r.provider} ${r.model}${hazeNote(r.data, r.ext)})`);
       const id = createHash("sha256").update(`${theme}|${style}|${art}`).digest("hex").slice(0, 16);
       usedHere.add(id);
@@ -408,14 +425,24 @@ export async function generateArt(repo: string, date: string): Promise<void> {
       // 같은 묘사로 다시 그린 그림은 같은 id라 Blob 파일을 덮어쓴다 — 목록에도 한 줄만 남긴다
       const at = index.findIndex((e) => e.id === id);
       if (at >= 0) index.splice(at, 1);
-      index.push({ id, ext: r.ext, theme, style, art, palette: paletteOf(theme) });
+      const entry: ArtEntry = { id, ext: r.ext, theme, style, art, palette: paletteOf(theme) };
+      index.push(entry);
+      putHere.push(entry);
+      goneHere.delete(id);
       added = true;
     } catch (err) {
       // 그 문장은 함께 고른 아이콘·모티프로 간다
       console.warn(`[art] ${name} 생성 실패 — 그 문장은 아이콘·모티프로:`, err instanceof Error ? err.message : err);
     }
   }
-  if (added) await blobPut(ART_INDEX, JSON.stringify(index));
+  if (added) {
+    // 처음 받은 목록을 그대로 덮어쓰면, 그사이 다른 실행(밤 발행과 다시 만들기는 따로 돈다)이 올린
+    // 그림이 목록에서 빠져 다음 실행이 같은 그림을 또 그린다 — 목록을 새로 받아 이번에 바뀐 줄만 얹는다
+    const fresh = (await loadArtIndex()).filter(
+      (e) => !goneHere.has(e.id) && !putHere.some((p) => p.id === e.id),
+    );
+    await blobPut(ART_INDEX, JSON.stringify([...fresh, ...putHere]));
+  }
 }
 
 /**
