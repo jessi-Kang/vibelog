@@ -22,8 +22,13 @@ const IMAGE_TYPES: Record<string, string> = {
   "image/heic": "heic",
 };
 
+/**
+ * Blob에 쓸 수 있나. Vercel 함수에는 BLOB_READ_WRITE_TOKEN이 없다 — 저장소를 연결하면 이제
+ * 토큰 대신 BLOB_STORE_ID만 넣고, @vercel/blob이 요청마다 오는 OIDC 토큰으로 인증한다.
+ * Actions(밤 실행)는 지금처럼 토큰을 쓴다
+ */
 export function hasBlob(): boolean {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN || (process.env.BLOB_STORE_ID && process.env.VERCEL));
 }
 
 /**
