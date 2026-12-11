@@ -570,7 +570,7 @@ export const ShipIt: React.FC<ShipItProps> = ({
                 motion={hookMotion}
               />
             )}
-            {/* 그림 장면(다이어그램·아이콘·모티프·생성 그림)은 화면 가운데(1020)보다 위에 둔다 —
+            {/* 그림 장면(다이어그램·아이콘·모티프)은 화면 가운데(1020)보다 위에 둔다 —
                 자막이 세 줄까지 올라오면 그림 아래 라벨에 붙어 보였고, 위쪽 머리글 아래는 비어
                 그림이 아래로 쏠려 보였다 (12/11). 장면마다 박아 둔 좌표는 두고 통째로 올린다 */}
             <AbsoluteFill style={{ transform: `translateY(${-STAGE_LIFT}px)` }}>
@@ -588,8 +588,10 @@ export const ShipIt: React.FC<ShipItProps> = ({
             {seg.kind === "plain" && !seg.icon && seg.motif && (
               <MotifScene name={seg.motif} th={th} fromSec={seg.from} />
             )}
+            </AbsoluteFill>
             {seg.kind === "art" && seg.art && (
-              // 정지 그림이 2초를 못 버틴다 — 장면 내내 아주 천천히 다가온다 (remocn drift)
+              // 생성 그림은 올리지 않는다 — ArtCard가 이미 가운데보다 97px 위(923)에 두어서, 함께 올리면
+              // 머리글 쪽으로 치우쳐 보였다 (12/11). 정지 그림이 2초를 못 버틴다 — 장면 내내 아주 천천히 다가온다 (remocn drift)
               <AbsoluteFill
                 style={{
                   transform: `scale(${interpolate(t, [seg.from, seg.to], [1, 1.05], {
@@ -601,7 +603,6 @@ export const ShipIt: React.FC<ShipItProps> = ({
                 <ArtCard file={seg.art} th={th} />
               </AbsoluteFill>
             )}
-            </AbsoluteFill>
             {seg.kind === "phone" && (
               <PhoneFrame
                 videoFile={videoFile}
