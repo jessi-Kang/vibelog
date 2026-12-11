@@ -2,15 +2,15 @@
   "screens": [
     {
       "path": "/",
-      "find": "bug report",
-      "focusY": 0.958,
-      "start": 1.58,
-      "end": 29.65
+      "find": "Bug report",
+      "focusY": 0.959,
+      "start": 1.03,
+      "end": 26.59
     },
     {
       "path": "/me",
-      "start": 30.48,
-      "end": 59.54
+      "start": 27.33,
+      "end": 53.4
     }
   ]
 }
