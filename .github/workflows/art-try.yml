@@ -5,14 +5,15 @@ name: art-try
 #   samples: 둥근 평면(한 색) 시안 — 테마 5 × 장면 2 = 10장, 투명 배경(OpenAI) (scripts/art-samples.ts)
 #   commit:  커밋 장면 고정 그림(연필이 놓인 메모) — 테마 5개 = 5장 (ART_SET=commit). 고른 그림은 video/assets/commit/
 #   svg:     같은 묘사를 PNG와 SVG(gpt-image 2.6)로 나란히 — 테마 2 × 장면 2 × 형식 2 = 8장 (ART_SET=svg)
+#   paper-tones: 밝은 테마 그림 색 후보 4개 × 장면 2 = 8장 (ART_SET=paper-tones)
 #   intro:   소개 글 머리 그림 시안 — 소개 글마다 가로 그림 한 장 (scripts/intro-art-samples.ts)
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "try = 한 장씩 확인 / samples = 테마별 시안 10장 / commit = 커밋 그림 5장 / svg = PNG·SVG 비교 8장 / intro = 소개 글 머리 그림"
+        description: "try = 한 장씩 확인 / samples = 테마별 시안 10장 / commit = 커밋 그림 5장 / svg = PNG·SVG 비교 8장 / paper-tones = 밝은 테마 색 후보 8장 / intro = 소개 글 머리 그림"
         type: choice
-        options: [samples, commit, svg, intro, try]
+        options: [samples, commit, svg, paper-tones, intro, try]
         default: samples
       prompt:
         description: "try일 때 그릴 것 (영어 한 문장)"
@@ -57,11 +58,11 @@ jobs:
 
       - name: Samples
         id: samples
-        if: inputs.mode == 'samples' || inputs.mode == 'commit' || inputs.mode == 'svg'
+        if: inputs.mode == 'samples' || inputs.mode == 'commit' || inputs.mode == 'svg' || inputs.mode == 'paper-tones'
         continue-on-error: true
         run: npx tsx scripts/art-samples.ts
         env:
-          ART_SET: ${{ inputs.mode == 'commit' && 'commit' || inputs.mode == 'svg' && 'svg' || '' }}
+          ART_SET: ${{ inputs.mode == 'commit' && 'commit' || inputs.mode == 'svg' && 'svg' || inputs.mode == 'paper-tones' && 'paper-tones' || '' }}
           ART_ONLY_SVG: ${{ inputs.prompt == 'svg-only' && '1' || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
