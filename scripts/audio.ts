@@ -286,6 +286,8 @@ async function tts(
   model: Model,
   /** 바로 앞 문장들의 요청 ID(가까운 것이 끝, 최대 3개) — 문장마다 따로 만들 때 억양을 잇는다 */
   previousRequestIds: string[] = [],
+  /** 문장마다 따로 읽힐 때 더하는 것 — 언어 지정과 바로 다음 문장(억양을 문장마다 끝맺지 않게) */
+  context: { languageCode?: string; nextText?: string } = {},
 ): Promise<{ audio: Buffer; alignment: Alignment; requestId: string | null }> {
   const voiceId = process.env.ELEVENLABS_VOICE_ID;
   if (!voiceId) throw new Error("ELEVENLABS_VOICE_ID가 없습니다");
@@ -299,6 +301,8 @@ async function tts(
         model_id: model.id,
         voice_settings: model.settings,
         ...(previousRequestIds.length ? { previous_request_ids: previousRequestIds.slice(-3) } : {}),
+        ...(context.languageCode ? { language_code: context.languageCode } : {}),
+        ...(context.nextText ? { next_text: context.nextText } : {}),
       }),
     },
   );
@@ -609,6 +613,17 @@ export function choppySentences(timing: ShortsTiming): { index: number; share: n
  * 바로 앞 문장들의 요청 ID를 넘긴다(ElevenLabs request stitching, 최대 3개·두 시간 안).
  * 읽는 글자 수는 한 번에 읽힐 때와 같아 크레딧도 같다.
  */
+/**
+ * 문장마다 따로 읽힐 때 넘기는 맥락 — 한국어 v4만 (12/11).
+ * 문장 하나씩 읽히자 문장마다 첫머리에 힘이 들어가고 끝을 이야기가 끝나는 억양으로 맺어 한국어가 들떠 들렸다.
+ * 바로 다음 문장(next_text)을 넘기면 이어지는 말로 읽고, language_code는 한국어 억양으로 고정한다.
+ * v2는 language_code를 받지 않고, 영어는 이 변경 전 녹음으로 들어 본 문제가 없어 그대로 둔다.
+ */
+function sentenceContext(lang: "ko" | "en", model: Model, nextText?: string): { languageCode?: string; nextText?: string } {
+  if (lang !== "ko" || model.id !== MODEL_V4) return {};
+  return { languageCode: "ko", ...(nextText ? { nextText } : {}) };
+}
+
 export type Clip = { audio: Buffer; alignment: Alignment; requestId: string | null; cached: boolean };
 
 async function sentenceClip(
@@ -617,9 +632,21 @@ async function sentenceClip(
   spoken: string,
   model: Model,
   previousRequestIds: string[],
+  nextText?: string,
 ): Promise<Clip> {
+  const context = sentenceContext(lang, model, nextText);
   const key = createHash("sha256")
-    .update(JSON.stringify({ unit: "sentence", spoken, voice: process.env.ELEVENLABS_VOICE_ID, model: model.id, settings: model.settings }))
+    .update(
+      JSON.stringify({
+        unit: "sentence",
+        spoken,
+        voice: process.env.ELEVENLABS_VOICE_ID,
+        model: model.id,
+        settings: model.settings,
+        // 맥락을 넣기 전 녹음과 열쇠가 같으면 예전 녹음을 받아 쓰므로, 맥락이 있을 때만 열쇠에 넣는다
+        ...(context.languageCode || context.nextText ? { context } : {}),
+      }),
+    )
     .digest("hex")
     .slice(0, 16);
   const base = `shorts/${script.repo}/${script.date}.${lang}.sentence.${key}`;
@@ -631,7 +658,7 @@ async function sentenceClip(
       // 깨졌으면 새로 녹음한다
     }
   }
-  const fresh = await tts(spoken, model, previousRequestIds);
+  const fresh = await tts(spoken, model, previousRequestIds, context);
   await Promise.all([blobPut(`${base}.mp3`, fresh.audio), blobPut(`${base}.json`, JSON.stringify(fresh.alignment))]);
   return { ...fresh, cached: false };
 }
@@ -644,8 +671,8 @@ async function sentenceClips(script: ShortsScript, lang: "ko" | "en", spoken: st
     try {
       const clips: Clip[] = [];
       const ids: string[] = [];
-      for (const text of spoken) {
-        const clip = await sentenceClip(script, lang, text, model, ids.slice(-3));
+      for (const [k, text] of spoken.entries()) {
+        const clip = await sentenceClip(script, lang, text, model, ids.slice(-3), spoken[k + 1]);
         if (clip.requestId) ids.push(clip.requestId);
         clips.push(clip);
       }
