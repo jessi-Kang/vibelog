@@ -61,6 +61,7 @@ scripts/usage.ts            모든 Opus 호출의 토큰 합 — 홈 "지난 실
 scripts/blob-cache.ts       쇼츠 대본 초안·내레이션 음성·화면 녹화를 Blob에 저장해 다시 쓴다 — 다시 만들기가 앞 단계에 비용을 또 들이지 않게
 scripts/audio.ts            내레이션(eleven_v4, 실패하면 eleven_multilingual_v2)을 문장마다 따로 읽혀 쉼과 함께 이어 붙인다 + 타이밍 (sentenceClips·joinClips·holdGaps)
 scripts/art.ts              쇼츠 그림 — 둥근 평면·강조색 한 군데·투명 배경(OpenAI). 비슷한 그림은 Blob에서 다시 쓰고, 흐릿하면 지우고 새로 그린다 (art-try.yml로 시안)
+scripts/art-preview.ts      그림 시안을 발행된 쇼츠의 그림 장면에 끼워 한 장씩 찍는다 — 투명 PNG를 영상 바탕 위에서 고르려고 (art-preview.yml, 새로 그리지 않아 비용 없음)
 video/assets/commit/        커밋 장면 그림(연필이 놓인 메모) 테마별 한 장 — git 아이콘 하나만 뜨던 장면을 대신한다 (art-try의 commit 모드로 다시 그린다)
 scripts/small-video.ts      데스크톱 팝업용 540×960 사본 (Run workflow의 `small` 입력은 scripts/small-backfill.ts)
 video/src/Enter.tsx         장면이 들어오는 효과 — 장면마다 다르게, 흐림 없음, 훅·마무리 카드는 제자리에서 나타나기만
