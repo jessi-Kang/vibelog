@@ -377,7 +377,14 @@ export async function generateArt(repo: string, date: string): Promise<void> {
     if (hit) {
       const data = await blobGet(`${ART_DIR}/${hit.entry.id}.${hit.entry.ext}`);
       if (data && hazyBackground(data, hit.entry.ext)) {
-        console.warn(`[art] ${name} 다시 쓰려던 그림의 배경이 덜 지워져 있어 새로 그립니다 —${hazeNote(data, hit.entry.ext)}`);
+        // 흐림·번짐으로 뭉그러진 그림은 다시 쓰지 않을 뿐 아니라 목록과 Blob에서 지운다 (12/11) —
+        // 목록에 남겨 두면 다음 편도 같은 그림을 골랐다가 또 버리고, 검사 기준이 느슨하던 때
+        // 만든 그림이 계속 후보로 남는다
+        console.warn(`[art] ${name} 다시 쓰려던 그림이 흐릿해 지우고 새로 그립니다 —${hazeNote(data, hit.entry.ext)}`);
+        const at = index.findIndex((e) => e.id === hit.entry.id);
+        if (at >= 0) index.splice(at, 1);
+        await blobDel(`${ART_DIR}/${hit.entry.id}.${hit.entry.ext}`);
+        added = true;
       } else if (data) {
         fs.writeFileSync(path.join(dir, `${name}.${hit.entry.ext}`), data);
         usedHere.add(hit.entry.id);
