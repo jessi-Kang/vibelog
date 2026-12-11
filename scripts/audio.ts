@@ -750,6 +750,16 @@ export function joinClips(
   }
 }
 
+/**
+ * 문장을 따로 읽힐 때 끝에 마침표가 없으면 붙인다 (자막·글은 그대로). 대본이 "~거든요", "~했고요"처럼
+ * 마침표 없이 끝난 문장을 내면, 목소리가 문장이 끝나지 않은 것으로 듣고 끝 음절을 길게 끌었다
+ * (portfolio-tmp 12/10 한국어판 — 11문장 중 9문장이 마침표 없이 끝났다).
+ */
+export function endStop(text: string): string {
+  const t = text.trimEnd();
+  return /[.?!…。]["'”’)\]]*$/.test(t) ? t : `${t}.`;
+}
+
 async function generateNarration(
   script: ShortsScript,
   lang: "ko" | "en",
@@ -767,7 +777,7 @@ async function generateNarration(
   if (whole) {
     timing = wholeTakeTiming(script, lang, sentences, lineIndexes, whole, mp3);
   } else {
-    const clips = await sentenceClips(script, lang, spokenEach);
+    const clips = await sentenceClips(script, lang, spokenEach.map(endStop));
     timing = joinClips(script, lang, sentences, clips, mp3);
   }
   fs.writeFileSync(
