@@ -171,7 +171,7 @@ About Website는 주소 지정용일 뿐 상태와 무관 (주소만 채워도 l
 
 이 블록은 사이트의 `/about/rules` 페이지에도 그대로 나간다 (빌드할 때 이 문서에서 읽는다). 여기를 고치면 공개 페이지도 같이 바뀐다. "문장" 부분은 `.claude/skills/plain-meaning` 스킬의 쓰기 규칙을 커밋 메시지에 맞게 줄인 것이다 — 스킬 규칙을 고치면 여기도 같이 고친다 (`scripts/check-rule-sync.ts`가 커밋할 때 아래 지문으로 확인한다).
 
-<!-- plain-meaning-sync: 4d0de160c9b6 -->
+<!-- plain-meaning-sync: f36c5bcbdd4f -->
 
 ```markdown
 ## 커밋 규칙
