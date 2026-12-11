@@ -1,0 +1,84 @@
+{
+  "lines": {
+    "0": [
+      {
+        "ko": "휴대폰에서 물건을 손으로 돌려 볼 수 있어요.",
+        "en": "You can turn objects by hand on your phone.",
+        "keywords": [
+          "돌려 볼 수"
+        ],
+        "keywordsEn": [
+          "turn objects"
+        ],
+        "koLines": [
+          "휴대폰에서 물건을",
+          "손으로 돌려 볼 수 있어요."
+        ],
+        "enLines": [
+          "You can turn objects",
+          "by hand on your phone."
+        ]
+      }
+    ],
+    "1": [
+      {
+        "ko": "사건 현장에서 조사 소품을 집어 살펴봐요.",
+        "en": "At the scene, you pick up props and look them over.",
+        "keywords": [
+          "조사 소품을"
+        ],
+        "keywordsEn": [
+          "props"
+        ],
+        "koLines": [
+          "사건 현장에서 조사 소품을",
+          "집어 살펴봐요."
+        ],
+        "enLines": [
+          "At the scene, you pick up",
+          "props and look them over."
+        ]
+      }
+    ],
+    "7": [
+      {
+        "ko": "새 그림이 뜰 때까지 보던 그림을 그대로 둬요.",
+        "en": "The old picture stays until the new one loads.",
+        "keywords": [
+          "그대로 둬요."
+        ],
+        "keywordsEn": [
+          "The old picture stays"
+        ],
+        "koLines": [
+          "새 그림이 뜰 때까지",
+          "보던 그림을 그대로 둬요."
+        ],
+        "enLines": [
+          "The old picture stays",
+          "until the new one loads."
+        ]
+      }
+    ],
+    "9": [
+      {
+        "ko": "뒷면을 찍으면 사진도 거꾸로 찍혀요.",
+        "en": "Snap the back, and the photo comes out upside down too.",
+        "keywords": [
+          "거꾸로"
+        ],
+        "keywordsEn": [
+          "upside down"
+        ],
+        "koLines": [
+          "뒷면을 찍으면",
+          "사진도 거꾸로 찍혀요."
+        ],
+        "enLines": [
+          "Snap the back, and the photo",
+          "comes out upside down too."
+        ]
+      }
+    ]
+  }
+}

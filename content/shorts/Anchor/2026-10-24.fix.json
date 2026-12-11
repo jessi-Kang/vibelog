@@ -1,0 +1,126 @@
+{
+  "lines": {
+    "0": [
+      {
+        "ko": "문서에 따옴표 친 대화가 없어요.",
+        "en": "No quoted chats in my docs anymore.",
+        "keywords": [
+          "없어요."
+        ],
+        "keywordsEn": [
+          "No quoted chats"
+        ],
+        "koLines": [
+          "문서에",
+          "따옴표 친 대화가",
+          "없어요."
+        ],
+        "enLines": [
+          "No quoted chats",
+          "in my docs",
+          "anymore."
+        ]
+      }
+    ],
+    "2": [
+      {
+        "ko": "커밋은 매일 밤 글이 되어 공개되거든요.",
+        "en": "Commits turn into public posts every night.",
+        "keywords": [
+          "매일 밤"
+        ],
+        "keywordsEn": [
+          "every night."
+        ],
+        "koLines": [
+          "커밋은 매일 밤",
+          "글이 되어 공개되거든요."
+        ],
+        "enLines": [
+          "Commits turn into",
+          "public posts every night."
+        ]
+      }
+    ],
+    "3": [
+      {
+        "ko": "따옴표를 지우고 무엇을 정했는지 풀어 썼어요.",
+        "en": "I removed the quotes and wrote out what was decided.",
+        "keywords": [
+          "풀어 썼어요."
+        ],
+        "keywordsEn": [
+          "what was decided."
+        ],
+        "koLines": [
+          "따옴표를 지우고",
+          "무엇을 정했는지 풀어 썼어요."
+        ],
+        "enLines": [
+          "I removed the quotes and",
+          "wrote out what was decided."
+        ]
+      }
+    ],
+    "6": [
+      {
+        "ko": "레포가 공개라서 그렇다고요.",
+        "en": "Because the repo is public.",
+        "keywords": [
+          "공개라서"
+        ],
+        "keywordsEn": [
+          "is public."
+        ],
+        "koLines": [
+          "레포가 공개라서",
+          "그렇다고요."
+        ],
+        "enLines": [
+          "Because the repo",
+          "is public."
+        ]
+      }
+    ],
+    "8": [
+      {
+        "ko": "문서에 있는 대화 원문을 찾는 명령도 적어 뒀어요.",
+        "en": "I also wrote down a command that finds chat quotes in docs.",
+        "keywords": [
+          "찾는 명령도"
+        ],
+        "keywordsEn": [
+          "a command"
+        ],
+        "koLines": [
+          "문서에 있는 대화 원문을",
+          "찾는 명령도 적어 뒀어요."
+        ],
+        "enLines": [
+          "I also wrote down a command",
+          "that finds chat quotes in docs."
+        ]
+      }
+    ],
+    "9": [
+      {
+        "ko": "누가 뭐라 했는지는 적지 않아요.",
+        "en": "I don't write down who said what.",
+        "keywords": [
+          "적지 않아요."
+        ],
+        "keywordsEn": [
+          "who said what."
+        ],
+        "koLines": [
+          "누가 뭐라 했는지는",
+          "적지 않아요."
+        ],
+        "enLines": [
+          "I don't write down",
+          "who said what."
+        ]
+      }
+    ]
+  }
+}
