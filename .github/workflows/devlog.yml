@@ -67,8 +67,12 @@ on:
 permissions:
   contents: write
 
+# 쇼츠만 다시 만드는 실행(regen·poster·small)은 따로 줄을 선다. 한 그룹에서는 기다리는 실행이 하나뿐이라,
+# 밤 발행이 도는 동안 띄운 regen이 뒤이어 뜬 예비 예약에 밀려 취소됐다 (12/11). 이 실행들은 지난 편의
+# 쇼츠 파일만 고치고 처리 위치(state.json)는 건드리지 않아, 밤 발행과 같이 돌아도 겹치는 파일은 run.json뿐이다
+# — 그건 아래 커밋 단계에서 밤 발행 쪽을 남긴다
 concurrency:
-  group: devlog
+  group: ${{ (inputs.regen || inputs.poster || inputs.small) && 'devlog-shorts' || 'devlog' }}
   cancel-in-progress: false
 
 jobs:
@@ -208,6 +212,12 @@ jobs:
         run: |
           git config user.name "vibelog-bot"
           git config user.email "actions@users.noreply.github.com"
+          # 쇼츠만 다시 만든 실행: 도는 사이에 다른 실행이 run.json(홈 "지난 실행")을 새로 올렸으면 그쪽을 남긴다
+          # — 밤 발행 기록이 다시 만들기 한 줄로 덮이지 않게
+          if [ -n "$REGEN$POSTER$SMALL" ]; then
+            git fetch -q origin "${GITHUB_REF_NAME}"
+            if ! git diff --quiet HEAD FETCH_HEAD -- content/run.json; then git checkout HEAD -- content/run.json; fi
+          fi
           git add content/
           if git diff --cached --quiet; then
             echo "변경 없음 — 커밋 생략"
