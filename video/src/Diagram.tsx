@@ -27,8 +27,9 @@ const CY = 1020;
 const BAND_HALF = 74;
 const VALUE_GAP = BAND_HALF + 18;
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+// 2제곱 감속 — 3제곱이면 앞에서 거의 다 와 버려 back()의 넘침이 보이지 않는다
 const ease = (p: number): number =>
-  1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 3);
+  1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 2);
 /** 장면 시작 s초부터 d초 동안 0→1 */
 const seg = (t: number, s: number, d: number): number => ease((t - s) / d);
 
@@ -97,13 +98,24 @@ const labelStyle = (th: ShortsTheme, color?: string): React.CSSProperties => ({
 });
 
 /** 등장 — 아래에서 위로 */
-const rise = (p: number, dy = 28): React.CSSProperties => ({
-  opacity: p,
-  transform: `translateY(${(1 - p) * dy}px)`,
+/**
+ * 제자리보다 살짝 넘쳤다가 돌아오는 값 (back-out). p는 seg가 낸 0→1 진행값.
+ * 칸과 라벨이 미끄러져 서기만 하던 움직임에 자리를 잡는 느낌을 준다 (12/11, 시안 B 채택).
+ * 선·화살표는 넘치면 도착 도형을 뚫으므로 쓰지 않는다 — 칸·라벨의 등장에만.
+ */
+const back = (p: number, c = 2.2): number => {
+  const x = Math.min(1, Math.max(0, p)) - 1;
+  return 1 + (c + 1) * x * x * x + c * x * x;
+};
+/** 등장 — 아래에서 위로, 살짝 넘쳤다가 제자리 */
+const rise = (p: number, dy = 40): React.CSSProperties => ({
+  opacity: Math.min(1, p * 1.6),
+  transform: `translateY(${(1 - back(p)) * dy}px)`,
 });
+/** 등장 — 78%에서 커지며 제자리보다 살짝 컸다가 돌아온다 */
 const popIn = (p: number): React.CSSProperties => ({
-  opacity: p,
-  transform: `scale(${0.9 + 0.1 * p})`,
+  opacity: Math.min(1, p * 1.8),
+  transform: `scale(${0.78 + 0.22 * back(p)})`,
 });
 
 function Arrow({
