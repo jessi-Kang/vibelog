@@ -96,7 +96,7 @@ export function AboutClient() {
             <span className="flex items-center gap-1.5">
               <span className="font-bold text-ink-soft">Jessi</span>
               <a
-                href="https://www.linkedin.com/in/ji-hyun-kang-53276696"
+                href="https://www.linkedin.com/in/jessi-kang"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
