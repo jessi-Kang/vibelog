@@ -22,6 +22,7 @@ import {
 } from "./generate";
 import { generateFigures } from "./figures";
 import { fmtTally, takeUsage } from "./usage";
+import { runChannelLogs } from "./channel-log";
 import { fmtNum } from "../lib/format";
 import { getDevlog, getDevlogs, getProject, parseSections, recentPosts, includeHiddenProjects } from "../lib/content";
 import { hasRealFail } from "../lib/has-fail";
@@ -968,6 +969,15 @@ async function main(): Promise<void> {
       lastDate: date,
       daySince: a.since,
     };
+  }
+
+  // 채널 로그 — GitHub 없이 운영하는 채널의 기록으로 쓰는 글 (scripts/channel-log.ts).
+  // 레포 글과 따로 간다: 실패해도 레포 글·쇼츠를 막지 않는다
+  try {
+    await runChannelLogs(date, runLines);
+  } catch (err) {
+    console.error("[channel] 단계 실패:", hideHosts(err));
+    runLines.push({ text: "channel  · 실패 — 레포 글은 계속", textEn: "channel  · failed — repo posts continue", kind: "fail" });
   }
 
   // 쇼츠보다 먼저 projects.json을 갱신한다 — 쇼츠(script.ts)가 여기서

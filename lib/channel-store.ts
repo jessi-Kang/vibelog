@@ -11,7 +11,7 @@
  *   만료되므로 받을 때 복사한다. 이미 공개된 게시물의 그림이라 꼬리를 붙이지 않는다.
  */
 import { list, put } from "@vercel/blob";
-import { recordKey, type ChannelRecord } from "./channel-record";
+import { recordKey, type ChannelRecord, type StoredChannelRecord } from "./channel-record";
 
 export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 const IMAGE_TYPES: Record<string, string> = {
@@ -24,13 +24,6 @@ const IMAGE_TYPES: Record<string, string> = {
 
 export function hasBlob(): boolean {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
-}
-
-export interface StoredChannelRecord extends ChannelRecord {
-  key: string;
-  receivedAt: string;
-  /** 보낸 쪽 이미지 주소 중 복사하지 못한 개수 — 실행 기록에 남길 때 쓴다 */
-  imageFailures: number;
 }
 
 /**

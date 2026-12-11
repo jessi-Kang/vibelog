@@ -247,7 +247,7 @@ function buildUserPrompt(
   return parts.join("\n\n");
 }
 
-function parseJson(text: string, ctx?: PostContext): GeneratedDevlog {
+export function parseJson(text: string, ctx?: PostContext): GeneratedDevlog {
   // 모델이 코드펜스로 감싸는 경우까지 방어
   const cleaned = text
     .trim()
@@ -358,7 +358,7 @@ export function reviewGrounding(a: DevlogMaterial, d: GeneratedDevlog): Promise<
 }
 const GROUND_TAG = "[커밋 메시지보다 구체적]";
 
-function rewriteAsk(unclear: Unclear[]): string {
+export function rewriteAsk(unclear: Unclear[]): string {
   return [
     "개발을 모르는 독자가 이 글을 처음 읽다가 아래 문장에서 멈췄습니다.",
     "",

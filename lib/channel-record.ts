@@ -31,6 +31,14 @@ export interface ChannelRecord {
   intent?: string;
 }
 
+/** Blob에 저장된 기록 — 이미지는 사본 주소로 바뀌어 있다 */
+export interface StoredChannelRecord extends ChannelRecord {
+  key: string;
+  receivedAt: string;
+  /** 보낸 쪽 이미지 주소 중 복사하지 못한 개수 */
+  imageFailures: number;
+}
+
 /** 칸마다 받는 최대 길이 — 넘치면 자른다 (거절하지 않는다: 캡션이 조금 길다고 기록을 잃지 않게) */
 export const LIMITS = { name: 60, url: 300, title: 200, caption: 4000, prompt: 8000, intent: 1000, images: 10 } as const;
 
