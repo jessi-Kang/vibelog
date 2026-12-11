@@ -10,7 +10,7 @@ import { createInOrder, createMessage, HAIKU_MODELS } from "./models";
 import { askReader, mergeUnclear, styleUnclear, type Readability, type Unclear } from "./readability";
 import { plainTerms } from "../lib/term-marker";
 import { CORE_TERMS_REVIEW, CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
-import { plainReviewItems, plainWriteRules } from "./plain-meaning";
+import { plainExamples, plainReviewItems, plainWriteRules } from "./plain-meaning";
 import { recentDevlogShapes, REPEAT_TAG, repeatReviewBlock, repeatWriteBlock } from "./recent-shapes";
 
 export type { Readability, Unclear };
@@ -133,6 +133,7 @@ ${CORE_TERMS_RULE}
 - 영어를 옮긴 말투를 쓰지 않습니다. 한국어로 말할 때 안 쓰는 꼴입니다.
 ${styleRulesForPrompt()}
 ${plainWriteRules()}
+${plainExamples()}
 - 무언가를 끄거나 미루거나 뺐다고 쓰면 이유를 붙입니다. 이유가 재료에 없으면 그
   결정 언급을 뺍니다.
 - 커밋 본문의 "왜"를 가장 먼저 봅니다. 재료에 없는 사실은 지어내지 않습니다.

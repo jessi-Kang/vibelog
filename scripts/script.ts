@@ -15,7 +15,7 @@ import { streamMessage } from "./models";
 import { askReader, mergeUnclear, styleUnclear, type Readability, type Unclear } from "./readability";
 import { checkSafety, SafetyBlockError } from "./safety";
 import { CORE_TERMS_REVIEW, CORE_TERMS_RULE_SPOKEN, styleRulesForPrompt } from "./korean-style";
-import { plainReviewItems, plainWriteRules } from "./plain-meaning";
+import { plainExamples, plainReviewItems, plainWriteRules } from "./plain-meaning";
 import { recentShortsShapes, REPEAT_TAG, repeatReviewBlock, repeatWriteBlock } from "./recent-shapes";
 import matter from "gray-matter";
 import { plainTerms } from "../lib/term-marker";
@@ -155,6 +155,7 @@ ${CORE_TERMS_RULE_SPOKEN}
   자막 두 줄에 안 들어가면 문장을 둘로 쪼갠다. 뜻을 지키는 말은 버리지 않는다.
   줄이려고 말을 만들면 그 문장은 못 알아듣는다. 훅·자막·카드·캡션 전부 같다.
 ${plainWriteRules()}
+${plainExamples()}
 - **next 장면은 "배포한 뒤"로 시작하지 않는다.** 영상이 나갈 때는 이미 배포가 끝났다. 데브로그의
   "다음 할 것"이 배포 확인뿐이면 next 장면을 빼고 end로 간다.
 - **영어를 옮긴 말투를 쓰지 않는다.** 귀로 들으면 더 어색하다.

@@ -16,7 +16,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { plainTerms } from "../lib/term-marker";
 import { noteUsage } from "./usage";
 import { streamMessage } from "./models";
-import { plainWriteRules } from "./plain-meaning";
+import { plainExamples, plainWriteRules } from "./plain-meaning";
 import {
   FIG_COLOR_TOKENS,
   FIG_H_MAX,
@@ -117,6 +117,7 @@ caption은 그림 아래 한 줄이고, 글 본문과 같은 사람이 쓰는 �
 아래 규칙을 alt·caption에도 그대로 지킵니다.
 
 ${plainWriteRules()}
+${plainExamples()}
 
 ## 출력
 

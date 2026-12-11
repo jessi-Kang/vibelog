@@ -47,7 +47,7 @@ scripts/generate.ts         수집 결과 → Claude API → MDX (KR/EN) + 처�
 scripts/models.ts           글·삽화·대본 모델 호출 — Opus 5.5를 못 찾으면 Opus 5로 한 번 넘어간다
 scripts/korean-style.ts     어색한 한국어 표현 목록 — 영어를 옮긴 말투와 이 레포에서 만든 말. 검사기와 밤 검사가 같이 쓴다
 scripts/check-korean.ts     그 목록으로 문서·커밋 메시지·실행 기록 문구를 검사한다
-scripts/plain-meaning.ts    줄여서 뜻이 사라진 말·AI 티 나는 문장을 막는 규칙 — `.claude/skills/plain-meaning` 스킬 파일의 표시 구간을 그대로 읽어 글·대본 지시문과 읽기·듣기 검사에 넣는다
+scripts/plain-meaning.ts    줄여서 뜻이 사라진 말·AI 티 나는 문장을 막는 규칙 — `.claude/skills/plain-meaning` 스킬 파일의 표시 구간을 그대로 읽어 글·대본 지시문과 읽기·듣기 검사에 넣는다. 같은 폴더의 `patterns.md`(AI 문장 패턴 사전 — 틀마다 실제로 나간 문장과 고쳐 쓴 문장)도 읽어 글·대본·그림 설명 지시문에 고쳐 쓴 예로 넣는다
 scripts/commit-rule.ts      커밋 규칙(타입, 빈 줄, 본문 40자 — 서명 줄 제외)을 코드로 옮긴 것. 밤 수집과 커밋 검사가 같이 쓴다
 scripts/check-commit.ts     커밋 메시지 검사 — .githooks/commit-msg가 커밋마다 부른다
 scripts/check-quotes.ts     대화 인용 검사 — 대화 속 말을 따옴표째 옮겨 적은 곳 (.githooks/pre-commit, 규칙은 scripts/quote-rule.ts)
