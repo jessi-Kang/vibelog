@@ -1,0 +1,1098 @@
+{
+  "template": "fail",
+  "music": "tense",
+  "theme": "terminal",
+  "repo": "vibelog",
+  "date": "2026-12-11",
+  "day": 28,
+  "lines": [
+    {
+      "scene": "hook",
+      "ko": "영어 쇼츠를 듣는데 말이 중간에 끊겼어요",
+      "en": "I heard the English voice stop mid-sentence",
+      "keywords": [
+        "끊겼어요"
+      ],
+      "keywordsEn": [
+        "mid-sentence"
+      ],
+      "koLines": [
+        "영어 쇼츠를",
+        "듣는데 말이",
+        "중간에 끊겼어요"
+      ],
+      "enLines": [
+        "I heard the",
+        "English voice",
+        "stop mid-sentence"
+      ]
+    },
+    {
+      "scene": "fail",
+      "ko": "끊김은 원본 녹음에는 없고 완성 영상에만 있었어요.",
+      "en": "The raw recording had no gaps, only the finished video did.",
+      "keywords": [
+        "완성 영상에만"
+      ],
+      "keywordsEn": [
+        "finished video"
+      ],
+      "koLines": [
+        "끊김은 원본 녹음에는 없고",
+        "완성 영상에만 있었어요."
+      ],
+      "enLines": [
+        "The raw recording had no gaps,",
+        "only the finished video did."
+      ],
+      "diagram": {
+        "kind": "fork",
+        "labels": [
+          "같은 목소리",
+          "끊김 없음",
+          "끊김 있음",
+          "원본 녹음",
+          "완성 영상"
+        ],
+        "labelsEn": [
+          "Same voice",
+          "No gaps",
+          "Gaps",
+          "Raw recording",
+          "Finished video"
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "긴 녹음 하나를 잘라서 문장 사이에 쉼을 넣었거든요.",
+      "en": "I cut the one long recording to add pauses between lines.",
+      "keywords": [
+        "잘라서"
+      ],
+      "keywordsEn": [
+        "cut"
+      ],
+      "koLines": [
+        "긴 녹음 하나를 잘라서",
+        "문장 사이에 쉼을 넣었거든요."
+      ],
+      "enLines": [
+        "I cut the one long recording",
+        "to add pauses between lines."
+      ],
+      "diagram": {
+        "kind": "pipeline",
+        "labels": [
+          "한 번에 녹음",
+          "문장 사이를 자름",
+          "쉼을 넣음"
+        ],
+        "labelsEn": [
+          "Record at once",
+          "Cut between lines",
+          "Insert pauses"
+        ],
+        "icons": [
+          {
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:scissors",
+            "paths": [
+              {
+                "d": "M3 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0m0 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.6-8.4L19 19M8.6 15.4L19 5"
+              }
+            ]
+          },
+          {
+            "name": "tabler:player-pause",
+            "paths": [
+              {
+                "d": "M6 6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "새 목소리 모델인 v4로 바꾸자 녹음을 자를 시각이 어긋났어요.",
+      "en": "In v4, the newer voice model, the cut times were wrong.",
+      "keywords": [
+        "어긋났어요."
+      ],
+      "keywordsEn": [
+        "were wrong."
+      ],
+      "koLines": [
+        "새 목소리 모델인 v4로 바꾸자",
+        "녹음을 자를 시각이 어긋났어요."
+      ],
+      "enLines": [
+        "In v4, the newer voice model,",
+        "the cut times were wrong."
+      ],
+      "diagram": {
+        "kind": "numberline",
+        "labels": [
+          "한 문장의 소리",
+          "자른 자리",
+          "말 멎은 곳"
+        ],
+        "labelsEn": [
+          "One sentence of audio",
+          "Cut point",
+          "Where speech stops"
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "그래서 말하는 도중에 소리가 뚝 잘렸어요.",
+      "en": "So the voice got chopped off in the middle of a word.",
+      "keywords": [
+        "말하는 도중에"
+      ],
+      "keywordsEn": [
+        "chopped off"
+      ],
+      "koLines": [
+        "그래서 말하는 도중에",
+        "소리가 뚝 잘렸어요."
+      ],
+      "enLines": [
+        "So the voice got chopped off",
+        "in the middle of a word."
+      ],
+      "diagram": {
+        "kind": "numberline",
+        "labels": [
+          "한 문장의 소리",
+          "자른 자리",
+          "말 멎은 곳"
+        ],
+        "labelsEn": [
+          "One sentence of audio",
+          "Cut point",
+          "Where speech stops"
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "지금은 녹음을 자르지 않아요.",
+      "en": "Now I don't cut the recording at all.",
+      "keywords": [
+        "자르지 않아요."
+      ],
+      "keywordsEn": [
+        "don't cut"
+      ],
+      "enLines": [
+        "Now I don't cut",
+        "the recording at all."
+      ],
+      "art": "a row of short pieces of audio tape placed end to end in a straight line",
+      "icon": {
+        "name": "tabler:microphone",
+        "paths": [
+          {
+            "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+          },
+          {
+            "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "문장을 하나씩 따로 녹음해서 이어 붙여요.",
+      "en": "I record each sentence on its own and join them.",
+      "keywords": [
+        "하나씩 따로"
+      ],
+      "keywordsEn": [
+        "on its own"
+      ],
+      "koLines": [
+        "문장을 하나씩 따로 녹음해서",
+        "이어 붙여요."
+      ],
+      "enLines": [
+        "I record each sentence",
+        "on its own and join them."
+      ],
+      "art": "a row of short pieces of audio tape placed end to end in a straight line",
+      "icon": {
+        "name": "tabler:microphone",
+        "paths": [
+          {
+            "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+          },
+          {
+            "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "새 영어 쇼츠를 들어 보면 말 중간에 끊기는 곳이 없어요.",
+      "en": "The new English shorts don't cut off mid-word anymore.",
+      "keywords": [
+        "끊기는 곳이 없어요."
+      ],
+      "keywordsEn": [
+        "don't cut off"
+      ],
+      "koLines": [
+        "새 영어 쇼츠를 들어 보면",
+        "말 중간에 끊기는 곳이 없어요."
+      ],
+      "enLines": [
+        "The new English shorts",
+        "don't cut off mid-word anymore."
+      ],
+      "screen": "/shorts",
+      "find": "쇼츠 48",
+      "findEn": "Shorts 48",
+      "shot": "focus"
+    },
+    {
+      "scene": "next",
+      "ko": "오늘 밤에도 한국어와 영어 쇼츠가 새로 올라와요.",
+      "en": "Tonight, new shorts go up in both Korean and English.",
+      "keywords": [
+        "오늘 밤에도"
+      ],
+      "keywordsEn": [
+        "Tonight,"
+      ],
+      "koLines": [
+        "오늘 밤에도 한국어와",
+        "영어 쇼츠가 새로 올라와요."
+      ],
+      "enLines": [
+        "Tonight, new shorts go up",
+        "in both Korean and English."
+      ],
+      "icon": {
+        "name": "tabler:headphones",
+        "paths": [
+          {
+            "d": "M4 15a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm11 0a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z"
+          },
+          {
+            "d": "M4 15v-3a8 8 0 0 1 16 0v3"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "next",
+      "ko": "두 언어 모두 처음부터 끝까지 들어 볼게요.",
+      "en": "I'll listen to both of them from start to finish.",
+      "keywords": [
+        "처음부터 끝까지"
+      ],
+      "keywordsEn": [
+        "start to finish."
+      ],
+      "koLines": [
+        "두 언어 모두",
+        "처음부터 끝까지 들어 볼게요."
+      ],
+      "enLines": [
+        "I'll listen to both of them",
+        "from start to finish."
+      ],
+      "icon": {
+        "name": "tabler:headphones",
+        "paths": [
+          {
+            "d": "M4 15a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm11 0a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z"
+          },
+          {
+            "d": "M4 15v-3a8 8 0 0 1 16 0v3"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "end",
+      "ko": "ElevenLabs에서 녹음하면 크레딧이라는 사용료가 들어요.",
+      "en": "Each ElevenLabs recording costs credits, a usage fee.",
+      "keywords": [
+        "사용료가"
+      ],
+      "keywordsEn": [
+        "usage fee."
+      ],
+      "koLines": [
+        "ElevenLabs에서 녹음하면",
+        "크레딧이라는 사용료가 들어요."
+      ],
+      "enLines": [
+        "Each ElevenLabs recording",
+        "costs credits, a usage fee."
+      ]
+    },
+    {
+      "scene": "end",
+      "ko": "끊긴 녹음을 다시 만들 일이 없어서 사용료가 나가지 않아요.",
+      "en": "There's no broken recording to redo, so no fee goes out.",
+      "keywords": [
+        "다시 만들 일이"
+      ],
+      "keywordsEn": [
+        "no fee"
+      ],
+      "koLines": [
+        "끊긴 녹음을 다시 만들 일이",
+        "없어서 사용료가 나가지 않아요."
+      ],
+      "enLines": [
+        "There's no broken recording",
+        "to redo, so no fee goes out."
+      ]
+    }
+  ],
+  "demo": {
+    "url": "https://vibelog.space",
+    "steps": []
+  },
+  "failCard": {
+    "title": "목소리가 문장 중간에 끊겼다",
+    "titleEn": "The voice cut out mid-sentence",
+    "before": "쉼을 넣으려고 자른 자리가 말하는 도중이었다",
+    "after": "문장을 하나씩 따로 녹음해 이어 붙인다",
+    "beforeEn": "Cuts made for pauses landed mid-word",
+    "afterEn": "Each sentence is recorded alone, then joined"
+  },
+  "commits": [
+    [
+      "9e7cb0f",
+      "chore: 그림 시안을 실제 쇼츠 장면에 얹어 찍는 워크플로"
+    ],
+    [
+      "62dc495",
+      "chore: 영어 내레이션도 다음 문장을 같이 넘겨 읽힌다"
+    ],
+    [
+      "0890d88",
+      "feat: 쇼츠 훅 문장 뒤에 1초 쉼을 둔다"
+    ],
+    [
+      "2316db8",
+      "chore: 밝은 테마 그림 색 후보를 시안으로 그리는 모드를 더한다"
+    ],
+    [
+      "2d85b9b",
+      "chore: 영어 내레이션 요청에도 언어를 영어로 지정한다"
+    ],
+    [
+      "18ca8f5",
+      "fix: 문장마다 따로 읽힌 한국어 내레이션이 들떠 들리던 것"
+    ],
+    [
+      "8b84b79",
+      "docs: 훅 줄 나눔이 수에 딸린 말을 떼지 않는다는 것을 적는다"
+    ],
+    [
+      "9a173a3",
+      "fix: 쇼츠 훅의 여러 낱말 강조가 낱말마다 떨어진 상자로 칠해지던 것"
+    ],
+    [
+      "13cc35f",
+      "fix: 쇼츠 훅이 \"두 / 번\", \"둘 / 다\"처럼 수 바로 뒤에서 줄을 바꾸던 것"
+    ],
+    [
+      "cd8c491",
+      "chore: apart 12/10 쇼츠 새 대본의 세 문장을 고친다"
+    ],
+    [
+      "00922a2",
+      "docs: 쇼츠 첫 화면 훅의 크기·줄 규칙을 문서에 맞춘다"
+    ],
+    [
+      "52f0a5f",
+      "fix: 쇼츠 첫 화면 훅의 글자 크기와 줄바꿈이 편마다 달라지던 것을 고친다"
+    ],
+    [
+      "e18e9ba",
+      "design: 다이어그램 칸과 라벨이 살짝 넘쳤다가 제자리에 서게 하기"
+    ],
+    [
+      "5f68b57",
+      "feat: 글·대본·그림 설명 지시문에 사전의 고쳐 쓴 예를 넣는다"
+    ],
+    [
+      "c41d5c5",
+      "docs: AI 문장 패턴 사전을 만들었다"
+    ],
+    [
+      "56a7d83",
+      "fix: 다시 쓰려던 쇼츠 그림이 흐릿하면 목록과 Blob에서 지우고 새로 그리기"
+    ],
+    [
+      "d71ad9f",
+      "feat: 쇼츠 훅을 구성 종류마다 다른 자리에서 시작하게 함"
+    ],
+    [
+      "22e02b3",
+      "feat: 다이어그램 시간표를 한 곳에 두고 그림 읽을 틈을 거기서 계산하기"
+    ],
+    [
+      "e16f540",
+      "fix: 다이어그램 라벨이 칸에 들어가는데도 낱말 하나만 다음 줄로 떨어지던 것"
+    ],
+    [
+      "7a4da85",
+      "fix: 아티팩트를 주소로 나눌 때 폴더 안 파일도 올리기"
+    ],
+    [
+      "6d97e74",
+      "feat: 쇼츠 화면 녹화를 가로 1080으로 찍기"
+    ],
+    [
+      "7c1c1b5",
+      "feat: 삽화 설명에도 plain-meaning 규칙을 넣고 깎아내렸다 뒤집는 틀을 막음"
+    ],
+    [
+      "dda3220",
+      "docs: 발행된 그림 설명 12개를 빗대거나 뒤집는 꼴 없이 다시 씀"
+    ],
+    [
+      "d55635e",
+      "docs: 남는다·흘렸다·빗댄 관용구를 AI 문체 규칙에 더함"
+    ],
+    [
+      "80ac7b4",
+      "docs: 커밋 규칙 블록에 AI가 쓴 티를 내지 않는 문장 규칙을 넣음"
+    ],
+    [
+      "c33b74f",
+      "feat: 커밋 규칙 블록과 plain-meaning 스킬이 같이 바뀌는지 커밋 때 확인"
+    ],
+    [
+      "860a2ec",
+      "fix: SVG 시안 요청에 SVG를 옮겨 적을 모델 넣기"
+    ],
+    [
+      "c6ba114",
+      "chore: Remotion 패키지 버전을 4.0.523 하나로 고정하기"
+    ],
+    [
+      "909c567",
+      "feat: 쇼츠 그림 모델을 gpt-image 2.6으로 올리고 SVG 시안 모드 넣기"
+    ],
+    [
+      "bec6113",
+      "feat: 쇼츠 목소리를 문장마다 따로 만들어 이어 붙이기"
+    ],
+    [
+      "86bd9fb",
+      "docs: 비용이 드는 일을 \"사다\"로 빗댄 말을 문장 규칙에 넣고 문서에서 고치기"
+    ],
+    [
+      "4e00fa2",
+      "docs: 최근 편과 같은 틀을 막는 방법을 문서에 적기"
+    ],
+    [
+      "627f9f1",
+      "feat: 쇼츠 대본에 최근 편의 훅과 끝 문장을 넘겨 같은 마무리를 피하게 하기"
+    ],
+    [
+      "99c9254",
+      "feat: 글을 쓸 때 최근 글의 첫 문장과 끝 문장을 넘겨 같은 틀을 피하게 하기"
+    ],
+    [
+      "34498a9",
+      "docs: 링크드인식 AI 글 틀과 \"알고 보니\"를 문장 규칙에 넣기"
+    ],
+    [
+      "3583749",
+      "fix: 믿을 수 없는 끊김 판정으로 목소리를 다시 사던 것을 멈춘다"
+    ],
+    [
+      "0e58259",
+      "fix: 문장 사이에 쉼을 넣을 때 말하는 도중을 잘라 영어 음성이 렉 걸린 것처럼 끊기던 것을 고친다"
+    ],
+    [
+      "5052917",
+      "docs: \"이제 ~합니다\" 마무리와 해설하듯 정답을 밝히는 틀을 문장 규칙에 넣기"
+    ],
+    [
+      "e931d26",
+      "chore: 소리 끊김 검사에 글자 시각이 실제 소리와 맞는지 보는 항목을 더한다"
+    ],
+    [
+      "c45d7d2",
+      "chore: 소리 끊김 검사에 갑자기 잘린 곳의 시각을 함께 남긴다"
+    ],
+    [
+      "2e7f6a0",
+      "chore: 실행 결과 파일을 폰에서 바로 열리는 주소로 올리는 실행을 만든다"
+    ],
+    [
+      "c1e4efc",
+      "chore: 쇼츠 소리가 어느 단계에서 끊기는지 재는 검사 실행을 만든다"
+    ],
+    [
+      "70eab71",
+      "docs: \"~가 새고 있다\"와 \"~가 남았다\"를 버릇처럼 쓰는 것을 AI 문장 특징으로 막는다"
+    ],
+    [
+      "c7d57ff",
+      "docs: 쇼츠 발행본 지키기와 자막 폭·영어 듣기 검사를 문서에 적는다"
+    ],
+    [
+      "a0ee59b",
+      "fix: 그만둔 쇼츠 대본 초안을 몇 주 뒤 다시 만들기가 집어 쓰던 것을 막는다"
+    ],
+    [
+      "d66708d",
+      "fix: 한 편의 쇼츠에 같은 그림이 두 번 나오던 것을 막는다"
+    ],
+    [
+      "c0e88fd",
+      "fix: 쇼츠 자막이 세 줄로 넘치는 문장을 대본 단계에서 잡고 영어 내레이션도 듣기 검사를 한다"
+    ],
+    [
+      "315b061",
+      "fix: 끊김 재녹음이 저장본을 더 나쁜 녹음으로 바꾸고 다시 만들 때마다 크레딧을 쓰던 것을 고친다"
+    ],
+    [
+      "92ce816",
+      "fix: 쇼츠 실행이 중간에 죽어도 발행된 쇼츠가 영상 없는 카드가 되지 않게 한다"
+    ],
+    [
+      "65ab6ca",
+      "fix: 문장 고치기가 두 번 적용돼 쇼츠 끝 문장이 반복되던 것을 고친다"
+    ],
+    [
+      "2b9853e",
+      "chore: 목소리 설정별로 같은 영어 문장을 녹음해 낱말 사이 쉼을 비교하는 실행을 만든다"
+    ],
+    [
+      "597f9f3",
+      "fix: 다시 만들 때 문장 고치기가 두 번 얹혀 마지막 문장이 반복되던 것을 고친다"
+    ],
+    [
+      "262a58e",
+      "fix: 쇼츠 그림 뒤에 옅은 그림자와 흐림이 남던 것을 막는다"
+    ],
+    [
+      "94a46ee",
+      "fix: 이어진 두 문장이 같은 그림을 고르면 그림이 두 번 들어오던 것을 고친다"
+    ],
+    [
+      "d94ed5d",
+      "fix: 쇼츠 내레이션에서 낱말 사이가 뚝뚝 끊긴 녹음을 다시 녹음한다"
+    ],
+    [
+      "b3e95da",
+      "design: 실행 기록 판을 줄이 적은 밤에는 내용 높이까지만 둔다"
+    ],
+    [
+      "b40331c",
+      "chore: 12/10 쇼츠 자막에서 세 줄로 넘친 문장을 두 줄에 맞춘다"
+    ],
+    [
+      "06052b9",
+      "fix: 쇼츠 그림 둘레에 뿌연 번짐이 두껍게 둘린 것을 걸러 낸다"
+    ],
+    [
+      "5245e54",
+      "design: 좁은 화면 실행 기록에서 줄이 잘게 꺾이지 않게 한다"
+    ],
+    [
+      "aec4eb0",
+      "design: 실행 기록의 제목 줄을 빼고 모바일은 접어 둔다"
+    ],
+    [
+      "fd5e436",
+      "design: 지난 실행 기록을 코드 에디터처럼 보이게 한다"
+    ],
+    [
+      "07168fa",
+      "design: 보조 설명 글자를 한 단계 옅게 한다"
+    ],
+    [
+      "81f2c0b",
+      "chore: 12/10 쇼츠 세 편 대본의 끝맺음을 섞는다"
+    ],
+    [
+      "9ba6ead",
+      "feat: 쇼츠 영상 길이 상한 45초를 걷어낸다"
+    ],
+    [
+      "b85f247",
+      "fix: 영상이 곡보다 길 때 배경음악이 멎었다가 처음부터 다시 나오던 것을 고친다"
+    ],
+    [
+      "395b383",
+      "feat: 쇼츠 대본의 끝맺음을 섞어 말하듯 들리게 한다"
+    ],
+    [
+      "4446665",
+      "design: 영문·숫자 고정폭 글꼴을 홈 통계 줄과 잔디 눈금에만 남긴다"
+    ],
+    [
+      "5b88968",
+      "chore: 12/10 apart·portfolio 쇼츠 대본에서 긴 문장을 나누고 용어를 풀어 쓴다"
+    ],
+    [
+      "2b9ae7b",
+      "feat: 쇼츠 대본의 몇 문장만 손으로 고쳐 목소리를 만들 수 있게 한다"
+    ],
+    [
+      "bd125c0",
+      "design: 사이트 글자의 영문과 숫자만 고정폭 글꼴로 바꾼다"
+    ],
+    [
+      "1b83b23",
+      "fix: 쇼츠 대본이 길이에 맞추려고 말을 줄여 뜻이 안 통하던 것을 고친다"
+    ],
+    [
+      "8409df6",
+      "fix: 영상 없이 올라간 12/10 쇼츠 세 편을 기존 영상으로 되돌린다"
+    ],
+    [
+      "a6e8a8b",
+      "feat: 사람이 문장을 고친 쇼츠 대본은 Blob 초안보다 먼저 쓴다"
+    ],
+    [
+      "b0edcb0",
+      "fix: 대본만 쓰는 실행이 사이트 쇼츠를 영상 없는 카드로 바꾸던 것을 고친다"
+    ],
+    [
+      "ee72536",
+      "design: 홈 통계 줄의 숫자와 이름을 고정폭 글꼴로 바꾼다 (#10)"
+    ],
+    [
+      "722b891",
+      "chore: 대본만 다시 쓰는 실행은 영상 도구를 설치하지 않는다"
+    ],
+    [
+      "ff781bf",
+      "fix: 홈 영어 제목이 넓은 화면에서도 마지막 낱말만 다음 줄로 넘어가던 것을 고친다 (#8)"
+    ],
+    [
+      "8d62558",
+      "design: 둥글기를 줄이고 꾸미기 문구를 뺀다 (#6)"
+    ],
+    [
+      "4e22e9b",
+      "fix: 쇼츠 첫 화면 헤드라인이 짧은 줄 둘과 작은 글자로 나오던 것을 고친다"
+    ],
+    [
+      "3186862",
+      "feat: 개수를 '센다'고 쓰는 말과 '제한 밖이었습니다' 꼴을 표현 검사에 넣는다"
+    ],
+    [
+      "bc503ca",
+      "feat: 쇼츠를 다시 만들 때 대본만 먼저 쓰고 목소리 앞에서 멈출 수 있게 한다"
+    ],
+    [
+      "bf8a13d",
+      "fix: 같은 화면을 두 번 보여 주는 쇼츠 대본을 목소리를 만들기 전에 고치게 한다"
+    ],
+    [
+      "c242a5e",
+      "design: 홈 지난 실행 판을 프로젝트 열 높이에 맞춘다 (#3)"
+    ],
+    [
+      "4768542",
+      "feat: 줄여서 뜻이 사라진 말과 AI 티를 막는 규칙을 스킬 하나로 모은다"
+    ],
+    [
+      "9d6a91b",
+      "fix: 쇼츠 대본이 훅을 거꾸로 말하고 정의 문장을 끼우던 것을 막는다"
+    ],
+    [
+      "c8c7a18",
+      "feat: 쇼츠 목소리를 Eleven v4 설정으로 다시 만든다"
+    ]
+  ],
+  "commitsEn": [
+    [
+      "9e7cb0f",
+      "chore: workflow that composites the drawn storyboard onto actual Shorts scenes"
+    ],
+    [
+      "62dc495",
+      "chore: English narration also passes the next sentence along so it reads continuously"
+    ],
+    [
+      "0890d88",
+      "feat: add a 1-second pause after the Shorts hook sentence"
+    ],
+    [
+      "2316db8",
+      "chore: add a mode that draws light-theme color candidates as mockups"
+    ],
+    [
+      "2d85b9b",
+      "chore: also specify English as the language for English narration requests"
+    ],
+    [
+      "18ca8f5",
+      "fix: Korean narration read sentence by sentence sounded bouncy"
+    ],
+    [
+      "8b84b79",
+      "docs: note that hook line breaking does not split a number from the word it modifies"
+    ],
+    [
+      "9a173a3",
+      "fix: multi-word emphasis in the Shorts hook was painted as separate boxes per word"
+    ],
+    [
+      "13cc35f",
+      "fix: Shorts hook broke lines right after numbers, as in \"두 / 번\" and \"둘 / 다\""
+    ],
+    [
+      "cd8c491",
+      "chore: revise three sentences of the new apart 12/10 Shorts script"
+    ],
+    [
+      "00922a2",
+      "docs: align the size and line rules for the Shorts opening hook with the docs"
+    ],
+    [
+      "52f0a5f",
+      "fix: font size and line breaks of the Shorts opening hook varied across episodes, now corrected"
+    ],
+    [
+      "e18e9ba",
+      "design: make diagram cells and labels settle into place after slightly overflowing"
+    ],
+    [
+      "5f68b57",
+      "feat: include revised examples from the dictionary in the instructions for text, script, and illustration descriptions"
+    ],
+    [
+      "c41d5c5",
+      "docs: create a dictionary of AI sentence patterns"
+    ],
+    [
+      "56a7d83",
+      "fix: when a Shorts image being redrawn is blurry, remove it from the list and Blob and draw it anew"
+    ],
+    [
+      "d71ad9f",
+      "feat: start the Shorts hook from a different position for each composition type"
+    ],
+    [
+      "22e02b3",
+      "feat: keep the diagram timeline in one place and calculate the time for reading the image there"
+    ],
+    [
+      "e16f540",
+      "fix: diagram labels that fit their cells still dropped a single word onto the next line"
+    ],
+    [
+      "7a4da85",
+      "fix: when splitting artifacts by URL, also upload files inside folders"
+    ],
+    [
+      "6d97e74",
+      "feat: record Shorts screen capture at 1080 width in landscape"
+    ],
+    [
+      "7c1c1b5",
+      "feat: add plain-meaning rules to illustration descriptions and block the belittle-then-reverse frame"
+    ],
+    [
+      "dda3220",
+      "docs: rewrite the 12 published illustration descriptions without metaphors or reversal patterns"
+    ],
+    [
+      "d55635e",
+      "docs: add idioms like 'remains,' 'spilled,' and 'metaphor' to the AI writing style rules"
+    ],
+    [
+      "80ac7b4",
+      "docs: add a sentence rule to the commit rules block so it does not reveal AI authorship"
+    ],
+    [
+      "c33b74f",
+      "feat: check at commit time whether the commit rules block and the plain-meaning skill change together"
+    ],
+    [
+      "860a2ec",
+      "fix: add a model to transcribe SVG when requesting an SVG mockup"
+    ],
+    [
+      "c6ba114",
+      "chore: pin the Remotion package version to 4.0.523 only"
+    ],
+    [
+      "909c567",
+      "feat: upgrade the Shorts image model to gpt-image 2.6 and add an SVG mockup mode"
+    ],
+    [
+      "bec6113",
+      "feat: generate Shorts voice separately per sentence and concatenate them"
+    ],
+    [
+      "86bd9fb",
+      "docs: add a sentence rule against describing costly actions as 'buying,' and fix it in the docs"
+    ],
+    [
+      "4e00fa2",
+      "docs: document how to block the same frame as recent episodes"
+    ],
+    [
+      "627f9f1",
+      "feat: pass the hook and closing sentences of recent episodes to the Shorts script to avoid the same ending"
+    ],
+    [
+      "99c9254",
+      "feat: pass the first and last sentences of recent posts when writing so it avoids the same frame"
+    ],
+    [
+      "34498a9",
+      "docs: add LinkedIn-style AI post patterns and 'as it turns out' to the sentence rules"
+    ],
+    [
+      "3583749",
+      "fix: stop re-buying voice when an unreliable cut detection flags it"
+    ],
+    [
+      "0e58259",
+      "fix: stop cutting mid-speech when inserting pauses between sentences, which made English audio stutter like lag"
+    ],
+    [
+      "5052917",
+      "docs: add rules to sentence guidelines against closing with 'now ~ do' and revealing answers in an explanatory way"
+    ],
+    [
+      "e931d26",
+      "chore: add a check to the audio-cut inspection that verifies caption timestamps match actual sound"
+    ],
+    [
+      "c45d7d2",
+      "chore: record the timestamp of abrupt cuts in the audio-cut inspection"
+    ],
+    [
+      "2e7f6a0",
+      "chore: Add a run that uploads result files to a URL that opens directly on phones"
+    ],
+    [
+      "c1e4efc",
+      "chore: Add a check run that measures at which stage shorts audio cuts out"
+    ],
+    [
+      "70eab71",
+      "docs: Add to the AI-writing traits list the habit of overusing phrases like \"~is leaking\" and \"~is left\""
+    ],
+    [
+      "c7d57ff",
+      "docs: Document keeping published shorts intact and checking subtitle width and English listening"
+    ],
+    [
+      "a0ee59b",
+      "fix: Prevent an abandoned shorts script draft from being picked up and reused weeks later"
+    ],
+    [
+      "d66708d",
+      "fix: Prevent the same image from appearing twice in one short"
+    ],
+    [
+      "c0e88fd",
+      "fix: Catch shorts subtitles that overflow to three lines at the script stage, and run a listening check on English narration too"
+    ],
+    [
+      "315b061",
+      "fix: Stop audio-cut re-recording from replacing saved audio with worse takes and charging credits on every regeneration"
+    ],
+    [
+      "92ce816",
+      "fix: Keep a published short from becoming a card without video if the shorts run dies midway"
+    ],
+    [
+      "65ab6ca",
+      "fix: Fix the final sentence repeating in shorts because sentence edits were applied twice"
+    ],
+    [
+      "2b9853e",
+      "chore: Add a run that records the same English sentence under each voice setting to compare pauses between words"
+    ],
+    [
+      "597f9f3",
+      "fix: Fix the final sentence repeating on regeneration because sentence edits were layered twice"
+    ],
+    [
+      "262a58e",
+      "fix: Prevent a residual faint shadow and blur from remaining behind shorts images"
+    ],
+    [
+      "94a46ee",
+      "fix: Fix the same image being inserted twice when two consecutive sentences pick the same image"
+    ],
+    [
+      "d94ed5d",
+      "fix: Re-record shorts narration where the audio sounded choppy between words"
+    ],
+    [
+      "b3e95da",
+      "design: On the run log board, keep the height to content only for nights with few lines"
+    ],
+    [
+      "b40331c",
+      "chore: Shorten the subtitle on 12/10 shorts that overflowed to three lines so it fits two"
+    ],
+    [
+      "06052b9",
+      "fix: Filter out the thick blurred halo around shorts images"
+    ],
+    [
+      "5245e54",
+      "design: Prevent run log lines from wrapping into fragments on narrow screens"
+    ],
+    [
+      "aec4eb0",
+      "design: Remove the run log title row and collapse it on mobile"
+    ],
+    [
+      "fd5e436",
+      "design: Make past run logs look like a code editor"
+    ],
+    [
+      "07168fa",
+      "design: Make secondary caption text one step lighter"
+    ],
+    [
+      "81f2c0b",
+      "chore: Vary the endings of the three 12/10 shorts scripts"
+    ],
+    [
+      "9ba6ead",
+      "feat: Remove the 45-second upper limit on shorts video length"
+    ],
+    [
+      "b85f247",
+      "fix: Fix background music stopping and restarting from the beginning when the video is longer than the track"
+    ],
+    [
+      "395b383",
+      "feat: Vary script endings in shorts so they sound spoken"
+    ],
+    [
+      "4446665",
+      "design: Keep the monospace font for English letters and numbers only in the home stats line and the contribution graph ticks"
+    ],
+    [
+      "5b88968",
+      "chore: Split long sentences and unpack jargon in the 12/10 apart and portfolio shorts scripts"
+    ],
+    [
+      "2b9ae7b",
+      "feat: Allow hand-editing only a few sentences of a shorts script to shape the voice"
+    ],
+    [
+      "bd125c0",
+      "design: Switch only the English letters and numbers in site text to monospace"
+    ],
+    [
+      "1b83b23",
+      "fix: Fix shorts scripts cutting words to fit the length, which made the meaning unclear"
+    ],
+    [
+      "8409df6",
+      "fix: Restore three 12/10 shorts that were published without video back to their existing videos"
+    ],
+    [
+      "a6e8a8b",
+      "feat: Write hand-edited shorts scripts before the Blob draft"
+    ],
+    [
+      "b0edcb0",
+      "fix: Fix the script-only run turning site shorts into cards without video"
+    ],
+    [
+      "ee72536",
+      "design: Switch numbers and names in the home stats line to monospace (#10)"
+    ],
+    [
+      "722b891",
+      "chore: The script-only rewrite run does not install video tools"
+    ],
+    [
+      "ff781bf",
+      "fix: Fix the English home title wrapping only its last word to the next line even on wide screens (#8)"
+    ],
+    [
+      "8d62558",
+      "design: Reduce corner rounding and remove decorative copy (#6)"
+    ],
+    [
+      "4e22e9b",
+      "fix: Fix the shorts first-screen headline showing as two short lines with small text"
+    ],
+    [
+      "3186862",
+      "feat: Add to the expression check the \"counting\" phrasing for counts and the \"was outside the limit\" pattern"
+    ],
+    [
+      "bc503ca",
+      "feat: Allow redoing a Shorts script to write only the script first and pause before voice generation"
+    ],
+    [
+      "bf8a13d",
+      "fix: Prevent Shorts scripts that show the same screen twice by correcting them before voice generation"
+    ],
+    [
+      "c242a5e",
+      "design: Match the home past-run panel height to the project column (#3)"
+    ],
+    [
+      "4768542",
+      "feat: Consolidate rules that prevent meaning-lost abbreviations and AI-sounding phrasing into one skill"
+    ],
+    [
+      "9d6a91b",
+      "fix: Stop Shorts scripts from stating the hook backwards and inserting definition sentences"
+    ],
+    [
+      "c8c7a18",
+      "feat: Regenerate Shorts voice using Eleven v4 settings"
+    ]
+  ],
+  "commitCount": 86,
+  "handle": "vibelog.space",
+  "captions": {
+    "ko": "영어 쇼츠 목소리가 문장 중간에 끊기던 문제를 고쳤어요. 녹음을 자르지 않고 문장을 하나씩 따로 녹음해 이어 붙입니다.",
+    "en": "The English shorts narration kept cutting out mid-sentence. Now each sentence is recorded on its own and joined, so nothing gets cut while talking."
+  },
+  "hashtags": [
+    "#vibelog",
+    "#데브로그",
+    "#ElevenLabs",
+    "#AI음성",
+    "#devlog",
+    "#buildinpublic",
+    "#shorts"
+  ],
+  "media": {
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxinnbos.poster.jpg?v=mxinp25c",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxinnbos.ko.mp4?v=mxinp4nf",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxinnbos.ko.sm.mp4?v=mxinpazg",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxinnbos.en.poster.jpg?v=mxinqxn5",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxinnbos.en.mp4?v=mxinqzlt",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxinnbos.en.sm.mp4?v=mxinr624"
+  }
+}

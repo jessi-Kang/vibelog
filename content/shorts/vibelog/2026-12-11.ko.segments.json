@@ -1,0 +1,16 @@
+{
+  "screens": [
+    {
+      "path": "/shorts",
+      "find": "쇼츠 48",
+      "focusY": 0.37,
+      "start": 0.92,
+      "end": 25.99
+    },
+    {
+      "path": "/",
+      "start": 26.76,
+      "end": 52.13
+    }
+  ]
+}

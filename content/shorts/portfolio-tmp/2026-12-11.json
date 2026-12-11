@@ -1,0 +1,514 @@
+{
+  "template": "before-after",
+  "music": "calm",
+  "theme": "blueprint",
+  "repo": "portfolio-tmp",
+  "date": "2026-12-11",
+  "day": 2,
+  "lines": [
+    {
+      "scene": "hook",
+      "ko": "제 포트폴리오에 링크 없이 오면 인사가 보여요",
+      "en": "Open my portfolio without a link, and I say hi",
+      "keywords": [
+        "인사가"
+      ],
+      "keywordsEn": [
+        "I say hi"
+      ],
+      "koLines": [
+        "제 포트폴리오에",
+        "링크 없이 오면",
+        "인사가 보여요"
+      ],
+      "enLines": [
+        "Open my portfolio",
+        "without a link,",
+        "and I say hi"
+      ]
+    },
+    {
+      "scene": "build",
+      "ko": "포트폴리오는 제가 보낸 토큰 링크로 들어와야 내용이 보이거든요.",
+      "en": "Content opens only through a token link, a code I send.",
+      "keywords": [
+        "토큰 링크로"
+      ],
+      "keywordsEn": [
+        "a token link"
+      ],
+      "koLines": [
+        "포트폴리오는 제가 보낸 토큰 링크로",
+        "들어와야 내용이 보이거든요."
+      ],
+      "enLines": [
+        "Content opens only through",
+        "a token link, a code I send."
+      ],
+      "icon": {
+        "name": "tabler:link",
+        "paths": [
+          {
+            "d": "m9 15l6-6m-4-3l.463-.536a5 5 0 0 1 7.071 7.072L18 13m-5 5l-.397.534a5.07 5.07 0 0 1-7.127 0a4.97 4.97 0 0 1 0-7.071L6 11"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "전에는 링크 없이 온 사람에게 토큰을 적는 입력칸만 떴어요.",
+      "en": "Before, visitors without one only saw a box to type a code.",
+      "keywords": [
+        "입력칸만"
+      ],
+      "keywordsEn": [
+        "a box to type a code"
+      ],
+      "koLines": [
+        "전에는 링크 없이 온 사람에게",
+        "토큰을 적는 입력칸만 떴어요."
+      ],
+      "enLines": [
+        "Before, visitors without one",
+        "only saw a box to type a code."
+      ],
+      "art": "a closed door with only a keyhole and an empty doorstep",
+      "icon": {
+        "name": "tabler:forms",
+        "paths": [
+          {
+            "d": "M12 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3M6 3a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3m7-14h7a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-7M5 7H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h1m12-5h.01M13 12h.01"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "지금은 필기체로 쓴 인사와 제 소개 한 줄이 먼저 나와요.",
+      "en": "Now a greeting in script and a one-line intro come first.",
+      "keywords": [
+        "필기체로 쓴 인사와"
+      ],
+      "keywordsEn": [
+        "greeting in script"
+      ],
+      "koLines": [
+        "지금은 필기체로 쓴 인사와",
+        "제 소개 한 줄이 먼저 나와요."
+      ],
+      "enLines": [
+        "Now a greeting in script and",
+        "a one-line intro come first."
+      ],
+      "art": "a small figure waving hello from an open doorway",
+      "icon": {
+        "name": "tabler:mood-smile",
+        "paths": [
+          {
+            "d": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0m6-2h.01M15 10h.01"
+          },
+          {
+            "d": "M9.5 15a3.5 3.5 0 0 0 5 0"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "이메일이나 LinkedIn으로 보기를 요청하는 카드도 같이 떠요.",
+      "en": "Cards to request access by email or LinkedIn show up too.",
+      "keywords": [
+        "보기를 요청하는"
+      ],
+      "keywordsEn": [
+        "request access"
+      ],
+      "koLines": [
+        "이메일이나 LinkedIn으로",
+        "보기를 요청하는 카드도 같이 떠요."
+      ],
+      "enLines": [
+        "Cards to request access by email",
+        "or LinkedIn show up too."
+      ],
+      "icon": {
+        "name": "tabler:mail",
+        "paths": [
+          {
+            "d": "M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+          },
+          {
+            "d": "m3 7l9 6l9-6"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "느린 망에서는 인사가 먼저 기본 서체로 떴어요.",
+      "en": "On a slow connection, the hello first showed in a plain font.",
+      "keywords": [
+        "기본 서체로"
+      ],
+      "keywordsEn": [
+        "a plain font"
+      ],
+      "koLines": [
+        "느린 망에서는 인사가",
+        "먼저 기본 서체로 떴어요."
+      ],
+      "enLines": [
+        "On a slow connection, the hello",
+        "first showed in a plain font."
+      ],
+      "diagram": {
+        "kind": "pipeline",
+        "labels": [
+          "화면이 뜸",
+          "기본 서체로 인사",
+          "필기체로 바뀜"
+        ],
+        "labelsEn": [
+          "Page appears",
+          "Plain-font hello",
+          "Switches to script"
+        ],
+        "icons": [
+          {
+            "name": "tabler:browser",
+            "paths": [
+              {
+                "d": "M4 8h16M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm4-2v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:typography",
+            "paths": [
+              {
+                "d": "M4 20h3m7 0h7M6.9 15h6.9m-3.6-8.7L16 20M5 20l6-16h2l7 16"
+              }
+            ]
+          },
+          {
+            "name": "tabler:writing",
+            "paths": [
+              {
+                "d": "M20 17V5c0-1.121-.879-2-2-2s-2 .879-2 2v12l2 2zM16 7h4m-2 12H5a2 2 0 1 1 0-4h4a2 2 0 1 0 0-4H6"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "그러다 필기체로 바뀌는 순간 글자 크기와 자리가 달라졌거든요.",
+      "en": "When it switched to script, the letters changed size and moved.",
+      "keywords": [
+        "크기와 자리가"
+      ],
+      "keywordsEn": [
+        "changed size and moved"
+      ],
+      "koLines": [
+        "그러다 필기체로 바뀌는 순간",
+        "글자 크기와 자리가 달라졌거든요."
+      ],
+      "enLines": [
+        "When it switched to script, the",
+        "letters changed size and moved."
+      ],
+      "diagram": {
+        "kind": "beforeafter",
+        "labels": [
+          "기본 서체",
+          "처음 자리",
+          "필기체",
+          "다른 자리"
+        ],
+        "labelsEn": [
+          "Plain font",
+          "First spot",
+          "Script font",
+          "New spot"
+        ],
+        "icons": [
+          {
+            "name": "tabler:typography",
+            "paths": [
+              {
+                "d": "M4 20h3m7 0h7M6.9 15h6.9m-3.6-8.7L16 20M5 20l6-16h2l7 16"
+              }
+            ]
+          },
+          null,
+          {
+            "name": "tabler:writing",
+            "paths": [
+              {
+                "d": "M20 17V5c0-1.121-.879-2-2-2s-2 .879-2 2v12l2 2zM16 7h4m-2 12H5a2 2 0 1 1 0-4h4a2 2 0 1 0 0-4H6"
+              }
+            ]
+          },
+          null
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "서체를 늦게 받아 와서, 서체 파일을 사이트 안에 넣었어요.",
+      "en": "The script font came in late, so the site keeps its own copy.",
+      "keywords": [
+        "사이트 안에"
+      ],
+      "keywordsEn": [
+        "its own copy"
+      ],
+      "koLines": [
+        "서체를 늦게 받아 와서,",
+        "서체 파일을 사이트 안에 넣었어요."
+      ],
+      "enLines": [
+        "The script font came in late,",
+        "so the site keeps its own copy."
+      ],
+      "diagram": {
+        "kind": "beforeafter",
+        "labels": [
+          "Google Fonts",
+          "화면 뒤에 도착",
+          "사이트 안 서체",
+          "페이지와 같이"
+        ],
+        "labelsEn": [
+          "Google Fonts",
+          "arrives late",
+          "Font in the site",
+          "loads with page"
+        ],
+        "icons": [
+          {
+            "name": "tabler:world-download",
+            "paths": [
+              {
+                "d": "M21 12a9 9 0 1 0-9 9M3.6 9h16.8M3.6 15H12"
+              },
+              {
+                "d": "M11.578 3a17 17 0 0 0 0 18M12.5 3c1.719 2.755 2.5 5.876 2.5 9m3 2v7m-3-3l3 3l3-3"
+              }
+            ]
+          },
+          {
+            "name": "tabler:clock",
+            "paths": [
+              {
+                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"
+              },
+              {
+                "d": "M12 7v5l3 3"
+              }
+            ]
+          },
+          {
+            "name": "tabler:folder",
+            "paths": [
+              {
+                "d": "M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2"
+              }
+            ]
+          },
+          {
+            "name": "tabler:file-check",
+            "paths": [
+              {
+                "d": "M14 3v4a1 1 0 0 0 1 1h4"
+              },
+              {
+                "d": "M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2"
+              },
+              {
+                "d": "m9 15l2 2l4-4"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "next",
+      "ko": "새로 쓴 README대로 처음부터 다시 배포해 볼게요.",
+      "en": "I'll follow my new README guide and set it all up from scratch.",
+      "keywords": [
+        "처음부터"
+      ],
+      "keywordsEn": [
+        "from scratch"
+      ],
+      "koLines": [
+        "새로 쓴 README대로",
+        "처음부터 다시 배포해 볼게요."
+      ],
+      "enLines": [
+        "I'll follow my new README guide",
+        "and set it all up from scratch."
+      ],
+      "icon": {
+        "name": "tabler:file-text",
+        "paths": [
+          {
+            "d": "M14 3v4a1 1 0 0 0 1 1h4"
+          },
+          {
+            "d": "M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2M9 9h1m-1 4h6m-6 4h6"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "next",
+      "ko": "빠진 설정이 없는지 확인하려고요.",
+      "en": "I want to check that no setting is missing.",
+      "keywords": [
+        "빠진 설정이"
+      ],
+      "keywordsEn": [
+        "no setting is missing"
+      ],
+      "koLines": [
+        "빠진 설정이",
+        "없는지 확인하려고요."
+      ],
+      "enLines": [
+        "I want to check that",
+        "no setting is missing."
+      ],
+      "art": "a person ticking off each item on a long checklist",
+      "icon": {
+        "name": "tabler:checklist",
+        "paths": [
+          {
+            "d": "M9.615 20H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8m-3 5l2 2l4-4M9 8h4m-4 4h2"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "end",
+      "ko": "링크로 들어가면 맨 위에서 제 이름을 밝히는 문장이 나와요.",
+      "en": "Once you're in, the top line starts with \"I'm\" and my name.",
+      "keywords": [
+        "제 이름을"
+      ],
+      "keywordsEn": [
+        "my name"
+      ],
+      "koLines": [
+        "링크로 들어가면 맨 위에서",
+        "제 이름을 밝히는 문장이 나와요."
+      ],
+      "enLines": [
+        "Once you're in, the top line",
+        "starts with \"I'm\" and my name."
+      ]
+    },
+    {
+      "scene": "end",
+      "ko": "첫 화면 인사에 이어지는 말처럼 읽혀요.",
+      "en": "So it reads like the next line after the hello.",
+      "keywords": [
+        "이어지는 말처럼"
+      ],
+      "keywordsEn": [
+        "the next line"
+      ],
+      "koLines": [
+        "첫 화면 인사에",
+        "이어지는 말처럼 읽혀요."
+      ],
+      "enLines": [
+        "So it reads like the next line",
+        "after the hello."
+      ]
+    }
+  ],
+  "demo": {
+    "url": "",
+    "steps": []
+  },
+  "failCard": {
+    "title": "인사 글자의 자리가 바뀌었다",
+    "titleEn": "The greeting jumped",
+    "before": "느린 망에서 기본 서체로 먼저 그려졌다가 필기체로 바뀜",
+    "after": "서체 파일을 사이트 안에 넣고, 받는 동안 같은 크기의 빈 틀을 보여 줌",
+    "beforeEn": "On slow networks, drawn in a default font first, then switched to script",
+    "afterEn": "Font files live in the site, with a same-sized empty outline until they load"
+  },
+  "commits": [
+    [
+      "755b842",
+      "fix: 히어로 이름 뒤 쉼표가 필기체 끝 획에 붙어 보이던 것을 띄운다"
+    ],
+    [
+      "f19afe2",
+      "본문 히어로를 게이트 인사에 잇고, 프로젝트-경력 연결을 어드민으로 (#7)"
+    ],
+    [
+      "995f093",
+      "chore: 템플릿에 남은 개인 이름·실제 회사명 하드코딩 제거 (#6)"
+    ],
+    [
+      "07f1a20",
+      "게이트 스켈레톤·모바일 스크롤 수정, 본문 오로라 배경 (#5)"
+    ],
+    [
+      "bd1cafe",
+      "feat: 접속 화면을 토큰 링크 전용 인사 화면으로 교체 (#4)"
+    ]
+  ],
+  "commitsEn": [
+    [
+      "755b842",
+      "fix: add space after hero name so comma no longer touches the cursive stroke"
+    ],
+    [
+      "f19afe2",
+      "Link hero to gate greeting in body and move project-career linking to admin (#7)"
+    ],
+    [
+      "995f093",
+      "chore: remove hardcoded personal name and real company names left in template (#6)"
+    ],
+    [
+      "07f1a20",
+      "Fix gate skeleton and mobile scroll, add aurora background to body (#5)"
+    ],
+    [
+      "bd1cafe",
+      "feat: replace login screen with token-link-only greeting screen (#4)"
+    ]
+  ],
+  "commitCount": 5,
+  "handle": "portfolio-tmp",
+  "captions": {
+    "ko": "링크 없이 들어온 사람에게 토큰 입력칸 대신 인사와 보기 요청 카드를 보여 주도록 포트폴리오 첫 화면을 바꿨습니다. 느린 망에서 필기체 인사가 움직이던 문제도 고쳤어요.",
+    "en": "My portfolio's first screen now shows a greeting and access-request cards instead of a token input box. I also fixed the script greeting jumping on slow networks."
+  },
+  "hashtags": [
+    "#포트폴리오",
+    "#개발일지",
+    "#웹폰트",
+    "#portfolio",
+    "#webdev",
+    "#devlog",
+    "#frontend"
+  ],
+  "media": {
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-11.mxin9mz0.poster.jpg?v=mxinbr6z",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-11.mxin9mz0.ko.mp4?v=mxinbve7",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-11.mxin9mz0.ko.sm.mp4?v=mxinc390",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-11.mxin9mz0.en.poster.jpg?v=mxine0og",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-11.mxin9mz0.en.mp4?v=mxine38z",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-11.mxin9mz0.en.sm.mp4?v=mxined4m"
+  }
+}

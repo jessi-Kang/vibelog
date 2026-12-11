@@ -1,0 +1,564 @@
+[
+ {
+  "section": "did",
+  "after": 0,
+  "alt": "전에는 한 번에 녹음한 목소리를 잘라 문장 사이에 쉼을 넣었고, 지금은 문장마다 따로 녹음해 이어 붙이는 것을 위아래로 비교한 그림.",
+  "altEn": "A before-and-after comparison: one recording cut up to add pauses, versus each sentence recorded separately and joined.",
+  "caption": "전에는 한 번에 녹음한 목소리를 잘라 쉼을 넣었는데, 지금은 문장마다 따로 녹음해서 이어 붙입니다.",
+  "captionEn": "One recording used to be cut up to add pauses; now each sentence is recorded separately and the pieces are joined.",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 270",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "한 번에 녹음해 자르던 방식과 문장마다 따로 녹음해 잇는 방식의 비교"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "91",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "전"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "85",
+      "y": "70",
+      "width": "285",
+      "height": "30",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "170",
+      "y1": "60",
+      "x2": "170",
+      "y2": "110",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "280",
+      "y1": "60",
+      "x2": "280",
+      "y2": "110",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "85",
+      "y": "135",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "한 번에 녹음 → 잘라서 쉼"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "211",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "지금"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "85",
+      "y": "190",
+      "width": "85",
+      "height": "30",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "185",
+      "y": "190",
+      "width": "85",
+      "height": "30",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "285",
+      "y": "190",
+      "width": "85",
+      "height": "30",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "127",
+      "y": "211",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "문장"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "227",
+      "y": "211",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "문장"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "327",
+      "y": "211",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "문장"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "85",
+      "y": "252",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "문장마다 따로 녹음 → 이어 붙이기"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 270",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Cutting one recording versus recording each sentence separately and joining them"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "91",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Before"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "85",
+      "y": "70",
+      "width": "285",
+      "height": "30",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "170",
+      "y1": "60",
+      "x2": "170",
+      "y2": "110",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "280",
+      "y1": "60",
+      "x2": "280",
+      "y2": "110",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "85",
+      "y": "135",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "one take, cut for pauses"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "211",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Now"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "85",
+      "y": "190",
+      "width": "85",
+      "height": "30",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "185",
+      "y": "190",
+      "width": "85",
+      "height": "30",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "285",
+      "y": "190",
+      "width": "85",
+      "height": "30",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "127",
+      "y": "211",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "sentence"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "227",
+      "y": "211",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "sentence"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "327",
+      "y": "211",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "sentence"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "85",
+      "y": "252",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "one take per sentence, joined"
+    }
+   ]
+  }
+ },
+ {
+  "section": "fail",
+  "after": 1,
+  "alt": "ElevenLabs가 알려 준 시각에서 녹음을 자르자, 그 자리가 실제로 말이 멎은 자리와 어긋나 낱말 한가운데가 잘린 모습.",
+  "altEn": "Cutting the recording at the time ElevenLabs reported lands inside a word, away from where the speech actually stopped.",
+  "caption": "v4 녹음에서는 ElevenLabs가 알려 준 시각이 실제로 말이 멎은 자리와 어긋나 있어서, 그 시각대로 자르면 말하는 도중이 잘렸습니다.",
+  "captionEn": "In v4 recordings the times ElevenLabs reported didn't match where the speech stopped, so cutting at those times landed mid-word.",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 200",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "알려 준 시각에서 자른 자리가 말이 멎은 자리보다 앞서 낱말 중간을 자르는 모습"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "220",
+      "y": "45",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "알려 준 시각에서 자름"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "80",
+      "width": "70",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "100",
+      "y": "80",
+      "width": "80",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "190",
+      "y": "80",
+      "width": "60",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "290",
+      "y": "80",
+      "width": "80",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "220",
+      "y1": "55",
+      "x2": "220",
+      "y2": "140",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "250",
+      "y1": "65",
+      "x2": "250",
+      "y2": "150",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2",
+      "stroke-dasharray": "5 4"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "250",
+      "y": "172",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "실제로 말이 멎은 자리"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 200",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "The cut at the reported time lands before the point where speech stopped, inside a word"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "220",
+      "y": "45",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "cut at the reported time"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "80",
+      "width": "70",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "100",
+      "y": "80",
+      "width": "80",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "190",
+      "y": "80",
+      "width": "60",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "290",
+      "y": "80",
+      "width": "80",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "220",
+      "y1": "55",
+      "x2": "220",
+      "y2": "140",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "250",
+      "y1": "65",
+      "x2": "250",
+      "y2": "150",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2",
+      "stroke-dasharray": "5 4"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "250",
+      "y": "172",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "where speech actually stopped"
+    }
+   ]
+  }
+ }
+]
