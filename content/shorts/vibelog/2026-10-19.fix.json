@@ -1,0 +1,126 @@
+{
+  "lines": {
+    "0": [
+      {
+        "ko": "실행 기록에 프로젝트 하나가 안 보였어요.",
+        "en": "One project was missing from the run log.",
+        "keywords": [
+          "안 보였어요."
+        ],
+        "keywordsEn": [
+          "was missing"
+        ],
+        "koLines": [
+          "실행 기록에",
+          "프로젝트 하나가",
+          "안 보였어요."
+        ],
+        "enLines": [
+          "One project",
+          "was missing",
+          "from the run log."
+        ]
+      }
+    ],
+    "1": [
+      {
+        "ko": "홈 실행 기록엔 프로젝트마다 한 줄씩 적혀요.",
+        "en": "The run log on my home page has one line per project.",
+        "keywords": [
+          "한 줄씩"
+        ],
+        "keywordsEn": [
+          "one line"
+        ],
+        "koLines": [
+          "홈 실행 기록엔",
+          "프로젝트마다 한 줄씩 적혀요."
+        ],
+        "enLines": [
+          "The run log on my home page",
+          "has one line per project."
+        ]
+      }
+    ],
+    "3": [
+      {
+        "ko": "커밋을 103개나 했는데요.",
+        "en": "It had 103 commits.",
+        "keywords": [
+          "103개나"
+        ],
+        "keywordsEn": [
+          "103 commits."
+        ],
+        "koLines": [
+          "커밋을",
+          "103개나 했는데요."
+        ],
+        "enLines": [
+          "It had",
+          "103 commits."
+        ]
+      }
+    ],
+    "4": [
+      {
+        "ko": "저는 기본 브랜치만 읽고 있었어요.",
+        "en": "I was only reading the default branch.",
+        "keywords": [
+          "기본 브랜치만"
+        ],
+        "keywordsEn": [
+          "default branch."
+        ],
+        "koLines": [
+          "저는 기본 브랜치만",
+          "읽고 있었어요."
+        ],
+        "enLines": [
+          "I was only reading",
+          "the default branch."
+        ]
+      }
+    ],
+    "5": [
+      {
+        "ko": "고친 뒤로는 가장 최근에 커밋한 브랜치를 읽어요.",
+        "en": "After the fix, it reads the branch with the latest commit.",
+        "keywords": [
+          "가장 최근에"
+        ],
+        "keywordsEn": [
+          "latest commit."
+        ],
+        "koLines": [
+          "고친 뒤로는 가장 최근에",
+          "커밋한 브랜치를 읽어요."
+        ],
+        "enLines": [
+          "After the fix, it reads",
+          "the branch with the latest commit."
+        ]
+      }
+    ],
+    "8": [
+      {
+        "ko": "새 커밋이 없는 밤에도 줄은 생겨요.",
+        "en": "Even on nights with no new commits, the line shows up.",
+        "keywords": [
+          "줄은 생겨요."
+        ],
+        "keywordsEn": [
+          "the line shows up."
+        ],
+        "koLines": [
+          "새 커밋이 없는 밤에도",
+          "줄은 생겨요."
+        ],
+        "enLines": [
+          "Even on nights with no new commits,",
+          "the line shows up."
+        ]
+      }
+    ]
+  }
+}

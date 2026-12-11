@@ -1,0 +1,86 @@
+{
+  "lines": {
+    "0": [
+      {
+        "ko": "다른 방에 다녀와서 보던 자리부터 이어 보세요.",
+        "en": "Visit another room, then pick up where you left off.",
+        "keywords": [
+          "이어 보세요."
+        ],
+        "keywordsEn": [
+          "where you left off."
+        ],
+        "koLines": [
+          "다른 방에 다녀와서",
+          "보던 자리부터",
+          "이어 보세요."
+        ],
+        "enLines": [
+          "Visit another room,",
+          "then pick up",
+          "where you left off."
+        ]
+      }
+    ],
+    "2": [
+      {
+        "ko": "오늘부터 다른 방으로 건너갈 수 있어요.",
+        "en": "From today you can walk into another room.",
+        "keywords": [
+          "다른 방으로"
+        ],
+        "keywordsEn": [
+          "another room."
+        ],
+        "koLines": [
+          "오늘부터 다른 방으로",
+          "건너갈 수 있어요."
+        ],
+        "enLines": [
+          "From today you can walk",
+          "into another room."
+        ]
+      }
+    ],
+    "3": [
+      {
+        "ko": "미니맵을 눌러서 건너가도 돼요.",
+        "en": "You can also tap the minimap to move.",
+        "keywords": [
+          "미니맵을"
+        ],
+        "keywordsEn": [
+          "minimap"
+        ],
+        "koLines": [
+          "미니맵을 눌러서",
+          "건너가도 돼요."
+        ],
+        "enLines": [
+          "You can also tap",
+          "the minimap to move."
+        ]
+      }
+    ],
+    "5": [
+      {
+        "ko": "휴대폰에선 눌러도 반응이 없었어요.",
+        "en": "On a phone, tapping did nothing.",
+        "keywords": [
+          "반응이 없었어요."
+        ],
+        "keywordsEn": [
+          "did nothing."
+        ],
+        "koLines": [
+          "휴대폰에선 눌러도",
+          "반응이 없었어요."
+        ],
+        "enLines": [
+          "On a phone,",
+          "tapping did nothing."
+        ]
+      }
+    ]
+  }
+}
