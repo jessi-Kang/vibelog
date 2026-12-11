@@ -646,6 +646,11 @@ const MIN_PAUSE = 0.55;
  */
 const GAP_MAX = 1.5;
 const GAPS_TOTAL_MAX = 8;
+/**
+ * 훅 문장 뒤 쉼 (12/11). 훅을 다 말하자마자 다음 문장이 붙어 훅 카드에서 다음 장면으로 넘어가는 것이 급했다.
+ * 훅을 읽고 한 박자 쉰 뒤 넘어가게 한다. 한 편 상한(GAPS_TOTAL_MAX)에 깎이지 않게 따로 둔다
+ */
+const HOOK_PAUSE = 1.0;
 
 /**
  * 문장 뒤에 넣을 틈(초) — 문장 번호(timing.sentences 순서)마다. 숨 쉴 틈(MIN_PAUSE)과 그림을 읽을 틈 중 큰 쪽.
@@ -663,11 +668,13 @@ export function sameDiagram(a?: DiagramSpec, b?: DiagramSpec): boolean {
   return JSON.stringify(a.labels) === JSON.stringify(b.labels);
 }
 
-export function holdGaps(lines: Pick<ShortsLine, "diagram" | "motif">[], timing: ShortsTiming): number[] {
+export function holdGaps(lines: Pick<ShortsLine, "diagram" | "motif" | "scene">[], timing: ShortsTiming): number[] {
   const ss = timing.sentences;
+  const isHook = (i: number) => lines[ss[i].index]?.scene === "hook" && lines[ss[i + 1]?.index]?.scene !== "hook";
   const gaps = ss.map((s, i) => {
     const next = ss[i + 1];
     if (!next) return 0;
+    if (isHook(i)) return 0;
     // 숨 쉴 틈 — 문장 사이 쉼이 너무 짧으면
     const pause = Math.max(0, MIN_PAUSE - (next.start - s.end));
     // 그림을 읽을 틈 — 그림이 다 그려지고 읽히기 전에 문장이 끝나면
@@ -680,7 +687,8 @@ export function holdGaps(lines: Pick<ShortsLine, "diagram" | "motif">[], timing:
   // 한 편 전체 상한 — 큰 틈부터 깎지 않고 같은 비율로 줄인다
   const room = GAPS_TOTAL_MAX;
   const sum = gaps.reduce((a, b) => a + b, 0);
-  return sum > room ? gaps.map((g) => (g * room) / sum) : gaps;
+  const scaled = sum > room ? gaps.map((g) => (g * room) / sum) : gaps;
+  return scaled.map((g, i) => (ss[i + 1] && isHook(i) ? Math.max(0, HOOK_PAUSE - (ss[i + 1].start - ss[i].end)) : g));
 }
 
 /** 틈만큼 뒤 문장들의 시각을 민다 */
