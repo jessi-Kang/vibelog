@@ -1,0 +1,102 @@
+/**
+ * 채널 로그 기록을 Vercel Blob에 둔다 — 서버에서만 쓴다.
+ *
+ * DB(Neon)가 아니라 Blob인 이유: 기록을 읽어 글을 쓰는 밤 실행은 GitHub Actions에서 도는데, Actions에는
+ * 쇼츠 캐시 때문에 Blob 키가 이미 있고 DB 주소는 없다. Blob을 쓰면 비밀값을 하나 더 넣지 않아도 된다.
+ *
+ * 경로
+ * - `channels/<slug>/posts/<열쇠>-<무작위>.json` — 기록 한 건. 무작위 꼬리는 Blob이 붙인다: 이 저장소는
+ *   공개 읽기라, 주소를 짐작할 수 없어야 아직 글이 되지 않은 프롬프트 원문이 밖에서 열리지 않는다.
+ * - `channels/<slug>/media/<열쇠>-<n>.<확장자>` — 게시물 이미지 사본. 인스타 이미지 주소는 시간이 지나면
+ *   만료되므로 받을 때 복사한다. 이미 공개된 게시물의 그림이라 꼬리를 붙이지 않는다.
+ */
+import { list, put } from "@vercel/blob";
+import { recordKey, type ChannelRecord } from "./channel-record";
+
+export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+const IMAGE_TYPES: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "image/gif": "gif",
+  "image/heic": "heic",
+};
+
+export function hasBlob(): boolean {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+}
+
+export interface StoredChannelRecord extends ChannelRecord {
+  key: string;
+  receivedAt: string;
+  /** 보낸 쪽 이미지 주소 중 복사하지 못한 개수 — 실행 기록에 남길 때 쓴다 */
+  imageFailures: number;
+}
+
+/**
+ * 이 서버가 내부망 주소를 대신 열어 주지 않게 한다. 보내는 쪽은 키를 가진 자동화뿐이지만, 키가 새면
+ * 이 라우트가 내부 주소를 두드리는 데 쓰일 수 있다. 이름으로 막을 수 있는 것만 막는다.
+ */
+export function publicHost(url: string): boolean {
+  const h = new URL(url).hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  if (h === "localhost" || h.endsWith(".localhost") || h.endsWith(".internal") || h.endsWith(".local")) return false;
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(h)) {
+    const [a, b] = h.split(".").map(Number);
+    if (a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168)) return false;
+    if (a === 100 && b >= 64 && b <= 127) return false;
+  }
+  if (h.includes(":")) return false; // IP v6 글자 주소는 받지 않는다 — 인스타·유튜브 그림 주소는 이름으로 온다
+  return true;
+}
+
+async function copyImage(src: string, path: string): Promise<string | null> {
+  if (!publicHost(src)) return null;
+  try {
+    const res = await fetch(src, { redirect: "follow", signal: AbortSignal.timeout(15_000) });
+    if (!res.ok || !res.body) return null;
+    if (!publicHost(res.url || src)) return null;
+    const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+    const ext = IMAGE_TYPES[type];
+    if (!ext) return null;
+    const declared = Number(res.headers.get("content-length") ?? 0);
+    if (declared > MAX_IMAGE_BYTES) return null;
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length > MAX_IMAGE_BYTES) return null;
+    const blob = await put(`${path}.${ext}`, buf, {
+      access: "public",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: type,
+    });
+    return blob.url;
+  } catch {
+    return null;
+  }
+}
+
+/** 같은 게시물이 이미 저장돼 있나 — Zapier가 실패한 단계를 다시 돌리면 같은 기록이 다시 온다 */
+async function alreadyStored(channel: string, key: string): Promise<boolean> {
+  const { blobs } = await list({ prefix: `channels/${channel}/posts/${key}-`, limit: 1 });
+  return blobs.length > 0;
+}
+
+export async function storeChannelRecord(r: ChannelRecord, now = new Date()): Promise<{ key: string; duplicate: boolean; images: number; imageFailures: number }> {
+  const key = recordKey(r);
+  if (await alreadyStored(r.channel, key)) return { key, duplicate: true, images: 0, imageFailures: 0 };
+
+  const copied = await Promise.all(r.images.map((src, i) => copyImage(src, `channels/${r.channel}/media/${key}-${i + 1}`)));
+  const images = copied.filter((u): u is string => Boolean(u));
+  const stored: StoredChannelRecord = {
+    ...r,
+    images,
+    key,
+    receivedAt: now.toISOString(),
+    imageFailures: r.images.length - images.length,
+  };
+  await put(`channels/${r.channel}/posts/${key}.json`, JSON.stringify(stored, null, 2), {
+    access: "public",
+    addRandomSuffix: true,
+    contentType: "application/json",
+  });
+  return { key, duplicate: false, images: images.length, imageFailures: stored.imageFailures };
+}

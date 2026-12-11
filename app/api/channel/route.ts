@@ -1,0 +1,65 @@
+/**
+ * 채널 로그 받기 (POST) — GitHub 없이 운영하는 채널이 게시물을 올린 뒤 기록 한 건을 보낸다.
+ * 보내는 쪽은 Zapier의 Webhooks 단계처럼 키를 가진 자동화뿐이다 (`Authorization: Bearer <CHANNEL_INGEST_KEY>`).
+ *
+ * 받은 기록은 글이 되기 전에 비밀 키 검사를 지난다. 끼워 넣은 지시는 여기서 막지 않는다: 프롬프트는
+ * 원래 AI에게 하는 말이라 그 검사에 걸리는 것이 정상이다. 대신 밤 실행이 프롬프트를 지시가 아닌 인용
+ * 재료로 넘기고, 완성된 글은 지금 데브로그와 같은 발행 전 검사를 거친다.
+ */
+import { timingSafeEqual } from "node:crypto";
+import { ChannelRecordError, parseChannelRecord } from "@/lib/channel-record";
+import { hasBlob, storeChannelRecord } from "@/lib/channel-store";
+import { checkSafety, fmtSafety } from "@/scripts/safety";
+
+export const dynamic = "force-dynamic";
+
+/** 기록 한 건은 캡션·프롬프트를 다 채워도 20KB 안팎이다 — 넉넉히 64KB */
+const MAX_BODY = 64 * 1024;
+
+function authorized(req: Request): boolean {
+  const key = process.env.CHANNEL_INGEST_KEY;
+  if (!key) return false;
+  const got = Buffer.from(req.headers.get("authorization") ?? "");
+  const want = Buffer.from(`Bearer ${key}`);
+  return got.length === want.length && timingSafeEqual(got, want);
+}
+
+const json = (body: unknown, status: number) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
+
+export async function POST(req: Request) {
+  // 키가 없거나 틀리면 이유를 말하지 않는다 — 이 주소가 살아 있는지도 알려 주지 않으려는 것 (lib/dispatch.ts와 같다)
+  if (!authorized(req)) {
+    if (!process.env.CHANNEL_INGEST_KEY) console.warn("[channel] CHANNEL_INGEST_KEY 없음");
+    return json({ error: "unauthorized" }, 401);
+  }
+  if (!hasBlob()) {
+    console.warn("[channel] BLOB_READ_WRITE_TOKEN 없음 — Vercel 프로젝트에 Blob 저장소를 연결해야 합니다");
+    return json({ error: "저장소가 연결되어 있지 않습니다" }, 503);
+  }
+
+  const raw = await req.text();
+  if (raw.length > MAX_BODY) return json({ error: "기록이 너무 큽니다 (64KB까지)" }, 413);
+  let body: unknown;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return json({ error: "JSON으로 읽을 수 없습니다" }, 400);
+  }
+
+  let record;
+  try {
+    record = parseChannelRecord(body);
+  } catch (e) {
+    if (e instanceof ChannelRecordError) return json({ error: e.message }, 400);
+    throw e;
+  }
+
+  const safety = await checkSafety([record.title, record.caption, record.prompt, record.intent].filter(Boolean).join("\n\n"));
+  if (safety.flags.includes("secret")) {
+    // 무엇이 걸렸는지 종류만 — 내용은 응답에도 로그에도 남기지 않는다
+    return json({ error: `받을 수 없는 내용이 있습니다 (${fmtSafety(["secret"])})` }, 422);
+  }
+
+  const r = await storeChannelRecord(record);
+  return json({ ok: true, key: r.key, duplicate: r.duplicate, images: r.images, imageFailures: r.imageFailures }, r.duplicate ? 200 : 201);
+}
