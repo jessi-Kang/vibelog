@@ -127,6 +127,10 @@ export const HookCard: React.FC<{
           const at = starts && motion !== "still" ? starts[i] : -Infinity;
           const p = Math.min(1, Math.max(0, (t - at) / 0.3));
           const isKw = kwOn.has(i);
+          // 여러 낱말 강조("둘 다")는 한 덩어리로 칠한다 — 낱말마다 따로 칠하던 때는 "둘"과 "다"가 떨어진 상자 둘로 나왔다.
+          // 같은 줄의 다음 낱말도 강조면 사이 띄어쓰기를 이 낱말 칠 안에 넣고 맞닿는 쪽 여백·모서리를 없앤다
+          const joinNext = isKw && kwOn.has(i + 1) && row.includes(i + 1);
+          const joinPrev = isKw && kwOn.has(i - 1) && row.includes(i - 1);
           // 키워드 점화 팝 — 켜지는 순간 살짝 튀었다 자리잡는다.
           // 켜지기 전엔 1 — clamp가 시작값(1.12)을 미리 적용하면 아직 안
           // 말한 키워드가 커진 채 이웃 단어 간격을 먹는다 (영문 검증에서 발견)
@@ -149,11 +153,17 @@ export const HookCard: React.FC<{
                   // 여백은 켜지기 전부터 둔다 — 켜질 때 폭이 늘어 줄이 바뀌지 않게
                   ...(isKw && pad ? { padding: `0 ${pad}px` } : {}),
                   ...(isKw && p > 0 ? keywordStyle(th, 1) : {}),
+                  ...(isKw && pad && (joinNext || joinPrev)
+                    ? {
+                        padding: `0 ${joinNext ? 0 : pad}px 0 ${joinPrev ? 0 : pad}px`,
+                        borderRadius: `${joinPrev ? 0 : 8}px ${joinNext ? 0 : 8}px ${joinNext ? 0 : 8}px ${joinPrev ? 0 : 8}px`,
+                      }
+                    : {}),
                 }}
               >
-                {w}
+                {joinNext ? `${w}\u00a0` : w}
               </span>
-              {i < row[row.length - 1] ? " " : null}
+              {i < row[row.length - 1] && !joinNext ? " " : null}
             </React.Fragment>
           );
         })}
