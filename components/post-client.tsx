@@ -5,6 +5,7 @@
  * 고정 레일 — 남는 좌우 여백을 미디어에 쓴다. 모바일·태블릿: 기존 세로 순서.
  */
 import Link from "next/link";
+import Image from "next/image";
 import { projectColor, withAlpha } from "@/lib/project-color";
 import { hasRealFail } from "@/lib/has-fail";
 import { useEffect, useState, type AnchorHTMLAttributes } from "react";
@@ -44,6 +45,16 @@ export interface NearbyPost {
   prs?: number;
   intro?: boolean;
   hasFail?: boolean;
+  /** 채널 로그면 원료 게시물 수 — 커밋 수 자리에 쓴다 */
+  channelPosts?: number;
+}
+
+/** 채널 로그의 원료 게시물 (lib/content.ts ChannelPostRef와 같은 모양) */
+export interface ChannelPost {
+  postedAt: string;
+  permalink?: string;
+  image?: string;
+  caption: string;
 }
 
 export interface PostData {
@@ -61,6 +72,8 @@ export interface PostData {
   sectionsEn: { did?: string; why?: string; fail?: string; next?: string; built?: string; news?: string };
   /** 프로젝트 소개 글 — 커밋이 아니라 레포 코드를 읽고 쓴 그 프로젝트의 첫 글 (scripts/intro.ts) */
   intro?: boolean;
+  /** 채널 로그 — 커밋 대신 SNS 게시물로 쓴 글 (scripts/channel-log.ts) */
+  channel?: { platform: string; posts: ChannelPost[] };
   /** 화면에 쓰는 프로젝트 이름과, 소개 글이 코드를 읽고 쓴 프로젝트 설명 */
   project: {
     name: string;
@@ -196,13 +209,19 @@ export function PostClient({
   /** 숨긴 프로젝트의 글 — 관리자 전용 주소(/private/p/…)로만 열린다. "숨김" 칩을 달고 댓글은 두지 않는다 */
   hidden?: boolean;
 }) {
-  const projectHref = hidden ? `/private/projects/${post.repo}` : `/projects/${post.repo}`;
+  // 채널은 프로젝트 페이지가 없다 — 그 채널만 거른 전체 피드로 보낸다
+  const projectHref = post.channel
+    ? `/log?project=${post.repo}`
+    : hidden
+      ? `/private/projects/${post.repo}`
+      : `/projects/${post.repo}`;
   const { lang, setLang } = useLang(); // 전역 설정 — 헤더의 KO/EN 스위치
   // 바깥에서 바로 들어온 글의 뒤로는 그 글의 프로젝트 페이지로 (lib/nav-memory.ts)
   useEffect(() => {
+    if (post.channel) return; // 채널은 돌아갈 프로젝트 페이지가 없다
     setPostRepo(post.repo);
     return () => setPostRepo(undefined);
-  }, [post.repo]);
+  }, [post.repo, post.channel]);
   const [media, setMedia] = useState<LightboxMedia | null>(null);
   // 원료 git log — 10개 넘는 날은 접어서 시작 (frontmatter엔 전부 실려 있다)
   const [showAllShas, setShowAllShas] = useState(false);
@@ -280,13 +299,24 @@ export function PostClient({
             말이라 자리만 차지했다 (10/17). 320 화면에서 한 줄에 들도록 "커밋 23개"의 "개"도 뺐다 */}
         <span className="whitespace-nowrap">{post.date.slice(2)}</span>
         {post.intro ? (en ? " · intro" : " · 소개 글") : null}
+        {post.channel && (
+          <>
+            {" · "}
+            {/* 한글은 고정폭 글꼴에 없어 한글 글꼴로 — 기기마다 높이가 흔들린다 (CLAUDE.md) */}
+            <span className="whitespace-nowrap font-sans">
+              {en
+                ? `${post.channel.posts.length} post${post.channel.posts.length === 1 ? "" : "s"} · channel log`
+                : `게시물 ${post.channel.posts.length}개 · 채널 로그`}
+            </span>
+          </>
+        )}
         {!post.intro && post.commits != null
           ? en
             ? ` · ${post.commits} commit${post.commits === 1 ? "" : "s"}${post.prs ? ` · ${post.prs} PR${post.prs === 1 ? "" : "s"}` : ""}`
             : ` · 커밋 ${post.commits}${post.prs ? ` · PR ${post.prs}` : ""}`
           : ""}
         {/* 구분점은 뒤 항목에 붙여 묶는다 — 줄 끝에 점 하나만 남지 않게 */}
-        {!post.intro && (
+        {!post.intro && !post.channel && (
           <>
             {" "}
             <span className="whitespace-nowrap">
@@ -378,7 +408,7 @@ export function PostClient({
                   <Body md={s.built} figures={figsOf("built")} videos={videosOf("built")} en={en} />
                 </div>
               )}
-              {!post.intro && (
+              {!post.intro && !post.channel && (
               <div>
                 <H warn>{headings.fail}</H>
                 {noFail ? (
@@ -517,6 +547,52 @@ export function PostClient({
           </Card>
         </section>
       )}
+      {/* 채널 로그의 원료 — 그날 글이 읽은 게시물. 누르면 그 게시물로 간다 (docs 시안 B안) */}
+      {post.channel && post.channel.posts.length > 0 && (
+        <section className="flex flex-col gap-3.5">
+          <h2 className="m-0 px-1 text-md font-bold text-ink">
+            {en ? `Raw material · ${post.channel.posts.length} posts` : `원료 · 게시물 ${post.channel.posts.length}개`}
+          </h2>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {post.channel.posts.map((p, i) => {
+              const inner = (
+                <>
+                  <div className="aspect-square w-full overflow-hidden rounded-sm bg-panel2">
+                    {p.image && (
+                      <Image
+                        src={p.image}
+                        alt=""
+                        width={320}
+                        height={320}
+                        sizes="(min-width: 640px) 220px, 45vw"
+                        className="h-full w-full object-cover"
+                      />
+                    )}
+                  </div>
+                  <span className="line-clamp-2 font-sans text-xs leading-normal text-ink-soft">{p.caption}</span>
+                  <span className="font-mono text-2xs text-muted">{p.postedAt.slice(2, 10)}</span>
+                </>
+              );
+              return p.permalink ? (
+                <a
+                  key={`${p.postedAt}-${i}`}
+                  href={p.permalink}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  aria-label={en ? `Open post: ${p.caption}` : `게시물 열기: ${p.caption}`}
+                  className="flex flex-col gap-1.5 rounded-sm transition-opacity duration-150 hover:opacity-85"
+                >
+                  {inner}
+                </a>
+              ) : (
+                <div key={`${p.postedAt}-${i}`} className="flex flex-col gap-1.5">
+                  {inner}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
       {/* 숨긴 글에는 댓글을 두지 않는다 — 방문자가 볼 수 없는 글이다 */}
       {!hidden && <Comments postId={postId(post.repo, post.date)} />}
       {/* 이어 읽기 — 홈에서 최근 글을 보고 들어온 사람이 홈으로 돌아가지 않고 다음 글로 간다.
@@ -540,6 +616,7 @@ export function PostClient({
                 last={i === a.length - 1}
                 meta={[
                   ...(d.intro ? [{ text: en ? "project intro" : "프로젝트 소개", tone: "soft" as const }] : []),
+                  ...(d.channelPosts ? [en ? `${d.channelPosts} posts` : `게시물 ${d.channelPosts}`] : []),
                   ...(d.commits
                     ? [
                         en
@@ -557,7 +634,7 @@ export function PostClient({
       <Link
         // utm_source로 글 맨 아래에 있는 이 링크를 눌렀는지 센다 — 무료 요금제의 방문 통계는 클릭
         // 이벤트를 못 받지만 들어온 주소의 utm 값은 나눠서 보여 준다
-        href={hidden ? projectHref : `/projects/${post.repo}?utm_source=post-end`}
+        href={hidden || post.channel ? `${projectHref}${post.channel ? "&utm_source=post-end" : ""}` : `/projects/${post.repo}?utm_source=post-end`}
         className="font-mono text-sm text-accent transition-opacity duration-150 hover:opacity-85"
       >
         {en ? `More days of ${projectName} →` : `${projectName}의 다른 날 →`}

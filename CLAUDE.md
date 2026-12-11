@@ -89,7 +89,7 @@ vercel.json                 crons — 위 둘을 제때 띄우는 진짜 시계
 app/api/cron/{devlog,projects}  Vercel Cron이 부르는 띄우기 라우트 (lib/dispatch.ts)
 app/api/commits             홈 통계·잔디의 실시간 값 (5분 캐시)
 app/api/channel             채널 로그 기록 받기 — GitHub 없이 운영하는 채널(인스타그램 등)을 올리는 자동화(Zapier)가 게시물마다 보낸다. 키 `CHANNEL_INGEST_KEY`, 비밀 키 검사 뒤 Blob `channels/<slug>/`에 저장 (lib/channel-record.ts·lib/channel-store.ts)
-scripts/channel-log.ts      밤 실행의 채널 로그 단계 — 게시물 3개가 모이면 글 한 편을 content/channel/<slug>/<date>.md에 쓴다. 처리 위치는 content/channel-state.json, 채널 목록은 content/channels.json. `test-`로 시작하는 채널은 쓰지 않는다. 사이트 화면은 아직 이 글을 그리지 않는다
+scripts/channel-log.ts      밤 실행의 채널 로그 단계 — 게시물 3개가 모이면 글 한 편을 content/channel/<slug>/<date>.md에 쓴다. 처리 위치는 content/channel-state.json, 채널 목록은 content/channels.json. `test-`로 시작하는 채널은 쓰지 않는다. 사이트는 이 글을 데브로그 목록에 섞어 그린다(`getDevlogs`가 content/channel도 읽는다) — 홈은 프로젝트 아래 "채널" 칸(components/home-channels.tsx), 글 페이지는 커밋 대신 원료 게시물 칸, 채널 이름은 그 채널만 거른 피드(/log?project=<채널>)로 간다. 채널 이름·아이콘은 lib/channels.ts
 video/                      (2단계) Remotion 프로젝트, 템플릿 3종
 ```
 
