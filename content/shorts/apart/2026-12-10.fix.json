@@ -1,0 +1,34 @@
+{
+  "lines": {
+    "1": [
+      {
+        "ko": "버그 제보를 보내기 전에 확인란에 답을 적어야 해요.",
+        "en": "Before sending a bug report, you answer a check question.",
+        "keywords": ["확인란에"],
+        "keywordsEn": ["check question"],
+        "koLines": ["버그 제보를 보내기 전에", "확인란에 답을 적어야 해요."],
+        "enLines": ["Before sending a bug report,", "you answer a check question."]
+      }
+    ],
+    "3": [
+      {
+        "ko": "이 표시가 있으면 10분 동안 몇 번이고 제보할 수 있었어요.",
+        "en": "That mark let you send report after report for 10 minutes.",
+        "keywords": ["10분 동안"],
+        "keywordsEn": ["10 minutes"],
+        "koLines": ["이 표시가 있으면 10분 동안", "몇 번이고 제보할 수 있었어요."],
+        "enLines": ["That mark let you send", "report after report for 10 minutes."]
+      }
+    ],
+    "11": [
+      {
+        "ko": "확인란에 답을 적을 때마다 제보를 한 건씩 보낼 수 있어요.",
+        "en": "Each correct answer sends only one report.",
+        "keywords": ["한 건씩"],
+        "keywordsEn": ["only one report"],
+        "koLines": ["확인란에 답을 적을 때마다", "제보를 한 건씩 보낼 수 있어요."],
+        "enLines": ["Each correct answer", "sends only one report."]
+      }
+    ]
+  }
+}
