@@ -13,8 +13,9 @@
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import type { DiagramSpec } from "../../scripts/shorts-types";
-import { FONT_MONO, FONT_SANS, visualLen, type ShortsTheme } from "./theme";
+import { FONT_MONO, FONT_SANS, type ShortsTheme } from "./theme";
 import { BoxIcon } from "./IconScene";
+import { fitLines, Fitted, textWidth } from "./fit-label";
 
 /** 무대 — 자막 위, 헤드라인 아래의 가운데 띠 */
 const CY = 1020;
@@ -44,31 +45,12 @@ function tint(th: ShortsTheme, ratio = 0.14): string {
   return `rgb(${mix(br, ar)}, ${mix(bg, ag)}, ${mix(bb, ab)})`;
 }
 
-/**
- * 두 줄을 넘길 만큼 긴 라벨은 글자를 줄인다 — "범위 밖의 큰 수"가 마지막
- * 한 글자만 떨어져 나가 원 위에 얹히던 문제. 줄바꿈 자체는
- * wrap 규칙(아래 pretty·keep-all)이 나누고, 그래도 넘칠 때만 줄인다.
- */
 /** 겹친 자리 안에 글자가 차지해도 되는 폭 — 겹친 자리 가장 넓은 곳(180)에서 양옆을 20씩 비운다 */
 const INSIDE_W = 140;
-/** 굵은 글꼴(900)에서 글자 폭을 글자 크기의 배수로 — 한글 1, 숫자 0.62, 영문 0.6, 공백 0.3 (렌더해서 잰 근삿값) */
-function boldEm(text: string): number {
-  let n = 0;
-  for (const ch of text) {
-    if (/[ᄀ-ᇿ　-鿿가-힯豈-﫿]/.test(ch)) n += 1;
-    else if (/[0-9]/.test(ch)) n += 0.62;
-    else if (ch === " ") n += 0.3;
-    else n += 0.6;
-  }
-  return Math.max(n, 0.5);
-}
 
-function fitFont(text: string, base: number, width: number, lines = 2): number {
-  const len = visualLen(text);
-  const perLine = width / base; // 한 줄에 들어가는 전각 글자 수(근사)
-  if (len <= perLine * lines) return base;
-  return Math.max(Math.round(base * 0.6), Math.floor((width * lines) / len));
-}
+/** 박스 라벨 — 안쪽 폭은 양옆 여백 18과 테두리 4를 뺀 값 */
+const BOX_PAD = 44;
+const boxFit = (text: string, width: number) => fitLines(text, 38, width - BOX_PAD);
 
 /** 줄바꿈 — 단어 중간에서 끊지 않고, 한 글자 고아만 막는다. 두 줄을 같은 길이로 맞추지 않는다
  *  (balance는 한 덩어리 말을 갈랐다 — 훅·자막과 같은 규칙) */
@@ -99,7 +81,7 @@ const boxStyle = (
   // (다이어그램만 딴 폰트로 놀던 문제). 삽질 카드 본문과 같은 계열.
   fontFamily: FONT_SANS,
   fontWeight: 700,
-  fontSize: fitFont(text, 38, width),
+  fontSize: boxFit(text, width).size,
   background: on ? tint(th) : th.panel,
   border: `4px solid ${on ? th.accent : th.line}`,
   color: on ? th.accent : th.ink,
@@ -232,11 +214,11 @@ export const DiagramScene: React.FC<{
             top: CY + 96,
             textAlign: "center",
             fontWeight: 700,
-            fontSize: fitFont(l(0), 30, 420),
+            fontSize: fitLines(l(0), 30, 420).size,
             ...rise(seg(t, 0.7, 0.4), 16),
           }}
         >
-          {l(0)}
+          <Fitted fit={fitLines(l(0), 30, 420)} />
         </div>
         {/* 값 라벨은 아래를 축에 맞춘다 — 위로 자라야 두 줄이 되어도 점을
             덮지 않는다 (한 글자가 원 위에 얹히던 문제) */}
@@ -248,11 +230,11 @@ export const DiagramScene: React.FC<{
             bottom: 1920 - (CY - VALUE_GAP),
             textAlign: "center",
             fontWeight: 700,
-            fontSize: fitFont(l(1), 42, 400),
+            fontSize: fitLines(l(1), 42, 400).size,
             ...rise(seg(t, 1.45, 0.4), 16),
           }}
         >
-          {l(1)}
+          <Fitted fit={fitLines(l(1), 42, 400)} />
         </div>
         <div
           style={{
@@ -262,11 +244,11 @@ export const DiagramScene: React.FC<{
             bottom: 1920 - (CY - VALUE_GAP),
             textAlign: "center",
             fontWeight: 700,
-            fontSize: fitFont(l(2), 42, 400),
+            fontSize: fitLines(l(2), 42, 400).size,
             ...rise(seg(t, 2.3, 0.4), 16),
           }}
         >
-          {l(2)}
+          <Fitted fit={fitLines(l(2), 42, 400)} />
         </div>
       </>
     );
@@ -336,7 +318,7 @@ export const DiagramScene: React.FC<{
             ...popIn(src),
           }}
         >
-          {l(0)}
+          <Fitted fit={boxFit(l(0), 400)} />
         </div>
         <div
           style={{
@@ -348,7 +330,7 @@ export const DiagramScene: React.FC<{
             ...popIn(b1),
           }}
         >
-          {l(1)}
+          <Fitted fit={boxFit(l(1), 440)} />
         </div>
         <div
           style={{
@@ -360,7 +342,7 @@ export const DiagramScene: React.FC<{
             ...popIn(b2),
           }}
         >
-          {l(2)}
+          <Fitted fit={boxFit(l(2), 420)} />
         </div>
         <div
           style={{
@@ -369,11 +351,11 @@ export const DiagramScene: React.FC<{
             width: 440,
             top: 1284,
             textAlign: "center",
-            fontSize: fitFont(l(3), 30, 440),
+            fontSize: fitLines(l(3), 30, 440).size,
             opacity: b1,
           }}
         >
-          {l(3)}
+          <Fitted fit={fitLines(l(3), 30, 440)} />
         </div>
         <div
           style={{
@@ -382,11 +364,11 @@ export const DiagramScene: React.FC<{
             width: 420,
             top: 1284,
             textAlign: "center",
-            fontSize: fitFont(l(4), 30, 420),
+            fontSize: fitLines(l(4), 30, 420).size,
             opacity: b2,
           }}
         >
-          {l(4)}
+          <Fitted fit={fitLines(l(4), 30, 420)} />
         </div>
       </>
     );
@@ -451,7 +433,7 @@ export const DiagramScene: React.FC<{
         >
           <span style={{ display: "inline-flex", alignItems: "center" }}>
             <BoxIcon icon={ic(0)} color={th.ink} />
-            {l(0)}
+            <Fitted fit={boxFit(l(0), 340 - iw(0))} />
           </span>
         </div>
         <div
@@ -468,7 +450,7 @@ export const DiagramScene: React.FC<{
         >
           <span style={{ display: "inline-flex", alignItems: "center" }}>
             <BoxIcon icon={ic(1)} color={th.ink} />
-            {l(1)}
+            <Fitted fit={boxFit(l(1), 374 - iw(1))} />
           </span>
         </div>
         <div
@@ -497,7 +479,7 @@ export const DiagramScene: React.FC<{
           }}
         >
           <BoxIcon icon={ic(2)} color={th.ink} />
-          {l(2)}
+          <Fitted fit={boxFit(l(2), 340 - iw(2))} />
         </div>
         <div
           style={{
@@ -510,7 +492,7 @@ export const DiagramScene: React.FC<{
           }}
         >
           <BoxIcon icon={ic(3)} color={th.accent} />
-          {l(3)}
+          <Fitted fit={boxFit(l(3), 374 - iw(3))} />
         </div>
       </>
     );
@@ -533,8 +515,8 @@ export const DiagramScene: React.FC<{
     // 한글 "파일 위치"(4.5)가 안으로 들어가 40px까지 줄어 욱여넣어졌다 (10/11 vibelog).
     // 영어 "File location"(6.5)은 바깥으로 빠져 한글판만 그랬다.
     // 보이는 길이(한글 1·영문 0.5)로 재던 때는 굵은 숫자가 반 칸보다 넓어 "84곳"(2)이 86px로 들어가
-    // 두 줄로 접히고 아랫줄이 원 밖으로 나갔다 (10/15 vibelog). 굵은 글자의 실제 폭으로 재고, 한 줄로 고정한다
-    const insideSize = Math.min(86, Math.floor(INSIDE_W / boldEm(l(2))));
+    // 두 줄로 접히고 아랫줄이 원 밖으로 나갔다 (10/15 vibelog). 굵은 글자의 실제 폭(캔버스로 잰다)으로 재고, 한 줄로 고정한다
+    const insideSize = Math.min(86, Math.floor((INSIDE_W * 100) / textWidth(l(2), 100, 900)));
     const inside = insideSize >= 56;
     const ring = (p: number): React.CSSProperties => ({
       strokeDasharray: 1,
@@ -598,11 +580,11 @@ export const DiagramScene: React.FC<{
             width: inside ? 520 : 420,
             top: CY - 316,
             fontWeight: 700,
-            fontSize: fitFont(l(0), 30, inside ? 520 : 420),
+            fontSize: fitLines(l(0), 30, inside ? 520 : 420).size,
             ...rise(seg(t, 0.5, 0.4), 16),
           }}
         >
-          {l(0)}
+          <Fitted fit={fitLines(l(0), 30, inside ? 520 : 420)} />
         </div>
         <div
           style={{
@@ -613,11 +595,11 @@ export const DiagramScene: React.FC<{
             top: inside ? CY + 270 : CY - 316,
             fontWeight: 700,
             textAlign: "right",
-            fontSize: fitFont(l(1), 30, inside ? 520 : 420),
+            fontSize: fitLines(l(1), 30, inside ? 520 : 420).size,
             ...rise(seg(t, 0.9, 0.4), 16),
           }}
         >
-          {l(1)}
+          <Fitted fit={fitLines(l(1), 30, inside ? 520 : 420)} />
         </div>
         {inside ? (
           <div
@@ -646,11 +628,11 @@ export const DiagramScene: React.FC<{
               top: VALUE_TOP,
               textAlign: "center",
               fontWeight: 900,
-              fontSize: fitFont(l(2), 44, 800),
+              fontSize: fitLines(l(2), 44, 800, 900).size,
               ...rise(num, 16),
             }}
           >
-            {l(2)}
+            <Fitted fit={fitLines(l(2), 44, 800, 900)} />
           </div>
         )}
       </>
@@ -697,7 +679,7 @@ export const DiagramScene: React.FC<{
             }}
           >
             <BoxIcon icon={ic(i)} color={last ? th.accent : th.ink} />
-            {label}
+            <Fitted fit={boxFit(label, 540 - iw(i))} />
           </div>
         );
       })}
