@@ -9,6 +9,10 @@ on:
         description: "repo/date"
         required: true
         default: "apart/2026-12-10"
+      lang:
+        description: "ko 또는 en"
+        required: false
+        default: "ko"
       range:
         description: "프레임별로 볼 구간(초), 예: 5.5-7.0 — 비우면 전체 요약만"
         required: false
@@ -38,7 +42,8 @@ jobs:
           sudo apt-get install -y ffmpeg
 
       - name: Check motion
-        run: npx tsx scripts/motion-check.ts "$TARGETS" ko $RANGE
+        run: npx tsx scripts/motion-check.ts "$TARGETS" "$LANG_CODE" $RANGE
         env:
           TARGETS: ${{ inputs.targets }}
           RANGE: ${{ inputs.range }}
+          LANG_CODE: ${{ inputs.lang }}
