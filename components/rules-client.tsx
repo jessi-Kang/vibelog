@@ -7,6 +7,8 @@ import { useRef, useState, type CSSProperties } from "react";
 import { useLang } from "@/components/lang";
 import { PageContainer } from "@/components/page-container";
 import { SectionHeader } from "@/components/ui";
+import { DocLayout } from "@/components/doc-layout";
+import Link from "next/link";
 
 type L = { ko: string; en: string };
 
@@ -159,7 +161,18 @@ export function RulesClient({
 
   return (
     <PageContainer>
-      <section className="mx-auto flex w-full max-w-[680px] flex-col gap-10">
+      <DocLayout
+        tocLabel={lang === "ko" ? "이 페이지" : "On this page"}
+        toc={[
+          { id: "rules", label: lang === "ko" ? "커밋 규칙과 대화 비공개" : "Commit rules and chat privacy" },
+          { id: "themes", label: lang === "ko" ? "쇼츠 테마" : "Shorts themes" },
+        ]}
+        aside={
+          <Link href="/about" className="hit self-start px-1 font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85">
+            {lang === "ko" ? "← 소개로" : "← Back to About"}
+          </Link>
+        }
+      >
         <div className="flex flex-col gap-3.5">
           <SectionHeader title={lang === "ko" ? "커밋 규칙과 쇼츠 테마" : "Commit rules and Shorts themes"} />
           <p className="m-0 text-[15px] leading-relaxed text-ink-soft">
@@ -169,7 +182,7 @@ export function RulesClient({
           </p>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-line pt-6">
+        <div id="rules" className="flex scroll-mt-24 flex-col gap-4 border-t border-line pt-6">
           <div className="font-mono text-2xs uppercase tracking-[.08em] text-muted">rules</div>
           <h2 className="text-lg font-bold text-ink">{lang === "ko" ? "커밋 규칙과 대화 비공개" : "Commit rules and chat privacy"}</h2>
           <p className="m-0 text-[15px] leading-relaxed text-ink-soft">
@@ -199,7 +212,7 @@ export function RulesClient({
           <div className="min-w-0 overflow-x-auto rounded-lg border border-line">
             <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="border-b border-line text-left font-mono text-2xs text-muted">
+                <tr className="border-b border-line text-left font-sans text-xs text-muted">
                   <th className="px-3.5 py-2.5 font-medium">{lang === "ko" ? "타입" : "Type"}</th>
                   <th className="px-3.5 py-2.5 font-medium">{lang === "ko" ? "쓸 때" : "When"}</th>
                   <th className="px-3.5 py-2.5 font-medium">{lang === "ko" ? "쇼츠 커밋 그래프" : "Shorts commit graph"}</th>
@@ -228,7 +241,7 @@ export function RulesClient({
           </p>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-line pt-6">
+        <div id="themes" className="flex scroll-mt-24 flex-col gap-4 border-t border-line pt-6">
           <div className="font-mono text-2xs uppercase tracking-[.08em] text-muted">themes</div>
           <h2 className="text-lg font-bold text-ink">{lang === "ko" ? "쇼츠 테마" : "Shorts themes"}</h2>
           <p className="m-0 text-[15px] leading-relaxed text-ink-soft">
@@ -331,7 +344,7 @@ export function RulesClient({
               : "Within an hour the project scan picks up the topic, and the repo's next Short uses the new theme. Shorts already made stay as they are."}
           </p>
         </div>
-      </section>
+      </DocLayout>
       <div aria-live="polite" className="sr-only">
         {live}
       </div>
