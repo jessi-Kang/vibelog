@@ -928,7 +928,10 @@ export function getChannelCards(opts: ContentOpts = {}): ChannelCard[] {
   const weekStart = new Date(`${today}T00:00:00Z`);
   weekStart.setUTCDate(weekStart.getUTCDate() - 6);
   const weekFrom = weekStart.toISOString().slice(0, 10);
+  // 글이 없는 채널도 칸에 세운다 — 등록하고 첫 글이 나오기 전 채널이 관리자 화면에서도 통째로 빠졌다 (12/12).
+  // 방문자에게 빼는 것은 숨김 여부(channelVisible)로만 정한다. 시험용 test- 채널은 세우지 않는다
   return allChannels()
+    .filter((c) => channelVisible(c.slug, opts.all) && !c.slug.startsWith("test-"))
     .map((c) => {
       const mine = logs.filter((d) => d.repo === c.slug);
       const posted = (times.get(c.slug) ?? []).map(kstDate);
@@ -948,7 +951,6 @@ export function getChannelCards(opts: ContentOpts = {}): ChannelCard[] {
         ...(last ? { latest: { href: postPath(last), date: fmtShortDate(last.date), title: last.title, ...(last.titleEn ? { titleEn: last.titleEn } : {}) } } : {}),
       };
     })
-    .filter((c) => c.logs > 0)
     .sort((a, b) => b.lastPost.localeCompare(a.lastPost));
 }
 
