@@ -67,17 +67,14 @@ function ArrowH({ dashed }: { dashed?: boolean }) {
   );
 }
 
-/** 세로 화살표 — 모바일에서 칸 사이 */
-function ArrowV({ label, dashed }: { label: string; dashed?: boolean }) {
+/** 세로 화살표 — 모바일에서 덩어리 사이 */
+function ArrowDown() {
   return (
-    <div aria-hidden className="flex items-center gap-2 py-1 pl-[22px]">
-      <div className="flex flex-col items-center">
-        <div className={`h-4 w-0 border-l-2 ${dashed ? "border-dashed border-line-strong" : "border-line-strong"}`} />
-        <svg viewBox="0 0 10 8" width={10} height={8} className="text-line-strong">
-          <path d="M0 0l10 0l-5 8z" fill="currentColor" />
-        </svg>
-      </div>
-      <span className="text-xs text-muted">{label}</span>
+    <div aria-hidden className="flex flex-col items-center py-1.5">
+      <div className="h-3 w-0 border-l-2 border-line-strong" />
+      <svg viewBox="0 0 10 8" width={10} height={8} className="text-line-strong">
+        <path d="M0 0l10 0l-5 8z" fill="currentColor" />
+      </svg>
     </div>
   );
 }
@@ -144,15 +141,27 @@ export function HowDiagram({ flows, lang }: { flows: HowFlow[]; lang: "ko" | "en
         ))}
       </div>
 
-      {/* 모바일 — 흐름마다 재료 ↓ 글 */}
-      <div className="flex flex-col gap-4 sm:hidden">
-        {flows.map((f) => (
-          <div key={f.key} className="flex flex-col">
-            <Box icon={f.icon} title={f.source[lang]} sub={f.parts[lang]} pending={f.pending} />
-            <ArrowV label={`${night[lang]} · ${lang === "ko" ? "AI가 씀" : "AI writes"}`} dashed={f.pending} />
-            <Box icon={f.outIcon} title={f.output[lang]} sub={f.extra?.[lang]} accent={!f.pending} pending={f.pending} />
+      {/* 모바일 — 데스크톱 그림을 세로로 돌린 꼴: 재료들 ↓ 밤 실행 ↓ 글들 (같은 순서라 줄이 짝이다) */}
+      <div className="flex flex-col sm:hidden">
+        <div className="flex flex-col gap-2">
+          {flows.map((f) => (
+            <Box key={f.key} icon={f.icon} title={f.source[lang]} sub={f.parts[lang]} pending={f.pending} />
+          ))}
+        </div>
+        <ArrowDown />
+        <div className="flex items-center gap-3 rounded-md bg-accent-soft p-3">
+          <Icon name="moon" className="text-accent" />
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <div className="text-sm font-bold text-ink">{night[lang]}</div>
+            <div className="text-xs leading-relaxed text-ink-soft">{writes[lang]}</div>
           </div>
-        ))}
+        </div>
+        <ArrowDown />
+        <div className="grid grid-cols-2 gap-2">
+          {flows.map((f) => (
+            <Box key={f.key} icon={f.outIcon} title={f.output[lang]} sub={f.extra?.[lang]} accent={!f.pending} pending={f.pending} />
+          ))}
+        </div>
       </div>
     </figure>
   );

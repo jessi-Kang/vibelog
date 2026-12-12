@@ -5,6 +5,7 @@ import { useLang } from "@/components/lang";
 import { AnnotatedText, useGlossary } from "@/components/glossary";
 import { PageContainer } from "@/components/page-container";
 import { SectionHeader } from "@/components/ui";
+import { HowDiagram, type HowFlow } from "@/components/how-diagram";
 
 interface Section {
   label: string;
@@ -12,8 +13,10 @@ interface Section {
   body: { ko: string; en: string }[];
   /** 본문 아래에 붙는 사이트 안 링크 하나 */
   link?: Ref;
-  /** 나란히 놓는 흐름 카드 — 재료 → 글 */
-  flows?: Flow[];
+  /** 본문 아래 흐름 그림 */
+  diagram?: HowFlow[];
+  /** 그림 아래 링크 여러 개 */
+  links?: Ref[];
   /** 흐름 카드 아래 문단 */
   after?: { ko: string; en: string }[];
 }
@@ -24,17 +27,33 @@ interface Ref {
   en: string;
 }
 
-interface Flow {
-  from: { ko: string; en: string };
-  to: { ko: string; en: string };
-  body: { ko: string; en: string };
-  link: Ref;
-}
 
 const INTRO = {
   ko: "안녕하세요. 저는 제시, 바이브 코딩을 즐기는 바이브 코더입니다. 여기는 제가 만들고 있는 것들의 기록이죠. 여기 올라오는 글은 [[commit]]을 재료로 [[pipeline]]이 매일 밤 씁니다. 단, 이 소개만은 예외입니다. 부디 같이 즐겨주세요.",
   en: "Hi, I'm Jessi — a vibe coder who enjoys vibe coding. This is a record of the things I'm building. The posts here are written every night by a [[pipeline]], with my [[commit]] as the material. Only this introduction is the exception. I hope you'll enjoy it with me.",
 };
+
+/** 기록이 글이 되는 갈래 — 갈래가 늘면 한 줄을 더한다 */
+const HOW_FLOWS: HowFlow[] = [
+  {
+    key: "devlog",
+    icon: "commit",
+    source: { ko: "커밋 기록", en: "Commit history" },
+    parts: { ko: "커밋 메시지 · 바뀐 파일 · PR · 작업 세션 요약", en: "Commit messages · changed files · PRs · session summaries" },
+    output: { ko: "데브로그", en: "Devlog" },
+    extra: { ko: "화면이 바뀐 날은 쇼츠도", en: "Plus a short on days the screen changed" },
+    outIcon: "file",
+  },
+  {
+    key: "channel",
+    icon: "photo",
+    source: { ko: "게시물 제작 기록", en: "Post making-of records" },
+    parts: { ko: "캡션 · 형식 · 하려던 것 · AI에게 준 지시문", en: "Caption · format · intent · instructions to the AI" },
+    output: { ko: "채널로그", en: "Channel log" },
+    extra: { ko: "게시물 3개가 모이면", en: "Once three posts gather" },
+    outIcon: "notes",
+  },
+];
 
 const SECTIONS: Section[] = [
   {
@@ -56,31 +75,20 @@ const SECTIONS: Section[] = [
     title: { ko: "어떻게 돌아가나", en: "How it works" },
     body: [
       {
-        ko: "기록은 두 갈래로 들어옵니다. 코드를 만드는 프로젝트에서는 커밋 기록이, GitHub 없이 운영하는 채널에서는 게시물마다 남긴 제작 기록이 들어옵니다. 어느 쪽이든 매일 밤 자동화가 그날 모인 기록을 읽고 AI가 한국어·영어로 글을 씁니다.",
-        en: "Records come in two ways. Projects that build code send their commit history; channels run without GitHub send the making-of record left with each post. Either way, every night automation reads what has gathered and AI writes the post in Korean and English.",
+        ko: "기록은 두 갈래로 들어옵니다. 코드를 만드는 프로젝트에서는 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약이 들어오고, GitHub 없이 AI와 같이 운영하는 SNS 채널에서는 게시물을 올릴 때마다 캡션과 게시물 형식, 만들 때 하려던 것, 콘텐츠를 만든 AI에게 준 지시문이 들어옵니다. 매일 밤 11시에 AI가 그날 모인 기록을 읽고 한국어·영어로 [[devlog]]와 채널로그를 씁니다.",
+        en: "Records come in two ways. Projects that build code send commit messages, changed files, PRs and work-session summaries; social channels I run with AI, without GitHub, send a record with every post: the caption, the format, what I meant to do with it, and the instructions I gave the AI that made it. Every night at 11, AI reads what has gathered and writes the [[devlog]] and channel logs in Korean and English.",
+      },
+      {
+        ko: "화면에서 달라진 것이 있는 날에는 데브로그를 세로 영상(쇼츠)으로도 만듭니다. 대본을 뽑고, 제 AI 보이스로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다. 채널로그는 게시물이 3개 모인 밤에 쓰고, 글 옆에 그 글이 다룬 게시물을 올린 순서대로 놓습니다.",
+        en: "On days when something changed on screen, the devlog also becomes a vertical video (a short): a drafted script, narration in my AI voice, and recordings of the actual deployed site. A channel log is written on the night three posts have gathered, with the posts it covers placed beside it in the order they went up.",
       },
     ],
-    flows: [
-      {
-        from: { ko: "커밋 기록", en: "Commit history" },
-        to: { ko: "데브로그", en: "Devlog" },
-        body: {
-          ko: "그날의 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약을 읽고 [[devlog]]를 씁니다. 로그인 없이 볼 수 있는 화면이 둘 이상인 사이트라면, 같은 밤에 그 글을 세로 영상으로도 만듭니다 — 대본을 뽑고, 제 AI 보이스로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다.",
-          en: "The day's commit messages, changed files, PRs and work-session summaries are read to write the [[devlog]]. If the site has at least two screens you can see without logging in, the same night it also becomes a vertical video — a drafted script, narration in my AI voice, and recordings of the actual deployed site.",
-        },
-        // 커밋이 곧 글이 되는 구조라, 어떤 규칙으로 커밋을 쓰는지가 이 흐름의 나머지 절반이다
-        link: { href: "/about/rules", ko: "커밋 규칙과 테마", en: "Commit rules and themes" },
-      },
-      {
-        from: { ko: "게시물 제작 기록", en: "Post making-of records" },
-        to: { ko: "채널로그", en: "Channel log" },
-        body: {
-          ko: "AI와 같이 운영하는 SNS 채널에는 커밋이 없어서, 게시물을 올릴 때마다 제작 기록이 이 사이트로 들어옵니다. 캡션과 게시물 형식(릴스·사진 몇 장), 만들 때 하려던 것, 콘텐츠를 만든 AI에게 준 지시문입니다. 게시물이 3개 모인 밤에 그 기록을 읽고 채널로그를 한 편 쓰고, 글 옆에는 그 글이 다룬 게시물을 올린 순서대로 놓습니다.",
-          en: "Social channels I run with AI have no commits, so each time a post goes up, its making-of record comes to this site: the caption, the format (a reel, or how many photos), what I meant to do with it, and the instructions I gave the AI that made it. On the night three posts have gathered, those records are read to write one channel log, with the posts it covers placed beside it in the order they went up.",
-        },
-        // 채널이 늘어도 맞도록 특정 채널이 아니라 채널 목록으로 보낸다
-        link: { href: "/channels", ko: "채널 보기", en: "See channels" },
-      },
+    diagram: HOW_FLOWS,
+    links: [
+      // 커밋이 곧 글이 되는 구조라, 어떤 규칙으로 커밋을 쓰는지가 이 흐름의 나머지 절반이다
+      { href: "/about/rules", ko: "커밋 규칙과 테마", en: "Commit rules and themes" },
+      // 채널이 늘어도 맞도록 특정 채널이 아니라 채널 목록으로 보낸다
+      { href: "/channels", ko: "채널 보기", en: "See channels" },
     ],
     after: [
       {
@@ -169,27 +177,21 @@ export function AboutClient() {
                 className="m-0 text-[15px] leading-relaxed text-ink-soft"
               />
             ))}
-            {s.flows && (
-              <div className="grid gap-3 sm:grid-cols-2">
-                {s.flows.map((f) => (
-                  <div key={f.link.href} className="flex flex-col gap-2 rounded-md bg-panel p-4">
-                    <div className="text-sm font-bold text-ink">
-                      {f.from[lang]} <span aria-hidden className="text-muted">→</span>
-                      <span className="sr-only">{lang === "ko" ? "에서" : "to"}</span> {f.to[lang]}
-                    </div>
-                    <AnnotatedText
-                      text={f.body[lang]}
-                      open={openNote}
-                      onToggle={setOpenNote}
-                      className="m-0 text-[15px] leading-relaxed text-ink-soft"
-                    />
-                    <Link
-                      href={f.link.href}
-                      className="hit mt-auto self-start text-sm font-medium text-accent transition-opacity duration-150 hover:opacity-85"
-                    >
-                      {f.link[lang]} →
-                    </Link>
-                  </div>
+            {s.diagram && (
+              <div className="my-1">
+                <HowDiagram flows={s.diagram} lang={lang} />
+              </div>
+            )}
+            {s.links && (
+              <div className="flex flex-wrap gap-x-6 gap-y-1">
+                {s.links.map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className="hit text-sm font-medium text-accent transition-opacity duration-150 hover:opacity-85"
+                  >
+                    {l[lang]} →
+                  </Link>
                 ))}
               </div>
             )}
