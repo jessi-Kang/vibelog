@@ -276,12 +276,30 @@ export async function focusOn(
 }
 
 /** 사이트의 화면 후보 — 내부 링크를 훑는다 (대본이 말한 것을 여기서 찾는다) */
+/** 녹화가 서버에 무엇을 쓰지 못하게 막는다 — 버튼을 누른 뒤부터 켜진다 (tapLink) */
+let blockWrites = false;
+let blockedWrites = 0;
+const READ_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+
+/** 버튼을 눌렀는데 그 결과가 서버 쓰기를 거쳐야 했다 — 막았으므로 누른 뒤 화면은 쓸 수 없다 */
+class BlockedWriteError extends Error {
+  constructor(public at: number) {
+    super("누른 뒤 서버 쓰기 요청이 있어 막았습니다");
+  }
+}
+
+// 이름만 봐도 상태를 바꾸는 버튼 — 쓰기를 막아 두더라도 누르지 않는다
+const RISKY_BUTTON =
+  /로그인|로그아웃|가입|탈퇴|삭제|지우|보내|전송|제출|결제|구매|신고|log ?in|log ?out|sign ?(in|up|out)|delete|remove|send|submit|pay|buy|report/i;
+
 /**
- * 보이는 글자로 링크를 찾아 누른다 (대본 tap, 12/12).
+ * 보이는 글자로 링크나 버튼을 찾아 누른다 (대본 tap, 12/12).
  *
- * **같은 사이트 안의 `<a href>`만 누른다.** 버튼·입력·보내기는 사이트의 상태를 바꿀 수 있다 — 녹화는
- * 사람이 보기 전에 밤마다 돌므로, 눌러서 무엇이 바뀌는지 모르는 것은 누르지 않는다. 새 창·내려받기 링크도
- * 뺀다. 못 찾거나 링크가 아니면 던지고, 부른 쪽은 그 화면에 머문다.
+ * **링크는 같은 사이트 안의 `<a href>`만**, 새 창·내려받기 링크는 뺀다. **버튼은 폼 밖의 것만** 누르고
+ * 이름이 로그인·삭제·보내기·결제 같은 것은 누르지 않는다. 녹화는 사람이 보기 전에 밤마다 돌므로, 버튼을
+ * 누르는 순간부터 그 녹화가 끝날 때까지 GET이 아닌 요청을 모두 막는다 — 게임 고르기 같은 버튼이
+ * 서버에 기록을 남기지 못하게. 누른 결과가 그 막힌 요청을 거쳐야 했으면 `BlockedWriteError`를 던져
+ * 부른 쪽이 누르기 전까지만 쓰게 한다. 못 찾으면 던지고, 부른 쪽은 그 화면에 머문다.
  *
  * 누르기 전 화면을 1.4초 붙잡는다 — 렌더가 그동안 누를 곳으로 다가가고 손가락을 띄운다.
  */
@@ -293,17 +311,21 @@ async function tapLink(
   since: () => number,
 ): Promise<NonNullable<DemoSegment["tap"]>> {
   const origin = new URL(base).origin;
+  const TARGETS = "a[href], button, [role=button]";
   let link = null;
+  let isButton = false;
   for (const text of texts) {
     if (!text) continue;
-    // 글자가 든 링크가 여럿이면 글자를 가장 꼭 맞게 감싼 것을 고른다 — 채널 이름을 누르려는데
+    // 글자가 든 대상이 여럿이면 글자를 가장 꼭 맞게 감싼 것을 고른다 — 채널 이름을 누르려는데
     // 그 이름이 요약에 든 글 카드가 먼저 걸려 글로 갔다 (12/12 시험 녹화)
-    const pick = await page.locator("a[href]").evaluateAll(
-      (as, [want, origin]) => {
+    const pick = await page.locator(TARGETS).evaluateAll(
+      (els, [want, origin, risky]) => {
+        const riskyRe = new RegExp(risky, "i");
         let best = -1;
         let bestScore = Infinity;
-        as.forEach((a, i) => {
-          const el = a as HTMLAnchorElement;
+        let bestButton = false;
+        els.forEach((node, i) => {
+          const el = node as HTMLElement;
           // 카드 전체를 덮는 링크는 글자 없이 aria-label만 가진다 (홈 채널 카드) — 접근 이름도 본다
           const text = (el.innerText || "").replace(/\s+/g, " ").trim();
           const label = (el.getAttribute("aria-label") || "").trim();
@@ -311,30 +333,40 @@ async function tapLink(
           if (!hit) return;
           const r = el.getBoundingClientRect();
           if (r.width === 0 || r.height === 0) return;
-          if (el.hasAttribute("download")) return;
-          if (el.target && el.target !== "_self") return;
-          try {
-            const u = new URL(el.href);
-            if (u.origin !== origin || u.href.split("#")[0] === location.href.split("#")[0]) return;
-          } catch {
-            return;
+          const button = el.tagName !== "A";
+          if (button) {
+            if ((el as HTMLButtonElement).disabled || el.getAttribute("aria-disabled") === "true") return;
+            if (el.closest("form") || el.closest("a[href]")) return;
+            if (riskyRe.test(hit)) return;
+          } else {
+            const a = el as HTMLAnchorElement;
+            if (a.hasAttribute("download")) return;
+            if (a.target && a.target !== "_self") return;
+            try {
+              const u = new URL(a.href);
+              if (u.origin !== origin || u.href.split("#")[0] === location.href.split("#")[0]) return;
+            } catch {
+              return;
+            }
           }
           const score = hit === want ? 0 : hit.length;
           if (score < bestScore) {
             bestScore = score;
             best = i;
+            bestButton = button;
           }
         });
-        return best;
+        return [best, bestButton] as const;
       },
-      [text, origin] as const,
+      [text, origin, RISKY_BUTTON.source] as const,
     );
-    if (pick >= 0) {
-      link = page.locator("a[href]").nth(pick);
+    if (pick[0] >= 0) {
+      link = page.locator(TARGETS).nth(pick[0]);
+      isButton = pick[1];
       break;
     }
   }
-  if (!link) throw new Error("같은 사이트로 가는 링크를 못 찾았습니다");
+  if (!link) throw new Error("누를 링크나 버튼을 못 찾았습니다");
   // 화면 밖이면 가운데로 — 이미 보이면 화면을 움직이지 않는다 (find로 맞춘 자리를 지킨다)
   await link.evaluate((a) => {
     const r = a.getBoundingClientRect();
@@ -362,9 +394,37 @@ async function tapLink(
   await page.waitForTimeout(1400);
   const from = page.url();
   const at = since();
+  const blockedBefore = blockedWrites;
+  if (isButton) blockWrites = true;
   await link.click();
-  await page.waitForURL((u) => u.href !== from, { timeout: 10000 });
-  await page.waitForLoadState("domcontentloaded");
+  if (isButton) {
+    // 버튼은 주소가 그대로일 수 있다 — 화면이 0.4초 동안 바뀌지 않을 때를 다 바뀐 것으로 본다 (최대 4초)
+    await page
+      .evaluate(
+        () => {
+          // 이름 붙은 함수를 두지 않는다 — tsx가 이름을 달아 주는 도우미(__name)가 브라우저에는 없다
+          const st = { t: 0 as unknown as ReturnType<typeof setTimeout>, obs: null as MutationObserver | null };
+          return new Promise<void>((done) => {
+            st.obs = new MutationObserver(() => {
+              clearTimeout(st.t);
+              st.t = setTimeout(done, 400);
+            });
+            st.t = setTimeout(done, 400);
+            setTimeout(done, 4000);
+            st.obs.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true });
+          }).then(() => {
+            st.obs?.disconnect();
+            clearTimeout(st.t);
+          });
+        },
+      )
+      .catch(() => {});
+    if (page.url() !== from) await page.waitForLoadState("domcontentloaded");
+    if (blockedWrites > blockedBefore) throw new BlockedWriteError(at);
+  } else {
+    await page.waitForURL((u) => u.href !== from, { timeout: 10000 });
+    await page.waitForLoadState("domcontentloaded");
+  }
   await waitForLang(page, lang);
   // 그림까지 뜬 뒤를 "준비됨"으로 본다 — 썸네일이 늦게 뜨며 번쩍이는 것을 렌더가 건너뛰게
   await page
@@ -543,6 +603,21 @@ export async function record(
     // 매달려 페이지 로드를 지연시킨다. 소재 녹화에는 폴백 폰트로 충분.
     await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
   }
+  // 버튼을 누른 뒤에는 서버 쓰기 요청을 막는다 (tapLink) — 녹화가 남의 게임 기록·통계를 바꾸지 않게.
+  // 나중에 건 경로가 먼저 불리므로 위의 글꼴 막기는 fallback으로 그대로 탄다
+  blockWrites = false;
+  blockedWrites = 0;
+  await context.route("**/*", (r) => {
+    const req = r.request();
+    if (blockWrites && !READ_METHODS.has(req.method())) {
+      // 방문 통계처럼 화면과 상관없는 전송은 막기만 하고 세지 않는다 — 세면 누른 뒤 화면을 늘 버리게 된다
+      const counts =
+        ["fetch", "xhr", "document"].includes(req.resourceType()) && !/\/_vercel\//.test(req.url());
+      if (counts) blockedWrites++;
+      return r.abort();
+    }
+    return r.fallback();
+  });
   if (lang === "en") {
     // 사이트의 전역 언어 설정(components/lang.tsx)과 같은 키
     await context.addInitScript(() => {
@@ -843,11 +918,14 @@ export async function record(
       // **링크를 누른다** (대본 tap). 누르기 전 화면을 잠깐 붙잡고, 눌러서 다음 화면이 다 뜨면 그 시각을
       // 적는다 — 렌더는 누르는 순간 그 시각으로 건너뛰어 페이지를 여는 중인 화면을 보여 주지 않는다
       let tapped: DemoSegment["tap"];
+      let cutAt: number | undefined;
       if (stop.tap && !picture) {
         const since = () => (Date.now() - started) / 1000 - readyAt - start;
         tapped = await tapLink(page, [stop.tap, stop.tapAlt], script.demo.url, lang, since).catch(
           (e) => {
-            console.log(`[record] 링크를 누르지 못했습니다 [${stop.tap}] — ${String(e?.message ?? e).slice(0, 80)}`);
+            // 눌렀는데 결과가 막힌 쓰기를 거쳐야 했다 — 누른 뒤 화면은 오류일 수 있어 그 앞에서 자른다
+            if (e instanceof BlockedWriteError) cutAt = start + e.at;
+            console.log(`[record] 누르지 못했습니다 [${stop.tap}] — ${String(e?.message ?? e).slice(0, 80)}`);
             return undefined;
           },
         );
@@ -855,10 +933,12 @@ export async function record(
           at = tapped.to;
           // 다음 화면을 볼 틈 — 정류장 시간이 짧아도 누른 뒤 3초는 남긴다
           until = Math.max(until, Date.now() + 3000);
-          console.log(`[record] 링크 누름 [${stop.tap}] → ${tapped.to} (${tapped.at}s, 준비 ${tapped.after}s)`);
+          console.log(`[record] 누름 [${stop.tap}] → ${tapped.to} (${tapped.at}s, 준비 ${tapped.after}s)`);
         }
       }
-      if (kind || picture || tapped) {
+      if (cutAt != null) {
+        // 잘라 쓸 구간이라 더 붙잡을 것이 없다
+      } else if (kind || picture || tapped) {
         // 가리킨 것을 붙잡고, 또는 그림 한 장을 띄운 채 **완전히 멈춘다.** 계속 스크롤하면 문장이 말하는
         // 동안 화면이 그 요소를 지나쳐 흘러간다.
         // 프레임이 죽어 보이지 않게 6px씩 흔들어 봤는데 그게 머뭇거리며
@@ -878,7 +958,7 @@ export async function record(
         ...(aspect != null ? { aspect } : {}),
         ...(tapped ? { tap: tapped } : {}),
         start: Number(start.toFixed(2)),
-        end: Number(((Date.now() - started) / 1000 - readyAt).toFixed(2)),
+        end: Number((cutAt ?? (Date.now() - started) / 1000 - readyAt).toFixed(2)),
       });
     }
     fs.writeFileSync(
