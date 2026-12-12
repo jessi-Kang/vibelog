@@ -11,6 +11,9 @@ import { useState } from "react";
 import { useLang } from "./lang";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import type { ChannelPostRef } from "@/lib/content";
+import { cpostId } from "@/lib/item-id";
+import { useLiveHidden } from "./live-hidden";
+import { HiddenChip, usePrivate } from "./private-data";
 
 /** 게시물을 팝업으로 열 값 — 릴스는 영상, 사진은 낱장 전부. 사본이 없으면 null (게시물 탭·성과 탭이 같이 쓴다) */
 export function postMedia(
@@ -64,13 +67,30 @@ export function postKind(p: Pick<ChannelPostRef, "type" | "count" | "images" | "
 
 const kstDay = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 
-/** logHref가 없으면 아직 채널로그 글에 들어가지 않은 게시물이다 (components/live-channel-posts.tsx) */
-export type GridPost = ChannelPostRef & { logHref?: string };
+/** logHref가 없으면 아직 채널로그 글에 들어가지 않은 게시물이다 (components/live-channel-posts.tsx).
+ * hidden은 관리자가 이 게시물 하나를 숨겼다는 것 — 관리자 자료(app/api/private)에서 온 것만 붙는다 */
+export type GridPost = ChannelPostRef & { logHref?: string; hidden?: boolean };
 
-export function ChannelPostsGrid({ posts }: { posts: GridPost[] }) {
+/**
+ * 하나씩 숨긴 게시물 — 방문자에게는 빼고, 관리자에게는 칩을 붙여 남긴다. 방금 숨긴 것(바로 반영 목록)도 같이 본다.
+ * 게시물 탭·글의 원료 칸·성과 카드가 같이 쓴다
+ */
+export function useShownPosts<T extends Pick<ChannelPostRef, "permalink"> & { hidden?: boolean }>(channel: string, posts: T[]): (T & { hidden: boolean; vid?: string })[] {
+  const live = useLiveHidden();
+  const admin = usePrivate() != null;
+  return posts
+    .map((p) => {
+      const vid = cpostId(channel, p.permalink);
+      return { ...p, vid, hidden: Boolean(p.hidden || (vid && live.cpost.has(vid))) };
+    })
+    .filter((p) => admin || !p.hidden);
+}
+
+export function ChannelPostsGrid({ channel, posts: all }: { channel: string; posts: GridPost[] }) {
   const { lang } = useLang();
   const en = lang === "en";
   const [media, setMedia] = useState<LightboxMedia | null>(null);
+  const posts = useShownPosts(channel, all);
   const captionOf = (p: GridPost) => (en ? (p.captionEn ?? p.caption) : p.caption);
   const cls = "group relative block aspect-[3/4] w-full cursor-pointer overflow-hidden rounded-sm border-0 bg-panel2 p-0";
 
@@ -93,9 +113,10 @@ export function ChannelPostsGrid({ posts }: { posts: GridPost[] }) {
       <ul className="m-0 grid list-none grid-cols-3 gap-1.5 p-0 sm:gap-2">
         {posts.map((p) => {
           const label = captionOf(p);
-          const open = postMedia(p, label);
+          const base = postMedia(p, label);
+          const open = base && p.vid ? { ...base, visibility: { kind: "cpost" as const, id: p.vid, hidden: Boolean(all.find((x) => x.permalink === p.permalink)?.hidden) } } : base;
           return (
-            <li key={`${p.postedAt}-${p.permalink ?? ""}`}>
+            <li key={`${p.postedAt}-${p.permalink ?? ""}`} className="flex flex-col gap-1">
               {open ? (
                 <button
                   type="button"
@@ -117,6 +138,11 @@ export function ChannelPostsGrid({ posts }: { posts: GridPost[] }) {
                 <div role="img" aria-label={label} className={cls}>
                   {inner(p)}
                 </div>
+              )}
+              {p.hidden && (
+                <span>
+                  <HiddenChip by="cpost" />
+                </span>
               )}
             </li>
           );

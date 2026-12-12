@@ -157,7 +157,7 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
           tabs={[
             { key: "logs", ko: "채널로그", en: "Channel log", count: logs.length, add: "logs", body: timeline },
             { key: "posts", ko: "게시물", en: "Posts", count: posts.length, add: "channelPosts", body: grid, source: true },
-            ...(insights ? [{ key: "insights", ko: "성과", en: "Insights", body: <ChannelInsights data={insights} /> }] : []),
+            ...(insights ? [{ key: "insights", ko: "성과", en: "Insights", body: <ChannelInsights channel={channel.slug} data={insights} /> }] : []),
           ]}
         />
       </div>

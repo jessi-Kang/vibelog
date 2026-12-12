@@ -15,6 +15,8 @@ import { fmtNum } from "@/lib/format";
 import { multiKind, type InsightPostView, type InsightsView } from "@/lib/channel-insights";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { PlayMark, StackMark, postMedia, postMediaLabel } from "./channel-posts-grid";
+import { useLiveHidden } from "./live-hidden";
+import { usePrivate } from "./private-data";
 
 const POST_COLOR = ["var(--color-line-strong)", "var(--color-post-1)", "var(--color-post-2)", "var(--color-post-3)", "var(--color-post-4)"];
 const colorOf = (p: InsightPostView) => POST_COLOR[p.color ?? 0];
@@ -604,8 +606,12 @@ function PostCard({ p, tone, en, onOpen }: { p: InsightPostView; tone: Record<st
 
 // ---- 탭 ----
 
-export function ChannelInsights({ data }: { data: InsightsView }) {
+export function ChannelInsights({ channel, data: raw }: { channel: string; data: InsightsView }) {
   const { lang } = useLang();
+  // 관리자가 방금 숨긴 게시물은 방문자 화면의 그래프·카드에서 뺀다 (components/live-hidden.tsx)
+  const live = useLiveHidden();
+  const admin = usePrivate() != null;
+  const data = admin ? raw : { ...raw, posts: raw.posts.filter((p) => !live.cpost.has(`${channel}/${p.code}`)) };
   const en = lang === "en";
   const w = data.week;
   const colored = data.posts.filter((p) => p.color).sort((a, b) => a.n - b.n);

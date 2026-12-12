@@ -29,16 +29,18 @@ function useHidden(repo: string, on: boolean, live = false) {
   const priv = usePrivate();
   const fresh = useLiveChannelPosts(live ? repo : undefined);
   const posts: PrivateDevlog[] = on ? (priv?.devlogs ?? []).filter((d) => d.repo === repo && d.hiddenBy === "post") : [];
-  const shorts: ShortsMeta[] = on ? (priv?.shorts ?? []).filter((s) => s.repo === repo && s.hiddenBy === "post") : [];
+  const shorts: ShortsMeta[] = on ? (priv?.shorts ?? []).filter((s) => s.repo === repo && (s.hiddenBy === "post" || s.hiddenBy === "short")) : [];
+  // 하나씩 숨긴 게시물 — 글째 숨긴 것은 posts가 이미 담는다
+  const hiddenPosts: GridPost[] = on ? (priv?.hiddenChannelPosts ?? []).filter((p) => p.repo === repo).map(({ repo: _r, ...p }) => ({ ...p, hidden: true })) : [];
   const count = (kind: HiddenKind) =>
     kind === "logs"
       ? posts.length
       : kind === "dayLogs"
         ? posts.filter((d) => !d.intro).length
         : kind === "channelPosts"
-          ? posts.reduce((n, d) => n + (d.channelPosts?.length ?? 0), 0) + fresh.length
+          ? posts.reduce((n, d) => n + (d.channelPosts?.length ?? 0), 0) + fresh.length + hiddenPosts.length
           : shorts.length;
-  return { posts, shorts, fresh, count };
+  return { posts, shorts, fresh, hiddenPosts, count };
 }
 
 /** 탭 — add가 붙은 탭은 숨긴 것까지 센다 */
@@ -59,7 +61,7 @@ export function HiddenAwareCount({ repo, on, base, add, unit }: { repo: string; 
 /** 채널 게시물 수 — 릴스·사진 갈래까지 숨긴 글의 게시물을 더해 다시 센다 */
 export function ChannelPostsFact({ repo, on, posts }: { repo: string; on: boolean; posts: Pick<ChannelPostRef, "type">[] }) {
   const h = useHidden(repo, on, true);
-  const all = [...posts, ...h.posts.flatMap((d) => d.channelPosts ?? []), ...h.fresh];
+  const all = [...posts, ...h.posts.flatMap((d) => d.channelPosts ?? []), ...h.fresh, ...h.hiddenPosts];
   const reels = all.filter((p) => p.type === "reel").length;
   const photos = all.filter((p) => p.type === "post").length;
   return (
@@ -76,7 +78,7 @@ export function HiddenAwareDate({ repo, on, dates, source, pick }: { repo: strin
   const extra =
     source === "dayLogs"
       ? h.posts.filter((d) => !d.intro).map((d) => d.date)
-      : [...h.posts.flatMap((d) => d.channelPosts ?? []), ...h.fresh].map((p) => p.postedAt);
+      : [...h.posts.flatMap((d) => d.channelPosts ?? []), ...h.fresh, ...h.hiddenPosts].map((p) => p.postedAt);
   const days = [...dates, ...extra].map((x) => (x.length > 10 ? kstDay(x) : x)).sort();
   const day = pick === "first" ? days[0] : days.at(-1);
   return day ? <T ko={fmtDate(day)} en={fmtDate(day, "en")} /> : <>—</>;
@@ -90,14 +92,14 @@ export function EmptyUnlessHidden({ repo, on, add, children }: { repo: string; o
 /** 채널 게시물 탭 — 숨긴 글에 딸린 게시물과 아직 글이 안 된 새 게시물도 올린 순서에 섞는다 */
 export function HiddenAwareChannelGrid({ repo, on, posts, empty }: { repo: string; on: boolean; posts: GridPost[]; empty: ReactNode }) {
   const h = useHidden(repo, on, true);
-  const known = [...posts, ...h.posts.flatMap((d) => (d.channelPosts ?? []).map((p) => ({ ...p, logHref: d.href })))];
+  const known = [...posts, ...h.posts.flatMap((d) => (d.channelPosts ?? []).map((p) => ({ ...p, logHref: d.href }))), ...h.hiddenPosts];
   const ids = new Set(known.map(livePostId));
   const all: GridPost[] = [...known, ...h.fresh.filter((p) => !ids.has(livePostId(p)))];
   // 형식 갈래 — 릴스·사진 한 장·여러 장. 하나도 없는 갈래는 메뉴에 두지 않는다
   const kinds = POST_KINDS.map((k) => ({ ...k, count: all.filter((p) => postKind(p) === k.key).length })).filter((k) => k.count > 0);
   const { order, filter } = useSourceView(kinds, { ko: "형식", en: "Type" });
   const shown = byOrder(filter === "all" ? all : all.filter((p) => postKind(p) === filter), (p) => p.postedAt, order);
-  return all.length > 0 ? <ChannelPostsGrid posts={shown} /> : <>{empty}</>;
+  return all.length > 0 ? <ChannelPostsGrid channel={repo} posts={shown} /> : <>{empty}</>;
 }
 
 /** 프로젝트 쇼츠 탭 — 숨긴 글의 쇼츠도 날짜순에 섞는다 */

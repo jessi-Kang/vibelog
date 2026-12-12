@@ -2,9 +2,14 @@
 /** 랩로그의 메모 카드 — 글의 오른쪽 칸과 주제 페이지 "메모" 탭이 같이 쓴다 */
 import Image from "next/image";
 import Link from "next/link";
+import { lnoteId } from "@/lib/item-id";
+import { useLiveHidden } from "./live-hidden";
+import { HiddenChip, usePrivate } from "./private-data";
+import { VisibilityToggle } from "./visibility-toggle";
 
 /** 랩로그의 원료 메모 (lib/content.ts LabNoteRef와 같은 모양) */
 export interface LabNote {
+  id?: string;
   at: string;
   tool?: string;
   task?: string;
@@ -13,6 +18,18 @@ export interface LabNote {
   image?: string;
   /** 메모에 캡처가 없어 웹에서 찾아 넣은 그림의 출처 */
   imageCredit?: { name: string; url?: string };
+  /** 관리자가 이 메모 하나를 숨겼다 — 관리자 자료(app/api/private)에서 온 것만 붙는다 */
+  hidden?: boolean;
+}
+
+/**
+ * 하나씩 숨긴 메모 — 방문자에게는 빼고, 관리자에게는 칩을 붙여 남긴다. 방금 숨긴 것(바로 반영 목록)도 같이 본다.
+ * 주제 페이지 메모 탭과 글의 오른쪽 칸이 같이 쓴다
+ */
+export function useShownNotes<T extends LabNote>(topic: string, notes: T[]): T[] {
+  const live = useLiveHidden();
+  const admin = usePrivate() != null;
+  return notes.map((n) => ({ ...n, hidden: Boolean(n.hidden || live.lnote.has(lnoteId(topic, n.id) ?? "")) })).filter((n) => admin || !n.hidden);
 }
 
 /** 메모 한 장 — 글의 오른쪽 칸과 주제 페이지 "메모" 탭이 같이 쓴다 */
@@ -22,6 +39,7 @@ export function LabNoteCard({
   en,
   onOpen,
   href,
+  topic,
 }: {
   note: LabNote;
   index?: number;
@@ -29,6 +47,8 @@ export function LabNoteCard({
   onOpen: (src: string, label: string) => void;
   /** 그 메모를 쓴 글 — 주제 페이지에서만 */
   href?: string;
+  /** 주제 — 있으면 관리자에게 숨김 눈 아이콘을 그린다 */
+  topic?: string;
 }) {
   const text = en ? (n.textEn ?? n.text) : n.text;
   return (
@@ -38,7 +58,9 @@ export function LabNoteCard({
           <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-panel2 px-1.5 font-mono text-2xs text-ink">{index}</span>
         )}
         {n.tool && <span className="font-sans text-xs font-bold text-ink">{n.tool}</span>}
+        {n.hidden && <HiddenChip by="lnote" />}
         <span className="ml-auto font-mono text-2xs tabular-nums text-muted">{n.at.slice(5, 10).replace("-", ".")}</span>
+        {topic && n.id && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} />}
       </span>
       <p className="m-0 font-sans text-sm leading-relaxed text-ink-soft">{text}</p>
       {n.image && (

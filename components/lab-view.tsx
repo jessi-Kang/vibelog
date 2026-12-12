@@ -93,7 +93,7 @@ export function LabView({ topic, logs }: { topic: LabTopic; logs: DevlogEntry[] 
 
   const grid =
     notes.length > 0 ? (
-      <LabNotesGrid notes={notes} />
+      <LabNotesGrid topic={topic.slug} notes={notes} />
     ) : (
       <EmptyState
         fill

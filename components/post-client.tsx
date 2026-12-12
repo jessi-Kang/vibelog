@@ -30,7 +30,10 @@ import { Thumb } from "./shorts-grid";
 import { Card, EmptyState, SectionHeader, ShortMark } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
 import { LabNoteCard, type LabNote } from "./lab-note-card";
-import { HiddenChip } from "./private-data";
+import { HiddenChip, usePrivate } from "./private-data";
+import { useLiveHidden } from "./live-hidden";
+import { useShownPosts } from "./channel-posts-grid";
+import { useShownNotes } from "./lab-note-card";
 import { fmtDate } from "@/lib/format";
 import { PostFigure as Figure, PostVideoFigure } from "./post-figure";
 import type { PostVideo } from "@/lib/post-video";
@@ -264,6 +267,14 @@ export function PostClient({
     return () => setPostRepo(undefined);
   }, [post.repo, post.channel, post.lab]);
   const [media, setMedia] = useState<LightboxMedia | null>(null);
+  // 관리자가 방금 숨긴 쇼츠·게시물·메모(바로 반영 목록) — 방문자에게는 빼고, 관리자에게는 칩을 붙여 남긴다.
+  // 배포가 끝나면 미리 만든 페이지에서도 빠진다 (lib/visibility.ts)
+  const live = useLiveHidden();
+  const admin = usePrivate() != null;
+  const shortHidden = Boolean(post.short && live.short.has(`${post.repo}/${post.date}`));
+  const short = shortHidden && !admin ? undefined : post.short;
+  const shownChannelPosts = useShownPosts(post.repo, post.channel ? [...post.channel.posts].sort((x, y) => x.postedAt.localeCompare(y.postedAt)) : []);
+  const shownLabNotes = useShownNotes(post.repo, post.lab ? [...post.lab.notes].sort((x, y) => x.at.localeCompare(y.at)) : []);
   // 원료 git log — 10개 넘는 날은 접어서 시작 (frontmatter엔 전부 실려 있다)
   const [showAllShas, setShowAllShas] = useState(false);
   /** 접혀 있어 아래에 "전부 보기" 버튼이 따라붙는 상태 */
@@ -310,9 +321,10 @@ export function PostClient({
   const openShort = (v: "ko" | "en") =>
     setMedia({
       kind: "video",
-      sources: post.short?.media ?? {},
+      sources: short?.media ?? {},
       lang: v,
       label: `${post.title} 쇼츠`,
+      visibility: { kind: "short", id: `${post.repo}/${post.date}`, hidden: false },
     });
 
   // 프로젝트 이름은 메타 줄 맨 앞에 둔다 (시안 B —
@@ -378,7 +390,7 @@ export function PostClient({
               {m}
             </span>
           ))}
-          {post.short && (
+          {short && (
             <span className="ml-1 inline-flex">
               <ShortMark label={en ? "has short" : "쇼츠 있음"} size={13} />
             </span>
@@ -520,18 +532,18 @@ export function PostClient({
 
   // 쇼츠가 없으면 영역 자체를 뺀다. 스크린샷 섹션은 삭제 —
   // 정보가 얇았고(어제의 이 사이트 모습), 실제 화면은 쇼츠 데모가 보여준다.
-  const thumb = post.short && (
+  const thumb = short && (
     <Thumb
       s={{
         day: post.day,
-        hook: post.short.hook ?? post.title,
-        hookKeywords: post.short.hookKeywords ?? [],
-        template: post.short.template,
-        duration: post.short.duration,
+        hook: short.hook ?? post.title,
+        hookKeywords: short.hookKeywords ?? [],
+        template: short.template,
+        duration: short.duration,
         // EN으로 읽는 중이면 영어 훅 프레임 — 아직 없으면(구버전) ko 폴백
         poster: en
-          ? (post.short.media?.posterEn ?? post.short.media?.poster)
-          : post.short.media?.poster,
+          ? (short.media?.posterEn ?? short.media?.poster)
+          : short.media?.poster,
       }}
     />
   );
@@ -540,15 +552,17 @@ export function PostClient({
   // 사진은 크게 보기. 글이 다룬 순서(올린 순서)대로 둔다
   // 캡션은 원문이 한국어다 — 영어로 읽는 중이면 번역한 첫 줄을 쓴다 (없으면 원문)
   const captionOf = (p: ChannelPost) => (en ? (p.captionEn ?? p.caption) : p.caption);
-  const channelPosts = post.channel ? [...post.channel.posts].sort((x, y) => x.postedAt.localeCompare(y.postedAt)) : [];
+  const channelPosts = shownChannelPosts;
   const kindOf = (p: ChannelPost) =>
     p.type === "reel" ? (en ? "Reel" : "릴스") : p.slides ? multiKind(p.slides.length, p.slides.filter((x) => x.video).length, en) : p.count ? multiKind(p.count, 0, en) : p.type === "post" ? (en ? "Photo" : "사진") : en ? "Post" : "게시물";
-  const openChannelPost = (p: ChannelPost) =>
+  const openChannelPost = (p: (typeof channelPosts)[number]) => {
+    const visibility = p.vid ? { visibility: { kind: "cpost" as const, id: p.vid, hidden: false } } : {};
     setMedia(
       p.video
-        ? { kind: "video", sources: { ko: p.video }, lang: "ko", label: captionOf(p) }
-        : { kind: "image", src: p.image!, label: captionOf(p), slides: p.slides ?? (p.images ?? [p.image!]).map((image) => ({ image })) },
+        ? { kind: "video", sources: { ko: p.video }, lang: "ko", label: captionOf(p), ...visibility }
+        : { kind: "image", src: p.image!, label: captionOf(p), slides: p.slides ?? (p.images ?? [p.image!]).map((image) => ({ image })), ...visibility },
     );
+  };
   const channelAside = channelPosts.length > 0 && (
     <aside className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
       <h2 className="m-0 text-md font-bold text-ink">
@@ -595,6 +609,7 @@ export function PostClient({
                   </span>
                   <span className="font-sans text-xs font-medium text-ink">{kindOf(p)}</span>
                   <span className="font-mono text-2xs text-muted">{p.postedAt.slice(5, 10).replace("-", ".")}</span>
+                  {p.hidden && <HiddenChip by="cpost" />}
                 </span>
                 <span className="line-clamp-3 font-sans text-sm leading-normal text-ink-soft">{caption}</span>
                 {p.permalink && (
@@ -617,7 +632,7 @@ export function PostClient({
   );
   // 랩로그는 오른쪽 칸에 그 글이 읽은 메모를 남긴 순서대로 둔다 — 짧은 메모가 글에서 어떻게 풀렸는지
   // 나란히 볼 수 있게. 사진이 있으면 누르면 크게 보기
-  const labNotes = post.lab ? [...post.lab.notes].sort((x, y) => x.at.localeCompare(y.at)) : [];
+  const labNotes = shownLabNotes;
   const inBody = new Set((post.videos ?? []).map((v) => v.src));
   const labAside = labNotes.length > 0 && (
     <aside className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
@@ -628,18 +643,23 @@ export function PostClient({
         {labNotes.map((n, i) => (
           <li key={`${n.at}-${i}`}>
             {/* 본문 사이에 이미 넣은 캡처는 메모 칸에서 다시 그리지 않는다 — 같은 그림이 두 번 나왔다 */}
-            <LabNoteCard note={inBody.has(n.image ?? "") ? { ...n, image: undefined } : n} index={i + 1} en={en} onOpen={(src, label) => setMedia({ kind: "image", src, label, fit: "screen" })} />
+            <LabNoteCard note={inBody.has(n.image ?? "") ? { ...n, image: undefined } : n} topic={post.repo} index={i + 1} en={en} onOpen={(src, label) => setMedia({ kind: "image", src, label, fit: "screen" })} />
           </li>
         ))}
       </ol>
     </aside>
   );
-  const aside = post.short && (
+  const aside = short && (
     <aside className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
       <h2 className="m-0 text-md font-bold text-ink">
         {en ? "This post's short" : "이 글의 쇼츠"}
       </h2>
-      {post.short.media?.ko || post.short.media?.en ? (
+      {shortHidden && (
+        <span className="-mt-2">
+          <HiddenChip by="short" />
+        </span>
+      )}
+      {short.media?.ko || short.media?.en ? (
         <button
           type="button"
           aria-label={en ? "Play short" : "쇼츠 재생"}
@@ -672,7 +692,7 @@ export function PostClient({
         .filter(([, on]) => Boolean(on))
         .map(([k]) => ({ key: k, label: (headings as Record<string, string>)[k] }))
     : [];
-  const tocAside = !post.short && !post.channel && !post.lab && (tocItems.length > 1 || sameProject.length > 0) && (
+  const tocAside = !short && !post.channel && !post.lab && (tocItems.length > 1 || sameProject.length > 0) && (
     <aside className="hidden lg:sticky lg:top-[90px] lg:flex lg:flex-col lg:gap-6">
       {tocItems.length > 1 && (
         <nav aria-label={en ? "In this post" : "이 글의 차례"} className="flex flex-col gap-2.5">

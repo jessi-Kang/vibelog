@@ -7,7 +7,7 @@
  * 하나 더 보내지 않으려는 것이다. 한 페이지의 여러 칸이 같은 요청 하나를 나눠 쓴다.
  */
 import { useEffect, useState } from "react";
-import type { ChannelCard, ChannelPostRef, Project, RunLog, ShortsMeta } from "@/lib/content";
+import type { ChannelCard, ChannelPostRef, LabNoteRef, Project, RunLog, ShortsMeta } from "@/lib/content";
 import { fetchNotes } from "./notify-bell";
 import { useLang } from "./lang";
 
@@ -31,12 +31,17 @@ export interface PrivateDevlog {
   channelPosts?: ChannelPostRef[];
 }
 
-export type HiddenBy = "post" | "channel" | "project";
+/** short·cpost·lnote는 쇼츠·게시물·메모 하나만 숨긴 것 */
+export type HiddenBy = "post" | "channel" | "project" | "short" | "cpost" | "lnote";
 
 export interface PrivateData {
   projects: Project[];
   devlogs: PrivateDevlog[];
   shorts: (ShortsMeta & { title: string; titleEn?: string; href?: string; hiddenBy: HiddenBy })[];
+  /** 하나씩 숨긴 채널 게시물 — repo는 채널. logHref가 없으면 아직 글에 들어가지 않은 것 */
+  hiddenChannelPosts?: (ChannelPostRef & { repo: string; logHref?: string })[];
+  /** 하나씩 숨긴 실험실 메모 — repo는 주제 */
+  hiddenLabNotes?: (LabNoteRef & { repo: string; logHref: string })[];
   /** 공개 전 채널의 홈 "채널" 칸 (lib/channels.ts PUBLIC_CHANNELS) */
   channels?: (ChannelCard & { hiddenChannel?: boolean; visibleLogs?: number })[];
   run: RunLog | null;
@@ -77,6 +82,9 @@ const HIDDEN_LABEL: Record<HiddenBy, { ko: string; en: string }> = {
   post: { ko: "숨긴 글", en: "hidden post" },
   channel: { ko: "숨긴 채널", en: "hidden channel" },
   project: { ko: "숨긴 프로젝트", en: "hidden project" },
+  short: { ko: "숨긴 쇼츠", en: "hidden short" },
+  cpost: { ko: "숨긴 게시물", en: "hidden post" },
+  lnote: { ko: "숨긴 메모", en: "hidden note" },
 };
 
 export function HiddenChip({ by }: { by: HiddenBy }) {
