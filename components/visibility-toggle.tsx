@@ -76,18 +76,21 @@ export function VisibilityToggle({ kind, id, hidden, className = "" }: { kind: V
     }
   };
 
+  // 상태는 짧게 — 사이드 카드(340px)·320 화면에서도 버튼과 한 줄에 들게. 무엇의 상태인지는 aria-label이 말한다
   const what = LABEL[kind][en ? "en" : "ko"];
-  const now = en
-    ? `${what} is ${hidden ? "hidden from visitors" : "visible to visitors"}`
-    : `${what}${kind === "project" ? "는" : "은"} 방문자에게 ${hidden ? "숨겨져 있습니다" : "보입니다"}`;
+  const now = en ? (hidden ? "Hidden from visitors" : "Visible to visitors") : hidden ? "방문자에게 숨김" : "방문자에게 보임";
   const waiting = en
     ? `Changing to ${pending ? "hidden" : "public"}. It shows up once the deploy finishes, in a few minutes.`
     : `${pending ? "숨김으로" : "공개로"} 바꾸는 중입니다. 배포가 끝나면 몇 분 뒤 반영됩니다.`;
 
   return (
-    <div className={`flex flex-col gap-2 rounded-lg border border-line px-3.5 py-2.5 ${className}`}>
-      <div className="flex min-h-[30px] flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-        <span className="flex min-w-0 items-center gap-2 font-sans text-sm text-muted">
+    <div
+      role="group"
+      aria-label={en ? `${what}: visibility` : `${what} 공개 설정`}
+      className={`flex flex-col gap-2 rounded-lg border border-line py-2 pl-3 pr-2 ${className}`}
+    >
+      <div className="flex min-h-[30px] items-center gap-3">
+        <span className="flex min-w-0 flex-1 items-center gap-2 font-sans text-sm text-muted">
           <span className="inline-flex flex-none items-center rounded-xs border border-line-strong px-1.5 py-px text-2xs font-medium leading-normal">
             {en ? "admin" : "관리자"}
           </span>
