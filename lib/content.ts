@@ -5,7 +5,7 @@ import type { PostFigure } from "../scripts/figure-types";
 import { cleanVideos, type PostVideo } from "./post-video";
 import { firstTermsOnly, plainTerms, termsOnly } from "./term-marker";
 import { aliasName, hiddenSlugs, isHiddenProject } from "./hidden-projects";
-import { allChannels, platformUrl } from "./channels";
+import { allChannels, isHiddenChannel, platformUrl, PUBLIC_CHANNELS } from "./channels";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -176,6 +176,8 @@ export function includeHiddenProjects(): void {
   showHidden = true;
 }
 const visible = (slug: string, all?: boolean) => showHidden || all === true || !isHiddenProject(slug);
+/** 채널은 lib/channels.ts의 PUBLIC_CHANNELS에 든 것만 방문자에게 보인다 */
+const channelVisible = (slug: string, all?: boolean) => showHidden || all === true || !isHiddenChannel(slug);
 /** all: 숨긴 프로젝트까지 — 관리자 전용 화면(/private, /api/private)만 쓴다 */
 export interface ContentOpts {
   all?: boolean;
@@ -463,10 +465,11 @@ function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
 
 export function getDevlogs(repo?: string, opts: ContentOpts = {}): DevlogEntry[] {
   // 채널 로그(content/channel/<slug>/)도 같은 목록에 섞는다 — 홈·피드·글 주소·댓글·RSS가 그대로 쓴다
-  const dirs = [path.join(CONTENT_DIR, "devlog"), path.join(CONTENT_DIR, "channel")].filter((d) => fs.existsSync(d));
+  const channelDir = path.join(CONTENT_DIR, "channel");
+  const dirs = [path.join(CONTENT_DIR, "devlog"), channelDir].filter((d) => fs.existsSync(d));
   const names = (dir: string) =>
     (repo ? [repo] : fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)).filter((r) =>
-      visible(r, opts.all),
+      dir === channelDir ? channelVisible(r, opts.all) : visible(r, opts.all),
     );
 
   // 얕은 복사 — 아래에서 continues·short를 글마다 고쳐 쓰므로 캐시한 것을 건드리지 않게
@@ -577,6 +580,13 @@ export function getRunLog(opts: ContentOpts = {}): RunLog | null {
   try {
     const log = JSON.parse(fs.readFileSync(file, "utf8")) as RunLog;
     if (showHidden || opts.all) return log;
+    // 숨긴 채널(lib/channels.ts PUBLIC_CHANNELS 밖)을 말하는 줄은 통째로 뺀다 — 채널은 별칭 카드가 없다.
+    // 채널 이름이 없는 채널 단계 줄("channel  · 실패")도 공개한 채널이 하나도 없으면 뺀다
+    const hiddenCh = hiddenChannelSlugs();
+    const noPublicChannel = PUBLIC_CHANNELS.size === 0;
+    const aboutHiddenChannel = (t: string) =>
+      hiddenCh.some((s) => t.includes(s)) || (noPublicChannel && /^channel\s/.test(t));
+    log.lines = log.lines.filter((l) => !aboutHiddenChannel(l.text));
     // 숨긴 프로젝트를 말하는 줄은 남기되 이름을 "미공개 프로젝트 A"로 바꾼다. 글 주소
     // (Anchor/2026-10-17.md)도 날짜까지 통째로 바꾼다 — 주소에 레포 이름이 들어 있다.
     // 화면용 이름 목록(project-name.ts)에는 숨긴 프로젝트가 없으므로 projects.json에서 읽는다
@@ -613,6 +623,13 @@ export function introPost(repo: string, opts: ContentOpts = {}): DevlogEntry | u
   return getDevlogs(repo, opts).find((d) => d.intro);
 }
 
+/** 숨긴 채널 — 채널 목록과 content/channel/ 폴더를 합쳐 본다 (목록이 아직 없는 채널도 있다) */
+export function hiddenChannelSlugs(): string[] {
+  const dir = path.join(CONTENT_DIR, "channel");
+  const dirs = fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : [];
+  return [...new Set([...allChannels().map((c) => c.slug), ...dirs])].filter(isHiddenChannel);
+}
+
 /** 홈 "채널" 칸 — 채널 로그가 한 편이라도 있는 채널만 (시안 docs 채널 로그 B안) */
 export interface ChannelCard {
   slug: string;
@@ -624,8 +641,8 @@ export interface ChannelCard {
   lastDate: string;
 }
 
-export function getChannelCards(): ChannelCard[] {
-  const logs = getDevlogs().filter((d) => d.channel);
+export function getChannelCards(opts: ContentOpts = {}): ChannelCard[] {
+  const logs = getDevlogs(undefined, opts).filter((d) => d.channel);
   return allChannels()
     .map((c) => {
       const mine = logs.filter((d) => d.repo === c.slug);
