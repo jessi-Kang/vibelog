@@ -12,6 +12,12 @@
  * - lab: 공개 (실험실 주제 — 숨긴 적 없으면 보인다)
  * - post: 공개 (프로젝트·채널이 숨김이면 그 글도 숨김)
  *
+ * - short·cpost·lnote: 공개 (쇼츠 하나·채널 게시물 하나·실험실 메모 하나)
+ *
+ * 쇼츠·게시물·메모 하나는 문제가 생겼을 때 바로 내리려고 둔다 (12/13). 이 셋은 커밋·배포를 기다리지 않는다 —
+ * 누르면 Blob의 목록(lib/live-visibility.ts)에 먼저 적고, 방문자 브라우저가 그 목록을 받아 그 자리에서 뺀다
+ * (components/live-hidden.tsx). 커밋은 그대로 따라가서, 배포가 끝나면 미리 만든 페이지에서도 빠진다.
+ *
  * 새 대상(예: 실험실 기록)은 `VISIBILITY_KINDS`에 이름과 주소 모양을 더하고, 그 목록을 그리는
  * 자리에서 `overrideOf`로 거르면 버튼·API·워크플로는 그대로 쓴다.
  *
@@ -31,6 +37,12 @@ export const VISIBILITY_KINDS = {
   lab: /^[a-z0-9-]{1,100}$/,
   /** 글은 `레포/날짜` (채널로그는 `채널/날짜`) */
   post: /^[A-Za-z0-9._-]{1,100}\/\d{4}-\d{2}-\d{2}$/,
+  /** 쇼츠 하나 — 글과 같은 `레포/날짜`. 글은 그대로 두고 쇼츠만 뺀다 */
+  short: /^[A-Za-z0-9._-]{1,100}\/\d{4}-\d{2}-\d{2}$/,
+  /** 채널 게시물 하나 — `채널/게시물 코드` (인스타 주소의 /reel/<코드>/) */
+  cpost: /^[A-Za-z0-9._-]{1,100}\/[A-Za-z0-9_-]{1,64}$/,
+  /** 실험실 메모 하나 — `주제/메모 id` (content/lab-notes/<주제>.json의 id) */
+  lnote: /^[a-z0-9-]{1,100}\/[A-Za-z0-9._-]{1,100}$/,
 } as const;
 export type VisibilityKind = keyof typeof VISIBILITY_KINDS;
 
@@ -64,4 +76,19 @@ export function isHiddenLabTopic(slug: string): boolean {
 /** 글 하나만 숨겼나 — 프로젝트·채널 숨김은 따로 본다 */
 export function isHiddenPost(repo: string, date: string): boolean {
   return overrideOf("post", `${repo}/${date}`) === "hidden";
+}
+
+/** 쇼츠만 숨겼나 — 글 하나를 숨기면 그 글의 쇼츠도 같이 빠진다 (getShorts) */
+export function isHiddenShort(repo: string, date: string): boolean {
+  return overrideOf("short", `${repo}/${date}`) === "hidden";
+}
+
+/** 채널 게시물 하나를 숨겼나 — 게시물 코드로 */
+export function isHiddenChannelPost(slug: string, code: string | undefined): boolean {
+  return Boolean(code) && overrideOf("cpost", `${slug}/${code}`) === "hidden";
+}
+
+/** 실험실 메모 하나를 숨겼나 — 메모 id로 (남긴 시각은 겹칠 수 있다) */
+export function isHiddenLabNote(topic: string, id: string | undefined): boolean {
+  return Boolean(id) && overrideOf("lnote", `${topic}/${id}`) === "hidden";
 }
