@@ -42,8 +42,8 @@ const SECTIONS: Section[] = [
     title: { ko: "왜 만들었나", en: "Why this exists" },
     body: [
       {
-        ko: "바이브 코딩으로 이것저것 만들다 보면, 만드는 과정이 커밋 기록 속에만 남고 흩어집니다. 기록을 사람이 쓰자니 하루 이틀은 쓰다가 결국 안 쓰게 되고요.",
-        en: "When you vibe-code your way through projects, the making of them survives only inside commit logs, scattered. And if a human has to write the journal, it lasts a day or two before it stops.",
+        ko: "바이브 코딩으로 이것저것 만들다 보면, 만드는 과정이 커밋 기록 속에만 남고 흩어집니다. 기록을 직접 쓰자니 하루 이틀은 쓰다가 결국 안 쓰게 되고요.",
+        en: "When you vibe-code your way through projects, the making of them survives only inside commit logs, scattered. And when I try to write the journal myself, it lasts a day or two before I stop.",
       },
       {
         ko: "그래서 기록을 아예 AI에게 맡기는 실험을 시작했습니다. 저는 평소처럼 만들기만 하고, 매일 밤 11시에 자동화가 그날의 커밋을 읽어 제작기를 대신 씁니다. 이 사이트가 그 실험의 첫 번째 대상이고, 이 사이트를 만드는 과정 자체가 첫 콘텐츠입니다.",
@@ -56,27 +56,27 @@ const SECTIONS: Section[] = [
     title: { ko: "어떻게 돌아가나", en: "How it works" },
     body: [
       {
-        ko: "기록은 두 갈래로 들어옵니다. 코드를 만드는 프로젝트는 커밋이, GitHub 없이 운영하는 채널은 게시물이 글의 재료입니다. 어느 쪽이든 매일 밤 자동화가 그날 모인 기록을 읽고 AI가 한국어·영어로 글을 씁니다.",
-        en: "Records come in two ways. For projects that build code, the commits are the material; for channels run without GitHub, the posts are. Either way, every night automation reads what has gathered and AI writes the post in Korean and English.",
+        ko: "기록은 두 갈래로 들어옵니다. 코드를 만드는 프로젝트에서는 커밋 기록이, GitHub 없이 운영하는 채널에서는 게시물마다 남긴 제작 기록이 들어옵니다. 어느 쪽이든 매일 밤 자동화가 그날 모인 기록을 읽고 AI가 한국어·영어로 글을 씁니다.",
+        en: "Records come in two ways. Projects that build code send their commit history; channels run without GitHub send the making-of record left with each post. Either way, every night automation reads what has gathered and AI writes the post in Korean and English.",
       },
     ],
     flows: [
       {
-        from: { ko: "커밋", en: "Commits" },
+        from: { ko: "커밋 기록", en: "Commit history" },
         to: { ko: "데브로그", en: "Devlog" },
         body: {
-          ko: "그날의 커밋과 작업 기록으로 [[devlog]]를 씁니다. 로그인 없이 볼 수 있는 화면이 둘 이상인 사이트라면, 같은 밤에 그 글을 세로 영상으로도 만듭니다 — 대본을 뽑고, 미리 복제해 둔 제 목소리로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다.",
-          en: "The day's commits and work records become the [[devlog]]. If the site has at least two screens you can see without logging in, the same night it also becomes a vertical video — a drafted script, narration in a cloned copy of my voice, and recordings of the actual deployed site.",
+          ko: "그날의 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약을 읽고 [[devlog]]를 씁니다. 로그인 없이 볼 수 있는 화면이 둘 이상인 사이트라면, 같은 밤에 그 글을 세로 영상으로도 만듭니다 — 대본을 뽑고, 미리 복제해 둔 제 목소리로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다.",
+          en: "The day's commit messages, changed files, PRs and work-session summaries are read to write the [[devlog]]. If the site has at least two screens you can see without logging in, the same night it also becomes a vertical video — a drafted script, narration in a cloned copy of my voice, and recordings of the actual deployed site.",
         },
         // 커밋이 곧 글이 되는 구조라, 어떤 규칙으로 커밋을 쓰는지가 이 흐름의 나머지 절반이다
         link: { href: "/about/rules", ko: "커밋 규칙과 테마", en: "Commit rules and themes" },
       },
       {
-        from: { ko: "게시물", en: "Posts" },
+        from: { ko: "게시물 제작 기록", en: "Post making-of records" },
         to: { ko: "채널로그", en: "Channel log" },
         body: {
-          ko: "AI와 같이 운영하는 SNS 채널에는 커밋이 없어서, 게시물을 올릴 때마다 캡션과 만든 의도, AI에게 준 지시문이 이 사이트로 들어옵니다. 게시물이 3개 모인 밤에 그 기록으로 채널로그를 한 편 쓰고, 글 옆에는 그 글이 다룬 게시물을 올린 순서대로 놓습니다.",
-          en: "Social channels I run with AI have no commits, so each time a post goes up, its caption, what I meant by it and the instructions I gave the AI come to this site. On the night three posts have gathered, they become one channel log, with the posts it covers placed beside it in the order they went up.",
+          ko: "AI와 같이 운영하는 SNS 채널에는 커밋이 없어서, 게시물을 올릴 때마다 제작 기록이 이 사이트로 들어옵니다. 캡션과 게시물 형식(릴스·사진 몇 장), 만들 때 하려던 것, 콘텐츠를 만든 AI에게 준 지시문입니다. 게시물이 3개 모인 밤에 그 기록을 읽고 채널로그를 한 편 쓰고, 글 옆에는 그 글이 다룬 게시물을 올린 순서대로 놓습니다.",
+          en: "Social channels I run with AI have no commits, so each time a post goes up, its making-of record comes to this site: the caption, the format (a reel, or how many photos), what I meant to do with it, and the instructions I gave the AI that made it. On the night three posts have gathered, those records are read to write one channel log, with the posts it covers placed beside it in the order they went up.",
         },
         // 채널이 늘어도 맞도록 특정 채널이 아니라 채널 목록으로 보낸다
         link: { href: "/channels", ko: "채널 보기", en: "See channels" },
@@ -84,8 +84,8 @@ const SECTIONS: Section[] = [
     ],
     after: [
       {
-        ko: "글도 영상도 사람이 만들지 않습니다. 품질이 마음에 안 드는 날만 버튼 하나로 다시 만들게 합니다.",
-        en: "No human makes the posts or the videos. Only on days when the quality isn't right do I press one button to have them remade.",
+        ko: "글도 영상도 제가 만들지 않습니다. 품질이 마음에 안 드는 날에만 버튼 하나로 다시 만들게 합니다.",
+        en: "I don't make the posts or the videos. Only on days when the quality isn't right do I press one button to have them remade.",
       },
       {
         ko: "새 프로젝트를 등록하는 데 필요한 건 [[repo]]에 붙이는 [[topic]] 하나뿐입니다. 프로젝트 쪽에는 아무것도 설치하지 않습니다. topic을 달면 1시간 안에 카드가 생기고, 이유까지 적은 커밋이 5개 모인 밤부터 데브로그가 쌓입니다.",
