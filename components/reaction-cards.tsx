@@ -71,9 +71,7 @@ export function ReactionCards({ items, en }: { items: ChannelReaction[]; en: boo
           </dl>
           {r.metrics.every((m) => !m.verdict) && (
             <p className="m-0 mt-2 text-xs text-muted">
-              {en
-                ? `Only ${r.baseCount} earlier post${r.baseCount === 1 ? "" : "s"} of this format, so no comparison until there are 5.`
-                : `같은 형식의 앞 게시물이 ${r.baseCount}개라 5개가 모일 때까지 비교하지 않습니다.`}
+              {en ? `Compared from 5 posts of this format · now ${r.baseCount}` : `같은 형식 5개부터 비교 · 지금 ${r.baseCount}개`}
             </p>
           )}
         </li>
