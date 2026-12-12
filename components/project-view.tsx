@@ -115,11 +115,12 @@ export function ProjectView({
   );
 
   const timeline = (
-    <section className="flex flex-col gap-3.5">
+    <section className="flex flex-col gap-3.5 lg:flex-1">
       {!hidden && <PrivateRepoLogs repo={project.slug} />}
       {logs.length === 0 ? (
         <EmptyUnlessHidden repo={project.slug} on={!hidden} add="logs">
         <EmptyState
+          fill
           title={
             project.status === "resting" ? (
               <T
@@ -206,6 +207,7 @@ export function ProjectView({
                   shorts={shorts}
                   empty={
                   <EmptyState
+                    fill
                     title={<T ko="아직 이 프로젝트의 쇼츠가 없습니다" en="No shorts for this project yet" />}
                     body={
                       <T

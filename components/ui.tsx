@@ -84,6 +84,7 @@ export function EmptyState({
   hint,
   action,
   compact,
+  fill,
 }: {
   title: ReactNode;
   /** 이 상태가 페이지의 본문 전부일 때는 h1으로 — 페이지에 제목이 하나는 있어야 한다 */
@@ -92,13 +93,19 @@ export function EmptyState({
   hint?: string;
   action?: ReactNode;
   compact?: boolean;
+  /**
+   * 넓은 화면 2단(왼쪽 카드 + 오른쪽 탭)에서 탭 칸의 빈 화면 — 왼쪽 카드 아래 끝까지 늘린다.
+   * 글 몇 줄 높이의 점선 상자만 위에 떠 있으면 그 아래가 통째로 비어 화면이 덜 된 것처럼 보였다
+   * (12/12). 늘어나는 높이는 탭 칸(ViewTabs)이 행 높이를 채우는 것에서 온다. 좁은 화면은 그대로.
+   */
+  fill?: boolean;
 }) {
   return (
     <div
       role="status"
       className={`flex flex-col items-start gap-2 rounded-lg border border-dashed border-line-strong ${
         compact ? "px-[18px] py-4" : "px-[22px] py-7"
-      }`}
+      }${fill ? " lg:flex-1" : ""}`}
     >
       <TitleTag className="m-0 text-md font-bold leading-snug">{title}</TitleTag>
       {body && (

@@ -87,7 +87,7 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
   );
 
   const grid = (
-    <section data-grid className="flex flex-col gap-3.5">
+    <section data-grid className="flex flex-col gap-3.5 lg:flex-1">
       <HiddenAwareChannelGrid
         repo={channel.slug}
         on={!hidden}
@@ -95,8 +95,9 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
         empty={
           // 비어 있는 탭에 아무것도 그리지 않던 때는 고장 난 화면처럼 보였다 (12/12)
           <EmptyState
+            fill
             title={<T ko="아직 모은 게시물이 없습니다" en="No posts gathered yet" />}
-            body={<T ko="채널로그가 쓴 게시물이 여기 모입니다." en="Posts used by channel logs gather here." />}
+            body={<T ko="채널로그에 들어간 게시물이 여기 모입니다." en="Posts that went into channel logs gather here." />}
           />
         }
       />
@@ -104,11 +105,12 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
   );
 
   const timeline = (
-    <section className="flex flex-col gap-7">
+    <section className="flex flex-col gap-7 lg:flex-1">
       {!hidden && <PrivateRepoLogs repo={channel.slug} />}
       {logs.length === 0 && (
         <EmptyUnlessHidden repo={channel.slug} on={!hidden} add="logs">
           <EmptyState
+            fill
             title={<T ko="아직 채널로그가 없습니다" en="No channel logs yet" />}
             body={
               <T
@@ -119,7 +121,7 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
           />
         </EmptyUnlessHidden>
       )}
-      <div className="flex flex-col gap-7">
+      <div className="flex flex-col gap-7 empty:hidden">
         {logs.map((d, i) => (
           <DevlogTimelineEntry
             key={d.date}
