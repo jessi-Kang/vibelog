@@ -236,3 +236,9 @@ export const METRIC_NAME: Record<ReactionMetric["key"], { ko: string; en: string
   reach: { ko: "도달한 계정", en: "accounts reached", unit: "", unitEn: "" },
   profileVisits: { ko: "프로필 방문", en: "profile visits", unit: "", unitEn: "" },
 };
+
+/** 지표 이름 — 저장 비율은 릴스면 재생, 사진이면 조회로 나눈다 */
+export function metricLabel(key: ReactionMetric["key"], type: "reel" | "post", lang: "ko" | "en" = "ko"): string {
+  if (key === "saves1k" && type === "post") return lang === "ko" ? "1,000 조회당 저장" : "saves per 1,000 views";
+  return METRIC_NAME[key][lang];
+}
