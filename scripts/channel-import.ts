@@ -15,6 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseChannelRecord, recordKey, type StoredChannelRecord } from "../lib/channel-record";
 import { copyRecordMedia, storeChannelRecord } from "../lib/channel-store";
+import { writeRunSection } from "./run-log";
 import { captionLine, loadRecords, STATE_FILE, updateChannels, type ChannelState } from "./channel-log";
 
 function readInputs(): { records: unknown; post: string } {
@@ -85,6 +86,15 @@ async function main(): Promise<void> {
   fs.writeFileSync(STATE_FILE, `${JSON.stringify(state, null, 2)}\n`);
   await updateChannels(stored);
   console.log(`채널로그 ${slug}/${date} — 게시물 ${posts.length}개`);
+  // 밤 실행 밖에서 올린 글도 홈 "지난 실행"의 채널로그 갈래에 남긴다 — 데브로그 줄은 그대로 둔다
+  writeRunSection("channel", [
+    { text: "npx tsx scripts/channel-import.ts", kind: "cmd" },
+    {
+      text: `channel  · ${slug}/${date} 시험 생성한 글을 게시물 ${posts.length}개와 함께 올림`,
+      textEn: `channel  · ${slug}/${date} posted the sample log with ${posts.length} posts`,
+    },
+    { text: "publish  · content 커밋 → vercel 자동 배포", textEn: "publish  · commit content → vercel auto-deploy" },
+  ]);
 }
 
 main().catch((err) => {

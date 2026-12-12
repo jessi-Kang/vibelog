@@ -58,6 +58,7 @@ scripts/recent-shapes.ts    최근 글·쇼츠의 첫·끝 문장 — 글·대�
 scripts/devlog-preview.ts   지난 글을 지금 지시문으로 다시 써서 나란히 보기 — 발행 안 함 (Run workflow의 `preview` 입력)
 scripts/run.ts              collect → generate → 파일 쓰기
 scripts/usage.ts            모든 Opus 호출의 토큰 합 — 홈 "지난 실행" 줄에 찍는다 (비용의 자)
+lib/run-log.ts              홈 "지난 실행"(content/run.json)의 갈래 — 데브로그·채널로그·실험로그. 줄마다 갈래를 달고, 실행은 자기 갈래의 줄만 바꾼다(scripts/run-log.ts의 writeRunSection) — 소개 글·쇼츠 다시 만들기가 run.json을 통째로 덮어 채널로그 줄이 사라지던 것을 막는다 (12/12). 새 갈래(실험로그 등)는 `RUN_LOGS`에 한 줄 더하고 그 실행이 writeRunSection을 부른다. 판은 줄이 있는 갈래만 "# 채널로그" 제목 줄과 함께 그리고, 데브로그뿐이면 제목 없이 그린다
 scripts/blob-cache.ts       쇼츠 대본 초안·내레이션 음성·화면 녹화를 Blob에 저장해 다시 쓴다 — 다시 만들기가 앞 단계에 비용을 또 들이지 않게
 scripts/shorts-gate.ts      밤 자동 실행이 쇼츠를 만들지 정한다 — 글 모델이 고른 shortWorthy(화면에서 달라진 것이 있는 날)와 같은 레포의 앞 쇼츠에서 7일. 다시 만들기는 거치지 않는다
 scripts/audio.ts            내레이션(eleven_v4, 실패하면 eleven_multilingual_v2)을 문장마다 따로 읽혀 쉼과 함께 이어 붙인다 + 타이밍 (sentenceClips·joinClips·holdGaps)

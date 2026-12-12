@@ -23,6 +23,7 @@ import {
 import { generateFigures } from "./figures";
 import { fmtTally, takeUsage } from "./usage";
 import { runChannelLogs } from "./channel-log";
+import { writeRunSections } from "./run-log";
 import { fmtNum } from "../lib/format";
 import { getDevlog, getDevlogs, getProject, parseSections, recentPosts, includeHiddenProjects } from "../lib/content";
 import { hasRealFail } from "../lib/has-fail";
@@ -343,16 +344,6 @@ async function updateProjects(
   // 녹화용 실제 주소 (live 전 주소 포함) — 커밋하지 않는 파일. 같은 실행의 쇼츠가 읽는다
   savePrivateHomepages(
     Object.fromEntries(activities.filter((a) => a.homepage).map((a) => [a.repo, a.homepage as string])),
-  );
-}
-
-/** 홈 "지난 실행" 패널이 읽는 실행 로그 */
-function writeRunLog(
-  lines: { text: string; textEn?: string; kind?: "cmd" | "ok" | "fail" }[],
-): void {
-  fs.writeFileSync(
-    path.join(CONTENT_DIR, "run.json"),
-    JSON.stringify({ at: new Date().toISOString(), lines }, null, 2) + "\n",
   );
 }
 
@@ -973,11 +964,13 @@ async function main(): Promise<void> {
 
   // 채널로그 — GitHub 없이 운영하는 채널의 기록으로 쓰는 글 (scripts/channel-log.ts).
   // 레포 글과 따로 간다: 실패해도 레포 글·쇼츠를 막지 않는다
+  // 줄은 실행 기록의 채널로그 갈래에 따로 모은다 (lib/run-log.ts)
+  const channelLines: RunLine[] = [];
   try {
-    await runChannelLogs(date, runLines);
+    await runChannelLogs(date, channelLines);
   } catch (err) {
     console.error("[channel] 단계 실패:", hideHosts(err));
-    runLines.push({ text: "channel  · 실패 — 레포 글은 계속", textEn: "channel  · failed — repo posts continue", kind: "fail" });
+    channelLines.push({ text: "channel  · 실패 — 레포 글은 계속", textEn: "channel  · failed — repo posts continue", kind: "fail" });
   }
 
   // 쇼츠보다 먼저 projects.json을 갱신한다 — 쇼츠(script.ts)가 여기서
@@ -1098,7 +1091,7 @@ async function main(): Promise<void> {
     text: "publish  · content 커밋 → vercel 자동 배포",
     textEn: "publish  · commit content → vercel auto-deploy",
   });
-  writeRunLog(runLines);
+  writeRunSections({ devlog: runLines, channel: channelLines });
   fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + "\n");
   console.log("projects.json / state.json / run.json 갱신 완료");
   if (failed > 0) process.exitCode = 1;

@@ -25,13 +25,6 @@ function todayKST(): string {
   return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
-/** ISO 시각 → "09.10 02:21" (KST) */
-function fmtKstStamp(iso: string): string {
-  const d = new Date(new Date(iso).getTime() + 9 * 3600 * 1000);
-  const p = (n: number) => String(n).padStart(2, "0");
-  return `${p(d.getUTCMonth() + 1)}.${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
-}
-
 export default function Home() {
   // 숨긴 프로젝트는 이름 없는 "미공개 프로젝트 A" 카드로 섞여 나온다 — 무언가 만들고 있다는 건 보이게
   const projects = getProjectCards();
@@ -69,9 +62,7 @@ export default function Home() {
       )}
       {run ? (
         <RunLog
-          lines={run.lines}
-          // 날짜·시각을 같은 KST 시계로 — UTC 날짜 + KST 시각이 섞여 하루 어긋나 보였다
-          stamp={fmtKstStamp(run.at)}
+          log={run}
           className="lg:min-h-[min(11rem,var(--run-fit,11rem))] lg:grow lg:basis-0"
         />
       ) : devlogs.length > 0 ? (
