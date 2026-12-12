@@ -10,12 +10,13 @@
  * 채널 페이지는 live를 켠다 — 아직 채널로그 글에 들어가지 않은 새 게시물을 게시물 탭·숫자·날짜에 더한다
  * (components/live-channel-posts.tsx). 숨김과 상관없이 더한다: 숨긴 채널이면 라우트가 관리자에게만 준다.
  */
+import { byOrder, useSourceView } from "./source-view";
 import type { ReactNode } from "react";
 import type { ChannelPostRef, ShortsMeta } from "@/lib/content";
 import { fmtDate } from "@/lib/format";
 import { T } from "./lang";
 import { ViewTabs, type ViewTab } from "./view-tabs";
-import { ChannelPostsGrid, type GridPost } from "./channel-posts-grid";
+import { ChannelPostsGrid, POST_KINDS, postKind, type GridPost } from "./channel-posts-grid";
 import { ShortsGrid } from "./shorts-grid";
 import { usePrivate, type PrivateDevlog } from "./private-data";
 import { livePostId, useLiveChannelPosts } from "./live-channel-posts";
@@ -91,13 +92,18 @@ export function HiddenAwareChannelGrid({ repo, on, posts, empty }: { repo: strin
   const h = useHidden(repo, on, true);
   const known = [...posts, ...h.posts.flatMap((d) => (d.channelPosts ?? []).map((p) => ({ ...p, logHref: d.href })))];
   const ids = new Set(known.map(livePostId));
-  const all: GridPost[] = [...known, ...h.fresh.filter((p) => !ids.has(livePostId(p)))].sort((a, b) => b.postedAt.localeCompare(a.postedAt));
-  return all.length > 0 ? <ChannelPostsGrid posts={all} /> : <>{empty}</>;
+  const all: GridPost[] = [...known, ...h.fresh.filter((p) => !ids.has(livePostId(p)))];
+  // 형식 갈래 — 릴스·사진 한 장·여러 장. 하나도 없는 갈래는 메뉴에 두지 않는다
+  const kinds = POST_KINDS.map((k) => ({ ...k, count: all.filter((p) => postKind(p) === k.key).length })).filter((k) => k.count > 0);
+  const { order, filter } = useSourceView(kinds, { ko: "형식", en: "Type" });
+  const shown = byOrder(filter === "all" ? all : all.filter((p) => postKind(p) === filter), (p) => p.postedAt, order);
+  return all.length > 0 ? <ChannelPostsGrid posts={shown} /> : <>{empty}</>;
 }
 
 /** 프로젝트 쇼츠 탭 — 숨긴 글의 쇼츠도 날짜순에 섞는다 */
 export function HiddenAwareShortsGrid({ repo, on, shorts, empty }: { repo: string; on: boolean; shorts: ShortsMeta[]; empty: ReactNode }) {
   const h = useHidden(repo, on);
-  const all = [...shorts, ...h.shorts].sort((a, b) => b.date.localeCompare(a.date));
+  const { order } = useSourceView();
+  const all = byOrder([...shorts, ...h.shorts], (s) => s.date, order);
   return all.length > 0 ? <ShortsGrid shorts={all} /> : <>{empty}</>;
 }
