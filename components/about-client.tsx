@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { DocLayout } from "./doc-layout";
 import { useLang } from "@/components/lang";
-import { AnnotatedText, useGlossary } from "@/components/glossary";
+import { AnnotatedText } from "@/components/glossary";
 import { PageContainer } from "@/components/page-container";
 import { SectionHeader } from "@/components/ui";
 import { HowDiagram, type HowFlow } from "@/components/how-diagram";
@@ -76,12 +76,12 @@ const SECTIONS: Section[] = [
     title: { ko: "어떻게 돌아가나", en: "How it works" },
     body: [
       {
-        ko: "기록은 두 갈래로 들어옵니다. 코드를 만드는 프로젝트에서는 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약이 들어오고, GitHub 없이 AI와 같이 운영하는 SNS 채널에서는 게시물을 올릴 때마다 캡션과 게시물 형식, 만들 때 하려던 것, 콘텐츠를 만든 AI에게 준 지시문이 들어옵니다. 매일 밤 11시에 AI가 그날 모인 기록을 읽고 한국어·영어로 [[devlog]]와 채널로그를 씁니다.",
-        en: "Records come in two ways. Projects that build code send commit messages, changed files, PRs and work-session summaries; social channels I run with AI, without GitHub, send a record with every post: the caption, the format, what I meant to do with it, and the instructions I gave the AI that made it. Every night at 11, AI reads what has gathered and writes the [[devlog]] and channel logs in Korean and English.",
+        ko: "기록은 두 갈래로 들어옵니다. 코드를 만드는 프로젝트에서는 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약이 들어오고, GitHub 없이 AI와 같이 운영하는 SNS 채널에서는 게시물을 올릴 때마다 캡션과 게시물 형식, 만들 때 하려던 것, 콘텐츠를 만든 AI에게 준 지시문이 들어옵니다. 매일 밤 11시에 AI가 그날 모인 기록을 읽고 한국어·영어로 [[devlog]]와 [[channellog]]를 씁니다.",
+        en: "Records come in two ways. Projects that build code send commit messages, changed files, PRs and work-session summaries; social channels I run with AI, without GitHub, send a record with every post: the caption, the format, what I meant to do with it, and the instructions I gave the AI that made it. Every night at 11, AI reads what has gathered and writes the [[devlog]] and [[channellog]] in Korean and English.",
       },
       {
-        ko: "화면에서 달라진 것이 있는 날에는 데브로그를 세로 영상(쇼츠)으로도 만듭니다. 대본을 뽑고, 제 AI 보이스로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다. 채널로그는 게시물이 3개 모인 밤에 쓰고, 글 옆에 그 글이 다룬 게시물을 올린 순서대로 놓습니다.",
-        en: "On days when something changed on screen, the devlog also becomes a vertical video (a short): a drafted script, narration in my AI voice, and recordings of the actual deployed site. A channel log is written on the night three posts have gathered, with the posts it covers placed beside it in the order they went up.",
+        ko: "화면에서 달라진 것이 있는 날에는 데브로그를 [[shorts]]로도 만듭니다. 대본을 뽑고, 제 AI 보이스로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다. 채널로그는 게시물이 3개 모인 밤에 쓰고, 글 옆에 그 글이 다룬 게시물을 올린 순서대로 놓습니다.",
+        en: "On days when something changed on screen, the devlog also becomes a [[shorts]]: a drafted script, narration in my AI voice, and recordings of the actual deployed site. A channel log is written on the night three posts have gathered, with the posts it covers placed beside it in the order they went up.",
       },
     ],
     diagram: HOW_FLOWS,
@@ -121,7 +121,6 @@ const SECTIONS: Section[] = [
 export function AboutClient() {
   const { lang } = useLang(); // 전역 설정 — 헤더의 KO/EN 스위치가 바꾼다
   // 열린 주석은 페이지에 하나 — 다른 말을 누르면 앞엣것이 닫힌다
-  const [openNote, setOpenNote] = useGlossary();
   return (
     <PageContainer>
       <DocLayout
@@ -140,8 +139,6 @@ export function AboutClient() {
           <SectionHeader title={lang === "ko" ? "소개" : "About"} />
           <AnnotatedText
             text={INTRO[lang]}
-            open={openNote}
-            onToggle={setOpenNote}
             className="m-0 text-[15px] leading-relaxed text-ink-soft"
           />
           {/* 만든 사람 — 소개 글 바로 아래 바이라인.
@@ -184,8 +181,6 @@ export function AboutClient() {
               <AnnotatedText
                 key={i}
                 text={p[lang]}
-                open={openNote}
-                onToggle={setOpenNote}
                 className="m-0 text-[15px] leading-relaxed text-ink-soft"
               />
             ))}
@@ -198,8 +193,6 @@ export function AboutClient() {
               <AnnotatedText
                 key={`after-${i}`}
                 text={p[lang]}
-                open={openNote}
-                onToggle={setOpenNote}
                 className="m-0 text-[15px] leading-relaxed text-ink-soft"
               />
             ))}
