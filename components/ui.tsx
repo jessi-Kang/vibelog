@@ -239,7 +239,7 @@ export function LinkRows({
           <>
             <span className="-translate-y-px truncate">{l.label}</span>
             <span aria-hidden className="flex-none opacity-70">
-              {l.external ? "↗" : "→"}
+              <Arrow dir={l.external ? "out" : "right"} />
             </span>
           </>
         );
@@ -308,3 +308,34 @@ export function ChevronDown({ size = 16, className = "" }: { size?: number; clas
     </svg>
   );
 }
+
+/**
+ * 링크 화살표 (Tabler arrow-right·arrow-left·arrow-up-right) — 사이트에는 글자 화살표(→ ← ↗)를 쓰지 않는다.
+ * 글자 화살표는 글꼴마다 굵기·높이가 달라 옆 글자와 어긋나 보였다 (12/13). 크기는 옆 글자에 맞춰 1em,
+ * 세로는 글자 가운데에 맞춘다. 색은 부모 글자색을 따른다
+ */
+const ARROW_PATHS = {
+  right: "M5 12h14m-6 6l6-6m-6-6l6 6",
+  left: "M5 12h14M5 12l6 6m-6-6l6-6",
+  out: "M17 7L7 17M8 7h9v9",
+} as const;
+
+export function Arrow({ dir = "right", className = "" }: { dir?: keyof typeof ARROW_PATHS; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="1em"
+      height="1em"
+      aria-hidden
+      className={`inline-block flex-none align-[-0.125em] ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={ARROW_PATHS[dir]} />
+    </svg>
+  );
+}
+

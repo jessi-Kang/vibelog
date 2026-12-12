@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { T } from "@/components/lang";
 import { PageContainer } from "@/components/page-container";
-import { EmptyState } from "@/components/ui";
+import { Arrow, EmptyState } from "@/components/ui";
 
 // 서비스 워커가 네트워크 실패 때 꺼내는 화면. 미리 캐시해 두므로
 // 연결이 없어도 이 페이지만은 뜬다. 검색엔진에는 보일 이유가 없다.
@@ -30,7 +30,7 @@ export default function OfflinePage() {
             href="/"
             className="hit flex h-8 items-center rounded-sm border border-line bg-panel2 px-3 text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]"
           >
-            <T ko="다시 시도" en="Try again" /> →
+            <T ko="다시 시도" en="Try again" /> <Arrow />
           </a>
         }
       />

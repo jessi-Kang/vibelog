@@ -6,7 +6,7 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { useLang } from "@/components/lang";
 import { PageContainer } from "@/components/page-container";
-import { SectionHeader } from "@/components/ui";
+import { Arrow, SectionHeader } from "@/components/ui";
 import { DocLayout } from "@/components/doc-layout";
 import Link from "next/link";
 
@@ -93,7 +93,7 @@ const TYPES: { type: string; when: L; graph: L }[] = [
 
 const STEPS: L[] = [
   { ko: "테마를 바꿀 레포의 GitHub 첫 화면을 엽니다.", en: "Open the repo's page on GitHub." },
-  { ko: "오른쪽 About 옆 톱니바퀴 → Topics에 위 topic을 붙여 넣고 저장합니다.", en: "Click the gear next to About → paste the topic into Topics and save." },
+  { ko: "오른쪽 About 옆 톱니바퀴를 누르고, Topics에 위 topic을 붙여 넣어 저장합니다.", en: "Click the gear next to About, then paste the topic into Topics and save." },
   { ko: "다른 vibelog-theme-… topic이 이미 있으면 지웁니다. 둘이면 앞의 것 하나만 쓰입니다.", en: "Remove any other vibelog-theme-… topic. If there are two, only the first is used." },
   { ko: "레포의 vibelog.json에 \"theme\"이 적혀 있으면 그 값이 topic보다 앞섭니다. 그때는 그 값을 바꿉니다.", en: "If the repo's vibelog.json has a \"theme\" value, it wins over the topic. Change that instead." },
 ];
@@ -169,7 +169,7 @@ export function RulesClient({
         ]}
         aside={
           <Link href="/about" className="hit self-start px-1 font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85">
-            {lang === "ko" ? "← 소개로" : "← Back to About"}
+            <Arrow dir="left" /> {lang === "ko" ? "소개로" : "Back to About"}
           </Link>
         }
       >

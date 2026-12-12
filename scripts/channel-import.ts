@@ -93,7 +93,7 @@ async function main(): Promise<void> {
       text: `channel  · ${slug}/${date} 시험 생성한 글을 게시물 ${posts.length}개와 함께 올림`,
       textEn: `channel  · ${slug}/${date} posted the sample log with ${posts.length} posts`,
     },
-    { text: "publish  · content 커밋 → vercel 자동 배포", textEn: "publish  · commit content → vercel auto-deploy" },
+    { text: "publish  · content 커밋 뒤 vercel 자동 배포", textEn: "publish  · commit content, then vercel auto-deploy" },
   ]);
 }
 

@@ -27,7 +27,7 @@ import type { PluggableList } from "unified";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { multiKind } from "@/lib/channel-insights";
 import { Thumb } from "./shorts-grid";
-import { Card, EmptyState, SectionHeader, ShortMark } from "./ui";
+import { Arrow, Card, EmptyState, SectionHeader, ShortMark } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
 import { LabNoteCard, type LabNote } from "./lab-note-card";
 import { HiddenChip, usePrivate } from "./private-data";
@@ -413,7 +413,7 @@ export function PostClient({
             {/* 상자 전체가 링크라 이 줄은 갈 곳만 알린다 — 프로젝트 색으로 칠하면 본문보다 눈에 띄어
                 옅은 회색으로 두고, 누르려 할 때만 프로젝트 색이 든다 (10/17). 한글이라 고정폭 글꼴을 쓰지 않는다 */}
             <span className="font-sans text-xs text-muted transition-colors duration-150 group-hover:text-[var(--pc)]" style={{ ["--pc" as string]: color }}>
-              {en ? "About this project →" : "이 프로젝트 소개 →"}
+              {en ? "About this project" : "이 프로젝트 소개"} <Arrow />
             </span>
           </span>
         </Link>
@@ -436,7 +436,7 @@ export function PostClient({
               onClick={() => setLang("ko")}
               className="cursor-pointer font-mono text-xs text-accent transition-opacity duration-150 hover:opacity-85"
             >
-              Read in Korean →
+              Read in Korean <Arrow />
             </button>
           }
         />
@@ -615,7 +615,7 @@ export function PostClient({
                     aria-label={en ? `Open post ${i + 1} on Instagram` : `${i + 1}번 게시물 인스타그램에서 보기`}
                     className="hit relative mt-auto self-start font-sans text-xs text-accent transition-opacity duration-150 hover:opacity-85"
                   >
-                    {en ? "Instagram ↗" : "인스타그램 ↗"}
+                    {en ? "Instagram" : "인스타그램"} <Arrow dir="out" />
                   </a>
                 )}
               </div>
@@ -794,7 +794,7 @@ export function PostClient({
         <section className="flex flex-col gap-3.5">
           <SectionHeader
             title={en ? "Recent logs" : "최근 로그"}
-            aside={en ? "all →" : "전체 →"}
+            aside={<>{en ? "all" : "전체"} <Arrow /></>}
             href="/log"
           />
           <Card className="p-0">
@@ -830,7 +830,7 @@ export function PostClient({
         href={hidden ? projectHref : `${projectHref}?utm_source=post-end`}
         className="self-start font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85"
       >
-        {en ? `More days of ${projectName} →` : `${projectName}의 다른 날 →`}
+        {en ? `More days of ${projectName}` : `${projectName}의 다른 날`} <Arrow />
       </Link>
     </div>
   );

@@ -5,7 +5,7 @@ import { DocLayout } from "./doc-layout";
 import { useLang } from "@/components/lang";
 import { AnnotatedText } from "@/components/glossary";
 import { PageContainer } from "@/components/page-container";
-import { SectionHeader } from "@/components/ui";
+import { Arrow, SectionHeader } from "@/components/ui";
 import { HowDiagram, type HowFlow } from "@/components/how-diagram";
 
 interface Section {
@@ -141,7 +141,7 @@ export function AboutClient() {
         ]}
         aside={
           <Link href="/about/rules" className="hit self-start px-1 font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85">
-            {lang === "ko" ? "커밋 규칙과 쇼츠 테마 →" : "Commit rules and Shorts themes →"}
+            {lang === "ko" ? "커밋 규칙과 쇼츠 테마" : "Commit rules and Shorts themes"} <Arrow />
           </Link>
         }
       >
@@ -214,7 +214,7 @@ export function AboutClient() {
                     href={l.href}
                     className="hit text-sm font-medium text-accent transition-opacity duration-150 hover:opacity-85"
                   >
-                    {l[lang]} →
+                    {l[lang]} <Arrow />
                   </Link>
                 ))}
               </div>
@@ -224,7 +224,7 @@ export function AboutClient() {
                 href={s.link.href}
                 className="hit self-start text-sm font-medium text-accent transition-opacity duration-150 hover:opacity-85"
               >
-                {s.link[lang]} →
+                {s.link[lang]} <Arrow />
               </Link>
             )}
           </div>

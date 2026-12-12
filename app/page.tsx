@@ -5,7 +5,7 @@ import { HomeChannels } from "@/components/home-channels";
 import { HomeLab } from "@/components/home-lab";
 import { HomeRecent } from "@/components/home-recent";
 import { T } from "@/components/lang";
-import { EmptyState, SectionHeader } from "@/components/ui";
+import { Arrow, EmptyState, SectionHeader } from "@/components/ui";
 import { RunLog } from "@/components/vibelog";
 import {
   fmtShort,
@@ -103,7 +103,7 @@ export default function Home() {
     <section className="flex flex-col gap-3.5">
       <SectionHeader
         title={<T ko="최근 로그" en="Recent logs" />}
-        aside={devlogs.length ? <T ko="전체 →" en="all →" /> : undefined}
+        aside={devlogs.length ? <><T ko="전체" en="all" /> <Arrow /></> : undefined}
         href="/log"
       />
       {devlogs.length === 0 ? (

@@ -11,6 +11,8 @@ import { postPath } from "@/lib/post-id";
 import { HiddenChip, usePrivate } from "./private-data";
 import { useLiveHidden } from "./live-hidden";
 import { shortId } from "@/lib/item-id";
+import { Arrow } from "./ui";
+import { PlayMark } from "./channel-posts-grid";
 
 /** 9:16 쇼츠 썸네일 — 쇼츠 페이지와 글 상세가 같은 문법을 쓴다 (영상 훅 프레임의 포스터) */
 export interface ThumbData {
@@ -86,8 +88,8 @@ export function Thumb({ s }: { s: ThumbData }) {
       <PlayOverlay />
       <div className="absolute bottom-3 left-3 right-3 flex justify-between font-mono text-[9px] uppercase tracking-[.06em] text-muted">
         <span>{s.template}</span>
-        <span>
-          ▶ {s.duration ? `0:${String(s.duration).padStart(2, "0")}` : "—"}
+        <span className="flex items-center gap-1">
+          <PlayMark /> {s.duration ? `0:${String(s.duration).padStart(2, "0")}` : "—"}
         </span>
       </div>
     </div>
@@ -160,7 +162,7 @@ export function ShortsGrid({
                 className="font-sans text-2xs tabular-nums text-muted transition-colors duration-150 hover:text-ink-soft"
               >
                 {/* 레포명은 썸네일 상단(vibelog · day NN)이 이미 말한다 */}
-                {fmtShort(s.date)} · {en ? "read the post →" : "글 보기 →"}
+                {fmtShort(s.date)} · {en ? "read the post" : "글 보기"} <Arrow />
               </Link>
               {s.hiddenBy && (
                 <span className="-mt-1">

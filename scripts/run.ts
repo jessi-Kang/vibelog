@@ -109,7 +109,7 @@ async function screenInput(a: RepoActivity): Promise<{ material: RepoActivity | 
  * 문장이 걸렸는지 로그를 안 열고 보이게. 검사가 실패해도 글·영상은 나갔으므로
  * fail은 검사를 못 한 경우에만 붙인다.
  */
-/** "ground · repo/date 커밋 메시지보다 구체적인 문장 2개 → 다시 씀 → 남은 것 0개" — 문장은 적지 않는다 */
+/** "ground · repo/date 커밋 메시지보다 구체적인 문장 2개, 다시 쓴 뒤 남은 것 0개" — 문장은 적지 않는다 */
 function groundLine(id: string, g: Grounding): RunLine {
   const used = takeUsage("ground");
   const tail = used ? ` · ${fmtTally(used)}` : "";
@@ -118,7 +118,7 @@ function groundLine(id: string, g: Grounding): RunLine {
   if (g.before === 0) return { text: `ground   · ${id} 커밋 메시지보다 구체적인 문장 없음${tail}`, textEn: `ground   · ${id} nothing beyond the commits${tailEn}` };
   const after = g.after == null ? "다시 검사 못 함" : `남은 것 ${g.after}개`;
   const afterEn = g.after == null ? "recheck failed" : `${g.after} left`;
-  return { text: `ground   · ${id} 커밋 메시지보다 구체적인 문장 ${g.before}개 → 다시 씀 → ${after}${tail}`, textEn: `ground   · ${id} ${g.before} beyond the commits → rewritten → ${afterEn}${tailEn}` };
+  return { text: `ground   · ${id} 커밋 메시지보다 구체적인 문장 ${g.before}개, 다시 쓴 뒤 ${after}${tail}`, textEn: `ground   · ${id} ${g.before} beyond the commits, after rewrite ${afterEn}${tailEn}` };
 }
 
 function checkLine(
@@ -1113,8 +1113,8 @@ async function main(): Promise<void> {
   }
 
   runLines.push({
-    text: "publish  · content 커밋 → vercel 자동 배포",
-    textEn: "publish  · commit content → vercel auto-deploy",
+    text: "publish  · content 커밋 뒤 vercel 자동 배포",
+    textEn: "publish  · commit content, then vercel auto-deploy",
   });
   writeRunSections({ devlog: runLines, channel: channelLines, lab: labLines });
   fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + "\n");
