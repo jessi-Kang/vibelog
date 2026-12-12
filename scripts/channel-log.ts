@@ -368,9 +368,12 @@ function readJson<T>(file: string, fallback: T): T {
   }
 }
 
-/** 채널 목록 — 화면이 쓸 공개 정보만 (이름·플랫폼·계정 주소). 가장 최근 기록의 값으로 갱신한다 */
+/**
+ * 채널 목록 — 화면이 쓸 공개 정보만 (이름·플랫폼·계정 주소·설명). 이름·주소는 가장 최근 기록의 값으로 갱신한다.
+ * 채널 설명(about·aboutEn)은 기록에 없는 값이라 channels.json에 손으로 적고, 여기서는 그대로 이어 쓴다
+ */
 export async function updateChannels(records: StoredChannelRecord[]): Promise<void> {
-  const prev = readJson<{ slug: string; platform: string; name: string; nameEn?: string; url?: string }[]>(CHANNELS_FILE, []);
+  const prev = readJson<{ slug: string; platform: string; name: string; nameEn?: string; url?: string; about?: string; aboutEn?: string }[]>(CHANNELS_FILE, []);
   const by = new Map(prev.map((c) => [c.slug, c]));
   for (const r of [...records].sort((a, b) => a.receivedAt.localeCompare(b.receivedAt))) {
     if (isTestChannel(r.channel)) continue;
@@ -378,7 +381,15 @@ export async function updateChannels(records: StoredChannelRecord[]): Promise<vo
     const name = r.name ?? old?.name ?? r.channel;
     // 영어 이름은 한국어 이름이 그대로일 때만 이어 쓴다 — 이름을 바꾸면 다시 번역한다
     const nameEn = old?.nameEn && old.name === name ? old.nameEn : undefined;
-    by.set(r.channel, { slug: r.channel, platform: r.platform, name, ...(nameEn ? { nameEn } : {}), ...((r.url ?? old?.url) ? { url: r.url ?? old?.url } : {}) });
+    by.set(r.channel, {
+      slug: r.channel,
+      platform: r.platform,
+      name,
+      ...(nameEn ? { nameEn } : {}),
+      ...((r.url ?? old?.url) ? { url: r.url ?? old?.url } : {}),
+      ...(old?.about ? { about: old.about } : {}),
+      ...(old?.aboutEn ? { aboutEn: old.aboutEn } : {}),
+    });
   }
   // 영어 이름이 없는 채널은 한 번 번역해 적는다 (Haiku 한 번 — 이름이 바뀔 때까지 다시 부르지 않는다)
   const missing = [...by.values()].filter((c) => !c.nameEn);
