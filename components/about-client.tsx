@@ -11,7 +11,24 @@ interface Section {
   title: { ko: string; en: string };
   body: { ko: string; en: string }[];
   /** 본문 아래에 붙는 사이트 안 링크 하나 */
-  link?: { href: string; ko: string; en: string };
+  link?: Ref;
+  /** 나란히 놓는 흐름 카드 — 재료 → 글 */
+  flows?: Flow[];
+  /** 흐름 카드 아래 문단 */
+  after?: { ko: string; en: string }[];
+}
+
+interface Ref {
+  href: string;
+  ko: string;
+  en: string;
+}
+
+interface Flow {
+  from: { ko: string; en: string };
+  to: { ko: string; en: string };
+  body: { ko: string; en: string };
+  link: Ref;
 }
 
 const INTRO = {
@@ -39,43 +56,42 @@ const SECTIONS: Section[] = [
     title: { ko: "어떻게 돌아가나", en: "How it works" },
     body: [
       {
-        ko: "매일 밤 자동화가 그날의 커밋과 작업 기록을 모아, AI가 [[devlog]]를 한국어·영어로 씁니다. 로그인 없이 볼 수 있는 화면이 둘 이상인 사이트라면, 같은 밤에 그 글을 30–45초 세로 영상으로도 만듭니다 — 대본을 뽑고, 미리 복제해 둔 제 목소리로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다.",
-        en: "Each night, automation gathers the day's commits and work records, and AI writes the [[devlog]] in Korean and English. If the site has at least two screens you can see without logging in, the same night it turns the post into a 30–45 second vertical video — drafting a script, narrating it in a cloned copy of my voice, and stitching in recordings of the actual deployed site.",
+        ko: "기록은 두 갈래로 들어옵니다. 코드를 만드는 프로젝트는 커밋이, GitHub 없이 운영하는 채널은 게시물이 글의 재료입니다. 어느 쪽이든 매일 밤 자동화가 그날 모인 기록을 읽고 AI가 한국어·영어로 글을 씁니다.",
+        en: "Records come in two ways. For projects that build code, the commits are the material; for channels run without GitHub, the posts are. Either way, every night automation reads what has gathered and AI writes the post in Korean and English.",
       },
+    ],
+    flows: [
+      {
+        from: { ko: "커밋", en: "Commits" },
+        to: { ko: "데브로그", en: "Devlog" },
+        body: {
+          ko: "그날의 커밋과 작업 기록으로 [[devlog]]를 씁니다. 로그인 없이 볼 수 있는 화면이 둘 이상인 사이트라면, 같은 밤에 그 글을 세로 영상으로도 만듭니다 — 대본을 뽑고, 미리 복제해 둔 제 목소리로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다.",
+          en: "The day's commits and work records become the [[devlog]]. If the site has at least two screens you can see without logging in, the same night it also becomes a vertical video — a drafted script, narration in a cloned copy of my voice, and recordings of the actual deployed site.",
+        },
+        // 커밋이 곧 글이 되는 구조라, 어떤 규칙으로 커밋을 쓰는지가 이 흐름의 나머지 절반이다
+        link: { href: "/about/rules", ko: "커밋 규칙과 테마", en: "Commit rules and themes" },
+      },
+      {
+        from: { ko: "게시물", en: "Posts" },
+        to: { ko: "채널로그", en: "Channel log" },
+        body: {
+          ko: "AI와 같이 운영하는 SNS 채널에는 커밋이 없어서, 게시물을 올릴 때마다 캡션과 만든 의도, AI에게 준 지시문이 이 사이트로 들어옵니다. 게시물이 3개 모인 밤에 그 기록으로 채널로그를 한 편 쓰고, 글 옆에는 그 글이 다룬 게시물을 올린 순서대로 놓습니다.",
+          en: "Social channels I run with AI have no commits, so each time a post goes up, its caption, what I meant by it and the instructions I gave the AI come to this site. On the night three posts have gathered, they become one channel log, with the posts it covers placed beside it in the order they went up.",
+        },
+        // 채널이 늘어도 맞도록 특정 채널이 아니라 채널 목록으로 보낸다
+        link: { href: "/channels", ko: "채널 보기", en: "See channels" },
+      },
+    ],
+    after: [
       {
         ko: "글도 영상도 사람이 만들지 않습니다. 품질이 마음에 안 드는 날만 버튼 하나로 다시 만들게 합니다.",
         en: "No human makes the posts or the videos. Only on days when the quality isn't right do I press one button to have them remade.",
       },
       {
-        ko: "새 프로젝트를 등록하는 데 필요한 건 [[repo]]에 붙이는 [[topic]] 하나뿐입니다. 프로젝트 쪽에는 아무것도 설치하지 않습니다. topic을 달면 1시간 안에 카드가 생기고, 이유까지 적은 커밋이 5개 모인 밤부터 제작기가 쌓입니다.",
-        en: "Registering a new project takes one label (a [[repo]] [[topic]]) — nothing gets installed in the project itself. Add the topic and a card appears within an hour; the build log starts piling up on the first night with five commits that explain why.",
+        ko: "새 프로젝트를 등록하는 데 필요한 건 [[repo]]에 붙이는 [[topic]] 하나뿐입니다. 프로젝트 쪽에는 아무것도 설치하지 않습니다. topic을 달면 1시간 안에 카드가 생기고, 이유까지 적은 커밋이 5개 모인 밤부터 데브로그가 쌓입니다.",
+        en: "Registering a new project takes one label (a [[repo]] [[topic]]) — nothing gets installed in the project itself. Add the topic and a card appears within an hour; the devlog starts piling up on the first night with five commits that explain why.",
       },
     ],
-    // 커밋이 곧 글이 되는 구조라, 어떤 규칙으로 커밋을 쓰는지가 이 섹션의 나머지 절반이다
-    link: {
-      href: "/about/rules",
-      ko: "커밋 규칙과 테마",
-      en: "Commit rules and themes",
-    },
-  },
-  {
-    label: "channel",
-    title: { ko: "채널로그", en: "Channel logs" },
-    body: [
-      {
-        ko: "코드만 만드는 것은 아닙니다. AI와 같이 인스타그램 계정도 운영하고 있는데, 거기에는 커밋이 없습니다. 그래서 게시물을 올릴 때마다 그 기록이 이 사이트로 들어오게 했습니다. 캡션과 만든 의도, 콘텐츠를 만들 때 AI에게 준 지시문이 함께 옵니다.",
-        en: "I don't only build code. I also run an Instagram account with AI, and there are no commits there. So every time a post goes up, its record comes to this site: the caption, what I meant to do with it, and the instructions I gave the AI that made it.",
-      },
-      {
-        ko: "게시물이 3개 모인 밤에 AI가 그 기록을 읽고 채널로그를 한 편 씁니다. 무엇을 올렸고 왜 그렇게 만들었는지, 다음에는 무엇을 바꿔 볼지를 적습니다. 채널로그는 채널 페이지에 쌓이고, 글 옆에는 그 글이 다룬 릴스와 사진이 올린 순서대로 번호를 달고 놓입니다.",
-        en: "On the night three posts have gathered, AI reads those records and writes one channel log: what went up, why it was made that way, and what to change next. Channel logs collect on the channel page, and next to each one sit the reels and photos it covers, numbered in the order they were posted.",
-      },
-    ],
-    link: {
-      href: "/channels/jessi-studynote",
-      ko: "스터디노트 채널로그",
-      en: "Study Note channel logs",
-    },
   },
   {
     label: "next",
@@ -147,6 +163,39 @@ export function AboutClient() {
             {s.body.map((p, i) => (
               <AnnotatedText
                 key={i}
+                text={p[lang]}
+                open={openNote}
+                onToggle={setOpenNote}
+                className="m-0 text-[15px] leading-relaxed text-ink-soft"
+              />
+            ))}
+            {s.flows && (
+              <div className="grid gap-3 sm:grid-cols-2">
+                {s.flows.map((f) => (
+                  <div key={f.link.href} className="flex flex-col gap-2 rounded-md bg-panel p-4">
+                    <div className="text-sm font-bold text-ink">
+                      {f.from[lang]} <span aria-hidden className="text-muted">→</span>
+                      <span className="sr-only">{lang === "ko" ? "에서" : "to"}</span> {f.to[lang]}
+                    </div>
+                    <AnnotatedText
+                      text={f.body[lang]}
+                      open={openNote}
+                      onToggle={setOpenNote}
+                      className="m-0 text-[15px] leading-relaxed text-ink-soft"
+                    />
+                    <Link
+                      href={f.link.href}
+                      className="hit mt-auto self-start text-sm font-medium text-accent transition-opacity duration-150 hover:opacity-85"
+                    >
+                      {f.link[lang]} →
+                    </Link>
+                  </div>
+                ))}
+              </div>
+            )}
+            {s.after?.map((p, i) => (
+              <AnnotatedText
+                key={`after-${i}`}
                 text={p[lang]}
                 open={openNote}
                 onToggle={setOpenNote}
