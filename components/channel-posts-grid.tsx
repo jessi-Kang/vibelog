@@ -61,17 +61,19 @@ export function ChannelPostsGrid({ posts }: { posts: GridPost[] }) {
       <ul className="m-0 grid list-none grid-cols-3 gap-1.5 p-0 sm:gap-2">
         {posts.map((p) => {
           const label = captionOf(p);
+          const slides = p.slides ?? (p.image ? (p.images ?? [p.image]).map((image) => ({ image })) : undefined);
           const open: LightboxMedia | null = p.video
             ? { kind: "video", sources: { ko: p.video }, lang: "ko", label }
-            : p.image
-              ? { kind: "image", src: p.image, label, images: p.images ?? [p.image] }
+            : slides
+              ? { kind: "image", src: p.image ?? "", label, slides }
               : null;
+          const n = slides?.length ?? 0;
           return (
             <li key={`${p.postedAt}-${p.permalink ?? ""}`}>
               {open ? (
                 <button
                   type="button"
-                  aria-label={p.video ? (en ? `Play reel: ${label}` : `릴스 재생: ${label}`) : (p.images?.length ?? 0) > 1 ? (en ? `View ${p.images!.length} photos: ${label}` : `사진 ${p.images!.length}장 보기: ${label}`) : en ? `View photo: ${label}` : `사진 크게 보기: ${label}`}
+                  aria-label={p.video ? (en ? `Play reel: ${label}` : `릴스 재생: ${label}`) : n > 1 ? (en ? `View ${n} slides: ${label}` : `${n}장 넘겨 보기: ${label}`) : en ? `View photo: ${label}` : `사진 크게 보기: ${label}`}
                   onClick={() => setMedia(open)}
                   className={cls}
                 >

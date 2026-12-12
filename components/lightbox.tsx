@@ -6,7 +6,7 @@
  * 자동으로 사라지고, 화면을 탭하면 다시 나타난다 — 쇼츠 플랫폼과 같은 문법.
  * (상단 바로 분리하는 안은 풀스크린 몰입을 깨서 반려)
  * 닫기: ✕ 버튼 · ESC · 스크림 클릭. 열려 있는 동안 페이지 스크롤 잠금.
- * 여러 장(images)이면 좌우 화살표·키보드 ←→·옆으로 밀기로 넘기고 몇 번째 장인지 띄운다 — 인스타 여러 장
+ * 여러 장(slides)이면 좌우 화살표·키보드 ←→·옆으로 밀기로 넘기고 몇 번째 장인지 띄운다 — 인스타 여러 장
  * 게시물을 열었는데 첫 장만 보이고 나머지를 볼 길이 없었다 (12/12).
  */
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -26,8 +26,8 @@ export type LightboxMedia =
       marks?: PostMark[];
       width?: number;
       height?: number;
-      /** 여러 장 게시물 — 있으면 src 대신 이 목록을 넘겨 본다 (화면 안에 맞춘다) */
-      images?: string[];
+      /** 여러 장 게시물 — 있으면 src 대신 이 목록을 넘겨 본다 (화면 안에 맞춘다). 낱장 영상은 video */
+      slides?: { image?: string; video?: string }[];
     }
   | {
       kind: "video";
@@ -61,7 +61,7 @@ export function MediaLightbox({
     hideTimer.current = setTimeout(() => setShowUi(false), UI_HIDE_MS);
   }, []);
 
-  const pages = media.kind === "image" && media.images?.length ? media.images : null;
+  const pages = media.kind === "image" && media.slides?.length ? media.slides : null;
   const [page, setPage] = useState(0);
   const total = pages?.length ?? 0;
   const go = useCallback(
@@ -222,19 +222,34 @@ export function MediaLightbox({
             }
           }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            key={pages[page]}
-            src={pages[page]}
-            alt={total > 1 ? `${media.label} (${page + 1}/${total})` : media.label}
-            draggable={false}
-            onClick={(e) => e.stopPropagation()}
-            className="block max-h-full max-w-full touch-pan-y select-none object-contain md:max-h-[85dvh] md:max-w-[calc(100vw-14rem)] md:rounded-lg"
-          />
-          {/* 다음 장을 미리 받아 둔다 — 넘길 때 빈 화면이 깜박이지 않게 */}
-          {page + 1 < total && (
+          {pages[page].video ? (
+            <video
+              key={pages[page].video}
+              src={pages[page].video}
+              poster={pages[page].image}
+              controls
+              {...NO_DOWNLOAD}
+              autoPlay
+              playsInline
+              aria-label={total > 1 ? `${media.label} (${page + 1}/${total})` : media.label}
+              onClick={(e) => e.stopPropagation()}
+              className="block h-full w-full bg-bg-deep object-contain md:h-[85dvh] md:w-auto md:max-w-[calc(100vw-14rem)] md:rounded-lg"
+            />
+          ) : (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={pages[page + 1]} alt="" aria-hidden="true" className="hidden" />
+            <img
+              key={pages[page].image}
+              src={pages[page].image}
+              alt={total > 1 ? `${media.label} (${page + 1}/${total})` : media.label}
+              draggable={false}
+              onClick={(e) => e.stopPropagation()}
+              className="block h-full w-full touch-pan-y select-none object-contain md:h-[85dvh] md:w-auto md:max-w-[calc(100vw-14rem)] md:rounded-lg"
+            />
+          )}
+          {/* 다음 장의 그림을 미리 받아 둔다 — 넘길 때 빈 화면이 깜박이지 않게 */}
+          {page + 1 < total && pages[page + 1].image && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={pages[page + 1].image} alt="" aria-hidden="true" className="hidden" />
           )}
           {total > 1 && (
             <>

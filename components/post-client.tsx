@@ -25,6 +25,7 @@ import { Comments } from "./comments";
 import { postId } from "@/lib/post-id";
 import type { PluggableList } from "unified";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
+import { multiKind } from "@/lib/channel-insights";
 import { Thumb } from "./shorts-grid";
 import { Card, EmptyState, SectionHeader, ShortMark } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
@@ -66,6 +67,7 @@ export interface ChannelPost {
   video?: string;
   count?: number;
   images?: string[];
+  slides?: { image?: string; video?: string }[];
   caption: string;
   captionEn?: string;
 }
@@ -540,12 +542,12 @@ export function PostClient({
   const captionOf = (p: ChannelPost) => (en ? (p.captionEn ?? p.caption) : p.caption);
   const channelPosts = post.channel ? [...post.channel.posts].sort((x, y) => x.postedAt.localeCompare(y.postedAt)) : [];
   const kindOf = (p: ChannelPost) =>
-    p.type === "reel" ? (en ? "Reel" : "릴스") : p.count ? (en ? `${p.count} photos` : `사진 ${p.count}장`) : p.type === "post" ? (en ? "Photo" : "사진") : en ? "Post" : "게시물";
+    p.type === "reel" ? (en ? "Reel" : "릴스") : p.slides ? multiKind(p.slides.length, p.slides.filter((x) => x.video).length, en) : p.count ? multiKind(p.count, 0, en) : p.type === "post" ? (en ? "Photo" : "사진") : en ? "Post" : "게시물";
   const openChannelPost = (p: ChannelPost) =>
     setMedia(
       p.video
         ? { kind: "video", sources: { ko: p.video }, lang: "ko", label: captionOf(p) }
-        : { kind: "image", src: p.image!, label: captionOf(p), images: p.images ?? [p.image!] },
+        : { kind: "image", src: p.image!, label: captionOf(p), slides: p.slides ?? (p.images ?? [p.image!]).map((image) => ({ image })) },
     );
   const channelAside = channelPosts.length > 0 && (
     <aside className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
