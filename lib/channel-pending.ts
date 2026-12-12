@@ -12,6 +12,7 @@ import { list } from "@vercel/blob";
 import { recordKey, type StoredChannelRecord } from "./channel-record";
 import { blobImage, getDevlogs, type ChannelPostRef } from "./content";
 import { platformUrl } from "./channels";
+import { isRemovedPost } from "./channel-removed";
 
 /** 기록 파일 이름 `<열쇠>-<무작위>.json`에서 열쇠 */
 const keyOf = (pathname: string) => pathname.split("/").pop()?.replace(/-[^-]+\.json$/, "") ?? "";
@@ -65,7 +66,7 @@ export async function pendingChannelPosts(slug: string): Promise<ChannelPostRef[
   );
   const out = new Map<string, ChannelPostRef>();
   for (const r of records) {
-    if (!r || r.channel !== slug || typeof r.postedAt !== "string") continue;
+    if (!r || r.channel !== slug || typeof r.postedAt !== "string" || isRemovedPost(slug, r.permalink)) continue;
     const p = pendingPost(r);
     if (Number.isNaN(Date.parse(p.postedAt)) || seen.has(postId(p))) continue;
     out.set(postId(p), p);

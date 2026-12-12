@@ -15,6 +15,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { shortcode, type ChannelInsights, type PostSnap } from "../lib/channel-insights";
+import { isRemovedCode } from "../lib/channel-removed";
 
 const GRAPH = "https://graph.facebook.com/v27.0";
 const OUT_DIR = path.join(process.cwd(), "content", "channel-insights");
@@ -83,6 +84,8 @@ export function loadInsights(slug: string): ChannelInsights {
 }
 
 export function saveInsights(slug: string, data: ChannelInsights): void {
+  // 플랫폼에서 지운 게시물은 성과에서도 뺀다 (content/channel-removed.json)
+  for (const code of Object.keys(data.posts)) if (isRemovedCode(slug, code)) delete data.posts[code];
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(path.join(OUT_DIR, `${slug}.json`), JSON.stringify(data, null, 2) + "\n");
 }
