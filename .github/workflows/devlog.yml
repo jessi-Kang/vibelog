@@ -158,6 +158,8 @@ jobs:
             npx tsx scripts/run.ts
             # 인스타 성과 값(인사이트)을 하루치 저장한다 — 실패해도 발행은 그대로 (비용 없음)
             npx tsx scripts/channel-insights.ts || echo "insights 단계 실패 — 건너뜀"
+            # 여러 장 게시물의 낱장 영상·사진 사본 (scripts/channel-carousel.ts, 비용 없음)
+            npx tsx scripts/channel-carousel.ts || echo "carousel 단계 실패 — 건너뜀"
           fi
         env:
           REGEN: ${{ inputs.regen }}

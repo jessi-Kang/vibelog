@@ -1,0 +1,48 @@
+name: channel-carousel
+
+# 여러 장 게시물의 낱장(영상·사진)을 인스타에서 받아 사본을 뜨고 content/channel-media/에 적는다
+# (scripts/channel-carousel.ts). 밤 실행(devlog.yml)도 같은 단계를 돌린다 — 이 워크플로는 밤을 기다리지 않고
+# 바로 채울 때 손으로 돌린다. Meta Graph API와 Blob만 쓰므로 비용이 없다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: devlog
+  cancel-in-progress: false
+
+jobs:
+  carousel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Copy carousel slides
+        run: npx tsx scripts/channel-carousel.ts
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+
+      - name: Commit
+        run: |
+          git config user.name "vibelog-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "chore: 여러 장 게시물 낱장 사본"
+          ok=0
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}" && git push; then ok=1; break; fi
+            sleep $((i * 5))
+          done
+          [ "$ok" = 1 ]

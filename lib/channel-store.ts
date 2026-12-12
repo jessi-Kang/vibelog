@@ -16,12 +16,12 @@ import { recordKey, type ChannelRecord, type StoredChannelRecord } from "./chann
 export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 /** 릴스 한 편 — 인스타 릴스는 90초까지라 1080p로도 대개 50MB 안쪽이다 */
 export const MAX_VIDEO_BYTES = 100 * 1024 * 1024;
-const VIDEO_TYPES: Record<string, string> = {
+export const VIDEO_TYPES: Record<string, string> = {
   "video/mp4": "mp4",
   "video/quicktime": "mov",
   "video/webm": "webm",
 };
-const IMAGE_TYPES: Record<string, string> = {
+export const IMAGE_TYPES: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
   "image/webp": "webp",
@@ -59,7 +59,7 @@ export function publicHost(url: string): boolean {
  * 실패 이유는 주소 없이 호스트와 단계만 로그에 남긴다 — 이유 없이 null만 돌려주던 때는 첫 채널로그의
  * 그림 8개·영상 3개가 모두 실패했는데 왜인지 알 수 없었다 (12/12). 서명이 든 주소는 적지 않는다
  */
-async function copyMedia(src: string, path: string, types: Record<string, string>, maxBytes: number, timeoutMs: number): Promise<string | null> {
+export async function copyMedia(src: string, path: string, types: Record<string, string>, maxBytes: number, timeoutMs: number): Promise<string | null> {
   const host = (() => {
     try {
       return new URL(src).hostname;
