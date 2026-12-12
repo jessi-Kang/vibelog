@@ -83,6 +83,9 @@ export interface PostData {
   shasEn?: [string, string][];
   sections: { did?: string; why?: string; fail?: string; next?: string; built?: string; news?: string };
   sectionsEn: { did?: string; why?: string; fail?: string; next?: string; built?: string; news?: string };
+  /** 그 글이 쓴 소제목 — 없으면 아래에 정해 둔 말을 그린다 (lib/content.ts splitHeading) */
+  headings?: { did?: string; why?: string; fail?: string; next?: string };
+  headingsEn?: { did?: string; why?: string; fail?: string; next?: string };
   /** 프로젝트 소개 글 — 커밋이 아니라 레포 코드를 읽고 쓴 그 프로젝트의 첫 글 (scripts/intro.ts) */
   intro?: boolean;
   /** 채널로그 — 커밋 대신 SNS 게시물로 쓴 글 (scripts/channel-log.ts) */
@@ -250,13 +253,15 @@ export function PostClient({
   // 이어지면 본문(과 삽화)을 그대로 보여 준다
   const noFail = !hasRealFail(s.fail);
 
-  const headings = post.intro
+  const fixedHeadings = post.intro
     ? en
       ? { did: "What it is", why: "Who it's for, and why", fail: "", next: "Next up", built: "What's built so far", news: "" }
       : { did: "어떤 프로젝트인가", why: "누구를 위해, 왜", fail: "", next: "다음 할 것", built: "지금까지 만든 것", news: "" }
     : en
       ? { did: "What I did", why: "Why", fail: "Rabbit holes", next: "Next up", built: "", news: "Other news" }
       : { did: "뭘 했다", why: "왜", fail: "삽질 포인트", next: "다음 할 것", built: "", news: "그 밖의 소식" };
+  // 글마다 쓴 소제목이 있으면 그것을 그린다 — 정해 둔 말이 글마다 똑같이 붙어 딱딱했다 (12/12)
+  const headings = { ...fixedHeadings, ...(en ? post.headingsEn : post.headings) };
   const color = projectColor(post.repo);
   const projectName = en ? (post.project.nameEn ?? post.project.name) : post.project.name;
   const about = en ? (post.project.aboutEn ?? post.project.about) : post.project.about;

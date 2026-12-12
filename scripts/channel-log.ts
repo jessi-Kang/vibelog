@@ -18,7 +18,7 @@ import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import type { StoredChannelRecord } from "../lib/channel-record";
 import { plainTerms } from "../lib/term-marker";
-import { parseJson, reviewReadability, rewriteAsk, type GeneratedDevlog } from "./generate";
+import { HEADING_RULE, parseJson, reviewReadability, rewriteAsk, type GeneratedDevlog } from "./generate";
 import { CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
 import { createInOrder, createMessage, HAIKU_MODELS } from "./models";
 import { plainExamples, plainWriteRules } from "./plain-meaning";
@@ -134,6 +134,8 @@ ${styleRulesForPrompt()}
 ${plainWriteRules()}
 ${plainExamples()}
 - 분량은 전체 250–500자.
+
+${HEADING_RULE}
 
 ## summary
 글 목록에서 제목 바로 아래 붙는 한 문장(25–45자, …습니다 체). 제목을 다시 말하지 않고,

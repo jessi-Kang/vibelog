@@ -77,6 +77,8 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
           shasEn: d.shasEn,
           sections: d.sections,
           sectionsEn: d.sectionsEn,
+          ...(d.headings ? { headings: d.headings } : {}),
+          ...(d.headingsEn ? { headingsEn: d.headingsEn } : {}),
           hasEn: Boolean(d.bodyEn),
           body: d.body,
           figures: d.figures,

@@ -45,7 +45,8 @@ function datedFiles(kind: "devlog" | "shorts", ext: "md" | "json", before: strin
 function section(body: string, names: string[]): string {
   for (const part of body.split(/^##\s+/m).slice(1)) {
     const nl = part.indexOf("\n");
-    if (nl > 0 && names.includes(part.slice(0, nl).trim())) return part.slice(nl + 1);
+    // 소제목 줄은 "뭘 했나 | 그 글의 소제목"일 수 있다 (lib/content.ts splitHeading)
+    if (nl > 0 && names.includes(part.slice(0, nl).split(" | ")[0].trim())) return part.slice(nl + 1);
   }
   return "";
 }
