@@ -963,16 +963,41 @@ export interface LabCard {
   notes: number;
   logs: number;
   lastDate: string;
+  /** 마지막 메모를 남긴 날(KST) — 메모가 없으면 마지막 랩로그 날. 프로젝트의 마지막 커밋, 채널의 마지막 게시물과 같은 자리 (12/12) */
+  lastNote: string;
+  /** 최근 7일(오늘 포함) 메모 수 */
+  weekNotes: number;
+  /** 글을 숨겨 방문자에게 안 보이는 랩로그를 뺀 수 — 관리자 칸에서 숨긴 글 수를 따로 적을 때만 (app/api/private) */
+  visibleLogs?: number;
   /** 가장 최근 랩로그 — 실험실 목록 카드의 오른쪽 칸 (채널 목록과 같은 짜임) */
   latest?: { href: string; date: string; title: string; titleEn?: string };
 }
 
+/** content/lab-notes/<주제>.json의 메모 시각 — 글이 되기 전 메모도 활동으로 센다 (채널이 글 전 게시물을 세는 것과 같다) */
+function labNoteTimes(slug: string, all?: boolean): string[] {
+  try {
+    const raw = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, "lab-notes", `${slug}.json`), "utf8")) as { id?: string; at?: string }[];
+    return raw
+      .filter((n) => typeof n.at === "string" && (all === true || showHidden || !isHiddenLabNote(slug, n.id ?? "")))
+      .map((n) => n.at as string)
+      .sort();
+  } catch {
+    return [];
+  }
+}
+
 export function getLabCards(opts: ContentOpts = {}): LabCard[] {
   const logs = getDevlogs(undefined, opts).filter((d) => d.lab);
+  const today = kstDate(new Date().toISOString());
+  const weekStart = new Date(`${today}T00:00:00Z`);
+  weekStart.setUTCDate(weekStart.getUTCDate() - 6);
+  const weekFrom = weekStart.toISOString().slice(0, 10);
   return allLabTopics()
     .filter((t) => labVisible(t.slug, opts.all))
     .map((t) => {
       const mine = logs.filter((d) => d.repo === t.slug);
+      const noted = labNoteTimes(t.slug, opts.all).map(kstDate);
+      const lastDate = mine[0]?.date ?? "";
       return {
         slug: t.slug,
         name: t.name,
@@ -982,9 +1007,11 @@ export function getLabCards(opts: ContentOpts = {}): LabCard[] {
         ...(t.aboutEn ? { aboutEn: t.aboutEn } : {}),
         notes: mine.reduce((n, d) => n + (d.lab?.notes.length ?? 0), 0),
         logs: mine.length,
-        lastDate: mine[0]?.date ?? "",
+        lastDate,
+        lastNote: [noted.at(-1) ?? "", lastDate].sort().at(-1) ?? "",
+        weekNotes: noted.filter((d) => d >= weekFrom).length,
         ...(mine[0] ? { latest: { href: postPath(mine[0]), date: fmtShortDate(mine[0].date), title: mine[0].title, ...(mine[0].titleEn ? { titleEn: mine[0].titleEn } : {}) } } : {}),
       };
     })
-    .sort((a, b) => b.lastDate.localeCompare(a.lastDate) || a.name.localeCompare(b.name));
+    .sort((a, b) => b.lastNote.localeCompare(a.lastNote) || a.name.localeCompare(b.name));
 }

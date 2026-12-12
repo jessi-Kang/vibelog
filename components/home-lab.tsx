@@ -3,20 +3,48 @@
  * 실험실 주제 목록 — 홈 "실험실" 칸과 메뉴 "실험실"(/lab)이 같이 쓴다. 채널 칸과 같은 카드 짜임이다 (12/13 —
  * 한 줄 목록이던 때는 프로젝트·채널 카드와 모양이 달랐다). 목록 페이지(wide)는 카드 오른쪽에 최근 랩로그를 둔다.
  * 주제는 content/lab.json에 한 줄을 더하면 생기고, 아직 글이 없어도 보인다 — 메모가 모이는 중이다.
+ * 위계·숨김 표시는 프로젝트·채널 칸과 같다 (12/12): 마지막 메모 순, 최근 7일 메모가 있으면 카드, 5개 이상이면
+ * 쉬는 주제를 접는다. 숨긴 주제는 관리자에게만 "숨긴 주제" 칩과 함께 끼워 넣는다.
  */
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { activeThisWeek, todayKst } from "@/lib/commit-hours";
 import type { LabCard } from "@/lib/content";
 import { labIcon } from "@/lib/lab";
 import { humanizeLastActive } from "@/lib/format";
 import { projectColor } from "@/lib/project-color";
 import { useLang } from "./lang";
-import { Card, EmptyState, SectionHeader } from "./ui";
+import { Card, EmptyState, SectionHeader, recentAside } from "./ui";
 import { ProjectIcon } from "./project-icon";
 import { LatestPanel } from "./vibelog";
+import { HiddenChip, usePrivate } from "./private-data";
 
-export function HomeLab({ topics, emptyState = false, wide = false }: { topics: LabCard[]; emptyState?: boolean; wide?: boolean }) {
+export function HomeLab({
+  topics: publicTopics,
+  emptyState = false,
+  wide = false,
+  buildDate,
+}: {
+  topics: LabCard[];
+  emptyState?: boolean;
+  wide?: boolean;
+  /** 빌드한 날(KST) — 첫 화면은 이 날짜로 갈라 서버·브라우저가 같게 그린다 (프로젝트·채널 칸과 같다) */
+  buildDate: string;
+}) {
   const { lang } = useLang();
   const en = lang === "en";
+  // 채널 칸과 같다: 관리자 칸이 같은 주제의 공개 칸을 대신하고, 주제째 숨겼으면 "숨긴 주제" 칩과 관리자 주소,
+  // 글만 숨긴 주제는 랩로그 수 옆에 숨긴 글 수를 적는다
+  const priv = usePrivate();
+  const privCards = priv?.lab ?? [];
+  const bySlug = new Map([...publicTopics, ...privCards].map((t) => [t.slug, t] as const));
+  const hiddenTopic = new Set(privCards.filter((t) => t.hiddenTopic).map((t) => t.slug));
+  const hiddenLogs = new Map(
+    privCards.filter((t) => !t.hiddenTopic && t.visibleLogs != null && t.logs > t.visibleLogs).map((t) => [t.slug, t.logs - (t.visibleLogs ?? 0)] as const),
+  );
+  const topics = [...bySlug.values()].sort((a, b) => b.lastNote.localeCompare(a.lastNote) || a.name.localeCompare(b.name));
+  const [today, setToday] = useState(buildDate);
+  useEffect(() => setToday(todayKst()), []);
   if (topics.length === 0) {
     if (!emptyState) return null;
     return (
@@ -30,11 +58,22 @@ export function HomeLab({ topics, emptyState = false, wide = false }: { topics: 
     );
   }
   const name = (t: LabCard) => (en ? (t.nameEn ?? t.name) : t.name);
+  const href = (t: LabCard) => (hiddenTopic.has(t.slug) ? `/private/lab/${t.slug}` : `/lab/${t.slug}`);
+  const icon = (t: LabCard, size: number) => (
+    <ProjectIcon icon={labIcon(t)} size={size} className="flex-none self-center" style={{ color: projectColor(t.slug) }} />
+  );
+  const hiddenNote = (t: LabCard) =>
+    hiddenLogs.has(t.slug) ? (en ? ` (${hiddenLogs.get(t.slug)} hidden)` : ` (숨긴 글 ${hiddenLogs.get(t.slug)})`) : "";
+  // 프로젝트·채널 칸과 같은 갈래: 최근 7일 메모가 있는 주제는 카드, 5개 이상이고 쉬는 주제가 있으면 나머지는 접힌 목록
+  const activeList = topics.filter((t) => activeThisWeek(t.lastNote, today));
+  const rest = topics.filter((t) => !activeThisWeek(t.lastNote, today));
+  const collapse = topics.length > 4 && rest.length > 0;
+  const shown = collapse ? activeList : topics;
   return (
     <section className="flex flex-col gap-3.5">
-      <SectionHeader title={en ? "Lab" : "실험실"} />
+      <SectionHeader title={en ? "Lab" : "실험실"} aside={recentAside(topics.length, en)} />
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-1">
-        {topics.map((t) => (
+        {shown.map((t) => (
           <Card
             key={t.slug}
             className={`relative h-full px-5 py-[18px] transition-colors duration-150 hover:border-line-strong ${
@@ -42,10 +81,11 @@ export function HomeLab({ topics, emptyState = false, wide = false }: { topics: 
             }`}
           >
             <div className="flex h-full flex-col gap-2.5">
-              <Link href={`/lab/${t.slug}`} aria-label={`${name(t)} ${en ? "topic" : "주제 보기"}`} className="absolute inset-0 z-0 rounded-lg" />
+              <Link href={href(t)} aria-label={`${name(t)} ${en ? "topic" : "주제 보기"}`} className="absolute inset-0 z-0 rounded-lg" />
               <h3 className="m-0 flex min-w-0 items-center gap-2 text-lg font-semibold text-ink">
-                <ProjectIcon icon={labIcon(t)} size={20} className="flex-none self-center" style={{ color: projectColor(t.slug) }} />
+                {icon(t, 20)}
                 <span className="truncate">{name(t)}</span>
+                {hiddenTopic.has(t.slug) && <HiddenChip by="lab" />}
               </h3>
               {(en ? (t.aboutEn ?? t.about) : t.about) && (
                 <p className="m-0 text-base leading-[1.55] text-muted">{en ? (t.aboutEn ?? t.about) : t.about}</p>
@@ -54,12 +94,16 @@ export function HomeLab({ topics, emptyState = false, wide = false }: { topics: 
                 <span className="whitespace-nowrap">
                   {t.logs > 0
                     ? en
-                      ? `${t.notes} notes · ${t.logs} lab log${t.logs === 1 ? "" : "s"}`
-                      : `메모 ${t.notes} · 랩로그 ${t.logs}편`
+                      ? `${t.logs} lab log${t.logs === 1 ? "" : "s"}`
+                      : `랩로그 ${t.logs}편`
                     : en
                       ? "Gathering notes"
                       : "메모를 모으는 중"}
-                  {t.lastDate ? ` · ${humanizeLastActive(t.lastDate, lang)}` : ""}
+                  {hiddenNote(t)}
+                </span>
+                <span className="whitespace-nowrap">
+                  {en ? `${t.weekNotes} note${t.weekNotes === 1 ? "" : "s"} this week` : `이번 주 메모 ${t.weekNotes}`}
+                  {t.lastNote ? ` · ${humanizeLastActive(t.lastNote, lang)}` : ""}
                 </span>
               </div>
             </div>
@@ -67,6 +111,29 @@ export function HomeLab({ topics, emptyState = false, wide = false }: { topics: 
           </Card>
         ))}
       </div>
+      {collapse && (
+        <Card className="p-0">
+          <div className="border-b border-line px-[18px] py-2.5 font-sans text-xs text-muted">
+            {en ? "Resting · no notes in 7 days" : "쉬는 주제 · 최근 7일 메모 없음"}
+          </div>
+          {rest.map((t, i) => (
+            <Link
+              key={t.slug}
+              href={href(t)}
+              className={`flex items-center gap-3 px-[18px] py-3 font-sans text-xs tabular-nums text-muted transition-colors duration-150 hover:bg-panel2 ${
+                i < rest.length - 1 ? "border-b border-line" : ""
+              }`}
+            >
+              <span className="flex min-w-0 flex-1 items-center gap-2 font-sans text-base font-medium text-ink-soft">
+                {icon(t, 16)}
+                <span className="truncate">{name(t)}</span>
+                {hiddenTopic.has(t.slug) && <HiddenChip by="lab" />}
+              </span>
+              <span className="flex-none text-right">{t.lastNote ? humanizeLastActive(t.lastNote, lang) : ""}</span>
+            </Link>
+          ))}
+        </Card>
+      )}
     </section>
   );
 }

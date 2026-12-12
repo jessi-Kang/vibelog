@@ -7,7 +7,7 @@
  * 하나 더 보내지 않으려는 것이다. 한 페이지의 여러 칸이 같은 요청 하나를 나눠 쓴다.
  */
 import { useEffect, useState } from "react";
-import type { ChannelCard, ChannelPostRef, LabNoteRef, Project, RunLog, ShortsMeta } from "@/lib/content";
+import type { ChannelCard, ChannelPostRef, LabCard, LabNoteRef, Project, RunLog, ShortsMeta } from "@/lib/content";
 import { fetchNotes } from "./notify-bell";
 import { useLang } from "./lang";
 
@@ -32,7 +32,7 @@ export interface PrivateDevlog {
 }
 
 /** short·cpost·lnote는 쇼츠·게시물·메모 하나만 숨긴 것 */
-export type HiddenBy = "post" | "channel" | "project" | "short" | "cpost" | "lnote";
+export type HiddenBy = "post" | "channel" | "project" | "lab" | "short" | "cpost" | "lnote";
 
 export interface PrivateData {
   projects: Project[];
@@ -44,6 +44,8 @@ export interface PrivateData {
   hiddenLabNotes?: (LabNoteRef & { repo: string; logHref: string })[];
   /** 공개 전 채널의 홈 "채널" 칸 (lib/channels.ts PUBLIC_CHANNELS) */
   channels?: (ChannelCard & { hiddenChannel?: boolean; visibleLogs?: number })[];
+  /** 숨긴 실험실 주제와 글을 숨긴 공개 주제의 칸 — 채널 칸과 같다 */
+  lab?: (LabCard & { hiddenTopic?: boolean })[];
   run: RunLog | null;
 }
 
@@ -82,6 +84,7 @@ const HIDDEN_LABEL: Record<HiddenBy, { ko: string; en: string }> = {
   post: { ko: "숨긴 글", en: "hidden post" },
   channel: { ko: "숨긴 채널", en: "hidden channel" },
   project: { ko: "숨긴 프로젝트", en: "hidden project" },
+  lab: { ko: "숨긴 주제", en: "hidden topic" },
   short: { ko: "숨긴 쇼츠", en: "hidden short" },
   cpost: { ko: "숨긴 게시물", en: "hidden post" },
   lnote: { ko: "숨긴 메모", en: "hidden note" },
