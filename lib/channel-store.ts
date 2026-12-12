@@ -86,7 +86,7 @@ async function alreadyStored(channel: string, key: string): Promise<boolean> {
   return blobs.length > 0;
 }
 
-export async function storeChannelRecord(r: ChannelRecord, now = new Date()): Promise<{ key: string; duplicate: boolean; images: number; imageFailures: number; video?: boolean }> {
+export async function storeChannelRecord(r: ChannelRecord, now = new Date()): Promise<{ key: string; duplicate: boolean; images: number; imageFailures: number; video?: boolean; record?: StoredChannelRecord }> {
   const key = recordKey(r);
   if (await alreadyStored(r.channel, key)) return { key, duplicate: true, images: 0, imageFailures: 0 };
 
@@ -112,5 +112,5 @@ export async function storeChannelRecord(r: ChannelRecord, now = new Date()): Pr
     addRandomSuffix: true,
     contentType: "application/json",
   });
-  return { key, duplicate: false, images: images.length, imageFailures: stored.imageFailures, ...(r.video ? { video: Boolean(video) } : {}) };
+  return { key, duplicate: false, images: images.length, imageFailures: stored.imageFailures, ...(r.video ? { video: Boolean(video) } : {}), record: stored };
 }

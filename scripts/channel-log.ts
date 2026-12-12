@@ -29,7 +29,7 @@ import { fmtTally, noteUsage, takeUsage } from "./usage";
 
 export const MIN_CHANNEL_POSTS = 3;
 const CHANNEL_DIR = path.join(process.cwd(), "content", "channel");
-const STATE_FILE = path.join(process.cwd(), "content", "channel-state.json");
+export const STATE_FILE = path.join(process.cwd(), "content", "channel-state.json");
 const CHANNELS_FILE = path.join(process.cwd(), "content", "channels.json");
 const MODEL = "claude-opus-5-5";
 
@@ -67,7 +67,7 @@ export function pickWindow(records: StoredChannelRecord[], st: ChannelState | un
   return { since, picked };
 }
 
-async function loadRecords(): Promise<StoredChannelRecord[]> {
+export async function loadRecords(): Promise<StoredChannelRecord[]> {
   const { list } = await import("@vercel/blob");
   const out: StoredChannelRecord[] = [];
   let cursor: string | undefined;
@@ -308,7 +308,7 @@ function readJson<T>(file: string, fallback: T): T {
 }
 
 /** 채널 목록 — 화면이 쓸 공개 정보만 (이름·플랫폼·계정 주소). 가장 최근 기록의 값으로 갱신한다 */
-async function updateChannels(records: StoredChannelRecord[]): Promise<void> {
+export async function updateChannels(records: StoredChannelRecord[]): Promise<void> {
   const prev = readJson<{ slug: string; platform: string; name: string; nameEn?: string; url?: string }[]>(CHANNELS_FILE, []);
   const by = new Map(prev.map((c) => [c.slug, c]));
   for (const r of [...records].sort((a, b) => a.receivedAt.localeCompare(b.receivedAt))) {
