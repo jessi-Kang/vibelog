@@ -14,6 +14,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { shortcode, type ChannelInsights, type PostSnap } from "../lib/channel-insights";
 
 const GRAPH = "https://graph.facebook.com/v27.0";
 const OUT_DIR = path.join(process.cwd(), "content", "channel-insights");
@@ -25,48 +26,9 @@ type Json = Record<string, unknown>;
 export const REEL_METRICS = ["views", "reach", "saved", "shares", "likes", "comments", "ig_reels_avg_watch_time", "reels_skip_rate"] as const;
 export const FEED_METRICS = ["views", "reach", "saved", "shares", "likes", "comments", "follows", "profile_visits"] as const;
 
-/** 게시물 하루치 값 — 값이 거절되면 그 칸만 빠진다. 평균 시청은 초, 3초 이탈은 % */
-export interface PostSnap {
-  views?: number;
-  reach?: number;
-  saved?: number;
-  shares?: number;
-  likes?: number;
-  comments?: number;
-  avgWatch?: number;
-  skipRate?: number;
-  follows?: number;
-  profileVisits?: number;
-}
-
-export interface InsightPost {
-  type: "reel" | "post";
-  postedAt: string;
-  /** 날짜(KST, YYYY-MM-DD)별 누적값 */
-  snaps: Record<string, PostSnap>;
-}
-
-export interface ChannelInsights {
-  updatedAt: string;
-  account: {
-    followers?: number;
-    /** 날짜별 도달한 계정 수, 팔로워 수(팔로워 100명부터 Meta가 준다) */
-    days: Record<string, { reach?: number; followers?: number }>;
-    /** 최근 7일 합 — 읽은 날의 값 */
-    week?: { views?: number; reach?: number; interactions?: number; engaged?: number; likes?: number; shares?: number; saves?: number };
-  };
-  /** 게시물 주소의 짧은 코드(instagram.com/reel/<코드>/)별 */
-  posts: Record<string, InsightPost>;
-}
-
 /** 06:00 KST 전 실행은 전날 밤 회차로 친다 — 글 날짜(publishDateKST)와 같은 기준 */
 export function insightDay(now = new Date()): string {
   return new Date(now.getTime() + 9 * 3600_000 - 6 * 3600_000).toISOString().slice(0, 10);
-}
-
-export function shortcode(permalink: unknown): string | undefined {
-  if (typeof permalink !== "string") return undefined;
-  return permalink.match(/instagram\.com\/(?:[^/]+\/)?(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/)?.[1];
 }
 
 export function handleOf(url: unknown): string | undefined {
