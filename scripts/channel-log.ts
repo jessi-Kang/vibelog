@@ -321,6 +321,8 @@ export function channelPostText(slug: string, date: string, name: string, platfo
     ...(r.mediaType ? { type: r.mediaType } : {}),
     ...(r.video ? { video: r.video } : {}),
     ...(r.images.length > 1 ? { count: r.images.length } : {}),
+    // 여러 장 게시물은 사진을 전부 적는다 — 팝업에서 넘겨 본다 (릴스의 images는 표지뿐이라 적지 않는다)
+    ...(r.images.length > 1 && r.mediaType !== "reel" ? { images: r.images } : {}),
     caption: captionLine(r),
     ...(captionsEn[i] ? { captionEn: captionsEn[i] } : {}),
   }));

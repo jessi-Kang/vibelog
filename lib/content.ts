@@ -157,6 +157,8 @@ export interface ChannelPostRef {
   video?: string;
   /** 여러 장짜리 게시물의 사진 수 (2 이상일 때만) */
   count?: number;
+  /** 여러 장짜리 게시물의 사진 사본 전부 — 팝업에서 넘겨 본다. 첫 장이 image다 */
+  images?: string[];
   caption: string;
   /** 영어 화면용 캡션 첫 줄 번역 — 원료 칸이 영어로 읽힐 때 쓴다 (git log의 shasEn과 같은 자리) */
   captionEn?: string;
@@ -228,6 +230,7 @@ function parseChannel(data: Record<string, unknown>): ChannelPostInfo | undefine
       const video = blobImage(p.video);
       const type: ChannelPostRef["type"] = p.type === "reel" || p.type === "post" ? p.type : undefined;
       const count = typeof p.count === "number" && p.count > 1 ? Math.min(Math.floor(p.count), 20) : undefined;
+      const images = (Array.isArray(p.images) ? p.images : []).map(blobImage).filter((u): u is string => Boolean(u)).slice(0, 20);
       return {
         postedAt: String(p.postedAt ?? ""),
         ...(permalink ? { permalink } : {}),
@@ -235,6 +238,7 @@ function parseChannel(data: Record<string, unknown>): ChannelPostInfo | undefine
         ...(type ? { type } : {}),
         ...(video ? { video } : {}),
         ...(count ? { count } : {}),
+        ...(images.length > 1 ? { images } : {}),
         caption: String(p.caption ?? "").slice(0, 200),
         ...(typeof p.captionEn === "string" && p.captionEn.trim() ? { captionEn: p.captionEn.slice(0, 300) } : {}),
       };

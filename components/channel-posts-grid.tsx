@@ -64,14 +64,14 @@ export function ChannelPostsGrid({ posts }: { posts: GridPost[] }) {
           const open: LightboxMedia | null = p.video
             ? { kind: "video", sources: { ko: p.video }, lang: "ko", label }
             : p.image
-              ? { kind: "image", src: p.image, label }
+              ? { kind: "image", src: p.image, label, images: p.images ?? [p.image] }
               : null;
           return (
             <li key={`${p.postedAt}-${p.permalink ?? ""}`}>
               {open ? (
                 <button
                   type="button"
-                  aria-label={p.video ? (en ? `Play reel: ${label}` : `릴스 재생: ${label}`) : en ? `View photo: ${label}` : `사진 크게 보기: ${label}`}
+                  aria-label={p.video ? (en ? `Play reel: ${label}` : `릴스 재생: ${label}`) : (p.images?.length ?? 0) > 1 ? (en ? `View ${p.images!.length} photos: ${label}` : `사진 ${p.images!.length}장 보기: ${label}`) : en ? `View photo: ${label}` : `사진 크게 보기: ${label}`}
                   onClick={() => setMedia(open)}
                   className={cls}
                 >
