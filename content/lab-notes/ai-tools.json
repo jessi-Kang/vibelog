@@ -110,5 +110,25 @@
       }
     ],
     "imageNote": "Claude Projects의 스레드 탭 — 위에 아티팩트 카드 줄, 아래에 진행 중 1(이 메모를 저장하는 스레드, PR #112·#113), 유휴 2(병합된 PR 5개·34개, 시안 썸네일), 해결됨 21로 스레드가 상태별로 묶여 있다."
+  },
+  {
+    "id": "2026-12-12-projects-reaction",
+    "at": "2026-12-12T14:56:04Z",
+    "tool": "Claude Projects",
+    "task": "vibelog 운영",
+    "text": "Claude Projects에서는 Claude가 슬랙처럼 제 메시지에 이모지 반응을 남깁니다. 메시지를 확인했다는 뜻으로 👀를 다는데, 회사 슬랙에서 제일 많이 쓰던 이모지라 웃겼습니다. 저도 반응을 누를 수 있게 되어 있어서 다른 사람을 초대할 수 있나 싶었는데, 공식 문서에는 프로젝트가 한 사용자에게만 속하고 다른 사람과 공유할 수 없다고 적혀 있습니다.",
+    "textEn": "In Claude Projects, Claude leaves emoji reactions on my messages, just like in Slack. It adds 👀 to show it has seen a message, which made me laugh because that was the emoji we used most in my company's Slack. Since I can add reactions too, I wondered whether I could invite other people, but the official docs say a project belongs to one user and can't be shared with anyone else.",
+    "image": "/media/lab/ai-tools/claude-projects-reaction.png",
+    "width": 652,
+    "height": 258,
+    "marks": [
+      {
+        "x": 0.675,
+        "y": 0.59,
+        "w": 0.16,
+        "h": 0.255
+      }
+    ],
+    "imageNote": "Claude Projects 대화의 내 메시지 말풍선(글자는 지움) 아래에 Claude가 남긴 👀 1 반응과 반응 추가 버튼이 있다."
   }
 ]
