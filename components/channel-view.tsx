@@ -96,8 +96,7 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
           // 비어 있는 탭에 아무것도 그리지 않던 때는 고장 난 화면처럼 보였다 (12/12)
           <EmptyState
             fill
-            title={<T ko="아직 모은 게시물이 없습니다" en="No posts gathered yet" />}
-            body={<T ko="채널로그에 들어간 게시물이 여기 모입니다." en="Posts that went into channel logs gather here." />}
+            title={<T ko="아직 올린 게시물이 없습니다" en="No posts yet" />}
           />
         }
       />
@@ -154,6 +153,7 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
           repo={channel.slug}
           on={!hidden}
           label={`${channel.name} 보기`}
+          live
           tabs={[
             { key: "logs", ko: "채널로그", en: "Channel log", count: logs.length, add: "logs", body: timeline },
             { key: "posts", ko: "게시물", en: "Posts", count: posts.length, add: "channelPosts", body: grid },
