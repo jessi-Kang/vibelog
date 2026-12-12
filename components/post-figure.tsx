@@ -81,8 +81,10 @@ export function PostFigure({
       </svg>
       {caption && (
         <figcaption
+          // 사진·영상은 칸 폭을 다 쓰므로 설명도 그 폭을 따른다 — 삽화 폭(390)에 묶어 두면 1280에서
+          // 짧은 설명이 두 줄로 꺾여 낱말 하나만 다음 줄로 떨어졌다 (12/12)
           className="w-full text-center font-sans text-xs leading-relaxed text-muted"
-          style={{ maxWidth: FIG_W, wordBreak: "keep-all" }}
+          style={{ wordBreak: "keep-all" }}
         >
           {caption}
         </figcaption>
@@ -102,8 +104,10 @@ export function PostVideoFigure({ video, en }: { video: Video; en: boolean }) {
       <MarkedMedia video={video} label={caption} />
       {caption && (
         <figcaption
+          // 사진·영상은 칸 폭을 다 쓰므로 설명도 그 폭을 따른다 — 삽화 폭(390)에 묶어 두면 1280에서
+          // 짧은 설명이 두 줄로 꺾여 낱말 하나만 다음 줄로 떨어졌다 (12/12)
           className="w-full text-center font-sans text-xs leading-relaxed text-muted"
-          style={{ maxWidth: FIG_W, wordBreak: "keep-all" }}
+          style={{ wordBreak: "keep-all" }}
         >
           {caption}
         </figcaption>

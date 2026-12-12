@@ -8,6 +8,15 @@
 import { useState } from "react";
 import type { PostVideo } from "@/lib/post-video";
 
+/**
+ * 자리는 가리킬 것의 실제 테두리로 적고, 그리는 테두리는 그보다 바깥에 둔다 — 자리에 딱 맞춰 그리면
+ * 선이 가리킬 것의 가장자리와 바로 위 글자를 덮었다 (12/12). 바깥 여백을 그림 크기에 대한 비율로
+ * 두어 폰에서 그림이 작아져도 선과 내용 사이가 같은 비율로 남는다. 위아래·양옆 여백은 눈으로 같게
+ * 보이도록 그림 비율(대개 가로가 긴 캡처)에 맞춰 세로를 조금 더 준다.
+ */
+const PAD_X = 0.008;
+const PAD_Y = 0.013;
+
 export function MarkedMedia({ video, label }: { video: PostVideo; label: string }) {
   const [t, setT] = useState(0);
   const marks = video.marks ?? [];
@@ -39,8 +48,13 @@ export function MarkedMedia({ video, label }: { video: PostVideo; label: string 
         <span
           key={i}
           aria-hidden
-          className="pointer-events-none absolute rounded-md border-[3px] border-accent shadow-[0_0_0_3px_rgba(0,0,0,0.45)]"
-          style={{ left: `${m.x * 100}%`, top: `${m.y * 100}%`, width: `${m.w * 100}%`, height: `${m.h * 100}%` }}
+          className="pointer-events-none absolute rounded-md border-2 border-accent md:border-[3px]"
+          style={{
+            left: `${(m.x - PAD_X) * 100}%`,
+            top: `${(m.y - PAD_Y) * 100}%`,
+            width: `${(m.w + 2 * PAD_X) * 100}%`,
+            height: `${(m.h + 2 * PAD_Y) * 100}%`,
+          }}
         />
       ))}
     </div>
