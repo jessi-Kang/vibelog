@@ -7,8 +7,12 @@
  * 방문자 페이지 소스에 남지 않게 하려는 것이다. 관리자가 아니면 내용 없이 404 — 숨긴 것이
  * 있는지조차 알리지 않는다.
  */
-import { fmtShort, getChannelCards, getDevlogs, getProjects, getRunLog, getShorts } from "@/lib/content";
-import { isHiddenChannel, isHiddenPost } from "@/lib/visibility";
+import { type ChannelPostRef, fmtShort, getChannelCards, getDevlogs, getProjects, getRunLog, getShorts } from "@/lib/content";
+import { isHiddenChannel, isHiddenChannelPost, isHiddenLabNote, isHiddenLabTopic, isHiddenPost, isHiddenShort } from "@/lib/visibility";
+import { shortcode } from "@/lib/channel-insights";
+import { pendingChannelPosts } from "@/lib/channel-pending";
+import { hasBlob } from "@/lib/channel-store";
+import { allChannels } from "@/lib/channels";
 import { hasDb } from "@/lib/db";
 import { isHiddenProject } from "@/lib/hidden-projects";
 import { postPath } from "@/lib/post-id";
@@ -56,7 +60,7 @@ export async function GET() {
     }));
   const titles = new Map(getDevlogs(undefined, all).map((d) => [`${d.repo}/${d.date}`, d] as const));
   const shorts = getShorts(all)
-    .filter((s) => isHiddenProject(s.repo) || isHiddenPost(s.repo, s.date))
+    .filter((s) => isHiddenProject(s.repo) || isHiddenPost(s.repo, s.date) || isHiddenShort(s.repo, s.date))
     .map((s) => {
       const d = titles.get(`${s.repo}/${s.date}`);
       return {
@@ -64,7 +68,7 @@ export async function GET() {
         title: d?.title ?? s.hook,
         ...(d?.titleEn ? { titleEn: d.titleEn } : {}),
         ...(d ? { href: `/private${postPath(d)}` } : {}),
-        hiddenBy: isHiddenProject(s.repo) ? ("project" as const) : ("post" as const),
+        hiddenBy: isHiddenProject(s.repo) ? ("project" as const) : isHiddenPost(s.repo, s.date) ? ("post" as const) : ("short" as const),
       };
     });
   // 홈·채널 목록의 채널 칸 — 숨긴 채널과, 글을 숨겨 방문자 칸 수가 달라진 공개 채널 (하나뿐인 글을
@@ -83,8 +87,23 @@ export async function GET() {
         visibleLogs: publicCards.get(c.slug)?.logs ?? 0,
       };
     });
+  // 하나씩 숨긴 채널 게시물 — 공개한 글에 든 것과 아직 글이 안 된 것. 숨긴 글·채널의 것은 위 devlogs가 이미 준다
+  const hiddenChannelPosts: (ChannelPostRef & { repo: string; logHref?: string })[] = getDevlogs(undefined, all)
+    .filter((d) => d.channel && !hiddenPost(d))
+    .flatMap((d) =>
+      (d.channel?.posts ?? []).filter((p) => isHiddenChannelPost(d.repo, shortcode(p.permalink))).map((p) => ({ ...p, repo: d.repo, logHref: postPath(d) })),
+    );
+  if (hasBlob()) {
+    const live = allChannels().filter((c) => !isHiddenChannel(c.slug) && !c.slug.startsWith("test-"));
+    const pending = await Promise.all(live.map((c) => pendingChannelPosts(c.slug, "only").then((ps) => ps.map((p) => ({ ...p, repo: c.slug })), () => [])));
+    hiddenChannelPosts.push(...pending.flat());
+  }
+  // 하나씩 숨긴 실험실 메모 — 공개한 주제의 공개한 글에 든 것
+  const hiddenLabNotes = getDevlogs(undefined, all)
+    .filter((d) => d.lab && !isHiddenLabTopic(d.repo) && !isHiddenPost(d.repo, d.date))
+    .flatMap((d) => (d.lab?.notes ?? []).filter((n) => isHiddenLabNote(d.repo, n.id)).map((n) => ({ ...n, repo: d.repo, logHref: postPath(d) })));
   return Response.json(
-    { projects, devlogs, shorts, channels, run: getRunLog(all) },
+    { projects, devlogs, shorts, channels, hiddenChannelPosts, hiddenLabNotes, run: getRunLog(all) },
     { headers: { "cache-control": "private, no-store" } },
   );
 }

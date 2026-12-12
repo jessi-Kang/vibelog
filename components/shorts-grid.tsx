@@ -8,7 +8,9 @@ import type { ShortsMeta } from "@/lib/content";
 import { fmtShort } from "@/lib/format";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { postPath } from "@/lib/post-id";
-import { HiddenChip } from "./private-data";
+import { HiddenChip, usePrivate } from "./private-data";
+import { useLiveHidden } from "./live-hidden";
+import { shortId } from "@/lib/item-id";
 
 /** 9:16 쇼츠 썸네일 — 쇼츠 페이지와 글 상세가 같은 문법을 쓴다 (영상 훅 프레임의 포스터) */
 export interface ThumbData {
@@ -105,11 +107,17 @@ export function ShortsGrid({
   const { lang } = useLang(); // 전역 설정 — 재생 언어·썸네일·라벨이 따라간다
   const en = lang === "en";
   const [media, setMedia] = useState<LightboxMedia | null>(null);
+  // 관리자가 방금 숨긴 쇼츠(바로 반영 목록) — 방문자에게는 빼고 관리자에게는 칩을 붙인다
+  const live = useLiveHidden();
+  const admin = usePrivate() != null;
+  const shown = shorts
+    .map((s) => (!s.hiddenBy && live.short.has(shortId(s)) ? { ...s, hiddenBy: "short" as const } : s))
+    .filter((s) => admin || !s.hiddenBy);
 
   return (
     <>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
-        {shorts.map((s) => {
+        {shown.map((s) => {
           const href = s.href ?? postPath(s);
           // EN이면 영어 훅 프레임 썸네일 — 아직 없으면(구버전) ko 폴백
           const data = {
@@ -131,6 +139,10 @@ export function ShortsGrid({
                       sources: s.media ?? {},
                       lang,
                       label: en ? `Short: ${s.title}` : `${s.title} 쇼츠`,
+                      // 프로젝트·글째 숨긴 쇼츠는 그쪽 눈 아이콘으로 바꾼다 — 여기서는 쇼츠 하나만
+                      ...(s.hiddenBy === "post" || s.hiddenBy === "project"
+                        ? {}
+                        : { visibility: { kind: "short" as const, id: shortId(s), hidden: shorts.find((x) => x.repo === s.repo && x.date === s.date)?.hiddenBy === "short" } }),
                     })
                   }
                   className="group cursor-pointer p-0 text-left"

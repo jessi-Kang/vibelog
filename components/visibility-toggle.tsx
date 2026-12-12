@@ -7,11 +7,16 @@
  * 누르면 바로 바뀌지 않는다 — 방문자 페이지는 미리 만들어 두므로, 고친 설정이 커밋되고 배포가 끝나야
  * 반영된다(몇 분). 그동안 "바꾸는 중"을 이 브라우저에 적어 두어 새로고침해도 다시 누르지 않게 한다.
  * 배포가 끝나 페이지의 상태가 목표와 같아지면 그 표시를 지운다.
+ *
+ * 쇼츠·채널 게시물·실험실 메모 하나는 숨기면 바로 반영된다 — 서버가 Blob의 바로 반영 목록에 먼저 적고
+ * (lib/live-visibility.ts), 이 브라우저도 그 목록에 더한다 (components/live-hidden.tsx). 다시 공개하는 것은
+ * 미리 만든 페이지에 그것이 빠져 있으면 배포를 기다린다. 팝업 안에서는 size="lg"로 닫기 버튼과 크기를 맞춘다.
  */
 import { useEffect, useState } from "react";
 import type { VisibilityKind } from "@/lib/visibility";
 import { fetchNotes } from "./notify-bell";
 import { useLang } from "./lang";
+import { setLiveHidden } from "./live-hidden";
 
 const PENDING_MS = 20 * 60 * 1000;
 const keyOf = (kind: VisibilityKind, id: string) => `vibelog:visibility:${kind}:${id}`;
@@ -32,9 +37,26 @@ const LABEL: Record<VisibilityKind, { ko: string; en: string }> = {
   project: { ko: "이 프로젝트", en: "This project" },
   channel: { ko: "이 채널", en: "This channel" },
   lab: { ko: "이 주제", en: "This topic" },
+  short: { ko: "이 쇼츠", en: "This short" },
+  cpost: { ko: "이 게시물", en: "This post" },
+  lnote: { ko: "이 메모", en: "This note" },
 };
 
-export function VisibilityToggle({ kind, id, hidden, className = "" }: { kind: VisibilityKind; id: string; hidden: boolean; className?: string }) {
+const FAST = new Set<VisibilityKind>(["short", "cpost", "lnote"]);
+
+export function VisibilityToggle({
+  kind,
+  id,
+  hidden,
+  className = "",
+  size = "md",
+}: {
+  kind: VisibilityKind;
+  id: string;
+  hidden: boolean;
+  className?: string;
+  size?: "md" | "lg";
+}) {
   const { lang } = useLang();
   const en = lang === "en";
   const [admin, setAdmin] = useState(false);
@@ -49,8 +71,10 @@ export function VisibilityToggle({ kind, id, hidden, className = "" }: { kind: V
       if (!dead && n?.admin) setAdmin(true);
     });
     const p = readPending(kind, id);
-    if (p === hidden) localStorage.removeItem(keyOf(kind, id));
-    else if (p !== null) setPending(p);
+    if (p === hidden) {
+      localStorage.removeItem(keyOf(kind, id));
+      setPending(null);
+    } else if (p !== null) setPending(p);
     return () => {
       dead = true;
     };
@@ -69,8 +93,13 @@ export function VisibilityToggle({ kind, id, hidden, className = "" }: { kind: V
         body: JSON.stringify({ kind, id, hidden: target }),
       });
       if (!r.ok) throw new Error(String(r.status));
-      localStorage.setItem(keyOf(kind, id), JSON.stringify({ hidden: target, at: Date.now() }));
-      setPending(target);
+      const res = (await r.json().catch(() => ({}))) as { fast?: boolean };
+      // 바로 반영된 숨기기는 기다릴 것이 없다 — 이 페이지도 바로 숨긴 상태로 그린다
+      if (res.fast && FAST.has(kind)) setLiveHidden(kind as "short" | "cpost" | "lnote", id, target);
+      if (!(res.fast && target)) {
+        localStorage.setItem(keyOf(kind, id), JSON.stringify({ hidden: target, at: Date.now() }));
+        setPending(target);
+      }
     } catch {
       setFailed(true);
     } finally {
@@ -88,21 +117,27 @@ export function VisibilityToggle({ kind, id, hidden, className = "" }: { kind: V
         : `${what} ${pending ? "숨기는" : "공개하는"} 중 · 몇 분 뒤 반영`
       : en
         ? `${what} is ${hidden ? "hidden" : "public"}. ${hidden ? "Make public" : "Hide"}`
-        : `${what}${kind === "project" ? "는" : "은"} ${hidden ? "숨김 상태입니다. 공개하기" : "공개 상태입니다. 숨기기"}`;
+        : `${what}${kind === "project" || kind === "short" ? "는" : "은"} ${hidden ? "숨김 상태입니다. 공개하기" : "공개 상태입니다. 숨기기"}`;
 
   return (
     <span className={`inline-flex flex-none ${className}`}>
       <button
         type="button"
-        onClick={toggle}
+        onClick={(e) => {
+          // 팝업 안에서 바탕 클릭(닫기)으로 번지지 않게
+          e.stopPropagation();
+          void toggle();
+        }}
         disabled={busy || pending !== null}
         aria-label={label}
         title={label}
-        className={`hit relative grid h-[30px] w-[30px] cursor-pointer place-items-center rounded-lg border transition-colors duration-150 disabled:cursor-default ${
+        className={`hit relative grid cursor-pointer place-items-center border transition-colors duration-150 disabled:cursor-default ${
+          size === "lg" ? "h-9 w-9 rounded-md bg-panel/95 md:h-13 md:w-13 md:rounded-lg" : "h-[30px] w-[30px] rounded-lg"
+        } ${
           shownHidden ? "border-warn/50 text-warn hover:bg-warn-soft" : "border-line-strong text-muted hover:bg-panel2 hover:text-ink"
         } ${pending !== null || busy ? "opacity-50" : ""}`}
       >
-        {shownHidden ? <EyeOff /> : <Eye />}
+        {shownHidden ? <EyeOff size={size === "lg" ? 20 : 16} /> : <Eye size={size === "lg" ? 20 : 16} />}
       </button>
       <span aria-live="polite" className="sr-only">
         {pending !== null ? label : failed ? (en ? "Couldn't start the change. Try again." : "바꾸기를 시작하지 못했습니다. 다시 눌러 주세요.") : ""}
@@ -112,17 +147,17 @@ export function VisibilityToggle({ kind, id, hidden, className = "" }: { kind: V
 }
 
 /** Tabler eye / eye-off (선) */
-function Eye() {
+function Eye({ size = 16 }: { size?: number }) {
   return (
-    <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
       <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
     </svg>
   );
 }
-function EyeOff() {
+function EyeOff({ size = 16 }: { size?: number }) {
   return (
-    <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" />
       <path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87" />
       <path d="M3 3l18 18" />

@@ -18,6 +18,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import { plainTerms } from "../lib/term-marker";
+import { isHiddenLabNote } from "../lib/visibility";
 import { HEADING_RULE, parseJson, reviewReadability, rewriteAsk, type GeneratedDevlog } from "./generate";
 import { CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
 import { createMessage } from "./models";
@@ -93,6 +94,8 @@ export function loadNotes(slug: string): LabNote[] {
   return (Array.isArray(raw) ? raw : [])
     .filter((n): n is LabNote => Boolean(n) && typeof n === "object" && typeof (n as LabNote).id === "string" && typeof (n as LabNote).at === "string" && typeof (n as LabNote).text === "string")
     .map((n) => (n.image && !IMAGE_RE.test(n.image) ? { ...n, image: undefined } : n))
+    // 관리자가 숨긴 메모는 글 재료로 쓰지 않는다 (content/visibility.json의 lnote)
+    .filter((n) => !isHiddenLabNote(slug, n.id))
     .sort((a, b) => a.at.localeCompare(b.at));
 }
 
@@ -311,6 +314,8 @@ export async function writeLabPost(topic: Topic, notes: LabNote[], date: string)
 export function labPostText(slug: string, date: string, d: GeneratedLab, notes: LabNote[]): string {
   const used = notes.filter((_, i) => !d.held.includes(i + 1));
   const noteRefs = used.map((n) => ({
+    // id는 메모 하나를 숨길 때 쓴다 (lib/visibility.ts lnote)
+    id: n.id,
     at: n.at,
     ...(n.tool ? { tool: n.tool } : {}),
     ...(n.task ? { task: n.task } : {}),

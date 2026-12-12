@@ -7,7 +7,8 @@ import { firstTermsOnly, plainTerms, termsOnly } from "./term-marker";
 import { aliasName, hiddenSlugs, isHiddenProject } from "./hidden-projects";
 import { allChannels, platformUrl } from "./channels";
 import { allLabTopics } from "./lab";
-import { isHiddenChannel, isHiddenLabTopic, isHiddenPost } from "./visibility";
+import { isHiddenChannel, isHiddenChannelPost, isHiddenLabNote, isHiddenLabTopic, isHiddenPost, isHiddenShort } from "./visibility";
+import { shortcode } from "./channel-insights";
 import type { RunLog } from "./run-log";
 import { postPath } from "./post-id";
 import { fmtShort as fmtShortDate } from "./format";
@@ -112,6 +113,8 @@ export interface DevlogEntry {
 
 /** 랩로그의 원료 메모 — 프로젝트 채팅에 남긴 한 줄·사진 (content/lab-notes/<주제>/) */
 export interface LabNoteRef {
+  /** content/lab-notes/<주제>.json의 id — 메모 하나를 숨길 때 쓴다 */
+  id?: string;
   at: string;
   /** 무엇을 쓰다가 남긴 메모인가 (Claude, Codex …) — 적은 것만 */
   tool?: string;
@@ -136,6 +139,7 @@ function parseLab(data: Record<string, unknown>): LabNoteInfo | undefined {
     .map((n) => {
       const image = typeof n.image === "string" && /^\/media\/lab\/[a-z0-9-]+\/[A-Za-z0-9._-]+\.(png|jpe?g|webp)$/.test(n.image) ? n.image : undefined;
       return {
+        ...(typeof n.id === "string" && /^[A-Za-z0-9._-]{1,100}$/.test(n.id) ? { id: n.id } : {}),
         at: String(n.at ?? ""),
         ...(typeof n.tool === "string" && n.tool.trim() ? { tool: n.tool.slice(0, 40) } : {}),
         ...(typeof n.task === "string" && n.task.trim() ? { task: n.task.slice(0, 80) } : {}),
@@ -288,7 +292,7 @@ function parseChannel(data: Record<string, unknown>): ChannelPostInfo | undefine
 
 export interface ShortsMeta {
   /** 관리자 화면의 숨긴 쇼츠 — 무엇을 숨겼나(글 하나·프로젝트째)를 칩으로, 글 주소는 /private/p/… (components/private-data.tsx) */
-  hiddenBy?: "post" | "project";
+  hiddenBy?: "post" | "project" | "short";
   href?: string;
   repo: string;
   date: string;
@@ -643,6 +647,22 @@ function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
   return entries;
 }
 
+/** 글은 두고 그 글이 모은 게시물·메모 가운데 하나씩 숨긴 것만 뺀다 (lib/visibility.ts cpost·lnote) */
+function withoutHiddenItems(e: DevlogEntry): DevlogEntry {
+  const out = { ...e };
+  if (e.channel) out.channel = { ...e.channel, posts: e.channel.posts.filter((p) => !isHiddenChannelPost(e.repo, shortcode(p.permalink))) };
+  if (e.lab) {
+    const gone = e.lab.notes.filter((n) => isHiddenLabNote(e.repo, n.id));
+    if (gone.length) {
+      out.lab = { ...e.lab, notes: e.lab.notes.filter((n) => !gone.includes(n)) };
+      // 숨긴 메모의 캡처는 본문 문단 사이에서도 뺀다
+      const imgs = new Set(gone.map((n) => n.image).filter(Boolean));
+      if (e.videos) out.videos = e.videos.filter((v) => !imgs.has(v.src));
+    }
+  }
+  return out;
+}
+
 export function getDevlogs(repo?: string, opts: ContentOpts = {}): DevlogEntry[] {
   // 채널로그(content/channel/<slug>/)도 같은 목록에 섞는다 — 홈·피드·글 주소·댓글·RSS가 그대로 쓴다
   // 랩로그(content/lab/<주제>/)도 같다 — 주제 이름이 레포 이름 자리에 들어간다
@@ -660,7 +680,7 @@ export function getDevlogs(repo?: string, opts: ContentOpts = {}): DevlogEntry[]
     names(dir).flatMap((r) =>
       repoDevlogs(dir, r)
         .filter((e) => showHidden || opts.all === true || !isHiddenPost(e.repo, e.date))
-        .map((e) => ({ ...e })),
+        .map((e) => (showHidden || opts.all === true ? { ...e } : withoutHiddenItems(e))),
     ),
   );
   const sorted = entries.sort(
@@ -727,7 +747,7 @@ export function getShorts(opts: ContentOpts = {}): ShortsMeta[] {
     const rdir = path.join(dir, repo.name);
     for (const f of fs.readdirSync(rdir)) {
       if (!/^\d{4}-\d{2}-\d{2}\.json$/.test(f)) continue;
-      if (!showHidden && opts.all !== true && isHiddenPost(repo.name, f.slice(0, 10))) continue;
+      if (!showHidden && opts.all !== true && (isHiddenPost(repo.name, f.slice(0, 10)) || isHiddenShort(repo.name, f.slice(0, 10)))) continue;
       try {
         const j = JSON.parse(fs.readFileSync(path.join(rdir, f), "utf8"));
         const hookLine = (j.lines ?? []).find(

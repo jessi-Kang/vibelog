@@ -14,8 +14,19 @@ import { useLang } from "./lang";
 import { MarkBoxes } from "./mark-boxes";
 import { NO_DOWNLOAD } from "./media-guard";
 import type { PostMark } from "@/lib/post-video";
+import type { ItemKind } from "@/lib/item-id";
+import { VisibilityToggle } from "./visibility-toggle";
+import { useLiveHidden } from "./live-hidden";
 
-export type LightboxMedia =
+/** 관리자가 팝업 안에서 숨기고 보이게 할 것 — hidden은 미리 만든 페이지·관리자 자료가 아는 상태.
+ * 방금 숨긴 것(바로 반영 목록)은 팝업이 더해 본다. 방문자에게는 버튼이 그려지지 않는다 */
+export interface LightboxVisibility {
+  kind: ItemKind;
+  id: string;
+  hidden: boolean;
+}
+
+export type LightboxMedia = (
   | {
       kind: "image";
       src: string;
@@ -35,7 +46,8 @@ export type LightboxMedia =
       sources: { ko?: string; en?: string; koSm?: string; enSm?: string };
       lang?: "ko" | "en";
       label: string;
-    };
+    }
+) & { visibility?: LightboxVisibility };
 
 const UI_HIDE_MS = 2600;
 
@@ -50,6 +62,8 @@ export function MediaLightbox({
   // 브라우저가 키보드 사용으로 보고 닫기 버튼에 포커스 테두리를 그렸다 (12/12)
   const dialogRef = useRef<HTMLDivElement>(null);
   const site = useLang(); // aria 라벨용 — 재생 언어와는 별개
+  const live = useLiveHidden();
+  const vis = media.visibility;
   const [lang, setLang] = useState<"ko" | "en">(
     media.kind === "video" ? (media.lang ?? "ko") : "ko",
   );
@@ -180,6 +194,12 @@ export function MediaLightbox({
               {v.toUpperCase()}
             </button>
           ))}
+        </div>
+      )}
+      {vis && (
+        // 관리자에게만 — 닫기 버튼 왼쪽 (방문자에게는 VisibilityToggle이 아무것도 그리지 않는다)
+        <div onClick={(e) => e.stopPropagation()} className={`absolute right-[3.75rem] top-[max(1rem,env(safe-area-inset-top))] z-10 md:right-[6rem] md:top-8 ${overlayCls}`}>
+          <VisibilityToggle kind={vis.kind} id={vis.id} hidden={vis.hidden || live[vis.kind].has(vis.id)} size="lg" />
         </div>
       )}
       <button

@@ -13,6 +13,8 @@ import { recordKey, type StoredChannelRecord } from "./channel-record";
 import { blobImage, getDevlogs, type ChannelPostRef } from "./content";
 import { platformUrl } from "./channels";
 import { isRemovedPost } from "./channel-removed";
+import { shortcode } from "./channel-insights";
+import { isHiddenChannelPost } from "./visibility";
 
 /** 기록 파일 이름 `<열쇠>-<무작위>.json`에서 열쇠 */
 const keyOf = (pathname: string) => pathname.split("/").pop()?.replace(/-[^-]+\.json$/, "") ?? "";
@@ -38,7 +40,10 @@ export function pendingPost(r: StoredChannelRecord): ChannelPostRef {
 /** 같은 게시물인가 — 주소가 있으면 주소로, 없으면 올린 시각으로 */
 export const postId = (p: Pick<ChannelPostRef, "permalink" | "postedAt">) => p.permalink ?? p.postedAt;
 
-export async function pendingChannelPosts(slug: string): Promise<ChannelPostRef[]> {
+/**
+ * hidden: "skip"(기본)은 관리자가 하나씩 숨긴 게시물을 빼고, "only"는 그것만 준다 (관리자 화면 — app/api/private)
+ */
+export async function pendingChannelPosts(slug: string, hidden: "skip" | "only" = "skip"): Promise<ChannelPostRef[]> {
   // 글에 이미 들어간 게시물 — 숨긴 글 것도 뺀다 (관리자에게는 /api/private가 따로 준다)
   const logged = getDevlogs(slug, { all: true }).flatMap((d) => d.channel?.posts ?? []);
   const seen = new Set(logged.map(postId));
@@ -67,6 +72,7 @@ export async function pendingChannelPosts(slug: string): Promise<ChannelPostRef[
   const out = new Map<string, ChannelPostRef>();
   for (const r of records) {
     if (!r || r.channel !== slug || typeof r.postedAt !== "string" || isRemovedPost(slug, r.permalink)) continue;
+    if (isHiddenChannelPost(slug, shortcode(r.permalink)) !== (hidden === "only")) continue;
     const p = pendingPost(r);
     if (Number.isNaN(Date.parse(p.postedAt)) || seen.has(postId(p))) continue;
     out.set(postId(p), p);
