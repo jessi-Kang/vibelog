@@ -7,6 +7,7 @@
 import { Octokit } from "@octokit/rest";
 import { PIPELINE_BOT_EMAIL, humanCommitTimes, isBotCommit } from "../lib/bot-commit";
 import { HIDDEN_TOPIC } from "../lib/hidden-projects";
+import { overrideOf } from "../lib/visibility";
 import { pickWorkBranch } from "../lib/work-branch";
 
 export interface RepoCommit {
@@ -737,7 +738,8 @@ export async function collect(state: State, date?: string): Promise<RepoActivity
       totalCommits,
       commitTimes,
       ...(theme ? { theme } : {}),
-      hidden: (r.topics ?? []).includes(HIDDEN_TOPIC),
+      // 관리자가 사이트에서 정한 값이 topic보다 앞선다 (lib/visibility.ts) — 안 그러면 1시간마다 되돌아간다
+      hidden: overrideOf("project", r.name) ? overrideOf("project", r.name) === "hidden" : (r.topics ?? []).includes(HIDDEN_TOPIC),
       released,
     });
   }

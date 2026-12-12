@@ -1,0 +1,66 @@
+name: visibility
+
+# 숨김·공개 바꾸기 — 관리자가 사이트에서 누르면 /api/admin/visibility가 띄운다 (lib/visibility.ts).
+# content/visibility.json(프로젝트면 projects.json·projects.public.json도)을 고쳐 커밋하고, 그 커밋의
+# 배포에서 반영된다. AI·음성을 부르지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "대상 종류 (project / channel / post)"
+        required: true
+      id:
+        description: "대상 — 프로젝트·채널 id, 글은 repo/YYYY-MM-DD"
+        required: true
+      state:
+        description: "hidden 또는 public"
+        required: true
+
+permissions:
+  contents: write
+
+# 같은 그룹 안에서 하나씩 — 연달아 눌러도 앞 커밋 위에 차례로 쌓인다
+concurrency:
+  group: visibility
+  cancel-in-progress: false
+
+jobs:
+  visibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Update visibility
+        # 입력은 run 줄에 직접 넣지 않고 환경변수로만 넘긴다 — 입력에 셸 문법이 섞여도 명령이 되지 않게.
+        # 모양 검사는 scripts/visibility.ts가 한다
+        run: npx tsx scripts/visibility.ts
+        env:
+          KIND: ${{ inputs.kind }}
+          ID: ${{ inputs.id }}
+          STATE: ${{ inputs.state }}
+
+      - name: Commit
+        run: |
+          git config user.name "vibelog-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          git commit -m "chore: 숨김·공개 바꾸기"
+          # 다른 실행과 부딪히면 다시 받아 와 세 번까지 올린다 (projects.yml과 같다)
+          ok=0
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}" && git push; then ok=1; break; fi
+            sleep $((i * 5))
+          done
+          [ "$ok" = 1 ]

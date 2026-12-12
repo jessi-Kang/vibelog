@@ -8,7 +8,7 @@
  * 있는지조차 알리지 않는다.
  */
 import { fmtShort, getChannelCards, getDevlogs, getProjects, getRunLog, getShorts } from "@/lib/content";
-import { isHiddenChannel } from "@/lib/channels";
+import { isHiddenChannel, isHiddenPost } from "@/lib/visibility";
 import { hasDb } from "@/lib/db";
 import { isHiddenProject } from "@/lib/hidden-projects";
 import { postPath } from "@/lib/post-id";
@@ -24,8 +24,9 @@ export async function GET() {
   const projects = getProjects(all)
     .filter((p) => isHiddenProject(p.slug))
     .map((p) => ({ ...p, href: `/private/projects/${p.slug}` }));
-  const hiddenPost = (d: { repo: string; channel?: unknown }) =>
-    d.channel ? isHiddenChannel(d.repo) : isHiddenProject(d.repo);
+  // 프로젝트·채널째 숨긴 글과, 관리자가 글 하나만 숨긴 것 (lib/visibility.ts)
+  const hiddenPost = (d: { repo: string; date: string; channel?: unknown }) =>
+    (d.channel ? isHiddenChannel(d.repo) : isHiddenProject(d.repo)) || isHiddenPost(d.repo, d.date);
   const devlogs = getDevlogs(undefined, all)
     .filter(hiddenPost)
     .map((d) => ({
@@ -45,7 +46,7 @@ export async function GET() {
     }));
   const titles = new Map(getDevlogs(undefined, all).map((d) => [`${d.repo}/${d.date}`, d] as const));
   const shorts = getShorts(all)
-    .filter((s) => isHiddenProject(s.repo))
+    .filter((s) => isHiddenProject(s.repo) || isHiddenPost(s.repo, s.date))
     .map((s) => {
       const d = titles.get(`${s.repo}/${s.date}`);
       return {

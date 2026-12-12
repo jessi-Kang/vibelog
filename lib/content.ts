@@ -5,7 +5,8 @@ import type { PostFigure } from "../scripts/figure-types";
 import { cleanVideos, type PostVideo } from "./post-video";
 import { firstTermsOnly, plainTerms, termsOnly } from "./term-marker";
 import { aliasName, hiddenSlugs, isHiddenProject } from "./hidden-projects";
-import { allChannels, isHiddenChannel, platformUrl, PUBLIC_CHANNELS } from "./channels";
+import { allChannels, platformUrl } from "./channels";
+import { isHiddenChannel, isHiddenPost } from "./visibility";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -488,7 +489,14 @@ export function getDevlogs(repo?: string, opts: ContentOpts = {}): DevlogEntry[]
     );
 
   // 얕은 복사 — 아래에서 continues·short를 글마다 고쳐 쓰므로 캐시한 것을 건드리지 않게
-  const entries: DevlogEntry[] = dirs.flatMap((dir) => names(dir).flatMap((r) => repoDevlogs(dir, r).map((e) => ({ ...e }))));
+  // 관리자가 글 하나만 숨긴 것도 뺀다 (lib/visibility.ts)
+  const entries: DevlogEntry[] = dirs.flatMap((dir) =>
+    names(dir).flatMap((r) =>
+      repoDevlogs(dir, r)
+        .filter((e) => showHidden || opts.all === true || !isHiddenPost(e.repo, e.date))
+        .map((e) => ({ ...e })),
+    ),
+  );
   const sorted = entries.sort(
     (a, b) => b.date.localeCompare(a.date) || a.repo.localeCompare(b.repo),
   );
@@ -553,6 +561,7 @@ export function getShorts(opts: ContentOpts = {}): ShortsMeta[] {
     const rdir = path.join(dir, repo.name);
     for (const f of fs.readdirSync(rdir)) {
       if (!/^\d{4}-\d{2}-\d{2}\.json$/.test(f)) continue;
+      if (!showHidden && opts.all !== true && isHiddenPost(repo.name, f.slice(0, 10))) continue;
       try {
         const j = JSON.parse(fs.readFileSync(path.join(rdir, f), "utf8"));
         const hookLine = (j.lines ?? []).find(
@@ -606,7 +615,7 @@ export function getRunLog(opts: ContentOpts = {}): RunLog | null {
     // 숨긴 채널(lib/channels.ts PUBLIC_CHANNELS 밖)을 말하는 줄은 통째로 뺀다 — 채널은 별칭 카드가 없다.
     // 채널 이름이 없는 채널 단계 줄("channel  · 실패")도 공개한 채널이 하나도 없으면 뺀다
     const hiddenCh = hiddenChannelSlugs();
-    const noPublicChannel = PUBLIC_CHANNELS.size === 0;
+    const noPublicChannel = !allChannels().some((c) => !isHiddenChannel(c.slug));
     const aboutHiddenChannel = (t: string) =>
       hiddenCh.some((s) => t.includes(s)) || (noPublicChannel && /^channel\s/.test(t));
     log.lines = log.lines.filter((l) => !aboutHiddenChannel(l.text));

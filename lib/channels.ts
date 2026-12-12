@@ -56,12 +56,10 @@ export function platformUrl(url: unknown): string | undefined {
  * (app/api/private, components/private-data.tsx — 미공개 프로젝트와 같은 길).
  * 첫 채널로그 시험 글을 보고 확인한 뒤 스터디노트를 공개했다 (12/12). 새 채널을 공개하려면 채널 id를 더한다.
  * 새 채널은 여기 넣기 전까지 숨김으로 시작한다. 밤 실행은 숨김과 상관없이 글을 쓴다.
+ * 이 목록은 기본값이다 — 관리자가 채널 페이지에서 숨김·공개를 바꾸면 그 값이 앞선다
+ * (lib/visibility.ts의 isHiddenChannel, 12/12)
  */
 export const PUBLIC_CHANNELS: ReadonlySet<string> = new Set<string>(["jessi-studynote"]);
-
-export function isHiddenChannel(slug: string): boolean {
-  return !PUBLIC_CHANNELS.has(slug);
-}
 
 const BY_SLUG = new Map((channels as ChannelInfo[]).map((c) => [c.slug, c]));
 

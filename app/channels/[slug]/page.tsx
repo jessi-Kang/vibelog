@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ChannelView } from "@/components/channel-view";
 import { getDevlogs } from "@/lib/content";
-import { allChannels, channelOf, isHiddenChannel } from "@/lib/channels";
+import { allChannels, channelOf } from "@/lib/channels";
+import { isHiddenChannel } from "@/lib/visibility";
 
 interface Props {
   params: Promise<{ slug: string }>;
