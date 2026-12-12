@@ -6,15 +6,16 @@
  * 홈의 "오늘 커밋 21"부터 안 읽힌다. 그렇다고 문장을 쉽게 고치면 글이
  * 설명서가 된다 — 그래서 문장은 두고 주석만 붙인다.
  *
- * 마우스 올리기(hover)로는 안 연다. 폰에서 안 되는 동작이고, 이 사이트는
- * 모바일이 먼저다. 누르면 그 문단 바로 아래에 펼쳐진다 — 페이지 끝으로
- * 내려갔다 돌아오는 각주보다 읽던 자리를 안 잃는다.
+ * 열리는 모양은 글 본문의 용어 말풍선(components/term-tip.tsx)과 같다 — 소개 페이지만
+ * 문단 아래에 설명 칸을 펼치던 때는 같은 점선 밑줄이 페이지마다 다르게 열렸다 (12/12).
+ * 새 용어(채널로그·실험로그 같은 갈래 이름)를 사이트 글에 쓰면 이 표에도 같이 넣는다.
  *
  * 본문에 `[[commit]]`처럼 열쇠말을 박아 두면 그 자리에 표시가 그려진다.
  * 보이는 낱말은 언어별로 아래 표에서 가져온다 — 문장은 KO/EN 따로 쓰고
  * 주석은 한 곳에서 관리한다.
  */
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { TermTip } from "./term-tip";
 import { useLang, type Lang } from "./lang";
 
 interface Entry {
@@ -53,6 +54,26 @@ const GLOSSARY: Record<string, Record<Lang, Entry>> = {
       note: "A build log — dev + log. A post about the making of something. That's what shows up here every night, one per project.",
     },
   },
+  channellog: {
+    ko: {
+      term: "채널로그",
+      note: "GitHub 없이 운영하는 SNS 채널의 제작기입니다. 게시물을 올릴 때마다 캡션과 형식, 만들 때 하려던 것을 기록으로 받아 두었다가, 게시물이 3개 모인 밤에 글 한 편으로 씁니다.",
+    },
+    en: {
+      term: "channel logs",
+      note: "The making-of for social channels I run without GitHub. Each post sends a record (caption, format, what I meant to do), and once three posts gather, that night's run writes them up as one post.",
+    },
+  },
+  shorts: {
+    ko: {
+      term: "쇼츠",
+      note: "1분 안쪽의 세로 영상입니다. 화면에서 달라진 것이 있는 날, 그날 데브로그를 대본으로 줄이고 제 목소리를 입혀 실제 사이트 화면과 함께 만듭니다.",
+    },
+    en: {
+      term: "short",
+      note: "A vertical video, usually under a minute. On days when something changed on screen, that day's devlog becomes a script, gets my voice, and is cut together with recordings of the real site.",
+    },
+  },
   repo: {
     ko: {
       term: "레포",
@@ -65,7 +86,7 @@ const GLOSSARY: Record<string, Record<Lang, Entry>> = {
   },
   topic: {
     ko: {
-      term: "표식(topic)",
+      term: "topic",
       note: "폴더에 붙이는 이름표입니다. 이 사이트는 'vibelog'라는 이름표가 붙은 폴더만 찾아 읽습니다 — 그래서 새 프로젝트를 등록하는 일이 이름표 하나 붙이는 것으로 끝납니다.",
     },
     en: {
@@ -75,74 +96,22 @@ const GLOSSARY: Record<string, Record<Lang, Entry>> = {
   },
 };
 
-/** 열린 주석은 페이지에 하나. 문단마다 제 것만 펼친다 */
-export function useGlossary() {
-  return useState<string | null>(null);
-}
-
 /**
- * 본문 한 문단 + 그 문단에서 열린 주석.
- * `[[key]]`를 표시로 바꿔 그린다. 표시가 없으면 평범한 문단이다.
+ * 본문 한 문단. `[[key]]`를 말풍선 용어로 바꿔 그린다. 표시가 없으면 평범한 문단이다.
  */
-export function AnnotatedText({
-  text,
-  open,
-  onToggle,
-  className,
-}: {
-  text: string;
-  open: string | null;
-  onToggle: (key: string | null) => void;
-  className?: string;
-}): ReactNode {
+export function AnnotatedText({ text, className }: { text: string; className?: string }): ReactNode {
   const { lang } = useLang();
   const parts = text.split(/\[\[(\w+)\]\]/g);
-  const keys: string[] = [];
   const nodes = parts.map((part, i) => {
     if (i % 2 === 0) return part;
     const entry = GLOSSARY[part]?.[lang];
     if (!entry) return part;
-    keys.push(part);
-    const isOpen = open === part;
     return (
-      <button
-        key={`${part}-${i}`}
-        type="button"
-        aria-expanded={isOpen}
-        aria-controls={`note-${part}`}
-        onClick={() => onToggle(isOpen ? null : part)}
-        // 밑줄은 글자에 붙인다 — border-bottom은 줄 높이 아래로 떨어져 글자에서 멀었다 (10/11)
-        className={`cursor-pointer underline decoration-dotted decoration-1 underline-offset-[3px] transition-colors duration-150 ${
-          isOpen
-            ? "text-accent decoration-accent"
-            : "text-ink decoration-muted hover:decoration-ink"
-        }`}
-      >
+      <TermTip key={`${part}-${i}`} note={entry.note}>
         {entry.term}
-      </button>
+      </TermTip>
     );
   });
 
-  const openHere = open && keys.includes(open) ? GLOSSARY[open]?.[lang] : null;
-
-  return (
-    <>
-      <p className={className}>{nodes}</p>
-      {openHere && open ? (
-        <div
-          id={`note-${open}`}
-          role="note"
-          // 왼쪽 강조 막대는 안 쓴다 — 흔한 장식이고, 용어 이름이 이미 라벨로 있다
-          className="flex flex-col gap-1 rounded-sm bg-panel2 px-3.5 py-3"
-        >
-          <span className="font-mono text-2xs uppercase tracking-[.08em] text-accent">
-            {openHere.term}
-          </span>
-          <span className="text-base leading-relaxed text-ink-soft">
-            {openHere.note}
-          </span>
-        </div>
-      ) : null}
-    </>
-  );
+  return <p className={className}>{nodes}</p>;
 }
