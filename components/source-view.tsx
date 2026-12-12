@@ -137,7 +137,7 @@ export function SourceMenu({ state, set }: Ctx) {
   const total = state.options.reduce((n, o) => n + o.count, 0);
 
   return (
-    <div ref={box} className="relative ml-auto flex-none self-center">
+    <div ref={box} className="relative ml-auto flex flex-none items-center self-stretch">
       <button
         type="button"
         aria-haspopup="menu"
@@ -166,7 +166,7 @@ export function SourceMenu({ state, set }: Ctx) {
           role="menu"
           aria-label={en ? "Sort and filter" : "정렬·거르기"}
           onKeyDown={move}
-          className="absolute right-0 top-[calc(100%+6px)] z-20 flex min-w-[200px] flex-col rounded-md border border-line-strong bg-panel2 p-1 shadow-[0_8px_20px_rgba(5,8,12,.5)]"
+          className="absolute right-0 top-full z-20 flex min-w-[200px] flex-col rounded-b-md border border-line-strong bg-panel2 p-1 shadow-[0_8px_20px_rgba(5,8,12,.5)]"
         >
           {heading(en ? "Sort" : "정렬")}
           {item("new", en ? "Newest" : "최신순", state.order === "new", () => set({ order: "new" }))}
