@@ -659,6 +659,21 @@ async function main(): Promise<void> {
   const state = loadState();
   const date = publishDateKST();
 
+  // 랩로그만 — 메모가 모인 날 밤을 기다리지 않고 바로 써 본다 (Run workflow의 `lab` 입력).
+  // 레포 글·쇼츠·채널로그는 건드리지 않고, 실행 기록도 랩로그 갈래만 바꾼다
+  if (process.argv.includes("--lab-only")) {
+    const labLines: RunLine[] = [{ text: "npx tsx scripts/run.ts --lab-only", kind: "cmd" }];
+    try {
+      await runLabLogs(date, labLines);
+    } catch (err) {
+      console.error("[lab] 단계 실패:", hideHosts(err));
+      labLines.push({ text: "lab      · 실패", textEn: "lab      · failed", kind: "fail" });
+    }
+    writeRunSections({ lab: labLines });
+    for (const l of labLines) console.log(l.text);
+    return;
+  }
+
   // 정기(cron) 회차 중복 가드 — 백업 회차가 여러 개 걸려 있다.
   // 이 밤의 발행이 이미 끝났으면 뒤따르는 회차는 할 일이 없다.
   // 예전엔 "최근 100분"으로 봤는데, cron이 3시간씩 밀리면서 백업 회차가
