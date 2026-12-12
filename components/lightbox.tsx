@@ -10,6 +10,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLang } from "./lang";
 import { MarkBoxes } from "./mark-boxes";
+import { NO_DOWNLOAD } from "./media-guard";
 import type { PostMark } from "@/lib/post-video";
 
 export type LightboxMedia =
@@ -151,6 +152,7 @@ export function MediaLightbox({
           key={videoSrc}
           src={videoSrc}
           controls
+          {...NO_DOWNLOAD}
           autoPlay
           playsInline
           onClick={(e) => e.stopPropagation()}

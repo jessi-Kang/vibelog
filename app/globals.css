@@ -266,3 +266,11 @@ html {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* 그림·영상을 길게 눌러 저장하는 iOS 메뉴와 끌어다 놓기를 끈다 (components/media-guard.tsx와 같은 기준).
+   링크 안의 그림은 그대로 둔다 — 길게 눌러 새 탭에서 여는 메뉴가 같이 사라진다. */
+img:not(a img),
+video {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}

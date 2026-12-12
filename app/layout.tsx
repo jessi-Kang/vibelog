@@ -7,6 +7,7 @@ import { InstallAppLink, InstallToast } from "@/components/install-app";
 import { LangProvider, T } from "@/components/lang";
 import { ShareLink } from "@/components/share";
 import { ServiceWorker } from "@/components/service-worker";
+import { MediaGuard } from "@/components/media-guard";
 import { getChannelCards, getLabCards, getProjectCards } from "@/lib/content";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -115,6 +116,7 @@ export default function RootLayout({
         {/* 방문 통계 (Vercel Web Analytics) — 쿠키를 쓰지 않는다. 글 끝 "이 이야기의
             앞뒤"를 만들기 전에 사람들이 글 끝까지 와서 다른 글로 넘어가는지부터 본다 (10/9) */}
         <Analytics />
+        <MediaGuard />
       </body>
     </html>
   );

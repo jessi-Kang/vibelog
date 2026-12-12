@@ -9,6 +9,7 @@ import { useState } from "react";
 import type { PostVideo } from "@/lib/post-video";
 import { MediaLightbox } from "./lightbox";
 import { MarkBoxes } from "./mark-boxes";
+import { NO_DOWNLOAD } from "./media-guard";
 import { useLang } from "./lang";
 
 export function MarkedMedia({ video, label }: { video: PostVideo; label: string }) {
@@ -40,6 +41,7 @@ export function MarkedMedia({ video, label }: { video: PostVideo; label: string 
           width={video.width}
           height={video.height}
           controls
+          {...NO_DOWNLOAD}
           playsInline
           preload="none"
           aria-label={label}
