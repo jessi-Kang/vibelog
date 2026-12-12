@@ -27,8 +27,11 @@ export function ProjectFilter({
   value,
   onChange,
   label,
+  stack,
 }: {
   projects: FilterProject[];
+  /** 넓은 화면(lg)에서 세로 목록으로 — /log 오른쪽 칸. 좁은 화면은 그대로 가로 칩 */
+  stack?: boolean;
   /** slug별 개수 ("all" 포함). 칩·셀렉트에 같이 적는다 */
   counts: Record<string, number>;
   value: string;
@@ -53,7 +56,7 @@ export function ProjectFilter({
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="h-11 w-full cursor-pointer appearance-none rounded-md border border-line bg-bg px-3.5 pr-10 font-mono text-base text-ink focus:border-accent"
+          className="h-11 w-full cursor-pointer appearance-none rounded-md border border-line bg-bg px-3.5 pr-10 font-sans text-base text-ink focus:border-accent"
         >
           {options.map((p) => (
             <option key={p.slug} value={p.slug}>
@@ -76,7 +79,9 @@ export function ProjectFilter({
     <div
       role="group"
       aria-label={label}
-      className="-mx-1 flex gap-1.5 overflow-x-auto overflow-y-hidden px-1 py-[8px] [scrollbar-width:none]"
+      className={`-mx-1 flex gap-1.5 overflow-x-auto overflow-y-hidden px-1 py-[8px] [scrollbar-width:none] ${
+        stack ? "lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-y lg:border-line lg:p-0" : ""
+      }`}
     >
       {options.map((p) => {
         const on = p.slug === value;
@@ -87,6 +92,10 @@ export function ProjectFilter({
             aria-pressed={on}
             onClick={() => onChange(p.slug)}
             className={`hit min-h-8 flex-none cursor-pointer whitespace-nowrap rounded-sm border px-3 font-sans text-xs transition-colors duration-150 ${
+              stack
+                ? "lg:flex lg:min-h-11 lg:items-center lg:rounded-none lg:border-0 lg:border-b lg:border-line lg:bg-transparent lg:px-0 lg:text-sm lg:last:border-b-0"
+                : ""
+            } ${
               on
                 ? "border-line-strong bg-panel2 font-bold text-ink"
                 : "border-line bg-transparent font-medium text-muted"
@@ -104,7 +113,9 @@ export function ProjectFilter({
             )}
             {en ? (p.nameEn ?? p.name) : p.name}
             {counts[p.slug] != null && (
-              <span className="ml-1.5 tabular-nums text-muted">{counts[p.slug]}</span>
+              <span className={`ml-1.5 tabular-nums text-muted ${stack ? "lg:ml-auto" : ""}`}>
+                {counts[p.slug]}
+              </span>
             )}
           </button>
         );

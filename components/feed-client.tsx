@@ -106,20 +106,27 @@ export function FeedClient({
 
   return (
     <>
-      <section className="flex flex-col gap-3.5">
-        <SectionHeader
-          title={en ? "Log" : "로그"}
-          // 개수는 메뉴 옆 숫자가 이미 말한다. 규칙 문구도 정보 없이 꾸미기만 해서 뺐다
-        />
-        <ProjectFilter
-          projects={projects}
-          counts={counts}
-          value={filter}
-          onChange={pick}
-          label={en ? "Filter by project" : "프로젝트로 거르기"}
-        />
-      </section>
-
+      <SectionHeader
+        title={en ? "Log" : "로그"}
+        // 개수는 메뉴 옆 숫자가 이미 말한다. 규칙 문구도 정보 없이 꾸미기만 해서 뺐다
+      />
+      {/* 넓은 화면은 목록 오른쪽에 거르기 칸을 세로로 둔다 — 가로 칩 한 줄 아래 목록이 왼쪽 절반만 쓰고
+          오른쪽이 통째로 비었다 (12/12). 좁은 화면은 목록 위 가로 칩 그대로 */}
+      <div className="-mt-6 flex flex-col gap-6 lg:-mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start lg:gap-16">
+        <aside className="lg:sticky lg:top-24 lg:order-2 lg:flex lg:flex-col lg:gap-2.5">
+          <div className="hidden font-sans text-xs text-muted lg:block">
+            {en ? "Filter by project" : "프로젝트로 거르기"}
+          </div>
+          <ProjectFilter
+            projects={projects}
+            counts={counts}
+            value={filter}
+            onChange={pick}
+            label={en ? "Filter by project" : "프로젝트로 거르기"}
+            stack
+          />
+        </aside>
+        <div className="min-w-0 lg:order-1">
       {list.length === 0 ? (
         <EmptyState
           title={
@@ -183,6 +190,8 @@ export function FeedClient({
           ))}
         </div>
       )}
+        </div>
+      </div>
     </>
   );
 }
