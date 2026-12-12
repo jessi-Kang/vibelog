@@ -159,7 +159,7 @@ export function ProjectCard({
               {lang === "en" ? (project.nameEn ?? project.name) : project.name}
             </span>
             {/* 관리자 화면의 숨긴 프로젝트 — 지금 방문자에게는 안 보인다는 것만 알린다 */}
-            {project.hidden && <HiddenChip />}
+            {project.hidden && <HiddenChip by="project" />}
           </h3>
         </div>
       </div>

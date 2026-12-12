@@ -7,7 +7,7 @@
  * 하나 더 보내지 않으려는 것이다. 한 페이지의 여러 칸이 같은 요청 하나를 나눠 쓴다.
  */
 import { useEffect, useState } from "react";
-import type { ChannelCard, Project, RunLog, ShortsMeta } from "@/lib/content";
+import type { ChannelCard, ChannelPostRef, Project, RunLog, ShortsMeta } from "@/lib/content";
 import { fetchNotes } from "./notify-bell";
 import { useLang } from "./lang";
 
@@ -25,12 +25,18 @@ export interface PrivateDevlog {
   hasFail?: boolean;
   short?: boolean;
   href: string;
+  /** 무엇을 숨겨서 안 보이나 — 글 하나, 채널째, 프로젝트째 */
+  hiddenBy: HiddenBy;
+  /** 채널로그면 그 글이 모은 게시물 — 채널 페이지 게시물 탭·개수에 관리자에게만 더한다 */
+  channelPosts?: ChannelPostRef[];
 }
+
+export type HiddenBy = "post" | "channel" | "project";
 
 export interface PrivateData {
   projects: Project[];
   devlogs: PrivateDevlog[];
-  shorts: (ShortsMeta & { title: string; titleEn?: string; href?: string })[];
+  shorts: (ShortsMeta & { title: string; titleEn?: string; href?: string; hiddenBy: HiddenBy })[];
   /** 공개 전 채널의 홈 "채널" 칸 (lib/channels.ts PUBLIC_CHANNELS) */
   channels?: (ChannelCard & { hiddenChannel?: boolean; visibleLogs?: number })[];
   run: RunLog | null;
@@ -64,12 +70,21 @@ export function usePrivate(): PrivateData | null {
   return data;
 }
 
-/** "숨김" 칩 — 지금 방문자에게는 안 보인다는 것만 알린다 (시안 docs/project-status-and-private.html) */
-export function HiddenChip() {
+/** "숨김" 칩 — 지금 방문자에게는 안 보인다는 것과, 무엇을 숨겨서 그런지를 알린다.
+ * "숨김" 한 낱말만 쓰던 때는 글 목록에서 채널 이름 옆에 붙어 채널이 숨겨진 것처럼 읽혔다 (12/12).
+ * 대상 페이지 자신(글·채널·프로젝트 페이지)에서는 눈 아이콘이 상태를 보여 주므로 칩을 두지 않는다 */
+const HIDDEN_LABEL: Record<HiddenBy, { ko: string; en: string }> = {
+  post: { ko: "숨긴 글", en: "hidden post" },
+  channel: { ko: "숨긴 채널", en: "hidden channel" },
+  project: { ko: "숨긴 프로젝트", en: "hidden project" },
+};
+
+export function HiddenChip({ by }: { by: HiddenBy }) {
   const { lang } = useLang();
+  const l = HIDDEN_LABEL[by];
   return (
-    <span className="inline-flex shrink-0 items-center rounded-xs border border-line-strong px-1.5 py-px font-sans text-2xs font-medium leading-normal text-muted">
-      {lang === "en" ? "hidden" : "숨김"}
+    <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-xs border border-line-strong px-1.5 py-px font-sans text-2xs font-medium leading-normal text-muted">
+      {lang === "en" ? l.en : l.ko}
     </span>
   );
 }

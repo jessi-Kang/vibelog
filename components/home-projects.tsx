@@ -107,7 +107,7 @@ export function HomeProjects({
                   {/* 아이콘이 없는 프로젝트는 기본 아이콘(코드 꺾쇠)을 그린다 — 빈자리로 두면 이름 시작이 어긋나 보였다 */}
                   <ProjectIcon icon={p.anon ? LOCK : p.icon} size={16} className="self-center" style={{ color: p.anon ? undefined : (p.color ?? projectColor(p.slug)) }} />
                   <span className="truncate">{lang === "en" ? (p.nameEn ?? p.name) : p.name}</span>
-                  {p.hidden && <HiddenChip />}
+                  {p.hidden && <HiddenChip by="project" />}
                 </span>
                 <span className="flex-none text-right">
                   {humanizeLastActive(p.lastActivity, lang)}

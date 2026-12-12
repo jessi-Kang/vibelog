@@ -14,9 +14,20 @@
 /** 용어 40자, 설명 120자 안 — 줄바꿈·대괄호·세로선이 없는 것만 표시로 친다 */
 export const TERM_RE = /\[\[([^\[\]|\n]{1,40})\|([^\[\]|\n]{1,120})\]\]/g;
 
+/**
+ * 채널로그 "반응" 섹션의 형광펜 — `==잘된 문장==`(민트), `!!빗나간 문장!!`(주황).
+ * 안쪽 처음과 끝이 띄어쓰기가 아니어야 표시로 친다 — "대박!! 진짜!!" 같은 문장을 표시로 잘못 읽지 않게.
+ * 글 화면의 반응 섹션만 칠하고(lib/remark-highlight.ts), 나머지 자리는 표시만 지운다.
+ */
+export const HIGHLIGHT_RE = /(==|!!)(\S(?:[^\n]{0,240}?\S)?)\1/g;
+
+export function stripHighlights(s: string): string {
+  return s.replace(HIGHLIGHT_RE, (_, _m: string, text: string) => text);
+}
+
 /** 표시를 괄호 표기로 — 한국어 "빌드(배포 전…)", 영어 "build (the step…)" */
 export function plainTerms(s: string): string {
-  return s.replace(TERM_RE, (_, term: string, note: string) => {
+  return stripHighlights(s).replace(TERM_RE, (_, term: string, note: string) => {
     const t = term.trim();
     const n = note.trim();
     // 영어 낱말 뒤에 영어 설명이면 띄어 쓴다. 한국어는 붙여 쓴다
@@ -27,7 +38,7 @@ export function plainTerms(s: string): string {
 
 /** 표시를 지우고 용어만 남긴다 — 제목처럼 괄호도 넣기 어려운 자리 */
 export function termsOnly(s: string): string {
-  return s.replace(TERM_RE, (_, term: string) => term.trim());
+  return stripHighlights(s).replace(TERM_RE, (_, term: string) => term.trim());
 }
 
 /**

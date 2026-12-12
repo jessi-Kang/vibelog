@@ -10,6 +10,7 @@ import { isHiddenChannel, isHiddenPost } from "./visibility";
 import type { RunLog } from "./run-log";
 import { postPath } from "./post-id";
 import { fmtShort as fmtShortDate } from "./format";
+import type { ReactionMetric } from "./channel-insights";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -63,6 +64,8 @@ export interface DevlogSections {
   built?: string;
   /** 그 밖의 소식 — 이야기 하나에 못 담은 큰 작업, 소식마다 두 문장 (docs/post-other-work.html A안) */
   news?: string;
+  /** 채널로그에만 — 올린 뒤 7일 값으로 판정한 반응 (scripts/channel-log.ts, 판정은 lib/channel-insights.ts) */
+  reaction?: string;
 }
 
 export interface DevlogEntry {
@@ -121,9 +124,49 @@ export interface ChannelPostRef {
   captionEn?: string;
 }
 
+/** 반응 섹션 아래 판정 카드 한 장 — 코드가 낸 숫자와 판정 그대로 (frontmatter reactions) */
+export interface ChannelReaction {
+  postedAt: string;
+  type: "reel" | "post";
+  caption: string;
+  captionEn?: string;
+  intent?: string;
+  /** 비교에 쓴 같은 형식 앞 게시물 수 — 5개가 안 되면 판정 없이 값만 */
+  baseCount: number;
+  metrics: ReactionMetric[];
+}
+
 export interface ChannelPostInfo {
   platform: string;
   posts: ChannelPostRef[];
+  reactions?: ChannelReaction[];
+}
+
+const METRIC_KEYS = new Set(["skipRate", "avgWatch", "saves1k", "reach", "profileVisits"]);
+const VERDICTS = new Set(["good", "same", "bad"]);
+
+function parseReactions(v: unknown): ChannelReaction[] {
+  if (!Array.isArray(v)) return [];
+  return v
+    .filter((r): r is Record<string, unknown> => Boolean(r) && typeof r === "object")
+    .filter((r) => r.type === "reel" || r.type === "post")
+    .slice(0, 20)
+    .map((r) => ({
+      postedAt: String(r.postedAt ?? ""),
+      type: r.type as "reel" | "post",
+      caption: String(r.caption ?? "").slice(0, 200),
+      ...(typeof r.captionEn === "string" && r.captionEn.trim() ? { captionEn: r.captionEn.slice(0, 300) } : {}),
+      ...(typeof r.intent === "string" && r.intent.trim() ? { intent: r.intent.slice(0, 400) } : {}),
+      baseCount: typeof r.baseCount === "number" ? r.baseCount : 0,
+      metrics: (Array.isArray(r.metrics) ? r.metrics : [])
+        .filter((m): m is Record<string, unknown> => Boolean(m) && typeof m === "object" && METRIC_KEYS.has(String(m.key)) && typeof m.value === "number")
+        .map((m) => ({
+          key: m.key as ReactionMetric["key"],
+          value: m.value as number,
+          ...(typeof m.base === "number" ? { base: m.base } : {}),
+          ...(VERDICTS.has(String(m.verdict)) ? { verdict: m.verdict as ReactionMetric["verdict"] } : {}),
+        })),
+    }));
 }
 
 /** 이미지·영상 사본은 우리 Blob 저장소 주소만 그린다 — 다른 주소는 방문자 접속을 남에게 알리는 추적 그림이 될 수 있다 */
@@ -158,12 +201,13 @@ function parseChannel(data: Record<string, unknown>): ChannelPostInfo | undefine
         ...(typeof p.captionEn === "string" && p.captionEn.trim() ? { captionEn: p.captionEn.slice(0, 300) } : {}),
       };
     });
-  return { platform: data.platform, posts };
+  const reactions = parseReactions(data.reactions);
+  return { platform: data.platform, posts, ...(reactions.length ? { reactions } : {}) };
 }
 
 export interface ShortsMeta {
-  /** 관리자 화면의 숨긴 쇼츠 — "숨김" 칩, 글 주소는 /private/p/… (components/private-data.tsx) */
-  hidden?: boolean;
+  /** 관리자 화면의 숨긴 쇼츠 — 무엇을 숨겼나(글 하나·프로젝트째)를 칩으로, 글 주소는 /private/p/… (components/private-data.tsx) */
+  hiddenBy?: "post" | "project";
   href?: string;
   repo: string;
   date: string;
@@ -270,6 +314,9 @@ const SECTION_MAP: Record<string, keyof DevlogSections> = {
   "다음 할 것": "next",
   "그 밖의 소식": "news",
   "other news": "news",
+  // 채널로그 — 올린 뒤 7일 반응
+  반응: "reaction",
+  reactions: "reaction",
   // 소개 글 (scripts/intro.ts) — 요약은 "어떤 프로젝트인가" 첫 문장에서 나온다
   "어떤 프로젝트인가": "did",
   "누구를 위해, 왜": "why",

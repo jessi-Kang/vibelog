@@ -25,8 +25,16 @@ export async function GET() {
     .filter((p) => isHiddenProject(p.slug))
     .map((p) => ({ ...p, href: `/private/projects/${p.slug}` }));
   // 프로젝트·채널째 숨긴 글과, 관리자가 글 하나만 숨긴 것 (lib/visibility.ts)
-  const hiddenPost = (d: { repo: string; date: string; channel?: unknown }) =>
-    (d.channel ? isHiddenChannel(d.repo) : isHiddenProject(d.repo)) || isHiddenPost(d.repo, d.date);
+  // 무엇 때문에 안 보이나 — 칩이 "숨긴 글"·"숨긴 채널"·"숨긴 프로젝트"로 대상을 말한다
+  const hiddenBy = (d: { repo: string; date: string; channel?: unknown }) =>
+    d.channel && isHiddenChannel(d.repo)
+      ? ("channel" as const)
+      : !d.channel && isHiddenProject(d.repo)
+        ? ("project" as const)
+        : isHiddenPost(d.repo, d.date)
+          ? ("post" as const)
+          : null;
+  const hiddenPost = (d: { repo: string; date: string; channel?: unknown }) => hiddenBy(d) !== null;
   const devlogs = getDevlogs(undefined, all)
     .filter(hiddenPost)
     .map((d) => ({
@@ -43,6 +51,8 @@ export async function GET() {
       ...(d.hasFail ? { hasFail: true } : {}),
       ...(d.short ? { short: true } : {}),
       href: `/private${postPath(d)}`,
+      hiddenBy: hiddenBy(d)!,
+      ...(d.channel ? { channelPosts: d.channel.posts } : {}),
     }));
   const titles = new Map(getDevlogs(undefined, all).map((d) => [`${d.repo}/${d.date}`, d] as const));
   const shorts = getShorts(all)
@@ -54,6 +64,7 @@ export async function GET() {
         title: d?.title ?? s.hook,
         ...(d?.titleEn ? { titleEn: d.titleEn } : {}),
         ...(d ? { href: `/private${postPath(d)}` } : {}),
+        hiddenBy: isHiddenProject(s.repo) ? ("project" as const) : ("post" as const),
       };
     });
   // 홈·채널 목록의 채널 칸 — 숨긴 채널과, 글을 숨겨 방문자 칸 수가 달라진 공개 채널 (하나뿐인 글을

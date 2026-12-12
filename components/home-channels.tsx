@@ -104,7 +104,7 @@ export function HomeChannels({
               <h3 className="m-0 flex min-w-0 items-center gap-2 text-lg font-semibold text-ink">
                 {icon(c, 20)}
                 <span className="truncate">{name(c)}</span>
-                {hiddenChannel.has(c.slug) && <HiddenChip />}
+                {hiddenChannel.has(c.slug) && <HiddenChip by="channel" />}
               </h3>
               {(en ? (c.aboutEn ?? c.about) : c.about) && (
                 <p className="m-0 text-base leading-[1.55] text-muted">{en ? (c.aboutEn ?? c.about) : c.about}</p>
@@ -137,7 +137,7 @@ export function HomeChannels({
               <span className="flex min-w-0 flex-1 items-center gap-2 font-sans text-base font-medium text-ink-soft">
                 {icon(c, 16)}
                 <span className="truncate">{name(c)}</span>
-                {hiddenChannel.has(c.slug) && <HiddenChip />}
+                {hiddenChannel.has(c.slug) && <HiddenChip by="channel" />}
               </span>
               <span className="flex-none text-right">{humanizeLastActive(c.lastPost, lang)}</span>
             </Link>
