@@ -38,7 +38,6 @@ export function LabNoteCard({
           <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-panel2 px-1.5 font-mono text-2xs text-ink">{index}</span>
         )}
         {n.tool && <span className="font-sans text-xs font-bold text-ink">{n.tool}</span>}
-        {n.task && <span className="font-sans text-xs text-muted">{n.task}</span>}
         <span className="ml-auto font-mono text-2xs tabular-nums text-muted">{n.at.slice(5, 10).replace("-", ".")}</span>
       </span>
       <p className="m-0 font-sans text-sm leading-relaxed text-ink-soft">{text}</p>
