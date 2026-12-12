@@ -67,14 +67,15 @@ export function LabView({ topic, logs }: { topic: LabTopic; logs: DevlogEntry[] 
   );
 
   const timeline = (
-    <section className="flex flex-col gap-7">
+    <section className="flex flex-col gap-7 lg:flex-1">
       {logs.length === 0 && (
         <EmptyState
+          fill
           title={<T ko="아직 랩로그가 없습니다" en="No lab logs yet" />}
           body={<T ko="메모가 3개 모인 밤에 첫 글이 나옵니다." en="The first log is written on the night three notes have piled up." />}
         />
       )}
-      <div className="flex flex-col gap-7">
+      <div className="flex flex-col gap-7 empty:hidden">
         {logs.map((d, i) => (
           <DevlogTimelineEntry
             key={d.date}
@@ -95,8 +96,9 @@ export function LabView({ topic, logs }: { topic: LabTopic; logs: DevlogEntry[] 
       <LabNotesGrid notes={notes} />
     ) : (
       <EmptyState
+        fill
         title={<T ko="아직 모은 메모가 없습니다" en="No notes gathered yet" />}
-        body={<T ko="랩로그가 쓴 메모가 여기 모입니다." en="Notes used by lab logs gather here." />}
+        body={<T ko="랩로그에 들어간 메모가 여기 모입니다." en="Notes that went into lab logs gather here." />}
       />
     );
 
