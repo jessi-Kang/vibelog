@@ -943,6 +943,8 @@ export interface LabCard {
   notes: number;
   logs: number;
   lastDate: string;
+  /** 가장 최근 랩로그 — 실험실 목록 카드의 오른쪽 칸 (채널 목록과 같은 짜임) */
+  latest?: { href: string; date: string; title: string; titleEn?: string };
 }
 
 export function getLabCards(opts: ContentOpts = {}): LabCard[] {
@@ -961,6 +963,7 @@ export function getLabCards(opts: ContentOpts = {}): LabCard[] {
         notes: mine.reduce((n, d) => n + (d.lab?.notes.length ?? 0), 0),
         logs: mine.length,
         lastDate: mine[0]?.date ?? "",
+        ...(mine[0] ? { latest: { href: postPath(mine[0]), date: fmtShortDate(mine[0].date), title: mine[0].title, ...(mine[0].titleEn ? { titleEn: mine[0].titleEn } : {}) } } : {}),
       };
     })
     .sort((a, b) => b.lastDate.localeCompare(a.lastDate) || a.name.localeCompare(b.name));
