@@ -4,9 +4,10 @@
  * <T>로 언어별 값을 넘긴다 (props가 ReactNode인 이유). */
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import type { Project, RunLogLine } from "@/lib/content";
+import type { Project } from "@/lib/content";
+import { RUN_LOGS, runLogGroups, type RunLog as RunLogData, type RunLogId, type RunLogLine } from "@/lib/run-log";
 import { publicHomepage } from "@/lib/public-homepage";
-import { fmtNum, humanizeLastActive } from "@/lib/format";
+import { fmtKstStamp, fmtNum, humanizeLastActive } from "@/lib/format";
 import { projectColor } from "@/lib/project-color";
 import { T, useLang } from "./lang";
 import { projectBlurb, projectIconOf, projectName } from "@/lib/project-name";
@@ -162,6 +163,8 @@ const STEP_COLOR: Record<string, string> = {
   name: "text-rest/85",
   figures: "text-preview/85",
   shorts: "text-preview/85",
+  channel: "text-accent/80",
+  lab: "text-accent/80",
   warn: "text-warn/85",
   block: "text-danger/85",
 };
@@ -182,25 +185,41 @@ export function LastActive({ iso }: { iso: string }) {
   return <span suppressHydrationWarning>{humanizeLastActive(iso, lang)}</span>;
 }
 
+/** 실행 기록 판에 그리는 한 줄 — 기록 줄이거나 갈래 제목 줄("# 채널로그") */
+type RunRow = { head: RunLogId; at?: string } | { line: RunLogLine };
+
+/** 갈래(데브로그·채널로그·실험로그, lib/run-log.ts)마다 제목 줄을 앞에 둔다. 데브로그 줄뿐이면
+ * 제목 없이 예전처럼 그린다. 갈래 시각이 판 시각과 다르면(밤 실행 밖에서 돈 갈래) 제목 줄에 적는다 */
+function runRows(log: RunLogData, latest: string): RunRow[] {
+  const groups = runLogGroups(log);
+  if (groups.every((g) => g.id === "devlog")) return log.lines.map((line) => ({ line }));
+  return groups.flatMap((g) => [
+    { head: g.id, ...(fmtKstStamp(g.at) !== fmtKstStamp(latest) ? { at: g.at } : {}) },
+    ...g.lines.map((line) => ({ line })),
+  ]);
+}
+
 export function RunLog({
-  lines: publicLines,
-  stamp,
+  log: publicLog,
   className = "",
 }: {
-  lines: RunLogLine[];
-  /** 실행 시각(KST) — 탭 줄 오른쪽에 줄 수와 함께 */
-  stamp?: string;
+  log: RunLogData;
   /** 바깥 판 크기 — 홈 데스크톱은 옆 프로젝트 열 높이에 맞춰 줄인다 (app/page.tsx) */
   className?: string;
 }) {
   const { lang } = useLang();
   // 관리자에게는 미공개 프로젝트 이름을 가리지 않은 원래 줄 (components/private-data.tsx)
   const priv = usePrivate();
-  const lines = priv?.run?.lines ?? publicLines;
+  const log = priv?.run ?? publicLog;
+  const lines = log.lines;
+  // 탭 줄의 시각은 가장 늦게 돈 갈래의 것 — 날짜·시각을 같은 KST 시계로 (UTC 날짜 + KST 시각이 섞여 하루 어긋나 보였다)
+  const latest = [log.at, ...Object.values(log.sections ?? {})].reduce((m, t) => (t && t > m ? t : m), log.at);
+  const stamp = fmtKstStamp(latest);
+  const rows = runRows(log, latest);
   // 모바일은 처음 몇 줄만 보이고 "더 보기"로 조금씩 편다 — 다 펼치면 기록 판이 화면 몇 개
   // 길이가 되어 아래 최근 데브로그까지 한참 내려가야 했다 (12/11). 데스크톱은 판 안 스크롤이라 전부 그린다
   const [shown, setShown] = useState(RUN_FIRST);
-  const rest = lines.length - shown;
+  const rest = rows.length - shown;
   // 줄이 적은 밤에는 판을 내용 높이까지만 — 넉넉한 높이를 고정해 두면 3줄짜리 기록 밑이
   // 텅 비었다 (12/11). 내용 높이를 재서 판을 감싼 칸(app/page.tsx)의 최대 높이로 넘기고,
   // 그보다 줄이 많으면 지금처럼 프로젝트 열 끝까지 늘어나 안에서 스크롤한다
@@ -241,7 +260,7 @@ export function RunLog({
           run.log
         </span>
         <span className="ml-auto flex items-center px-3.5 text-2xs tabular-nums text-muted">
-          {stamp && <>{stamp} · </>}
+          {stamp} ·{" "}
           {lang === "en" ? `${fmtNum(lines.length)} lines` : `${fmtNum(lines.length)}줄`}
         </span>
       </div>
@@ -252,7 +271,27 @@ export function RunLog({
         className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain py-2.5 font-mono text-[12px] leading-[1.9] sm:text-[12.5px] text-muted focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
       >
         <div ref={bodyRef}>
-        {lines.map((l, i) => {
+        {rows.map((row, i) => {
+          if ("head" in row) {
+            const k = RUN_LOGS.find((x) => x.id === row.head)!;
+            return (
+              <div key={i} className={`flex ${i > 0 ? "mt-2" : ""} ${i >= shown ? "max-lg:hidden" : ""}`}>
+                <span
+                  aria-hidden
+                  className="w-7 flex-none select-none pr-2 text-right tabular-nums text-muted/45 sm:w-10 sm:pr-3"
+                >
+                  {i + 1}
+                </span>
+                {/* 갈래 제목은 코드의 주석 줄처럼 — 한글이 들어가 한글 글꼴로 (고정폭 글꼴에 한글이 없다) */}
+                <span className="min-w-0 pr-4 text-ink-soft">
+                  <span aria-hidden className="font-mono text-muted/70"># </span>
+                  <span className="font-sans font-medium">{lang === "en" ? k.en : k.ko}</span>
+                  {row.at && <span className="font-mono text-muted/80"> · {fmtKstStamp(row.at)}</span>}
+                </span>
+              </div>
+            );
+          }
+          const l = row.line;
           const text = lang === "en" ? (l.textEn ?? l.text) : l.text;
           const { step, body, cost } = splitRunLine(text);
           const mark =
@@ -300,10 +339,10 @@ export function RunLog({
         })}
         </div>
       </div>
-      {lines.length > RUN_FIRST && (
+      {rows.length > RUN_FIRST && (
         <button
           type="button"
-          onClick={() => setShown(rest > 0 ? Math.min(lines.length, shown + RUN_STEP) : RUN_FIRST)}
+          onClick={() => setShown(rest > 0 ? Math.min(rows.length, shown + RUN_STEP) : RUN_FIRST)}
           aria-expanded={rest <= 0}
           className="flex min-h-11 flex-none cursor-pointer items-center justify-center gap-1.5 border-t border-line font-sans text-xs text-muted transition-colors duration-150 hover:text-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent lg:hidden"
         >

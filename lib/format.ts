@@ -39,3 +39,10 @@ export function fmtShort(date: string): string {
 export function fmtNum(n: number): string {
   return n.toLocaleString("en-US");
 }
+
+/** ISO 시각 → "09.10 02:21" (KST) — 실행 기록의 시각 */
+export function fmtKstStamp(iso: string): string {
+  const d = new Date(new Date(iso).getTime() + 9 * 3600 * 1000);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${p(d.getUTCMonth() + 1)}.${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+}
