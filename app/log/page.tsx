@@ -4,6 +4,7 @@ import { FeedClient } from "@/components/feed-client";
 import {
   fmtDate,
   getChannelCards,
+  getLabCards,
   getDevlogs,
   getProjects,
   humanizeLastActive,
@@ -11,7 +12,7 @@ import {
 
 export const metadata: Metadata = {
   title: "로그",
-  description: "모든 프로젝트의 데브로그와 채널로그 전체 피드 — 매일 밤 커밋과 게시물 기록에서 자동으로 만들어집니다.",
+  description: "모든 프로젝트·채널·실험실의 로그 전체 피드 — 매일 밤 커밋·게시물·메모 기록에서 자동으로 만들어집니다.",
   alternates: { canonical: "/log" },
 };
 
@@ -35,6 +36,7 @@ export default function LogPage() {
     slug: p.slug,
     name: p.name,
     ...(p.nameEn ? { nameEn: p.nameEn } : {}),
+    group: "project" as "project" | "channel" | "lab",
     status: p.status,
     lastActive: humanizeLastActive(p.lastActivity),
     lastActiveEn: humanizeLastActive(p.lastActivity, "en"),
@@ -45,9 +47,24 @@ export default function LogPage() {
       slug: c.slug,
       name: c.name,
       ...(c.nameEn ? { nameEn: c.nameEn } : {}),
+      group: "channel",
       status: "building",
       lastActive: humanizeLastActive(c.lastDate),
       lastActiveEn: humanizeLastActive(c.lastDate, "en"),
+    });
+  }
+
+  // 실험실 주제도 — 랩로그가 목록에 섞여 나온다. 글이 없는 주제는 고를 것이 없어 뺀다
+  for (const t of getLabCards()) {
+    if (t.logs === 0) continue;
+    projects.push({
+      slug: t.slug,
+      name: t.name,
+      ...(t.nameEn ? { nameEn: t.nameEn } : {}),
+      group: "lab",
+      status: "building",
+      lastActive: humanizeLastActive(t.lastDate),
+      lastActiveEn: humanizeLastActive(t.lastDate, "en"),
     });
   }
 
