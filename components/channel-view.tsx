@@ -1,10 +1,8 @@
 /**
  * 채널 페이지 본문 (/channels/<slug>) — 프로젝트 페이지와 같은 틀: 왼쪽에 채널 카드(이름·설명·사실),
  * 오른쪽에 채널로그·게시물 탭(프로젝트 페이지의 데브로그·쇼츠 탭과 같은 짜임). 채널에는 커밋·상태·스택이 없어서 사실 목록은
- * 게시물 수와 날짜로 채운다. 게시물을 누르면 그 게시물을 다룬 채널로그로 간다.
+ * 게시물 수와 날짜로 채운다. 게시물을 누르면 그 자리에서 릴스는 재생, 사진은 크게 보기 (components/channel-posts-grid.tsx).
  */
-import Image from "next/image";
-import Link from "next/link";
 import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
@@ -16,27 +14,9 @@ import { fmtDate } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
 import { HiddenChip } from "@/components/private-data";
 import { VisibilityToggle } from "@/components/visibility-toggle";
+import { ChannelPostsGrid } from "@/components/channel-posts-grid";
 import { CHANNEL_ICONS, PLATFORM_NAME, platformUrl, type ChannelInfo } from "@/lib/channels";
 import type { ChannelPostRef, DevlogEntry } from "@/lib/content";
-
-function PlayMark() {
-  return (
-    <svg width={12} height={12} viewBox="0 0 24 24" aria-hidden="true" className="block">
-      <path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" fill="currentColor" />
-    </svg>
-  );
-}
-
-/** 여러 장 표시 — Tabler stack (선) */
-function StackMark() {
-  return (
-    <svg width={13} height={13} viewBox="0 0 24 24" aria-hidden="true" className="block" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 4l-8 4l8 4l8 -4l-8 -4" />
-      <path d="M4 12l8 4l8 -4" />
-      <path d="M4 16l8 4l8 -4" />
-    </svg>
-  );
-}
 
 const kstDay = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 
@@ -121,30 +101,7 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
 
   const grid = (
     <section data-grid className="flex flex-col gap-3.5">
-      <ul className="m-0 grid list-none grid-cols-3 gap-1.5 p-0 sm:gap-2">
-        {posts.map((p) => {
-          const label = p.caption;
-          return (
-            <li key={`${p.postedAt}-${p.permalink ?? ""}`}>
-              <Link
-                href={href(p.log)}
-                aria-label={label}
-                className="group relative block aspect-[3/4] overflow-hidden rounded-sm bg-panel2"
-              >
-                {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 220px, 33vw" className="object-cover transition-opacity duration-150 group-hover:opacity-85" />}
-                {(p.type === "reel" || (p.count ?? 0) > 1) && (
-                  <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-black/55 text-white">
-                    {p.type === "reel" ? <PlayMark /> : <StackMark />}
-                  </span>
-                )}
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-1.5 pt-5 font-mono text-2xs text-white">
-                  {kstDay(p.postedAt).slice(5).replace("-", ".")}
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      <ChannelPostsGrid posts={posts.map(({ log, ...p }) => ({ ...p, logHref: href(log) }))} />
     </section>
   );
 
