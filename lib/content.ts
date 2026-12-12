@@ -101,8 +101,14 @@ export interface ChannelPostRef {
   postedAt: string;
   /** 그 플랫폼 주소만 남긴다 (lib/channels.ts platformUrl) */
   permalink?: string;
-  /** Blob에 떠 둔 이미지 사본 — 이 사이트 저장소 주소만 */
+  /** Blob에 떠 둔 이미지 사본 — 이 사이트 저장소 주소만. 릴스면 표지 그림 */
   image?: string;
+  /** 릴스(세로 영상)인지 일반 게시물인지 — 보낸 쪽이 알려 준 것만 */
+  type?: "reel" | "post";
+  /** 릴스 영상 사본 — 이 사이트 저장소 주소만 */
+  video?: string;
+  /** 여러 장짜리 게시물의 사진 수 (2 이상일 때만) */
+  count?: number;
   caption: string;
 }
 
@@ -111,7 +117,7 @@ export interface ChannelPostInfo {
   posts: ChannelPostRef[];
 }
 
-/** 이미지 사본은 우리 Blob 저장소 주소만 그린다 — 다른 주소는 방문자 접속을 남에게 알리는 추적 그림이 될 수 있다 */
+/** 이미지·영상 사본은 우리 Blob 저장소 주소만 그린다 — 다른 주소는 방문자 접속을 남에게 알리는 추적 그림이 될 수 있다 */
 function blobImage(v: unknown): string | undefined {
   if (typeof v !== "string") return undefined;
   try {
@@ -129,10 +135,16 @@ function parseChannel(data: Record<string, unknown>): ChannelPostInfo | undefine
     .map((p) => {
       const permalink = platformUrl(p.permalink);
       const image = blobImage(p.image);
+      const video = blobImage(p.video);
+      const type: ChannelPostRef["type"] = p.type === "reel" || p.type === "post" ? p.type : undefined;
+      const count = typeof p.count === "number" && p.count > 1 ? Math.min(Math.floor(p.count), 20) : undefined;
       return {
         postedAt: String(p.postedAt ?? ""),
         ...(permalink ? { permalink } : {}),
         ...(image ? { image } : {}),
+        ...(type ? { type } : {}),
+        ...(video ? { video } : {}),
+        ...(count ? { count } : {}),
         caption: String(p.caption ?? "").slice(0, 200),
       };
     });

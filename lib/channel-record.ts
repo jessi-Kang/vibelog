@@ -29,7 +29,30 @@ export interface ChannelRecord {
   prompt?: string;
   /** 이 게시물로 하려던 것 */
   intent?: string;
+  /** 게시물 형식 — 릴스(세로 영상)인지 일반 게시물(사진·여러 장)인지. 글 페이지 오른쪽 칸이 이것으로 고른다 */
+  mediaType?: ChannelMediaType;
+  /** 릴스 영상 주소 — 라우트가 Blob으로 복사한 뒤 그 주소로 바꾼다 */
+  video?: string;
 }
+
+export type ChannelMediaType = "reel" | "post";
+
+/**
+ * 보내는 쪽이 쓰는 형식 이름을 둘로 모은다. 인스타그램 API는 media_type(IMAGE·VIDEO·CAROUSEL_ALBUM)과
+ * media_product_type(FEED·REELS)을 따로 주는데, Zapier에서 어느 칸을 골라 넣어도 같은 뜻이 되게 한다
+ */
+const MEDIA_TYPES: Record<string, ChannelMediaType> = {
+  reel: "reel",
+  reels: "reel",
+  video: "reel",
+  clips: "reel",
+  post: "post",
+  feed: "post",
+  image: "post",
+  photo: "post",
+  carousel: "post",
+  carousel_album: "post",
+};
 
 /** Blob에 저장된 기록 — 이미지는 사본 주소로 바뀌어 있다 */
 export interface StoredChannelRecord extends ChannelRecord {
@@ -37,10 +60,12 @@ export interface StoredChannelRecord extends ChannelRecord {
   receivedAt: string;
   /** 보낸 쪽 이미지 주소 중 복사하지 못한 개수 */
   imageFailures: number;
+  /** 영상 주소를 받았는데 복사하지 못했나 */
+  videoFailed?: boolean;
 }
 
 /** 칸마다 받는 최대 길이 — 넘치면 자른다 (거절하지 않는다: 캡션이 조금 길다고 기록을 잃지 않게) */
-export const LIMITS = { name: 60, url: 300, title: 200, caption: 4000, prompt: 8000, intent: 1000, images: 10 } as const;
+export const LIMITS = { name: 60, url: 300, title: 200, caption: 4000, prompt: 20000, intent: 1000, images: 10 } as const;
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,39}$/;
 
@@ -69,6 +94,11 @@ export function httpsUrl(v: unknown): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+function mediaType(v: unknown): ChannelMediaType | undefined {
+  if (typeof v !== "string") return undefined;
+  return MEDIA_TYPES[v.trim().toLowerCase().replace(/[\s-]+/g, "_")];
 }
 
 function images(v: unknown): string[] {
@@ -105,6 +135,13 @@ export function parseChannelRecord(body: unknown, now = new Date()): ChannelReco
   const title = text(b.title, LIMITS.title);
   if (!caption && !title) throw new ChannelRecordError("caption이 비어 있습니다");
 
+  const video = httpsUrl(b.video);
+  // 릴스의 표지 그림(인스타 thumbnail_url)은 이미지 목록 맨 앞에 둔다 — 화면이 첫 그림을 표지로 쓴다
+  const thumbnail = httpsUrl(b.thumbnail);
+  const imgs = images(b.images);
+  if (thumbnail && !imgs.includes(thumbnail)) imgs.unshift(thumbnail);
+  if (imgs.length > LIMITS.images) imgs.length = LIMITS.images;
+
   return {
     channel,
     platform: platform as ChannelPlatform,
@@ -114,9 +151,12 @@ export function parseChannelRecord(body: unknown, now = new Date()): ChannelReco
     permalink: httpsUrl(b.permalink),
     title,
     caption: caption ?? "",
-    images: images(b.images),
+    images: imgs,
     prompt: text(b.prompt, LIMITS.prompt),
     intent: text(b.intent, LIMITS.intent),
+    // 형식을 안 보냈어도 영상 주소가 있으면 릴스다
+    mediaType: mediaType(b.mediaType) ?? (video ? "reel" : undefined),
+    ...(video ? { video } : {}),
   };
 }
 

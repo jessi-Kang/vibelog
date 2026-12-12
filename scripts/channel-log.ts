@@ -148,7 +148,8 @@ export function buildChannelPrompt(name: string, platform: string, records: Stor
   if (recent.length) parts.push("## 이 채널의 지난 글 (최근 것부터)", ...recent.map((r) => `- ${r.date} ${r.title}`));
   if (shapes.length) parts.push(repeatWriteBlock(shapes, "글"));
   records.forEach((r, i) => {
-    const lines = [`## 게시물 ${i + 1} — ${r.postedAt}`];
+    const kind = r.mediaType === "reel" ? " (릴스 — 세로 영상)" : r.mediaType === "post" ? (r.images.length > 1 ? ` (사진 ${r.images.length}장)` : " (사진)") : "";
+    const lines = [`## 게시물 ${i + 1} — ${r.postedAt}${kind}`];
     if (r.title) lines.push(`제목: ${r.title}`);
     lines.push("캡션:", quote(r.caption || "(없음)"));
     if (r.intent) lines.push("하려던 것:", quote(r.intent));
@@ -237,6 +238,9 @@ function saveFile(slug: string, date: string, name: string, platform: string, d:
     postedAt: r.postedAt,
     ...(r.permalink ? { permalink: r.permalink } : {}),
     ...(r.images[0] ? { image: r.images[0] } : {}),
+    ...(r.mediaType ? { type: r.mediaType } : {}),
+    ...(r.video ? { video: r.video } : {}),
+    ...(r.images.length > 1 ? { count: r.images.length } : {}),
     caption: (r.title || r.caption).split("\n")[0].slice(0, 120),
   }));
   const fm = [
