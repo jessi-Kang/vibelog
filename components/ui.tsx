@@ -120,7 +120,7 @@ const STATUS_META: Record<
   string,
   { label: string; text: string; stripe: string }
 > = {
-  idea: { label: "idea", text: "text-ink-soft", stripe: "#c9cfd8" },
+  idea: { label: "idea", text: "text-ink-soft", stripe: "#a3acb8" },
   building: { label: "building", text: "text-warn", stripe: "#ffb454" },
   // 배포는 됐지만 아직 릴리즈 선언 전 — live(민트)와 구분되는 블루
   preview: { label: "preview", text: "text-preview", stripe: "#7fb0ff" },
