@@ -169,7 +169,7 @@ function textOf(content: Anthropic.ContentBlock[]): string {
     .join("");
 }
 
-async function writeChannelPost(name: string, platform: string, records: StoredChannelRecord[], date: string, recent: { date: string; title: string }[]): Promise<GeneratedDevlog & { reviewed: number; rewritten: boolean }> {
+export async function writeChannelPost(name: string, platform: string, records: StoredChannelRecord[], date: string, recent: { date: string; title: string }[]): Promise<GeneratedDevlog & { reviewed: number; rewritten: boolean }> {
   const client = new Anthropic();
   const system = [{ type: "text" as const, text: SYSTEM, cache_control: { type: "ephemeral" as const } }];
   const shapes = recentDevlogShapes(date);
@@ -222,7 +222,7 @@ function recentChannelPosts(slug: string, date: string): { date: string; title: 
 }
 
 /** 원료 칸에 보일 캡션 첫 줄 — 글 파일에 적는 것과 같은 자르기 */
-function captionLine(r: StoredChannelRecord): string {
+export function captionLine(r: StoredChannelRecord): string {
   return (r.title || r.caption).split("\n")[0].slice(0, 120);
 }
 
@@ -264,9 +264,8 @@ function isManual(file: string): boolean {
   }
 }
 
-function saveFile(slug: string, date: string, name: string, platform: string, d: GeneratedDevlog, records: StoredChannelRecord[], captionsEn: string[]): void {
-  const file = postFile(slug, date);
-  fs.mkdirSync(path.dirname(file), { recursive: true });
+/** 채널 로그 파일 내용 — 밤 실행이 쓰는 것과 시험 생성(channel-sample.ts)이 내는 것이 같다 */
+export function channelPostText(slug: string, date: string, name: string, platform: string, d: GeneratedDevlog, records: StoredChannelRecord[], captionsEn: string[]): string {
   // 글 아래 "원료" 목록 — 게시물 주소와 사본 이미지, 캡션 첫 줄. 프롬프트는 공개 파일에 남기지 않는다
   const posts = records.map((r, i) => ({
     postedAt: r.postedAt,
@@ -291,7 +290,13 @@ function saveFile(slug: string, date: string, name: string, platform: string, d:
     `posts: ${JSON.stringify(posts)}`,
     "---",
   ].join("\n");
-  fs.writeFileSync(file, `${fm}\n\n${d.ko.trim()}\n\n<!-- en -->\n\n${d.en.trim()}\n`);
+  return `${fm}\n\n${d.ko.trim()}\n\n<!-- en -->\n\n${d.en.trim()}\n`;
+}
+
+function saveFile(slug: string, date: string, name: string, platform: string, d: GeneratedDevlog, records: StoredChannelRecord[], captionsEn: string[]): void {
+  const file = postFile(slug, date);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, channelPostText(slug, date, name, platform, d, records, captionsEn));
 }
 
 function readJson<T>(file: string, fallback: T): T {
