@@ -10,7 +10,7 @@ import { PageContainer } from "@/components/page-container";
 import { PostView } from "@/components/post-view";
 import { getDevlogs } from "@/lib/content";
 import { hasDb } from "@/lib/db";
-import { isHiddenChannel, isHiddenPost } from "@/lib/visibility";
+import { isHiddenChannel, isHiddenLabTopic, isHiddenPost } from "@/lib/visibility";
 import { isHiddenProject } from "@/lib/hidden-projects";
 import { findByPostId } from "@/lib/post-id";
 import { viewer } from "@/lib/session";
@@ -24,7 +24,7 @@ export default async function PrivatePostPage({ params }: { params: Promise<{ id
   const { id } = await params;
   const all = getDevlogs(undefined, { all: true });
   const d = findByPostId(all, id);
-  if (!d || !((d.channel ? isHiddenChannel(d.repo) : isHiddenProject(d.repo)) || isHiddenPost(d.repo, d.date))) notFound();
+  if (!d || !((d.channel ? isHiddenChannel(d.repo) : d.lab ? isHiddenLabTopic(d.repo) : isHiddenProject(d.repo)) || isHiddenPost(d.repo, d.date))) notFound();
   return (
     <PageContainer>
       <PostView d={d} all={all} hidden />

@@ -18,10 +18,10 @@ import type { DevlogEntry, LabNoteRef } from "@/lib/content";
 
 const kstDay = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 
-export function LabView({ topic, logs }: { topic: LabTopic; logs: DevlogEntry[] }) {
+export function LabView({ topic, logs, hidden = false }: { topic: LabTopic; logs: DevlogEntry[]; hidden?: boolean }) {
   const color = projectColor(topic.slug);
   const notes: (LabNoteRef & { logHref: string })[] = logs
-    .flatMap((d) => (d.lab?.notes ?? []).map((n) => ({ ...n, logHref: postPath(d) })))
+    .flatMap((d) => (d.lab?.notes ?? []).map((n) => ({ ...n, logHref: hidden ? `/private${postPath(d)}` : postPath(d) })))
     .sort((a, b) => b.at.localeCompare(a.at));
   const tools = [...new Set(notes.map((n) => n.tool).filter((t): t is string => Boolean(t)))];
   const first = notes.at(-1)?.at;
@@ -48,7 +48,7 @@ export function LabView({ topic, logs }: { topic: LabTopic; logs: DevlogEntry[] 
               <T ko={topic.name} en={topic.nameEn ?? topic.name} />
             </h1>
             <div className="flex flex-none items-center gap-3">
-              <VisibilityToggle kind="lab" id={topic.slug} hidden={false} />
+              <VisibilityToggle kind="lab" id={topic.slug} hidden={hidden} />
               <ProjectIcon icon={labIcon(topic)} style={{ color }} />
             </div>
           </div>
@@ -79,7 +79,7 @@ export function LabView({ topic, logs }: { topic: LabTopic; logs: DevlogEntry[] 
         {logs.map((d, i) => (
           <DevlogTimelineEntry
             key={d.date}
-            href={postPath(d)}
+            href={hidden ? `/private${postPath(d)}` : postPath(d)}
             date={<T ko={fmtDate(d.date)} en={fmtDate(d.date, "en")} />}
             title={<T ko={d.title} en={d.titleEn ?? d.title} />}
             summary={d.summary ? <T ko={d.summary} en={d.summaryEn ?? d.summary} /> : undefined}

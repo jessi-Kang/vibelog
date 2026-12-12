@@ -190,7 +190,7 @@ export default function Home() {
         <div className="flex flex-col gap-10">
           <HomeProjects projects={projects} buildDate={todayKST()} />
           <HomeChannels channels={getChannelCards()} buildDate={todayKST()} />
-          <HomeLab topics={getLabCards()} />
+          <HomeLab topics={getLabCards()} buildDate={todayKST()} />
         </div>
         {/* md:items-start는 md 2열 그리드용 — lg 세로 flex에서는 stretch로 되돌려야 카드 폭이 열에 맞는다 */}
         <div className="flex flex-col gap-10 md:grid md:grid-cols-2 md:items-start md:gap-6 lg:flex lg:flex-col lg:items-stretch lg:gap-12">

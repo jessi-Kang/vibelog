@@ -10,10 +10,15 @@ export const metadata: Metadata = {
 };
 
 /** 메뉴 "실험실" — 주제 목록. 누르면 주제 페이지(랩로그·메모 탭)로 간다 */
+/** 빌드한 날(KST) — 쉬는 주제 접기의 첫 그림 기준. 홈·채널 목록과 같다 */
+function todayKST(): string {
+  return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
 export default function LabPage() {
   return (
     <PageContainer>
-      <HomeLab topics={getLabCards()} wide emptyState />
+      <HomeLab topics={getLabCards()} buildDate={todayKST()} wide emptyState />
     </PageContainer>
   );
 }
