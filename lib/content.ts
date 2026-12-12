@@ -110,6 +110,8 @@ export interface ChannelPostRef {
   /** 여러 장짜리 게시물의 사진 수 (2 이상일 때만) */
   count?: number;
   caption: string;
+  /** 영어 화면용 캡션 첫 줄 번역 — 원료 칸이 영어로 읽힐 때 쓴다 (git log의 shasEn과 같은 자리) */
+  captionEn?: string;
 }
 
 export interface ChannelPostInfo {
@@ -146,6 +148,7 @@ function parseChannel(data: Record<string, unknown>): ChannelPostInfo | undefine
         ...(video ? { video } : {}),
         ...(count ? { count } : {}),
         caption: String(p.caption ?? "").slice(0, 200),
+        ...(typeof p.captionEn === "string" && p.captionEn.trim() ? { captionEn: p.captionEn.slice(0, 300) } : {}),
       };
     });
   return { platform: data.platform, posts };
@@ -646,6 +649,7 @@ export function hiddenChannelSlugs(): string[] {
 export interface ChannelCard {
   slug: string;
   name: string;
+  nameEn?: string;
   platform: string;
   /** 지금까지 채널 로그가 읽은 게시물 수 */
   posts: number;
@@ -661,6 +665,7 @@ export function getChannelCards(opts: ContentOpts = {}): ChannelCard[] {
       return {
         slug: c.slug,
         name: c.name,
+        ...(c.nameEn ? { nameEn: c.nameEn } : {}),
         platform: c.platform,
         posts: mine.reduce((n, d) => n + (d.channel?.posts.length ?? 0), 0),
         logs: mine.length,

@@ -44,6 +44,7 @@ export default function LogPage() {
     projects.push({
       slug: c.slug,
       name: c.name,
+      ...(c.nameEn ? { nameEn: c.nameEn } : {}),
       status: "building",
       lastActive: humanizeLastActive(c.lastDate),
       lastActiveEn: humanizeLastActive(c.lastDate, "en"),

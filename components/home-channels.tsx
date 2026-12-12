@@ -41,7 +41,7 @@ export function HomeChannels({ channels: publicChannels }: { channels: ChannelCa
             />
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="flex min-w-0 items-center gap-2">
-                <span className="truncate font-sans text-base font-medium text-ink">{c.name}</span>
+                <span className="truncate font-sans text-base font-medium text-ink">{en ? (c.nameEn ?? c.name) : c.name}</span>
                 {hidden.has(c.slug) && <HiddenChip />}
               </span>
               <span className="font-sans text-xs tabular-nums text-muted">

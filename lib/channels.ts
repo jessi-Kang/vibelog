@@ -10,6 +10,8 @@ export interface ChannelInfo {
   slug: string;
   platform: string;
   name: string;
+  /** 영어 화면의 채널 이름 — 밤 실행이 처음 한 번 번역해 적는다 (scripts/channel-log.ts) */
+  nameEn?: string;
   url?: string;
 }
 

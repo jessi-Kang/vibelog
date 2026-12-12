@@ -58,15 +58,7 @@ export interface ChannelPost {
   video?: string;
   count?: number;
   caption: string;
-}
-
-/**
- * 채널 로그 오른쪽 칸(쇼츠 자리)에 세울 게시물 하나 — 영상이 있는 릴스가 있으면 가장 최근 릴스,
- * 없으면 그림이 있는 가장 최근 게시물. 릴스는 쇼츠와 같은 9:16 영상이라 그 자리에 그대로 맞는다
- */
-export function featuredChannelPost(posts: ChannelPost[]): ChannelPost | undefined {
-  const latest = [...posts].sort((a, b) => b.postedAt.localeCompare(a.postedAt));
-  return latest.find((p) => p.video) ?? latest.find((p) => p.image);
+  captionEn?: string;
 }
 
 /** 재생 표시 — Tabler player-play (채움) */
@@ -497,74 +489,84 @@ export function PostClient({
       }}
     />
   );
-  // 채널 로그는 쇼츠 대신 그 채널의 게시물 하나를 세운다 — 릴스면 눌러서 재생, 사진이면 크게 보기
-  const featured = post.channel ? featuredChannelPost(post.channel.posts) : undefined;
-  const featuredReel = featured?.video ? featured : undefined;
-  const channelAside = featured && (
+  // 채널 로그는 쇼츠 자리에 그 글이 읽은 게시물을 전부 세운다 — 글 한 편이 게시물 여러 개를 모아 쓰므로,
+  // 하나만 세우면 나머지가 어느 것인지 알 수 없다. 번호·형식·날짜로 하나씩 갈라 보이고, 누르면 릴스는 재생,
+  // 사진은 크게 보기. 글이 다룬 순서(올린 순서)대로 둔다
+  // 캡션은 원문이 한국어다 — 영어로 읽는 중이면 번역한 첫 줄을 쓴다 (없으면 원문)
+  const captionOf = (p: ChannelPost) => (en ? (p.captionEn ?? p.caption) : p.caption);
+  const channelPosts = post.channel ? [...post.channel.posts].sort((x, y) => x.postedAt.localeCompare(y.postedAt)) : [];
+  const kindOf = (p: ChannelPost) =>
+    p.type === "reel" ? (en ? "Reel" : "릴스") : p.count ? (en ? `${p.count} photos` : `사진 ${p.count}장`) : p.type === "post" ? (en ? "Photo" : "사진") : en ? "Post" : "게시물";
+  const openChannelPost = (p: ChannelPost) =>
+    setMedia(
+      p.video
+        ? { kind: "video", sources: { ko: p.video }, lang: "ko", label: captionOf(p) }
+        : { kind: "image", src: p.image!, label: captionOf(p) },
+    );
+  const channelAside = channelPosts.length > 0 && (
     <aside className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
       <h2 className="m-0 px-1 text-md font-bold text-ink">
-        {featuredReel ? (en ? "Reel from this log" : "이 글의 릴스") : en ? "Post from this log" : "이 글의 게시물"}
+        {en ? `Posts in this log · ${channelPosts.length}` : `이 글이 모은 게시물 ${channelPosts.length}개`}
       </h2>
-      <button
-        type="button"
-        aria-label={
-          featuredReel
-            ? en
-              ? `Play reel: ${featured.caption}`
-              : `릴스 재생: ${featured.caption}`
-            : en
-              ? `View post image: ${featured.caption}`
-              : `게시물 그림 크게 보기: ${featured.caption}`
-        }
-        onClick={() =>
-          setMedia(
-            featuredReel
-              ? { kind: "video", sources: { ko: featuredReel.video }, lang: "ko", label: featured.caption }
-              : { kind: "image", src: featured.image!, label: featured.caption },
-          )
-        }
-        className={`group relative block w-full max-w-[340px] cursor-pointer overflow-hidden rounded-md border border-line bg-panel2 p-0 ${
-          featuredReel ? "aspect-[9/16]" : "aspect-square"
-        }`}
-      >
-        {featured.image && (
-          <Image
-            src={featured.image}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 340px, 90vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
-          />
-        )}
-        {featuredReel && (
-          <span className="absolute inset-0 flex items-center justify-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/55 pl-1 text-white">
-              <PlayMark size={24} />
-            </span>
-          </span>
-        )}
-        {!featuredReel && featured.count && (
-          <span className="absolute right-2.5 top-2.5 rounded-sm bg-black/60 px-2 py-1 font-sans text-xs text-white">
-            {en ? `${featured.count} photos` : `사진 ${featured.count}장`}
-          </span>
-        )}
-      </button>
-      <div className="flex w-full max-w-[340px] flex-col gap-1 px-1">
-        <span className="line-clamp-2 font-sans text-sm leading-normal text-ink-soft">{featured.caption}</span>
-        <span className="flex items-center justify-between gap-3">
-          <span className="font-mono text-2xs text-muted">{featured.postedAt.slice(2, 10)}</span>
-          {featured.permalink && (
-            <a
-              href={featured.permalink}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              className="hit relative font-sans text-xs text-accent transition-opacity duration-150 hover:opacity-85"
-            >
-              {en ? "Open on Instagram ↗" : "인스타그램에서 보기 ↗"}
-            </a>
-          )}
-        </span>
-      </div>
+      <ol className="m-0 flex list-none flex-col gap-3 p-0">
+        {channelPosts.map((p, i) => {
+          const caption = captionOf(p);
+          const canOpen = Boolean(p.video || p.image);
+          return (
+            <li key={`${p.postedAt}-${i}`} className="flex gap-3.5 rounded-md border border-line bg-panel p-3">
+              <button
+                type="button"
+                disabled={!canOpen}
+                onClick={() => openChannelPost(p)}
+                aria-label={
+                  p.video
+                    ? en
+                      ? `Play reel ${i + 1}: ${caption}`
+                      : `${i + 1}번 릴스 재생: ${caption}`
+                    : en
+                      ? `View post ${i + 1} image: ${caption}`
+                      : `${i + 1}번 게시물 그림 크게 보기: ${caption}`
+                }
+                className={`group relative block w-[88px] flex-none cursor-pointer overflow-hidden rounded-sm bg-panel2 p-0 disabled:cursor-default ${
+                  p.type === "reel" ? "aspect-[9/16]" : "aspect-square self-start"
+                }`}
+              >
+                {p.image && (
+                  <Image src={p.image} alt="" fill sizes="88px" className="object-cover" />
+                )}
+                {p.video && (
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/55 pl-0.5 text-white">
+                      <PlayMark size={14} />
+                    </span>
+                  </span>
+                )}
+              </button>
+              <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                <span className="flex items-center gap-2">
+                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-panel2 px-1.5 font-mono text-2xs text-ink">
+                    {i + 1}
+                  </span>
+                  <span className="font-sans text-xs font-medium text-ink">{kindOf(p)}</span>
+                  <span className="font-mono text-2xs text-muted">{p.postedAt.slice(5, 10).replace("-", ".")}</span>
+                </span>
+                <span className="line-clamp-3 font-sans text-sm leading-normal text-ink-soft">{caption}</span>
+                {p.permalink && (
+                  <a
+                    href={p.permalink}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    aria-label={en ? `Open post ${i + 1} on Instagram` : `${i + 1}번 게시물 인스타그램에서 보기`}
+                    className="hit relative mt-auto self-start font-sans text-xs text-accent transition-opacity duration-150 hover:opacity-85"
+                  >
+                    {en ? "Instagram ↗" : "인스타그램 ↗"}
+                  </a>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
     </aside>
   );
   const aside = post.short && (
@@ -638,62 +640,7 @@ export function PostClient({
           </Card>
         </section>
       )}
-      {/* 채널 로그의 원료 — 그날 글이 읽은 게시물. 누르면 그 게시물로 간다 (docs 시안 B안) */}
-      {post.channel && post.channel.posts.length > 0 && (
-        <section className="flex flex-col gap-3.5">
-          <h2 className="m-0 px-1 text-md font-bold text-ink">
-            {en ? `Raw material · ${post.channel.posts.length} posts` : `원료 · 게시물 ${post.channel.posts.length}개`}
-          </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {post.channel.posts.map((p, i) => {
-              const inner = (
-                <>
-                  <div className="relative aspect-square w-full overflow-hidden rounded-sm bg-panel2">
-                    {p.image && (
-                      <Image
-                        src={p.image}
-                        alt=""
-                        width={320}
-                        height={320}
-                        sizes="(min-width: 640px) 220px, 45vw"
-                        className="h-full w-full object-cover"
-                      />
-                    )}
-                    {/* 형식 표시 — 릴스는 재생 표시, 여러 장은 장수 */}
-                    {p.type === "reel" ? (
-                      <span className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-black/55 pl-px text-white">
-                        <PlayMark size={12} />
-                      </span>
-                    ) : p.count ? (
-                      <span className="absolute right-2 top-2 rounded-sm bg-black/60 px-1.5 py-0.5 font-sans text-2xs text-white">
-                        {en ? `${p.count} photos` : `사진 ${p.count}장`}
-                      </span>
-                    ) : null}
-                  </div>
-                  <span className="line-clamp-2 font-sans text-xs leading-normal text-ink-soft">{p.caption}</span>
-                  <span className="font-mono text-2xs text-muted">{p.postedAt.slice(2, 10)}</span>
-                </>
-              );
-              return p.permalink ? (
-                <a
-                  key={`${p.postedAt}-${i}`}
-                  href={p.permalink}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  aria-label={en ? `Open post: ${p.caption}` : `게시물 열기: ${p.caption}`}
-                  className="flex flex-col gap-1.5 rounded-sm transition-opacity duration-150 hover:opacity-85"
-                >
-                  {inner}
-                </a>
-              ) : (
-                <div key={`${p.postedAt}-${i}`} className="flex flex-col gap-1.5">
-                  {inner}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
+      {/* 채널 로그의 원료(게시물)는 쇼츠 자리에 번호를 붙여 하나씩 둔다 — 위 channelAside */}
       {/* 숨긴 글에는 댓글을 두지 않는다 — 방문자가 볼 수 없는 글이다 */}
       {!hidden && <Comments postId={postId(post.repo, post.date)} />}
       {/* 이어 읽기 — 홈에서 최근 글을 보고 들어온 사람이 홈으로 돌아가지 않고 다음 글로 간다.
