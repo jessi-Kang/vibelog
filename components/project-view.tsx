@@ -15,6 +15,7 @@ import { postPath } from "@/lib/post-id";
 import { publicHomepage } from "@/lib/public-homepage";
 import { HiddenChip } from "@/components/private-data";
 import { VisibilityToggle } from "@/components/visibility-toggle";
+import { PrivateRepoLogs } from "@/components/private-repo-logs";
 import type { DevlogEntry, Project, ShortsMeta } from "@/lib/content";
 import { ViewTabs } from "@/components/view-tabs";
 import { ShortsGrid } from "@/components/shorts-grid";
@@ -141,6 +142,7 @@ export function ProjectView({
 
   const timeline = (
     <section className="flex flex-col gap-3.5">
+      {!hidden && <PrivateRepoLogs repo={project.slug} />}
       {logs.length === 0 ? (
         <EmptyState
           title={

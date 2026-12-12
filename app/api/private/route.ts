@@ -56,8 +56,14 @@ export async function GET() {
         ...(d ? { href: `/private${postPath(d)}` } : {}),
       };
     });
+  // 홈·채널 목록의 채널 칸 — 숨긴 채널과, 글을 숨겨 방문자 칸 수가 달라진 공개 채널 (하나뿐인 글을
+  // 숨기면 공개 칸에서 통째로 빠진다). 공개 채널은 hiddenChannel 없이 보내 공개 주소로 잇는다
+  const publicCards = new Map(getChannelCards().map((c) => [c.slug, c] as const));
+  const channels = getChannelCards(all)
+    .filter((c) => isHiddenChannel(c.slug) || publicCards.get(c.slug)?.logs !== c.logs)
+    .map((c) => ({ ...c, ...(isHiddenChannel(c.slug) ? { hiddenChannel: true } : {}), visibleLogs: publicCards.get(c.slug)?.logs ?? 0 }));
   return Response.json(
-    { projects, devlogs, shorts, channels: getChannelCards(all).filter((c) => isHiddenChannel(c.slug)), run: getRunLog(all) },
+    { projects, devlogs, shorts, channels, run: getRunLog(all) },
     { headers: { "cache-control": "private, no-store" } },
   );
 }
