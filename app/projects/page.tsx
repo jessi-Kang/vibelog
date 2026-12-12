@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { PageContainer } from "@/components/page-container";
 import { HomeProjects } from "@/components/home-projects";
-import { getProjectCards } from "@/lib/content";
+import { fmtDate, getDevlogs, getProjectCards } from "@/lib/content";
+import { postPath } from "@/lib/post-id";
+import type { ProjectLatest } from "@/components/vibelog";
 
 export const metadata: Metadata = {
   title: "프로젝트",
@@ -16,9 +18,15 @@ function todayKST(): string {
 
 /** 메뉴 "프로젝트" — 홈의 프로젝트 칸과 같은 카드 목록. 카드를 누르면 프로젝트 페이지(데브로그·쇼츠 탭)로 간다 */
 export default function ProjectsPage() {
+  // 프로젝트마다 가장 최근 글 하나 (소개 글은 그날 한 일이 아니라 뺀다). 목록은 최신순이라 처음 만난 것이 최근이다
+  const latest: Record<string, ProjectLatest> = {};
+  for (const d of getDevlogs()) {
+    if (d.intro || d.channel || latest[d.repo]) continue;
+    latest[d.repo] = { href: postPath(d), date: fmtDate(d.date), title: d.title, titleEn: d.titleEn };
+  }
   return (
     <PageContainer>
-      <HomeProjects projects={getProjectCards()} buildDate={todayKST()} />
+      <HomeProjects projects={getProjectCards()} buildDate={todayKST()} latest={latest} />
     </PageContainer>
   );
 }

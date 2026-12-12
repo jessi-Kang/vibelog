@@ -16,7 +16,7 @@ import type { Project } from "@/lib/content";
 import { humanizeLastActive } from "@/lib/format";
 import { useLang } from "./lang";
 import { Card, SectionHeader, EmptyState } from "./ui";
-import { ProjectCard } from "./vibelog";
+import { ProjectCard, type ProjectLatest } from "./vibelog";
 import { ProjectIcon } from "./project-icon";
 import { projectColor } from "@/lib/project-color";
 import { HiddenChip, usePrivate } from "./private-data";
@@ -30,8 +30,11 @@ const LOCK = {
 export function HomeProjects({
   projects,
   buildDate,
+  latest,
 }: {
   projects: Project[];
+  /** 프로젝트 목록 페이지만 — 카드가 한 줄을 다 쓰므로 오른쪽 칸에 최근 글을 둔다. 홈은 반쪽 칸이라 넘기지 않는다 */
+  latest?: Record<string, ProjectLatest>;
   /** 빌드한 날(KST) — 첫 화면은 이 날짜로 갈라 서버·브라우저가 같게 그린다 */
   buildDate: string;
 }) {
@@ -85,7 +88,7 @@ export function HomeProjects({
           }`}
         >
           {shown.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
+            <ProjectCard key={p.slug} project={p} wide={Boolean(latest) && projects.length <= 6} latest={latest?.[p.slug]} />
           ))}
         </div>
       )}

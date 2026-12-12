@@ -41,10 +41,42 @@ function LockIcon({ size = 20 }: { size?: number }) {
  * 활동만. 누를 수 없다(상세 페이지 없음). 점선 테두리에 바탕 없이 한 단계 물러나 보이게 한다
  * (시안 docs/project-status-and-private.html)
  */
-export function AnonProjectCard({ project }: { project: Project }) {
+/** 프로젝트 목록 페이지의 넓은 카드 오른쪽 칸 — 그 프로젝트의 최근 글 (12/12) */
+export type ProjectLatest = { href: string; date: string; title: string; titleEn?: string };
+
+/**
+ * 넓은 카드의 오른쪽 칸. 1280에서 설명 한 줄짜리 카드가 1,064px로 늘어나 오른쪽 절반이
+ * 비어 있었다 (12/12). 카드 링크(스트레치) 위로 올려 글 링크를 따로 누를 수 있게 한다
+ */
+function LatestPanel({ latest, anon }: { latest?: ProjectLatest; anon?: boolean }) {
   const { lang } = useLang();
+  const en = lang === "en";
   return (
-    <div className="flex h-full flex-col gap-2.5 rounded-lg border border-dashed border-line px-5 py-[18px]">
+    <div className="hidden lg:flex lg:min-w-0 lg:flex-col lg:justify-center lg:gap-1.5 lg:border-l lg:border-line lg:pl-7">
+      <span className="font-sans text-xs tabular-nums text-muted">
+        {en ? "Latest log" : "최근 로그"}
+        {latest ? ` · ${latest.date}` : ""}
+      </span>
+      {latest ? (
+        <Link
+          href={latest.href}
+          className="relative z-[1] line-clamp-2 font-sans text-md font-semibold leading-snug text-ink transition-colors duration-150 hover:text-accent"
+        >
+          {en ? (latest.titleEn ?? latest.title) : latest.title}
+        </Link>
+      ) : (
+        <span className="font-sans text-md leading-snug text-muted">
+          {anon ? (en ? "Logs stay hidden until launch." : "공개 전이라 글은 숨겨 둡니다.") : en ? "No logs yet." : "아직 글이 없습니다."}
+        </span>
+      )}
+    </div>
+  );
+}
+
+export function AnonProjectCard({ project, wide = false }: { project: Project; wide?: boolean }) {
+  const { lang } = useLang();
+  const body = (
+    <div className="flex h-full flex-col gap-2.5">
       <h3 className="m-0 flex min-w-0 items-center gap-2 text-lg font-medium text-ink-soft">
         <span className="text-muted">
           <LockIcon />
@@ -66,18 +98,42 @@ export function AnonProjectCard({ project }: { project: Project }) {
       </div>
     </div>
   );
+  return (
+    <div
+      className={`h-full rounded-lg border border-dashed border-line px-5 py-[18px] ${
+        wide ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-8" : ""
+      }`}
+    >
+      {body}
+      {wide && <LatestPanel anon />}
+    </div>
+  );
 }
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  wide = false,
+  latest,
+}: {
+  project: Project;
+  /** 프로젝트 목록 페이지 — 데스크톱에서 오른쪽 칸에 최근 글을 둔다 */
+  wide?: boolean;
+  latest?: ProjectLatest;
+}) {
   const { lang } = useLang();
-  if (project.anon) return <AnonProjectCard project={project} />;
+  if (project.anon) return <AnonProjectCard project={project} wide={wide} />;
   // 이번 주 커밋은 홈 통계 줄과 인접 중복이라 뺐다 — 상세의 사실 목록에 있다
   const meta = [
     project.stack.join(" · ").toLowerCase(),
     humanizeLastActive(project.lastActivity, lang),
   ].filter(Boolean) as string[];
   return (
-    <Card className="relative flex h-full flex-col gap-2.5 px-5 py-[18px] transition-colors duration-150 hover:border-line-strong">
+    <Card
+      className={`relative h-full px-5 py-[18px] transition-colors duration-150 hover:border-line-strong ${
+        wide ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-8" : ""
+      }`}
+    >
+      <div className="flex h-full flex-col gap-2.5">
       {/* 카드 전체 = 상세 링크(스트레치). "열기 ↗"만 그 위로 떠서 실제 외부 링크.
           **z는 카드 안에서만 다투는 값이다 (z-[1])** — z-10으로 뒀더니 고정
           탭바(같은 z-10)와 같은 층에서 DOM 순서로 이겨, 카드가 탭바 위로
@@ -126,6 +182,8 @@ export function ProjectCard({ project }: { project: Project }) {
           </a>
         )}
       </div>
+      </div>
+      {wide && <LatestPanel latest={latest} />}
     </Card>
   );
 }
@@ -433,17 +491,18 @@ export function DevlogCompactEntry({
   date: ReactNode;
   repo?: string;
   title: ReactNode;
-  meta: (string | { text: ReactNode; tone?: "warn" | "accent" | "soft" })[];
+  meta: (string | { text: ReactNode; tone?: "warn" | "accent" | "soft"; className?: string })[];
   last?: boolean;
 }) {
   return (
     <Link
       href={href}
-      className={`grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3.5 px-[18px] py-3.5 transition-colors duration-150 hover:bg-panel2 ${
+      className={`grid grid-cols-1 items-start gap-3.5 px-[18px] py-3.5 transition-colors duration-150 hover:bg-panel2 sm:grid-cols-[auto_minmax(0,1fr)] ${
         last ? "" : "border-b border-line"
       }`}
     >
-      <div className="pt-0.5 font-mono text-2xs leading-relaxed text-muted">
+      {/* 폰에서는 날짜 칸이 제목 폭을 먹어 제목이 세 줄로 꺾였다 — 날짜를 아래 정보 줄 맨 앞으로 내린다 (12/12) */}
+      <div className="hidden pt-0.5 font-mono text-2xs leading-relaxed tabular-nums text-muted sm:block">
         {date}
       </div>
       <div className="flex min-w-0 flex-col gap-1">
@@ -451,6 +510,7 @@ export function DevlogCompactEntry({
         {/* 프로젝트 이름은 전체 피드와 같은 식별색 — 여러 프로젝트가 섞인 목록에서 색만 봐도 구분된다 */}
         <MonoMeta
           items={[
+            { text: date, className: "font-mono sm:hidden" },
             ...(repo
               ? [
                   {
