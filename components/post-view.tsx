@@ -41,9 +41,6 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
 
   return (
     <>
-      {!parentHidden && (
-        <VisibilityToggle kind="post" id={`${d.repo}/${d.date}`} hidden={isHiddenPost(d.repo, d.date)} className="mb-6" />
-      )}
       {!hidden && (
         <script
           type="application/ld+json"
@@ -64,6 +61,9 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
       <PostClient
         nearby={nearby}
         hidden={hidden}
+        titleAside={
+          parentHidden ? undefined : <VisibilityToggle kind="post" id={`${d.repo}/${d.date}`} hidden={isHiddenPost(d.repo, d.date)} className="mt-0.5 md:mt-1" />
+        }
         post={{
           repo: d.repo,
           date: d.date,

@@ -66,11 +66,13 @@ export function ProjectView({
               </span>
             )}
           </h1>
-          <ProjectIcon
-            icon={project.icon}
-            className="mt-0.5 lg:mt-1"
-            style={{ color: project.color ?? projectColor(project.slug) }}
-          />
+          <div className="flex flex-none items-center gap-3">
+            <VisibilityToggle kind="project" id={project.slug} hidden={hidden} />
+            <ProjectIcon
+              icon={project.icon}
+              style={{ color: project.color ?? projectColor(project.slug) }}
+            />
+          </div>
         </div>
         {project.name !== project.slug && (
           <span className="-mt-2 font-mono text-xs text-muted">{project.slug}</span>
@@ -136,7 +138,6 @@ export function ProjectView({
         />
       )}
       </section>
-      <VisibilityToggle kind="project" id={project.slug} hidden={hidden} className="mt-4" />
     </Card>
   );
 

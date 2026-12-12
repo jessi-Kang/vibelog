@@ -216,9 +216,12 @@ export function PostClient({
   post,
   nearby = [],
   hidden = false,
+  titleAside,
 }: {
   post: PostData;
   nearby?: NearbyPost[];
+  /** 제목 줄 끝 — 관리자의 숨김·공개 눈 아이콘 (components/visibility-toggle.tsx) */
+  titleAside?: React.ReactNode;
   /** 숨긴 프로젝트의 글 — 관리자 전용 주소(/private/p/…)로만 열린다. "숨김" 칩을 달고 댓글은 두지 않는다 */
   hidden?: boolean;
 }) {
@@ -283,9 +286,12 @@ export function PostClient({
           {en ? "Project intro" : "프로젝트 소개"}
         </span>
       )}
-      <h1 className="m-0 text-xl font-bold leading-[1.3] tracking-[-.01em] md:text-[28px]">
-        {en && post.titleEn ? post.titleEn : post.title}
-      </h1>
+      <div className="flex items-start justify-between gap-3">
+        <h1 className="m-0 min-w-0 text-xl font-bold leading-[1.3] tracking-[-.01em] md:text-[28px]">
+          {en && post.titleEn ? post.titleEn : post.title}
+        </h1>
+        {titleAside}
+      </div>
       {/* 언어 토글은 헤더의 전역 스위치로 올라갔다 */}
       <div className="font-mono text-xs text-muted">
         <Link
