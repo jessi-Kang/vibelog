@@ -41,6 +41,18 @@ export function activeThisWeek(lastActivity: string, today: string): boolean {
   return lastActivity.slice(0, 10) >= addDays(today, -6);
 }
 
+/**
+ * 홈·목록의 프로젝트·채널·실험실 칸을 활발한 것(카드)과 쉬는 것(접힌 목록)으로 가른다 — 세 칸이 같은 기준을
+ * 쓴다 (12/12): 최근 7일 활동이 없으면 쉬는 것, 하나라도 있으면 접는다. 예전에는 5개 이상일 때만 접어서
+ * 개수가 적은 채널·실험실 칸에서는 쉬는 것도 카드로 서 있었다. dateOf가 빈 값(활동 기록 없음)이면 쉬는 것
+ */
+export function splitResting<T>(items: T[], dateOf: (x: T) => string, today: string): { shown: T[]; rest: T[]; collapse: boolean } {
+  const active = items.filter((x) => activeThisWeek(dateOf(x), today));
+  const rest = items.filter((x) => !activeThisWeek(dateOf(x), today));
+  const collapse = rest.length > 0;
+  return { shown: collapse ? active : items, rest, collapse };
+}
+
 export function addDays(date: string, days: number): string {
   const d = new Date(`${date}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);

@@ -15,6 +15,7 @@ import { hasBlob } from "@/lib/channel-store";
 import { allChannels } from "@/lib/channels";
 import { hasDb } from "@/lib/db";
 import { isHiddenProject } from "@/lib/hidden-projects";
+import { aliasesFor } from "@/lib/hidden-aliases";
 import { postPath } from "@/lib/post-id";
 import { viewer } from "@/lib/session";
 
@@ -75,6 +76,9 @@ export async function GET() {
     });
   // 홈·채널 목록의 채널 칸 — 숨긴 채널과, 글을 숨겨 방문자 칸 수가 달라진 공개 채널 (하나뿐인 글을
   // 숨기면 공개 칸에서 통째로 빠진다). 공개 채널은 hiddenChannel 없이 보내 공개 주소로 잇는다
+  // 별칭 글자 — 방문자 칸의 "미공개 채널 A"·"미공개 주제 A" 카드를 이 글자로 찾아 원래 카드로 바꾼다
+  const channelAlias = aliasesFor("channel");
+  const labAlias = aliasesFor("lab");
   const publicCards = new Map(getChannelCards().map((c) => [c.slug, c] as const));
   const channels = getChannelCards(all)
     .filter((c) => isHiddenChannel(c.slug) || publicCards.get(c.slug)?.logs !== c.logs)
@@ -85,7 +89,7 @@ export async function GET() {
       return {
         ...c,
         ...(latest ? { latest } : {}),
-        ...(isHiddenChannel(c.slug) ? { hiddenChannel: true } : {}),
+        ...(isHiddenChannel(c.slug) ? { hiddenChannel: true, alias: channelAlias[c.slug] } : {}),
         visibleLogs: publicCards.get(c.slug)?.logs ?? 0,
       };
     });
@@ -99,7 +103,7 @@ export async function GET() {
       return {
         ...t,
         ...(latest ? { latest } : {}),
-        ...(isHiddenLabTopic(t.slug) ? { hiddenTopic: true } : {}),
+        ...(isHiddenLabTopic(t.slug) ? { hiddenTopic: true, alias: labAlias[t.slug] } : {}),
         visibleLogs: publicLab.get(t.slug)?.logs ?? 0,
       };
     });

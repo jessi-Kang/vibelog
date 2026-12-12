@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageContainer } from "@/components/page-container";
 import { HomeLab } from "@/components/home-lab";
-import { getLabCards } from "@/lib/content";
+import { getLabList } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "실험실",
@@ -18,7 +18,7 @@ function todayKST(): string {
 export default function LabPage() {
   return (
     <PageContainer>
-      <HomeLab topics={getLabCards()} buildDate={todayKST()} wide emptyState />
+      <HomeLab topics={getLabList()} buildDate={todayKST()} wide emptyState />
     </PageContainer>
   );
 }

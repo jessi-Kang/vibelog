@@ -11,7 +11,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { assignAliases, BY_HAND_HIDDEN } from "../lib/hidden-projects";
-import { isVisibilityKind, validVisibilityId, type VisibilityFile } from "../lib/visibility";
+import { isHiddenChannel, isHiddenLabTopic, isVisibilityKind, validVisibilityId, type VisibilityFile } from "../lib/visibility";
+import { allChannels } from "../lib/channels";
+import { allLabTopics } from "../lib/lab";
 import { writePublicProjects } from "./public-projects";
 
 const DIR = path.join(process.cwd(), "content");
@@ -53,7 +55,22 @@ function main(): void {
       writePublicProjects();
     }
   }
+  if (kind === "channel" || kind === "lab") writeHiddenAliases(kind, id, state);
   console.log(`visibility · ${kind} → ${state}`);
+}
+
+/**
+ * 숨긴 채널·실험실 주제의 별칭 글자 — content/hidden-aliases.json (lib/hidden-aliases.ts와 같은 규칙).
+ * lib/visibility.ts는 이 실행 전의 visibility.json을 읽어 두었으므로, 숨김 목록은 방금 바꾼 대상만 고쳐 센다
+ */
+function writeHiddenAliases(kind: "channel" | "lab", id: string, state: "hidden" | "public"): void {
+  const file = path.join(DIR, "hidden-aliases.json");
+  const aliases: Partial<Record<"channel" | "lab", Record<string, string>>> = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
+  const order = kind === "channel" ? allChannels().map((c) => c.slug).filter((s) => !s.startsWith("test-")) : allLabTopics().map((t) => t.slug);
+  const isHidden = (s: string) => (s === id ? state === "hidden" : kind === "channel" ? isHiddenChannel(s) : isHiddenLabTopic(s));
+  const next = assignAliases(order.filter(isHidden), aliases[kind] ?? {});
+  aliases[kind] = Object.fromEntries(Object.entries(next).sort(([a], [b]) => a.localeCompare(b)));
+  fs.writeFileSync(file, JSON.stringify({ channel: aliases.channel ?? {}, lab: aliases.lab ?? {} }, null, 2) + "\n");
 }
 
 main();

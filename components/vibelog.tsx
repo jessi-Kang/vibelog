@@ -73,40 +73,52 @@ export function LatestPanel({ latest, anon, label }: { latest?: ProjectLatest; a
   );
 }
 
-export function AnonProjectCard({ project, wide = false }: { project: Project; wide?: boolean }) {
-  const { lang } = useLang();
-  const body = (
-    <div className="flex h-full flex-col gap-2.5">
-      <h3 className="m-0 flex min-w-0 items-center gap-2 text-lg font-medium text-ink-soft">
-        <span className="text-muted">
-          <LockIcon />
-        </span>
-        <span className="truncate">
-          {lang === "en" ? (project.nameEn ?? project.name) : project.name}
-        </span>
-      </h3>
-      <div className="mt-auto flex items-baseline gap-3 pt-0.5 font-sans text-xs tabular-nums text-muted">
-        <StatusBadge status={project.status} />
-        <span className="min-w-0 flex-1 truncate">
-          {[
-            project.stack.join(" · ").toLowerCase(),
-            humanizeLastActive(project.lastActivity, lang),
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-        </span>
-      </div>
-    </div>
-  );
+/**
+ * 숨긴 대상의 익명 카드 — 프로젝트·채널·실험실 주제가 같이 쓴다 (12/12). 이름 대신 "미공개 … A",
+ * 점선 테두리, 누를 수 없음. 맨 아래 줄(meta)에는 이름이 드러나지 않는 사실만 둔다
+ */
+export function AnonCard({ name, meta, wide = false }: { name: string; meta: ReactNode; wide?: boolean }) {
   return (
     <div
       className={`h-full rounded-lg border border-dashed border-line px-5 py-[18px] ${
         wide ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-8" : ""
       }`}
     >
-      {body}
+      <div className="flex h-full flex-col gap-2.5">
+        <h3 className="m-0 flex min-w-0 items-center gap-2 text-lg font-medium text-ink-soft">
+          <span className="text-muted">
+            <LockIcon />
+          </span>
+          <span className="truncate">{name}</span>
+        </h3>
+        <div className="mt-auto flex items-baseline gap-3 pt-0.5 font-sans text-xs tabular-nums text-muted">{meta}</div>
+      </div>
       {wide && <LatestPanel anon />}
     </div>
+  );
+}
+
+/** 접힌 목록(쉬는 프로젝트·채널·주제)의 익명 줄에 쓰는 자물쇠 (Tabler lock) */
+export const LOCK = {
+  name: "tabler:lock",
+  paths: [{ d: "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zm6 3a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4" }],
+};
+
+export function AnonProjectCard({ project, wide = false }: { project: Project; wide?: boolean }) {
+  const { lang } = useLang();
+  return (
+    <AnonCard
+      wide={wide}
+      name={lang === "en" ? (project.nameEn ?? project.name) : project.name}
+      meta={
+        <>
+          <StatusBadge status={project.status} />
+          <span className="min-w-0 flex-1 truncate">
+            {[project.stack.join(" · ").toLowerCase(), humanizeLastActive(project.lastActivity, lang)].filter(Boolean).join(" · ")}
+          </span>
+        </>
+      }
+    />
   );
 }
 
