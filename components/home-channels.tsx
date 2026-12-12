@@ -26,11 +26,14 @@ export function HomeChannels({
   const en = lang === "en";
   const priv = usePrivate();
   // 관리자 칸이 같은 채널의 공개 칸을 대신한다 — 숨긴 글까지 센 수라서. 채널째 숨겼으면 관리자 주소로,
-  // 글만 숨긴 공개 채널은 공개 주소로 잇는다. 방문자에게 보이는 글이 하나도 없으면 "숨김" 칩을 단다
+  // 글만 숨긴 공개 채널은 공개 주소로 잇는다. "숨김" 칩은 채널째 숨겼을 때만 — 글만 숨긴 채널에 칩을 달자
+  // 채널 페이지의 공개 상태와 어긋나 보였다 (12/12). 숨긴 글 수는 채널로그 수 옆에 따로 적는다
   const privCards = priv?.channels ?? [];
   const bySlug = new Map([...publicChannels, ...privCards].map((c) => [c.slug, c] as const));
   const hiddenChannel = new Set(privCards.filter((c) => c.hiddenChannel).map((c) => c.slug));
-  const chip = new Set(privCards.filter((c) => c.hiddenChannel || c.visibleLogs === 0).map((c) => c.slug));
+  const hiddenLogs = new Map(
+    privCards.filter((c) => !c.hiddenChannel && c.visibleLogs != null && c.logs > c.visibleLogs).map((c) => [c.slug, c.logs - (c.visibleLogs ?? 0)] as const),
+  );
   const channels = [...bySlug.values()].sort((a, b) => b.lastDate.localeCompare(a.lastDate));
   if (channels.length === 0) {
     if (!emptyState) return null;
@@ -69,13 +72,14 @@ export function HomeChannels({
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="flex min-w-0 items-center gap-2">
                 <span className="truncate font-sans text-base font-medium text-ink">{en ? (c.nameEn ?? c.name) : c.name}</span>
-                {chip.has(c.slug) && <HiddenChip />}
+                {hiddenChannel.has(c.slug) && <HiddenChip />}
               </span>
               <span className="font-sans text-xs tabular-nums text-muted">
                 {PLATFORM_NAME[c.platform]?.[en ? "en" : "ko"] ?? c.platform}
                 {en
                   ? ` · ${c.posts} posts · ${c.logs} channel log${c.logs === 1 ? "" : "s"}`
                   : ` · 게시물 ${c.posts} · 채널로그 ${c.logs}편`}
+                {hiddenLogs.has(c.slug) && (en ? ` (${hiddenLogs.get(c.slug)} hidden)` : ` (숨긴 글 ${hiddenLogs.get(c.slug)})`)}
               </span>
             </span>
             <span className="flex-none font-sans text-xs tabular-nums text-muted">
