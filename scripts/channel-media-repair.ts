@@ -13,6 +13,7 @@ import path from "node:path";
 import { del, list, put } from "@vercel/blob";
 import { shortcode } from "../lib/channel-insights";
 import type { StoredChannelRecord } from "../lib/channel-record";
+import { isRemovedPost } from "../lib/channel-removed";
 import { copyMedia, IMAGE_TYPES, MAX_IMAGE_BYTES, MAX_VIDEO_BYTES, VIDEO_TYPES } from "../lib/channel-store";
 import { handleOf } from "./channel-insights";
 
@@ -51,7 +52,8 @@ async function main(): Promise<void> {
       const r = (await fetch(b.url, { signal: AbortSignal.timeout(15_000) })
         .then((res) => (res.ok ? res.json() : undefined))
         .catch(() => undefined)) as StoredChannelRecord | undefined;
-      if (r?.channel && r.key && shortcode(r.permalink) && needsRepair(r)) broken.push({ url: b.url, r });
+      // 지운 게시물(content/channel-removed.json)은 다시 뜨지 않는다
+      if (r?.channel && r.key && shortcode(r.permalink) && !isRemovedPost(r.channel, r.permalink) && needsRepair(r)) broken.push({ url: b.url, r });
     }
     cursor = page.hasMore ? page.cursor : undefined;
   } while (cursor);
