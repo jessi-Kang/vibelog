@@ -30,7 +30,9 @@
 ```
 app/                        Next.js 페이지. 메뉴는 홈·프로젝트·채널·소개 (12/12) — 홈(로고)은 프로젝트 칸과 채널 칸을 같은 급으로 둔다. /projects·/channels는 목록, /projects/<slug>·/channels/<slug>는 같은 짜임(왼쪽 소개 카드 + 오른쪽 탭: 프로젝트는 데브로그·쇼츠, 채널은 채널로그·게시물 — components/view-tabs.tsx, 고른 탭은 ?tab=). 게시물·쇼츠를 글 목록 위아래에 쌓으면 쌓일수록 글이 밀려서 탭으로 나눴다. 쇼츠 탭과 게시물 탭의 카드는 누르면 그 자리에서 팝업으로 재생한다(사진은 크게 보기, components/channel-posts-grid.tsx) — 게시물 카드가 채널로그 글로 이동하던 때는 게시물을 보러 누른 사람이 글을 받았다 (12/12). 전체 글 피드(/log)·쇼츠 모음(/shorts)은 메뉴에서 빠지고 홈 "최근 로그 전체"로 들어간다. 표기는 "데브로그"·"채널로그" (띄어 쓰지 않는다)
 app/about/rules/            커밋 규칙과 쇼츠 테마 공개 페이지 — 소개 페이지에서 들어온다. 복사 블록은 docs/02 §3을 빌드 때 읽는다
-components/project-filter.tsx  피드·쇼츠가 같이 쓰는 프로젝트 칩 필터 (2개 미만이면 안 그린다)
+components/project-filter.tsx  피드·쇼츠가 같이 쓰는 프로젝트 칩 필터 (2개 미만이면 안 그린다) — /log 넓은 화면에서는 오른쪽 칸의 세로 목록(`stack`)
+components/doc-layout.tsx   소개·규칙 페이지의 짜임 — 넓은 화면 오른쪽에 읽는 위치를 따라가는 목차 칸. 쇼츠도 채널 게시물도 없는 글은 post-client가 같은 자리에 목차와 같은 프로젝트의 다른 날 글을 둔다 (12/12, 오른쪽 칸이 비어 있었다)
+components/ui.tsx           `LinkRows`(소개 카드 링크를 한 줄에 하나씩 44px)·`FactGroups`(정보를 묶음별로) — 프로젝트·채널 소개 카드가 같이 쓴다. 글 머리 정보 줄은 프로젝트·날짜와 커밋 수·DAY 두 덩어리로 묶어 줄이 꺾일 때 덩어리째 넘어간다 (12/12, DAY 하나만 다음 줄로 떨어졌다)
 content/projects.json       Action이 생성·갱신. 레포 메타 기반
 content/devlog/<repo>/<date>.md   Action이 생성. frontmatter manual: true면 덮어쓰지 않음
 content/state.json          레포별 마지막 처리 커밋 SHA / 시각
