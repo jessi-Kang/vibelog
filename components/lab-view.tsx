@@ -67,7 +67,7 @@ export function LabView({ topic, logs }: { topic: LabTopic; logs: DevlogEntry[] 
   );
 
   const timeline = (
-    <section className="flex flex-col gap-7 lg:flex-1">
+    <section className="flex flex-col gap-7 flex-1">
       {logs.length === 0 && (
         <EmptyState
           fill
@@ -104,7 +104,7 @@ export function LabView({ topic, logs }: { topic: LabTopic; logs: DevlogEntry[] 
 
   return (
     <PageContainer>
-      <div className="contents lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-12">
+      <div className="contents lg:grid lg:flex-1 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-12">
         <div className="contents lg:sticky lg:top-[90px] lg:block">{head}</div>
         <ViewTabs
           label={`${topic.name} 보기`}

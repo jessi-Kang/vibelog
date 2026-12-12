@@ -94,18 +94,19 @@ export function EmptyState({
   action?: ReactNode;
   compact?: boolean;
   /**
-   * 넓은 화면 2단(왼쪽 카드 + 오른쪽 탭)에서 탭 칸의 빈 화면 — 왼쪽 카드 아래 끝까지 늘린다.
-   * 글 몇 줄 높이의 점선 상자만 위에 떠 있으면 그 아래가 통째로 비어 화면이 덜 된 것처럼 보였다
-   * (12/12). 늘어나는 높이는 탭 칸(ViewTabs)이 행 높이를 채우는 것에서 온다. 좁은 화면은 그대로.
+   * 프로젝트·채널·실험실 탭 칸의 빈 화면 — 브라우저 화면 아래, 푸터 위 기본 여백까지 늘리고
+   * 글은 상자 한가운데에 둔다. 글 몇 줄 높이의 점선 상자만 위에 떠 있으면 그 아래가 통째로 비어
+   * 화면이 덜 된 것처럼 보였다 (12/12). 늘어나는 높이는 main(flex-1) → 2단 격자 → 탭 칸 →
+   * 이 상자로 이어지는 flex-1 줄에서 온다.
    */
   fill?: boolean;
 }) {
   return (
     <div
       role="status"
-      className={`flex flex-col items-start gap-2 rounded-lg border border-dashed border-line-strong ${
+      className={`flex flex-col gap-2 rounded-lg border border-dashed border-line-strong ${
         compact ? "px-[18px] py-4" : "px-[22px] py-7"
-      }${fill ? " lg:flex-1" : ""}`}
+      }${fill ? " flex-1 items-center justify-center text-center" : " items-start"}`}
     >
       <TitleTag className="m-0 text-md font-bold leading-snug">{title}</TitleTag>
       {body && (
