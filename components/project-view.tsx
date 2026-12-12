@@ -13,12 +13,10 @@ import { LiveLastActive, LiveRepoStat } from "@/components/live-stats";
 import { fmtDate, humanizeLastActive } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
 import { publicHomepage } from "@/lib/public-homepage";
-import { HiddenChip } from "@/components/private-data";
 import { VisibilityToggle } from "@/components/visibility-toggle";
 import { PrivateRepoLogs } from "@/components/private-repo-logs";
 import type { DevlogEntry, Project, ShortsMeta } from "@/lib/content";
-import { ViewTabs } from "@/components/view-tabs";
-import { ShortsGrid } from "@/components/shorts-grid";
+import { EmptyUnlessHidden, HiddenAwareCount, HiddenAwareDate, HiddenAwareShortsGrid, HiddenAwareTabs } from "@/components/hidden-aware";
 
 export function ProjectView({
   project,
@@ -52,8 +50,8 @@ export function ProjectView({
       ["l", <T key="k4" ko="마지막 활동" en="last active" />, <LiveLastActive key="v4" slug={project.slug} iso={project.lastActivity} />],
     ],
     [
-      ["d", <T key="k5" ko="데브로그" en="devlogs" />, <T key="v5" ko={`${dayLogs.length}편`} en={String(dayLogs.length)} />],
-      ["b", <T key="k6" ko="시작일" en="started" />, dayLogs.length ? fmtDate(dayLogs[dayLogs.length - 1].date) : "—"],
+      ["d", <T key="k5" ko="데브로그" en="devlogs" />, <HiddenAwareCount key="v5" repo={project.slug} on={!hidden} base={dayLogs.length} add="dayLogs" unit="posts" />],
+      ["b", <T key="k6" ko="시작일" en="started" />, <HiddenAwareDate key="v6" repo={project.slug} on={!hidden} dates={dayLogs.map((d) => d.date)} source="dayLogs" pick="first" />],
     ],
   ];
 
@@ -68,11 +66,6 @@ export function ProjectView({
         <div className="flex items-start justify-between gap-3">
           <h1 className="m-0 text-xl font-bold tracking-[-.01em] text-accent lg:text-[26px]">
             <T ko={project.name} en={project.nameEn ?? project.name} />
-            {hidden && (
-              <span className="ml-2 inline-block align-middle">
-                <HiddenChip />
-              </span>
-            )}
           </h1>
           <div className="flex flex-none items-center gap-3">
             <VisibilityToggle kind="project" id={project.slug} hidden={hidden} />
@@ -125,6 +118,7 @@ export function ProjectView({
     <section className="flex flex-col gap-3.5">
       {!hidden && <PrivateRepoLogs repo={project.slug} />}
       {logs.length === 0 ? (
+        <EmptyUnlessHidden repo={project.slug} on={!hidden} add="logs">
         <EmptyState
           title={
             project.status === "resting" ? (
@@ -144,6 +138,7 @@ export function ProjectView({
             />
           }
         />
+        </EmptyUnlessHidden>
       ) : (
         <div className="flex flex-col gap-7">
           {logs.map((d, i) => (
@@ -192,19 +187,24 @@ export function ProjectView({
       <div className="contents lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-12">
         <div className="contents lg:sticky lg:top-[90px] lg:block">{head}</div>
         {/* 데브로그·쇼츠 탭 — 채널 페이지(채널로그·게시물)와 같은 짜임 (components/view-tabs.tsx) */}
-        <ViewTabs
+        <HiddenAwareTabs
+          repo={project.slug}
+          on={!hidden}
           label={`${project.name} 보기`}
           tabs={[
-            { key: "devlog", ko: "데브로그", en: "Devlog", count: dayLogs.length, body: timeline },
+            { key: "devlog", ko: "데브로그", en: "Devlog", count: dayLogs.length, add: "dayLogs", body: timeline },
             {
               key: "shorts",
               ko: "쇼츠",
               en: "Shorts",
               count: shorts.length,
-              body:
-                shorts.length > 0 ? (
-                  <ShortsGrid shorts={shorts} />
-                ) : (
+              add: "shorts",
+              body: (
+                <HiddenAwareShortsGrid
+                  repo={project.slug}
+                  on={!hidden}
+                  shorts={shorts}
+                  empty={
                   <EmptyState
                     title={<T ko="아직 이 프로젝트의 쇼츠가 없습니다" en="No shorts for this project yet" />}
                     body={
@@ -214,7 +214,9 @@ export function ProjectView({
                       />
                     }
                   />
-                ),
+                  }
+                />
+              ),
             },
           ]}
         />
