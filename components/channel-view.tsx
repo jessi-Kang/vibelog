@@ -7,7 +7,7 @@ import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
 import { T } from "@/components/lang";
-import { Card } from "@/components/ui";
+import { Card, EmptyState, FactGroups, LinkRows } from "@/components/ui";
 import { ViewTabs } from "@/components/view-tabs";
 import { DevlogTimelineEntry } from "@/components/vibelog";
 import { fmtDate } from "@/lib/content";
@@ -42,21 +42,27 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
   const insights = store ? buildInsightsView(store, posts) : undefined;
   const platform = PLATFORM_NAME[channel.platform] ?? { ko: channel.platform, en: channel.platform };
 
-  const facts: [string, React.ReactNode, React.ReactNode][] = [
-    ["p", <T key="k1" ko="플랫폼" en="platform" />, <T key="v1" ko={platform.ko} en={platform.en} />],
+  // 뜻이 같은 것끼리 묶는다 — 어디서 하나 / 얼마나 쌓였나 / 언제
+  const factGroups: [string, React.ReactNode, React.ReactNode][][] = [
+    [["p", <T key="k1" ko="플랫폼" en="platform" />, <T key="v1" ko={platform.ko} en={platform.en} />]],
     [
-      "n",
-      <T key="k2" ko="게시물" en="posts" />,
-      <T
-        key="v2"
-        ko={`${posts.length}개${reels || photos ? ` (릴스 ${reels} · 사진 ${photos})` : ""}`}
-        en={`${posts.length}${reels || photos ? ` (${reels} reel${reels === 1 ? "" : "s"} · ${photos} photo post${photos === 1 ? "" : "s"})` : ""}`}
-      />,
+      [
+        "n",
+        <T key="k2" ko="게시물" en="posts" />,
+        <T
+          key="v2"
+          ko={`${posts.length}개${reels || photos ? ` (릴스 ${reels} · 사진 ${photos})` : ""}`}
+          en={`${posts.length}${reels || photos ? ` (${reels} reel${reels === 1 ? "" : "s"} · ${photos} photo post${photos === 1 ? "" : "s"})` : ""}`}
+        />,
+      ],
+      ["l", <T key="k3" ko="채널로그" en="channel logs" />, <T key="v3" ko={`${logs.length}편`} en={String(logs.length)} />],
     ],
-    ["l", <T key="k3" ko="채널로그" en="channel logs" />, <T key="v3" ko={`${logs.length}편`} en={String(logs.length)} />],
-    ["f", <T key="k4" ko="첫 게시물" en="first post" />, first ? kstDay(first) : "—"],
-    ["e", <T key="k5" ko="마지막 게시물" en="latest post" />, last ? kstDay(last) : "—"],
+    [
+      ["f", <T key="k4" ko="첫 게시물" en="first post" />, first ? fmtDate(kstDay(first)) : "—"],
+      ["e", <T key="k5" ko="마지막 게시물" en="latest post" />, last ? fmtDate(kstDay(last)) : "—"],
+    ],
   ];
+
 
   const head = (
     <Card className="p-5 lg:p-6">
@@ -85,38 +91,45 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
             )}
           </p>
           {profile && (
-            <a
-              href={profile}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hit self-start font-mono text-sm transition-opacity duration-150 hover:opacity-85"
-              style={{ color }}
-            >
-              <T ko={`${platform.ko} ↗`} en={`${platform.en} ↗`} />
-            </a>
+            <LinkRows links={[{ href: profile, label: <T ko={platform.ko} en={platform.en} />, external: true, color }]} />
           )}
+
         </div>
-        <dl className="m-0 grid w-full grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-t border-line pt-4 font-mono text-xs md:border-t-0 md:pt-0 lg:border-t lg:pt-4">
-          {facts.map(([key, k, v]) => (
-            <div key={key} className="contents">
-              <dt className="text-muted">{k}</dt>
-              <dd className="m-0 text-ink">{v}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="w-full border-t border-line pt-4 md:border-t-0 md:pt-0 lg:border-t-0 lg:pt-1">
+          <FactGroups groups={factGroups} />
+        </div>
       </section>
     </Card>
   );
 
   const grid = (
     <section data-grid className="flex flex-col gap-3.5">
-      <ChannelPostsGrid posts={posts.map(({ log, ...p }) => ({ ...p, logHref: href(log) }))} />
+      {posts.length > 0 ? (
+        <ChannelPostsGrid posts={posts.map(({ log, ...p }) => ({ ...p, logHref: href(log) }))} />
+      ) : (
+        // 비어 있는 탭에 아무것도 그리지 않던 때는 고장 난 화면처럼 보였다 (12/12)
+        <EmptyState
+          title={<T ko="아직 모은 게시물이 없습니다" en="No posts gathered yet" />}
+          body={<T ko="채널로그가 쓴 게시물이 여기 모입니다." en="Posts used by channel logs gather here." />}
+        />
+      )}
     </section>
   );
 
   const timeline = (
     <section className="flex flex-col gap-7">
       {!hidden && <PrivateRepoLogs repo={channel.slug} />}
+      {logs.length === 0 && (
+        <EmptyState
+          title={<T ko="아직 채널로그가 없습니다" en="No channel logs yet" />}
+          body={
+            <T
+              ko="게시물이 3개 모인 밤에 첫 글이 나옵니다."
+              en="The first log is written on the night three posts have piled up."
+            />
+          }
+        />
+      )}
       <div className="flex flex-col gap-7">
         {logs.map((d, i) => (
           <DevlogTimelineEntry

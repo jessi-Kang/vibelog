@@ -59,8 +59,8 @@ export function SectionHeader({
   href?: string;
 }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 px-1">
-      {/* 섹션 제목은 이름표 — 내용보다 약하게 (10/11, 시안 2안) */}
+    <div className="flex items-baseline justify-between gap-3">
+      {/* 섹션 제목은 이름표 — 카드 왼쪽 선과 같은 자리에서 시작한다 (12/12, 1px 안쪽에 떠 있었다) — 내용보다 약하게 (10/11, 시안 2안) */}
       <h2 className="text-base font-medium text-muted">{title}</h2>
       {aside &&
         (href ? (
@@ -102,7 +102,7 @@ export function EmptyState({
     >
       <TitleTag className="m-0 text-md font-bold leading-snug">{title}</TitleTag>
       {body && (
-        <p className="m-0 max-w-[48ch] text-base leading-relaxed text-muted">
+        <p className="m-0 text-base leading-relaxed text-muted">
           {body}
         </p>
       )}
@@ -174,7 +174,7 @@ export function MonoMeta({
   items,
   className = "",
 }: {
-  items: (string | { text: ReactNode; tone?: "warn" | "accent" | "soft" })[];
+  items: (string | { text: ReactNode; tone?: "warn" | "accent" | "soft"; className?: string })[];
   className?: string;
 }) {
   return (
@@ -192,11 +192,79 @@ export function MonoMeta({
                 ? "text-ink-soft"
                 : "";
         return (
-          <span key={i} className={tone}>
+          <span key={i} className={`${tone} ${"className" in t ? (t.className ?? "") : ""}`}>
             {t.text}
           </span>
         );
       })}
+    </div>
+  );
+}
+
+/**
+ * 소개 카드의 바깥 링크 — 한 줄에 하나씩, 이름은 왼쪽·화살표는 오른쪽 끝.
+ * 한 줄에 이어 두던 때는 셋째 링크만 아랫줄로 떨어져 버튼이 깨진 것처럼 보였다 (12/12).
+ * 한글 링크 이름이 고정폭 글꼴로 나와 글자 사이가 벌어졌던 것도 여기서 한글 글꼴로 맞춘다.
+ * 한글은 줄 상자 가운데보다 아래에 잉크가 앉아서 글자만 1px 올린다 (광학 가운데).
+ */
+export function LinkRows({
+  links,
+}: {
+  links: { href: string; label: ReactNode; external?: boolean; color?: string; tone?: "accent" | "muted" }[];
+}) {
+  return (
+    <ul className="m-0 flex list-none flex-col self-stretch border-y border-line p-0">
+      {links.map((l, i) => {
+        const cls = `group flex min-h-11 items-center justify-between gap-3 font-sans text-sm transition-colors duration-150 ${
+          l.tone === "muted" ? "text-muted hover:text-ink" : l.color ? "hover:opacity-85" : "text-accent hover:opacity-85"
+        }`;
+        const inner = (
+          <>
+            <span className="-translate-y-px truncate">{l.label}</span>
+            <span aria-hidden className="flex-none opacity-70">
+              {l.external ? "↗" : "→"}
+            </span>
+          </>
+        );
+        return (
+          <li key={i} className={i > 0 ? "border-t border-line" : ""}>
+            {l.external ? (
+              <a href={l.href} target="_blank" rel="noopener noreferrer" className={cls} style={l.color ? { color: l.color } : undefined}>
+                {inner}
+              </a>
+            ) : (
+              <Link href={l.href} className={cls} style={l.color ? { color: l.color } : undefined}>
+                {inner}
+              </Link>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/**
+ * 소개 카드의 정보 표 — 뜻이 같은 것끼리 묶고 묶음 사이를 띄운다
+ * (상태·스택 / 활동 / 기록). 일곱 줄을 한 덩어리로 늘어놓던 때는 무엇이 무엇과
+ * 같이 읽히는지 알 수 없었다. 이름은 한글 글꼴로 — 고정폭 글꼴에는 한글이 없다.
+ */
+export function FactGroups({ groups }: { groups: [string, ReactNode, ReactNode][][] }) {
+  return (
+    <div className="flex w-full flex-col gap-3.5">
+      {groups.map((g, gi) => (
+        <dl
+          key={gi}
+          className="m-0 grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 font-sans text-sm tabular-nums"
+        >
+          {g.map(([key, k, v]) => (
+            <div key={key} className="contents">
+              <dt className="text-xs text-muted">{k}</dt>
+              <dd className="m-0 text-ink">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      ))}
     </div>
   );
 }

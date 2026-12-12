@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function ChannelsPage() {
   return (
     <PageContainer>
-      <HomeChannels channels={getChannelCards()} />
+      <HomeChannels channels={getChannelCards()} emptyState />
     </PageContainer>
   );
 }

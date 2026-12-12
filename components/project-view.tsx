@@ -7,7 +7,7 @@ import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
 import { T } from "@/components/lang";
-import { Card, EmptyState, ShortMark, StatusBadge } from "@/components/ui";
+import { Card, EmptyState, FactGroups, LinkRows, ShortMark, StatusBadge } from "@/components/ui";
 import { DevlogTimelineEntry } from "@/components/vibelog";
 import { LiveLastActive, LiveRepoStat } from "@/components/live-stats";
 import { fmtDate, humanizeLastActive } from "@/lib/content";
@@ -40,15 +40,23 @@ export function ProjectView({
   const lastActive = humanizeLastActive(project.lastActivity);
   const lastActiveEn = humanizeLastActive(project.lastActivity, "en");
 
-  const facts: [string, React.ReactNode, React.ReactNode][] = [
-    ["s", <T key="k1" ko="상태" en="status" />, <StatusBadge key="s" status={project.status} />],
-    ["t", <T key="k2" ko="스택" en="stack" />, project.stack.join(" · ").toLowerCase() || "—"],
-    ["c", <T key="k7" ko="누적 커밋" en="total commits" />, <LiveRepoStat key="v7" slug={project.slug} kind="total" fallback={project.totalCommits} />],
-    ["w", <T key="k3" ko="이번 주 커밋" en="commits this week" />, <LiveRepoStat key="v3" slug={project.slug} kind="week" fallback={project.weekCommits ?? 0} />],
-    ["l", <T key="k4" ko="마지막 활동" en="last active" />, <LiveLastActive key="v4" slug={project.slug} iso={project.lastActivity} />],
-    ["d", <T key="k5" ko="데브로그" en="devlogs" />, <T key="v5" ko={`${dayLogs.length}편`} en={String(dayLogs.length)} />],
-    ["b", <T key="k6" ko="시작일" en="started" />, dayLogs.length ? dayLogs[dayLogs.length - 1].date : "—"],
+  // 뜻이 같은 것끼리 묶는다 — 무엇인가 / 얼마나 움직이나 / 얼마나 쌓였나
+  const factGroups: [string, React.ReactNode, React.ReactNode][][] = [
+    [
+      ["s", <T key="k1" ko="상태" en="status" />, <StatusBadge key="s" status={project.status} />],
+      ["t", <T key="k2" ko="스택" en="stack" />, project.stack.join(" · ").toLowerCase() || "—"],
+    ],
+    [
+      ["w", <T key="k3" ko="이번 주 커밋" en="this week" />, <LiveRepoStat key="v3" slug={project.slug} kind="week" fallback={project.weekCommits ?? 0} />],
+      ["c", <T key="k7" ko="누적 커밋" en="all commits" />, <LiveRepoStat key="v7" slug={project.slug} kind="total" fallback={project.totalCommits} />],
+      ["l", <T key="k4" ko="마지막 활동" en="last active" />, <LiveLastActive key="v4" slug={project.slug} iso={project.lastActivity} />],
+    ],
+    [
+      ["d", <T key="k5" ko="데브로그" en="devlogs" />, <T key="v5" ko={`${dayLogs.length}편`} en={String(dayLogs.length)} />],
+      ["b", <T key="k6" ko="시작일" en="started" />, dayLogs.length ? fmtDate(dayLogs[dayLogs.length - 1].date) : "—"],
+    ],
   ];
+
 
   const head = (
     // 프로젝트 정보 블록은 카드로 — 아래 데브로그 타임라인과 딱 구분되게
@@ -90,45 +98,17 @@ export function ProjectView({
             <T ko="설명이 아직 없습니다." en="No description yet." />
           )}
         </p>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-          {intro && (
-            <Link
-              href={postHref(intro)}
-              className="hit font-mono text-sm transition-opacity duration-150 hover:opacity-85"
-              style={{ color: project.color ?? projectColor(project.slug) }}
-            >
-              <T ko="소개 글 읽기 →" en="Read the intro →" />
-            </Link>
-          )}
-          {homepage && (
-            <a
-              href={homepage}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-sm text-accent transition-opacity duration-150 hover:opacity-85"
-            >
-              {homepage.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗
-            </a>
-          )}
-          {/* 레포 링크는 주소 대신 간결하게 — 배포 주소보다 한 톤 낮게 */}
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hit font-mono text-sm text-muted transition-colors duration-150 hover:text-ink"
-          >
-            github ↗
-          </a>
-        </div>
+        <LinkRows
+          links={[
+            ...(intro ? [{ href: postHref(intro), label: <T ko="소개 글 읽기" en="Read the intro" />, color: project.color ?? projectColor(project.slug) }] : []),
+            ...(homepage ? [{ href: homepage, label: homepage.replace(/^https?:\/\//, "").replace(/\/$/, ""), external: true }] : []),
+            { href: project.repoUrl, label: "GitHub", external: true, tone: "muted" as const },
+          ]}
+        />
       </div>
-      <dl className="m-0 grid w-full grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-t border-line pt-4 font-mono text-xs md:border-t-0 md:pt-0 lg:border-t lg:pt-4">
-        {facts.map(([key, k, v]) => (
-          <div key={key} className="contents">
-            <dt className="text-muted">{k}</dt>
-            <dd className="m-0 text-ink">{v}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="w-full border-t border-line pt-4 md:border-t-0 md:pt-0 lg:border-t-0 lg:pt-1">
+        <FactGroups groups={factGroups} />
+      </div>
       {project.stack.length === 0 && project.status === "idea" && (
         <EmptyState
           compact
