@@ -12,6 +12,7 @@
  */
 import { projectColor } from "@/lib/project-color";
 import { useLang } from "./lang";
+import { ChevronDown } from "./ui";
 
 export interface FilterProject {
   slug: string;
@@ -65,9 +66,7 @@ export function ProjectFilter({
             </option>
           ))}
         </select>
-        <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 font-mono text-xs text-muted">
-          ▾
-        </span>
+        <ChevronDown size={18} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
       </label>
     );
   }

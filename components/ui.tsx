@@ -285,3 +285,26 @@ export function FactGroups({ groups }: { groups: [string, ReactNode, ReactNode][
     </div>
   );
 }
+
+/**
+ * 펼침 표시 (Tabler chevron-down) — 누르면 목록이 열리는 칩·고르기 칸 오른쪽에 둔다. 글자 ▾를 쓰던 때는
+ * 폰에서 점처럼 작게 보여 화살표로 읽히지 않았다 (12/13). 색은 부모 글자색을 따른다
+ */
+export function ChevronDown({ size = 16, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      aria-hidden
+      className={`flex-none ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="m6 9l6 6l6-6" />
+    </svg>
+  );
+}
