@@ -48,13 +48,13 @@ export type ProjectLatest = { href: string; date: string; title: string; titleEn
  * 넓은 카드의 오른쪽 칸. 1280에서 설명 한 줄짜리 카드가 1,064px로 늘어나 오른쪽 절반이
  * 비어 있었다 (12/12). 카드 링크(스트레치) 위로 올려 글 링크를 따로 누를 수 있게 한다
  */
-function LatestPanel({ latest, anon }: { latest?: ProjectLatest; anon?: boolean }) {
+export function LatestPanel({ latest, anon, label }: { latest?: ProjectLatest; anon?: boolean; label?: { ko: string; en: string } }) {
   const { lang } = useLang();
   const en = lang === "en";
   return (
     <div className="hidden lg:flex lg:min-w-0 lg:flex-col lg:justify-center lg:gap-1.5 lg:border-l lg:border-line lg:pl-7">
       <span className="font-sans text-xs tabular-nums text-muted">
-        {en ? "Latest log" : "최근 로그"}
+        {label ? label[en ? "en" : "ko"] : en ? "Latest log" : "최근 로그"}
         {latest ? ` · ${latest.date}` : ""}
       </span>
       {latest ? (
