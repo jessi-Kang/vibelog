@@ -6,6 +6,7 @@
  * 하는 일은 밤 실행이 글을 쓸 때와 같다:
  *  1. 기록을 /api/channel과 같은 함수로 Blob에 저장한다 — 인스타 CDN 주소는 며칠 뒤 만료되므로
  *     그림·영상 사본을 지금 뜬다. 같은 게시물이 이미 있으면 그 기록을 쓴다 (permalink로 판별).
+ *     사본이 빠진 기록은 받은 주소로 한 번 더 뜬다 (첫 실행에서 사본이 모두 실패했다).
  *  2. 글 파일의 게시물 목록을 저장한 기록(사본 주소)으로 바꿔 content/channel/<slug>/<date>.md에 쓴다.
  *  3. 처리 위치(channel-state.json)를 이 기록 뒤로 옮겨, 밤 실행이 같은 게시물로 글을 또 쓰지 않게 한다.
  * 입력은 channel-sample.ts처럼 이벤트 파일에서 읽는다 (records, post). 손으로는 파일 두 개를 인자로 준다.
@@ -13,7 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseChannelRecord, recordKey, type StoredChannelRecord } from "../lib/channel-record";
-import { storeChannelRecord } from "../lib/channel-store";
+import { copyRecordMedia, storeChannelRecord } from "../lib/channel-store";
 import { captionLine, loadRecords, STATE_FILE, updateChannels, type ChannelState } from "./channel-log";
 
 function readInputs(): { records: unknown; post: string } {
@@ -40,16 +41,23 @@ async function main(): Promise<void> {
   for (const r of raw) {
     const rec = parseChannelRecord({ channel: slug, ...(r as object) }, now);
     const res = await storeChannelRecord(rec, now);
-    if (res.record) {
-      stored.push(res.record);
+    let got = res.record;
+    if (got) {
       console.log(`저장 ${res.key} · 그림 ${res.images}개${res.imageFailures ? ` (실패 ${res.imageFailures})` : ""}${res.video === undefined ? "" : res.video ? " · 영상" : " · 영상 실패"}`);
-      continue;
+    } else {
+      existing ??= await loadRecords();
+      got = existing.find((e) => e.channel === slug && e.key === recordKey(rec));
+      if (!got) throw new Error(`이미 있다는 기록을 찾지 못했습니다: ${res.key}`);
+      console.log(`이미 있음 ${res.key}`);
     }
-    existing ??= await loadRecords();
-    const found = existing.find((e) => e.channel === slug && e.key === recordKey(rec));
-    if (!found) throw new Error(`이미 있다는 기록을 찾지 못했습니다: ${res.key}`);
-    stored.push(found);
-    console.log(`이미 있음 ${res.key}`);
+    // 사본이 빠진 기록은 받은 주소로 한 번 더 뜬다 — 글 파일은 이 사본 주소를 쓴다.
+    // Blob의 기록 자체는 고치지 않는다: 이미 글이 된 기록이라 밤 실행이 다시 읽지 않는다
+    if ((rec.images.length && got.images.length < rec.images.length) || (rec.video && !got.video)) {
+      const again = await copyRecordMedia(rec, got.key);
+      got = { ...got, images: again.images.length >= got.images.length ? again.images : got.images, ...(again.video ? { video: again.video } : {}) };
+      console.log(`다시 뜸 ${got.key} · 그림 ${got.images.length}/${rec.images.length}${rec.video ? (got.video ? " · 영상" : " · 영상 실패") : ""}`);
+    }
+    stored.push(got);
   }
   stored.sort((a, b) => a.postedAt.localeCompare(b.postedAt));
 

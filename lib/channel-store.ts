@@ -54,20 +54,45 @@ export function publicHost(url: string): boolean {
   return true;
 }
 
-/** 보낸 쪽 주소의 파일을 Blob에 복사한다 — 허용한 형식·크기만. 실패하면 null (기록은 그대로 남긴다) */
+/**
+ * 보낸 쪽 주소의 파일을 Blob에 복사한다 — 허용한 형식·크기만. 실패하면 null (기록은 그대로 남긴다).
+ * 실패 이유는 주소 없이 호스트와 단계만 로그에 남긴다 — 이유 없이 null만 돌려주던 때는 첫 채널 로그의
+ * 그림 8개·영상 3개가 모두 실패했는데 왜인지 알 수 없었다 (12/12). 서명이 든 주소는 적지 않는다
+ */
 async function copyMedia(src: string, path: string, types: Record<string, string>, maxBytes: number, timeoutMs: number): Promise<string | null> {
-  if (!publicHost(src)) return null;
+  const host = (() => {
+    try {
+      return new URL(src).hostname;
+    } catch {
+      return "?";
+    }
+  })();
+  const fail = (why: string): null => {
+    console.warn(`[channel-store] 사본 실패 ${host} — ${why}`);
+    return null;
+  };
+  if (!publicHost(src)) return fail("내부 주소");
+  let res: Response;
   try {
-    const res = await fetch(src, { redirect: "follow", signal: AbortSignal.timeout(timeoutMs) });
-    if (!res.ok || !res.body) return null;
-    if (!publicHost(res.url || src)) return null;
-    const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
-    const ext = types[type];
-    if (!ext) return null;
-    const declared = Number(res.headers.get("content-length") ?? 0);
-    if (declared > maxBytes) return null;
-    const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.length > maxBytes) return null;
+    res = await fetch(src, { redirect: "follow", signal: AbortSignal.timeout(timeoutMs) });
+  } catch (err) {
+    return fail(`받기 ${(err as Error).name}: ${(err as Error).message.slice(0, 120)}`);
+  }
+  if (!res.ok || !res.body) return fail(`받기 ${res.status}`);
+  if (!publicHost(res.url || src)) return fail("내부 주소로 넘어감");
+  const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+  const ext = types[type];
+  if (!ext) return fail(`형식 ${type || "-"}`);
+  const declared = Number(res.headers.get("content-length") ?? 0);
+  if (declared > maxBytes) return fail(`크기 ${declared}`);
+  let buf: Buffer;
+  try {
+    buf = Buffer.from(await res.arrayBuffer());
+  } catch (err) {
+    return fail(`읽기 ${(err as Error).name}: ${(err as Error).message.slice(0, 120)}`);
+  }
+  if (buf.length > maxBytes) return fail(`크기 ${buf.length}`);
+  try {
     const blob = await put(`${path}.${ext}`, buf, {
       access: "public",
       addRandomSuffix: false,
@@ -75,9 +100,18 @@ async function copyMedia(src: string, path: string, types: Record<string, string
       contentType: type,
     });
     return blob.url;
-  } catch {
-    return null;
+  } catch (err) {
+    return fail(`저장 ${(err as Error).name}: ${(err as Error).message.slice(0, 160)}`);
   }
+}
+
+/** 기록의 그림·영상 사본을 뜬다 — 받을 때 한 번, 그리고 사본이 실패한 기록을 다시 뜰 때 (channel-import.ts) */
+export async function copyRecordMedia(r: ChannelRecord, key: string): Promise<{ images: string[]; video: string | null }> {
+  const [copied, video] = await Promise.all([
+    Promise.all(r.images.map((src, i) => copyMedia(src, `channels/${r.channel}/media/${key}-${i + 1}`, IMAGE_TYPES, MAX_IMAGE_BYTES, 15_000))),
+    r.video ? copyMedia(r.video, `channels/${r.channel}/media/${key}-video`, VIDEO_TYPES, MAX_VIDEO_BYTES, 60_000) : Promise.resolve(null),
+  ]);
+  return { images: copied.filter((u): u is string => Boolean(u)), video };
 }
 
 /** 같은 게시물이 이미 저장돼 있나 — Zapier가 실패한 단계를 다시 돌리면 같은 기록이 다시 온다 */
@@ -90,11 +124,7 @@ export async function storeChannelRecord(r: ChannelRecord, now = new Date()): Pr
   const key = recordKey(r);
   if (await alreadyStored(r.channel, key)) return { key, duplicate: true, images: 0, imageFailures: 0 };
 
-  const [copied, video] = await Promise.all([
-    Promise.all(r.images.map((src, i) => copyMedia(src, `channels/${r.channel}/media/${key}-${i + 1}`, IMAGE_TYPES, MAX_IMAGE_BYTES, 15_000))),
-    r.video ? copyMedia(r.video, `channels/${r.channel}/media/${key}-video`, VIDEO_TYPES, MAX_VIDEO_BYTES, 60_000) : Promise.resolve(null),
-  ]);
-  const images = copied.filter((u): u is string => Boolean(u));
+  const { images, video } = await copyRecordMedia(r, key);
   const rest: ChannelRecord = { ...r };
   delete rest.video;
   const stored: StoredChannelRecord = {
