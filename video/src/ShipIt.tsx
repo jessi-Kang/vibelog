@@ -26,6 +26,7 @@ import { DiagramScene } from "./Diagram";
 import { MotifScene } from "./Motif";
 import { IconScene } from "./IconScene";
 import { Enter, enterEffects } from "./Enter";
+import { TapPhone } from "./TapPhone";
 import {
   ArtCard,
   Background,
@@ -71,6 +72,8 @@ export type ShipItProps = {
         focusY?: number;
         /** 그림 한 장짜리 화면의 가로세로비 — 폰이 아니라 카드로 보여 준다 */
         aspect?: number;
+        /** 이 정류장에서 링크를 눌렀다 — 누른 자리·시각 (scripts/record.ts) */
+        tap?: { x: number; y: number; at: number; after: number; to: string };
       }[]
     | null;
 };
@@ -108,6 +111,10 @@ interface Seg {
   /** duo 샷의 보조 폰이 틀 다른 화면의 시작 시각 — 주 화면과 같은
    *  화면이 좌우에 반복되지 않게. 녹화가 한 화면뿐이면 없음 */
   duoAltOffset?: number;
+  /** 이 블록의 문장이 누를 링크 글자 (대본 tap) — 정류장 매칭용 */
+  tap?: string;
+  /** 녹화에서 실제로 누른 자리·시각 — 있으면 TapPhone이 누르기 장면으로 그린다 */
+  tapped?: { x: number; y: number; at: number; after: number };
   /** diagram 장면이 그릴 그림 — 대본이 고른 종류와 라벨 */
   diagram?: DiagramSpec;
   /** plain 장면이 그릴 라벨 없는 아이콘 — 대본이 고른 이름 */
@@ -119,6 +126,20 @@ interface Seg {
 }
 
 /** 이 문장이 가리킨 글자 (en은 findEn 우선) */
+/** 문장이 누를 링크 글자 — 화면을 고른 문장만 (녹화기와 같은 조건) */
+function tapOf(
+  line: { screen?: string; tap?: string; tapEn?: string } | undefined,
+  lang: "ko" | "en",
+): string | undefined {
+  if (!line?.screen) return undefined;
+  return (lang === "en" ? line.tapEn || line.tap : line.tap) || undefined;
+}
+
+/** 누르기 정류장의 구간 열쇠 — 같은 화면의 누르지 않는 정류장과 갈린다 */
+export function tapKey(path: string, find?: string): string {
+  return `${path}\u0000${find ?? ""}\u0000tap`;
+}
+
 function findOf(
   line: { find?: string; findEn?: string } | undefined,
   lang: "ko" | "en",
@@ -202,6 +223,7 @@ export function buildSegments(
       end: number;
       focusY?: number;
       aspect?: number;
+      tap?: { x: number; y: number; at: number; after: number; to: string };
     }
   >,
   /** 커밋 장면 그림 (public/ 밑 파일명) — git 아이콘 하나만 뜨던 장면을 대신한다 */
@@ -213,6 +235,7 @@ export function buildSegments(
     screen?: string;
     find?: string;
     shot?: "whole" | "focus" | "compare";
+    tap?: string;
     diagram?: DiagramSpec;
     motif?: MotifName;
     icon?: ProjectIcon;
@@ -299,6 +322,7 @@ export function buildSegments(
         from: 0,
         screen: line?.screen,
         find: findOf(line, lang),
+        tap: tapOf(line, lang),
       });
     } else if (
       raw[raw.length - 1].kind !== kind ||
@@ -311,7 +335,10 @@ export function buildSegments(
         !!(line?.screen || findOf(line, lang)) &&
         !!(raw[raw.length - 1].screen || raw[raw.length - 1].find) &&
         (line?.screen !== raw[raw.length - 1].screen ||
-          findOf(line, lang) !== raw[raw.length - 1].find))
+          findOf(line, lang) !== raw[raw.length - 1].find)) ||
+      // 링크를 누르는 문장은 제 블록에서 시작한다 — 앞 블록에 합치면 누르는 순간이 앞 문장에 걸린다.
+      // 뒤 문장이 화면을 따로 고르지 않았으면 그대로 이어져 열린 화면을 더 보여 준다
+      (kind === "phone" && !!tapOf(line, lang))
     ) {
       raw.push({
         kind,
@@ -319,6 +346,7 @@ export function buildSegments(
         screen: line?.screen,
         find: findOf(line, lang),
         shot: line?.shot,
+        tap: tapOf(line, lang),
       });
     } else if (
       !raw[raw.length - 1].screen &&
@@ -329,6 +357,7 @@ export function buildSegments(
       raw[raw.length - 1].screen = line?.screen;
       raw[raw.length - 1].find = findOf(line, lang);
       raw[raw.length - 1].shot = line?.shot;
+      raw[raw.length - 1].tap = tapOf(line, lang);
     }
   }
   if (raw.length === 0) raw.push({ kind: "end", from: 0 });
@@ -347,11 +376,18 @@ export function buildSegments(
       // 내레이션 내용과 화면이 맞는다. 아니면 기존 시간순 자르기.
       // 정류장 키(화면 + 가리킨 글자)로 먼저 찾고, 없으면 화면만으로
       let key = seg.screen
-        ? seg.find
-          ? `${seg.screen}\u0000${seg.find}`
-          : seg.screen
+        ? seg.tap
+          ? tapKey(seg.screen, seg.find)
+          : seg.find
+            ? `${seg.screen}\u0000${seg.find}`
+            : seg.screen
         : undefined;
       let m = key ? segMap?.get(key) : undefined;
+      // 누르기 정류장을 녹화가 못 남겼으면(링크를 못 찾았다) 같은 화면의 보통 정류장으로 — 누르지 않고 머문다
+      if (!m && seg.tap && seg.screen) {
+        key = seg.find ? `${seg.screen}\u0000${seg.find}` : seg.screen;
+        m = segMap?.get(key);
+      }
       // 경로 없이 find만 고른 문장 — 녹화기가 사이트를 돌며 찾아 놓은
       // 정류장이 있다. 가리킨 말이 같은 정류장을 키에서 찾아 쓴다
       if (!m && !seg.screen && seg.find && segMap?.size) {
@@ -392,6 +428,11 @@ export function buildSegments(
         // 그 정류장에서 가리킨 요소의 세로 위치 — 크롭이 이걸 기준으로 잡는다
         seg.focusY = m.focusY;
         seg.aspect = m.aspect;
+        // 누르기 정류장은 구간 처음부터 튼다 — 누르기 전 화면이 구간 앞에만 있다
+        if (m.tap && seg.tap) {
+          seg.tapped = { x: m.tap.x, y: m.tap.y, at: m.tap.at, after: m.tap.after };
+          seg.sourceOffset = m.start;
+        }
       }
       // duo 샷의 보조 폰: 주 화면과 '다른' 화면의 구간 시작을 미리 골라 둔다
       // (내레이션 순서상 첫 번째 다른 화면 — 내용 관련 화면이 홈보다 먼저 잡힘)
@@ -442,8 +483,8 @@ export const ShipIt: React.FC<ShipItProps> = ({
   const total = totalSeconds(timing.duration, coldOpen);
   const segMap = new Map(
     (segments ?? []).map((s) => [
-      s.find ? `${s.path}\u0000${s.find}` : s.path,
-      { start: s.start, end: s.end, focusY: s.focusY, aspect: s.aspect },
+      s.tap ? tapKey(s.path, s.find) : s.find ? `${s.path}\u0000${s.find}` : s.path,
+      { start: s.start, end: s.end, focusY: s.focusY, aspect: s.aspect, tap: s.tap },
     ]),
   );
   const segs = buildSegments(
@@ -603,7 +644,24 @@ export const ShipIt: React.FC<ShipItProps> = ({
                 <ArtCard file={seg.art} th={th} />
               </AbsoluteFill>
             )}
-            {seg.kind === "phone" && (
+            {seg.kind === "phone" && seg.tapped && videoFile && (
+              <TapPhone
+                videoFile={videoFile}
+                tap={{
+                  x: seg.tapped.x,
+                  y: seg.tapped.y,
+                  at: seg.tapped.at,
+                  beforeSec: videoStartSec + seg.sourceOffset,
+                  afterSec: videoStartSec + seg.sourceOffset + seg.tapped.after,
+                }}
+                fromSec={seg.from}
+                toSec={seg.to}
+                fromFrame={Math.floor(seg.from * fps)}
+                durationInFrames={Math.ceil((seg.to - seg.from + SCENE_FADE) * fps)}
+                th={th}
+              />
+            )}
+            {seg.kind === "phone" && !(seg.tapped && videoFile) && (
               <PhoneFrame
                 videoFile={videoFile}
                 sourceOffsetSec={videoStartSec + seg.sourceOffset}
