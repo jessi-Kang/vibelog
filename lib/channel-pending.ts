@@ -75,6 +75,9 @@ export async function pendingChannelPosts(slug: string, hidden: "skip" | "only" 
     if (isHiddenChannelPost(slug, shortcode(r.permalink)) !== (hidden === "only")) continue;
     const p = pendingPost(r);
     if (Number.isNaN(Date.parse(p.postedAt)) || seen.has(postId(p))) continue;
+    // 다시 뜬 기록과 옛 기록이 잠깐 같이 있으면 사본이 있는 쪽을 쓴다 (channel-media-repair.ts)
+    const prev = out.get(postId(p));
+    if (prev?.image && !p.image) continue;
     out.set(postId(p), p);
   }
   return [...out.values()].sort((a, b) => b.postedAt.localeCompare(a.postedAt));

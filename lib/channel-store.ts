@@ -59,6 +59,9 @@ export function publicHost(url: string): boolean {
  * 실패 이유는 주소 없이 호스트와 단계만 로그에 남긴다 — 이유 없이 null만 돌려주던 때는 첫 채널로그의
  * 그림 8개·영상 3개가 모두 실패했는데 왜인지 알 수 없었다 (12/12). 서명이 든 주소는 적지 않는다
  */
+/** 사본 받기가 403·404·5xx면 이만큼 기다렸다 한 번 더 */
+const RETRY_MS = 8_000;
+
 export async function copyMedia(src: string, path: string, types: Record<string, string>, maxBytes: number, timeoutMs: number): Promise<string | null> {
   const host = (() => {
     try {
@@ -75,6 +78,12 @@ export async function copyMedia(src: string, path: string, types: Record<string,
   let res: Response;
   try {
     res = await fetch(src, { redirect: "follow", signal: AbortSignal.timeout(timeoutMs) });
+    // 올린 직후 인스타 CDN이 403을 돌려준 적이 있어 (12/13 릴스 표지·영상 둘 다) 잠깐 뒤 한 번 더 묻는다.
+    // 그래도 못 받으면 매시간 도는 channel-media-repair.ts가 인스타 API의 새 주소로 다시 뜬다
+    if (res.status === 403 || res.status === 404 || res.status >= 500) {
+      await new Promise((r) => setTimeout(r, RETRY_MS));
+      res = await fetch(src, { redirect: "follow", signal: AbortSignal.timeout(timeoutMs) });
+    }
   } catch (err) {
     return fail(`받기 ${(err as Error).name}: ${(err as Error).message.slice(0, 120)}`);
   }
