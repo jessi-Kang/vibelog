@@ -7,8 +7,9 @@
  * 두 칸은 서버에서 다 그려 두고 하나만 보인다 — 페이지는 미리 만든 그대로 두고, 고른 탭은
  * 주소의 ?tab=으로 남겨 새로고침·공유해도 같은 탭이 열린다. 첫 탭이 기본이라 ?tab=이 없다.
  */
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useLang } from "./lang";
+import { INITIAL_SOURCE, SourceMenu, SourceViewContext, type SourceState } from "./source-view";
 
 export interface ViewTab {
   key: string;
@@ -16,11 +17,27 @@ export interface ViewTab {
   en: string;
   count?: number;
   body: ReactNode;
+  /** 원료 목록(게시물·메모·쇼츠) — 이 탭을 골랐을 때 탭 줄 오른쪽에 정렬·거르기 버튼을 둔다 (components/source-view.tsx) */
+  source?: boolean;
+}
+
+/** 탭 하나의 정렬·거르기 값 — 탭 칸 안의 목록과 탭 줄의 버튼이 같이 본다 */
+function useSourceSlot() {
+  const [state, setState] = useState<SourceState>(INITIAL_SOURCE);
+  const set = useCallback((patch: Partial<SourceState>) => setState((s) => ({ ...s, ...patch })), []);
+  return useMemo(() => ({ state, set }), [state, set]);
+}
+
+function SourcePanel({ slot, children }: { slot: ReturnType<typeof useSourceSlot>; children: ReactNode }) {
+  return <SourceViewContext.Provider value={slot}>{children}</SourceViewContext.Provider>;
 }
 
 export function ViewTabs({ tabs, label }: { tabs: ViewTab[]; label: string }) {
   const { lang } = useLang();
   const [cur, setCur] = useState(tabs[0].key);
+  // 탭마다 정렬·거르기 값을 따로 둔다 — 탭 수는 페이지마다 정해져 있어(2–3개) 훅 순서가 바뀌지 않는다
+  const slots = [useSourceSlot(), useSourceSlot(), useSourceSlot(), useSourceSlot()];
+  const curIndex = tabs.findIndex((t) => t.key === cur);
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get("tab");
     if (t && tabs.some((x) => x.key === t)) setCur(t);
@@ -57,12 +74,14 @@ export function ViewTabs({ tabs, label }: { tabs: ViewTab[]; label: string }) {
             </button>
           );
         })}
+        {/* 원료 탭을 골랐을 때만 — 목록 위에 줄을 더하지 않고 탭 줄의 빈 오른쪽을 쓴다 */}
+        {tabs[curIndex]?.source && <SourceMenu {...slots[curIndex]} />}
       </div>
-      {tabs.map((t) => (
+      {tabs.map((t, i) => (
         <div key={t.key} role="tabpanel" id={`panel-${t.key}`} aria-labelledby={`tab-${t.key}`} hidden={t.key !== cur} className="flex flex-1 flex-col">
           {/* 탭 이름이 이 칸의 제목이다 — 글 목록의 h3 앞에 h2를 둬야 제목 단계가 건너뛰지 않는다 */}
           <h2 className="sr-only">{lang === "ko" ? t.ko : t.en}</h2>
-          {t.body}
+          {t.source ? <SourcePanel slot={slots[i]}>{t.body}</SourcePanel> : t.body}
         </div>
       ))}
     </div>

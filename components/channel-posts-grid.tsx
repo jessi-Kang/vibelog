@@ -49,6 +49,19 @@ export function StackMark() {
   );
 }
 
+/** 게시물 형식 — 정렬·거르기 메뉴의 갈래 (components/source-view.tsx) */
+export const POST_KINDS = [
+  { key: "reel", ko: "릴스", en: "Reels" },
+  { key: "photo", ko: "사진", en: "Photos" },
+  { key: "carousel", ko: "여러 장", en: "Carousels" },
+] as const;
+
+export function postKind(p: Pick<ChannelPostRef, "type" | "count" | "images" | "slides">): string {
+  if (p.type === "reel") return "reel";
+  const n = p.slides?.length ?? p.images?.length ?? p.count ?? 1;
+  return n > 1 ? "carousel" : "photo";
+}
+
 const kstDay = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 
 /** logHref가 없으면 아직 채널로그 글에 들어가지 않은 게시물이다 (components/live-channel-posts.tsx) */

@@ -199,6 +199,7 @@ export function ProjectView({
               en: "Shorts",
               count: shorts.length,
               add: "shorts",
+              source: shorts.length > 0,
               body: (
                 <HiddenAwareShortsGrid
                   repo={project.slug}

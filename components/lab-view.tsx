@@ -110,7 +110,7 @@ export function LabView({ topic, logs }: { topic: LabTopic; logs: DevlogEntry[] 
           label={`${topic.name} 보기`}
           tabs={[
             { key: "logs", ko: "랩로그", en: "Lab log", count: logs.length, body: timeline },
-            { key: "notes", ko: "메모", en: "Notes", count: notes.length, body: grid },
+            { key: "notes", ko: "메모", en: "Notes", count: notes.length, body: grid, source: notes.length > 0 },
           ]}
         />
       </div>
