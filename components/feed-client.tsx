@@ -141,11 +141,11 @@ export function FeedClient({
           body={
             proj && proj.status === "resting"
               ? en
-                ? `No commits since ${proj.lastActiveEn ?? proj.lastActive}. When it moves again, a post goes up that night.`
-                : `${proj.lastActive}부터 커밋이 없습니다. 다시 움직이면 그날 밤 글이 올라옵니다.`
+                ? `No commits since ${proj.lastActiveEn ?? proj.lastActive}.`
+                : `${proj.lastActive}부터 커밋이 없습니다.`
               : en
-                ? "The first post introduces the project — it goes up the night code lands in the repo. After that, a post comes on each night that gathers 5 commits with a written body."
-                : "첫 글은 프로젝트 소개 글로, 레포에 코드가 올라온 밤에 나옵니다. 그다음부터는 본문을 쓴 커밋이 5개 모인 밤마다 글이 올라옵니다."
+                ? "The first post goes up the night code lands in the repo."
+                : "레포에 코드가 올라온 밤에 첫 글이 나옵니다."
           }
           action={
             <button

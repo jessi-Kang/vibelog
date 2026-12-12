@@ -102,7 +102,7 @@ export function PostVideoFigure({ video, en }: { video: Video; en: boolean }) {
   return (
     <figure className="my-7 -mx-5 flex flex-col items-center gap-3 bg-panel px-5 pb-4 pt-6 max-[359px]:-mx-4 max-[359px]:px-4 md:mx-0 md:rounded-lg md:px-6">
       <MarkedMedia video={video} label={caption} />
-      {caption && (
+      {(caption || video.credit) && (
         <figcaption
           // 사진·영상은 칸 폭을 다 쓰므로 설명도 그 폭을 따른다 — 삽화 폭(390)에 묶어 두면 1280에서
           // 짧은 설명이 두 줄로 꺾여 낱말 하나만 다음 줄로 떨어졌다 (12/12)
@@ -110,6 +110,20 @@ export function PostVideoFigure({ video, en }: { video: Video; en: boolean }) {
           style={{ wordBreak: "keep-all" }}
         >
           {caption}
+          {video.credit && (
+            // 웹에서 찾아 넣은 그림은 어디서 왔는지 같이 둔다 — 덩어리째 줄을 넘기게 묶는다
+            <span className="whitespace-nowrap">
+              {caption ? " · " : ""}
+              {en ? "Source " : "출처 "}
+              {video.credit.url ? (
+                <a href={video.credit.url} target="_blank" rel="noopener noreferrer nofollow" className="hit underline decoration-line-strong underline-offset-2 transition-colors duration-150 hover:text-ink-soft">
+                  {video.credit.name}
+                </a>
+              ) : (
+                video.credit.name
+              )}
+            </span>
+          )}
         </figcaption>
       )}
     </figure>

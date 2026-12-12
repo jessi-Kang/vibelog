@@ -33,7 +33,8 @@ export function ViewTabs({ tabs, label }: { tabs: ViewTab[]; label: string }) {
     window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
   };
   return (
-    <div className="flex flex-col gap-6">
+    // 남은 화면 높이까지 늘어나 빈 화면(EmptyState fill)이 푸터 위 여백까지 찬다
+    <div className="flex flex-1 flex-col gap-6 lg:self-stretch">
       <div role="tablist" aria-label={label} className="flex gap-1 border-b border-line">
         {tabs.map((t) => {
           const on = t.key === cur;
@@ -56,7 +57,7 @@ export function ViewTabs({ tabs, label }: { tabs: ViewTab[]; label: string }) {
         })}
       </div>
       {tabs.map((t) => (
-        <div key={t.key} role="tabpanel" id={`panel-${t.key}`} aria-labelledby={`tab-${t.key}`} hidden={t.key !== cur}>
+        <div key={t.key} role="tabpanel" id={`panel-${t.key}`} aria-labelledby={`tab-${t.key}`} hidden={t.key !== cur} className="flex flex-1 flex-col">
           {/* 탭 이름이 이 칸의 제목이다 — 글 목록의 h3 앞에 h2를 둬야 제목 단계가 건너뛰지 않는다 */}
           <h2 className="sr-only">{lang === "ko" ? t.ko : t.en}</h2>
           {t.body}

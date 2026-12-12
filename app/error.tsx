@@ -8,7 +8,7 @@ export default function Error({ reset }: { error: Error; reset: () => void }) {
     <PageContainer reading>
       <EmptyState
         title="화면을 그리다 문제가 생겼습니다"
-        body="일시적인 오류일 수 있습니다. 다시 시도해도 반복되면 다음 실행에서 콘텐츠가 다시 만들어질 때 해결되는 경우가 많습니다."
+        body="잠깐 난 오류일 수 있습니다. 다시 시도해 주세요."
         action={
           <button
             type="button"
