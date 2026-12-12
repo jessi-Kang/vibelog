@@ -27,11 +27,11 @@ const GLOSSARY: Record<string, Record<Lang, Entry>> = {
   commit: {
     ko: {
       term: "커밋",
-      note: '작업을 한 덩어리씩 저장하는 지점입니다. "여기까지 했다"를 남기는 표시라고 보시면 됩니다 — 하루에 백 번 넘게 남기는 날도 있습니다. 홈에 있는 "오늘 커밋 21"은 오늘 스물한 번 저장했다는 뜻이고, 그 아래 격자는 그걸 시간대별로 늘어놓은 것입니다.',
+      note: '작업을 한 덩어리 끝낼 때마다 남기는 저장 기록입니다. 많은 날은 하루에 백 번 넘게 남깁니다. 홈의 "오늘 커밋 21"은 오늘 21번 저장했다는 뜻이고, 그 아래 격자는 저장한 시각을 시간대별 칸에 나눠 보여 줍니다.',
     },
     en: {
       term: "commits",
-      note: 'A commit is a save point for a chunk of work — a marker that says "I got this far." Some days there are more than a hundred. So "21 commits today" on the home page means twenty-one save points today, and the grid below it lays them out by hour.',
+      note: 'A commit is a save point left after each finished chunk of work. Some days there are more than a hundred. "21 commits today" on the home page means twenty-one save points today, and the grid below sorts them by hour.',
     },
   },
   pipeline: {
@@ -47,11 +47,11 @@ const GLOSSARY: Record<string, Record<Lang, Entry>> = {
   devlog: {
     ko: {
       term: "데브로그",
-      note: "만드는 과정을 적은 글입니다. 개발(dev)과 기록(log)을 붙인 말이고, 이 사이트에 매일 밤 프로젝트마다 한 편씩 올라오는 게 이겁니다.",
+      note: "만드는 과정을 적은 글입니다. 개발(dev)과 기록(log)을 붙인 말이고, 이 사이트에는 매일 밤 프로젝트마다 한 편씩 올라옵니다.",
     },
     en: {
       term: "devlog",
-      note: "A build log — dev + log. A post about the making of something. That's what shows up here every night, one per project.",
+      note: "A build log (dev + log): a post about how something is being made. One goes up here every night for each project.",
     },
   },
   lablog: {
@@ -87,21 +87,21 @@ const GLOSSARY: Record<string, Record<Lang, Entry>> = {
   repo: {
     ko: {
       term: "레포",
-      note: "프로젝트 하나가 통째로 들어 있는 폴더입니다(repository). 만든 것도, 거기 쌓인 저장 기록도 전부 여기 있습니다.",
+      note: "프로젝트 하나가 통째로 들어 있는 저장소(repository)입니다. 만든 파일과 그동안 남긴 커밋이 모두 여기 있습니다.",
     },
     en: {
       term: "repo",
-      note: "Short for repository — the folder that holds one whole project: the work itself and every save point in it.",
+      note: "Short for repository: the folder that holds one whole project, with its files and every commit made to it.",
     },
   },
   topic: {
     ko: {
       term: "topic",
-      note: "폴더에 붙이는 이름표입니다. 이 사이트는 'vibelog'라는 이름표가 붙은 폴더만 찾아 읽습니다 — 그래서 새 프로젝트를 등록하는 일이 이름표 하나 붙이는 것으로 끝납니다.",
+      note: "레포에 붙이는 이름표입니다. 이 사이트는 vibelog 이름표가 붙은 레포만 찾아 읽어서, 새 프로젝트를 등록할 때는 이름표 하나만 붙이면 됩니다.",
     },
     en: {
       term: "topic",
-      note: "A label you stick on a folder. This site only reads folders labelled 'vibelog' — which is why registering a new project is just adding one label.",
+      note: "A label on a repo. This site only reads repos labelled vibelog, so registering a new project means adding that one label.",
     },
   },
 };
