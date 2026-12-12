@@ -38,6 +38,12 @@
   --color-rest: #b8a6e8;
   --color-danger: #ff6b6b;
   --color-danger-soft: rgba(255, 107, 107, 0.15);
+  /* 성과 그래프의 게시물 식별색 4개 — 최근 게시물 4개에만 준다. 어두운 판(panel)에서 색맹 검사를 통과한 짝이다
+     (dataviz 검사기, 12/12 성과 시안). 다섯째 색을 만들지 않는다 — 그보다 오래된 게시물은 회색으로 그린다 */
+  --color-post-1: #6b8cff;
+  --color-post-2: #d9619c;
+  --color-post-3: #cc8a26;
+  --color-post-4: #2fb393;
 
   /* type — web scale */
   --font-sans: "Noto Sans KR", "Noto Sans CJK KR", ui-sans-serif, system-ui,
