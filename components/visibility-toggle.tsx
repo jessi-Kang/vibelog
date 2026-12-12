@@ -1,6 +1,7 @@
 "use client";
 /**
- * 관리자에게만 보이는 숨김·공개 줄 — 글·프로젝트·채널 페이지 위에 놓인다 (lib/visibility.ts).
+ * 관리자에게만 보이는 숨김·공개 눈 아이콘 — 프로젝트·채널 이름 옆, 글 제목 줄 끝 (lib/visibility.ts, 시안 B안 12/12).
+ * 공개면 눈, 숨김이면 감은 눈(주황). 누르면 반대로 바꾼다.
  * 방문자에게는 아무것도 그리지 않는다. 관리자인지는 머리글 종이 이미 묻는 /api/notifications로 안다.
  *
  * 누르면 바로 바뀌지 않는다 — 방문자 페이지는 미리 만들어 두므로, 고친 설정이 커밋되고 배포가 끝나야
@@ -76,45 +77,54 @@ export function VisibilityToggle({ kind, id, hidden, className = "" }: { kind: V
     }
   };
 
-  // 상태는 짧게 — 사이드 카드(340px)·320 화면에서도 버튼과 한 줄에 들게. 무엇의 상태인지는 aria-label이 말한다
   const what = LABEL[kind][en ? "en" : "ko"];
-  const now = en ? (hidden ? "Hidden from visitors" : "Visible to visitors") : hidden ? "방문자에게 숨김" : "방문자에게 보임";
-  const waiting = en
-    ? `Changing to ${pending ? "hidden" : "public"}. It shows up once the deploy finishes, in a few minutes.`
-    : `${pending ? "숨김으로" : "공개로"} 바꾸는 중입니다. 배포가 끝나면 몇 분 뒤 반영됩니다.`;
+  // 바꾸는 중이면 바꿀 상태의 아이콘을 옅게 — 배포가 끝나야 반영된다
+  const shownHidden = pending ?? hidden;
+  const label =
+    pending !== null
+      ? en
+        ? `${what}: changing to ${pending ? "hidden" : "public"}, shows up in a few minutes`
+        : `${what} ${pending ? "숨기는" : "공개하는"} 중 · 몇 분 뒤 반영`
+      : en
+        ? `${what} is ${hidden ? "hidden" : "public"}. ${hidden ? "Make public" : "Hide"}`
+        : `${what}${kind === "project" ? "는" : "은"} ${hidden ? "숨김 상태입니다. 공개하기" : "공개 상태입니다. 숨기기"}`;
 
   return (
-    <div
-      role="group"
-      aria-label={en ? `${what}: visibility` : `${what} 공개 설정`}
-      className={`flex flex-col gap-2 rounded-lg border border-line py-2 pl-3 pr-2 ${className}`}
-    >
-      <div className="flex min-h-[30px] items-center gap-3">
-        <span className="flex min-w-0 flex-1 items-center gap-2 font-sans text-sm text-muted">
-          <span className="inline-flex flex-none items-center rounded-xs border border-line-strong px-1.5 py-px text-2xs font-medium leading-normal">
-            {en ? "admin" : "관리자"}
-          </span>
-          <span className="min-w-0">{now}</span>
-        </span>
-        {pending === null && (
-          <button
-            type="button"
-            onClick={toggle}
-            disabled={busy}
-            className="hit relative inline-flex min-h-[30px] flex-none cursor-pointer items-center rounded-lg border border-line-strong px-3 font-sans text-sm font-bold text-ink transition-colors duration-150 hover:bg-panel2 disabled:cursor-default disabled:opacity-50"
-          >
-            {target ? (en ? "Hide" : "숨기기") : en ? "Make public" : "공개하기"}
-          </button>
-        )}
-      </div>
-      <p aria-live="polite" className="m-0 font-sans text-sm leading-normal text-ink-soft empty:hidden">
-        {pending !== null ? waiting : ""}
-      </p>
-      {failed && (
-        <p role="alert" className="m-0 rounded-lg bg-warn-soft px-3 py-2 font-sans text-sm leading-normal text-ink-soft">
-          {en ? "Couldn't start the change. Try again in a moment." : "바꾸기를 시작하지 못했습니다. 잠시 뒤 다시 눌러 주세요."}
-        </p>
-      )}
-    </div>
+    <span className={`inline-flex flex-none ${className}`}>
+      <button
+        type="button"
+        onClick={toggle}
+        disabled={busy || pending !== null}
+        aria-label={label}
+        title={label}
+        className={`hit relative grid h-[30px] w-[30px] cursor-pointer place-items-center rounded-lg border transition-colors duration-150 disabled:cursor-default ${
+          shownHidden ? "border-warn/50 text-warn hover:bg-warn-soft" : "border-line-strong text-muted hover:bg-panel2 hover:text-ink"
+        } ${pending !== null || busy ? "opacity-50" : ""}`}
+      >
+        {shownHidden ? <EyeOff /> : <Eye />}
+      </button>
+      <span aria-live="polite" className="sr-only">
+        {pending !== null ? label : failed ? (en ? "Couldn't start the change. Try again." : "바꾸기를 시작하지 못했습니다. 다시 눌러 주세요.") : ""}
+      </span>
+    </span>
+  );
+}
+
+/** Tabler eye / eye-off (선) */
+function Eye() {
+  return (
+    <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
+    </svg>
+  );
+}
+function EyeOff() {
+  return (
+    <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" />
+      <path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87" />
+      <path d="M3 3l18 18" />
+    </svg>
   );
 }

@@ -65,7 +65,10 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
                 </span>
               )}
             </h1>
-            <ProjectIcon icon={CHANNEL_ICONS[channel.platform]} className="mt-0.5 lg:mt-1" style={{ color }} />
+            <div className="flex flex-none items-center gap-3">
+              <VisibilityToggle kind="channel" id={channel.slug} hidden={hidden} />
+              <ProjectIcon icon={CHANNEL_ICONS[channel.platform]} style={{ color }} />
+            </div>
           </div>
           {handle && <span className="-mt-2 font-mono text-xs text-muted">@{handle}</span>}
           <p className="m-0 text-md leading-[1.6] text-muted">
@@ -96,7 +99,6 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
           ))}
         </dl>
       </section>
-      <VisibilityToggle kind="channel" id={channel.slug} hidden={hidden} className="mt-4" />
     </Card>
   );
 
