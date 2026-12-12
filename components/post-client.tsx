@@ -54,7 +54,28 @@ export interface ChannelPost {
   postedAt: string;
   permalink?: string;
   image?: string;
+  type?: "reel" | "post";
+  video?: string;
+  count?: number;
   caption: string;
+}
+
+/**
+ * 채널 로그 오른쪽 칸(쇼츠 자리)에 세울 게시물 하나 — 영상이 있는 릴스가 있으면 가장 최근 릴스,
+ * 없으면 그림이 있는 가장 최근 게시물. 릴스는 쇼츠와 같은 9:16 영상이라 그 자리에 그대로 맞는다
+ */
+export function featuredChannelPost(posts: ChannelPost[]): ChannelPost | undefined {
+  const latest = [...posts].sort((a, b) => b.postedAt.localeCompare(a.postedAt));
+  return latest.find((p) => p.video) ?? latest.find((p) => p.image);
+}
+
+/** 재생 표시 — Tabler player-play (채움) */
+function PlayMark({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className="block">
+      <path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" fill="currentColor" />
+    </svg>
+  );
 }
 
 export interface PostData {
@@ -476,6 +497,76 @@ export function PostClient({
       }}
     />
   );
+  // 채널 로그는 쇼츠 대신 그 채널의 게시물 하나를 세운다 — 릴스면 눌러서 재생, 사진이면 크게 보기
+  const featured = post.channel ? featuredChannelPost(post.channel.posts) : undefined;
+  const featuredReel = featured?.video ? featured : undefined;
+  const channelAside = featured && (
+    <aside className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
+      <h2 className="m-0 px-1 text-md font-bold text-ink">
+        {featuredReel ? (en ? "Reel from this log" : "이 글의 릴스") : en ? "Post from this log" : "이 글의 게시물"}
+      </h2>
+      <button
+        type="button"
+        aria-label={
+          featuredReel
+            ? en
+              ? `Play reel: ${featured.caption}`
+              : `릴스 재생: ${featured.caption}`
+            : en
+              ? `View post image: ${featured.caption}`
+              : `게시물 그림 크게 보기: ${featured.caption}`
+        }
+        onClick={() =>
+          setMedia(
+            featuredReel
+              ? { kind: "video", sources: { ko: featuredReel.video }, lang: "ko", label: featured.caption }
+              : { kind: "image", src: featured.image!, label: featured.caption },
+          )
+        }
+        className={`group relative block w-full max-w-[340px] cursor-pointer overflow-hidden rounded-md border border-line bg-panel2 p-0 ${
+          featuredReel ? "aspect-[9/16]" : "aspect-square"
+        }`}
+      >
+        {featured.image && (
+          <Image
+            src={featured.image}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 340px, 90vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
+          />
+        )}
+        {featuredReel && (
+          <span className="absolute inset-0 flex items-center justify-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/55 pl-1 text-white">
+              <PlayMark size={24} />
+            </span>
+          </span>
+        )}
+        {!featuredReel && featured.count && (
+          <span className="absolute right-2.5 top-2.5 rounded-sm bg-black/60 px-2 py-1 font-sans text-xs text-white">
+            {en ? `${featured.count} photos` : `사진 ${featured.count}장`}
+          </span>
+        )}
+      </button>
+      <div className="flex w-full max-w-[340px] flex-col gap-1 px-1">
+        <span className="line-clamp-2 font-sans text-sm leading-normal text-ink-soft">{featured.caption}</span>
+        <span className="flex items-center justify-between gap-3">
+          <span className="font-mono text-2xs text-muted">{featured.postedAt.slice(2, 10)}</span>
+          {featured.permalink && (
+            <a
+              href={featured.permalink}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="hit relative font-sans text-xs text-accent transition-opacity duration-150 hover:opacity-85"
+            >
+              {en ? "Open on Instagram ↗" : "인스타그램에서 보기 ↗"}
+            </a>
+          )}
+        </span>
+      </div>
+    </aside>
+  );
   const aside = post.short && (
     <aside className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
       <h2 className="m-0 px-1 text-md font-bold text-ink">
@@ -557,7 +648,7 @@ export function PostClient({
             {post.channel.posts.map((p, i) => {
               const inner = (
                 <>
-                  <div className="aspect-square w-full overflow-hidden rounded-sm bg-panel2">
+                  <div className="relative aspect-square w-full overflow-hidden rounded-sm bg-panel2">
                     {p.image && (
                       <Image
                         src={p.image}
@@ -568,6 +659,16 @@ export function PostClient({
                         className="h-full w-full object-cover"
                       />
                     )}
+                    {/* 형식 표시 — 릴스는 재생 표시, 여러 장은 장수 */}
+                    {p.type === "reel" ? (
+                      <span className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-black/55 pl-px text-white">
+                        <PlayMark size={12} />
+                      </span>
+                    ) : p.count ? (
+                      <span className="absolute right-2 top-2 rounded-sm bg-black/60 px-1.5 py-0.5 font-sans text-2xs text-white">
+                        {en ? `${p.count} photos` : `사진 ${p.count}장`}
+                      </span>
+                    ) : null}
                   </div>
                   <span className="line-clamp-2 font-sans text-xs leading-normal text-ink-soft">{p.caption}</span>
                   <span className="font-mono text-2xs text-muted">{p.postedAt.slice(2, 10)}</span>
@@ -646,7 +747,7 @@ export function PostClient({
     <>
       <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-x-12 lg:gap-y-12">
         {article}
-        {aside}
+        {aside ?? channelAside}
         {footer}
       </div>
 
