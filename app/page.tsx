@@ -79,8 +79,8 @@ export default function Home() {
           }
           body={
             <T
-              ko={`지금 있는 글 ${devlogs.length}편은 파이프라인을 만드는 동안 발행됐습니다. 매일 23:00 KST 실행부터 여기에 기록이 쌓입니다.`}
-              en={`The ${devlogs.length} posts here were published while the pipeline was being built. Records accumulate from the nightly 23:00 KST run.`}
+              ko="매일 23:00 실행부터 여기에 쌓입니다."
+              en="They gather here from the nightly 23:00 run."
             />
           }
         />
@@ -90,11 +90,10 @@ export default function Home() {
           title={<T ko="아직 실행 기록이 없습니다" en="No run records yet" />}
           body={
             <T
-              ko="매일 23:00 KST에 자동으로 돌고, 지금 바로 돌릴 수도 있습니다."
-              en="Runs automatically at 23:00 KST daily — or trigger one right now."
+              ko="매일 23:00에 자동으로 돕니다."
+              en="Runs automatically at 23:00 every night."
             />
           }
-          hint="gh workflow run devlog.yml"
         />
       )}
     </section>
@@ -113,8 +112,8 @@ export default function Home() {
           title={<T ko="아직 글이 없습니다" en="No posts yet" />}
           body={
             <T
-              ko="topic이 달린 레포에 코드가 올라오면 그날 밤 그 프로젝트를 소개하는 첫 글이 올라옵니다. 그다음부터는 본문을 쓴 커밋이 5개 모인 밤마다 글이 올라옵니다."
-              en="Once code lands in a repo with the topic, a post introducing that project goes up that night. After that, posts go up on nights that gather 5 commits with a written body."
+              ko="레포에 코드가 올라온 밤에 첫 글이 올라옵니다."
+              en="The first post goes up the night code lands in a repo."
             />
           }
         />

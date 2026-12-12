@@ -76,10 +76,9 @@ export function ShortsClient({
           }
           body={
             en
-              ? "Shorts render the same night a devlog is written (ElevenLabs narration + Remotion). The first one comes on a day with a deploy commit."
-              : "쇼츠는 데브로그가 만들어진 같은 밤에 렌더됩니다(ElevenLabs 내레이션 + Remotion). 첫 편은 배포 커밋이 있는 날에 나옵니다."
+              ? "A short is made only on days when something visible changed."
+              : "쇼츠는 화면에서 달라진 것이 있는 날에만 만듭니다."
           }
-          hint="content/shorts/<repo>/<date>.json"
           action={
             proj ? (
               <button
