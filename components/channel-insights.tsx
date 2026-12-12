@@ -86,7 +86,7 @@ function Panel({ title, tag, note, children }: { title: ReactNode; tag?: ReactNo
         {tag && <span className="whitespace-nowrap rounded-full border border-line-strong px-2 text-2xs text-muted">{tag}</span>}
       </div>
       {children}
-      {note && <p className="m-0 text-sm leading-[1.7] text-muted">{note}</p>}
+      {note && <p className="m-0 text-xs leading-[1.7] text-muted">{note}</p>}
     </section>
   );
 }
@@ -492,7 +492,7 @@ function FollowerLine({ days, posts, en }: { days: InsightsView["days"]; posts: 
               <g>
                 <line x1={L} x2={W - R} y1={y(100)} y2={y(100)} stroke="var(--color-ink-soft)" strokeDasharray="4 4" />
                 <Txt x={W - R} y={y(100) - 6} textAnchor="end">
-                  {en ? "100 — follower breakdown unlocks" : "100명 — 팔로워 구성이 열림"}
+                  {en ? "100 · age & country data" : "100명 · 나이·나라 값 제공"}
                 </Txt>
               </g>
             )}
@@ -559,7 +559,7 @@ function PostCard({ p, tone, en }: { p: InsightPostView; tone: Record<string, "g
   return (
     <article className="grid items-start gap-3 rounded-lg border border-line bg-panel p-3 [grid-template-areas:'img_head'_'mx_mx'_'when_when'] [grid-template-columns:56px_minmax(0,1fr)] sm:gap-x-4 sm:gap-y-2.5 sm:p-4 sm:[grid-template-areas:'img_head'_'img_mx'_'img_when'] sm:[grid-template-columns:150px_minmax(0,1fr)]">
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md bg-panel2 [grid-area:img]">
-        {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 640px) 150px, 56px" className="object-cover object-top" />}
+        {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 640px) 150px, 56px" className="object-cover object-center" />}
       </div>
       <div className="flex min-w-0 flex-col gap-1.5 [grid-area:head]">
         <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
@@ -617,7 +617,7 @@ export function ChannelInsights({ data }: { data: InsightsView }) {
   const fLast = followerDays[followerDays.length - 1]?.followers;
   const kpis: [string, string, number | undefined, ReactNode][] = [
     ["7일 조회", "7-day views", w.views, en ? "reels, posts and stories" : "릴스·게시물·스토리 합"],
-    ["도달한 계정", "Accounts reached", w.reach, en ? "each account counted once" : "같은 계정은 한 번만 셉니다"],
+    ["도달한 계정", "Accounts reached", w.reach, en ? "unique accounts" : "중복 없이"],
     [
       "저장",
       "Saves",
@@ -644,29 +644,19 @@ export function ChannelInsights({ data }: { data: InsightsView }) {
           ? `${fLast - fFirst >= 0 ? "+" : ""}${fLast - fFirst} since ${md(followerDays[0].date)}`
           : `${md(followerDays[0].date)}부터 ${fLast - fFirst >= 0 ? "+" : ""}${fLast - fFirst}`
         : en
-          ? "saved daily from now"
-          : "날짜별 값은 매일 쌓는 중",
+          ? `tracking since ${md(kstDay(data.updatedAt))}`
+          : `${md(kstDay(data.updatedAt))}부터 기록`,
     ],
   ];
 
   return (
     <div className="flex flex-col gap-3.5">
-      <p className="m-0 text-sm leading-[1.7] text-muted">
+      {/* 기준일은 화면 전체에 걸린 보조 표기 — 작은 글자로 KPI 위 오른쪽에 따로 둔다. 범례와 같은 크기로 붙어 있어 어디까지가 범례인지 갈리지 않았다 (12/12) */}
+      <p className="m-0 self-end font-sans text-xs text-muted">
         {en
-          ? `Values Meta reported on ${md(kstDay(data.updatedAt))}. Meta can take up to 48 hours to count, so the latest day is still small.`
-          : `${md(kstDay(data.updatedAt))}에 Meta에서 읽은 값입니다. Meta는 값을 최대 48시간 늦게 잡아서 가장 최근 날은 아직 작습니다.`}
+          ? `As of ${md(kstDay(data.updatedAt))} · last 2 days still counting`
+          : `${md(kstDay(data.updatedAt))} 기준 · 최근 2일은 집계 중`}
       </p>
-      {colored.length > 0 && (
-        <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0 text-sm text-muted">
-          {colored.map((p) => (
-            <li key={p.code} className="flex min-w-0 max-w-full items-center gap-1.5">
-              <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />
-              <span className="truncate">{`#${p.n} ${(en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0]}`}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-
       {/* 5칸을 2+3으로 — 한 줄에 다 안 들어가는 폭에서 마지막 칸 하나만 다음 줄에 남지 않게 */}
       <div className="grid grid-cols-6 gap-2 sm:gap-3">
         {kpis.map(([ko, enL, n, d], i) => (
@@ -677,6 +667,23 @@ export function ChannelInsights({ data }: { data: InsightsView }) {
           </div>
         ))}
       </div>
+
+      {/* 그래프 색 범례 — 아래 그래프들이 같이 쓰는 색이라 KPI와 그래프 사이에 테두리 칸으로 묶는다 */}
+      {colored.length > 0 && (
+        <div className="flex flex-col gap-2 rounded-lg border border-line px-3 py-2.5 sm:px-4">
+          <span className="text-xs text-muted">{en ? "Chart colors" : "그래프 색"}</span>
+          <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1.5 p-0 text-sm text-ink-soft">
+            {colored.map((p) => (
+              <li key={p.code} className="flex min-w-0 max-w-full items-center gap-1.5">
+                <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />
+                <span className="truncate">
+                  <span className="font-mono tabular-nums text-ink">#{p.n}</span> {(en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0]}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <Grid2>
         {colored.length > 0 && (
@@ -691,7 +698,7 @@ export function ChannelInsights({ data }: { data: InsightsView }) {
         {data.days.some((d) => d.reach !== undefined) && (
           <Panel
             title={en ? "Accounts reached by day, and posts" : "날짜별 도달한 계정과 게시"}
-            note={en ? "Dots on top mark the posts made that day." : "위쪽 점은 그날 올린 게시물입니다."}
+            note={en ? "Dots: days with a post" : "점: 게시한 날"}
           >
             <ReachColumns days={data.days} posts={data.posts} en={en} />
           </Panel>
@@ -744,8 +751,8 @@ export function ChannelInsights({ data }: { data: InsightsView }) {
           title={en ? "Reactions per 1,000 plays" : "1,000 재생당 반응"}
           note={
             en
-              ? "Divided by plays so posts with different reach compare on one scale. Posts under 100 plays show — because the ratio jumps around. All four panels share one height scale."
-              : "재생 수가 다른 게시물을 같은 자로 비교하려고 1,000 재생당으로 나눴습니다. 재생이 100번이 안 된 게시물은 나누면 값이 튀어서 —로 둡니다. 네 칸이 같은 높이 자를 씁니다."
+              ? "Under 100 plays: — · shared scale"
+              : "재생 100 미만은 — · 네 칸 같은 눈금"
           }
         >
           <ReactionMultiples posts={colored} en={en} />
