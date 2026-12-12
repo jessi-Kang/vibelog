@@ -51,10 +51,10 @@ export function platformUrl(url: unknown): string | undefined {
  * 방문자에게 보이는 채널 — 여기 적은 채널만 공개다. 비어 있으면 채널 로그 글·홈 "채널" 칸·피드 칩·
  * 사이트맵·RSS·지난 실행 줄에서 채널이 전부 빠지고, 관리자로 로그인했을 때만 "숨김" 칩과 함께 보인다
  * (app/api/private, components/private-data.tsx — 미공개 프로젝트와 같은 길).
- * 첫 채널 로그를 보고 확인하기 전까지 숨겨 둔다 (12/12). 공개하려면 채널 id를 넣는다: new Set(["jessi-studynote"]).
+ * 첫 채널 로그 시험 글을 보고 확인한 뒤 스터디노트를 공개했다 (12/12). 새 채널을 공개하려면 채널 id를 더한다.
  * 새 채널은 여기 넣기 전까지 숨김으로 시작한다. 밤 실행은 숨김과 상관없이 글을 쓴다.
  */
-export const PUBLIC_CHANNELS: ReadonlySet<string> = new Set<string>([]);
+export const PUBLIC_CHANNELS: ReadonlySet<string> = new Set<string>(["jessi-studynote"]);
 
 export function isHiddenChannel(slug: string): boolean {
   return !PUBLIC_CHANNELS.has(slug);
