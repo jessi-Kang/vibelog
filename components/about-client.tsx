@@ -98,12 +98,12 @@ const SECTIONS: Section[] = [
     title: { ko: "뭘 하고 싶나", en: "Where it's going" },
     body: [
       {
-        ko: "지금은 글과 영상이 이 사이트에 자동으로 쌓이는 단계입니다. 다음은 올리기 전에 미리 보고 승인 버튼만 누르는 단계, 그 다음은 유튜브 쇼츠와 인스타 릴스까지 자동 게시입니다. 반응 데이터가 다시 이 사이트의 현황판으로 돌아오는 것까지가 그림입니다.",
-        en: "Right now, posts and videos pile up here automatically. Next comes an approval queue — preview, tap approve — then automatic publishing to YouTube Shorts and Instagram Reels. The full picture ends with reaction data flowing back into this site's dashboard.",
+        ko: "정해 둔 다음 단계는 아직 없습니다. 지금은 여러 가지를 시험해 보는 중입니다. 글과 영상을 어떤 모양으로 만들지, 쇼츠는 어떤 날에 만들지, 어떤 채널을 더 붙일지를 바꿔 가며 보고 있고, 무엇을 남길지는 해 보면서 정합니다.",
+        en: "There's no fixed next step yet. Right now I'm trying a lot of things: what shape the posts and videos should take, which days deserve a short, which channels to add. What stays gets decided by trying it.",
       },
       {
-        ko: "새 프로젝트를 시작하면 카드가 하나 늘어나고, 그 프로젝트의 제작기도 같은 방식으로 자동으로 쌓입니다.",
-        en: "When I start a new project, one more card appears — and its build log starts piling up the same way.",
+        ko: "새 프로젝트를 시작하면 카드가 하나 늘어나고, 새 채널을 열면 채널이 하나 늘어납니다. 그 기록도 같은 방식으로 밤마다 쌓입니다.",
+        en: "When I start a new project, one more card appears; when I open a new channel, one more channel does. Their records pile up the same way, every night.",
       },
     ],
   },
