@@ -67,8 +67,8 @@ const SECTIONS: Section[] = [
         en: "I don't only build code. I also run an Instagram account with AI, and there are no commits there. So every time a post goes up, its record comes to this site: the caption, what I meant to do with it, and the instructions I gave the AI that made it.",
       },
       {
-        ko: "게시물이 3개 모인 밤에 AI가 그 기록을 읽고 채널로그를 한 편 씁니다. 무엇을 올렸고 왜 그렇게 만들었는지, 다음에는 무엇을 바꿔 볼지를 적습니다. 채널로그는 데브로그와 같은 로그 목록에 올라가고, 글 옆에는 그 글이 다룬 릴스와 사진이 올린 순서대로 번호를 달고 놓입니다.",
-        en: "On the night three posts have gathered, AI reads those records and writes one channel log: what went up, why it was made that way, and what to change next. Channel logs go into the same Log list as devlogs, and next to each one sit the reels and photos it covers, numbered in the order they were posted.",
+        ko: "게시물이 3개 모인 밤에 AI가 그 기록을 읽고 채널로그를 한 편 씁니다. 무엇을 올렸고 왜 그렇게 만들었는지, 다음에는 무엇을 바꿔 볼지를 적습니다. 채널로그는 채널 페이지에 쌓이고, 글 옆에는 그 글이 다룬 릴스와 사진이 올린 순서대로 번호를 달고 놓입니다.",
+        en: "On the night three posts have gathered, AI reads those records and writes one channel log: what went up, why it was made that way, and what to change next. Channel logs collect on the channel page, and next to each one sit the reels and photos it covers, numbered in the order they were posted.",
       },
     ],
     link: {
