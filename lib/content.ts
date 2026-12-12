@@ -7,6 +7,7 @@ import { firstTermsOnly, plainTerms, termsOnly } from "./term-marker";
 import { aliasName, hiddenSlugs, isHiddenProject } from "./hidden-projects";
 import { allChannels, platformUrl } from "./channels";
 import { allLabTopics } from "./lab";
+import { aliasesFor, hiddenAliasName } from "./hidden-aliases";
 import { isHiddenChannel, isHiddenChannelPost, isHiddenLabNote, isHiddenLabTopic, isHiddenPost, isHiddenShort } from "./visibility";
 import { shortcode } from "./channel-insights";
 import type { RunLog } from "./run-log";
@@ -868,6 +869,10 @@ export interface ChannelCard {
   aboutEn?: string;
   /** 가장 최근 채널로그 — 목록 페이지 오른쪽 칸 */
   latest?: { href: string; date: string; title: string; titleEn?: string };
+  /** 숨긴 채널의 별칭 글자 — 방문자 익명 카드와 관리자 카드가 이 글자로 짝을 맞춘다 (lib/hidden-aliases.ts) */
+  alias?: string;
+  /** 방문자용 익명 카드 — 이름·설명·주소가 없고 누를 수 없다 (getChannelList) */
+  anon?: boolean;
 }
 
 /** 채널마다 게시물 시각 — 채널로그 글에 든 것 + 아직 글이 되지 않은 것(content/channel-activity.json) */
@@ -973,6 +978,10 @@ export interface LabCard {
   visibleLogs?: number;
   /** 가장 최근 랩로그 — 실험실 목록 카드의 오른쪽 칸 (채널 목록과 같은 짜임) */
   latest?: { href: string; date: string; title: string; titleEn?: string };
+  /** 숨긴 주제의 별칭 글자 (lib/hidden-aliases.ts) */
+  alias?: string;
+  /** 방문자용 익명 카드 (getLabList) */
+  anon?: boolean;
 }
 
 /** content/lab-notes/<주제>.json의 메모 시각 — 글이 되기 전 메모도 활동으로 센다 (채널이 글 전 게시물을 세는 것과 같다) */
@@ -1016,4 +1025,59 @@ export function getLabCards(opts: ContentOpts = {}): LabCard[] {
       };
     })
     .sort((a, b) => b.lastNote.localeCompare(a.lastNote) || a.name.localeCompare(b.name));
+}
+
+/**
+ * 홈·채널 목록의 채널 칸과 메뉴 수 — 보이는 채널 + 숨긴 채널의 익명 카드 "미공개 채널 A" (프로젝트의
+ * getProjectCards와 같다, 12/12). 익명 카드에는 플랫폼·게시물 날짜·수만 남기고 이름·설명·주소·최근 글을
+ * 비운다 — 이 값은 페이지 데이터로 브라우저에 그대로 실린다
+ */
+export function getChannelList(): ChannelCard[] {
+  const shown = getChannelCards();
+  if (showHidden) return shown;
+  const alias = aliasesFor("channel");
+  const anon: ChannelCard[] = getChannelCards({ all: true })
+    .filter((c) => isHiddenChannel(c.slug))
+    .map((c) => {
+      const a = alias[c.slug] ?? "?";
+      return {
+        slug: `private-${a.toLowerCase()}`,
+        name: hiddenAliasName("channel", a),
+        nameEn: hiddenAliasName("channel", a, true),
+        platform: c.platform,
+        posts: c.posts,
+        logs: c.logs,
+        lastDate: c.lastDate,
+        lastPost: c.lastPost,
+        weekPosts: c.weekPosts,
+        alias: a,
+        anon: true,
+      };
+    });
+  return [...shown, ...anon].sort((a, b) => b.lastPost.localeCompare(a.lastPost));
+}
+
+/** 홈·실험실 목록의 실험실 칸과 메뉴 수 — 숨긴 주제는 익명 카드 "미공개 주제 A" (getChannelList와 같다) */
+export function getLabList(): LabCard[] {
+  const shown = getLabCards();
+  if (showHidden) return shown;
+  const alias = aliasesFor("lab");
+  const anon: LabCard[] = getLabCards({ all: true })
+    .filter((t) => isHiddenLabTopic(t.slug))
+    .map((t) => {
+      const a = alias[t.slug] ?? "?";
+      return {
+        slug: `private-${a.toLowerCase()}`,
+        name: hiddenAliasName("lab", a),
+        nameEn: hiddenAliasName("lab", a, true),
+        notes: t.notes,
+        logs: t.logs,
+        lastDate: t.lastDate,
+        lastNote: t.lastNote,
+        weekNotes: t.weekNotes,
+        alias: a,
+        anon: true,
+      };
+    });
+  return [...shown, ...anon].sort((a, b) => b.lastNote.localeCompare(a.lastNote) || a.name.localeCompare(b.name));
 }

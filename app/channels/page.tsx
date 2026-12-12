@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageContainer } from "@/components/page-container";
 import { HomeChannels } from "@/components/home-channels";
-import { getChannelCards } from "@/lib/content";
+import { getChannelList } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "채널",
@@ -18,7 +18,7 @@ function todayKST(): string {
 export default function ChannelsPage() {
   return (
     <PageContainer>
-      <HomeChannels channels={getChannelCards()} buildDate={todayKST()} wide emptyState />
+      <HomeChannels channels={getChannelList()} buildDate={todayKST()} wide emptyState />
     </PageContainer>
   );
 }

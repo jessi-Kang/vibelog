@@ -11,7 +11,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LangSwitch, useLang } from "./lang";
 import { NotifyBell } from "./notify-bell";
-import { usePrivate } from "./private-data";
 import { backTarget, cameFrom, currentPostKind, currentPostRepo, onPostRepo, rememberPage, type BackTarget } from "@/lib/nav-memory";
 import { Wordmark } from "./ui";
 
@@ -78,16 +77,12 @@ function Tabs({
 }) {
   const { lang } = useLang();
   const pathname = usePathname();
-  // 관리자에게는 숨긴 채널과, 글을 숨겨 방문자 목록에서 빠진 채널도 센다 — 채널 페이지 목록과 같은 수.
-  // 방문자 수만 보이던 때는 관리자 화면 목록에 채널이 있는데 메뉴는 0이었다 (12/12).
-  // 숨긴 프로젝트는 방문자 목록에도 "미공개 프로젝트" 카드로 들어 있어 프로젝트 수는 그대로다
-  const priv = usePrivate();
-  const extraChannels = (priv?.channels ?? []).filter((c) => c.hiddenChannel || !c.visibleLogs).length;
+  // 숨긴 프로젝트·채널·실험실 주제는 방문자 목록에도 "미공개" 카드로 들어 있어 관리자에게도 수가 그대로다 (12/12)
   const countOf = (href: string) =>
     href === "/projects"
       ? counts?.projects
-      : href === "/channels" && counts?.channels != null
-        ? counts.channels + extraChannels
+      : href === "/channels"
+        ? counts?.channels
         : href === "/lab"
           ? counts?.lab
           : undefined;

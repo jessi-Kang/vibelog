@@ -1,6 +1,6 @@
 "use client";
 /**
- * 홈 프로젝트 섹션 — 5개 이상이면 최근 7일 안에 커밋이 있는 것만 카드, 나머지는 접힌 목록.
+ * 홈 프로젝트 섹션 — 최근 7일 안에 커밋이 있는 것만 카드, 나머지는 접힌 목록 (채널·실험실 칸과 같은 기준, lib/commit-hours.ts splitResting).
  *
  * 처음엔 상태값(building·live만 카드)으로 갈랐다. 그러자 preview(배포했고 정식 공개 전)가
  * 통째로 "쉬는 프로젝트"로 접혔다 — 오늘 커밋 49개인 lie-detective와 어제 커밋한 apart가
@@ -11,21 +11,16 @@
  */
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { activeThisWeek, todayKst } from "@/lib/commit-hours";
+import { splitResting, todayKst } from "@/lib/commit-hours";
 import type { Project } from "@/lib/content";
 import { humanizeLastActive } from "@/lib/format";
 import { useLang } from "./lang";
 import { Card, SectionHeader, EmptyState, recentAside } from "./ui";
-import { ProjectCard, type ProjectLatest } from "./vibelog";
+import { LOCK, ProjectCard, type ProjectLatest } from "./vibelog";
 import { ProjectIcon } from "./project-icon";
 import { projectColor } from "@/lib/project-color";
 import { HiddenChip, usePrivate } from "./private-data";
 
-/** 자물쇠 (Tabler lock) — 접힌 목록의 미공개 프로젝트 줄 */
-const LOCK = {
-  name: "tabler:lock",
-  paths: [{ d: "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zm6 3a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4" }],
-};
 
 export function HomeProjects({
   projects,
@@ -49,10 +44,7 @@ export function HomeProjects({
   // 펼쳐진 채 남으므로, 화면이 뜬 뒤 방문자의 오늘로 다시 가른다
   const [today, setToday] = useState(buildDate);
   useEffect(() => setToday(todayKst()), []);
-  const active = projects.filter((p) => activeThisWeek(p.lastActivity, today));
-  const rest = projects.filter((p) => !activeThisWeek(p.lastActivity, today));
-  const collapse = projects.length > 4 && rest.length > 0;
-  const shown = collapse ? active : projects;
+  const { shown, rest, collapse } = splitResting(projects, (p) => p.lastActivity, today);
 
   return (
     <section className="flex flex-col gap-3.5">

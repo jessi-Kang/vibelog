@@ -8,7 +8,7 @@ import { LangProvider, T } from "@/components/lang";
 import { ShareLink } from "@/components/share";
 import { ServiceWorker } from "@/components/service-worker";
 import { MediaGuard } from "@/components/media-guard";
-import { getChannelCards, getLabCards, getProjectCards } from "@/lib/content";
+import { getChannelList, getLabList, getProjectCards } from "@/lib/content";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -75,8 +75,8 @@ export default function RootLayout({
           <SiteHeader
             counts={{
               projects: getProjectCards().length,
-              channels: getChannelCards().length,
-              lab: getLabCards().length,
+              channels: getChannelList().length,
+              lab: getLabList().length,
             }}
           />
           {children}
