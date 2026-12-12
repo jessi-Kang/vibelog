@@ -23,11 +23,12 @@
       "JavaScript"
     ],
     "repoUrl": "https://github.com/jessi-Kang/portfolio-tmp",
+    "branch": "claude/project-thread-jce1d5",
     "language": "JavaScript",
     "lastActivity": "2026-12-13",
-    "weekCommits": 58,
-    "todayCommits": 7,
-    "totalCommits": 62,
+    "weekCommits": 61,
+    "todayCommits": 10,
+    "totalCommits": 65,
     "countsDate": "2026-12-13",
     "theme": "blueprint",
     "hidden": true,
@@ -59,9 +60,9 @@
     "homepage": "https://vibelog.space",
     "language": "TypeScript",
     "lastActivity": "2026-12-13",
-    "weekCommits": 252,
-    "todayCommits": 27,
-    "totalCommits": 846,
+    "weekCommits": 256,
+    "todayCommits": 31,
+    "totalCommits": 850,
     "countsDate": "2026-12-13"
   },
   {
