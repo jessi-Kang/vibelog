@@ -25,6 +25,7 @@ import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { Thumb } from "./shorts-grid";
 import { Card, EmptyState, SectionHeader, ShortMark } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
+import { LabNoteCard, type LabNote } from "./lab-note-card";
 import { HiddenChip } from "./private-data";
 import { fmtDate } from "@/lib/format";
 import { PostFigure as Figure, PostVideoFigure } from "./post-figure";
@@ -48,7 +49,10 @@ export interface NearbyPost {
   hasFail?: boolean;
   /** 채널로그면 원료 게시물 수 — 커밋 수 자리에 쓴다 */
   channelPosts?: number;
+  /** 랩로그면 원료 메모 수 */
+  labNotes?: number;
 }
+
 
 /** 채널로그의 원료 게시물 (lib/content.ts ChannelPostRef와 같은 모양) */
 export interface ChannelPost {
@@ -91,6 +95,8 @@ export interface PostData {
   intro?: boolean;
   /** 채널로그 — 커밋 대신 SNS 게시물로 쓴 글 (scripts/channel-log.ts) */
   channel?: { platform: string; posts: ChannelPost[] };
+  /** 랩로그 — 실험실 주제의 메모로 쓴 글 (scripts/lab-log.ts) */
+  lab?: { notes: LabNote[] };
   /** 화면에 쓰는 프로젝트 이름과, 소개 글이 코드를 읽고 쓴 프로젝트 설명 */
   project: {
     name: string;
@@ -236,15 +242,17 @@ export function PostClient({
   // 채널로그는 채널 페이지로 — 프로젝트 페이지와 같은 급이다
   const projectHref = post.channel
     ? `/channels/${post.repo}`
-    : hidden
+    : post.lab
+      ? `/lab/${post.repo}`
+      : hidden
       ? `/private/projects/${post.repo}`
       : `/projects/${post.repo}`;
   const { lang, setLang } = useLang(); // 전역 설정 — 헤더의 KO/EN 스위치
   // 바깥에서 바로 들어온 글의 뒤로는 그 글의 프로젝트 페이지로 (lib/nav-memory.ts)
   useEffect(() => {
-    setPostRepo(post.repo, Boolean(post.channel));
+    setPostRepo(post.repo, post.channel ? "channel" : post.lab ? "lab" : "project");
     return () => setPostRepo(undefined);
-  }, [post.repo, post.channel]);
+  }, [post.repo, post.channel, post.lab]);
   const [media, setMedia] = useState<LightboxMedia | null>(null);
   // 원료 git log — 10개 넘는 날은 접어서 시작 (frontmatter엔 전부 실려 있다)
   const [showAllShas, setShowAllShas] = useState(false);
@@ -311,7 +319,9 @@ export function PostClient({
             : `게시물 ${post.channel.posts.length}개`,
           en ? "channel log" : "채널로그",
         ]
-      : [
+      : post.lab
+        ? [en ? `${post.lab.notes.length} note${post.lab.notes.length === 1 ? "" : "s"}` : `메모 ${post.lab.notes.length}개`, en ? "lab log" : "랩로그"]
+        : [
           ...(post.commits != null ? [en ? `${post.commits} commit${post.commits === 1 ? "" : "s"}` : `커밋 ${post.commits}`] : []),
           ...(post.prs ? [`PR ${post.prs}`] : []),
           `DAY ${String(post.day).padStart(2, "0")}`,
@@ -439,7 +449,7 @@ export function PostClient({
                   <Body md={s.built} figures={figsOf("built")} videos={videosOf("built")} en={en} />
                 </div>
               )}
-              {!post.intro && !post.channel && (
+              {!post.intro && !post.channel && !post.lab && (
               <div>
                 <H warn id="fail">{headings.fail}</H>
                 {noFail ? (
@@ -587,6 +597,25 @@ export function PostClient({
       </ol>
     </aside>
   );
+  // 랩로그는 오른쪽 칸에 그 글이 읽은 메모를 남긴 순서대로 둔다 — 짧은 메모가 글에서 어떻게 풀렸는지
+  // 나란히 볼 수 있게. 사진이 있으면 누르면 크게 보기
+  const labNotes = post.lab ? [...post.lab.notes].sort((x, y) => x.at.localeCompare(y.at)) : [];
+  const inBody = new Set((post.videos ?? []).map((v) => v.src));
+  const labAside = labNotes.length > 0 && (
+    <aside className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
+      <h2 className="m-0 text-md font-bold text-ink">
+        {en ? `Notes in this log · ${labNotes.length}` : `이 글이 모은 메모 ${labNotes.length}개`}
+      </h2>
+      <ol className="m-0 flex list-none flex-col gap-3 p-0">
+        {labNotes.map((n, i) => (
+          <li key={`${n.at}-${i}`}>
+            {/* 본문 사이에 이미 넣은 캡처는 메모 칸에서 다시 그리지 않는다 — 같은 그림이 두 번 나왔다 */}
+            <LabNoteCard note={inBody.has(n.image ?? "") ? { ...n, image: undefined } : n} index={i + 1} en={en} onOpen={(src, label) => setMedia({ kind: "image", src, label })} />
+          </li>
+        ))}
+      </ol>
+    </aside>
+  );
   const aside = post.short && (
     <aside className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
       <h2 className="m-0 text-md font-bold text-ink">
@@ -617,14 +646,14 @@ export function PostClient({
         ["did", s.did],
         ["why", s.why],
         ["built", post.intro && s.built],
-        ["fail", !post.intro && !post.channel],
+        ["fail", !post.intro && !post.channel && !post.lab],
         ["next", s.next],
         ["news", !post.intro && s.news],
       ] as const)
         .filter(([, on]) => Boolean(on))
         .map(([k]) => ({ key: k, label: (headings as Record<string, string>)[k] }))
     : [];
-  const tocAside = !post.short && !post.channel && (tocItems.length > 1 || sameProject.length > 0) && (
+  const tocAside = !post.short && !post.channel && !post.lab && (tocItems.length > 1 || sameProject.length > 0) && (
     <aside className="hidden lg:sticky lg:top-[90px] lg:flex lg:flex-col lg:gap-6">
       {tocItems.length > 1 && (
         <nav aria-label={en ? "In this post" : "이 글의 차례"} className="flex flex-col gap-2.5">
@@ -746,6 +775,7 @@ export function PostClient({
                 meta={[
                   ...(d.intro ? [{ text: en ? "project intro" : "프로젝트 소개", tone: "soft" as const }] : []),
                   ...(d.channelPosts ? [en ? `${d.channelPosts} posts` : `게시물 ${d.channelPosts}`] : []),
+                  ...(d.labNotes ? [en ? `${d.labNotes} notes` : `메모 ${d.labNotes}`] : []),
                   ...(d.commits
                     ? [
                         en
@@ -763,7 +793,7 @@ export function PostClient({
       <Link
         // utm_source로 글 맨 아래에 있는 이 링크를 눌렀는지 센다 — 무료 요금제의 방문 통계는 클릭
         // 이벤트를 못 받지만 들어온 주소의 utm 값은 나눠서 보여 준다
-        href={hidden || post.channel ? `${projectHref}${post.channel ? "&utm_source=post-end" : ""}` : `/projects/${post.repo}?utm_source=post-end`}
+        href={hidden ? projectHref : `${projectHref}?utm_source=post-end`}
         className="self-start font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85"
       >
         {en ? `More days of ${projectName} →` : `${projectName}의 다른 날 →`}
@@ -775,7 +805,7 @@ export function PostClient({
     <>
       <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-x-12 lg:gap-y-12">
         {article}
-        {aside || channelAside || tocAside}
+        {aside || channelAside || labAside || tocAside}
         {footer}
       </div>
 
@@ -783,3 +813,4 @@ export function PostClient({
     </>
   );
 }
+

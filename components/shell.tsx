@@ -11,13 +11,14 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LangSwitch, useLang } from "./lang";
 import { NotifyBell } from "./notify-bell";
-import { backTarget, cameFrom, currentPostChannel, currentPostRepo, onPostRepo, rememberPage, type BackTarget } from "@/lib/nav-memory";
+import { backTarget, cameFrom, currentPostKind, currentPostRepo, onPostRepo, rememberPage, type BackTarget } from "@/lib/nav-memory";
 import { Wordmark } from "./ui";
 
 const TABS = [
   { href: "/", ko: "홈", en: "Home" },
   { href: "/projects", ko: "프로젝트", en: "Projects" },
   { href: "/channels", ko: "채널", en: "Channels" },
+  { href: "/lab", ko: "실험실", en: "Lab" },
   { href: "/about", ko: "소개", en: "About" },
 ];
 
@@ -25,11 +26,12 @@ const TABS = [
 export interface TabCounts {
   projects?: number;
   channels?: number;
+  lab?: number;
 }
 
 function useRoute() {
   const pathname = usePathname();
-  const project = pathname.match(/^\/(projects|channels)\/([^/]+)/);
+  const project = pathname.match(/^\/(projects|channels|lab)\/([^/]+)/);
   const post = pathname.match(/^\/log\/([^/]+)\/([^/]+)/);
   // 지금 글 주소는 /p/<id>다. 위의 /log/… 판정만 있어서 글을 열면 모바일에서
   // 뒤로 버튼과 경로 줄이 통째로 안 떴다 (탭 밑줄이 "프로젝트"로 가던 것과 같은
@@ -38,22 +40,26 @@ function useRoute() {
   const detail = Boolean(project || post || postById);
   // 글은 그 글이 나온 곳의 메뉴에 밑줄을 긋는다 — 데브로그는 프로젝트, 채널로그는 채널.
   // 글 페이지가 채널 글인지 알려 준다 (lib/nav-memory.ts setPostRepo). 서버 그림은 프로젝트로 그린다
-  const [channelPost, setChannelPost] = useState(false);
+  const [postKind, setPostKind] = useState<ReturnType<typeof currentPostKind>>("project");
   useEffect(() => {
-    const update = () => setChannelPost(currentPostChannel());
+    const update = () => setPostKind(currentPostKind());
     update();
     return onPostRepo(update);
   }, [pathname]);
   const tab =
     post || postById
-      ? channelPost
+      ? postKind === "channel"
         ? "/channels"
-        : "/projects"
+        : postKind === "lab"
+          ? "/lab"
+          : "/projects"
       : pathname.startsWith("/projects")
         ? "/projects"
         : pathname.startsWith("/channels")
           ? "/channels"
-          : pathname.startsWith("/about")
+          : pathname.startsWith("/lab")
+            ? "/lab"
+            : pathname.startsWith("/about")
             ? "/about"
             : "/"; // 전체 로그(/log)·쇼츠(/shorts)는 홈에서 들어가는 페이지다
   return { detail, tab };
@@ -72,7 +78,7 @@ function Tabs({
   const { lang } = useLang();
   const pathname = usePathname();
   const countOf = (href: string) =>
-    href === "/projects" ? counts?.projects : href === "/channels" ? counts?.channels : undefined;
+    href === "/projects" ? counts?.projects : href === "/channels" ? counts?.channels : href === "/lab" ? counts?.lab : undefined;
   // 페이지 이동 링크다 — tab 롤이 아니라 nav + aria-current가 맞다.
   // 박스 안에 박스(세그먼트 컨트롤)는 무겁다 — 텍스트 + 민트 언더라인의
   // 조용한 탭으로 (taste 패스)

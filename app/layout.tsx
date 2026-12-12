@@ -7,7 +7,7 @@ import { InstallAppLink, InstallToast } from "@/components/install-app";
 import { LangProvider, T } from "@/components/lang";
 import { ShareLink } from "@/components/share";
 import { ServiceWorker } from "@/components/service-worker";
-import { getChannelCards, getProjectCards } from "@/lib/content";
+import { getChannelCards, getLabCards, getProjectCards } from "@/lib/content";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -75,6 +75,7 @@ export default function RootLayout({
             counts={{
               projects: getProjectCards().length,
               channels: getChannelCards().length,
+              lab: getLabCards().length,
             }}
           />
           {children}

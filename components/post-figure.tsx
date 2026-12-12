@@ -98,6 +98,19 @@ export function PostVideoFigure({ video, en }: { video: Video; en: boolean }) {
   const caption = en ? (video.captionEn ?? video.caption) : video.caption;
   return (
     <figure className="my-7 -mx-5 flex flex-col items-center gap-3 bg-panel px-5 pb-4 pt-6 max-[359px]:-mx-4 max-[359px]:px-4 md:mx-0 md:rounded-lg md:px-6">
+      {video.kind === "image" ? (
+        // 이 사이트 안 파일만 (lib/post-video.ts) — 크기를 알고 있어 자리가 먼저 잡힌다
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={video.src}
+          width={video.width}
+          height={video.height}
+          alt={caption}
+          loading="lazy"
+          className="block h-auto max-h-[70vh] w-auto max-w-full rounded-md bg-bg"
+          style={{ aspectRatio: `${video.width} / ${video.height}` }}
+        />
+      ) : (
       <video
         src={video.src}
         poster={video.poster}
@@ -110,6 +123,7 @@ export function PostVideoFigure({ video, en }: { video: Video; en: boolean }) {
         className="block h-auto max-h-[70vh] w-auto max-w-full rounded-md bg-bg"
         style={{ aspectRatio: `${video.width} / ${video.height}` }}
       />
+      )}
       {caption && (
         <figcaption
           className="w-full text-center font-sans text-xs leading-relaxed text-muted"

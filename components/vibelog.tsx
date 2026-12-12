@@ -246,7 +246,7 @@ export function LastActive({ iso }: { iso: string }) {
 /** 실행 기록 판에 그리는 한 줄 — 기록 줄이거나 갈래 제목 줄("# 채널로그") */
 type RunRow = { head: RunLogId; at?: string } | { line: RunLogLine };
 
-/** 갈래(데브로그·채널로그·실험로그, lib/run-log.ts)마다 제목 줄을 앞에 둔다. 데브로그 줄뿐이면
+/** 갈래(데브로그·채널로그·랩로그, lib/run-log.ts)마다 제목 줄을 앞에 둔다. 데브로그 줄뿐이면
  * 제목 없이 예전처럼 그린다. 갈래 시각이 판 시각과 다르면(밤 실행 밖에서 돈 갈래) 제목 줄에 적는다 */
 function runRows(log: RunLogData, latest: string): RunRow[] {
   const groups = runLogGroups(log);

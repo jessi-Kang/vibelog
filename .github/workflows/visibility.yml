@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: "대상 종류 (project / channel / post)"
+        description: "대상 종류 (project / channel / lab / post)"
         required: true
       id:
         description: "대상 — 프로젝트·채널 id, 글은 repo/YYYY-MM-DD"
