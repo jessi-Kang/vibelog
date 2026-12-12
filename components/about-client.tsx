@@ -42,8 +42,8 @@ const SECTIONS: Section[] = [
     title: { ko: "왜 만들었나", en: "Why this exists" },
     body: [
       {
-        ko: "바이브 코딩으로 이것저것 만들다 보면, 만드는 과정이 커밋 기록 속에만 남고 흩어집니다. 기록을 사람이 쓰자니 하루 이틀은 쓰다가 결국 안 쓰게 되고요.",
-        en: "When you vibe-code your way through projects, the making of them survives only inside commit logs, scattered. And if a human has to write the journal, it lasts a day or two before it stops.",
+        ko: "바이브 코딩으로 이것저것 만들다 보면, 만드는 과정이 커밋 기록 속에만 남고 흩어집니다. 기록을 직접 쓰자니 하루 이틀은 쓰다가 결국 안 쓰게 되고요.",
+        en: "When you vibe-code your way through projects, the making of them survives only inside commit logs, scattered. And when I try to write the journal myself, it lasts a day or two before I stop.",
       },
       {
         ko: "그래서 기록을 아예 AI에게 맡기는 실험을 시작했습니다. 저는 평소처럼 만들기만 하고, 매일 밤 11시에 자동화가 그날의 커밋을 읽어 제작기를 대신 씁니다. 이 사이트가 그 실험의 첫 번째 대상이고, 이 사이트를 만드는 과정 자체가 첫 콘텐츠입니다.",
@@ -84,8 +84,8 @@ const SECTIONS: Section[] = [
     ],
     after: [
       {
-        ko: "글도 영상도 사람이 만들지 않습니다. 품질이 마음에 안 드는 날만 버튼 하나로 다시 만들게 합니다.",
-        en: "No human makes the posts or the videos. Only on days when the quality isn't right do I press one button to have them remade.",
+        ko: "글도 영상도 제가 만들지 않습니다. 품질이 마음에 안 드는 날에만 버튼 하나로 다시 만들게 합니다.",
+        en: "I don't make the posts or the videos. Only on days when the quality isn't right do I press one button to have them remade.",
       },
       {
         ko: "새 프로젝트를 등록하는 데 필요한 건 [[repo]]에 붙이는 [[topic]] 하나뿐입니다. 프로젝트 쪽에는 아무것도 설치하지 않습니다. topic을 달면 1시간 안에 카드가 생기고, 이유까지 적은 커밋이 5개 모인 밤부터 데브로그가 쌓입니다.",
