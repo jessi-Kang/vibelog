@@ -6,6 +6,8 @@
  * 자동으로 사라지고, 화면을 탭하면 다시 나타난다 — 쇼츠 플랫폼과 같은 문법.
  * (상단 바로 분리하는 안은 풀스크린 몰입을 깨서 반려)
  * 닫기: ✕ 버튼 · ESC · 스크림 클릭. 열려 있는 동안 페이지 스크롤 잠금.
+ * 여러 장(images)이면 좌우 화살표·키보드 ←→·옆으로 밀기로 넘기고 몇 번째 장인지 띄운다 — 인스타 여러 장
+ * 게시물을 열었는데 첫 장만 보이고 나머지를 볼 길이 없었다 (12/12).
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLang } from "./lang";
@@ -24,6 +26,8 @@ export type LightboxMedia =
       marks?: PostMark[];
       width?: number;
       height?: number;
+      /** 여러 장 게시물 — 있으면 src 대신 이 목록을 넘겨 본다 (화면 안에 맞춘다) */
+      images?: string[];
     }
   | {
       kind: "video";
@@ -57,11 +61,27 @@ export function MediaLightbox({
     hideTimer.current = setTimeout(() => setShowUi(false), UI_HIDE_MS);
   }, []);
 
+  const pages = media.kind === "image" && media.images?.length ? media.images : null;
+  const [page, setPage] = useState(0);
+  const total = pages?.length ?? 0;
+  const go = useCallback(
+    (d: number) => {
+      if (total < 2) return;
+      setPage((p) => Math.min(total - 1, Math.max(0, p + d)));
+    },
+    [total],
+  );
+  const swipeX = useRef<number | null>(null);
+  // 마우스로 밀어 넘긴 뒤 떨어지는 클릭이 바탕 클릭(닫기)으로 읽히지 않게 한 번 삼킨다
+  const swiped = useRef(false);
+
   useEffect(() => {
     closeRef.current?.focus();
     pokeUi();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      else if (e.key === "ArrowLeft") go(-1);
+      else if (e.key === "ArrowRight") go(1);
     };
     window.addEventListener("keydown", onKey);
     const prev = document.documentElement.style.overflow;
@@ -71,7 +91,7 @@ export function MediaLightbox({
       document.documentElement.style.overflow = prev;
       if (hideTimer.current) clearTimeout(hideTimer.current);
     };
-  }, [onClose, pokeUi]);
+  }, [onClose, pokeUi, go]);
 
   // 데스크톱 팝업은 화면 높이의 85%로 띄운다 — 그 폭이 기기 화소로 640 이하면 작은 사본이 더 곱다.
   // 1080px 원본을 브라우저가 한 번에 두 배 넘게 줄이면 작은 글자가 들쭉날쭉했다 (10/11)
@@ -94,6 +114,27 @@ export function MediaLightbox({
   const overlayCls = `${
     showUi ? "opacity-100" : "pointer-events-none opacity-0"
   } transition-opacity duration-300 md:pointer-events-auto md:opacity-100`;
+
+  const navBtn = (d: -1 | 1) => {
+    // 끝 장에서는 그쪽 화살표를 감춘다 — 더 넘길 것이 없다는 표시
+    if (d < 0 ? page === 0 : page === total - 1) return null;
+    return (
+      <button
+        type="button"
+        aria-label={d < 0 ? (site.lang === "en" ? "Previous photo" : "이전 사진") : site.lang === "en" ? "Next photo" : "다음 사진"}
+        onClick={(e) => {
+          e.stopPropagation();
+          go(d);
+          pokeUi();
+        }}
+        className={`absolute top-1/2 z-10 grid h-[44px] w-[44px] -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-line bg-panel/95 text-ink-soft transition-colors duration-150 hover:bg-panel2 md:h-[52px] md:w-[52px] ${d < 0 ? "left-3 md:left-8" : "right-3 md:right-8"} ${overlayCls}`}
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d={d < 0 ? "M15 6l-6 6l6 6" : "M9 6l6 6l-6 6"} />
+        </svg>
+      </button>
+    );
+  };
 
   return (
     <div
@@ -158,6 +199,56 @@ export function MediaLightbox({
           onClick={(e) => e.stopPropagation()}
           className="h-full w-full bg-bg-deep object-contain md:aspect-[9/16] md:h-[85dvh] md:w-auto md:rounded-lg md:border md:border-line"
         />
+      ) : pages ? (
+        // 여러 장 게시물 — 화면 안에 통째로 맞추고, 옆으로 밀어 넘긴다
+        <div
+          className="grid h-full w-full place-items-center bg-bg-deep md:bg-transparent"
+          onPointerDown={(e) => {
+            swipeX.current = e.clientX;
+          }}
+          onPointerUp={(e) => {
+            if (swipeX.current == null) return;
+            const dx = e.clientX - swipeX.current;
+            swipeX.current = null;
+            if (Math.abs(dx) > 40) {
+              swiped.current = true;
+              go(dx < 0 ? 1 : -1);
+            }
+          }}
+          onClick={(e) => {
+            if (swiped.current) {
+              swiped.current = false;
+              e.stopPropagation();
+            }
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            key={pages[page]}
+            src={pages[page]}
+            alt={total > 1 ? `${media.label} (${page + 1}/${total})` : media.label}
+            draggable={false}
+            onClick={(e) => e.stopPropagation()}
+            className="block max-h-full max-w-full touch-pan-y select-none object-contain md:max-h-[85dvh] md:max-w-[calc(100vw-14rem)] md:rounded-lg"
+          />
+          {/* 다음 장을 미리 받아 둔다 — 넘길 때 빈 화면이 깜박이지 않게 */}
+          {page + 1 < total && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={pages[page + 1]} alt="" aria-hidden="true" className="hidden" />
+          )}
+          {total > 1 && (
+            <>
+              {navBtn(-1)}
+              {navBtn(1)}
+              <div
+                aria-live="polite"
+                className={`absolute bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-10 -translate-x-1/2 rounded-full border border-line bg-panel/95 px-3 py-1 font-mono text-sm tabular-nums text-ink-soft md:bottom-8 ${overlayCls}`}
+              >
+                {page + 1} / {total}
+              </div>
+            </>
+          )}
+        </div>
       ) : media.fit === "screen" ? (
         // 글에 끼운 가로 캡처 — 화면 안에 통째로 맞춰 띄운다. 테두리가 그림과 같이 줄도록
         // 그림 크기에 딱 맞는 상자 안에 그린다

@@ -65,6 +65,7 @@ export interface ChannelPost {
   type?: "reel" | "post";
   video?: string;
   count?: number;
+  images?: string[];
   caption: string;
   captionEn?: string;
 }
@@ -544,7 +545,7 @@ export function PostClient({
     setMedia(
       p.video
         ? { kind: "video", sources: { ko: p.video }, lang: "ko", label: captionOf(p) }
-        : { kind: "image", src: p.image!, label: captionOf(p) },
+        : { kind: "image", src: p.image!, label: captionOf(p), images: p.images ?? [p.image!] },
     );
   const channelAside = channelPosts.length > 0 && (
     <aside className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
