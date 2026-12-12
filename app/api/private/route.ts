@@ -1,12 +1,14 @@
 /**
  * 숨긴 프로젝트의 내용 — 로그인한 관리자에게만 (topic vibelog-hidden, lib/hidden-projects.ts).
+ * 공개 전 채널(lib/channels.ts PUBLIC_CHANNELS 밖)의 채널 로그 글과 홈 "채널" 칸도 여기로만 내려간다.
  *
  * 방문자 화면은 미리 만들어 둔 그대로 보내고, 관리자로 확인된 브라우저만 여기서 숨긴 프로젝트·
  * 글·쇼츠·가리지 않은 지난 실행을 받아 끼워 넣는다 (components/private-data.tsx). 숨긴 내용이
  * 방문자 페이지 소스에 남지 않게 하려는 것이다. 관리자가 아니면 내용 없이 404 — 숨긴 것이
  * 있는지조차 알리지 않는다.
  */
-import { fmtShort, getDevlogs, getProjects, getRunLog, getShorts } from "@/lib/content";
+import { fmtShort, getChannelCards, getDevlogs, getProjects, getRunLog, getShorts } from "@/lib/content";
+import { isHiddenChannel } from "@/lib/channels";
 import { hasDb } from "@/lib/db";
 import { isHiddenProject } from "@/lib/hidden-projects";
 import { postPath } from "@/lib/post-id";
@@ -22,8 +24,10 @@ export async function GET() {
   const projects = getProjects(all)
     .filter((p) => isHiddenProject(p.slug))
     .map((p) => ({ ...p, href: `/private/projects/${p.slug}` }));
+  const hiddenPost = (d: { repo: string; channel?: unknown }) =>
+    d.channel ? isHiddenChannel(d.repo) : isHiddenProject(d.repo);
   const devlogs = getDevlogs(undefined, all)
-    .filter((d) => isHiddenProject(d.repo))
+    .filter(hiddenPost)
     .map((d) => ({
       repo: d.repo,
       date: d.date,
@@ -52,7 +56,7 @@ export async function GET() {
       };
     });
   return Response.json(
-    { projects, devlogs, shorts, run: getRunLog(all) },
+    { projects, devlogs, shorts, channels: getChannelCards(all).filter((c) => isHiddenChannel(c.slug)), run: getRunLog(all) },
     { headers: { "cache-control": "private, no-store" } },
   );
 }

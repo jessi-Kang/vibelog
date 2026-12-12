@@ -86,6 +86,14 @@ export function FeedClient({
           lastActive: humanizeLastActive(p.lastActivity),
           lastActiveEn: humanizeLastActive(p.lastActivity, "en"),
         })),
+        // 공개 전 채널 — 홈 "채널" 칸과 글 머리의 채널 이름이 ?project=<채널>로 온다
+        ...(priv.channels ?? []).map((c) => ({
+          slug: c.slug,
+          name: c.name,
+          status: "building",
+          lastActive: humanizeLastActive(c.lastDate),
+          lastActiveEn: humanizeLastActive(c.lastDate, "en"),
+        })),
       ]
     : publicProjects;
   const [filter, pick] = useProjectFilter(projects.map((p) => p.slug));

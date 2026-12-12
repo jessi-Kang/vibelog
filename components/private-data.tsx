@@ -7,7 +7,7 @@
  * 하나 더 보내지 않으려는 것이다. 한 페이지의 여러 칸이 같은 요청 하나를 나눠 쓴다.
  */
 import { useEffect, useState } from "react";
-import type { Project, RunLog, ShortsMeta } from "@/lib/content";
+import type { ChannelCard, Project, RunLog, ShortsMeta } from "@/lib/content";
 import { fetchNotes } from "./notify-bell";
 import { useLang } from "./lang";
 
@@ -31,6 +31,8 @@ export interface PrivateData {
   projects: Project[];
   devlogs: PrivateDevlog[];
   shorts: (ShortsMeta & { title: string; titleEn?: string; href?: string })[];
+  /** 공개 전 채널의 홈 "채널" 칸 (lib/channels.ts PUBLIC_CHANNELS) */
+  channels?: ChannelCard[];
   run: RunLog | null;
 }
 
