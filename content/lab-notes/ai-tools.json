@@ -1,1 +1,52 @@
-[]
+[
+  {
+    "id": "2026-12-12-projects-threads",
+    "at": "2026-12-12T14:41:54Z",
+    "tool": "Claude Projects",
+    "task": "vibelog 운영",
+    "text": "새로 바뀐 Claude Projects에서는 메인 대화에 할 일을 말하면 Claude가 일마다 스레드를 따로 열어 맡깁니다. 슬랙에서 업무마다 스레드를 나눠 이야기하던 것과 비슷해서 쓰기 편했습니다.",
+    "textEn": "In the redesigned Claude Projects, I tell the main conversation what needs doing and Claude opens a separate thread for each task. It feels like splitting work into threads in Slack, and it was easy to use.",
+    "image": "/media/lab/ai-tools/claude-projects-threads.png",
+    "width": 1800,
+    "height": 750,
+    "imageNote": "Claude Code 문서의 Projects 구조 그림 — 사용자가 프로젝트 대화에 말하면 Claude가 답하거나 스레드를 열고, 스레드마다 클라우드 세션·브랜치·PR이 따로 있으며, 개요 창이 스레드 상태(검토 준비, 사용자 대기, 작업 중, 쉬는 중)를 모아 보여 준다.",
+    "imageCredit": { "name": "Claude Code 문서", "url": "https://code.claude.com/docs/ko/claude-projects" }
+  },
+  {
+    "id": "2026-12-12-projects-image-marks",
+    "at": "2026-12-12T14:41:54Z",
+    "tool": "Claude Projects",
+    "task": "vibelog 운영",
+    "text": "Claude Projects에서 이미지나 파일에 표시를 해 주는 기능이 전보다 많아져서 좋았습니다. 그런데 그림 속 자리를 좌표로 짚는 것은 아직 정확하지 않았습니다.",
+    "textEn": "Claude Projects now has more ways to mark things on images and files, which I liked. Pointing to a spot in an image by its coordinates still wasn't accurate, though."
+  },
+  {
+    "id": "2026-12-12-projects-thread-report",
+    "at": "2026-12-12T14:41:54Z",
+    "tool": "Claude Projects",
+    "task": "vibelog 운영",
+    "text": "Claude Projects에서 스레드가 일을 끝내도 메인 대화에 끝났다는 소식이 올라오지 않을 때가 자주 있었습니다.",
+    "textEn": "In Claude Projects, a thread often finished its work without the main conversation hearing that it was done."
+  },
+  {
+    "id": "2026-12-12-projects-other-project",
+    "at": "2026-12-12T14:41:54Z",
+    "tool": "Claude Projects",
+    "task": "vibelog 운영",
+    "text": "Claude Projects를 쓰면서 가장 아쉬웠던 점은 다른 프로젝트와 연결할 수 없다는 것이었습니다. 한 프로젝트에서 나눈 대화를 다른 프로젝트로 넘길 수 있으면 좋겠다고 생각했습니다.",
+    "textEn": "What I missed most in Claude Projects was a way to connect with another project. I wished I could pass a conversation from one project over to another."
+  },
+  {
+    "id": "2026-12-12-projects-debug-access",
+    "at": "2026-12-12T14:43:44Z",
+    "tool": "Claude Projects",
+    "task": "vibelog 운영",
+    "text": "프로젝트 설정의 고급 탭에서 디버그 액세스라는 칸을 찾았습니다. 다른 프로젝트의 링크를 붙여 넣으면 정해 둔 기간(기본 7일) 동안 그 프로젝트의 Claude가 이 프로젝트의 채팅과 스레드를 읽을 수 있고, 바꾸지는 못합니다. 아직 써 보지는 않았고 써 볼 생각입니다.",
+    "textEn": "I found a Debug access field in the Advanced tab of the project settings. Paste another project's link, and for a set period (7 days by default) that project's Claude can read this project's chat and threads without changing anything. I haven't tried it yet, but I plan to.",
+    "image": "/media/lab/ai-tools/claude-projects-debug-access.png",
+    "width": 1968,
+    "height": 854,
+    "marks": [{ "x": 0.219, "y": 0.645, "w": 0.755, "h": 0.287 }],
+    "imageNote": "Claude Projects의 프로젝트 설정 고급 탭 — 아래쪽 디버그 액세스 칸: 다른 프로젝트에 디버그 액세스 권한 부여, 프로젝트 링크 입력칸, 유효 기간 7일, 추가 버튼, 해당 프로젝트의 Claude는 이 프로젝트의 채팅과 스레드를 읽을 수 있지만 변경할 수는 없다는 안내."
+  }
+]
