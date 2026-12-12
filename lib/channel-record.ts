@@ -65,7 +65,11 @@ export interface StoredChannelRecord extends ChannelRecord {
 }
 
 /** 칸마다 받는 최대 길이 — 넘치면 자른다 (거절하지 않는다: 캡션이 조금 길다고 기록을 잃지 않게) */
-export const LIMITS = { name: 60, url: 300, title: 200, caption: 4000, prompt: 20000, intent: 1000, images: 10 } as const;
+/**
+ * 칸마다 자르는 길이. 그림·영상 주소(mediaUrl)는 따로 길게 둔다 — 인스타그램 CDN 주소는 서명이 붙어
+ * 600–1,600자인데 다른 주소와 같은 300자로 자르던 때는 서명이 잘려 사본이 전부 403으로 실패했다 (12/12)
+ */
+export const LIMITS = { name: 60, url: 300, mediaUrl: 4000, title: 200, caption: 4000, prompt: 20000, intent: 1000, images: 10 } as const;
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,39}$/;
 
@@ -84,8 +88,11 @@ function text(v: unknown, max: number): string | undefined {
 }
 
 /** https 주소만 받는다. 아니면 undefined */
-export function httpsUrl(v: unknown): string | undefined {
-  const t = text(v, LIMITS.url);
+export function httpsUrl(v: unknown, max: number = LIMITS.url): string | undefined {
+  const raw = typeof v === "string" ? v.trim() : "";
+  // 잘린 주소는 다른 주소다 — 서명이 깨진다. 자르지 않고 버린다
+  if (raw.length > max) return undefined;
+  const t = text(v, max);
   if (!t) return undefined;
   try {
     const u = new URL(t);
@@ -105,7 +112,7 @@ function images(v: unknown): string[] {
   const raw = Array.isArray(v) ? v : typeof v === "string" ? v.split(/[,\n]/) : [];
   const out: string[] = [];
   for (const r of raw) {
-    const u = httpsUrl(typeof r === "string" ? r.trim() : r);
+    const u = httpsUrl(typeof r === "string" ? r.trim() : r, LIMITS.mediaUrl);
     if (u && !out.includes(u)) out.push(u);
     if (out.length >= LIMITS.images) break;
   }
@@ -135,9 +142,9 @@ export function parseChannelRecord(body: unknown, now = new Date()): ChannelReco
   const title = text(b.title, LIMITS.title);
   if (!caption && !title) throw new ChannelRecordError("caption이 비어 있습니다");
 
-  const video = httpsUrl(b.video);
+  const video = httpsUrl(b.video, LIMITS.mediaUrl);
   // 릴스의 표지 그림(인스타 thumbnail_url)은 이미지 목록 맨 앞에 둔다 — 화면이 첫 그림을 표지로 쓴다
-  const thumbnail = httpsUrl(b.thumbnail);
+  const thumbnail = httpsUrl(b.thumbnail, LIMITS.mediaUrl);
   const imgs = images(b.images);
   if (thumbnail && !imgs.includes(thumbnail)) imgs.unshift(thumbnail);
   if (imgs.length > LIMITS.images) imgs.length = LIMITS.images;
