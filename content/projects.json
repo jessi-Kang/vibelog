@@ -22,12 +22,13 @@
       "TypeScript"
     ],
     "repoUrl": "https://github.com/jessi-Kang/vibelog",
+    "branch": "claude/project-thread-gx3r4q",
     "homepage": "https://vibelog.space",
     "language": "TypeScript",
     "lastActivity": "2026-12-12",
-    "weekCommits": 122,
-    "todayCommits": 11,
-    "totalCommits": 716,
+    "weekCommits": 129,
+    "todayCommits": 18,
+    "totalCommits": 723,
     "countsDate": "2026-12-12"
   },
   {
@@ -54,12 +55,11 @@
       "JavaScript"
     ],
     "repoUrl": "https://github.com/jessi-Kang/portfolio-tmp",
-    "branch": "claude/project-thread-92ppev",
     "language": "JavaScript",
     "lastActivity": "2026-12-12",
-    "weekCommits": 39,
-    "todayCommits": 8,
-    "totalCommits": 43,
+    "weekCommits": 38,
+    "todayCommits": 7,
+    "totalCommits": 42,
     "countsDate": "2026-12-12",
     "theme": "blueprint",
     "hidden": true,
