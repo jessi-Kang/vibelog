@@ -45,11 +45,11 @@ export interface NearbyPost {
   prs?: number;
   intro?: boolean;
   hasFail?: boolean;
-  /** 채널 로그면 원료 게시물 수 — 커밋 수 자리에 쓴다 */
+  /** 채널로그면 원료 게시물 수 — 커밋 수 자리에 쓴다 */
   channelPosts?: number;
 }
 
-/** 채널 로그의 원료 게시물 (lib/content.ts ChannelPostRef와 같은 모양) */
+/** 채널로그의 원료 게시물 (lib/content.ts ChannelPostRef와 같은 모양) */
 export interface ChannelPost {
   postedAt: string;
   permalink?: string;
@@ -85,7 +85,7 @@ export interface PostData {
   sectionsEn: { did?: string; why?: string; fail?: string; next?: string; built?: string; news?: string };
   /** 프로젝트 소개 글 — 커밋이 아니라 레포 코드를 읽고 쓴 그 프로젝트의 첫 글 (scripts/intro.ts) */
   intro?: boolean;
-  /** 채널 로그 — 커밋 대신 SNS 게시물로 쓴 글 (scripts/channel-log.ts) */
+  /** 채널로그 — 커밋 대신 SNS 게시물로 쓴 글 (scripts/channel-log.ts) */
   channel?: { platform: string; posts: ChannelPost[] };
   /** 화면에 쓰는 프로젝트 이름과, 소개 글이 코드를 읽고 쓴 프로젝트 설명 */
   project: {
@@ -222,17 +222,16 @@ export function PostClient({
   /** 숨긴 프로젝트의 글 — 관리자 전용 주소(/private/p/…)로만 열린다. "숨김" 칩을 달고 댓글은 두지 않는다 */
   hidden?: boolean;
 }) {
-  // 채널은 프로젝트 페이지가 없다 — 그 채널만 거른 전체 피드로 보낸다
+  // 채널로그는 채널 페이지로 — 프로젝트 페이지와 같은 급이다
   const projectHref = post.channel
-    ? `/log?project=${post.repo}`
+    ? `/channels/${post.repo}`
     : hidden
       ? `/private/projects/${post.repo}`
       : `/projects/${post.repo}`;
   const { lang, setLang } = useLang(); // 전역 설정 — 헤더의 KO/EN 스위치
   // 바깥에서 바로 들어온 글의 뒤로는 그 글의 프로젝트 페이지로 (lib/nav-memory.ts)
   useEffect(() => {
-    if (post.channel) return; // 채널은 돌아갈 프로젝트 페이지가 없다
-    setPostRepo(post.repo);
+    setPostRepo(post.repo, Boolean(post.channel));
     return () => setPostRepo(undefined);
   }, [post.repo, post.channel]);
   const [media, setMedia] = useState<LightboxMedia | null>(null);
@@ -319,7 +318,7 @@ export function PostClient({
             <span className="whitespace-nowrap font-sans">
               {en
                 ? `${post.channel.posts.length} post${post.channel.posts.length === 1 ? "" : "s"} · channel log`
-                : `게시물 ${post.channel.posts.length}개 · 채널 로그`}
+                : `게시물 ${post.channel.posts.length}개 · 채널로그`}
             </span>
           </>
         )}
@@ -489,7 +488,7 @@ export function PostClient({
       }}
     />
   );
-  // 채널 로그는 쇼츠 자리에 그 글이 읽은 게시물을 전부 세운다 — 글 한 편이 게시물 여러 개를 모아 쓰므로,
+  // 채널로그는 쇼츠 자리에 그 글이 읽은 게시물을 전부 세운다 — 글 한 편이 게시물 여러 개를 모아 쓰므로,
   // 하나만 세우면 나머지가 어느 것인지 알 수 없다. 번호·형식·날짜로 하나씩 갈라 보이고, 누르면 릴스는 재생,
   // 사진은 크게 보기. 글이 다룬 순서(올린 순서)대로 둔다
   // 캡션은 원문이 한국어다 — 영어로 읽는 중이면 번역한 첫 줄을 쓴다 (없으면 원문)
@@ -640,7 +639,7 @@ export function PostClient({
           </Card>
         </section>
       )}
-      {/* 채널 로그의 원료(게시물)는 쇼츠 자리에 번호를 붙여 하나씩 둔다 — 위 channelAside */}
+      {/* 채널로그의 원료(게시물)는 쇼츠 자리에 번호를 붙여 하나씩 둔다 — 위 channelAside */}
       {/* 숨긴 글에는 댓글을 두지 않는다 — 방문자가 볼 수 없는 글이다 */}
       {!hidden && <Comments postId={postId(post.repo, post.date)} />}
       {/* 이어 읽기 — 홈에서 최근 글을 보고 들어온 사람이 홈으로 돌아가지 않고 다음 글로 간다.

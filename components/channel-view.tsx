@@ -1,7 +1,7 @@
 /**
  * 채널 페이지 본문 (/channels/<slug>) — 프로젝트 페이지와 같은 틀: 왼쪽에 채널 카드(이름·설명·사실),
- * 오른쪽에 그 채널의 게시물 격자와 채널 로그 목록. 채널에는 커밋·상태·스택이 없어서 사실 목록은
- * 게시물 수와 날짜로 채운다. 게시물을 누르면 그 게시물을 다룬 채널 로그로 간다.
+ * 오른쪽에 채널로그·게시물 탭(프로젝트 페이지의 데브로그·쇼츠 탭과 같은 짜임). 채널에는 커밋·상태·스택이 없어서 사실 목록은
+ * 게시물 수와 날짜로 채운다. 게시물을 누르면 그 게시물을 다룬 채널로그로 간다.
  */
 import Image from "next/image";
 import Link from "next/link";
@@ -9,7 +9,8 @@ import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
 import { T } from "@/components/lang";
-import { Card, SectionHeader } from "@/components/ui";
+import { Card } from "@/components/ui";
+import { ViewTabs } from "@/components/view-tabs";
 import { DevlogTimelineEntry } from "@/components/vibelog";
 import { fmtDate } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
@@ -61,7 +62,7 @@ export function ChannelView({ channel, logs }: { channel: ChannelInfo; logs: Dev
         en={`${posts.length}${reels || photos ? ` (${reels} reel${reels === 1 ? "" : "s"} · ${photos} photo post${photos === 1 ? "" : "s"})` : ""}`}
       />,
     ],
-    ["l", <T key="k3" ko="채널 로그" en="channel logs" />, <T key="v3" ko={`${logs.length}편`} en={String(logs.length)} />],
+    ["l", <T key="k3" ko="채널로그" en="channel logs" />, <T key="v3" ko={`${logs.length}편`} en={String(logs.length)} />],
     ["f", <T key="k4" ko="첫 게시물" en="first post" />, first ? kstDay(first) : "—"],
     ["e", <T key="k5" ko="마지막 게시물" en="latest post" />, last ? kstDay(last) : "—"],
   ];
@@ -108,9 +109,8 @@ export function ChannelView({ channel, logs }: { channel: ChannelInfo; logs: Dev
     </Card>
   );
 
-  const grid = posts.length > 0 && (
+  const grid = (
     <section data-grid className="flex flex-col gap-3.5">
-      <SectionHeader title={<T ko="게시물" en="Posts" />} />
       <ul className="m-0 grid list-none grid-cols-3 gap-1.5 p-0 sm:gap-2">
         {posts.map((p) => {
           const label = p.caption;
@@ -140,7 +140,6 @@ export function ChannelView({ channel, logs }: { channel: ChannelInfo; logs: Dev
 
   const timeline = (
     <section className="flex flex-col gap-3.5">
-      <SectionHeader title={<T ko="채널 로그" en="Channel logs" />} />
       <div className="flex flex-col gap-7">
         {logs.map((d, i) => (
           <DevlogTimelineEntry
@@ -170,10 +169,13 @@ export function ChannelView({ channel, logs }: { channel: ChannelInfo; logs: Dev
     <PageContainer>
       <div className="contents lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-12">
         <div className="contents lg:sticky lg:top-[90px] lg:block">{head}</div>
-        <div className="flex flex-col gap-10">
-          {grid}
-          {timeline}
-        </div>
+        <ViewTabs
+          label={`${channel.name} 보기`}
+          tabs={[
+            { key: "logs", ko: "채널로그", en: "Channel log", count: logs.length, body: timeline },
+            { key: "posts", ko: "게시물", en: "Posts", count: posts.length, body: grid },
+          ]}
+        />
       </div>
     </PageContainer>
   );

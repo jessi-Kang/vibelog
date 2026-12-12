@@ -7,16 +7,29 @@ import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
 import { T } from "@/components/lang";
-import { Card, EmptyState, SectionHeader, ShortMark, StatusBadge } from "@/components/ui";
+import { Card, EmptyState, ShortMark, StatusBadge } from "@/components/ui";
 import { DevlogTimelineEntry } from "@/components/vibelog";
 import { LiveLastActive, LiveRepoStat } from "@/components/live-stats";
 import { fmtDate, humanizeLastActive } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
 import { publicHomepage } from "@/lib/public-homepage";
 import { HiddenChip } from "@/components/private-data";
-import type { DevlogEntry, Project } from "@/lib/content";
+import type { DevlogEntry, Project, ShortsMeta } from "@/lib/content";
+import { ViewTabs } from "@/components/view-tabs";
+import { ShortsGrid } from "@/components/shorts-grid";
 
-export function ProjectView({ project, logs, hidden = false }: { project: Project; logs: DevlogEntry[]; hidden?: boolean }) {
+export function ProjectView({
+  project,
+  logs,
+  shorts = [],
+  hidden = false,
+}: {
+  project: Project;
+  logs: DevlogEntry[];
+  /** 이 프로젝트의 쇼츠 — 쇼츠 탭 (글 제목을 붙여서 넘긴다) */
+  shorts?: ShortsMeta[];
+  hidden?: boolean;
+}) {
   const postHref = (d: DevlogEntry) => (hidden ? `/private${postPath(d)}` : postPath(d));
   // 소개 글은 그날 한 일이 아니라 숫자에 넣지 않는다 — 나중에 넣은 소개 글은 날짜도 첫 글 하루 전으로 지어 붙인 것이다
   const dayLogs = logs.filter((d) => !d.intro);
@@ -126,11 +139,6 @@ export function ProjectView({ project, logs, hidden = false }: { project: Projec
 
   const timeline = (
     <section className="flex flex-col gap-3.5">
-      <SectionHeader
-        title={<T ko="데브로그" en="Devlog" />}
-        // 개수는 위 사실 목록의 "데브로그"가 이미 말한다. 옆에 붙이던 규칙 문구는
-        // 정보 없이 꾸미기만 하는 말이라 뺐다
-      />
       {logs.length === 0 ? (
         <EmptyState
           title={
@@ -198,7 +206,33 @@ export function ProjectView({ project, logs, hidden = false }: { project: Projec
     <PageContainer>
       <div className="contents lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-12">
         <div className="contents lg:sticky lg:top-[90px] lg:block">{head}</div>
-        {timeline}
+        {/* 데브로그·쇼츠 탭 — 채널 페이지(채널로그·게시물)와 같은 짜임 (components/view-tabs.tsx) */}
+        <ViewTabs
+          label={`${project.name} 보기`}
+          tabs={[
+            { key: "devlog", ko: "데브로그", en: "Devlog", count: dayLogs.length, body: timeline },
+            {
+              key: "shorts",
+              ko: "쇼츠",
+              en: "Shorts",
+              count: shorts.length,
+              body:
+                shorts.length > 0 ? (
+                  <ShortsGrid shorts={shorts} />
+                ) : (
+                  <EmptyState
+                    title={<T ko="아직 이 프로젝트의 쇼츠가 없습니다" en="No shorts for this project yet" />}
+                    body={
+                      <T
+                        ko="쇼츠는 화면에서 달라진 것이 있는 날에만 만듭니다."
+                        en="A short is made only on days when something visible changed."
+                      />
+                    }
+                  />
+                ),
+            },
+          ]}
+        />
       </div>
     </PageContainer>
   );

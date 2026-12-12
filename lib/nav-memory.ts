@@ -11,7 +11,7 @@
  * 직전 페이지가 바로 그 목록이면 진짜 뒤로를 써서 스크롤 위치를 지킨다.
  *
  * - 글(/p/…): 들어온 목록으로. 바깥에서 바로 들어왔으면 그 글의 프로젝트 페이지로.
- * - 프로젝트 페이지: 들어온 목록(홈·데브로그·쇼츠)으로. 없으면 홈.
+ * - 프로젝트·채널 페이지: 들어온 목록(홈·프로젝트·채널·로그·쇼츠)으로. 없으면 홈.
  */
 import { projectName } from "./project-name";
 
@@ -35,8 +35,10 @@ const set = (k: string, v: string) => {
   }
 };
 
-const isTop = (path: string) => path === "/" || path === "/log" || path === "/shorts";
-const isProject = (path: string) => /^\/projects\/[^/]+$/.test(path);
+const isTop = (path: string) =>
+  path === "/" || path === "/log" || path === "/shorts" || path === "/projects" || path === "/channels";
+// 프로젝트 페이지와 채널 페이지는 같은 급이다 — 둘 다 글로 들어가는 목록이다
+const isProject = (path: string) => /^\/(projects|channels)\/[^/]+$/.test(path);
 
 /** 페이지에 들어올 때 (Shell이 주소가 바뀔 때마다 부른다) */
 export function rememberPage(pathname: string, search: string): void {
@@ -77,12 +79,14 @@ function labelOf(href: string): BackTarget {
       : { href, ko, en };
   if (path === "/log") return withProj("로그", "Log");
   if (path === "/shorts") return withProj("쇼츠", "Shorts");
-  const m = path.match(/^\/projects\/([^/]+)$/);
+  if (path === "/projects") return { href, ko: "프로젝트", en: "Projects" };
+  if (path === "/channels") return { href, ko: "채널", en: "Channels" };
+  const m = path.match(/^\/(?:projects|channels)\/([^/]+)$/);
   if (m) {
     const slug = decodeURIComponent(m[1]);
     return { href, ko: projectName(slug), en: projectName(slug, true) };
   }
-  return { href: "/", ko: "프로젝트", en: "Projects" };
+  return { href: "/", ko: "홈", en: "Home" };
 }
 
 /**
@@ -98,16 +102,18 @@ export function backTarget(pathname: string, postRepo?: string, memory = true): 
   }
   const list = read ? get(LIST) : null;
   if (list) return labelOf(list);
-  if (postRepo) return labelOf(`/projects/${encodeURIComponent(postRepo)}`);
+  if (postRepo) return labelOf(`/${postChannel ? "channels" : "projects"}/${encodeURIComponent(postRepo)}`);
   return labelOf("/log");
 }
 
 /** 글 페이지가 자기 레포를 알려 둔다 — 바깥에서 바로 들어온 글의 뒤로 목적지 */
 let postRepo: string | undefined;
+let postChannel = false;
 // 헤더(뒤로 버튼)가 글 본문보다 먼저 그려져서, 글이 레포를 알려 주면 다시 계산하게 알린다
 const listeners = new Set<() => void>();
-export function setPostRepo(repo: string | undefined): void {
+export function setPostRepo(repo: string | undefined, channel = false): void {
   postRepo = repo;
+  postChannel = Boolean(repo) && channel;
   listeners.forEach((f) => f());
 }
 export function onPostRepo(f: () => void): () => void {
@@ -116,6 +122,10 @@ export function onPostRepo(f: () => void): () => void {
 }
 export function currentPostRepo(): string | undefined {
   return postRepo;
+}
+/** 지금 글이 채널로그인가 — 메뉴 밑줄을 "채널"에 긋는다 */
+export function currentPostChannel(): boolean {
+  return postChannel;
 }
 
 /** 직전 페이지가 바로 그 목록인가 — 그러면 진짜 뒤로를 써서 스크롤 위치를 지킨다 */

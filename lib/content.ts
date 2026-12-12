@@ -93,7 +93,7 @@ export interface DevlogEntry {
    * 넣은 프로젝트는 번호가 밀려, 이미 만든 쇼츠에 박힌 DAY 번호와 어긋나기 때문이다.
    */
   intro?: boolean;
-  /** 채널 로그 — GitHub 없이 운영하는 채널의 기록으로 쓴 글 (scripts/channel-log.ts). 커밋 대신 게시물이 원료다 */
+  /** 채널로그 — GitHub 없이 운영하는 채널의 기록으로 쓴 글 (scripts/channel-log.ts). 커밋 대신 게시물이 원료다 */
   channel?: ChannelPostInfo;
 }
 
@@ -479,7 +479,7 @@ function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
 }
 
 export function getDevlogs(repo?: string, opts: ContentOpts = {}): DevlogEntry[] {
-  // 채널 로그(content/channel/<slug>/)도 같은 목록에 섞는다 — 홈·피드·글 주소·댓글·RSS가 그대로 쓴다
+  // 채널로그(content/channel/<slug>/)도 같은 목록에 섞는다 — 홈·피드·글 주소·댓글·RSS가 그대로 쓴다
   const channelDir = path.join(CONTENT_DIR, "channel");
   const dirs = [path.join(CONTENT_DIR, "devlog"), channelDir].filter((d) => fs.existsSync(d));
   const names = (dir: string) =>
@@ -587,6 +587,14 @@ export function getShorts(opts: ContentOpts = {}): ShortsMeta[] {
   return out.sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/** 한 프로젝트의 쇼츠 — 글 제목을 붙여서 (프로젝트 페이지의 쇼츠 탭) */
+export function getProjectShorts(repo: string, opts: ContentOpts = {}): ShortsMeta[] {
+  const logs = getDevlogs(repo, opts);
+  return getShorts(opts)
+    .filter((s) => s.repo === repo)
+    .map((s) => ({ ...s, title: logs.find((d) => d.date === s.date)?.title ?? `${s.repo} · ${s.date}` }));
+}
+
 /* ---------- run log ---------- */
 
 export function getRunLog(opts: ContentOpts = {}): RunLog | null {
@@ -645,13 +653,13 @@ export function hiddenChannelSlugs(): string[] {
   return [...new Set([...allChannels().map((c) => c.slug), ...dirs])].filter(isHiddenChannel);
 }
 
-/** 홈 "채널" 칸 — 채널 로그가 한 편이라도 있는 채널만 (시안 docs 채널 로그 B안) */
+/** 홈 "채널" 칸 — 채널로그가 한 편이라도 있는 채널만 (시안 docs 채널로그 B안) */
 export interface ChannelCard {
   slug: string;
   name: string;
   nameEn?: string;
   platform: string;
-  /** 지금까지 채널 로그가 읽은 게시물 수 */
+  /** 지금까지 채널로그가 읽은 게시물 수 */
   posts: number;
   logs: number;
   lastDate: string;

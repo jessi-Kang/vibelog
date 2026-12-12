@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const c = channelOf(slug);
   if (!c || isHiddenChannel(slug)) return { title: slug };
-  const description = c.about ?? `${c.name} 채널 로그`;
+  const description = c.about ?? `${c.name} 채널로그`;
   return {
     title: c.name,
     description,

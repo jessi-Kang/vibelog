@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectView } from "@/components/project-view";
-import { getDevlogs, getProject, getProjects } from "@/lib/content";
+import { getDevlogs, getProject, getProjectShorts, getProjects } from "@/lib/content";
 import { projectBlurb } from "@/lib/project-name";
 
 interface Props {
@@ -34,5 +34,5 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
-  return <ProjectView project={project} logs={getDevlogs(project.slug)} />;
+  return <ProjectView project={project} logs={getDevlogs(project.slug)} shorts={getProjectShorts(project.slug)} />;
 }

@@ -5,7 +5,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectView } from "@/components/project-view";
-import { getDevlogs, getProject } from "@/lib/content";
+import { getDevlogs, getProject, getProjectShorts } from "@/lib/content";
+import { postPath } from "@/lib/post-id";
 import { hasDb } from "@/lib/db";
 import { isHiddenProject } from "@/lib/hidden-projects";
 import { viewer } from "@/lib/session";
@@ -20,5 +21,5 @@ export default async function PrivateProjectPage({ params }: { params: Promise<{
   if (!isHiddenProject(slug)) notFound();
   const project = getProject(slug, { all: true });
   if (!project) notFound();
-  return <ProjectView project={project} logs={getDevlogs(slug, { all: true })} hidden />;
+  return <ProjectView project={project} logs={getDevlogs(slug, { all: true })} shorts={getProjectShorts(slug, { all: true }).map((x) => ({ ...x, href: `/private${postPath(x)}` }))} hidden />;
 }
