@@ -14,6 +14,7 @@ import { fmtDate, humanizeLastActive } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
 import { publicHomepage } from "@/lib/public-homepage";
 import { HiddenChip } from "@/components/private-data";
+import { VisibilityToggle } from "@/components/visibility-toggle";
 import type { DevlogEntry, Project, ShortsMeta } from "@/lib/content";
 import { ViewTabs } from "@/components/view-tabs";
 import { ShortsGrid } from "@/components/shorts-grid";
@@ -134,6 +135,7 @@ export function ProjectView({
         />
       )}
       </section>
+      <VisibilityToggle kind="project" id={project.slug} hidden={hidden} className="mt-4" />
     </Card>
   );
 

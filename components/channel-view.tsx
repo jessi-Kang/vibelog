@@ -14,6 +14,8 @@ import { ViewTabs } from "@/components/view-tabs";
 import { DevlogTimelineEntry } from "@/components/vibelog";
 import { fmtDate } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
+import { HiddenChip } from "@/components/private-data";
+import { VisibilityToggle } from "@/components/visibility-toggle";
 import { CHANNEL_ICONS, PLATFORM_NAME, platformUrl, type ChannelInfo } from "@/lib/channels";
 import type { ChannelPostRef, DevlogEntry } from "@/lib/content";
 
@@ -38,7 +40,9 @@ function StackMark() {
 
 const kstDay = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 
-export function ChannelView({ channel, logs }: { channel: ChannelInfo; logs: DevlogEntry[] }) {
+export function ChannelView({ channel, logs, hidden = false }: { channel: ChannelInfo; logs: DevlogEntry[]; hidden?: boolean }) {
+  // 숨긴 채널은 관리자 전용 주소(/private/channels/<slug>)에서 열리고, 글도 /private/p/…로 간다
+  const href = (d: DevlogEntry) => (hidden ? `/private${postPath(d)}` : postPath(d));
   const color = projectColor(channel.slug);
   const posts: (ChannelPostRef & { log: DevlogEntry })[] = logs
     .flatMap((d) => (d.channel?.posts ?? []).map((p) => ({ ...p, log: d })))
@@ -74,6 +78,11 @@ export function ChannelView({ channel, logs }: { channel: ChannelInfo; logs: Dev
           <div className="flex items-start justify-between gap-3">
             <h1 className="m-0 text-xl font-bold tracking-[-.01em] lg:text-[26px]" style={{ color }}>
               <T ko={channel.name} en={channel.nameEn ?? channel.name} />
+              {hidden && (
+                <span className="ml-2 inline-block align-middle">
+                  <HiddenChip />
+                </span>
+              )}
             </h1>
             <ProjectIcon icon={CHANNEL_ICONS[channel.platform]} className="mt-0.5 lg:mt-1" style={{ color }} />
           </div>
@@ -106,6 +115,7 @@ export function ChannelView({ channel, logs }: { channel: ChannelInfo; logs: Dev
           ))}
         </dl>
       </section>
+      <VisibilityToggle kind="channel" id={channel.slug} hidden={hidden} className="mt-4" />
     </Card>
   );
 
@@ -117,7 +127,7 @@ export function ChannelView({ channel, logs }: { channel: ChannelInfo; logs: Dev
           return (
             <li key={`${p.postedAt}-${p.permalink ?? ""}`}>
               <Link
-                href={postPath(p.log)}
+                href={href(p.log)}
                 aria-label={label}
                 className="group relative block aspect-[3/4] overflow-hidden rounded-sm bg-panel2"
               >
@@ -144,7 +154,7 @@ export function ChannelView({ channel, logs }: { channel: ChannelInfo; logs: Dev
         {logs.map((d, i) => (
           <DevlogTimelineEntry
             key={d.date}
-            href={postPath(d)}
+            href={href(d)}
             date={<T ko={fmtDate(d.date)} en={fmtDate(d.date, "en")} />}
             title={<T ko={d.title} en={d.titleEn ?? d.title} />}
             summary={d.summary ? <T ko={d.summary} en={d.summaryEn ?? d.summary} /> : undefined}

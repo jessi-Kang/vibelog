@@ -7,6 +7,9 @@ import { PostClient } from "@/components/post-client";
 import { fmtDate, fmtShort, getProject, type DevlogEntry } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
 import { projectIconOf, projectName } from "@/lib/project-name";
+import { isHiddenProject } from "@/lib/hidden-projects";
+import { isHiddenChannel, isHiddenPost } from "@/lib/visibility";
+import { VisibilityToggle } from "@/components/visibility-toggle";
 
 export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: DevlogEntry[]; hidden?: boolean }) {
   const project = getProject(d.repo, { all: hidden });
@@ -33,8 +36,14 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
   // 소개 글 — 이 글 제목 아래 프로젝트 설명이 여기로 간다. 소개 글 자신에는 붙이지 않는다
   const intro = d.intro ? undefined : all.find((x) => x.repo === d.repo && x.intro);
 
+  // 글 하나의 숨김·공개 — 프로젝트·채널째 숨겨져 있으면 그쪽 페이지에서 바꾼다 (글만 공개해도 안 보이므로)
+  const parentHidden = d.channel ? isHiddenChannel(d.repo) : isHiddenProject(d.repo);
+
   return (
     <>
+      {!parentHidden && (
+        <VisibilityToggle kind="post" id={`${d.repo}/${d.date}`} hidden={isHiddenPost(d.repo, d.date)} className="mb-6" />
+      )}
       {!hidden && (
         <script
           type="application/ld+json"
