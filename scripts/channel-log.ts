@@ -30,6 +30,9 @@ import { fmtTally, noteUsage, takeUsage } from "./usage";
 export const MIN_CHANNEL_POSTS = 3;
 const CHANNEL_DIR = path.join(process.cwd(), "content", "channel");
 export const STATE_FILE = path.join(process.cwd(), "content", "channel-state.json");
+/** 최근 게시물 시각 — 홈 잔디의 밑줄. 채널로그 글이 되기 전(게시물 3개가 모이기 전)의 게시물도 담는다 */
+export const ACTIVITY_FILE = path.join(process.cwd(), "content", "channel-activity.json");
+const ACTIVITY_DAYS = 8;
 const CHANNELS_FILE = path.join(process.cwd(), "content", "channels.json");
 const MODEL = "claude-opus-5-5";
 
@@ -349,6 +352,15 @@ export async function runChannelLogs(date: string, runLines: RunLine[]): Promise
     if (isTestChannel(r.channel)) continue;
     groups.set(r.channel, [...(groups.get(r.channel) ?? []), r]);
   }
+
+  // 홈 잔디는 최근 7일만 그린다 — 하루 여유를 두고 8일치 시각만 적는다. 캡션·주소는 적지 않는다
+  const cutoff = Date.now() - ACTIVITY_DAYS * 86_400_000;
+  const activity: Record<string, string[]> = {};
+  for (const [slug, all] of groups) {
+    const times = [...new Set(all.map((r) => r.postedAt).filter((t) => new Date(t).getTime() >= cutoff))].sort();
+    if (times.length) activity[slug] = times;
+  }
+  fs.writeFileSync(ACTIVITY_FILE, `${JSON.stringify(activity, null, 2)}\n`);
 
   let written = 0;
   for (const [slug, all] of groups) {
