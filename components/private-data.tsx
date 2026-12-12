@@ -32,7 +32,7 @@ export interface PrivateData {
   devlogs: PrivateDevlog[];
   shorts: (ShortsMeta & { title: string; titleEn?: string; href?: string })[];
   /** 공개 전 채널의 홈 "채널" 칸 (lib/channels.ts PUBLIC_CHANNELS) */
-  channels?: ChannelCard[];
+  channels?: (ChannelCard & { hiddenChannel?: boolean; visibleLogs?: number })[];
   run: RunLog | null;
 }
 

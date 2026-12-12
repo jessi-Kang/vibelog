@@ -18,8 +18,13 @@ export function HomeChannels({ channels: publicChannels }: { channels: ChannelCa
   const { lang } = useLang();
   const en = lang === "en";
   const priv = usePrivate();
-  const hidden = new Set((priv?.channels ?? []).map((c) => c.slug));
-  const channels = [...publicChannels, ...(priv?.channels ?? [])].sort((a, b) => b.lastDate.localeCompare(a.lastDate));
+  // 관리자 칸이 같은 채널의 공개 칸을 대신한다 — 숨긴 글까지 센 수라서. 채널째 숨겼으면 관리자 주소로,
+  // 글만 숨긴 공개 채널은 공개 주소로 잇는다. 방문자에게 보이는 글이 하나도 없으면 "숨김" 칩을 단다
+  const privCards = priv?.channels ?? [];
+  const bySlug = new Map([...publicChannels, ...privCards].map((c) => [c.slug, c] as const));
+  const hiddenChannel = new Set(privCards.filter((c) => c.hiddenChannel).map((c) => c.slug));
+  const chip = new Set(privCards.filter((c) => c.hiddenChannel || c.visibleLogs === 0).map((c) => c.slug));
+  const channels = [...bySlug.values()].sort((a, b) => b.lastDate.localeCompare(a.lastDate));
   if (channels.length === 0) return null;
   return (
     <section className="flex flex-col gap-3.5">
@@ -28,7 +33,7 @@ export function HomeChannels({ channels: publicChannels }: { channels: ChannelCa
         {channels.map((c, i) => (
           <Link
             key={c.slug}
-            href={hidden.has(c.slug) ? `/private/channels/${c.slug}` : `/channels/${c.slug}`}
+            href={hiddenChannel.has(c.slug) ? `/private/channels/${c.slug}` : `/channels/${c.slug}`}
             className={`flex items-center gap-3 px-[18px] py-3 transition-colors duration-150 hover:bg-panel2 ${
               i < channels.length - 1 ? "border-b border-line" : ""
             }`}
@@ -42,7 +47,7 @@ export function HomeChannels({ channels: publicChannels }: { channels: ChannelCa
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="flex min-w-0 items-center gap-2">
                 <span className="truncate font-sans text-base font-medium text-ink">{en ? (c.nameEn ?? c.name) : c.name}</span>
-                {hidden.has(c.slug) && <HiddenChip />}
+                {chip.has(c.slug) && <HiddenChip />}
               </span>
               <span className="font-sans text-xs tabular-nums text-muted">
                 {PLATFORM_NAME[c.platform]?.[en ? "en" : "ko"] ?? c.platform}
