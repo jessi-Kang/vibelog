@@ -58,6 +58,11 @@ on:
         description: "글을 지금 지시문으로 다시 써서 원래 글과 나란히 보기 — 예: vibelog/2026-09-22,apart/2026-09-21. 발행 안 함, 결과는 실행 요약에 (글당 Opus 1–2번)"
         required: false
         default: ""
+      lab:
+        description: "랩로그만 지금 쓰기 — true면 실험실 메모가 3개 이상 모인 주제의 랩로그를 바로 쓴다. 레포 글·쇼츠는 안 건드린다 (주제마다 Opus 1–2번)"
+        required: false
+        type: boolean
+        default: false
       guard:
         description: "중복 방지 — 이 밤에 이미 발행했으면 조용히 종료. 예약 대신 부르는 쪽(Vercel Cron)이 true로 넣는다. 손으로 돌릴 때는 비운다"
         required: false
@@ -97,7 +102,7 @@ jobs:
 
       # ---- 쇼츠 툴체인 (ELEVENLABS 키가 있을 때만 — 없으면 run.ts가 쇼츠를 건너뜀) ----
       - name: Install shorts toolchain (ffmpeg, CJK fonts, Chromium)
-        if: ${{ env.HAS_ELEVENLABS == 'true' && !inputs.preview && !inputs.script_only }}
+        if: ${{ env.HAS_ELEVENLABS == 'true' && !inputs.preview && !inputs.script_only && !inputs.lab }}
         run: |
           # 러너에 기본 등록된 크롬·엣지 저장소는 쓰지 않는데, 갱신 경합
           # (Hash Sum mismatch)으로 실행을 두 번 죽였다(run #14·#15 — .list만
@@ -110,7 +115,7 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Install video (Remotion) deps
-        if: ${{ env.HAS_ELEVENLABS == 'true' && !inputs.preview && !inputs.script_only }}
+        if: ${{ env.HAS_ELEVENLABS == 'true' && !inputs.preview && !inputs.script_only && !inputs.lab }}
         working-directory: video
         run: npm ci
 
@@ -129,6 +134,9 @@ jobs:
                 echo "REGEN_FAILED=$REGEN_FAILED $t" >> "$GITHUB_ENV"
               fi
             done
+          elif [ "$LAB" = "true" ]; then
+            # 랩로그만 — 실험실 메모로 글을 쓴다 (scripts/lab-log.ts). 레포 글·쇼츠는 안 건드린다
+            npx tsx scripts/run.ts --lab-only
           elif [ -n "$INTRO" ]; then
             # 소개 글 — 레포 코드를 읽고 쓴다 (scripts/intro.ts). 일반 글·쇼츠는 안 건드린다
             npx tsx scripts/intro.ts "$INTRO"
@@ -171,6 +179,7 @@ jobs:
           INTRO: ${{ inputs.intro }}
           PREVIEW: ${{ inputs.preview }}
           REWRITE: ${{ inputs.rewrite }}
+          LAB: ${{ inputs.lab }}
           # 예약 회차와, 예약을 대신하는 호출(Vercel Cron → guard: true)에만
           # 켠다 — 이 밤에 이미 발행했으면 조용히 종료해 이중 발행·TTS 중복
           # 비용을 막는다. 손으로 돌리는 Run workflow는 가드 없음.
@@ -215,6 +224,7 @@ jobs:
           FIGURES: ${{ inputs.figures }}
           INTRO: ${{ inputs.intro }}
           REWRITE: ${{ inputs.rewrite }}
+          LAB: ${{ inputs.lab }}
         run: |
           git config user.name "vibelog-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -230,6 +240,8 @@ jobs:
           else
             if [ -n "$REWRITE" ]; then
               git commit -m "chore: 지난 글 다시 씀 ($REWRITE)"
+            elif [ "$LAB" = "true" ]; then
+              git commit -m "chore: 랩로그 발행"
             elif [ -n "$INTRO" ]; then
               git commit -m "chore: 프로젝트 소개 글 ($INTRO)"
             elif [ -n "$FIGURES" ]; then
