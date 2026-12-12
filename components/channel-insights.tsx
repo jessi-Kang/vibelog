@@ -13,6 +13,8 @@ import Image from "next/image";
 import { useLang } from "./lang";
 import { fmtNum } from "@/lib/format";
 import { multiKind, type InsightPostView, type InsightsView } from "@/lib/channel-insights";
+import { MediaLightbox, type LightboxMedia } from "./lightbox";
+import { PlayMark, StackMark, postMedia, postMediaLabel } from "./channel-posts-grid";
 
 const POST_COLOR = ["var(--color-line-strong)", "var(--color-post-1)", "var(--color-post-2)", "var(--color-post-3)", "var(--color-post-4)"];
 const colorOf = (p: InsightPostView) => POST_COLOR[p.color ?? 0];
@@ -527,7 +529,7 @@ function FollowerLine({ days, posts, en }: { days: InsightsView["days"]; posts: 
 
 // ---- 게시물 카드 ----
 
-function PostCard({ p, tone, en }: { p: InsightPostView; tone: Record<string, "good" | "bad" | undefined>; en: boolean }) {
+function PostCard({ p, tone, en, onOpen }: { p: InsightPostView; tone: Record<string, "good" | "bad" | undefined>; en: boolean; onOpen: (p: InsightPostView) => void }) {
   const s = p.latest;
   const reel = p.type === "reel";
   const caption = (en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0];
@@ -558,9 +560,26 @@ function PostCard({ p, tone, en }: { p: InsightPostView; tone: Record<string, "g
   const kind = reel ? (en ? "Reel" : "릴스") : p.count ? multiKind(p.count, p.videos, en) : en ? "Photo" : "사진";
   return (
     <article className="grid items-start gap-3 rounded-lg border border-line bg-panel p-3 [grid-template-areas:'img_head'_'mx_mx'_'when_when'] [grid-template-columns:56px_minmax(0,1fr)] sm:gap-x-4 sm:gap-y-2.5 sm:p-4 sm:[grid-template-areas:'img_head'_'img_mx'_'img_when'] sm:[grid-template-columns:150px_minmax(0,1fr)]">
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md bg-panel2 [grid-area:img]">
-        {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 640px) 150px, 56px" className="object-cover object-center" />}
-      </div>
+      {/* 표지를 누르면 게시물 탭과 같은 팝업으로 게시물을 본다 — 성과를 읽다 무슨 게시물이었는지 궁금해지는 자리다 (12/12) */}
+      {postMedia(p, caption) ? (
+        <button
+          type="button"
+          onClick={() => onOpen(p)}
+          aria-label={postMediaLabel(p, caption, en)}
+          className="group relative block aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-md border-0 bg-panel2 p-0 [grid-area:img]"
+        >
+          {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 640px) 150px, 56px" className="object-cover object-center transition-opacity duration-150 group-hover:opacity-85" />}
+          {(p.type === "reel" || (p.count ?? 0) > 1) && (
+            <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/55 text-white sm:right-1.5 sm:top-1.5 sm:h-6 sm:w-6">
+              {p.type === "reel" ? <PlayMark /> : <StackMark />}
+            </span>
+          )}
+        </button>
+      ) : (
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md bg-panel2 [grid-area:img]">
+          {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 640px) 150px, 56px" className="object-cover object-center" />}
+        </div>
+      )}
       <div className="flex min-w-0 flex-col gap-1.5 [grid-area:head]">
         <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
           <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />
@@ -599,6 +618,9 @@ export function ChannelInsights({ data }: { data: InsightsView }) {
   const hasLines = colored.some((p) => p.series.filter((s) => s.views !== undefined).length >= 2);
   const kindOf = (p: InsightPostView) => (p.type === "reel" ? (en ? "Reel" : "릴스") : en ? "Photo" : "사진");
   const row = (p: InsightPostView, v: number): Row => ({ key: p.code, label: `#${p.n} ${kindOf(p)}`, v, color: colorOf(p) });
+  const [media, setMedia] = useState<LightboxMedia | null>(null);
+  const captionOf = (p: InsightPostView) => (en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0];
+  const open = (p: InsightPostView) => setMedia(postMedia(p, captionOf(p)));
 
   // 카드의 3초 이탈·평균 시청 색 — 릴스가 둘 이상일 때 가장 좋은 값은 민트, 가장 나쁜 값은 주황
   const tone: Record<string, "good" | "bad" | undefined> = {};
@@ -674,11 +696,28 @@ export function ChannelInsights({ data }: { data: InsightsView }) {
           <span className="text-xs text-muted">{en ? "Chart colors" : "그래프 색"}</span>
           <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1.5 p-0 text-sm text-ink-soft">
             {colored.map((p) => (
-              <li key={p.code} className="flex min-w-0 max-w-full items-center gap-1.5">
-                <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />
-                <span className="truncate">
-                  <span className="font-mono tabular-nums text-ink">#{p.n}</span> {(en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0]}
-                </span>
+              <li key={p.code} className="flex min-w-0 max-w-full">
+                {/* 그래프의 #번호가 어떤 게시물인지 — 범례를 누르면 그 게시물을 팝업으로 연다 */}
+                {postMedia(p, captionOf(p)) ? (
+                  <button
+                    type="button"
+                    onClick={() => open(p)}
+                    aria-label={postMediaLabel(p, `#${p.n} ${captionOf(p)}`, en)}
+                    className="hit relative flex min-w-0 max-w-full cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 text-left text-sm text-ink-soft transition-colors duration-150 hover:text-ink"
+                  >
+                    <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />
+                    <span className="truncate underline decoration-line-strong decoration-1 underline-offset-[3px]">
+                      <span className="font-mono tabular-nums text-ink">#{p.n}</span> {captionOf(p)}
+                    </span>
+                  </button>
+                ) : (
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />
+                    <span className="truncate">
+                      <span className="font-mono tabular-nums text-ink">#{p.n}</span> {captionOf(p)}
+                    </span>
+                  </span>
+                )}
               </li>
             ))}
           </ul>
@@ -779,11 +818,12 @@ export function ChannelInsights({ data }: { data: InsightsView }) {
           <h3 className="m-0 text-base font-medium text-ink">{en ? "Each post" : "게시물별 값"}</h3>
           <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))]">
             {data.posts.map((p) => (
-              <PostCard key={p.code} p={p} tone={tone} en={en} />
+              <PostCard key={p.code} p={p} tone={tone} en={en} onOpen={open} />
             ))}
           </div>
         </section>
       )}
+      {media && <MediaLightbox media={media} onClose={() => setMedia(null)} />}
     </div>
   );
 }

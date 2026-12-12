@@ -12,7 +12,25 @@ import { useLang } from "./lang";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import type { ChannelPostRef } from "@/lib/content";
 
-function PlayMark() {
+/** 게시물을 팝업으로 열 값 — 릴스는 영상, 사진은 낱장 전부. 사본이 없으면 null (게시물 탭·성과 탭이 같이 쓴다) */
+export function postMedia(
+  p: Pick<ChannelPostRef, "video" | "image" | "images" | "slides">,
+  label: string,
+): LightboxMedia | null {
+  const slides = p.slides ?? (p.image ? (p.images ?? [p.image]).map((image) => ({ image })) : undefined);
+  return p.video
+    ? { kind: "video", sources: { ko: p.video }, lang: "ko", label }
+    : slides
+      ? { kind: "image", src: p.image ?? "", label, slides }
+      : null;
+}
+
+export function postMediaLabel(p: Pick<ChannelPostRef, "video" | "image" | "images" | "slides">, label: string, en: boolean): string {
+  const n = (p.slides ?? (p.image ? (p.images ?? [p.image]) : [])).length;
+  return p.video ? (en ? `Play reel: ${label}` : `릴스 재생: ${label}`) : n > 1 ? (en ? `View ${n} slides: ${label}` : `${n}장 넘겨 보기: ${label}`) : en ? `View photo: ${label}` : `사진 크게 보기: ${label}`;
+}
+
+export function PlayMark() {
   return (
     <svg width={12} height={12} viewBox="0 0 24 24" aria-hidden="true" className="block">
       <path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" fill="currentColor" />
@@ -21,7 +39,7 @@ function PlayMark() {
 }
 
 /** 여러 장 표시 — Tabler stack (선) */
-function StackMark() {
+export function StackMark() {
   return (
     <svg width={13} height={13} viewBox="0 0 24 24" aria-hidden="true" className="block" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
       <path d="M12 4l-8 4l8 4l8 -4l-8 -4" />
@@ -61,19 +79,13 @@ export function ChannelPostsGrid({ posts }: { posts: GridPost[] }) {
       <ul className="m-0 grid list-none grid-cols-3 gap-1.5 p-0 sm:gap-2">
         {posts.map((p) => {
           const label = captionOf(p);
-          const slides = p.slides ?? (p.image ? (p.images ?? [p.image]).map((image) => ({ image })) : undefined);
-          const open: LightboxMedia | null = p.video
-            ? { kind: "video", sources: { ko: p.video }, lang: "ko", label }
-            : slides
-              ? { kind: "image", src: p.image ?? "", label, slides }
-              : null;
-          const n = slides?.length ?? 0;
+          const open = postMedia(p, label);
           return (
             <li key={`${p.postedAt}-${p.permalink ?? ""}`}>
               {open ? (
                 <button
                   type="button"
-                  aria-label={p.video ? (en ? `Play reel: ${label}` : `릴스 재생: ${label}`) : n > 1 ? (en ? `View ${n} slides: ${label}` : `${n}장 넘겨 보기: ${label}`) : en ? `View photo: ${label}` : `사진 크게 보기: ${label}`}
+                  aria-label={postMediaLabel(p, label, en)}
                   onClick={() => setMedia(open)}
                   className={cls}
                 >

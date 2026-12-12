@@ -3,7 +3,7 @@
  * 채널 페이지의 "성과" 탭(components/channel-insights.tsx)이 그린다. 이 파일은 둘이 같이 쓰는 꼴과
  * 화면에 넘길 값을 만드는 순수 함수만 둔다 (브라우저로 가도 되는 것만 — 파일 읽기는 lib/channel-insights-file.ts).
  */
-import type { ChannelPostRef } from "./content";
+import type { CarouselSlide, ChannelPostRef } from "./content";
 
 /** 게시물 하루치 값 — 값이 거절되면 그 칸만 빠진다. 평균 시청은 초, 3초 이탈은 % */
 export interface PostSnap {
@@ -68,6 +68,10 @@ export interface InsightPostView {
   caption: string;
   captionEn?: string;
   image?: string;
+  /** 팝업으로 게시물을 보는 데 쓰는 사본 — 게시물 탭과 같은 값 (릴스 영상, 여러 장 사진·낱장) */
+  video?: string;
+  images?: string[];
+  slides?: CarouselSlide[];
   count?: number;
   /** 여러 장 게시물 중 영상인 낱장 수 (multiKind) */
   videos?: number;
@@ -113,6 +117,9 @@ export function buildInsightsView(store: ChannelInsights, channelPosts: ChannelP
       caption: p.caption,
       ...(p.captionEn ? { captionEn: p.captionEn } : {}),
       ...(p.image ? { image: p.image } : {}),
+      ...(p.video ? { video: p.video } : {}),
+      ...(p.images ? { images: p.images } : {}),
+      ...(p.slides ? { slides: p.slides } : {}),
       ...(p.slides ? { count: p.slides.length, videos: p.slides.filter((x) => x.video).length } : p.count ? { count: p.count } : {}),
       latest: ins.snaps[latestDay],
       latestDay,
