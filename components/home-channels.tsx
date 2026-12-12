@@ -72,7 +72,7 @@ export function HomeChannels({
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="flex min-w-0 items-center gap-2">
                 <span className="truncate font-sans text-base font-medium text-ink">{en ? (c.nameEn ?? c.name) : c.name}</span>
-                {hiddenChannel.has(c.slug) && <HiddenChip />}
+                {hiddenChannel.has(c.slug) && <HiddenChip by="channel" />}
               </span>
               <span className="font-sans text-xs tabular-nums text-muted">
                 {PLATFORM_NAME[c.platform]?.[en ? "en" : "ko"] ?? c.platform}

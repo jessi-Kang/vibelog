@@ -150,9 +150,9 @@ export function ShortsGrid({
                 {/* 레포명은 썸네일 상단(vibelog · day NN)이 이미 말한다 */}
                 {fmtShort(s.date)} · {en ? "read the post →" : "글 보기 →"}
               </Link>
-              {s.hidden && (
+              {s.hiddenBy && (
                 <span className="-mt-1">
-                  <HiddenChip />
+                  <HiddenChip by={s.hiddenBy} />
                 </span>
               )}
             </div>

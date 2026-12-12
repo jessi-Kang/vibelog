@@ -13,7 +13,7 @@ import { EmptyState, SectionHeader, ShortMark } from "./ui";
 import { DevlogTimelineEntry } from "./vibelog";
 import { postPath } from "@/lib/post-id";
 import { fmtDate, humanizeLastActive } from "@/lib/format";
-import { HiddenChip, usePrivate } from "./private-data";
+import { HiddenChip, usePrivate, type HiddenBy } from "./private-data";
 
 export interface FeedItem {
   repo: string;
@@ -30,7 +30,7 @@ export interface FeedItem {
   hasShort: boolean;
   intro?: boolean;
   /** 관리자 화면의 숨긴 글 — "숨김" 칩, 주소는 /private/p/… */
-  hidden?: boolean;
+  hiddenBy?: HiddenBy;
   href?: string;
 }
 
@@ -70,7 +70,7 @@ export function FeedClient({
           hasFail: Boolean(d.hasFail),
           hasShort: Boolean(d.short),
           intro: d.intro,
-          hidden: true,
+          hiddenBy: d.hiddenBy,
           href: d.href,
         })),
       ].sort((a, b) => b.date.localeCompare(a.date))
@@ -169,7 +169,7 @@ export function FeedClient({
               summary={en ? (d.summaryEn ?? d.summary) : d.summary}
               last={i === list.length - 1}
               meta={[
-                ...(d.hidden ? [{ text: <HiddenChip /> }] : []),
+                ...(d.hiddenBy ? [{ text: <HiddenChip by={d.hiddenBy} /> }] : []),
                 // 소개 글은 커밋 수가 없다 — 대신 무슨 글인지 붙인다
                 ...(d.intro ? [{ text: en ? "project intro" : "프로젝트 소개", tone: "soft" as const }] : []),
                 ...(d.commits
