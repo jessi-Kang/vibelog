@@ -67,7 +67,7 @@ export default function RootLayout({
         <LangProvider>
           <a
             href="#main"
-            className="sr-only z-50 rounded-md bg-panel2 font-mono text-xs text-ink focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:px-3 focus:py-2"
+            className="sr-only z-50 rounded-md bg-panel2 font-sans text-xs text-ink focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:px-3 focus:py-2"
           >
             <T ko="본문으로 건너뛰기" en="Skip to content" />
           </a>
