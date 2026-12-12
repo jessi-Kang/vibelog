@@ -1,0 +1,33 @@
+name: insights-probe
+
+# 인스타 성과 값(인사이트)이 지금 토큰으로 무엇까지 읽히는지 한 번 확인한다 (scripts/insights-probe.ts).
+# Meta Graph API만 부르므로 비용이 없다. 아무것도 저장·커밋하지 않고, 읽은 값은 입력한 공개 키로
+# 암호화해서만 로그에 찍는다 — 이 레포의 로그는 공개다. 손으로만 돌린다.
+on:
+  workflow_dispatch:
+    inputs:
+      pubkey:
+        description: "결과를 암호화할 RSA 공개 키 (PEM을 base64로 한 줄)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Read insights
+        run: npx tsx scripts/insights-probe.ts
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
