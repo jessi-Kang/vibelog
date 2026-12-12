@@ -9,6 +9,7 @@
  * 여기 적힌 값이 기본값보다 앞선다. 기본값은 대상마다 다르다:
  * - project: 레포 topic `vibelog-hidden`이 있으면 숨김 (lib/hidden-projects.ts)
  * - channel: lib/channels.ts `PUBLIC_CHANNELS`에 없으면 숨김
+ * - lab: 공개 (실험실 주제 — 숨긴 적 없으면 보인다)
  * - post: 공개 (프로젝트·채널이 숨김이면 그 글도 숨김)
  *
  * 새 대상(예: 실험실 기록)은 `VISIBILITY_KINDS`에 이름과 주소 모양을 더하고, 그 목록을 그리는
@@ -26,6 +27,8 @@ export type Visibility = "hidden" | "public";
 export const VISIBILITY_KINDS = {
   project: /^[A-Za-z0-9._-]{1,100}$/,
   channel: /^[A-Za-z0-9._-]{1,100}$/,
+  /** 실험실 주제 (content/lab.json의 slug) */
+  lab: /^[a-z0-9-]{1,100}$/,
   /** 글은 `레포/날짜` (채널로그는 `채널/날짜`) */
   post: /^[A-Za-z0-9._-]{1,100}\/\d{4}-\d{2}-\d{2}$/,
 } as const;
@@ -52,6 +55,10 @@ export function overrideOf(kind: VisibilityKind, id: string, file: VisibilityFil
 export function isHiddenChannel(slug: string): boolean {
   const o = overrideOf("channel", slug);
   return o ? o === "hidden" : !PUBLIC_CHANNELS.has(slug);
+}
+
+export function isHiddenLabTopic(slug: string): boolean {
+  return overrideOf("lab", slug) === "hidden";
 }
 
 /** 글 하나만 숨겼나 — 프로젝트·채널 숨김은 따로 본다 */

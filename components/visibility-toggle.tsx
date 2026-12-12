@@ -31,6 +31,7 @@ const LABEL: Record<VisibilityKind, { ko: string; en: string }> = {
   post: { ko: "이 글", en: "This post" },
   project: { ko: "이 프로젝트", en: "This project" },
   channel: { ko: "이 채널", en: "This channel" },
+  lab: { ko: "이 주제", en: "This topic" },
 };
 
 export function VisibilityToggle({ kind, id, hidden, className = "" }: { kind: VisibilityKind; id: string; hidden: boolean; className?: string }) {

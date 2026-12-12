@@ -1,7 +1,7 @@
 /**
- * 홈 "지난 실행" 기록(content/run.json)의 갈래 — 데브로그·채널로그·실험로그.
+ * 홈 "지난 실행" 기록(content/run.json)의 갈래 — 데브로그·채널로그·랩로그.
  *
- * 밤 실행은 레포 글(데브로그)과 채널 글(채널로그)을 같이 쓰고, 채널로그 올리기·실험로그처럼
+ * 밤 실행은 레포 글(데브로그)과 채널 글(채널로그)을 같이 쓰고, 채널로그 올리기·랩로그처럼
  * 밤 실행 밖에서 도는 실행도 있다. 한 판에 섞어 두면 어느 줄이 어느 글의 이야기인지 갈리지 않았고,
  * 밤 실행 밖의 실행이 run.json을 통째로 덮으면 다른 갈래의 기록이 사라졌다 (12/12).
  * 그래서 줄마다 갈래(log)를 달고, 실행은 자기 갈래의 줄만 바꾼다 (scripts/run-log.ts).
@@ -12,7 +12,7 @@
 export const RUN_LOGS = [
   { id: "devlog", ko: "데브로그", en: "devlog" },
   { id: "channel", ko: "채널로그", en: "channel log" },
-  { id: "lab", ko: "실험로그", en: "lab log" },
+  { id: "lab", ko: "랩로그", en: "lab log" },
 ] as const;
 
 export type RunLogId = (typeof RUN_LOGS)[number]["id"];

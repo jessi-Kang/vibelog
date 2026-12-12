@@ -6,7 +6,8 @@ import { cleanVideos, type PostVideo } from "./post-video";
 import { firstTermsOnly, plainTerms, termsOnly } from "./term-marker";
 import { aliasName, hiddenSlugs, isHiddenProject } from "./hidden-projects";
 import { allChannels, platformUrl } from "./channels";
-import { isHiddenChannel, isHiddenPost } from "./visibility";
+import { allLabTopics } from "./lab";
+import { isHiddenChannel, isHiddenLabTopic, isHiddenPost } from "./visibility";
 import type { RunLog } from "./run-log";
 import { postPath } from "./post-id";
 import { fmtShort as fmtShortDate } from "./format";
@@ -105,6 +106,43 @@ export interface DevlogEntry {
   intro?: boolean;
   /** 채널로그 — GitHub 없이 운영하는 채널의 기록으로 쓴 글 (scripts/channel-log.ts). 커밋 대신 게시물이 원료다 */
   channel?: ChannelPostInfo;
+  /** 랩로그 — 실험실 주제의 메모로 쓴 글 (scripts/lab-log.ts). 커밋 대신 메모가 원료다 */
+  lab?: LabNoteInfo;
+}
+
+/** 랩로그의 원료 메모 — 프로젝트 채팅에 남긴 한 줄·사진 (content/lab-notes/<주제>/) */
+export interface LabNoteRef {
+  at: string;
+  /** 무엇을 쓰다가 남긴 메모인가 (Claude, Codex …) — 적은 것만 */
+  tool?: string;
+  /** 그 도구로 하던 일 — 메모를 받을 때 대화에서 붙여 둔다 */
+  task?: string;
+  text: string;
+  textEn?: string;
+  /** 이 사이트에 올린 사진만 — /media/lab/<주제>/… */
+  image?: string;
+}
+
+export interface LabNoteInfo {
+  notes: LabNoteRef[];
+}
+
+function parseLab(data: Record<string, unknown>): LabNoteInfo | undefined {
+  if (typeof data.lab !== "string") return undefined;
+  const notes = (Array.isArray(data.notes) ? data.notes : [])
+    .filter((n): n is Record<string, unknown> => Boolean(n) && typeof n === "object")
+    .map((n) => {
+      const image = typeof n.image === "string" && /^\/media\/lab\/[a-z0-9-]+\/[A-Za-z0-9._-]+\.(png|jpe?g|webp)$/.test(n.image) ? n.image : undefined;
+      return {
+        at: String(n.at ?? ""),
+        ...(typeof n.tool === "string" && n.tool.trim() ? { tool: n.tool.slice(0, 40) } : {}),
+        ...(typeof n.task === "string" && n.task.trim() ? { task: n.task.slice(0, 80) } : {}),
+        text: String(n.text ?? "").slice(0, 600),
+        ...(typeof n.textEn === "string" && n.textEn.trim() ? { textEn: n.textEn.slice(0, 900) } : {}),
+        ...(image ? { image } : {}),
+      };
+    });
+  return { notes };
 }
 
 export interface ChannelPostRef {
@@ -221,7 +259,7 @@ export interface ShortsMeta {
   media?: { ko?: string; en?: string; koSm?: string; enSm?: string; poster?: string; posterEn?: string };
 }
 
-// 실행 기록 형식은 lib/run-log.ts — 갈래(데브로그·채널로그·실험로그)를 거기서 정한다
+// 실행 기록 형식은 lib/run-log.ts — 갈래(데브로그·채널로그·랩로그)를 거기서 정한다
 export type { RunLog, RunLogLine } from "./run-log";
 
 /* ---------- projects ---------- */
@@ -235,6 +273,8 @@ export function includeHiddenProjects(): void {
 const visible = (slug: string, all?: boolean) => showHidden || all === true || !isHiddenProject(slug);
 /** 채널은 lib/channels.ts의 PUBLIC_CHANNELS에 든 것만 방문자에게 보인다 */
 const channelVisible = (slug: string, all?: boolean) => showHidden || all === true || !isHiddenChannel(slug);
+/** 실험실 주제는 공개로 시작한다 — 관리자가 주제 페이지에서 숨길 수 있다 (lib/visibility.ts) */
+const labVisible = (slug: string, all?: boolean) => showHidden || all === true || !isHiddenLabTopic(slug);
 /** all: 숨긴 프로젝트까지 — 관리자 전용 화면(/private, /api/private)만 쓴다 */
 export interface ContentOpts {
   all?: boolean;
@@ -511,8 +551,10 @@ function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
     // 삽화는 사이드카 JSON이다 — SVG를 frontmatter에 넣으면 글이 안 읽힌다.
     // 파이프라인이 검증을 통과한 것만 쓴다 (scripts/figure-types.ts).
     const figures = readFigures(dir, f);
-    const videos = readVideos(dir, f);
+    // 랩로그는 메모에 붙은 캡처를 frontmatter images로 받아 영상과 같은 자리(문단 사이)에 넣는다
+    const videos = [...readVideos(dir, f), ...(typeof data.lab === "string" ? cleanVideos(data.images).map((v) => ({ ...v, kind: "image" as const })) : [])];
     const channel = parseChannel(data);
+    const lab = parseLab(data);
     entries.push({
       repo: r,
       date,
@@ -551,6 +593,7 @@ function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
       day: intro ? 0 : dayNo,
       ...(intro ? { intro: true } : {}),
       ...(channel ? { channel } : {}),
+      ...(lab ? { lab } : {}),
     });
   });
   if (cacheContent) repoCache.set(key, entries);
@@ -559,11 +602,13 @@ function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
 
 export function getDevlogs(repo?: string, opts: ContentOpts = {}): DevlogEntry[] {
   // 채널로그(content/channel/<slug>/)도 같은 목록에 섞는다 — 홈·피드·글 주소·댓글·RSS가 그대로 쓴다
+  // 랩로그(content/lab/<주제>/)도 같다 — 주제 이름이 레포 이름 자리에 들어간다
   const channelDir = path.join(CONTENT_DIR, "channel");
-  const dirs = [path.join(CONTENT_DIR, "devlog"), channelDir].filter((d) => fs.existsSync(d));
+  const labDir = path.join(CONTENT_DIR, "lab");
+  const dirs = [path.join(CONTENT_DIR, "devlog"), channelDir, labDir].filter((d) => fs.existsSync(d));
   const names = (dir: string) =>
     (repo ? [repo] : fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)).filter((r) =>
-      dir === channelDir ? channelVisible(r, opts.all) : visible(r, opts.all),
+      dir === channelDir ? channelVisible(r, opts.all) : dir === labDir ? labVisible(r, opts.all) : visible(r, opts.all),
     );
 
   // 얕은 복사 — 아래에서 continues·short를 글마다 고쳐 쓰므로 캐시한 것을 건드리지 않게
@@ -844,3 +889,36 @@ export function getChannelCards(opts: ContentOpts = {}): ChannelCard[] {
     .sort((a, b) => b.lastPost.localeCompare(a.lastPost));
 }
 
+/** 실험실 목록·홈 "실험실" 칸 — 주제마다. 글이 없는 주제도 보인다 (메모가 모이는 중이라는 것을 보여 준다) */
+export interface LabCard {
+  slug: string;
+  name: string;
+  nameEn?: string;
+  icon?: string;
+  about?: string;
+  aboutEn?: string;
+  notes: number;
+  logs: number;
+  lastDate: string;
+}
+
+export function getLabCards(opts: ContentOpts = {}): LabCard[] {
+  const logs = getDevlogs(undefined, opts).filter((d) => d.lab);
+  return allLabTopics()
+    .filter((t) => labVisible(t.slug, opts.all))
+    .map((t) => {
+      const mine = logs.filter((d) => d.repo === t.slug);
+      return {
+        slug: t.slug,
+        name: t.name,
+        ...(t.nameEn ? { nameEn: t.nameEn } : {}),
+        ...(t.icon ? { icon: t.icon } : {}),
+        ...(t.about ? { about: t.about } : {}),
+        ...(t.aboutEn ? { aboutEn: t.aboutEn } : {}),
+        notes: mine.reduce((n, d) => n + (d.lab?.notes.length ?? 0), 0),
+        logs: mine.length,
+        lastDate: mine[0]?.date ?? "",
+      };
+    })
+    .sort((a, b) => b.lastDate.localeCompare(a.lastDate) || a.name.localeCompare(b.name));
+}

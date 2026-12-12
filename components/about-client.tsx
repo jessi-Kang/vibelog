@@ -54,6 +54,15 @@ const HOW_FLOWS: HowFlow[] = [
     extra: { ko: "게시물 3개가 모이면", en: "Once three posts gather" },
     outIcon: "notes",
   },
+  {
+    key: "lab",
+    icon: "flask",
+    source: { ko: "실험실 메모", en: "Lab notes" },
+    parts: { ko: "한 줄 메모 · 캡처 · 쓰던 도구와 하던 일", en: "One-line notes in chat · screenshots · the tool and the task" },
+    output: { ko: "랩로그", en: "Lab log" },
+    extra: { ko: "메모 3개가 모이면", en: "Once three notes gather" },
+    outIcon: "notes",
+  },
 ];
 
 const SECTIONS: Section[] = [
@@ -76,8 +85,8 @@ const SECTIONS: Section[] = [
     title: { ko: "어떻게 돌아가나", en: "How it works" },
     body: [
       {
-        ko: "기록은 두 갈래로 들어옵니다. 코드를 만드는 프로젝트에서는 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약이 들어오고, GitHub 없이 AI와 같이 운영하는 SNS 채널에서는 게시물을 올릴 때마다 캡션과 게시물 형식, 만들 때 하려던 것, 콘텐츠를 만든 AI에게 준 지시문이 들어옵니다. 매일 밤 11시에 AI가 그날 모인 기록을 읽고 한국어·영어로 [[devlog]]와 [[channellog]]를 씁니다.",
-        en: "Records come in two ways. Projects that build code send commit messages, changed files, PRs and work-session summaries; social channels I run with AI, without GitHub, send a record with every post: the caption, the format, what I meant to do with it, and the instructions I gave the AI that made it. Every night at 11, AI reads what has gathered and writes the [[devlog]] and [[channellog]] in Korean and English.",
+        ko: "기록은 세 갈래로 들어옵니다. 코드를 만드는 프로젝트에서는 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약이 들어오고, GitHub 없이 AI와 같이 운영하는 SNS 채널에서는 게시물을 올릴 때마다 캡션과 게시물 형식, 만들 때 하려던 것, 콘텐츠를 만든 AI에게 준 지시문이 들어옵니다. 둘 다 아닌 기록은 실험실에 주제별로 모읍니다. 첫 주제는 AI 도구를 쓰다가 나아졌다고 느낀 순간이고, 작업하던 AI 채팅에 남긴 한 줄 메모와 캡처가 들어옵니다. 매일 밤 11시에 AI가 그날 모인 기록을 읽고 한국어·영어로 [[devlog]]와 [[channellog]], [[lablog]]를 씁니다.",
+        en: "Records come in three ways. Projects that build code send commit messages, changed files, PRs and work-session summaries; social channels I run with AI, without GitHub, send a record with every post: the caption, the format, what I meant to do with it, and the instructions I gave the AI that made it. Records that are neither go to the lab, sorted by topic. The first topic is moments when an AI tool worked better than before, and it gets the one-line notes and screenshots I leave in the AI chat I work in. Every night at 11, AI reads what has gathered and writes the [[devlog]], [[channellog]] and [[lablog]] in Korean and English.",
       },
       {
         ko: "화면에서 달라진 것이 있는 날에는 데브로그를 [[shorts]]로도 만듭니다. 대본을 뽑고, 제 AI 보이스로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다. 채널로그는 게시물이 3개 모인 밤에 쓰고, 글 옆에 그 글이 다룬 게시물을 올린 순서대로 놓습니다.",
@@ -90,6 +99,7 @@ const SECTIONS: Section[] = [
       { href: "/about/rules", ko: "커밋 규칙과 테마", en: "Commit rules and themes" },
       // 채널이 늘어도 맞도록 특정 채널이 아니라 채널 목록으로 보낸다
       { href: "/channels", ko: "채널 보기", en: "See channels" },
+      { href: "/lab", ko: "실험실 보기", en: "See the lab" },
     ],
     after: [
       {

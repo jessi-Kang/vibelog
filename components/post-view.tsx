@@ -8,7 +8,8 @@ import { fmtDate, fmtShort, getProject, type DevlogEntry } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
 import { projectIconOf, projectName } from "@/lib/project-name";
 import { isHiddenProject } from "@/lib/hidden-projects";
-import { isHiddenChannel, isHiddenPost } from "@/lib/visibility";
+import { isHiddenChannel, isHiddenLabTopic, isHiddenPost } from "@/lib/visibility";
+import { labTopicOf } from "@/lib/lab";
 import { VisibilityToggle } from "@/components/visibility-toggle";
 import { HiddenChip } from "@/components/private-data";
 
@@ -33,6 +34,7 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
           intro: x.intro,
           hasFail: x.hasFail,
           ...(x.channel ? { channelPosts: x.channel.posts.length } : {}),
+          ...(x.lab ? { labNotes: x.lab.notes.length } : {}),
         }));
   // 같은 프로젝트의 가까운 날 3편 — 쇼츠가 없는 글의 오른쪽 칸 (이 글 바로 뒤 2편 + 바로 앞 1편, 모자라면 있는 쪽으로)
   const mine = all.filter((x) => x.repo === d.repo && !x.intro);
@@ -46,7 +48,7 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
   const intro = d.intro ? undefined : all.find((x) => x.repo === d.repo && x.intro);
 
   // 글 하나의 숨김·공개 — 프로젝트·채널째 숨겨져 있으면 그쪽 페이지에서 바꾼다 (글만 공개해도 안 보이므로)
-  const parentHidden = d.channel ? isHiddenChannel(d.repo) : isHiddenProject(d.repo);
+  const parentHidden = d.channel ? isHiddenChannel(d.repo) : d.lab ? isHiddenLabTopic(d.repo) : isHiddenProject(d.repo);
 
   return (
     <>
@@ -100,11 +102,12 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
           videos: d.videos,
           intro: d.intro,
           ...(d.channel ? { channel: d.channel } : {}),
+          ...(d.lab ? { lab: d.lab } : {}),
           project: {
             name: project?.name ?? projectName(d.repo),
             nameEn: project?.nameEn ?? (project ? undefined : projectName(d.repo, true)),
-            about: project?.about,
-            aboutEn: project?.aboutEn,
+            about: project?.about ?? (d.lab ? labTopicOf(d.repo)?.about : undefined),
+            aboutEn: project?.aboutEn ?? (d.lab ? labTopicOf(d.repo)?.aboutEn : undefined),
             introHref: intro ? href(intro) : undefined,
             icon: project?.icon ?? projectIconOf(d.repo),
           },

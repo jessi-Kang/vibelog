@@ -1,0 +1,60 @@
+"use client";
+/**
+ * 글에 끼운 사진·영상 위에 글이 가리키는 자리를 테두리로 표시한다 (랩로그, 12/12).
+ * 자리는 메모를 받을 때 사람이 보는 캡처에서 정한 것만 쓴다(lib/post-video.ts `marks`) — 밤 실행의
+ * 모델이 짐작해 얹지 않는다. 엉뚱한 곳을 가리키면 그 잘못이 그림 한가운데에 강조되어 나가기 때문이다
+ * (쇼츠 녹화에 표시를 얹지 않기로 한 것과 같은 이유). 영상은 from–to초 사이에만 보인다.
+ */
+import { useState } from "react";
+import type { PostVideo } from "@/lib/post-video";
+import { MediaLightbox } from "./lightbox";
+import { MarkBoxes } from "./mark-boxes";
+import { useLang } from "./lang";
+
+export function MarkedMedia({ video, label }: { video: PostVideo; label: string }) {
+  const [t, setT] = useState(0);
+  const [open, setOpen] = useState(false);
+  const { lang } = useLang();
+  const marks = video.marks ?? [];
+  const shown = marks.filter((m) => video.kind === "image" || ((m.from ?? 0) <= t && t <= (m.to ?? Infinity)));
+  const cls = "block h-auto max-h-[70vh] w-auto max-w-full rounded-md bg-bg";
+  const style = { aspectRatio: `${video.width} / ${video.height}` };
+  return (
+    <div className="relative max-w-full">
+      {video.kind === "image" ? (
+        // 이 사이트 안 파일만 (lib/post-video.ts) — 크기를 알고 있어 자리가 먼저 잡힌다.
+        // 누르면 크게 본다 — 캡처는 글 칸 폭으로 줄어 작은 글자를 읽기 어려웠다 (12/12)
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label={lang === "en" ? `View larger: ${label}` : `크게 보기: ${label}`}
+          className="block max-w-full cursor-zoom-in rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={video.src} width={video.width} height={video.height} alt="" loading="lazy" className={cls} style={style} />
+        </button>
+      ) : (
+        <video
+          src={video.src}
+          poster={video.poster}
+          width={video.width}
+          height={video.height}
+          controls
+          playsInline
+          preload="none"
+          aria-label={label}
+          onTimeUpdate={marks.length ? (e) => setT(e.currentTarget.currentTime) : undefined}
+          className={cls}
+          style={style}
+        />
+      )}
+      <MarkBoxes marks={shown} />
+      {open && video.kind === "image" && (
+        <MediaLightbox
+          media={{ kind: "image", src: video.src, label, fit: "screen", marks, width: video.width, height: video.height }}
+          onClose={() => setOpen(false)}
+        />
+      )}
+    </div>
+  );
+}

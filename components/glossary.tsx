@@ -8,7 +8,7 @@
  *
  * 열리는 모양은 글 본문의 용어 말풍선(components/term-tip.tsx)과 같다 — 소개 페이지만
  * 문단 아래에 설명 칸을 펼치던 때는 같은 점선 밑줄이 페이지마다 다르게 열렸다 (12/12).
- * 새 용어(채널로그·실험로그 같은 갈래 이름)를 사이트 글에 쓰면 이 표에도 같이 넣는다.
+ * 새 용어(채널로그·랩로그 같은 갈래 이름)를 사이트 글에 쓰면 이 표에도 같이 넣는다.
  *
  * 본문에 `[[commit]]`처럼 열쇠말을 박아 두면 그 자리에 표시가 그려진다.
  * 보이는 낱말은 언어별로 아래 표에서 가져온다 — 문장은 KO/EN 따로 쓰고
@@ -52,6 +52,16 @@ const GLOSSARY: Record<string, Record<Lang, Entry>> = {
     en: {
       term: "devlog",
       note: "A build log — dev + log. A post about the making of something. That's what shows up here every night, one per project.",
+    },
+  },
+  lablog: {
+    ko: {
+      term: "랩로그",
+      note: "프로젝트도 채널도 아닌 기록을 주제별로 모아 쓰는 글입니다. 쓰던 도구와 하던 일을 붙인 짧은 메모가 한 주제에 3개 모인 밤에, 앞의 메모와 같은 날 데브로그를 함께 읽고 글 한 편으로 씁니다.",
+    },
+    en: {
+      term: "lab logs",
+      note: "Posts written from records that are neither a project nor a channel, sorted by topic. Once a topic has three short notes, each tagged with the tool and the task, that night's run reads them alongside earlier notes and the same day's devlogs and writes one post.",
     },
   },
   channellog: {

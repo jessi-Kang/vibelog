@@ -23,6 +23,7 @@ import {
 import { generateFigures } from "./figures";
 import { fmtTally, takeUsage } from "./usage";
 import { runChannelLogs } from "./channel-log";
+import { runLabLogs } from "./lab-log";
 import { writeRunSections } from "./run-log";
 import { fmtNum } from "../lib/format";
 import { getDevlog, getDevlogs, getProject, parseSections, recentPosts, includeHiddenProjects } from "../lib/content";
@@ -973,6 +974,15 @@ async function main(): Promise<void> {
     channelLines.push({ text: "channel  · 실패 — 레포 글은 계속", textEn: "channel  · failed — repo posts continue", kind: "fail" });
   }
 
+  // 랩로그 — 실험실 주제의 메모로 쓰는 글 (scripts/lab-log.ts). 채널로그처럼 따로 가고 실패해도 레포 글을 막지 않는다
+  const labLines: RunLine[] = [];
+  try {
+    await runLabLogs(date, labLines);
+  } catch (err) {
+    console.error("[lab] 단계 실패:", hideHosts(err));
+    labLines.push({ text: "lab      · 실패 — 레포 글은 계속", textEn: "lab      · failed — repo posts continue", kind: "fail" });
+  }
+
   // 쇼츠보다 먼저 projects.json을 갱신한다 — 쇼츠(script.ts)가 여기서
   // homepage(데모 URL)·theme을 읽으므로, 이 실행에서 처음 감지된 배포
   // 주소가 그날 쇼츠에 바로 쓰여야 한다. 뒤에 두면 하루 밀린다.
@@ -1091,7 +1101,7 @@ async function main(): Promise<void> {
     text: "publish  · content 커밋 → vercel 자동 배포",
     textEn: "publish  · commit content → vercel auto-deploy",
   });
-  writeRunSections({ devlog: runLines, channel: channelLines });
+  writeRunSections({ devlog: runLines, channel: channelLines, lab: labLines });
   fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + "\n");
   console.log("projects.json / state.json / run.json 갱신 완료");
   if (failed > 0) process.exitCode = 1;

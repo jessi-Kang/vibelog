@@ -11,6 +11,7 @@
  * 칼럼 폭에 맞춰 늘리면 그림 속 글자만 작아져 삽화만 못 읽게 된다
  * (본문 글자는 안 줄어든다). 책 삽화가 본문 단보다 좁은 것과 같다.
  */
+import { MarkedMedia } from "./marked-media";
 import React from "react";
 import type { PostVideo as Video } from "../lib/post-video";
 import {
@@ -80,8 +81,10 @@ export function PostFigure({
       </svg>
       {caption && (
         <figcaption
+          // 사진·영상은 칸 폭을 다 쓰므로 설명도 그 폭을 따른다 — 삽화 폭(390)에 묶어 두면 1280에서
+          // 짧은 설명이 두 줄로 꺾여 낱말 하나만 다음 줄로 떨어졌다 (12/12)
           className="w-full text-center font-sans text-xs leading-relaxed text-muted"
-          style={{ maxWidth: FIG_W, wordBreak: "keep-all" }}
+          style={{ wordBreak: "keep-all" }}
         >
           {caption}
         </figcaption>
@@ -98,22 +101,13 @@ export function PostVideoFigure({ video, en }: { video: Video; en: boolean }) {
   const caption = en ? (video.captionEn ?? video.caption) : video.caption;
   return (
     <figure className="my-7 -mx-5 flex flex-col items-center gap-3 bg-panel px-5 pb-4 pt-6 max-[359px]:-mx-4 max-[359px]:px-4 md:mx-0 md:rounded-lg md:px-6">
-      <video
-        src={video.src}
-        poster={video.poster}
-        width={video.width}
-        height={video.height}
-        controls
-        playsInline
-        preload="none"
-        aria-label={caption}
-        className="block h-auto max-h-[70vh] w-auto max-w-full rounded-md bg-bg"
-        style={{ aspectRatio: `${video.width} / ${video.height}` }}
-      />
+      <MarkedMedia video={video} label={caption} />
       {caption && (
         <figcaption
+          // 사진·영상은 칸 폭을 다 쓰므로 설명도 그 폭을 따른다 — 삽화 폭(390)에 묶어 두면 1280에서
+          // 짧은 설명이 두 줄로 꺾여 낱말 하나만 다음 줄로 떨어졌다 (12/12)
           className="w-full text-center font-sans text-xs leading-relaxed text-muted"
-          style={{ maxWidth: FIG_W, wordBreak: "keep-all" }}
+          style={{ wordBreak: "keep-all" }}
         >
           {caption}
         </figcaption>
