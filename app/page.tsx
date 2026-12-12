@@ -107,7 +107,7 @@ export default function Home() {
   const recentSection = (
     <section className="flex flex-col gap-3.5">
       <SectionHeader
-        title={<T ko="최근 데브로그" en="Recent devlogs" />}
+        title={<T ko="최근 로그" en="Recent logs" />}
         aside={devlogs.length ? <T ko="전체 →" en="all →" /> : undefined}
         href="/log"
       />

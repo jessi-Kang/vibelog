@@ -10,8 +10,8 @@ import {
 } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "데브로그",
-  description: "모든 프로젝트의 데브로그 전체 피드 — 매일 밤 커밋에서 자동으로 만들어집니다.",
+  title: "로그",
+  description: "모든 프로젝트의 데브로그와 채널 로그 전체 피드 — 매일 밤 커밋과 게시물 기록에서 자동으로 만들어집니다.",
   alternates: { canonical: "/log" },
 };
 

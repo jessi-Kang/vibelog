@@ -75,7 +75,7 @@ function labelOf(href: string): BackTarget {
     proj
       ? { href, ko: `${ko} · ${projectName(proj)}`, en: `${en} · ${projectName(proj, true)}` }
       : { href, ko, en };
-  if (path === "/log") return withProj("데브로그", "Devlog");
+  if (path === "/log") return withProj("로그", "Log");
   if (path === "/shorts") return withProj("쇼츠", "Shorts");
   const m = path.match(/^\/projects\/([^/]+)$/);
   if (m) {
