@@ -3,7 +3,7 @@
  * 채널 페이지 게시물 탭의 격자. 누르면 그 자리에서 릴스는 재생, 사진은 크게 보기 — 글 페이지의 원료 칸과 같은
  * 팝업(MediaLightbox)이다. 처음엔 그 게시물을 다룬 채널로그로 이동했는데, 게시물을 보려고 누른 사람이 글을
  * 받아 다시 찾아 눌러야 했다 (12/12). 글은 옆 채널로그 탭이 모아 보여 준다.
- * 영상도 그림도 사본이 없는 게시물만 예전처럼 채널로그로 간다.
+ * 영상도 그림도 사본이 없는 게시물만 예전처럼 채널로그로 가고, 아직 글이 안 된 게시물이면 그 게시물 주소로 간다.
  */
 import Image from "next/image";
 import Link from "next/link";
@@ -51,7 +51,8 @@ export function StackMark() {
 
 const kstDay = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 
-export type GridPost = ChannelPostRef & { logHref: string };
+/** logHref가 없으면 아직 채널로그 글에 들어가지 않은 게시물이다 (components/live-channel-posts.tsx) */
+export type GridPost = ChannelPostRef & { logHref?: string };
 
 export function ChannelPostsGrid({ posts }: { posts: GridPost[] }) {
   const { lang } = useLang();
@@ -91,10 +92,18 @@ export function ChannelPostsGrid({ posts }: { posts: GridPost[] }) {
                 >
                   {inner(p)}
                 </button>
-              ) : (
+              ) : p.logHref ? (
                 <Link href={p.logHref} aria-label={label} className={cls}>
                   {inner(p)}
                 </Link>
+              ) : p.permalink ? (
+                <a href={p.permalink} target="_blank" rel="noopener noreferrer" aria-label={label} className={cls}>
+                  {inner(p)}
+                </a>
+              ) : (
+                <div role="img" aria-label={label} className={cls}>
+                  {inner(p)}
+                </div>
               )}
             </li>
           );

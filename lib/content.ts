@@ -245,7 +245,7 @@ function carouselSlides(slug: string, permalink: string | undefined): CarouselSl
 }
 
 /** 이미지·영상 사본은 우리 Blob 저장소 주소만 그린다 — 다른 주소는 방문자 접속을 남에게 알리는 추적 그림이 될 수 있다 */
-function blobImage(v: unknown): string | undefined {
+export function blobImage(v: unknown): string | undefined {
   if (typeof v !== "string") return undefined;
   try {
     const u = new URL(v);
