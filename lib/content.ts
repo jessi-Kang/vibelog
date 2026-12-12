@@ -159,6 +159,8 @@ export interface ChannelPostRef {
   count?: number;
   /** 여러 장짜리 게시물의 사진 사본 전부 — 팝업에서 넘겨 본다. 첫 장이 image다 */
   images?: string[];
+  /** 여러 장 게시물의 낱장(영상·사진) — 밤 실행이 인스타에서 받아 둔 것 (scripts/channel-carousel.ts). 있으면 images보다 앞선다 */
+  slides?: CarouselSlide[];
   caption: string;
   /** 영어 화면용 캡션 첫 줄 번역 — 원료 칸이 영어로 읽힐 때 쓴다 (git log의 shasEn과 같은 자리) */
   captionEn?: string;
@@ -209,6 +211,36 @@ function parseReactions(v: unknown): ChannelReaction[] {
     }));
 }
 
+/** 여러 장 게시물의 낱장 하나 — 영상이면 video와 표지 image, 사진이면 image */
+export interface CarouselSlide {
+  image?: string;
+  video?: string;
+}
+
+/** content/channel-media/<채널>.json — 게시물 코드별 낱장 (scripts/channel-carousel.ts가 쓴다) */
+const carouselCache = new Map<string, Record<string, CarouselSlide[]>>();
+function carouselSlides(slug: string, permalink: string | undefined): CarouselSlide[] | undefined {
+  const code = permalink?.match(/instagram\.com\/(?:[^/]+\/)?(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/)?.[1];
+  if (!code || !/^[a-z0-9-]+$/.test(slug)) return undefined;
+  if (!carouselCache.has(slug)) {
+    let data: Record<string, CarouselSlide[]> = {};
+    try {
+      data = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, "channel-media", `${slug}.json`), "utf8"));
+    } catch {
+      // 파일이 없으면 낱장 없음
+    }
+    carouselCache.set(slug, data);
+  }
+  const raw = carouselCache.get(slug)?.[code];
+  if (!Array.isArray(raw)) return undefined;
+  const out = raw
+    .map((x) => ({ image: blobImage(x?.image), video: blobImage(x?.video) }))
+    .filter((x) => x.image || x.video)
+    .map((x) => ({ ...(x.image ? { image: x.image } : {}), ...(x.video ? { video: x.video } : {}) }))
+    .slice(0, 20);
+  return out.length > 1 ? out : undefined;
+}
+
 /** 이미지·영상 사본은 우리 Blob 저장소 주소만 그린다 — 다른 주소는 방문자 접속을 남에게 알리는 추적 그림이 될 수 있다 */
 function blobImage(v: unknown): string | undefined {
   if (typeof v !== "string") return undefined;
@@ -239,6 +271,10 @@ function parseChannel(data: Record<string, unknown>): ChannelPostInfo | undefine
         ...(video ? { video } : {}),
         ...(count ? { count } : {}),
         ...(images.length > 1 ? { images } : {}),
+        ...((): { slides?: CarouselSlide[] } => {
+          const slides = type === "reel" ? undefined : carouselSlides(String(data.channel), permalink);
+          return slides ? { slides } : {};
+        })(),
         caption: String(p.caption ?? "").slice(0, 200),
         ...(typeof p.captionEn === "string" && p.captionEn.trim() ? { captionEn: p.captionEn.slice(0, 300) } : {}),
       };

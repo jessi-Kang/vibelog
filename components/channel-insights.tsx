@@ -12,7 +12,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { useLang } from "./lang";
 import { fmtNum } from "@/lib/format";
-import type { InsightPostView, InsightsView } from "@/lib/channel-insights";
+import { multiKind, type InsightPostView, type InsightsView } from "@/lib/channel-insights";
 
 const POST_COLOR = ["var(--color-line-strong)", "var(--color-post-1)", "var(--color-post-2)", "var(--color-post-3)", "var(--color-post-4)"];
 const colorOf = (p: InsightPostView) => POST_COLOR[p.color ?? 0];
@@ -555,7 +555,7 @@ function PostCard({ p, tone, en }: { p: InsightPostView; tone: Record<string, "g
       ];
   const t = kst(p.postedAt);
   const when = `${t.getUTCMonth() + 1}.${t.getUTCDate()} ${String(t.getUTCHours()).padStart(2, "0")}:${String(t.getUTCMinutes()).padStart(2, "0")}`;
-  const kind = reel ? (en ? "Reel" : "릴스") : p.count ? (en ? `${p.count} photos` : `사진 ${p.count}장`) : en ? "Photo" : "사진";
+  const kind = reel ? (en ? "Reel" : "릴스") : p.count ? multiKind(p.count, p.videos, en) : en ? "Photo" : "사진";
   return (
     <article className="grid items-start gap-3 rounded-lg border border-line bg-panel p-3 [grid-template-areas:'img_head'_'mx_mx'_'when_when'] [grid-template-columns:56px_minmax(0,1fr)] sm:gap-x-4 sm:gap-y-2.5 sm:p-4 sm:[grid-template-areas:'img_head'_'img_mx'_'img_when'] sm:[grid-template-columns:150px_minmax(0,1fr)]">
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md bg-panel2 [grid-area:img]">

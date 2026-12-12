@@ -45,6 +45,13 @@ export function shortcode(permalink: unknown): string | undefined {
 }
 
 
+/** 여러 장 게시물의 형식 이름 — 낱장이 전부 영상이면 "영상 N개", 섞였으면 "N장", 사진뿐이면 "사진 N장" */
+export function multiKind(n: number, videos: number | undefined, en: boolean): string {
+  if (videos && videos === n) return en ? `${n} videos` : `영상 ${n}개`;
+  if (videos) return en ? `${n} slides` : `${n}장`;
+  return en ? `${n} photos` : `사진 ${n}장`;
+}
+
 /** KST 날짜 (YYYY-MM-DD) */
 const kstDay = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 const dayDiff = (a: string, b: string) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400_000);
@@ -62,6 +69,8 @@ export interface InsightPostView {
   captionEn?: string;
   image?: string;
   count?: number;
+  /** 여러 장 게시물 중 영상인 낱장 수 (multiKind) */
+  videos?: number;
   /** 최근 게시물 몇 개만 1–4 식별색을 받는다. 나머지는 색 없이 그린다 */
   color?: number;
   /** 가장 최근에 읽은 값과 그 날짜 */
@@ -104,7 +113,7 @@ export function buildInsightsView(store: ChannelInsights, channelPosts: ChannelP
       caption: p.caption,
       ...(p.captionEn ? { captionEn: p.captionEn } : {}),
       ...(p.image ? { image: p.image } : {}),
-      ...(p.count ? { count: p.count } : {}),
+      ...(p.slides ? { count: p.slides.length, videos: p.slides.filter((x) => x.video).length } : p.count ? { count: p.count } : {}),
       latest: ins.snaps[latestDay],
       latestDay,
       series,
