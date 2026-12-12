@@ -1,0 +1,95 @@
+"use client";
+/**
+ * 공개된 프로젝트·채널 페이지에서, 관리자에게만 숨긴 글(글 하나만 숨긴 것)을 개수·탭·게시물·쇼츠에 더한다.
+ * 방문자 페이지는 미리 만들어 두어 숨긴 글이 빠져 있다 — 글 목록에는 숨긴 글을 끼워 넣었지만
+ * 탭 숫자·소개 카드 숫자·빈 화면은 공개 글만 세어, 글이 보이는데 "0편"과 "아직 채널로그가 없습니다"가
+ * 같이 나왔다 (12/12). 개수가 나오는 자리는 전부 여기를 거친다.
+ *
+ * on=false면(채널·프로젝트째 숨긴 페이지) 이미 모든 글을 받아 그리므로 더하지 않는다.
+ */
+import type { ReactNode } from "react";
+import type { ChannelPostRef, ShortsMeta } from "@/lib/content";
+import { fmtDate } from "@/lib/format";
+import { T } from "./lang";
+import { ViewTabs, type ViewTab } from "./view-tabs";
+import { ChannelPostsGrid, type GridPost } from "./channel-posts-grid";
+import { ShortsGrid } from "./shorts-grid";
+import { usePrivate, type PrivateDevlog } from "./private-data";
+
+export type HiddenKind = "logs" | "dayLogs" | "channelPosts" | "shorts";
+
+const kstDay = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
+
+function useHidden(repo: string, on: boolean) {
+  const priv = usePrivate();
+  const posts: PrivateDevlog[] = on ? (priv?.devlogs ?? []).filter((d) => d.repo === repo && d.hiddenBy === "post") : [];
+  const shorts: ShortsMeta[] = on ? (priv?.shorts ?? []).filter((s) => s.repo === repo && s.hiddenBy === "post") : [];
+  const count = (kind: HiddenKind) =>
+    kind === "logs"
+      ? posts.length
+      : kind === "dayLogs"
+        ? posts.filter((d) => !d.intro).length
+        : kind === "channelPosts"
+          ? posts.reduce((n, d) => n + (d.channelPosts?.length ?? 0), 0)
+          : shorts.length;
+  return { posts, shorts, count };
+}
+
+/** 탭 — add가 붙은 탭은 숨긴 것까지 센다 */
+export function HiddenAwareTabs({ repo, on, label, tabs }: { repo: string; on: boolean; label: string; tabs: (ViewTab & { add?: HiddenKind })[] }) {
+  const h = useHidden(repo, on);
+  return <ViewTabs label={label} tabs={tabs.map(({ add, ...t }) => (add && t.count != null ? { ...t, count: t.count + h.count(add) } : t))} />;
+}
+
+/** "N편" — 숨긴 것이 있으면 몇 편이 숨긴 글인지 옆에 적는다 */
+export function HiddenAwareCount({ repo, on, base, add, unit }: { repo: string; on: boolean; base: number; add: HiddenKind; unit: "posts" | "items" }) {
+  const n = useHidden(repo, on).count(add);
+  const total = base + n;
+  const ko = `${total}${unit === "posts" ? "편" : "개"}${n ? ` (숨긴 글 ${n})` : ""}`;
+  const en = `${total}${n ? ` (${n} hidden)` : ""}`;
+  return <T ko={ko} en={en} />;
+}
+
+/** 채널 게시물 수 — 릴스·사진 갈래까지 숨긴 글의 게시물을 더해 다시 센다 */
+export function ChannelPostsFact({ repo, on, posts }: { repo: string; on: boolean; posts: Pick<ChannelPostRef, "type">[] }) {
+  const h = useHidden(repo, on);
+  const all = [...posts, ...h.posts.flatMap((d) => d.channelPosts ?? [])];
+  const reels = all.filter((p) => p.type === "reel").length;
+  const photos = all.filter((p) => p.type === "post").length;
+  return (
+    <T
+      ko={`${all.length}개${reels || photos ? ` (릴스 ${reels} · 사진 ${photos})` : ""}`}
+      en={`${all.length}${reels || photos ? ` (${reels} reel${reels === 1 ? "" : "s"} · ${photos} photo post${photos === 1 ? "" : "s"})` : ""}`}
+    />
+  );
+}
+
+/** 첫·마지막 날짜 — 프로젝트는 글 날짜(dayLogs), 채널은 게시물 시각(channelPosts) */
+export function HiddenAwareDate({ repo, on, dates, source, pick }: { repo: string; on: boolean; dates: string[]; source: "dayLogs" | "channelPosts"; pick: "first" | "last" }) {
+  const h = useHidden(repo, on);
+  const extra = source === "dayLogs" ? h.posts.filter((d) => !d.intro).map((d) => d.date) : h.posts.flatMap((d) => (d.channelPosts ?? []).map((p) => p.postedAt));
+  const days = [...dates, ...extra].map((x) => (x.length > 10 ? kstDay(x) : x)).sort();
+  const day = pick === "first" ? days[0] : days.at(-1);
+  return day ? <T ko={fmtDate(day)} en={fmtDate(day, "en")} /> : <>—</>;
+}
+
+/** 빈 화면 — 숨긴 글이 하나라도 있으면 그리지 않는다 */
+export function EmptyUnlessHidden({ repo, on, add, children }: { repo: string; on: boolean; add: HiddenKind; children: ReactNode }) {
+  return useHidden(repo, on).count(add) > 0 ? null : <>{children}</>;
+}
+
+/** 채널 게시물 탭 — 숨긴 글에 딸린 게시물도 올린 순서에 섞는다 (누르면 관리자 주소의 글로) */
+export function HiddenAwareChannelGrid({ repo, on, posts, empty }: { repo: string; on: boolean; posts: GridPost[]; empty: ReactNode }) {
+  const h = useHidden(repo, on);
+  const all = [...posts, ...h.posts.flatMap((d) => (d.channelPosts ?? []).map((p) => ({ ...p, logHref: d.href })))].sort((a, b) =>
+    b.postedAt.localeCompare(a.postedAt),
+  );
+  return all.length > 0 ? <ChannelPostsGrid posts={all} /> : <>{empty}</>;
+}
+
+/** 프로젝트 쇼츠 탭 — 숨긴 글의 쇼츠도 날짜순에 섞는다 */
+export function HiddenAwareShortsGrid({ repo, on, shorts, empty }: { repo: string; on: boolean; shorts: ShortsMeta[]; empty: ReactNode }) {
+  const h = useHidden(repo, on);
+  const all = [...shorts, ...h.shorts].sort((a, b) => b.date.localeCompare(a.date));
+  return all.length > 0 ? <ShortsGrid shorts={all} /> : <>{empty}</>;
+}

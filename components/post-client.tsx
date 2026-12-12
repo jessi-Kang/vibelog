@@ -17,6 +17,9 @@ import { useLang } from "./lang";
 import remarkGfm from "remark-gfm";
 import { allowedPostLink } from "@/lib/md-links";
 import { remarkTerms } from "@/lib/remark-terms";
+import { remarkHighlight } from "@/lib/remark-highlight";
+import { ReactionCards } from "./reaction-cards";
+import type { ChannelReaction } from "@/lib/content";
 import { TermTip } from "./term-tip";
 import { Comments } from "./comments";
 import { postId } from "@/lib/post-id";
@@ -86,15 +89,15 @@ export interface PostData {
   prs?: number;
   shas?: [string, string][];
   shasEn?: [string, string][];
-  sections: { did?: string; why?: string; fail?: string; next?: string; built?: string; news?: string };
-  sectionsEn: { did?: string; why?: string; fail?: string; next?: string; built?: string; news?: string };
+  sections: { did?: string; why?: string; fail?: string; next?: string; built?: string; news?: string; reaction?: string };
+  sectionsEn: { did?: string; why?: string; fail?: string; next?: string; built?: string; news?: string; reaction?: string };
   /** 그 글이 쓴 소제목 — 없으면 아래에 정해 둔 말을 그린다 (lib/content.ts splitHeading) */
-  headings?: { did?: string; why?: string; fail?: string; next?: string };
-  headingsEn?: { did?: string; why?: string; fail?: string; next?: string };
+  headings?: { did?: string; why?: string; fail?: string; next?: string; reaction?: string };
+  headingsEn?: { did?: string; why?: string; fail?: string; next?: string; reaction?: string };
   /** 프로젝트 소개 글 — 커밋이 아니라 레포 코드를 읽고 쓴 그 프로젝트의 첫 글 (scripts/intro.ts) */
   intro?: boolean;
   /** 채널로그 — 커밋 대신 SNS 게시물로 쓴 글 (scripts/channel-log.ts) */
-  channel?: { platform: string; posts: ChannelPost[] };
+  channel?: { platform: string; posts: ChannelPost[]; reactions?: ChannelReaction[] };
   /** 랩로그 — 실험실 주제의 메모로 쓴 글 (scripts/lab-log.ts) */
   lab?: { notes: LabNote[] };
   /** 화면에 쓰는 프로젝트 이름과, 소개 글이 코드를 읽고 쓴 프로젝트 설명 */
@@ -158,11 +161,13 @@ const mdComponents = {
  * `~~두 개~~`는 그대로 취소선이라, 정말 그을 일이 생기면 그때 쓴다.
  */
 const REMARK: PluggableList = [[remarkGfm, { singleTilde: false }], remarkTerms];
+/** 반응 섹션만 — 판정 문장의 형광펜(==…==, !!…!!)을 칠한다. 다른 섹션의 "!!"는 느낌표로 둔다 */
+const REMARK_HL: PluggableList = [[remarkGfm, { singleTilde: false }], remarkHighlight, remarkTerms];
 
-function Md({ children }: { children: string }) {
+function Md({ children, highlight = false }: { children: string; highlight?: boolean }) {
   return (
     <div className="post-body text-md leading-[1.75] text-ink-soft [&_a]:text-accent [&_code]:rounded-sm [&_code]:bg-panel2 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[.9em] [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5">
-      <ReactMarkdown remarkPlugins={REMARK} components={mdComponents}>
+      <ReactMarkdown remarkPlugins={highlight ? REMARK_HL : REMARK} components={mdComponents}>
         {keepBackslashes(children)}
       </ReactMarkdown>
     </div>
@@ -179,19 +184,21 @@ function Body({
   figures,
   videos = [],
   en,
+  highlight = false,
 }: {
   md: string;
   figures: PostFigure[];
   videos?: PostVideo[];
   en: boolean;
+  highlight?: boolean;
 }) {
-  if (!figures.length && !videos.length) return <Md>{md}</Md>;
+  if (!figures.length && !videos.length) return <Md highlight={highlight}>{md}</Md>;
   const paras = splitParas(md);
   return (
     <>
       {paras.map((p, i) => (
         <div key={i}>
-          <Md>{p}</Md>
+          <Md highlight={highlight}>{p}</Md>
           {figures
             .filter((f) => f.after === i)
             .map((f, j) => (
@@ -274,8 +281,8 @@ export function PostClient({
       ? { did: "What it is", why: "Who it's for, and why", fail: "", next: "Next up", built: "What's built so far", news: "" }
       : { did: "어떤 프로젝트인가", why: "누구를 위해, 왜", fail: "", next: "다음 할 것", built: "지금까지 만든 것", news: "" }
     : en
-      ? { did: "What I did", why: "Why", fail: "Rabbit holes", next: "Next up", built: "", news: "Other news" }
-      : { did: "뭘 했다", why: "왜", fail: "삽질 포인트", next: "다음 할 것", built: "", news: "그 밖의 소식" };
+      ? { did: "What I did", why: "Why", fail: "Rabbit holes", next: "Next up", built: "", news: "Other news", reaction: "Reactions" }
+      : { did: "뭘 했다", why: "왜", fail: "삽질 포인트", next: "다음 할 것", built: "", news: "그 밖의 소식", reaction: "반응" };
   // 글마다 쓴 소제목이 있으면 그것을 그린다 — 정해 둔 말이 글마다 똑같이 붙어 딱딱했다 (12/12)
   const headings = { ...fixedHeadings, ...(en ? post.headingsEn : post.headings) };
   // 오른쪽 차례에서 지금 읽는 곳 — 화면 위쪽 3분의 1을 지난 마지막 소제목
@@ -358,7 +365,6 @@ export function PostClient({
           >
             {projectName}
           </Link>
-          {hidden && <HiddenChip />}
           <span aria-hidden>·</span>
           <span>{fmtDate(post.date, lang)}</span>
         </span>
@@ -470,6 +476,15 @@ export function PostClient({
                   />
                 )}
               </div>
+              )}
+              {/* 채널로그 반응 — 올린 뒤 7일 값으로 코드가 판정한 것. 본문은 글 모델이 판정을 옮긴 문장(형광펜),
+                  아래 카드는 frontmatter의 숫자 그대로다. 7일 값이 확정된 게시물이 없는 글에는 이 섹션이 없다 */}
+              {post.channel && Boolean(s.reaction || post.channel.reactions?.length) && (
+                <div>
+                  <H id="reaction">{headings.reaction ?? (en ? "Reactions" : "반응")}</H>
+                  {s.reaction && <Body md={s.reaction} figures={[]} en={en} highlight />}
+                  {post.channel.reactions && <ReactionCards items={post.channel.reactions} en={en} />}
+                </div>
               )}
               {s.next && (
                 <div>
@@ -647,6 +662,7 @@ export function PostClient({
         ["why", s.why],
         ["built", post.intro && s.built],
         ["fail", !post.intro && !post.channel && !post.lab],
+        ["reaction", post.channel && (s.reaction || post.channel.reactions?.length)],
         ["next", s.next],
         ["news", !post.intro && s.news],
       ] as const)

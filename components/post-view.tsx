@@ -11,6 +11,7 @@ import { isHiddenProject } from "@/lib/hidden-projects";
 import { isHiddenChannel, isHiddenLabTopic, isHiddenPost } from "@/lib/visibility";
 import { labTopicOf } from "@/lib/lab";
 import { VisibilityToggle } from "@/components/visibility-toggle";
+import { HiddenChip } from "@/components/private-data";
 
 export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: DevlogEntry[]; hidden?: boolean }) {
   const project = getProject(d.repo, { all: hidden });
@@ -73,7 +74,12 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
         sameProject={sameProject}
         hidden={hidden}
         titleAside={
-          parentHidden ? undefined : <VisibilityToggle kind="post" id={`${d.repo}/${d.date}`} hidden={isHiddenPost(d.repo, d.date)} className="mt-0.5 md:mt-1" />
+          // 채널·프로젝트째 숨긴 글은 여기서 바꿀 수 없어 눈 아이콘 대신 무엇이 숨겨졌는지만 적는다
+          parentHidden ? (
+            <span className="mt-1.5 md:mt-2.5">
+              <HiddenChip by={d.channel ? "channel" : "project"} />
+            </span>
+          ) : <VisibilityToggle kind="post" id={`${d.repo}/${d.date}`} hidden={isHiddenPost(d.repo, d.date)} className="mt-0.5 md:mt-1" />
         }
         post={{
           repo: d.repo,

@@ -192,6 +192,24 @@ html {
 /* 글 본문은 글자 단위로 끊는다 — 낱말 단위(keep-all)로만 끊던 때는 긴 낱말이 통째로 다음 줄로
    넘어가 폰에서 줄마다 오른쪽이 크게 비었다 (10/20, 시안 docs/post-body-wrap.html C안).
    제목·요약·카드는 그대로 keep-all이다. 용어와 그 조사는 .term-word로 묶어 띄어쓰기에서만 끊는다 */
+/* 채널로그 반응 섹션의 형광펜 (lib/remark-highlight.ts) — 판정 문장만 칠한다. 민트 = 잘됨, 주황 = 빗나감.
+   줄이 꺾여도 줄마다 칠이 이어지게 box-decoration-break를 쓴다 */
+.post-body mark {
+  color: var(--color-ink);
+  border-radius: 3px;
+  padding: 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.post-body mark.hl-good {
+  background: var(--color-accent-soft);
+  box-shadow: inset 0 -2px 0 rgba(94, 225, 195, 0.55);
+}
+.post-body mark.hl-bad {
+  background: var(--color-warn-soft);
+  box-shadow: inset 0 -2px 0 rgba(255, 180, 84, 0.6);
+}
+
 .post-body :where(p, li) {
   word-break: normal;
 }

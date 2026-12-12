@@ -24,7 +24,7 @@ export function PrivateRepoLogs({ repo }: { repo: string }) {
           title={<T ko={d.title} en={d.titleEn ?? d.title} />}
           summary={d.summary ? <T ko={d.summary} en={d.summaryEn ?? d.summary} /> : undefined}
           last
-          meta={[{ text: <HiddenChip /> }]}
+          meta={[{ text: <HiddenChip by={d.hiddenBy} /> }]}
         />
       ))}
     </div>

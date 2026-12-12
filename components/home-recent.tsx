@@ -4,7 +4,7 @@
  * (components/private-data.tsx). 방문자에게는 서버가 만든 목록 그대로다.
  */
 import { T } from "./lang";
-import { HiddenChip, usePrivate } from "./private-data";
+import { HiddenChip, usePrivate, type HiddenBy } from "./private-data";
 import { Card } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
 
@@ -19,13 +19,13 @@ export interface RecentItem {
   prs?: number;
   intro?: boolean;
   hasFail?: boolean;
-  hidden?: boolean;
+  hiddenBy?: HiddenBy;
 }
 
 export function HomeRecent({ items, max }: { items: RecentItem[]; max: number }) {
   const priv = usePrivate();
   const list = priv
-    ? [...items, ...priv.devlogs.map((d) => ({ ...d, hidden: true }))]
+    ? [...items, ...priv.devlogs]
         .sort((a, b) => b.date.localeCompare(a.date))
         .slice(0, max)
     : items.slice(0, max);
@@ -40,7 +40,7 @@ export function HomeRecent({ items, max }: { items: RecentItem[]; max: number })
           title={<T ko={d.title} en={d.titleEn ?? d.title} />}
           last={i === a.length - 1}
           meta={[
-            ...(d.hidden ? [{ text: <HiddenChip /> }] : []),
+            ...(d.hiddenBy ? [{ text: <HiddenChip by={d.hiddenBy} /> }] : []),
             ...(d.intro ? [{ text: <T ko="프로젝트 소개" en="project intro" />, tone: "soft" as const }] : []),
             ...(d.commits
               ? [

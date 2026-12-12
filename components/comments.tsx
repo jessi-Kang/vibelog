@@ -258,7 +258,7 @@ function Who({
         <span className={`text-sm font-bold ${c.author.anon ? "font-normal text-muted" : "text-ink"}`}>{name}</span>
       )}
       {c.author.admin && <Pill tone="accent">{en ? "Maker" : "만든 사람"}</Pill>}
-      {c.hidden && <Pill tone="muted">{en ? "Hidden" : "숨김"}</Pill>}
+      {c.hidden && <Pill tone="muted">{en ? "Hidden comment" : "숨긴 댓글"}</Pill>}
       <time dateTime={c.createdAt} className="ml-auto flex-none font-mono text-2xs text-muted">
         {kst(c.createdAt)}
       </time>

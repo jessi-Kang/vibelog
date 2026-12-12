@@ -1,10 +1,16 @@
 "use client";
 /**
- * 홈 "채널" 칸 — GitHub 없이 운영하는 SNS 채널의 채널로그 (시안 B안: 프로젝트 아래 따로 둔 칸).
+ * 홈 "채널" 칸과 채널 목록 페이지 — GitHub 없이 운영하는 SNS 채널 (시안 B안: 프로젝트 아래 따로 둔 칸).
  * 프로젝트 카드와 섞지 않는 것은 채널에는 커밋·잔디·상태가 없어서다. 누르면 채널 페이지(/channels/<slug>)로 간다.
+ * 위계는 프로젝트 칸과 같다 (12/12 A안): 마지막 게시물 순으로 세우고, 최근 7일 안에 게시물이
+ * 있는 채널은 카드, 5개 이상이면서 쉬는 채널이 있으면 나머지를 "쉬는 채널" 목록으로 접는다. 채널 하나뿐일 때
+ * 채널로그 수만 적힌 목록 한 줄로 두던 것을, 채널이 늘어도 활발한 채널이 먼저 보이게 미리 바꿨다.
  * 공개 전 채널(lib/channels.ts PUBLIC_CHANNELS 밖)은 관리자에게만 "숨김" 칩과 함께 끼워 넣는다.
  */
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { activeThisWeek, todayKst } from "@/lib/commit-hours";
+import { LatestPanel } from "./vibelog";
 import type { ChannelCard } from "@/lib/content";
 import { CHANNEL_ICONS, PLATFORM_NAME } from "@/lib/channels";
 import { humanizeLastActive } from "@/lib/format";
@@ -17,7 +23,13 @@ import { HiddenChip, usePrivate } from "./private-data";
 export function HomeChannels({
   channels: publicChannels,
   emptyState = false,
+  buildDate,
+  wide = false,
 }: {
+  /** 빌드한 날(KST) — 첫 화면은 이 날짜로 갈라 서버·브라우저가 같게 그린다 (프로젝트 칸과 같다) */
+  buildDate: string;
+  /** 채널 목록 페이지 — 카드가 한 줄을 다 쓰므로 오른쪽 칸에 최근 채널로그를 둔다 */
+  wide?: boolean;
   channels: ChannelCard[];
   /** 채널 목록 페이지에서는 비어도 칸을 그린다 — 홈은 칸째 뺀다. 목록 페이지가 머리글·푸터만 남은 빈 화면으로 나갔다 (12/12) */
   emptyState?: boolean;
@@ -34,7 +46,15 @@ export function HomeChannels({
   const hiddenLogs = new Map(
     privCards.filter((c) => !c.hiddenChannel && c.visibleLogs != null && c.logs > c.visibleLogs).map((c) => [c.slug, c.logs - (c.visibleLogs ?? 0)] as const),
   );
-  const channels = [...bySlug.values()].sort((a, b) => b.lastDate.localeCompare(a.lastDate));
+  const channels = [...bySlug.values()].sort((a, b) => b.lastPost.localeCompare(a.lastPost));
+  const [today, setToday] = useState(buildDate);
+  useEffect(() => setToday(todayKst()), []);
+  const header = (
+    <SectionHeader
+      title={en ? "Channels" : "채널"}
+      aside={channels.length > 4 ? (en ? `by recent activity · ${channels.length}` : `최근 활동순 · ${channels.length}`) : undefined}
+    />
+  );
   if (channels.length === 0) {
     if (!emptyState) return null;
     return (
@@ -51,43 +71,79 @@ export function HomeChannels({
       </section>
     );
   }
+  const activeList = channels.filter((c) => activeThisWeek(c.lastPost, today));
+  const rest = channels.filter((c) => !activeThisWeek(c.lastPost, today));
+  const href = (c: ChannelCard) => (hiddenChannel.has(c.slug) ? `/private/channels/${c.slug}` : `/channels/${c.slug}`);
+  const name = (c: ChannelCard) => (en ? (c.nameEn ?? c.name) : c.name);
+  const platform = (c: ChannelCard) => PLATFORM_NAME[c.platform]?.[en ? "en" : "ko"] ?? c.platform;
+  const icon = (c: ChannelCard, size: number) => (
+    <ProjectIcon icon={CHANNEL_ICONS[c.platform]} size={size} className="flex-none self-center" style={{ color: projectColor(c.slug) }} />
+  );
+  const hiddenNote = (c: ChannelCard) =>
+    hiddenLogs.has(c.slug) ? (en ? ` (${hiddenLogs.get(c.slug)} hidden)` : ` (숨긴 글 ${hiddenLogs.get(c.slug)})`) : "";
+  const weekLine = (c: ChannelCard) =>
+    en ? `${c.weekPosts} post${c.weekPosts === 1 ? "" : "s"} this week` : `이번 주 게시물 ${c.weekPosts}`;
+
+  // 프로젝트 칸과 같은 갈래(12/12 A안): 최근 7일 게시물이 있는 채널은 카드, 나머지는 접힌 목록.
+  // 접는 조건도 프로젝트와 같다(5개 이상이고 쉬는 채널이 있을 때) — 몇 개 안 될 때는 다 카드로 둔다
+  const collapse = channels.length > 4 && rest.length > 0;
+  const shown = collapse ? activeList : channels;
   return (
     <section className="flex flex-col gap-3.5">
-      <SectionHeader title={en ? "Channels" : "채널"} />
-      <Card className="p-0">
-        {channels.map((c, i) => (
-          <Link
+      {header}
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-1">
+        {shown.map((c) => (
+          <Card
             key={c.slug}
-            href={hiddenChannel.has(c.slug) ? `/private/channels/${c.slug}` : `/channels/${c.slug}`}
-            className={`flex items-center gap-3 px-[18px] py-3 transition-colors duration-150 hover:bg-panel2 ${
-              i < channels.length - 1 ? "border-b border-line" : ""
+            className={`relative h-full px-5 py-[18px] transition-colors duration-150 hover:border-line-strong ${
+              wide ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-8" : ""
             }`}
           >
-            <ProjectIcon
-              icon={CHANNEL_ICONS[c.platform]}
-              size={18}
-              className="flex-none self-center"
-              style={{ color: projectColor(c.slug) }}
-            />
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="flex min-w-0 items-center gap-2">
-                <span className="truncate font-sans text-base font-medium text-ink">{en ? (c.nameEn ?? c.name) : c.name}</span>
-                {hiddenChannel.has(c.slug) && <HiddenChip />}
-              </span>
-              <span className="font-sans text-xs tabular-nums text-muted">
-                {PLATFORM_NAME[c.platform]?.[en ? "en" : "ko"] ?? c.platform}
-                {en
-                  ? ` · ${c.posts} posts · ${c.logs} channel log${c.logs === 1 ? "" : "s"}`
-                  : ` · 게시물 ${c.posts} · 채널로그 ${c.logs}편`}
-                {hiddenLogs.has(c.slug) && (en ? ` (${hiddenLogs.get(c.slug)} hidden)` : ` (숨긴 글 ${hiddenLogs.get(c.slug)})`)}
-              </span>
-            </span>
-            <span className="flex-none font-sans text-xs tabular-nums text-muted">
-              {humanizeLastActive(c.lastDate, lang)}
-            </span>
-          </Link>
+            <div className="flex h-full flex-col gap-2.5">
+              <Link href={href(c)} aria-label={`${name(c)} ${en ? "channel" : "채널 보기"}`} className="absolute inset-0 z-0 rounded-lg" />
+              <h3 className="m-0 flex min-w-0 items-center gap-2 text-lg font-semibold text-ink">
+                {icon(c, 20)}
+                <span className="truncate">{name(c)}</span>
+                {hiddenChannel.has(c.slug) && <HiddenChip by="channel" />}
+              </h3>
+              {(en ? (c.aboutEn ?? c.about) : c.about) && (
+                <p className="m-0 text-base leading-[1.55] text-muted">{en ? (c.aboutEn ?? c.about) : c.about}</p>
+              )}
+              <div className="mt-auto flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-0.5 font-sans text-xs tabular-nums text-muted">
+                <span className="whitespace-nowrap">{platform(c)}</span>
+                <span className="whitespace-nowrap">
+                  {weekLine(c)} · {humanizeLastActive(c.lastPost, lang)}
+                  {hiddenNote(c)}
+                </span>
+              </div>
+            </div>
+            {wide && <LatestPanel latest={c.latest} label={{ ko: "최근 채널로그", en: "Latest channel log" }} />}
+          </Card>
         ))}
-      </Card>
+      </div>
+      {collapse && (
+        <Card className="p-0">
+          <div className="border-b border-line px-[18px] py-2.5 font-sans text-xs text-muted">
+            {en ? "Resting · no posts in 7 days" : "쉬는 채널 · 최근 7일 게시물 없음"}
+          </div>
+          {rest.map((c, i) => (
+            <Link
+              key={c.slug}
+              href={href(c)}
+              className={`flex items-center gap-3 px-[18px] py-3 font-sans text-xs tabular-nums text-muted transition-colors duration-150 hover:bg-panel2 ${
+                i < rest.length - 1 ? "border-b border-line" : ""
+              }`}
+            >
+              <span className="flex min-w-0 flex-1 items-center gap-2 font-sans text-base font-medium text-ink-soft">
+                {icon(c, 16)}
+                <span className="truncate">{name(c)}</span>
+                {hiddenChannel.has(c.slug) && <HiddenChip by="channel" />}
+              </span>
+              <span className="flex-none text-right">{humanizeLastActive(c.lastPost, lang)}</span>
+            </Link>
+          ))}
+        </Card>
+      )}
     </section>
   );
 }

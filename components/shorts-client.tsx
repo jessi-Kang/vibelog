@@ -33,7 +33,7 @@ export function ShortsClient({
   // 관리자에게는 숨긴 프로젝트의 쇼츠와 칩을 섞는다 (components/private-data.tsx)
   const priv = usePrivate();
   const shorts: ShortsMeta[] = priv
-    ? [...publicShorts, ...priv.shorts.map((s) => ({ ...s, hidden: true }))].sort((a, b) => b.date.localeCompare(a.date))
+    ? [...publicShorts, ...priv.shorts].sort((a, b) => b.date.localeCompare(a.date))
     : publicShorts;
   const projects: FilterProject[] = priv
     ? [

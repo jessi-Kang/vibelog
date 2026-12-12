@@ -1,9 +1,20 @@
 [
   {
+    "slug": "guri-kkang",
+    "platform": "instagram",
+    "name": "구리 vlog",
+    "nameEn": "Guri vlog",
+    "url": "https://www.instagram.com/guri.kkang/",
+    "about": "큰 몸 작은 마음 구리의 일상 기록",
+    "aboutEn": "Everyday life of Guri: big body, little heart"
+  },
+  {
     "slug": "jessi-studynote",
     "platform": "instagram",
     "name": "스터디노트",
     "nameEn": "StudyNote",
-    "url": "https://www.instagram.com/jessi_studynote/"
+    "url": "https://www.instagram.com/jessi_studynote/",
+    "about": "일본어를 쓰는 사람에게 한국어 낱말과 표현을 알려 주는 인스타그램 계정입니다.",
+    "aboutEn": "An Instagram account that teaches Korean words and expressions to Japanese speakers."
   }
 ]

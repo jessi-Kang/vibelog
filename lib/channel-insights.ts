@@ -125,3 +125,120 @@ export function buildInsightsView(store: ChannelInsights, channelPosts: ChannelP
     posts: posts.reverse(),
   };
 }
+
+// ---- 반응 판정 (채널로그 글의 "반응" 섹션) ----
+//
+// 기준 (12/12 정함): 게시물마다 한 번만, 올린 뒤 7일 값으로 판정한다. Meta 값은 최대 48시간 늦게 잡혀서
+// 9일째 밤에 읽은 값을 7일 값으로 친다. 비교는 같은 형식(릴스끼리·사진끼리) 앞 게시물 10개의 중앙값 —
+// 재생이 2,784와 165처럼 벌어져 평균은 한 개에 끌려간다. 같은 형식이 5개 모이기 전에는 값만 적는다.
+// 기준값보다 10% 넘게 좋으면 잘됨, 10% 넘게 나쁘면 빗나감, 그 사이는 비슷함.
+
+/** 7일 값으로 치는 읽은 날 — 올린 날이 0일째 */
+export const DAY7_READ_AGE = 9;
+export const BASE_COUNT = 10;
+export const MIN_BASE = 5;
+export const VERDICT_BAND = 0.1;
+
+export type Verdict = "good" | "same" | "bad";
+
+export interface ReactionMetric {
+  key: "skipRate" | "avgWatch" | "saves1k" | "reach" | "profileVisits";
+  value: number;
+  base?: number;
+  verdict?: Verdict;
+}
+
+export interface ReactionItem {
+  code: string;
+  type: "reel" | "post";
+  postedAt: string;
+  caption: string;
+  intent?: string;
+  metrics: ReactionMetric[];
+  /** 비교에 쓴 같은 형식 게시물 수 — MIN_BASE보다 적으면 판정 없이 값만 */
+  baseCount: number;
+}
+
+export interface ReactionRef {
+  code: string;
+  postedAt: string;
+  caption: string;
+  intent?: string;
+}
+
+/** 올린 뒤 9일째 이후 처음 읽은 값 — 없으면 아직 7일 값이 없다 */
+export function day7Snap(post: InsightPost): PostSnap | undefined {
+  const posted = kstDay(post.postedAt);
+  const day = Object.keys(post.snaps)
+    .sort()
+    .find((d) => dayDiff(posted, d) >= DAY7_READ_AGE);
+  return day ? post.snaps[day] : undefined;
+}
+
+const LOWER_IS_BETTER = new Set<ReactionMetric["key"]>(["skipRate"]);
+
+function metricsOf(type: "reel" | "post", s: PostSnap): Partial<Record<ReactionMetric["key"], number>> {
+  const saves1k = s.saved !== undefined && s.views ? Math.round((s.saved / s.views) * 10000) / 10 : undefined;
+  return type === "reel" ? { skipRate: s.skipRate, avgWatch: s.avgWatch, saves1k } : { reach: s.reach, saves1k, profileVisits: s.profileVisits };
+}
+
+function median(xs: number[]): number {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : Math.round(((s[m - 1] + s[m]) / 2) * 10) / 10;
+}
+
+export function verdictOf(key: ReactionMetric["key"], value: number, base: number): Verdict {
+  if (base === 0) return value > 0 ? (LOWER_IS_BETTER.has(key) ? "bad" : "good") : "same";
+  const diff = (value - base) / base;
+  const better = LOWER_IS_BETTER.has(key) ? -diff : diff;
+  return better > VERDICT_BAND ? "good" : better < -VERDICT_BAND ? "bad" : "same";
+}
+
+/**
+ * 이번 글에서 판정할 게시물 — 7일 값이 생겼고 아직 판정하지 않은 것(judged에 없는 것), 올린 순서대로.
+ * 기준값은 그 게시물보다 먼저 올린 같은 형식 게시물 중 7일 값이 있는 최근 10개로 잡는다.
+ */
+export function judgeReactions(store: ChannelInsights, refs: ReactionRef[], judged: ReadonlySet<string>): ReactionItem[] {
+  const known = refs
+    .filter((r) => store.posts[r.code])
+    .sort((a, b) => a.postedAt.localeCompare(b.postedAt));
+  const out: ReactionItem[] = [];
+  for (const r of known) {
+    if (judged.has(r.code)) continue;
+    const post = store.posts[r.code];
+    const snap = day7Snap(post);
+    if (!snap) continue;
+    const prior = known
+      .filter((p) => p.postedAt < r.postedAt && store.posts[p.code].type === post.type)
+      .map((p) => day7Snap(store.posts[p.code]))
+      .filter((s): s is PostSnap => !!s)
+      .slice(-BASE_COUNT);
+    const mine = metricsOf(post.type, snap);
+    const metrics: ReactionMetric[] = [];
+    for (const [key, value] of Object.entries(mine) as [ReactionMetric["key"], number | undefined][]) {
+      if (value === undefined) continue;
+      const xs = prior.map((s) => metricsOf(post.type, s)[key]).filter((v): v is number => v !== undefined);
+      if (xs.length >= MIN_BASE) {
+        const base = median(xs);
+        metrics.push({ key, value, base, verdict: verdictOf(key, value, base) });
+      } else metrics.push({ key, value });
+    }
+    out.push({ code: r.code, type: post.type, postedAt: r.postedAt, caption: r.caption, ...(r.intent ? { intent: r.intent } : {}), metrics, baseCount: prior.length });
+  }
+  return out;
+}
+
+export const METRIC_NAME: Record<ReactionMetric["key"], { ko: string; en: string; unit: string; unitEn: string }> = {
+  skipRate: { ko: "3초 안에 넘긴 비율", en: "skipped within 3 seconds", unit: "%", unitEn: "%" },
+  avgWatch: { ko: "평균 시청", en: "average watch", unit: "초", unitEn: "s" },
+  saves1k: { ko: "1,000 재생당 저장", en: "saves per 1,000 plays", unit: "", unitEn: "" },
+  reach: { ko: "도달한 계정", en: "accounts reached", unit: "", unitEn: "" },
+  profileVisits: { ko: "프로필 방문", en: "profile visits", unit: "", unitEn: "" },
+};
+
+/** 지표 이름 — 저장 비율은 릴스면 재생, 사진이면 조회로 나눈다 */
+export function metricLabel(key: ReactionMetric["key"], type: "reel" | "post", lang: "ko" | "en" = "ko"): string {
+  if (key === "saves1k" && type === "post") return lang === "ko" ? "1,000 조회당 저장" : "saves per 1,000 views";
+  return METRIC_NAME[key][lang];
+}
