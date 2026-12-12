@@ -25,7 +25,6 @@ import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { Thumb } from "./shorts-grid";
 import { Card, EmptyState, SectionHeader, ShortMark } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
-import { HiddenChip } from "./private-data";
 import { fmtDate } from "@/lib/format";
 import { PostFigure as Figure, PostVideoFigure } from "./post-figure";
 import type { PostVideo } from "@/lib/post-video";
@@ -348,7 +347,6 @@ export function PostClient({
           >
             {projectName}
           </Link>
-          {hidden && <HiddenChip />}
           <span aria-hidden>·</span>
           <span>{fmtDate(post.date, lang)}</span>
         </span>

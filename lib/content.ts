@@ -160,8 +160,8 @@ function parseChannel(data: Record<string, unknown>): ChannelPostInfo | undefine
 }
 
 export interface ShortsMeta {
-  /** 관리자 화면의 숨긴 쇼츠 — "숨김" 칩, 글 주소는 /private/p/… (components/private-data.tsx) */
-  hidden?: boolean;
+  /** 관리자 화면의 숨긴 쇼츠 — 무엇을 숨겼나(글 하나·프로젝트째)를 칩으로, 글 주소는 /private/p/… (components/private-data.tsx) */
+  hiddenBy?: "post" | "project";
   href?: string;
   repo: string;
   date: string;
