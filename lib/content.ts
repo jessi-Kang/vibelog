@@ -72,6 +72,9 @@ export interface DevlogEntry {
   bodyEn?: string; // 영어 번역 — <!-- en --> 구분자 뒤
   sections: DevlogSections; // KR 본문의 섹션 파싱 (실패 시 빈 객체 → body 폴백)
   sectionsEn: DevlogSections;
+  /** 그 글이 쓴 소제목 (splitHeading) — 없으면 화면이 정해 둔 말을 쓴다 */
+  headings?: SectionHeadings;
+  headingsEn?: SectionHeadings;
   /** 실제 삽질이 있는 글인지 — "특별한 삽질은 없었습니다" 류는 false */
   hasFail: boolean;
   summary?: string; // 목록용 — "뭘 했다" 첫 문장
@@ -286,17 +289,47 @@ const SECTION_MAP: Record<string, keyof DevlogSections> = {
   "next up": "next",
 };
 
+/**
+ * 소제목 줄 하나 — "## 뭘 했나 | 게시물 4개를 올렸습니다"처럼 섹션 이름 뒤에 그 글의 소제목이
+ * 붙어 있다 (12/12부터). 섹션 이름은 파이프라인·검사기가 섹션을 찾는 표지이고, 화면에는
+ * 뒤의 소제목을 그린다. "뭘 했다 / 왜 / 다음 할 것"이 글마다 똑같이 붙어 딱딱했다.
+ * 소제목이 없는 글(그 전 글, 소개 글)은 섹션 이름만 있고 화면이 정해 둔 말을 그린다.
+ */
+export function splitHeading(line: string): { key?: keyof DevlogSections; title?: string } {
+  const raw = line.trim();
+  const bar = raw.indexOf(" | ");
+  const name = (bar === -1 ? raw : raw.slice(0, bar)).trim();
+  const key = SECTION_MAP[name.toLowerCase()] ?? SECTION_MAP[name];
+  const title = bar === -1 ? "" : raw.slice(bar + 3).trim();
+  return { ...(key ? { key } : {}), ...(title ? { title } : {}) };
+}
+
+export type SectionHeadings = Partial<Record<keyof DevlogSections, string>>;
+
 export function parseSections(markdown: string): DevlogSections {
   const sections: DevlogSections = {};
   const parts = markdown.split(/^##\s+/m).slice(1);
   for (const part of parts) {
     const nl = part.indexOf("\n");
     if (nl === -1) continue;
-    const heading = part.slice(0, nl).trim().toLowerCase();
-    const key = SECTION_MAP[heading] ?? SECTION_MAP[part.slice(0, nl).trim()];
+    const { key } = splitHeading(part.slice(0, nl));
     if (key) sections[key] = part.slice(nl + 1).trim();
   }
   return sections;
+}
+
+/** 글마다 쓴 소제목 — 없는 섹션은 빠진다. 말풍선 표시는 괄호 없이 용어만 남긴다 */
+export function parseHeadings(markdown: string): SectionHeadings {
+  const out: SectionHeadings = {};
+  for (const part of markdown.split(/^##\s+/m).slice(1)) {
+    const nl = part.indexOf("\n");
+    if (nl === -1) continue;
+    const { key, title } = splitHeading(part.slice(0, nl));
+    // 모델이 규칙을 어겨도 화면이 깨지지 않게 — 굵게·따옴표·끝 문장부호를 걷고, 너무 길면 정해 둔 말로 둔다
+    const clean = title ? termsOnly(title).replace(/\*\*|__|[`"“”]/g, "").replace(/[.。!?！？]+$/, "").trim() : "";
+    if (key && clean && clean.length <= 60) out[key] = clean;
+  }
+  return out;
 }
 
 
@@ -421,6 +454,8 @@ function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
     const bodyEn = en ? firstTermsOnly(en.trim()) : undefined;
     const sections = parseSections(body);
     const sectionsEn = bodyEn ? parseSections(bodyEn) : {};
+    const headings = parseHeadings(body);
+    const headingsEn = bodyEn ? parseHeadings(bodyEn) : {};
     const parseShas = (v: unknown): [string, string][] | undefined =>
       Array.isArray(v)
         ? (v
@@ -447,6 +482,8 @@ function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
       ...(bodyEn ? { bodyEn } : {}),
       sections,
       sectionsEn,
+      ...(Object.keys(headings).length ? { headings } : {}),
+      ...(Object.keys(headingsEn).length ? { headingsEn } : {}),
       // 목록의 "삽질" 배지 — 그날 이야기의 중심이 삽질이었나 (글 모델이 정한
       // frontmatter failStory). 전에는 삽질 섹션이 있으면 붙였는데, 형식상 늘
       // 채워져 27편 전부에 붙었다. 값이 없는 글은 안 붙인다.
