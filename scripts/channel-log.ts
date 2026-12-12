@@ -18,7 +18,7 @@ import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import type { StoredChannelRecord } from "../lib/channel-record";
 import { plainTerms } from "../lib/term-marker";
-import { judgeReactions, METRIC_NAME, shortcode, type ReactionItem } from "../lib/channel-insights";
+import { judgeReactions, METRIC_NAME, metricLabel, shortcode, type ReactionItem } from "../lib/channel-insights";
 import { readChannelInsights } from "../lib/channel-insights-file";
 import { HEADING_RULE, parseJson, reviewReadability, rewriteAsk, type GeneratedDevlog } from "./generate";
 import { CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
@@ -177,10 +177,11 @@ export function reactionBlock(items: ReactionItem[]): string {
     if (it.intent) lines.push("하려던 것:", quote(it.intent));
     for (const m of it.metrics) {
       const n = METRIC_NAME[m.key];
+      const label = metricLabel(m.key, it.type);
       lines.push(
         m.base !== undefined && m.verdict
-          ? `- ${n.ko} ${m.value}${n.unit} · 같은 형식 앞 게시물 ${Math.min(it.baseCount, 10)}개의 중앙값 ${m.base}${n.unit} → ${VERDICT_KO[m.verdict]}`
-          : `- ${n.ko} ${m.value}${n.unit} (같은 형식 게시물이 아직 ${it.baseCount}개라 비교하지 않습니다)`,
+          ? `- ${label} ${m.value}${n.unit} · 같은 형식 앞 게시물 ${Math.min(it.baseCount, 10)}개의 중앙값 ${m.base}${n.unit} → ${VERDICT_KO[m.verdict]}`
+          : `- ${label} ${m.value}${n.unit} (같은 형식 게시물이 아직 ${it.baseCount}개라 비교하지 않습니다)`,
       );
     }
     parts.push(lines.join("\n"));
