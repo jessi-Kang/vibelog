@@ -12,9 +12,11 @@ import { hasBlob, storeChannelRecord } from "@/lib/channel-store";
 import { checkSafety, fmtSafety } from "@/scripts/safety";
 
 export const dynamic = "force-dynamic";
+/** 릴스 영상을 Blob으로 복사하는 데 시간이 걸린다 (lib/channel-store.ts MAX_VIDEO_BYTES) */
+export const maxDuration = 120;
 
-/** 기록 한 건은 캡션·프롬프트를 다 채워도 20KB 안팎이다 — 넉넉히 64KB */
-const MAX_BODY = 64 * 1024;
+/** 기록 한 건은 캡션 4천 자·프롬프트 2만 자를 다 채워도 글자 수로 3만 자 안팎이다 — 넉넉히 128K자 */
+const MAX_BODY = 128 * 1024;
 
 function authorized(req: Request): boolean {
   const key = process.env.CHANNEL_INGEST_KEY;
@@ -38,7 +40,7 @@ export async function POST(req: Request) {
   }
 
   const raw = await req.text();
-  if (raw.length > MAX_BODY) return json({ error: "기록이 너무 큽니다 (64KB까지)" }, 413);
+  if (raw.length > MAX_BODY) return json({ error: "기록이 너무 큽니다 (128KB까지)" }, 413);
   let body: unknown;
   try {
     body = JSON.parse(raw);
@@ -61,5 +63,5 @@ export async function POST(req: Request) {
   }
 
   const r = await storeChannelRecord(record);
-  return json({ ok: true, key: r.key, duplicate: r.duplicate, images: r.images, imageFailures: r.imageFailures }, r.duplicate ? 200 : 201);
+  return json({ ok: true, key: r.key, duplicate: r.duplicate, images: r.images, imageFailures: r.imageFailures, ...(r.video !== undefined ? { video: r.video } : {}) }, r.duplicate ? 200 : 201);
 }

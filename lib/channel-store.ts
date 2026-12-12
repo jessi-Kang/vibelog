@@ -7,13 +7,20 @@
  * 경로
  * - `channels/<slug>/posts/<열쇠>-<무작위>.json` — 기록 한 건. 무작위 꼬리는 Blob이 붙인다: 이 저장소는
  *   공개 읽기라, 주소를 짐작할 수 없어야 아직 글이 되지 않은 프롬프트 원문이 밖에서 열리지 않는다.
- * - `channels/<slug>/media/<열쇠>-<n>.<확장자>` — 게시물 이미지 사본. 인스타 이미지 주소는 시간이 지나면
+ * - `channels/<slug>/media/<열쇠>-<n>.<확장자>` — 게시물 이미지 사본(릴스는 `<열쇠>-video.mp4`도). 인스타 이미지 주소는 시간이 지나면
  *   만료되므로 받을 때 복사한다. 이미 공개된 게시물의 그림이라 꼬리를 붙이지 않는다.
  */
 import { list, put } from "@vercel/blob";
 import { recordKey, type ChannelRecord, type StoredChannelRecord } from "./channel-record";
 
 export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+/** 릴스 한 편 — 인스타 릴스는 90초까지라 1080p로도 대개 50MB 안쪽이다 */
+export const MAX_VIDEO_BYTES = 100 * 1024 * 1024;
+const VIDEO_TYPES: Record<string, string> = {
+  "video/mp4": "mp4",
+  "video/quicktime": "mov",
+  "video/webm": "webm",
+};
 const IMAGE_TYPES: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
@@ -47,19 +54,20 @@ export function publicHost(url: string): boolean {
   return true;
 }
 
-async function copyImage(src: string, path: string): Promise<string | null> {
+/** 보낸 쪽 주소의 파일을 Blob에 복사한다 — 허용한 형식·크기만. 실패하면 null (기록은 그대로 남긴다) */
+async function copyMedia(src: string, path: string, types: Record<string, string>, maxBytes: number, timeoutMs: number): Promise<string | null> {
   if (!publicHost(src)) return null;
   try {
-    const res = await fetch(src, { redirect: "follow", signal: AbortSignal.timeout(15_000) });
+    const res = await fetch(src, { redirect: "follow", signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok || !res.body) return null;
     if (!publicHost(res.url || src)) return null;
     const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
-    const ext = IMAGE_TYPES[type];
+    const ext = types[type];
     if (!ext) return null;
     const declared = Number(res.headers.get("content-length") ?? 0);
-    if (declared > MAX_IMAGE_BYTES) return null;
+    if (declared > maxBytes) return null;
     const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.length > MAX_IMAGE_BYTES) return null;
+    if (buf.length > maxBytes) return null;
     const blob = await put(`${path}.${ext}`, buf, {
       access: "public",
       addRandomSuffix: false,
@@ -78,15 +86,23 @@ async function alreadyStored(channel: string, key: string): Promise<boolean> {
   return blobs.length > 0;
 }
 
-export async function storeChannelRecord(r: ChannelRecord, now = new Date()): Promise<{ key: string; duplicate: boolean; images: number; imageFailures: number }> {
+export async function storeChannelRecord(r: ChannelRecord, now = new Date()): Promise<{ key: string; duplicate: boolean; images: number; imageFailures: number; video?: boolean }> {
   const key = recordKey(r);
   if (await alreadyStored(r.channel, key)) return { key, duplicate: true, images: 0, imageFailures: 0 };
 
-  const copied = await Promise.all(r.images.map((src, i) => copyImage(src, `channels/${r.channel}/media/${key}-${i + 1}`)));
+  const [copied, video] = await Promise.all([
+    Promise.all(r.images.map((src, i) => copyMedia(src, `channels/${r.channel}/media/${key}-${i + 1}`, IMAGE_TYPES, MAX_IMAGE_BYTES, 15_000))),
+    r.video ? copyMedia(r.video, `channels/${r.channel}/media/${key}-video`, VIDEO_TYPES, MAX_VIDEO_BYTES, 60_000) : Promise.resolve(null),
+  ]);
   const images = copied.filter((u): u is string => Boolean(u));
+  const rest: ChannelRecord = { ...r };
+  delete rest.video;
   const stored: StoredChannelRecord = {
-    ...r,
+    ...rest,
     images,
+    // 복사하지 못한 영상 주소는 남기지 않는다 — 인스타 주소는 곧 만료되고, 화면은 우리 저장소 주소만 그린다
+    ...(video ? { video } : {}),
+    ...(r.video && !video ? { videoFailed: true } : {}),
     key,
     receivedAt: now.toISOString(),
     imageFailures: r.images.length - images.length,
@@ -96,5 +112,5 @@ export async function storeChannelRecord(r: ChannelRecord, now = new Date()): Pr
     addRandomSuffix: true,
     contentType: "application/json",
   });
-  return { key, duplicate: false, images: images.length, imageFailures: stored.imageFailures };
+  return { key, duplicate: false, images: images.length, imageFailures: stored.imageFailures, ...(r.video ? { video: Boolean(video) } : {}) };
 }
