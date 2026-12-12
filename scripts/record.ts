@@ -276,6 +276,111 @@ export async function focusOn(
 }
 
 /** 사이트의 화면 후보 — 내부 링크를 훑는다 (대본이 말한 것을 여기서 찾는다) */
+/**
+ * 보이는 글자로 링크를 찾아 누른다 (대본 tap, 12/12).
+ *
+ * **같은 사이트 안의 `<a href>`만 누른다.** 버튼·입력·보내기는 사이트의 상태를 바꿀 수 있다 — 녹화는
+ * 사람이 보기 전에 밤마다 돌므로, 눌러서 무엇이 바뀌는지 모르는 것은 누르지 않는다. 새 창·내려받기 링크도
+ * 뺀다. 못 찾거나 링크가 아니면 던지고, 부른 쪽은 그 화면에 머문다.
+ *
+ * 누르기 전 화면을 1.4초 붙잡는다 — 렌더가 그동안 누를 곳으로 다가가고 손가락을 띄운다.
+ */
+async function tapLink(
+  page: Page,
+  texts: (string | undefined)[],
+  base: string,
+  lang: "ko" | "en",
+  since: () => number,
+): Promise<NonNullable<DemoSegment["tap"]>> {
+  const origin = new URL(base).origin;
+  let link = null;
+  for (const text of texts) {
+    if (!text) continue;
+    // 글자가 든 링크가 여럿이면 글자를 가장 꼭 맞게 감싼 것을 고른다 — 채널 이름을 누르려는데
+    // 그 이름이 요약에 든 글 카드가 먼저 걸려 글로 갔다 (12/12 시험 녹화)
+    const pick = await page.locator("a[href]").evaluateAll(
+      (as, [want, origin]) => {
+        let best = -1;
+        let bestScore = Infinity;
+        as.forEach((a, i) => {
+          const el = a as HTMLAnchorElement;
+          // 카드 전체를 덮는 링크는 글자 없이 aria-label만 가진다 (홈 채널 카드) — 접근 이름도 본다
+          const text = (el.innerText || "").replace(/\s+/g, " ").trim();
+          const label = (el.getAttribute("aria-label") || "").trim();
+          const hit = text.includes(want) ? text : label.includes(want) ? label : "";
+          if (!hit) return;
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0) return;
+          if (el.hasAttribute("download")) return;
+          if (el.target && el.target !== "_self") return;
+          try {
+            const u = new URL(el.href);
+            if (u.origin !== origin || u.href.split("#")[0] === location.href.split("#")[0]) return;
+          } catch {
+            return;
+          }
+          const score = hit === want ? 0 : hit.length;
+          if (score < bestScore) {
+            bestScore = score;
+            best = i;
+          }
+        });
+        return best;
+      },
+      [text, origin] as const,
+    );
+    if (pick >= 0) {
+      link = page.locator("a[href]").nth(pick);
+      break;
+    }
+  }
+  if (!link) throw new Error("같은 사이트로 가는 링크를 못 찾았습니다");
+  // 화면 밖이면 가운데로 — 이미 보이면 화면을 움직이지 않는다 (find로 맞춘 자리를 지킨다)
+  await link.evaluate((a) => {
+    const r = a.getBoundingClientRect();
+    if (r.top < 60 || r.bottom > window.innerHeight - 60) a.scrollIntoView({ block: "center" });
+  });
+  await page.waitForTimeout(300);
+  // 손가락은 글자 위에 놓는다 — 카드를 덮는 링크면 카드 가운데가 아니라 그 안의 글자 자리
+  const want = texts.find(Boolean) ?? "";
+  const box = await link.evaluate((a, want) => {
+    const r = a.getBoundingClientRect();
+    let t = r;
+    const scope = a.parentElement ?? a;
+    let bestArea = Infinity;
+    for (const el of scope.querySelectorAll("*")) {
+      if (!(el.textContent || "").includes(want)) continue;
+      const b = el.getBoundingClientRect();
+      const area = b.width * b.height;
+      if (area === 0 || area >= bestArea) continue;
+      if (b.left < r.left - 1 || b.right > r.right + 1 || b.top < r.top - 1 || b.bottom > r.bottom + 1) continue;
+      bestArea = area;
+      t = b;
+    }
+    return { x: (t.left + t.right) / 2 / window.innerWidth, y: (t.top + t.bottom) / 2 / window.innerHeight };
+  }, want);
+  await page.waitForTimeout(1400);
+  const from = page.url();
+  const at = since();
+  await link.click();
+  await page.waitForURL((u) => u.href !== from, { timeout: 10000 });
+  await page.waitForLoadState("domcontentloaded");
+  await waitForLang(page, lang);
+  // 그림까지 뜬 뒤를 "준비됨"으로 본다 — 썸네일이 늦게 뜨며 번쩍이는 것을 렌더가 건너뛰게
+  await page
+    .waitForFunction(() => [...document.images].every((i) => i.complete), undefined, { timeout: 4000 })
+    .catch(() => {});
+  await page.waitForTimeout(500);
+  const u = new URL(page.url());
+  return {
+    x: Number(box.x.toFixed(3)),
+    y: Number(box.y.toFixed(3)),
+    at: Number(at.toFixed(2)),
+    after: Number(since().toFixed(2)),
+    to: u.pathname + u.search,
+  };
+}
+
 async function siteLinks(page: Page): Promise<string[]> {
   return (
     await page
@@ -486,17 +591,29 @@ export async function record(
   // alt: 영어 영상이 영어 문구(findEn)로 못 찾을 때 다시 찾아볼 한국어 문구. 한국어만 있는 사이트
   // (apart 등)에서 영어 문구로 찾다 못 찾고 큰 그림으로 떨어졌다 (10/11). text: 실제로 찾은 문구 —
   // find는 렌더가 대본 문장과 구간을 맞추는 열쇠라 바꾸지 않는다
-  const stops: { path?: string; find?: string; alt?: string; text?: string; point?: boolean }[] = [];
+  // tap: 그 화면에서 누를 링크 글자 (대본 tap — 링크만 누른다). tapAlt는 alt와 같은 뜻의 한국어 글자
+  const stops: {
+    path?: string;
+    find?: string;
+    alt?: string;
+    text?: string;
+    point?: boolean;
+    tap?: string;
+    tapAlt?: string;
+  }[] = [];
   for (const l of script.lines) {
     const find = (lang === "en" ? l.findEn || l.find : l.find) || undefined;
+    const tap = (l.screen && (lang === "en" ? l.tapEn || l.tap : l.tap)) || undefined;
     if (!l.screen && !find) continue;
-    const key = `${l.screen ?? ""}\u0000${find ?? ""}`;
-    if (!stops.some((st) => `${st.path ?? ""}\u0000${st.find ?? ""}` === key)) {
+    const key = `${l.screen ?? ""}\u0000${find ?? ""}\u0000${tap ?? ""}`;
+    if (!stops.some((st) => `${st.path ?? ""}\u0000${st.find ?? ""}\u0000${st.tap ?? ""}` === key)) {
       stops.push({
         ...(l.screen ? { path: l.screen } : {}),
         ...(find ? { find } : {}),
         ...(lang === "en" && l.find && l.find !== find ? { alt: l.find } : {}),
         ...(find && l.shot !== "whole" ? { point: true } : {}),
+        ...(tap ? { tap } : {}),
+        ...(tap && lang === "en" && l.tap && l.tap !== tap ? { tapAlt: l.tap } : {}),
       });
     }
   }
@@ -722,8 +839,26 @@ export async function record(
       // 구간 시작은 스크린샷을 찍은 "뒤"다 (캡처 동안 화면이 정지한다)
       n = await shot(page, shotsDir, n);
       const start = (Date.now() - started) / 1000 - readyAt;
-      const until = Date.now() + perMs;
-      if (kind || picture) {
+      let until = Date.now() + perMs;
+      // **링크를 누른다** (대본 tap). 누르기 전 화면을 잠깐 붙잡고, 눌러서 다음 화면이 다 뜨면 그 시각을
+      // 적는다 — 렌더는 누르는 순간 그 시각으로 건너뛰어 페이지를 여는 중인 화면을 보여 주지 않는다
+      let tapped: DemoSegment["tap"];
+      if (stop.tap && !picture) {
+        const since = () => (Date.now() - started) / 1000 - readyAt - start;
+        tapped = await tapLink(page, [stop.tap, stop.tapAlt], script.demo.url, lang, since).catch(
+          (e) => {
+            console.log(`[record] 링크를 누르지 못했습니다 [${stop.tap}] — ${String(e?.message ?? e).slice(0, 80)}`);
+            return undefined;
+          },
+        );
+        if (tapped) {
+          at = tapped.to;
+          // 다음 화면을 볼 틈 — 정류장 시간이 짧아도 누른 뒤 3초는 남긴다
+          until = Math.max(until, Date.now() + 3000);
+          console.log(`[record] 링크 누름 [${stop.tap}] → ${tapped.to} (${tapped.at}s, 준비 ${tapped.after}s)`);
+        }
+      }
+      if (kind || picture || tapped) {
         // 가리킨 것을 붙잡고, 또는 그림 한 장을 띄운 채 **완전히 멈춘다.** 계속 스크롤하면 문장이 말하는
         // 동안 화면이 그 요소를 지나쳐 흘러간다.
         // 프레임이 죽어 보이지 않게 6px씩 흔들어 봤는데 그게 머뭇거리며
@@ -741,6 +876,7 @@ export async function record(
         ...(stop.find ? { find: stop.find } : {}),
         ...(focusY != null ? { focusY: Number(focusY.toFixed(3)) } : {}),
         ...(aspect != null ? { aspect } : {}),
+        ...(tapped ? { tap: tapped } : {}),
         start: Number(start.toFixed(2)),
         end: Number(((Date.now() - started) / 1000 - readyAt).toFixed(2)),
       });

@@ -14,7 +14,11 @@ import type { DemoSegment, ShortsScript } from "./shorts-types";
 
 /** 저장해 둔 화면 녹화의 Blob 경로 — 대본이 고른 화면이 같으면 같은 녹화를 다시 쓴다 */
 export function recordingBase(script: ShortsScript, repo: string, date: string, lang: "ko" | "en"): string {
-  const stops = script.lines.map((l) => [l.screen ?? "", (lang === "en" ? (l.findEn ?? l.find) : l.find) ?? "", l.shot ?? ""]);
+  // 누를 링크(tap)는 있을 때만 붙인다 — 늘 붙이면 tap이 없던 편의 열쇠까지 바뀌어 저장해 둔 녹화를 못 찾는다
+  const stops = script.lines.map((l) => {
+    const tap = lang === "en" ? (l.tapEn ?? l.tap) : l.tap;
+    return [l.screen ?? "", (lang === "en" ? (l.findEn ?? l.find) : l.find) ?? "", l.shot ?? "", ...(tap ? [tap] : [])];
+  });
   const key = createHash("sha256").update(JSON.stringify({ lang, steps: script.demo.steps, stops })).digest("hex").slice(0, 16);
   return `shorts/${repo}/${date}.${lang}.rec.${key}`;
 }
