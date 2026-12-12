@@ -16,7 +16,7 @@ import { Wordmark } from "./ui";
 
 const TABS = [
   { href: "/", ko: "프로젝트", en: "Projects" },
-  { href: "/log", ko: "데브로그", en: "Devlog" },
+  { href: "/log", ko: "로그", en: "Log" },
   { href: "/shorts", ko: "쇼츠", en: "Shorts" },
   { href: "/about", ko: "소개", en: "About" },
 ];

@@ -649,7 +649,7 @@ export function PostClient({
       {nearby.length > 0 && (
         <section className="flex flex-col gap-3.5">
           <SectionHeader
-            title={en ? "Recent devlogs" : "최근 데브로그"}
+            title={en ? "Recent logs" : "최근 로그"}
             aside={en ? "all →" : "전체 →"}
             href="/log"
           />

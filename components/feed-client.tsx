@@ -108,7 +108,7 @@ export function FeedClient({
     <>
       <section className="flex flex-col gap-3.5">
         <SectionHeader
-          title={en ? "Devlog" : "데브로그"}
+          title={en ? "Log" : "로그"}
           // 개수는 메뉴 옆 숫자가 이미 말한다. 규칙 문구도 정보 없이 꾸미기만 해서 뺐다
         />
         <ProjectFilter
