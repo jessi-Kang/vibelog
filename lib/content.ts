@@ -665,6 +665,28 @@ export interface ChannelCard {
   lastDate: string;
 }
 
+/**
+ * 공개한 채널의 게시물 시각 — 홈 잔디의 밑줄. 채널로그 글에 든 게시물에 더해, 아직 글이 되지 않은
+ * 게시물은 밤 실행이 적어 두는 content/channel-activity.json에서 읽는다 (scripts/channel-log.ts)
+ */
+export function getChannelPostTimes(opts: ContentOpts = {}): string[] {
+  const times = new Set<string>();
+  for (const d of getDevlogs(undefined, opts)) for (const p of d.channel?.posts ?? []) times.add(p.postedAt);
+  const file = path.join(CONTENT_DIR, "channel-activity.json");
+  if (fs.existsSync(file)) {
+    try {
+      const j = JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, unknown>;
+      for (const [slug, list] of Object.entries(j)) {
+        if (!channelVisible(slug, opts.all) || !Array.isArray(list)) continue;
+        for (const t of list) if (typeof t === "string" && !Number.isNaN(new Date(t).getTime())) times.add(t);
+      }
+    } catch {
+      // 깨진 파일은 무시 — 글에 든 게시물만 그린다
+    }
+  }
+  return [...times].sort();
+}
+
 export function getChannelCards(opts: ContentOpts = {}): ChannelCard[] {
   const logs = getDevlogs(undefined, opts).filter((d) => d.channel);
   return allChannels()
