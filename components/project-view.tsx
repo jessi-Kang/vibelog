@@ -114,7 +114,7 @@ export function ProjectView({
   );
 
   const timeline = (
-    <section className="flex flex-col gap-3.5 lg:flex-1">
+    <section className="flex flex-col gap-3.5 flex-1">
       {!hidden && <PrivateRepoLogs repo={project.slug} />}
       {logs.length === 0 ? (
         <EmptyUnlessHidden repo={project.slug} on={!hidden} add="logs">
@@ -184,7 +184,7 @@ export function ProjectView({
 
   return (
     <PageContainer>
-      <div className="contents lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-12">
+      <div className="contents lg:grid lg:flex-1 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-12">
         <div className="contents lg:sticky lg:top-[90px] lg:block">{head}</div>
         {/* 데브로그·쇼츠 탭 — 채널 페이지(채널로그·게시물)와 같은 짜임 (components/view-tabs.tsx) */}
         <HiddenAwareTabs

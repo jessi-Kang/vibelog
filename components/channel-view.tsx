@@ -87,7 +87,7 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
   );
 
   const grid = (
-    <section data-grid className="flex flex-col gap-3.5 lg:flex-1">
+    <section data-grid className="flex flex-col gap-3.5 flex-1">
       <HiddenAwareChannelGrid
         repo={channel.slug}
         on={!hidden}
@@ -105,7 +105,7 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
   );
 
   const timeline = (
-    <section className="flex flex-col gap-7 lg:flex-1">
+    <section className="flex flex-col gap-7 flex-1">
       {!hidden && <PrivateRepoLogs repo={channel.slug} />}
       {logs.length === 0 && (
         <EmptyUnlessHidden repo={channel.slug} on={!hidden} add="logs">
@@ -148,7 +148,7 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
 
   return (
     <PageContainer>
-      <div className="contents lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-12">
+      <div className="contents lg:grid lg:flex-1 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-12">
         <div className="contents lg:sticky lg:top-[90px] lg:block">{head}</div>
         <HiddenAwareTabs
           repo={channel.slug}
