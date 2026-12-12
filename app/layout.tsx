@@ -80,8 +80,9 @@ export default function RootLayout({
             }}
           />
           {children}
-          <footer className="border-t border-line">
-            <div className="mx-auto flex max-w-[430px] justify-between gap-3 px-5 pb-6 pt-4 max-[359px]:px-4 font-mono text-xs text-muted md:max-w-[1120px] md:px-6 md:pb-7 md:pt-5 lg:px-8">
+          {/* 폰에서는 아래 탭바가 바로 밑에 붙어서, 푸터에도 위 선을 그으면 선 두 줄이 겹친 띠로 보였다 — 선은 넓은 화면에만 */}
+          <footer className="md:border-t md:border-line">
+            <div className="mx-auto flex max-w-[430px] justify-between gap-3 px-5 pb-3 pt-2 max-[359px]:px-4 font-mono text-xs text-muted md:max-w-[1120px] md:px-6 md:pb-7 md:pt-5 lg:px-8">
               <a
                 href="mailto:jihyun.kang@me.com"
                 className="hit text-muted transition-colors duration-150 hover:text-ink"
