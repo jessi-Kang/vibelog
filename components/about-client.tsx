@@ -178,7 +178,7 @@ export function AboutClient() {
               />
             ))}
             {s.diagram && (
-              <div className="my-1">
+              <div className="my-3 sm:my-4">
                 <HowDiagram flows={s.diagram} lang={lang} />
               </div>
             )}
