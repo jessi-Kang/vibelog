@@ -1,39 +1,5 @@
 [
   {
-    "slug": "portfolio-tmp",
-    "color": "#FF9EC7",
-    "name": "portfolio-tmp",
-    "about": "허락한 사람에게만 열리는 개인 포트폴리오 사이트를 만드는 템플릿입니다.",
-    "aboutEn": "A template for building a personal portfolio site that opens only to the people you invite.",
-    "icon": {
-      "name": "tabler:briefcase",
-      "paths": [
-        {
-          "d": "M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm5-2V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-4 5v.01"
-        },
-        {
-          "d": "M3 13a20 20 0 0 0 18 0"
-        }
-      ]
-    },
-    "description": "포트폴리오 템플릿 페이지",
-    "descriptionEn": "Portfolio Template Page",
-    "status": "building",
-    "stack": [
-      "JavaScript"
-    ],
-    "repoUrl": "https://github.com/jessi-Kang/portfolio-tmp",
-    "language": "JavaScript",
-    "lastActivity": "2026-12-12",
-    "weekCommits": 50,
-    "todayCommits": 19,
-    "totalCommits": 54,
-    "countsDate": "2026-12-12",
-    "theme": "blueprint",
-    "hidden": true,
-    "alias": "B"
-  },
-  {
     "slug": "vibelog",
     "name": "바이브 로그",
     "nameEn": "Vibelog",
@@ -59,10 +25,44 @@
     "homepage": "https://vibelog.space",
     "language": "TypeScript",
     "lastActivity": "2026-12-12",
-    "weekCommits": 207,
-    "todayCommits": 96,
-    "totalCommits": 801,
-    "countsDate": "2026-12-12"
+    "weekCommits": 225,
+    "todayCommits": 0,
+    "totalCommits": 819,
+    "countsDate": "2026-12-13"
+  },
+  {
+    "slug": "portfolio-tmp",
+    "color": "#FF9EC7",
+    "name": "portfolio-tmp",
+    "about": "허락한 사람에게만 열리는 개인 포트폴리오 사이트를 만드는 템플릿입니다.",
+    "aboutEn": "A template for building a personal portfolio site that opens only to the people you invite.",
+    "icon": {
+      "name": "tabler:briefcase",
+      "paths": [
+        {
+          "d": "M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm5-2V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-4 5v.01"
+        },
+        {
+          "d": "M3 13a20 20 0 0 0 18 0"
+        }
+      ]
+    },
+    "description": "포트폴리오 템플릿 페이지",
+    "descriptionEn": "Portfolio Template Page",
+    "status": "building",
+    "stack": [
+      "JavaScript"
+    ],
+    "repoUrl": "https://github.com/jessi-Kang/portfolio-tmp",
+    "language": "JavaScript",
+    "lastActivity": "2026-12-12",
+    "weekCommits": 51,
+    "todayCommits": 0,
+    "totalCommits": 55,
+    "countsDate": "2026-12-13",
+    "theme": "blueprint",
+    "hidden": true,
+    "alias": "B"
   },
   {
     "slug": "apart",
@@ -94,7 +94,7 @@
     "weekCommits": 7,
     "todayCommits": 0,
     "totalCommits": 292,
-    "countsDate": "2026-12-12",
+    "countsDate": "2026-12-13",
     "theme": "paper"
   },
   {
@@ -127,7 +127,7 @@
     "weekCommits": 0,
     "todayCommits": 0,
     "totalCommits": 379,
-    "countsDate": "2026-12-12",
+    "countsDate": "2026-12-13",
     "theme": "highlighter"
   },
   {
@@ -164,7 +164,7 @@
     "weekCommits": 0,
     "todayCommits": 0,
     "totalCommits": 1080,
-    "countsDate": "2026-12-12",
+    "countsDate": "2026-12-13",
     "theme": "blueprint",
     "hidden": true,
     "alias": "A"
@@ -182,7 +182,7 @@
     "weekCommits": 0,
     "todayCommits": 0,
     "totalCommits": 3,
-    "countsDate": "2026-12-12",
+    "countsDate": "2026-12-13",
     "theme": "highlighter",
     "hidden": true,
     "alias": "C"
