@@ -35,7 +35,9 @@ export function ViewTabs({ tabs, label }: { tabs: ViewTab[]; label: string }) {
   return (
     // 남은 화면 높이까지 늘어나 빈 화면(EmptyState fill)이 푸터 위 여백까지 찬다
     <div className="flex flex-1 flex-col gap-6 lg:self-stretch">
-      <div role="tablist" aria-label={label} className="flex gap-1 border-b border-line">
+      {/* 넓은 화면에서 탭 글자 윗선을 왼쪽 카드 윗선에 맞춘다 — 탭 버튼이 44px라 글자가 카드 윗선보다
+          12px 아래에 앉아 탭 줄이 떨어져 보였다 (12/12). 눌리는 영역은 그대로다 */}
+      <div role="tablist" aria-label={label} className="flex gap-1 border-b border-line lg:-mt-3">
         {tabs.map((t) => {
           const on = t.key === cur;
           return (
