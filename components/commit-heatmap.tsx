@@ -44,7 +44,7 @@ export function CommitHeatmap({
 }: {
   rows: HourCell[][];
   days: number;
-  /** 채널 게시물 — 커밋 색은 그대로 두고 그 칸 가운데에 채널 색 점을 찍는다 (12/12) */
+  /** 채널 게시물 — 커밋 색은 그대로 두고 그 칸 아래에 밑줄을 긋는다 (12/12) */
   posts?: PostMark[];
 }) {
   const { lang } = useLang();
@@ -87,12 +87,10 @@ export function CommitHeatmap({
                 className="relative aspect-square flex-1 cursor-pointer rounded-[2px] transition-opacity duration-150 hover:opacity-75"
                 style={{ background: FILL[level(c.count)] }}
               >
-                {/* 게시물 점 — 칸의 40%, 커밋 색 위에서도 보이게 바탕색 테두리를 두른다. 한 칸에 둘 이상이어도 점은 하나 (문구가 개수를 말한다) */}
+                {/* 게시물 표시 — 칸 아래 짧은 흰 밑줄 (12/12 시안 A). 채널 색 점을 칸 가운데에 찍던 첫 시안은
+                    너무 튀었다. 흰색은 민트 칸·빈 칸 어디서나 보이고, 사이트에 없던 색을 더하지 않는다 */}
                 {marksOf(c).length > 0 && (
-                  <span
-                    className="absolute left-1/2 top-1/2 aspect-square w-[44%] -translate-x-1/2 -translate-y-1/2 rounded-full ring-[1.5px] ring-bg"
-                    style={{ background: marksOf(c)[0].color }}
-                  />
+                  <span className="absolute bottom-[12%] left-[18%] right-[18%] h-[2px] rounded-full bg-ink" />
                 )}
               </button>
             ))}
