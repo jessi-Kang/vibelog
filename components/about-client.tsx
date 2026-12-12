@@ -32,8 +32,8 @@ interface Flow {
 }
 
 const INTRO = {
-  ko: "안녕하세요. 저는 제시, 바이브 코딩을 즐기는 바이브 코더입니다. 여기는 제가 만들고 있는 것들의 기록이죠. 여기 올라오는 글은 제가 쓰지 않습니다. [[commit]]이 곧 콘텐츠가 되도록, [[pipeline]]이 매일 밤 대신 씁니다. 단, 이 소개만은 예외입니다. 부디 같이 즐겨주세요.",
-  en: "Hi, I'm Jessi — a vibe coder who enjoys vibe coding. This is a record of the things I'm building. I don't write the posts here: so that [[commit]] become the content, a [[pipeline]] writes them for me every night. Only this introduction is the exception. I hope you'll enjoy it with me.",
+  ko: "안녕하세요. 저는 제시, 바이브 코딩을 즐기는 바이브 코더입니다. 여기는 제가 만들고 있는 것들의 기록이죠. 여기 올라오는 글은 [[commit]]을 재료로 [[pipeline]]이 매일 밤 씁니다. 단, 이 소개만은 예외입니다. 부디 같이 즐겨주세요.",
+  en: "Hi, I'm Jessi — a vibe coder who enjoys vibe coding. This is a record of the things I'm building. The posts here are written every night by a [[pipeline]], with my [[commit]] as the material. Only this introduction is the exception. I hope you'll enjoy it with me.",
 };
 
 const SECTIONS: Section[] = [
@@ -84,12 +84,12 @@ const SECTIONS: Section[] = [
     ],
     after: [
       {
-        ko: "글도 영상도 제가 만들지 않습니다. 품질이 마음에 안 드는 날에만 버튼 하나로 다시 만들게 합니다.",
-        en: "I don't make the posts or the videos. Only on days when the quality isn't right do I press one button to have them remade.",
+        ko: "글과 영상은 밤마다 자동으로 나가고, 품질이 마음에 안 드는 날에만 제가 버튼 하나로 다시 만들게 합니다.",
+        en: "Posts and videos go out on their own every night; only on days when the quality isn't right do I press one button to have them remade.",
       },
       {
-        ko: "새 프로젝트를 등록하는 데 필요한 건 [[repo]]에 붙이는 [[topic]] 하나뿐입니다. 프로젝트 쪽에는 아무것도 설치하지 않습니다. topic을 달면 1시간 안에 카드가 생기고, 이유까지 적은 커밋이 5개 모인 밤부터 데브로그가 쌓입니다.",
-        en: "Registering a new project takes one label (a [[repo]] [[topic]]) — nothing gets installed in the project itself. Add the topic and a card appears within an hour; the devlog starts piling up on the first night with five commits that explain why.",
+        ko: "새 프로젝트는 [[repo]]에 [[topic]] 하나를 붙이면 등록됩니다. topic을 달면 1시간 안에 카드가 생기고, 이유까지 적은 커밋이 5개 모인 밤부터 데브로그가 쌓입니다.",
+        en: "Registering a new project takes one label: a [[repo]] [[topic]]. Add the topic and a card appears within an hour; the devlog starts piling up on the first night with five commits that explain why.",
       },
     ],
   },
@@ -98,8 +98,8 @@ const SECTIONS: Section[] = [
     title: { ko: "뭘 하고 싶나", en: "Where it's going" },
     body: [
       {
-        ko: "정해 둔 다음 단계는 아직 없습니다. 지금은 여러 가지를 시험해 보는 중입니다. 글과 영상을 어떤 모양으로 만들지, 쇼츠는 어떤 날에 만들지, 어떤 채널을 더 붙일지를 바꿔 가며 보고 있고, 무엇을 남길지는 해 보면서 정합니다.",
-        en: "There's no fixed next step yet. Right now I'm trying a lot of things: what shape the posts and videos should take, which days deserve a short, which channels to add. What stays gets decided by trying it.",
+        ko: "다음에 무엇을 할지는 시험해 보면서 정하는 중입니다. 지금은 글과 영상을 어떤 모양으로 만들지, 쇼츠는 어떤 날에 만들지, 어떤 채널을 더 붙일지를 바꿔 가며 보고 있습니다.",
+        en: "What comes next is being worked out by trying things. Right now I'm changing what shape the posts and videos take, which days get a short, and which channels to add, and watching how each one goes.",
       },
       {
         ko: "새 프로젝트를 시작하면 카드가 하나 늘어나고, 새 채널을 열면 채널이 하나 늘어납니다. 그 기록도 같은 방식으로 밤마다 쌓입니다.",
