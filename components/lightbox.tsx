@@ -46,7 +46,9 @@ export function MediaLightbox({
   media: LightboxMedia;
   onClose: () => void;
 }) {
-  const closeRef = useRef<HTMLButtonElement>(null);
+  // 열 때 포커스는 닫기 버튼이 아니라 팝업 자신에 둔다 — 닫기 버튼에 두면 ←→로 넘기는 순간
+  // 브라우저가 키보드 사용으로 보고 닫기 버튼에 포커스 테두리를 그렸다 (12/12)
+  const dialogRef = useRef<HTMLDivElement>(null);
   const site = useLang(); // aria 라벨용 — 재생 언어와는 별개
   const [lang, setLang] = useState<"ko" | "en">(
     media.kind === "video" ? (media.lang ?? "ko") : "ko",
@@ -76,7 +78,7 @@ export function MediaLightbox({
   const swiped = useRef(false);
 
   useEffect(() => {
-    closeRef.current?.focus();
+    dialogRef.current?.focus();
     pokeUi();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -138,6 +140,8 @@ export function MediaLightbox({
 
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={media.label}
@@ -148,7 +152,7 @@ export function MediaLightbox({
       onClick={() => {
         if (window.matchMedia("(min-width: 768px)").matches) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-stretch justify-center bg-bg-deep/90 md:items-center md:p-8"
+      className="fixed inset-0 z-50 flex items-stretch justify-center bg-bg-deep/90 outline-none md:items-center md:p-8"
     >
       {bothLangs && (
         <div
@@ -179,7 +183,6 @@ export function MediaLightbox({
         </div>
       )}
       <button
-        ref={closeRef}
         type="button"
         aria-label={site.lang === "en" ? "Close" : "닫기"}
         onClick={onClose}
