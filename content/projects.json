@@ -26,9 +26,9 @@
     "homepage": "https://vibelog.space",
     "language": "TypeScript",
     "lastActivity": "2026-12-12",
-    "weekCommits": 129,
-    "todayCommits": 18,
-    "totalCommits": 723,
+    "weekCommits": 130,
+    "todayCommits": 19,
+    "totalCommits": 724,
     "countsDate": "2026-12-12"
   },
   {
@@ -55,11 +55,12 @@
       "JavaScript"
     ],
     "repoUrl": "https://github.com/jessi-Kang/portfolio-tmp",
+    "branch": "claude/project-thread-74nvmd",
     "language": "JavaScript",
     "lastActivity": "2026-12-12",
-    "weekCommits": 38,
-    "todayCommits": 7,
-    "totalCommits": 42,
+    "weekCommits": 39,
+    "todayCommits": 8,
+    "totalCommits": 43,
     "countsDate": "2026-12-12",
     "theme": "blueprint",
     "hidden": true,
