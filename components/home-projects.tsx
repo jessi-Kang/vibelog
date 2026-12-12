@@ -71,10 +71,9 @@ export function HomeProjects({
           title={lang === "ko" ? "아직 등록된 프로젝트가 없습니다" : "No projects registered yet"}
           body={
             lang === "ko"
-              ? "GitHub 레포에 topic 하나를 달면 다음 23:00 실행에 카드가 생깁니다. 설명과 홈페이지는 레포 정보를 그대로 씁니다."
-              : "Add one topic to a GitHub repo and a card appears on the next 23:00 run. Description and homepage come straight from the repo."
+              ? "레포에 topic vibelog를 달면 1시간 안에 카드가 생깁니다."
+              : "Add the vibelog topic to a repo and a card appears within an hour."
           }
-          hint="gh repo edit --add-topic vibelog"
         />
       ) : (
         // grid-cols-1을 기본에 박아 둔다 — 없으면 암묵적 열이 auto라 카드의

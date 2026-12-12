@@ -107,7 +107,6 @@ export function ProjectView({
           compact
           title={<T ko="아직 레포 정보가 비어 있습니다" en="Repo info is still empty" />}
           body={<T ko="description · homepage · language를 채우면 다음 실행에 카드가 채워집니다." en="Fill in description · homepage · language and the card fills in on the next run." />}
-          hint={`gh repo edit ${project.slug} --description "…"`}
         />
       )}
       </section>
@@ -134,8 +133,8 @@ export function ProjectView({
           // 첫 글은 소개 글이다 (scripts/intro.ts) — "커밋이 생기면 첫 글"이던 안내는 그 전의 규칙이었다
           body={
             <T
-              ko="첫 글은 이 프로젝트를 소개하는 글입니다. 레포에 코드가 올라오면 그날 밤 23:00 실행이 코드를 읽고 씁니다. 그다음부터는 본문을 쓴 커밋이 5개 모인 밤마다 그날 한 일이 글로 올라옵니다."
-              en="The first post introduces this project. Once code lands in the repo, the 23:00 run that night reads it and writes the intro. After that, a post goes up on each night that gathers 5 commits with a written body."
+              ko="레포에 코드가 올라온 밤에 소개 글이 올라옵니다."
+              en="The intro post goes up the night code lands in the repo."
             />
           }
         />

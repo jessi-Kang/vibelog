@@ -64,8 +64,8 @@ export function HomeChannels({
           title={en ? "No public channel logs yet" : "공개한 채널로그가 아직 없습니다"}
           body={
             en
-              ? "Records from channels run without GitHub, like Instagram, gather here. A channel log is written on the night three posts have piled up."
-              : "인스타그램처럼 GitHub 없이 운영하는 채널의 기록이 여기 쌓입니다. 게시물이 3개 모인 밤에 채널로그가 나옵니다."
+              ? "The first channel log is written the night three posts have piled up."
+              : "게시물이 3개 모인 밤에 첫 채널로그가 나옵니다."
           }
         />
       </section>

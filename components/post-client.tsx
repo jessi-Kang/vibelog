@@ -415,7 +415,7 @@ export function PostClient({
         <EmptyState
           compact
           title="No English translation yet"
-          body="Translations are attached in the same run that writes the Korean post. This one was written manually, so it has none."
+          body="This post has only the Korean version."
           action={
             <button
               type="button"

@@ -18,8 +18,8 @@ export default function OfflinePage() {
         titleAs="h1"
         body={
           <T
-            ko="데브로그와 쇼츠는 매일 밤 새로 만들어지고, 읽으려면 연결이 필요합니다. 신호가 돌아오면 아래로 다시 시도해 주세요."
-            en="Devlogs and shorts are rebuilt every night, so reading them needs a connection. Try again once you're back online."
+            ko="인터넷에 다시 연결되면 아래 버튼을 눌러 주세요."
+            en="Once you're back online, press the button below."
           />
         }
         action={
