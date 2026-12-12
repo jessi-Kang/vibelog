@@ -33,6 +33,14 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
           hasFail: x.hasFail,
           ...(x.channel ? { channelPosts: x.channel.posts.length } : {}),
         }));
+  // 같은 프로젝트의 가까운 날 3편 — 쇼츠가 없는 글의 오른쪽 칸 (이 글 바로 뒤 2편 + 바로 앞 1편, 모자라면 있는 쪽으로)
+  const mine = all.filter((x) => x.repo === d.repo && !x.intro);
+  const mi = mine.indexOf(d);
+  const near = mi < 0 ? [] : [mine[mi - 1], mine[mi + 1], mine[mi + 2], mine[mi - 2], mine[mi - 3]].filter((x): x is DevlogEntry => Boolean(x));
+  const sameProject = near
+    .slice(0, 3)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map((x) => ({ href: href(x), date: fmtDate(x.date), title: x.title, titleEn: x.titleEn }));
   // 소개 글 — 이 글 제목 아래 프로젝트 설명이 여기로 간다. 소개 글 자신에는 붙이지 않는다
   const intro = d.intro ? undefined : all.find((x) => x.repo === d.repo && x.intro);
 
@@ -60,6 +68,7 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
       )}
       <PostClient
         nearby={nearby}
+        sameProject={sameProject}
         hidden={hidden}
         titleAside={
           parentHidden ? undefined : <VisibilityToggle kind="post" id={`${d.repo}/${d.date}`} hidden={isHiddenPost(d.repo, d.date)} className="mt-0.5 md:mt-1" />
