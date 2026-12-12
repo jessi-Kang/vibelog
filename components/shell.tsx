@@ -118,7 +118,7 @@ function Tabs({
                 window.location.assign(t.href);
               }
             }}
-            className={`hit flex ${bottom ? "min-h-[60px] text-[15px] transition-[color,transform] active:scale-95" : "min-h-9 text-sm transition-colors"} flex-1 items-center justify-center font-bold duration-150 md:flex-none ${
+            className={`hit flex ${bottom ? "min-h-[60px] text-sm min-[360px]:text-base min-[400px]:text-md transition-[color,transform] active:scale-95" : "min-h-9 text-sm transition-colors"} flex-auto items-center justify-center font-bold duration-150 md:flex-none ${
               on
                 ? bottom
                   ? "text-accent" // 하단 탭바의 현재 위치는 민트로 — 한눈에
