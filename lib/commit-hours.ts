@@ -84,3 +84,25 @@ export function hourRows(
   }
   return { rows, total, peak };
 }
+
+/** 채널 게시물 한 개 — 잔디의 그 시간 칸에 채널 색 점으로 찍는다 (12/12) */
+export interface PostMark {
+  /** 올린 시각 (ISO) */
+  at: string;
+  /** 채널 식별색 (lib/project-color.ts) */
+  color: string;
+  /** 채널 이름 — 칸을 골랐을 때 문구에 */
+  name: string;
+}
+
+/** 게시물 → "날짜(KST)|시" 칸별 목록. 커밋 수와 섞지 않는다 — 통계 줄의 커밋 수와 잔디 색이 서로 맞아야 한다 */
+export function postCells(posts: PostMark[]): Map<string, PostMark[]> {
+  const out = new Map<string, PostMark[]>();
+  for (const p of posts) {
+    const t = new Date(new Date(p.at).getTime() + 9 * 3600_000);
+    if (Number.isNaN(t.getTime())) continue;
+    const key = `${t.toISOString().slice(0, 10)}|${t.getUTCHours()}`;
+    out.set(key, [...(out.get(key) ?? []), p]);
+  }
+  return out;
+}

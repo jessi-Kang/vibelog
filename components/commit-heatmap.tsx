@@ -14,10 +14,10 @@
  * 계산(lib/commit-hours)에서 나온다. 합계·최대가 옆 통계 줄과 다른 값으로
  * 적히던 사고의 교훈이다.
  */
-import type { HourCell } from "@/lib/commit-hours";
+import { postCells, type HourCell, type PostMark } from "@/lib/commit-hours";
 import { fmtNum } from "@/lib/format";
 import { useLang } from "./lang";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 /** 한 시간 커밋 수 → 0~4단계. 경계는 실제 분포(한 시간 최대 22)에 맞췄다 */
 function level(count: number): 0 | 1 | 2 | 3 | 4 {
@@ -40,18 +40,24 @@ const FILL = [
 export function CommitHeatmap({
   rows,
   days,
+  posts = [],
 }: {
   rows: HourCell[][];
   days: number;
+  /** 채널 게시물 — 커밋 색은 그대로 두고 그 칸 가운데에 채널 색 점을 찍는다 (12/12) */
+  posts?: PostMark[];
 }) {
   const { lang } = useLang();
   const [picked, setPicked] = useState<HourCell | null>(null);
+  const marks = useMemo(() => postCells(posts), [posts]);
+  const marksOf = (c: HourCell) => marks.get(`${c.date}|${c.hour}`) ?? [];
 
   const label = (c: HourCell) => {
     const [, m, d] = c.date.split("-");
+    const n = marksOf(c).length;
     return lang === "ko"
-      ? `${Number(m)}월 ${Number(d)}일 ${c.hour}시 · 커밋 ${fmtNum(c.count)}개`
-      : `${m}/${d} ${c.hour}:00 · ${fmtNum(c.count)} commits`;
+      ? `${Number(m)}월 ${Number(d)}일 ${c.hour}시 · 커밋 ${fmtNum(c.count)}개${n ? ` · 게시물 ${n}개` : ""}`
+      : `${m}/${d} ${c.hour}:00 · ${fmtNum(c.count)} commits${n ? ` · ${n} post${n === 1 ? "" : "s"}` : ""}`;
   };
 
   return (
@@ -78,9 +84,17 @@ export function CommitHeatmap({
                 onMouseLeave={() => setPicked(null)}
                 // 칸은 늘 정사각 — 가로로 늘이면 잔디가 아니라 막대가 된다.
                 // 폭은 컨테이너가 준 만큼 쓴다 (md부터는 통계 줄 옆자리다).
-                className="aspect-square flex-1 cursor-pointer rounded-[2px] transition-opacity duration-150 hover:opacity-75"
+                className="relative aspect-square flex-1 cursor-pointer rounded-[2px] transition-opacity duration-150 hover:opacity-75"
                 style={{ background: FILL[level(c.count)] }}
-              />
+              >
+                {/* 게시물 점 — 칸의 40%, 커밋 색 위에서도 보이게 바탕색 테두리를 두른다. 한 칸에 둘 이상이어도 점은 하나 (문구가 개수를 말한다) */}
+                {marksOf(c).length > 0 && (
+                  <span
+                    className="absolute left-1/2 top-1/2 aspect-square w-[44%] -translate-x-1/2 -translate-y-1/2 rounded-full ring-[1.5px] ring-bg"
+                    style={{ background: marksOf(c)[0].color }}
+                  />
+                )}
+              </button>
             ))}
           </div>
         ))}

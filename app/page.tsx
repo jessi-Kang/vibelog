@@ -16,6 +16,8 @@ import {
   getRunLog,
 } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
+import { projectColor } from "@/lib/project-color";
+import { projectName } from "@/lib/project-name";
 
 const RECENT_MAX = 5;
 
@@ -37,6 +39,10 @@ export default function Home() {
   const devlogs = getDevlogs();
   const run = getRunLog();
   const commitHours = getCommitHours();
+  // 채널 게시물 — 잔디에 채널 색 점으로 (공개한 채널만, getDevlogs가 숨긴 채널을 뺀다)
+  const channelPosts = devlogs
+    .filter((d) => d.channel)
+    .flatMap((d) => (d.channel?.posts ?? []).map((p) => ({ at: p.postedAt, color: projectColor(d.repo), name: projectName(d.repo) })));
 
   // 오늘·이번 주 커밋은 방문자 브라우저가 GitHub API로 실시간으로 센다
   // (HomeStats) — 낮 커밋도 바로 오른다. 실패 시 저장값 폴백.
@@ -180,6 +186,7 @@ export default function Home() {
           activity={projects.map((p) => p.lastActivity)}
           hours={commitHours}
           buildDate={todayKST()}
+          posts={channelPosts}
         />
       </section>
 
