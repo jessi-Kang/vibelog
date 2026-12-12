@@ -19,6 +19,31 @@ export interface PostVideo {
   captionEn?: string;
   width: number;
   height: number;
+  /** 글이 가리키는 자리 — 그림 크기에 대한 비율(0–1). 영상은 from–to초 사이에만 (components/marked-media.tsx) */
+  marks?: PostMark[];
+}
+
+export interface PostMark {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  from?: number;
+  to?: number;
+}
+
+const unit = (n: unknown) => typeof n === "number" && n >= 0 && n <= 1;
+function cleanMarks(v: unknown): PostMark[] | undefined {
+  if (!Array.isArray(v)) return undefined;
+  const ok = v
+    .filter((m) => m && typeof m === "object" && unit(m.x) && unit(m.y) && unit(m.w) && unit(m.h) && m.x + m.w <= 1.001 && m.y + m.h <= 1.001)
+    .slice(0, 4)
+    .map((m) => ({
+      x: m.x, y: m.y, w: m.w, h: m.h,
+      ...(typeof m.from === "number" && m.from >= 0 ? { from: m.from } : {}),
+      ...(typeof m.to === "number" && m.to >= 0 ? { to: m.to } : {}),
+    }));
+  return ok.length ? ok : undefined;
 }
 
 const LOCAL = /^\/media\/[\w./-]+$/;
@@ -26,7 +51,8 @@ const LOCAL = /^\/media\/[\w./-]+$/;
 /** 이 사이트 안 파일만 남긴다 — 손으로 쓰는 파일이라 형식이 틀려도 화면은 안전해야 한다 */
 export function cleanVideos(v: unknown): PostVideo[] {
   if (!Array.isArray(v)) return [];
-  return v.filter(
+  return v
+    .filter(
     (x): x is PostVideo =>
       x &&
       typeof x === "object" &&
@@ -40,5 +66,11 @@ export function cleanVideos(v: unknown): PostVideo[] {
       (x.kind === undefined || x.kind === "image") &&
       x.width > 0 &&
       x.height > 0,
-  );
+    )
+    .map((x) => {
+      const marks = cleanMarks(x.marks);
+      const { marks: _drop, ...rest } = x;
+      void _drop;
+      return marks ? { ...rest, marks } : rest;
+    });
 }
