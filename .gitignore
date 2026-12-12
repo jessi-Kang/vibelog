@@ -34,3 +34,4 @@ content/shorts/**/*.jpg
 .private/
 art-samples/
 art-try-*
+/sample/
