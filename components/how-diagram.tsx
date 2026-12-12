@@ -97,7 +97,7 @@ function Box({
 }) {
   const frame = pending ? "border border-dashed border-line-strong bg-transparent" : "bg-panel";
   return (
-    <div className={`flex min-w-0 items-start gap-3 rounded-md p-3 ${frame}`}>
+    <div className={`flex h-full min-w-0 items-start gap-3 rounded-md p-3 ${frame}`}>
       <Icon name={icon} className={accent ? "mt-0.5 text-accent" : "mt-0.5 text-muted"} />
       <div className="flex min-w-0 flex-col gap-1">
         <div className="text-sm font-bold text-ink">{title}</div>
