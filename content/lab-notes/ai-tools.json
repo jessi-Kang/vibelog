@@ -28,8 +28,20 @@
     "at": "2026-12-12T14:41:54Z",
     "tool": "Claude Projects",
     "task": "vibelog 운영",
-    "text": "Claude Projects에서 스레드가 일을 끝내도 메인 대화에 끝났다는 소식이 올라오지 않을 때가 자주 있었습니다.",
-    "textEn": "In Claude Projects, a thread often finished its work without the main conversation hearing that it was done."
+    "text": "Claude Projects에서 스레드가 일을 끝내도 메인 대화에서는 끝난 줄 모를 때가 자주 있었습니다. 프로젝트 메뉴의 알림 설정을 열어 보니 기본값이 코디네이터(메인 채팅과 확인이 필요한 항목)였고, 모든 새 메시지로 바꾸면 모든 스레드의 답글까지 알림을 받을 수 있었습니다.",
+    "textEn": "In Claude Projects, a thread often finished its work without me noticing from the main conversation. When I opened the notification setting in the project menu, it was set to Coordinator (main chat and items that need me) by default. Switching it to All new messages sends notifications for replies in every thread too.",
+    "image": "/media/lab/ai-tools/claude-projects-notifications.png",
+    "width": 830,
+    "height": 682,
+    "marks": [
+      {
+        "x": 0.43,
+        "y": 0.42,
+        "w": 0.55,
+        "h": 0.27
+      }
+    ],
+    "imageNote": "Claude Projects 프로젝트 메뉴의 알림 하위 메뉴 — 모든 새 메시지(모든 스레드의 답글 포함), 코디네이터(메인 채팅과 확인이 필요한 항목, 현재 선택됨), 입력이 필요합니다, 없음, 추가 옵션."
   },
   {
     "id": "2026-12-12-projects-other-project",
@@ -58,5 +70,25 @@
       }
     ],
     "imageNote": "Claude Projects의 프로젝트 설정 고급 탭 — 아래쪽 디버그 액세스 칸에 다른 프로젝트 링크를 넣고(링크는 모자이크로 가림) 추가를 누른 뒤, 입력칸 아래에 빨간 글씨로 '현재 디버그 액세스가 꺼져 있습니다' 안내가 떴다. 유효 기간 7일, 추가 버튼이 옆에 있다."
+  },
+  {
+    "id": "2026-12-12-projects-context",
+    "at": "2026-12-12T14:53:44Z",
+    "tool": "Claude Projects",
+    "task": "vibelog 운영",
+    "text": "Claude Projects의 컨텍스트 탭은 제가 따로 쓴 적이 없는데, 열어 보니 스레드들이 만든 시안 폴더가 계속 쌓여 있었습니다. 저장 한도는 10GB로 작지 않지만, 프로젝트를 오래 운영하면 모자랄 수도 있겠다고 생각했습니다.",
+    "textEn": "I had never used the Context tab in Claude Projects myself, but when I opened it, folders of mockups made by the threads had kept piling up there. The 10 GB storage limit isn't small, but it might run short if I keep the project going for a long time.",
+    "image": "/media/lab/ai-tools/claude-projects-context.png",
+    "width": 924,
+    "height": 1218,
+    "marks": [
+      {
+        "x": 0.03,
+        "y": 0.53,
+        "w": 0.93,
+        "h": 0.465
+      }
+    ],
+    "imageNote": "Claude Projects의 컨텍스트 탭(모든 파일) — 위에 프로젝트 지침 카드(내용은 모자이크로 가림), 그 아래 고정 칸, 그리고 스레드들이 만든 폴더 목록(shorts-tap-mock, lab-mock, design-review, visibility-toggle)이 수정 시각 순으로 쌓여 있다."
   }
 ]
