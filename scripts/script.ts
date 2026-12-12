@@ -266,7 +266,7 @@ ${MOTIF_MENU}
   (그럼 그 문장은 다시 쓰게 된다).
 
 반드시 아래 JSON 하나만 출력 (코드펜스 없이):
-{"template":"ship-it","music":"ship-it","lines":[{"scene":"hook","ko":"...","en":"...","keywords":["..."],"keywordsEn":["..."],"koLines":["...","..."],"enLines":["...","..."],"stat":"16개","art":"...","screen":"/","find":"오늘 커밋","findEn":"commits today","shot":"focus","icon":["...","..."],"motif":"loop","diagram":{"kind":"fork","labels":["...","...","..."],"labelsEn":["...","...","..."],"pick":2,"icons":["...",null,"..."]}}],
+{"template":"ship-it","music":"ship-it","lines":[{"scene":"hook","ko":"...","en":"...","keywords":["..."],"keywordsEn":["..."],"koLines":["...","..."],"enLines":["...","..."],"stat":"16개","art":"...","screen":"/","find":"오늘 커밋","findEn":"commits today","shot":"focus","tap":"","tapEn":"","icon":["...","..."],"motif":"loop","diagram":{"kind":"fork","labels":["...","...","..."],"labelsEn":["...","...","..."],"pick":2,"icons":["...",null,"..."]}}],
  "failCard":{"title":"...","titleEn":"...","before":"...","after":"...","beforeEn":"...","afterEn":"..."},
  "captions":{"ko":"...","en":"..."},"hashtags":["#..."]}`;
 
@@ -301,7 +301,7 @@ export function applyReplace(original: unknown, answer: Record<string, unknown>)
 }
 
 /** 화면·그림을 정하는 필드 — 이 중 하나라도 있으면 빈 화면이 아니다 (blankScenes와 같은 기준) */
-const VISUAL_KEYS = ["screen", "find", "findEn", "shot", "diagram", "icon", "motif", "art"] as const;
+const VISUAL_KEYS = ["screen", "find", "findEn", "shot", "tap", "tapEn", "diagram", "icon", "motif", "art"] as const;
 
 /**
  * 문장을 고쳐 받을 때 화면·그림 지정을 빠뜨리면 원래 문장의 것을 이어받는다.
@@ -312,7 +312,8 @@ function keepVisual(orig: unknown, next: unknown): unknown {
   if (!next || typeof next !== "object" || !orig || typeof orig !== "object") return next;
   const n = next as Record<string, unknown>;
   const o = orig as Record<string, unknown>;
-  const has = (x: Record<string, unknown>) => VISUAL_KEYS.some((k) => k !== "findEn" && k !== "shot" && x[k]);
+  const has = (x: Record<string, unknown>) =>
+    VISUAL_KEYS.some((k) => k !== "findEn" && k !== "shot" && k !== "tap" && k !== "tapEn" && x[k]);
   if (has(n) || !has(o)) return next;
   const carried: Record<string, unknown> = {};
   for (const k of VISUAL_KEYS) if (o[k] !== undefined) carried[k] = o[k];
@@ -570,6 +571,14 @@ function validateLines(raw: unknown, screenPaths: Set<string>, screens = true): 
       // 연출은 내용이 정한다 (로테이션 폐지)
       ...(screens && (l.shot === "whole" || l.shot === "focus" || l.shot === "compare")
         ? { shot: l.shot }
+        : {}),
+      // 누를 링크 — 화면을 고른 문장만 (어느 화면에서 누르는지 모르면 녹화기가 엉뚱한 곳을 누른다)
+      ...(screens && typeof l.tap === "string" && l.tap.trim() && typeof l.screen === "string" && resolveScreen(l.screen, screenPaths)
+        ? { tap: l.tap.trim().slice(0, 40) }
+        : {}),
+      ...(screens && typeof l.tapEn === "string" && l.tapEn.trim() && typeof l.tap === "string" && l.tap.trim()
+        && typeof l.screen === "string" && resolveScreen(l.screen, screenPaths)
+        ? { tapEn: l.tapEn.trim().slice(0, 40) }
         : {}),
       // 다이어그램 — 어휘에 있고 라벨 수가 맞는 것만 (자유 작도 금지)
       ...((): { diagram?: DiagramSpec } => {
@@ -1009,6 +1018,10 @@ export async function generateScript(
             '  "whole" = 화면 전체의 인상·흐름을 이야기할 때,',
             '  "compare" = 두 화면을 견주는 문장일 때 (폰 두 대).',
             "  매 편 같은 순서로 돌리지 마라. 문장이 무엇을 말하는지로만 고른다.",
+            "- **tap: 눌러서 다른 화면이 열리는 것을 말하는 문장이면** 그 화면(screen)에서 누를 링크의",
+            "  보이는 글자를 적는다 (tapEn은 영어 화면의 글자). 녹화기가 실제로 눌러 열린 화면까지 찍는다.",
+            "  같은 사이트 안의 링크만 된다 — 글 제목, 메뉴, 탭, '전체 →' 같은 것. 로그인·입력·보내기·",
+            "  삭제 버튼은 누르지 않는다. screen이 있는 문장에만, 한 편에 한두 문장만 쓴다. shot은 whole.",
             "- **화면을 못 고른 문장에는 diagram을 붙여라.** 화면도 그림도 없으면",
             "  자막만 뜬 빈 화면이 나간다. 그 문장이 말하는 구조·변화·모음을",
             "  다섯 종류 중 하나로 옮긴다. 문장 내용에 맞는 것만 — 빈 화면을",
