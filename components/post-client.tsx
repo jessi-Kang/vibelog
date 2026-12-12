@@ -444,11 +444,6 @@ export function PostClient({
 
       {(!en || post.hasEn) && (
         <>
-          {en && (
-            <p className="m-0 font-mono text-xs text-muted">
-              Automatically translated.
-            </p>
-          )}
           {parsed ? (
             // lang — 영어 본문은 하이픈으로 끊는다 (app/globals.css의 .post-body)
             <section lang={en ? "en" : "ko"} className="flex flex-col gap-8">
