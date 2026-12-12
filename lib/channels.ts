@@ -13,6 +13,9 @@ export interface ChannelInfo {
   /** 영어 화면의 채널 이름 — 밤 실행이 처음 한 번 번역해 적는다 (scripts/channel-log.ts) */
   nameEn?: string;
   url?: string;
+  /** 채널 페이지의 설명 한두 문장 */
+  about?: string;
+  aboutEn?: string;
 }
 
 /** Tabler brand 아이콘 좌표 — 프로젝트 아이콘과 같은 세트, 같은 그리는 법 (components/project-icon.tsx) */
