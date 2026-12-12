@@ -71,7 +71,7 @@ Vibelog(바이브 로그) — 바이브 코딩 프로젝트들의 제작기·현
 |---|---|---|
 | bg-deep / bg / panel / panel-2 | #05080C / #0A0E14 / #141B24 / #1B2430 | 스테이지 밖 / 페이지·inset / 카드 / raised |
 | line / line-strong | #26313F / #3A4656 | 1px 라인 / hover·paused 띠 |
-| ink / ink-soft / muted | #F3EFE6 / #C9CFD8 / #8C98A8 | 본문 / 보조 / 메타 |
+| ink / ink-soft / muted | #F3EFE6 / #A3ACB8 / #8C98A8 | 본문 / 보조 / 메타 |
 | accent / accent-ink | #5EE1C3 / #06261F | 민트(유일한 강조) / 민트 위 글자 |
 | warn / danger | #FFB454 / #FF6B6B | building·삽질 / 실패·반려만 |
 | text 11 12 13 14 15 18 22 34 | px | 2xs xs sm base md lg xl 2xl |

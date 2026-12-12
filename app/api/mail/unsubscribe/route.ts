@@ -9,7 +9,7 @@ import { readUnsubscribe } from "@/lib/mail";
 function page(title: string, body: string): Response {
   return new Response(
     `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
-<style>body{margin:0;background:#0a0e14;color:#f3efe6;font-family:-apple-system,'Noto Sans KR',sans-serif;word-break:keep-all;display:grid;place-items:center;min-height:100vh;padding:0 16px}main{max-width:360px;display:flex;flex-direction:column;gap:16px}h1{font-size:20px;margin:0}p{margin:0;color:#c9cfd8;line-height:1.7}button{min-height:44px;border:0;border-radius:10px;background:#5ee1c3;color:#06261f;font:inherit;font-weight:700;cursor:pointer}a{color:#5ee1c3}</style></head>
+<style>body{margin:0;background:#0a0e14;color:#f3efe6;font-family:-apple-system,'Noto Sans KR',sans-serif;word-break:keep-all;display:grid;place-items:center;min-height:100vh;padding:0 16px}main{max-width:360px;display:flex;flex-direction:column;gap:16px}h1{font-size:20px;margin:0}p{margin:0;color:#a3acb8;line-height:1.7}button{min-height:44px;border:0;border-radius:10px;background:#5ee1c3;color:#06261f;font:inherit;font-weight:700;cursor:pointer}a{color:#5ee1c3}</style></head>
 <body><main>${body}</main></body></html>`,
     { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } },
   );
