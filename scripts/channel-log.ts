@@ -239,7 +239,7 @@ export async function translateChannelLines(lines: string[], what: "caption" | "
       system:
         what === "name"
           ? "Translate each Korean social media channel name to a short natural English name. Keep brand names and English words as-is. Output ONLY a JSON array of strings, same order and length as the input."
-          : "Translate each Korean social media caption line to concise natural English. Keep English phrases and proper nouns as-is. Output ONLY a JSON array of strings, same order and length as the input.",
+          : "Translate each social media caption line to concise natural English. Lines may be in Korean, Japanese or a mix (a language-learning account quotes Korean words inside Japanese captions) — translate everything into English, but keep quoted Korean words as written (Hangul) with their meaning. Keep English phrases and proper nouns as-is. Output ONLY a JSON array of strings, same order and length as the input.",
       messages: [{ role: "user", content: JSON.stringify(lines) }],
     });
     const text = textOf(res.content);
