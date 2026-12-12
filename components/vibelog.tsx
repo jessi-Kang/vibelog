@@ -436,10 +436,10 @@ function ProjectTag({ repo }: { repo: string }) {
     >
       <ProjectIcon icon={projectIconOf(repo)} size={12} />
       <T ko={projectName(repo)} en={projectName(repo, true)} />
-      {/* 채널 로그는 커밋이 아니라 SNS 게시물로 쓴 글이라 이름 뒤에 그것을 밝힌다 */}
+      {/* 채널로그는 커밋이 아니라 SNS 게시물로 쓴 글이라 이름 뒤에 그것을 밝힌다 */}
       {channelOf(repo) && (
         <span className="font-sans text-muted">
-          · <T ko="채널 로그" en="channel log" />
+          · <T ko="채널로그" en="channel log" />
         </span>
       )}
     </span>

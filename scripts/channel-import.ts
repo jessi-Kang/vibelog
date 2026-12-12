@@ -1,7 +1,7 @@
 /**
- * channel-import.ts — 시험 생성(channel-sample.ts)으로 쓴 글을 그대로 실제 채널 로그로 올린다.
+ * channel-import.ts — 시험 생성(channel-sample.ts)으로 쓴 글을 그대로 실제 채널로그로 올린다.
  *
- * 첫 채널 로그는 받는 주소가 생기기 전에 올린 게시물 4개로 시험 생성한 글이었고, 그 글을 다시
+ * 첫 채널로그는 받는 주소가 생기기 전에 올린 게시물 4개로 시험 생성한 글이었고, 그 글을 다시
  * 생성하지 않고 발행하려고 만들었다 (12/12). 다시 생성하면 글이 달라지고 비용이 또 든다.
  * 하는 일은 밤 실행이 글을 쓸 때와 같다:
  *  1. 기록을 /api/channel과 같은 함수로 Blob에 저장한다 — 인스타 CDN 주소는 며칠 뒤 만료되므로
@@ -84,7 +84,7 @@ async function main(): Promise<void> {
   state[slug] = { lastReceivedAt: last, lastDate: date, lastRun: now.toISOString() };
   fs.writeFileSync(STATE_FILE, `${JSON.stringify(state, null, 2)}\n`);
   await updateChannels(stored);
-  console.log(`채널 로그 ${slug}/${date} — 게시물 ${posts.length}개`);
+  console.log(`채널로그 ${slug}/${date} — 게시물 ${posts.length}개`);
 }
 
 main().catch((err) => {

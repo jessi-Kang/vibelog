@@ -971,7 +971,7 @@ async function main(): Promise<void> {
     };
   }
 
-  // 채널 로그 — GitHub 없이 운영하는 채널의 기록으로 쓰는 글 (scripts/channel-log.ts).
+  // 채널로그 — GitHub 없이 운영하는 채널의 기록으로 쓰는 글 (scripts/channel-log.ts).
   // 레포 글과 따로 간다: 실패해도 레포 글·쇼츠를 막지 않는다
   try {
     await runChannelLogs(date, runLines);
