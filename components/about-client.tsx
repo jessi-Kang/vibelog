@@ -59,6 +59,25 @@ const SECTIONS: Section[] = [
     },
   },
   {
+    label: "channel",
+    title: { ko: "채널 로그", en: "Channel logs" },
+    body: [
+      {
+        ko: "코드만 만드는 것은 아닙니다. AI와 같이 인스타그램 계정도 운영하고 있는데, 거기에는 커밋이 없습니다. 그래서 게시물을 올릴 때마다 그 기록이 이 사이트로 들어오게 했습니다. 캡션과 만든 의도, 콘텐츠를 만들 때 AI에게 준 지시문이 함께 옵니다.",
+        en: "I don't only build code. I also run an Instagram account with AI, and there are no commits there. So every time a post goes up, its record comes to this site: the caption, what I meant to do with it, and the instructions I gave the AI that made it.",
+      },
+      {
+        ko: "게시물이 3개 모인 밤에 AI가 그 기록을 읽고 채널 로그를 한 편 씁니다. 무엇을 올렸고 왜 그렇게 만들었는지, 다음에는 무엇을 바꿔 볼지를 적습니다. 채널 로그는 데브로그와 같은 로그 목록에 올라가고, 글 옆에는 그 글이 다룬 릴스와 사진이 올린 순서대로 번호를 달고 놓입니다.",
+        en: "On the night three posts have gathered, AI reads those records and writes one channel log: what went up, why it was made that way, and what to change next. Channel logs go into the same Log list as devlogs, and next to each one sit the reels and photos it covers, numbered in the order they were posted.",
+      },
+    ],
+    link: {
+      href: "/log?project=jessi-studynote",
+      ko: "스터디노트 채널 로그",
+      en: "Study Note channel logs",
+    },
+  },
+  {
     label: "next",
     title: { ko: "뭘 하고 싶나", en: "Where it's going" },
     body: [
