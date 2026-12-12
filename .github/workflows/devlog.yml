@@ -163,6 +163,8 @@ jobs:
               fi
             done
           else
+            # 인스타에서 지운 게시물을 채널로그 재료·게시물 탭에서 뺀다 — 채널로그 단계보다 먼저 (scripts/channel-removed.ts, 비용 없음)
+            npx tsx scripts/channel-removed.ts || echo "removed 단계 실패 — 건너뜀"
             npx tsx scripts/run.ts
             # 인스타 성과 값(인사이트)을 하루치 저장한다 — 실패해도 발행은 그대로 (비용 없음)
             npx tsx scripts/channel-insights.ts || echo "insights 단계 실패 — 건너뜀"
