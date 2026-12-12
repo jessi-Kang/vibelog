@@ -90,5 +90,25 @@
       }
     ],
     "imageNote": "Claude Projects의 컨텍스트 탭(모든 파일) — 위에 프로젝트 지침 카드(내용은 모자이크로 가림), 그 아래 고정 칸, 그리고 스레드들이 만든 폴더 목록(shorts-tap-mock, lab-mock, design-review, visibility-toggle)이 수정 시각 순으로 쌓여 있다."
+  },
+  {
+    "id": "2026-12-12-projects-thread-status",
+    "at": "2026-12-12T14:54:51Z",
+    "tool": "Claude Projects",
+    "task": "vibelog 운영",
+    "text": "Claude Projects의 스레드 탭은 스레드를 진행 중·유휴·해결됨으로 나눠 보여 줍니다. 스레드마다 지금 하는 일 한 줄과 연 PR 번호, 병합된 PR 수, 만든 시안이 붙어 있어서 일이 어디까지 됐는지 한눈에 볼 수 있어 좋았습니다.",
+    "textEn": "The Threads tab in Claude Projects groups threads into in progress, idle, and resolved. Each thread shows one line about what it's doing now, the PRs it opened, how many were merged, and the mockups it made, so I could see at a glance how far each piece of work had come.",
+    "image": "/media/lab/ai-tools/claude-projects-thread-status.png",
+    "width": 922,
+    "height": 1670,
+    "marks": [
+      {
+        "x": 0.025,
+        "y": 0.31,
+        "w": 0.95,
+        "h": 0.16
+      }
+    ],
+    "imageNote": "Claude Projects의 스레드 탭 — 위에 아티팩트 카드 줄, 아래에 진행 중 1(이 메모를 저장하는 스레드, PR #112·#113), 유휴 2(병합된 PR 5개·34개, 시안 썸네일), 해결됨 21로 스레드가 상태별로 묶여 있다."
   }
 ]
