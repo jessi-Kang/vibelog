@@ -65,8 +65,8 @@ const SECTIONS: Section[] = [
         from: { ko: "커밋 기록", en: "Commit history" },
         to: { ko: "데브로그", en: "Devlog" },
         body: {
-          ko: "그날의 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약을 읽고 [[devlog]]를 씁니다. 로그인 없이 볼 수 있는 화면이 둘 이상인 사이트라면, 같은 밤에 그 글을 세로 영상으로도 만듭니다 — 대본을 뽑고, 미리 복제해 둔 제 목소리로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다.",
-          en: "The day's commit messages, changed files, PRs and work-session summaries are read to write the [[devlog]]. If the site has at least two screens you can see without logging in, the same night it also becomes a vertical video — a drafted script, narration in a cloned copy of my voice, and recordings of the actual deployed site.",
+          ko: "그날의 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약을 읽고 [[devlog]]를 씁니다. 로그인 없이 볼 수 있는 화면이 둘 이상인 사이트라면, 같은 밤에 그 글을 세로 영상으로도 만듭니다 — 대본을 뽑고, 제 AI 보이스로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다.",
+          en: "The day's commit messages, changed files, PRs and work-session summaries are read to write the [[devlog]]. If the site has at least two screens you can see without logging in, the same night it also becomes a vertical video — a drafted script, narration in my AI voice, and recordings of the actual deployed site.",
         },
         // 커밋이 곧 글이 되는 구조라, 어떤 규칙으로 커밋을 쓰는지가 이 흐름의 나머지 절반이다
         link: { href: "/about/rules", ko: "커밋 규칙과 테마", en: "Commit rules and themes" },
