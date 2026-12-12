@@ -1,0 +1,26 @@
+name: media-probe
+
+# 채널 기록의 그림·영상 주소를 Actions에서 받아 보고 응답(상태·형식·크기)만 적는다 (scripts/media-probe.ts).
+# 비용 없음, 아무것도 저장·커밋하지 않는다. 손으로만 돌린다.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "받아 볼 주소 — 띄어쓰기나 줄바꿈으로 여럿"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/media-probe.ts
