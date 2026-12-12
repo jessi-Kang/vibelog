@@ -16,7 +16,7 @@ import { CHANNEL_ICONS, PLATFORM_NAME } from "@/lib/channels";
 import { humanizeLastActive } from "@/lib/format";
 import { projectColor } from "@/lib/project-color";
 import { useLang } from "./lang";
-import { Card, EmptyState, SectionHeader } from "./ui";
+import { Card, EmptyState, SectionHeader, recentAside } from "./ui";
 import { ProjectIcon } from "./project-icon";
 import { HiddenChip, usePrivate } from "./private-data";
 
@@ -52,7 +52,7 @@ export function HomeChannels({
   const header = (
     <SectionHeader
       title={en ? "Channels" : "채널"}
-      aside={channels.length > 4 ? (en ? `by recent activity · ${channels.length}` : `최근 활동순 · ${channels.length}`) : undefined}
+      aside={recentAside(channels.length, en)}
     />
   );
   if (channels.length === 0) {

@@ -15,7 +15,7 @@ import { activeThisWeek, todayKst } from "@/lib/commit-hours";
 import type { Project } from "@/lib/content";
 import { humanizeLastActive } from "@/lib/format";
 import { useLang } from "./lang";
-import { Card, SectionHeader, EmptyState } from "./ui";
+import { Card, SectionHeader, EmptyState, recentAside } from "./ui";
 import { ProjectCard, type ProjectLatest } from "./vibelog";
 import { ProjectIcon } from "./project-icon";
 import { projectColor } from "@/lib/project-color";
@@ -58,13 +58,7 @@ export function HomeProjects({
     <section className="flex flex-col gap-3.5">
       <SectionHeader
         title={lang === "ko" ? "프로젝트" : "Projects"}
-        aside={
-          projects.length > 4
-            ? lang === "ko"
-              ? `최근 활동순 · ${projects.length}`
-              : `by recent activity · ${projects.length}`
-            : undefined
-        }
+        aside={recentAside(projects.length, lang === "en")}
       />
       {projects.length === 0 ? (
         <EmptyState

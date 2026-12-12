@@ -49,6 +49,15 @@ export function Card({
   );
 }
 
+/**
+ * 목록 머리 오른쪽의 정렬 기준과 개수 — 홈·목록 페이지의 프로젝트·채널·실험실 칸이 같이 쓴다 (12/12).
+ * 프로젝트 칸에만 있고, 그것도 5개부터 붙어서 채널·실험실 칸에는 나오지 않았다. 세 칸 모두 최근 활동순으로 세운다.
+ */
+export function recentAside(count: number, en: boolean): string | undefined {
+  if (count === 0) return undefined;
+  return en ? `by recent activity · ${count}` : `최근 활동순 · ${count}`;
+}
+
 export function SectionHeader({
   title,
   aside,
