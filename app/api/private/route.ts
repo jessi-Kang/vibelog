@@ -61,7 +61,17 @@ export async function GET() {
   const publicCards = new Map(getChannelCards().map((c) => [c.slug, c] as const));
   const channels = getChannelCards(all)
     .filter((c) => isHiddenChannel(c.slug) || publicCards.get(c.slug)?.logs !== c.logs)
-    .map((c) => ({ ...c, ...(isHiddenChannel(c.slug) ? { hiddenChannel: true } : {}), visibleLogs: publicCards.get(c.slug)?.logs ?? 0 }));
+    .map((c) => {
+      // 최근 채널로그가 방문자에게 안 보이는 글이면(채널째 숨김, 또는 그 글만 숨김) 관리자 주소로 잇는다
+      const pub = publicCards.get(c.slug)?.latest;
+      const latest = c.latest && pub?.href !== c.latest.href ? { ...c.latest, href: `/private${c.latest.href}` } : c.latest;
+      return {
+        ...c,
+        ...(latest ? { latest } : {}),
+        ...(isHiddenChannel(c.slug) ? { hiddenChannel: true } : {}),
+        visibleLogs: publicCards.get(c.slug)?.logs ?? 0,
+      };
+    });
   return Response.json(
     { projects, devlogs, shorts, channels, run: getRunLog(all) },
     { headers: { "cache-control": "private, no-store" } },

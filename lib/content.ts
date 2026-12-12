@@ -8,6 +8,8 @@ import { aliasName, hiddenSlugs, isHiddenProject } from "./hidden-projects";
 import { allChannels, platformUrl } from "./channels";
 import { isHiddenChannel, isHiddenPost } from "./visibility";
 import type { RunLog } from "./run-log";
+import { postPath } from "./post-id";
+import { fmtShort as fmtShortDate } from "./format";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -701,7 +703,45 @@ export interface ChannelCard {
   /** 지금까지 채널로그가 읽은 게시물 수 */
   posts: number;
   logs: number;
+  /** 마지막 채널로그 날짜 */
   lastDate: string;
+  /** 마지막 게시물 날짜(KST) — 활동 순 정렬과 "쉬는 채널" 접기의 기준. 글이 되기 전 게시물도 센다 */
+  lastPost: string;
+  /** 최근 7일 게시물 수 (빌드 때 셈) */
+  weekPosts: number;
+  about?: string;
+  aboutEn?: string;
+  /** 가장 최근 채널로그 — 목록 페이지 오른쪽 칸 */
+  latest?: { href: string; date: string; title: string; titleEn?: string };
+}
+
+/** 채널마다 게시물 시각 — 채널로그 글에 든 것 + 아직 글이 되지 않은 것(content/channel-activity.json) */
+function channelPostTimesBySlug(opts: ContentOpts = {}): Map<string, string[]> {
+  const by = new Map<string, Set<string>>();
+  const add = (slug: string, t: string) => {
+    if (Number.isNaN(new Date(t).getTime())) return;
+    if (!by.has(slug)) by.set(slug, new Set());
+    by.get(slug)!.add(t);
+  };
+  for (const d of getDevlogs(undefined, opts)) if (d.channel) for (const p of d.channel.posts) add(d.repo, p.postedAt);
+  const file = path.join(CONTENT_DIR, "channel-activity.json");
+  if (fs.existsSync(file)) {
+    try {
+      const j = JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, unknown>;
+      for (const [slug, list] of Object.entries(j)) {
+        if (!Array.isArray(list)) continue;
+        for (const t of list) if (typeof t === "string") add(slug, t);
+      }
+    } catch {
+      // 깨진 파일은 무시 — 글에 든 게시물만 센다
+    }
+  }
+  return new Map([...by].map(([k, v]) => [k, [...v].sort()] as const));
+}
+
+/** ISO 시각 → KST 날짜 */
+function kstDate(iso: string): string {
+  return new Date(new Date(iso).getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
 /**
@@ -728,9 +768,16 @@ export function getChannelPostTimes(opts: ContentOpts = {}): string[] {
 
 export function getChannelCards(opts: ContentOpts = {}): ChannelCard[] {
   const logs = getDevlogs(undefined, opts).filter((d) => d.channel);
+  const times = channelPostTimesBySlug(opts);
+  const today = kstDate(new Date().toISOString());
+  const weekStart = new Date(`${today}T00:00:00Z`);
+  weekStart.setUTCDate(weekStart.getUTCDate() - 6);
+  const weekFrom = weekStart.toISOString().slice(0, 10);
   return allChannels()
     .map((c) => {
       const mine = logs.filter((d) => d.repo === c.slug);
+      const posted = (times.get(c.slug) ?? []).map(kstDate);
+      const last = mine[0];
       return {
         slug: c.slug,
         name: c.name,
@@ -738,9 +785,15 @@ export function getChannelCards(opts: ContentOpts = {}): ChannelCard[] {
         platform: c.platform,
         posts: mine.reduce((n, d) => n + (d.channel?.posts.length ?? 0), 0),
         logs: mine.length,
-        lastDate: mine[0]?.date ?? "",
+        lastDate: last?.date ?? "",
+        lastPost: posted.at(-1) ?? last?.date ?? "",
+        weekPosts: posted.filter((d) => d >= weekFrom).length,
+        ...(c.about ? { about: c.about } : {}),
+        ...(c.aboutEn ? { aboutEn: c.aboutEn } : {}),
+        ...(last ? { latest: { href: postPath(last), date: fmtShortDate(last.date), title: last.title, ...(last.titleEn ? { titleEn: last.titleEn } : {}) } } : {}),
       };
     })
     .filter((c) => c.logs > 0)
-    .sort((a, b) => b.lastDate.localeCompare(a.lastDate));
+    .sort((a, b) => b.lastPost.localeCompare(a.lastPost));
 }
+
