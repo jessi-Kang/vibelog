@@ -1,6 +1,7 @@
 "use client";
 /** 소개 — 이 사이트에서 유일하게 사람이 쓴 글. 언어는 헤더의 전역 설정을 따른다 */
 import Link from "next/link";
+import { DocLayout } from "./doc-layout";
 import { useLang } from "@/components/lang";
 import { AnnotatedText, useGlossary } from "@/components/glossary";
 import { PageContainer } from "@/components/page-container";
@@ -123,8 +124,19 @@ export function AboutClient() {
   const [openNote, setOpenNote] = useGlossary();
   return (
     <PageContainer>
-      <section className="mx-auto flex w-full max-w-[680px] flex-col gap-10">
-        <div className="flex flex-col gap-3.5">
+      <DocLayout
+        tocLabel={lang === "ko" ? "이 페이지" : "On this page"}
+        toc={[
+          { id: "intro", label: lang === "ko" ? "소개" : "About" },
+          ...SECTIONS.map((s) => ({ id: s.label, label: s.title[lang] })),
+        ]}
+        aside={
+          <Link href="/about/rules" className="hit self-start px-1 font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85">
+            {lang === "ko" ? "커밋 규칙과 쇼츠 테마 →" : "Commit rules and Shorts themes →"}
+          </Link>
+        }
+      >
+        <div id="intro" className="flex scroll-mt-24 flex-col gap-3.5">
           <SectionHeader title={lang === "ko" ? "소개" : "About"} />
           <AnnotatedText
             text={INTRO[lang]}
@@ -135,7 +147,7 @@ export function AboutClient() {
           {/* 만든 사람 — 소개 글 바로 아래 바이라인.
               이름만 또렷하게, 역할은 낮춰서, 링크는 이름에 바로 붙는 작은
               아이콘 하나. 아이콘이 작아진 만큼 패딩으로 탭 영역을 지킨다. */}
-          <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 font-mono text-2xs text-muted">
+          <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 font-sans text-xs text-muted">
             <span className="flex items-center gap-1.5">
               <span className="font-bold text-ink-soft">Jessi</span>
               <a
@@ -163,7 +175,7 @@ export function AboutClient() {
           </p>
         </div>
         {SECTIONS.map((s) => (
-          <div key={s.label} className="flex flex-col gap-3 border-t border-line pt-6">
+          <div key={s.label} id={s.label} className="flex scroll-mt-24 flex-col gap-3 border-t border-line pt-6">
             <div className="font-mono text-2xs uppercase tracking-[.08em] text-muted">
               {s.label}
             </div>
@@ -182,6 +194,15 @@ export function AboutClient() {
                 <HowDiagram flows={s.diagram} lang={lang} />
               </div>
             )}
+            {s.after?.map((p, i) => (
+              <AnnotatedText
+                key={`after-${i}`}
+                text={p[lang]}
+                open={openNote}
+                onToggle={setOpenNote}
+                className="m-0 text-[15px] leading-relaxed text-ink-soft"
+              />
+            ))}
             {s.links && (
               <div className="flex flex-wrap gap-x-6 gap-y-1">
                 {s.links.map((l) => (
@@ -195,15 +216,6 @@ export function AboutClient() {
                 ))}
               </div>
             )}
-            {s.after?.map((p, i) => (
-              <AnnotatedText
-                key={`after-${i}`}
-                text={p[lang]}
-                open={openNote}
-                onToggle={setOpenNote}
-                className="m-0 text-[15px] leading-relaxed text-ink-soft"
-              />
-            ))}
             {s.link && (
               <Link
                 href={s.link.href}
@@ -214,7 +226,7 @@ export function AboutClient() {
             )}
           </div>
         ))}
-      </section>
+      </DocLayout>
     </PageContainer>
   );
 }
