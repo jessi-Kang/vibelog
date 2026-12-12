@@ -68,7 +68,7 @@ export function HomeStats({
   posts = [],
 }: {
   sources: FactSource[];
-  /** 채널 게시물 — 잔디의 그 시간 칸에 채널 색 점으로 */
+  /** 채널 게시물 — 잔디의 그 시간 칸에 밑줄로 */
   posts?: PostMark[];
   /** 프로젝트마다 마지막 활동 날짜 — "만드는 중"은 이 중 최근 7일 안인 것의 수 */
   activity: string[];
