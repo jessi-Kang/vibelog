@@ -20,6 +20,7 @@ import type { StoredChannelRecord } from "../lib/channel-record";
 import { plainTerms } from "../lib/term-marker";
 import { judgeReactions, METRIC_NAME, metricLabel, shortcode, type ReactionItem } from "../lib/channel-insights";
 import { readChannelInsights } from "../lib/channel-insights-file";
+import { isRemovedPost } from "../lib/channel-removed";
 import { HEADING_RULE, parseJson, reviewReadability, rewriteAsk, type GeneratedDevlog } from "./generate";
 import { CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
 import { createInOrder, createMessage, HAIKU_MODELS } from "./models";
@@ -86,7 +87,8 @@ export async function loadRecords(): Promise<StoredChannelRecord[]> {
         const res = await fetch(b.url, { signal: AbortSignal.timeout(15_000) });
         if (!res.ok) continue;
         const r = (await res.json()) as StoredChannelRecord;
-        if (typeof r?.channel === "string" && typeof r.receivedAt === "string") out.push(r);
+        // 플랫폼에서 지운 게시물은 글 재료·잔디에 넣지 않는다 (content/channel-removed.json)
+        if (typeof r?.channel === "string" && typeof r.receivedAt === "string" && !isRemovedPost(r.channel, r.permalink)) out.push(r);
       } catch {
         // 못 읽은 기록은 다음 밤에 다시 본다 — 처리 위치는 읽은 기록으로만 옮긴다
       }
