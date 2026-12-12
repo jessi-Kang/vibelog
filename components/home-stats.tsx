@@ -27,6 +27,7 @@ import {
   todayKst,
   type CommitHours,
   type LiveCounts,
+  type PostMark,
 } from "@/lib/commit-hours";
 import { fmtNum } from "@/lib/format";
 import { CommitHeatmap } from "./commit-heatmap";
@@ -64,8 +65,11 @@ export function HomeStats({
   activity,
   hours,
   buildDate,
+  posts = [],
 }: {
   sources: FactSource[];
+  /** 채널 게시물 — 잔디의 그 시간 칸에 채널 색 점으로 */
+  posts?: PostMark[];
   /** 프로젝트마다 마지막 활동 날짜 — "만드는 중"은 이 중 최근 7일 안인 것의 수 */
   activity: string[];
   hours: CommitHours;
@@ -159,7 +163,7 @@ export function HomeStats({
         ))}
       </div>
       <div className="md:w-[56%] md:flex-none lg:w-[552px]">
-        <CommitHeatmap rows={grid.rows} days={HEATMAP_DAYS} />
+        <CommitHeatmap rows={grid.rows} days={HEATMAP_DAYS} posts={posts} />
       </div>
     </div>
   );
