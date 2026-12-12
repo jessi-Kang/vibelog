@@ -527,7 +527,7 @@ export function Comments({ postId }: { postId: string }) {
 
   return (
     <section id="comments" aria-labelledby="comments-h" className="flex scroll-mt-24 flex-col gap-5">
-      <h2 id="comments-h" className="m-0 px-1 text-md font-bold text-ink">
+      <h2 id="comments-h" className="m-0 text-md font-bold text-ink">
         {en ? "Comments" : "댓글"} {tops.length > 0 && <span className="font-normal text-muted">{tops.length}</span>}
       </h2>
       {tops.length > 0 && (

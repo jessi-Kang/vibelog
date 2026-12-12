@@ -26,6 +26,7 @@ import { Thumb } from "./shorts-grid";
 import { Card, EmptyState, SectionHeader, ShortMark } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
 import { HiddenChip } from "./private-data";
+import { fmtDate } from "@/lib/format";
 import { PostFigure as Figure, PostVideoFigure } from "./post-figure";
 import type { PostVideo } from "@/lib/post-video";
 import {
@@ -205,10 +206,11 @@ function Body({
   );
 }
 
-function H({ warn, children }: { warn?: boolean; children: string }) {
+function H({ warn, id, children }: { warn?: boolean; id?: string; children: string }) {
   return (
     <h2
-      className={`m-0 mb-2 text-md font-bold ${warn ? "text-warn" : "text-ink"}`}
+      id={id ? `s-${id}` : undefined}
+      className={`m-0 mb-2 scroll-mt-24 text-md font-bold ${warn ? "text-warn" : "text-ink"}`}
     >
       {children}
     </h2>
@@ -218,11 +220,14 @@ function H({ warn, children }: { warn?: boolean; children: string }) {
 export function PostClient({
   post,
   nearby = [],
+  sameProject = [],
   hidden = false,
   titleAside,
 }: {
   post: PostData;
   nearby?: NearbyPost[];
+  /** 같은 프로젝트의 가까운 날 — 쇼츠가 없는 글의 오른쪽 칸 */
+  sameProject?: { href: string; date: string; title: string; titleEn?: string }[];
   /** 제목 줄 끝 — 관리자의 숨김·공개 눈 아이콘 (components/visibility-toggle.tsx) */
   titleAside?: React.ReactNode;
   /** 숨긴 프로젝트의 글 — 관리자 전용 주소(/private/p/…)로만 열린다. "숨김" 칩을 달고 댓글은 두지 않는다 */
@@ -265,6 +270,21 @@ export function PostClient({
       : { did: "뭘 했다", why: "왜", fail: "삽질 포인트", next: "다음 할 것", built: "", news: "그 밖의 소식" };
   // 글마다 쓴 소제목이 있으면 그것을 그린다 — 정해 둔 말이 글마다 똑같이 붙어 딱딱했다 (12/12)
   const headings = { ...fixedHeadings, ...(en ? post.headingsEn : post.headings) };
+  // 오른쪽 차례에서 지금 읽는 곳 — 화면 위쪽 3분의 1을 지난 마지막 소제목
+  const [activeSec, setActiveSec] = useState<string>("did");
+  useEffect(() => {
+    const els = [...document.querySelectorAll<HTMLElement>("h2[id^='s-']")];
+    if (els.length === 0) return;
+    const onScroll = () => {
+      const line = Math.min(window.innerHeight / 3, 140);
+      let cur = els[0].id;
+      for (const el of els) if (el.getBoundingClientRect().top <= line) cur = el.id;
+      setActiveSec(cur.slice(2));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [lang]);
   const color = projectColor(post.repo);
   const projectName = en ? (post.project.nameEn ?? post.project.name) : post.project.name;
   const about = en ? (post.project.aboutEn ?? post.project.about) : post.project.about;
@@ -281,6 +301,21 @@ export function PostClient({
   // docs/post-project-and-kind.html). 전에는 "상단 경로가 이미 말한다"며 뺐는데,
   // 글 주소가 /p/<id>로 바뀐 뒤 그 경로 줄이 안 떠서 글을 열면 누구 글인지
   // 알 길이 없었다. 누르면 그 프로젝트 페이지로 간다.
+  // 메타 줄의 "얼마나" 묶음 — 소개 글·채널로그·일반 글이 각자 다른 것을 센다
+  const meta: string[] = post.intro
+    ? [en ? "Project intro" : "소개 글"]
+    : post.channel
+      ? [
+          en
+            ? `${post.channel.posts.length} post${post.channel.posts.length === 1 ? "" : "s"}`
+            : `게시물 ${post.channel.posts.length}개`,
+          en ? "channel log" : "채널로그",
+        ]
+      : [
+          ...(post.commits != null ? [en ? `${post.commits} commit${post.commits === 1 ? "" : "s"}` : `커밋 ${post.commits}`] : []),
+          ...(post.prs ? [`PR ${post.prs}`] : []),
+          `DAY ${String(post.day).padStart(2, "0")}`,
+        ];
   const head = (
     <section className="flex flex-col gap-3">
       {post.intro && (
@@ -297,64 +332,39 @@ export function PostClient({
         </h1>
         {titleAside}
       </div>
-      {/* 언어 토글은 헤더의 전역 스위치로 올라갔다 */}
-      <div className="font-mono text-xs text-muted">
-        <Link
-          href={projectHref}
-          className="hit relative font-bold underline decoration-1 underline-offset-[3px] transition-opacity duration-150 hover:opacity-85"
-          style={{
-            color,
-            textDecorationColor: withAlpha(color, 0.4),
-          }}
-        >
-          {projectName}
-        </Link>
-        {hidden && (
-          <>
-            {" "}
-            <span className="inline-block align-[1px]">
-              <HiddenChip />
+      {/* 메타 줄은 두 묶음이다 — "누구의 언제"(프로젝트 · 날짜)와 "얼마나"(커밋·PR·day).
+          묶음 안은 끊지 않고 묶음째로만 줄을 바꾼다. 한 줄로 이어 두던 때는 320에서
+          "· day 29"만 다음 줄로 떨어져 애매한 두 줄이 됐다 (12/12). 한글이 섞여 고정폭
+          글꼴을 쓰지 않는다 — 고정폭 글꼴에는 한글이 없어 글자 사이가 벌어졌다 */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-sans text-xs tabular-nums text-muted">
+        <span className="flex flex-wrap items-center gap-x-1.5 whitespace-nowrap">
+          <Link
+            href={projectHref}
+            className="hit relative font-bold underline decoration-1 underline-offset-[3px] transition-opacity duration-150 hover:opacity-85"
+            style={{
+              color,
+              textDecorationColor: withAlpha(color, 0.4),
+            }}
+          >
+            {projectName}
+          </Link>
+          {hidden && <HiddenChip />}
+          <span aria-hidden>·</span>
+          <span>{fmtDate(post.date, lang)}</span>
+        </span>
+        <span className="flex items-center gap-x-1.5 whitespace-nowrap">
+          {meta.map((m, i) => (
+            <span key={m} className="flex items-center gap-x-1.5">
+              {i > 0 && <span aria-hidden>·</span>}
+              {m}
             </span>
-          </>
-        )}
-        {" · "}
-        {/* 글 날짜는 글 목록과 같은 꼴에서 연도만 두 자리로(26-10-16) — "AI 작성"은 모든 글에 같은
-            말이라 자리만 차지했다 (10/17). 320 화면에서 한 줄에 들도록 "커밋 23개"의 "개"도 뺐다 */}
-        <span className="whitespace-nowrap">{post.date.slice(2)}</span>
-        {post.intro ? (en ? " · intro" : " · 소개 글") : null}
-        {post.channel && (
-          <>
-            {" · "}
-            {/* 한글은 고정폭 글꼴에 없어 한글 글꼴로 — 기기마다 높이가 흔들린다 (CLAUDE.md) */}
-            <span className="whitespace-nowrap font-sans">
-              {en
-                ? `${post.channel.posts.length} post${post.channel.posts.length === 1 ? "" : "s"} · channel log`
-                : `게시물 ${post.channel.posts.length}개 · 채널로그`}
-            </span>
-          </>
-        )}
-        {!post.intro && post.commits != null
-          ? en
-            ? ` · ${post.commits} commit${post.commits === 1 ? "" : "s"}${post.prs ? ` · ${post.prs} PR${post.prs === 1 ? "" : "s"}` : ""}`
-            : ` · 커밋 ${post.commits}${post.prs ? ` · PR ${post.prs}` : ""}`
-          : ""}
-        {/* 구분점은 뒤 항목에 붙여 묶는다 — 줄 끝에 점 하나만 남지 않게 */}
-        {!post.intro && !post.channel && (
-          <>
-            {" "}
-            <span className="whitespace-nowrap">
-              {post.commits != null ? "· " : ""}day {String(post.day).padStart(2, "0")}
-            </span>
-          </>
-        )}
-        {post.short && (
-          <span className="whitespace-nowrap">
-            {" · "}
-            <span className="inline-block align-[-2px]">
+          ))}
+          {post.short && (
+            <span className="ml-1 inline-flex">
               <ShortMark label={en ? "has short" : "쇼츠 있음"} size={13} />
             </span>
-          </span>
-        )}
+          )}
+        </span>
       </div>
       {/* 프로젝트 설명 — 처음 들어온 사람이 이 프로젝트가 무엇인지 알고 읽게. 소개 글이
           코드를 읽고 쓴 한두 문장이고, 누르면 소개 글로 간다 (docs/project-intro.html ②) */}
@@ -364,11 +374,9 @@ export function PostClient({
           // 연한 바탕을 깐다 — 본문과 다른, 프로젝트에 대한 말이라는 것이 보이게 (10/11)
           className={`group mt-1 grid rounded-md bg-panel px-3.5 py-3 grid-cols-[20px_minmax(0,1fr)] gap-3`}
         >
-          {/* 아이콘을 위에, 그 아래로 색 세로선을 잇는다 (docs/project-icon-places.html ②) */}
-          <span className="flex flex-col items-center gap-1.5" aria-hidden>
-            <ProjectIcon icon={post.project.icon} size={20} style={{ color }} />
-            <span className="w-[3px] flex-1 rounded-sm opacity-55" style={{ background: color }} />
-          </span>
+          {/* 아이콘만 둔다 — 아이콘 밑 색 세로선은 설명이 두 줄이면 짧은 토막으로 남아
+              흘린 자국처럼 보였다 (12/12) */}
+          <span className="pt-0.5"><ProjectIcon icon={post.project.icon} size={20} style={{ color }} /></span>
           <span className="flex flex-col gap-1">
             <span className="text-sm leading-relaxed text-muted">{about}</span>
             {/* 상자 전체가 링크라 이 줄은 갈 곳만 알린다 — 프로젝트 색으로 칠하면 본문보다 눈에 띄어
@@ -415,25 +423,25 @@ export function PostClient({
             <section lang={en ? "en" : "ko"} className="flex flex-col gap-8">
               {s.did && (
                 <div>
-                  <H>{headings.did}</H>
+                  <H id="did">{headings.did}</H>
                   <Body md={s.did} figures={figsOf("did")} videos={videosOf("did")} en={en} />
                 </div>
               )}
               {s.why && (
                 <div>
-                  <H>{headings.why}</H>
+                  <H id="why">{headings.why}</H>
                   <Body md={s.why} figures={figsOf("why")} videos={videosOf("why")} en={en} />
                 </div>
               )}
               {post.intro && s.built && (
                 <div>
-                  <H>{headings.built}</H>
+                  <H id="built">{headings.built}</H>
                   <Body md={s.built} figures={figsOf("built")} videos={videosOf("built")} en={en} />
                 </div>
               )}
               {!post.intro && !post.channel && (
               <div>
-                <H warn>{headings.fail}</H>
+                <H warn id="fail">{headings.fail}</H>
                 {noFail ? (
                   <p className="m-0 text-md leading-[1.75] text-muted">
                     {en ? "None today." : "오늘은 없었습니다."}
@@ -455,7 +463,7 @@ export function PostClient({
               )}
               {s.next && (
                 <div>
-                  <H>{headings.next}</H>
+                  <H id="next">{headings.next}</H>
                   <Body md={s.next} figures={figsOf("next")} videos={videosOf("next")} en={en} />
                 </div>
               )}
@@ -465,7 +473,7 @@ export function PostClient({
                   섹션에서만 작은 회색 글자로 그린다. 한글이 섞여 고정폭 글꼴을 쓰지 않는다 */}
               {!post.intro && s.news && (
                 <div className="[&_em]:ml-1.5 [&_em]:whitespace-nowrap [&_em]:font-sans [&_em]:text-xs [&_em]:tabular-nums [&_em]:not-italic [&_em]:text-muted [&_strong]:text-ink">
-                  <H>{headings.news}</H>
+                  <H id="news">{headings.news}</H>
                   <Md>{s.news}</Md>
                 </div>
               )}
@@ -515,7 +523,7 @@ export function PostClient({
     );
   const channelAside = channelPosts.length > 0 && (
     <aside className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
-      <h2 className="m-0 px-1 text-md font-bold text-ink">
+      <h2 className="m-0 text-md font-bold text-ink">
         {en ? `Posts in this log · ${channelPosts.length}` : `이 글이 모은 게시물 ${channelPosts.length}개`}
       </h2>
       <ol className="m-0 flex list-none flex-col gap-3 p-0">
@@ -581,7 +589,7 @@ export function PostClient({
   );
   const aside = post.short && (
     <aside className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
-      <h2 className="m-0 px-1 text-md font-bold text-ink">
+      <h2 className="m-0 text-md font-bold text-ink">
         {en ? "This post's short" : "이 글의 쇼츠"}
       </h2>
       {post.short.media?.ko || post.short.media?.en ? (
@@ -601,11 +609,74 @@ export function PostClient({
     </aside>
   );
 
+  // 쇼츠도 게시물도 없는 글의 오른쪽 칸 — 1280에서 오른쪽 3분의 1이 끝까지 비어 있었다 (12/12).
+  // 이 글의 목차(지금 읽는 곳 표시)와 같은 프로젝트의 가까운 날을 둔다. 폰에서는 본문이 한 줄로
+  // 이어지므로 그리지 않는다
+  const tocItems = parsed
+    ? ([
+        ["did", s.did],
+        ["why", s.why],
+        ["built", post.intro && s.built],
+        ["fail", !post.intro && !post.channel],
+        ["next", s.next],
+        ["news", !post.intro && s.news],
+      ] as const)
+        .filter(([, on]) => Boolean(on))
+        .map(([k]) => ({ key: k, label: (headings as Record<string, string>)[k] }))
+    : [];
+  const tocAside = !post.short && !post.channel && (tocItems.length > 1 || sameProject.length > 0) && (
+    <aside className="hidden lg:sticky lg:top-[90px] lg:flex lg:flex-col lg:gap-6">
+      {tocItems.length > 1 && (
+        <nav aria-label={en ? "In this post" : "이 글의 차례"} className="flex flex-col gap-2.5">
+          <h2 className="m-0 text-sm font-bold text-ink">{en ? "In this post" : "이 글"}</h2>
+          <ol className="m-0 flex list-none flex-col border-l border-line p-0">
+            {tocItems.map((t) => (
+              <li key={t.key}>
+                <a
+                  href={`#s-${t.key}`}
+                  aria-current={activeSec === t.key ? "location" : undefined}
+                  className={`-ml-px flex min-h-9 items-center border-l-2 pl-4 font-sans text-sm transition-colors duration-150 ${
+                    activeSec === t.key
+                      ? "border-accent text-ink"
+                      : `border-transparent hover:text-ink ${t.key === "fail" ? "text-warn/80" : "text-muted"}`
+                  }`}
+                >
+                  <span className="-translate-y-px">{t.label}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      {sameProject.length > 0 && (
+        <section className="flex flex-col gap-2.5">
+          <h2 className="m-0 text-sm font-bold text-ink">
+            {en ? `More from ${projectName}` : `${projectName}의 다른 날`}
+          </h2>
+          <Card className="p-0">
+            {sameProject.map((d, i) => (
+              <Link
+                key={d.href}
+                href={d.href}
+                className={`flex flex-col gap-1 px-4 py-3 transition-colors duration-150 hover:bg-panel2 ${
+                  i > 0 ? "border-t border-line" : ""
+                }`}
+              >
+                <span className="font-sans text-xs tabular-nums text-muted">{d.date}</span>
+                <span className="font-sans text-sm leading-snug text-ink-soft">{en ? (d.titleEn ?? d.title) : d.title}</span>
+              </Link>
+            ))}
+          </Card>
+        </section>
+      )}
+    </aside>
+  );
+
   const footer = (
     <div className="mx-auto flex w-full max-w-[680px] flex-col gap-10 lg:col-start-1 lg:mx-0 lg:max-w-none">
       {post.shas && post.shas.length > 0 && (
         <section className="flex flex-col gap-3.5">
-          <h2 className="m-0 px-1 text-md font-bold text-ink">
+          <h2 className="m-0 text-md font-bold text-ink">
             {en ? "Raw material · git log" : "원료 · git log"}
           </h2>
           <Card inset className="px-[18px] py-1">
@@ -640,7 +711,7 @@ export function PostClient({
               <button
                 type="button"
                 onClick={() => setShowAllShas(true)}
-                className="w-full cursor-pointer py-2.5 text-left font-mono text-xs text-accent transition-opacity duration-150 hover:opacity-85"
+                className="w-full cursor-pointer py-2.5 text-left font-sans text-xs text-accent transition-opacity duration-150 hover:opacity-85"
               >
                 {en
                   ? `+ show all ${post.shas.length} commits`
@@ -693,7 +764,7 @@ export function PostClient({
         // utm_source로 글 맨 아래에 있는 이 링크를 눌렀는지 센다 — 무료 요금제의 방문 통계는 클릭
         // 이벤트를 못 받지만 들어온 주소의 utm 값은 나눠서 보여 준다
         href={hidden || post.channel ? `${projectHref}${post.channel ? "&utm_source=post-end" : ""}` : `/projects/${post.repo}?utm_source=post-end`}
-        className="font-mono text-sm text-accent transition-opacity duration-150 hover:opacity-85"
+        className="self-start font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85"
       >
         {en ? `More days of ${projectName} →` : `${projectName}의 다른 날 →`}
       </Link>
@@ -704,7 +775,7 @@ export function PostClient({
     <>
       <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-x-12 lg:gap-y-12">
         {article}
-        {aside ?? channelAside}
+        {aside || channelAside || tocAside}
         {footer}
       </div>
 

@@ -80,7 +80,7 @@ export function PostFigure({
       </svg>
       {caption && (
         <figcaption
-          className="w-full text-center font-mono text-xs leading-relaxed text-muted"
+          className="w-full text-center font-sans text-xs leading-relaxed text-muted"
           style={{ maxWidth: FIG_W, wordBreak: "keep-all" }}
         >
           {caption}
@@ -112,7 +112,7 @@ export function PostVideoFigure({ video, en }: { video: Video; en: boolean }) {
       />
       {caption && (
         <figcaption
-          className="w-full text-center font-mono text-xs leading-relaxed text-muted"
+          className="w-full text-center font-sans text-xs leading-relaxed text-muted"
           style={{ maxWidth: FIG_W, wordBreak: "keep-all" }}
         >
           {caption}
