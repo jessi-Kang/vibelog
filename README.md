@@ -69,7 +69,7 @@
 ## 구조
 
 ```
-app/                    Next.js 페이지 (카드 그리드 · 프로젝트 상세 · 피드 · 쇼츠)
+app/                    Next.js 페이지 (홈 · 프로젝트·채널 목록과 상세 · 피드 · 쇼츠)
                         + PWA — 설치하면 주소창 없는 앱 창으로 열린다
 components/             UI — 다크 기본, 모바일은 하단 탭바
 content/                파이프라인 산출물 (projects.json · devlog/ (+ .figures.json) · shorts/

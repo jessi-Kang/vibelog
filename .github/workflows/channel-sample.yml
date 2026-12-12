@@ -1,6 +1,6 @@
 name: channel-sample
 
-# 채널 로그 글을 기록 몇 개로 시험 삼아 한 편 쓴다 (scripts/channel-sample.ts). 발행하지 않고
+# 채널로그 글을 기록 몇 개로 시험 삼아 한 편 쓴다 (scripts/channel-sample.ts). 발행하지 않고
 # 아무것도 커밋하지 않는다 — 글은 실행 요약과 아티팩트로만 나온다. 글 모델(Opus) 1–2번 + 읽기 검사 +
 # 번역(Haiku) 비용이 든다. 손으로만 돌린다.
 on:

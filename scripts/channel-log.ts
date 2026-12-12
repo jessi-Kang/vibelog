@@ -1,5 +1,5 @@
 /**
- * channel-log.ts — GitHub 없이 운영하는 채널(인스타그램, 나중에 유튜브)의 기록으로 "채널 로그" 글을 쓴다.
+ * channel-log.ts — GitHub 없이 운영하는 채널(인스타그램, 나중에 유튜브)의 기록으로 "채널로그" 글을 쓴다.
  *
  * 기록은 게시물을 올리는 자동화(Zapier 등)가 `/api/channel`로 보내 Blob에 쌓인다 (lib/channel-store.ts).
  * 밤 실행(run.ts)이 여기를 불러 채널마다 지난 글 뒤에 들어온 기록을 모으고, 게시물이 3개 이상이면 글을
@@ -89,9 +89,9 @@ export async function loadRecords(): Promise<StoredChannelRecord[]> {
   return out;
 }
 
-const SYSTEM = `당신은 "vibelog"의 채널 로그 작성자입니다. AI와 같이 운영하는 SNS 채널(인스타그램 등)에
+const SYSTEM = `당신은 "vibelog"의 채널로그 작성자입니다. AI와 같이 운영하는 SNS 채널(인스타그램 등)에
 최근 올린 게시물 몇 개의 기록을 받아, 운영하는 사람 본인의 목소리로 짧은 글을 씁니다.
-vibelog는 바이브 코딩 프로젝트의 제작기를 자동으로 발행하는 블로그이고, 채널 로그는 그 옆에서
+vibelog는 바이브 코딩 프로젝트의 제작기를 자동으로 발행하는 블로그이고, 채널로그는 그 옆에서
 AI로 콘텐츠를 만들고 올리는 일을 기록합니다.
 
 ## 이 글을 읽는 사람
@@ -264,7 +264,7 @@ function isManual(file: string): boolean {
   }
 }
 
-/** 채널 로그 파일 내용 — 밤 실행이 쓰는 것과 시험 생성(channel-sample.ts)이 내는 것이 같다 */
+/** 채널로그 파일 내용 — 밤 실행이 쓰는 것과 시험 생성(channel-sample.ts)이 내는 것이 같다 */
 export function channelPostText(slug: string, date: string, name: string, platform: string, d: GeneratedDevlog, records: StoredChannelRecord[], captionsEn: string[]): string {
   // 글 아래 "원료" 목록 — 게시물 주소와 사본 이미지, 캡션 첫 줄. 프롬프트는 공개 파일에 남기지 않는다
   const posts = records.map((r, i) => ({
@@ -329,7 +329,7 @@ export async function updateChannels(records: StoredChannelRecord[]): Promise<vo
   if (JSON.stringify(next) !== JSON.stringify(prev)) fs.writeFileSync(CHANNELS_FILE, `${JSON.stringify(next, null, 2)}\n`);
 }
 
-/** 밤 실행의 채널 로그 단계 — 실행 기록 줄을 runLines에 더한다. 실패해도 던지지 않는다 */
+/** 밤 실행의 채널로그 단계 — 실행 기록 줄을 runLines에 더한다. 실패해도 던지지 않는다 */
 export async function runChannelLogs(date: string, runLines: RunLine[]): Promise<number> {
   if (!process.env.BLOB_READ_WRITE_TOKEN) return 0;
   let records: StoredChannelRecord[];
@@ -357,7 +357,7 @@ export async function runChannelLogs(date: string, runLines: RunLine[]): Promise
     const platform = all.at(-1)!.platform;
     if (picked.length < MIN_CHANNEL_POSTS) {
       runLines.push({
-        text: `skip     · ${slug} 게시물이 아직 ${picked.length}개 — ${MIN_CHANNEL_POSTS}개가 모이면 채널 로그를 씁니다`,
+        text: `skip     · ${slug} 게시물이 아직 ${picked.length}개 — ${MIN_CHANNEL_POSTS}개가 모이면 채널로그를 씁니다`,
         textEn: `skip     · ${slug} ${picked.length} post${picked.length === 1 ? "" : "s"} so far — a channel log comes at ${MIN_CHANNEL_POSTS}`,
       });
       continue;
@@ -368,7 +368,7 @@ export async function runChannelLogs(date: string, runLines: RunLine[]): Promise
       const d = await writeChannelPost(name, platform, picked, date, recentChannelPosts(slug, date));
       const captionsEn = await translateChannelLines(picked.map(captionLine), "caption");
       const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...captionsEn].join("\n\n"));
-      if (out.flags.length > 0) throw new SafetyBlockError("채널 로그", out.flags);
+      if (out.flags.length > 0) throw new SafetyBlockError("채널로그", out.flags);
       saveFile(slug, date, name, platform, d, picked, captionsEn);
       state[slug] = {
         lastReceivedAt: picked.reduce((m, r) => (r.receivedAt > m ? r.receivedAt : m), ""),
@@ -379,7 +379,7 @@ export async function runChannelLogs(date: string, runLines: RunLine[]): Promise
       written++;
       const used = takeUsage("channel");
       runLines.push({
-        text: `channel  · ${slug}/${date} 게시물 ${picked.length}개로 채널 로그 (ko, en)${d.rewritten ? ` · 막힌 문장 ${d.reviewed}개 고침` : ""} · ${fmtTally(used)}`,
+        text: `channel  · ${slug}/${date} 게시물 ${picked.length}개로 채널로그 (ko, en)${d.rewritten ? ` · 막힌 문장 ${d.reviewed}개 고침` : ""} · ${fmtTally(used)}`,
         textEn: `channel  · ${slug}/${date} channel log from ${picked.length} posts (ko, en) · ${fmtTally(used, "en")}`,
       });
     } catch (err) {

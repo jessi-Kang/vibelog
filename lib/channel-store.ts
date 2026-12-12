@@ -1,5 +1,5 @@
 /**
- * 채널 로그 기록을 Vercel Blob에 둔다 — 서버에서만 쓴다.
+ * 채널로그 기록을 Vercel Blob에 둔다 — 서버에서만 쓴다.
  *
  * DB(Neon)가 아니라 Blob인 이유: 기록을 읽어 글을 쓰는 밤 실행은 GitHub Actions에서 도는데, Actions에는
  * 쇼츠 캐시 때문에 Blob 키가 이미 있고 DB 주소는 없다. Blob을 쓰면 비밀값을 하나 더 넣지 않아도 된다.
@@ -56,7 +56,7 @@ export function publicHost(url: string): boolean {
 
 /**
  * 보낸 쪽 주소의 파일을 Blob에 복사한다 — 허용한 형식·크기만. 실패하면 null (기록은 그대로 남긴다).
- * 실패 이유는 주소 없이 호스트와 단계만 로그에 남긴다 — 이유 없이 null만 돌려주던 때는 첫 채널 로그의
+ * 실패 이유는 주소 없이 호스트와 단계만 로그에 남긴다 — 이유 없이 null만 돌려주던 때는 첫 채널로그의
  * 그림 8개·영상 3개가 모두 실패했는데 왜인지 알 수 없었다 (12/12). 서명이 든 주소는 적지 않는다
  */
 async function copyMedia(src: string, path: string, types: Record<string, string>, maxBytes: number, timeoutMs: number): Promise<string | null> {

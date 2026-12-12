@@ -1,6 +1,6 @@
 name: channel-import
 
-# 시험 생성(channel-sample)으로 쓴 채널 로그 글을 다시 생성하지 않고 실제 글로 올린다
+# 시험 생성(channel-sample)으로 쓴 채널로그 글을 다시 생성하지 않고 실제 글로 올린다
 # (scripts/channel-import.ts). 게시물 기록을 Blob에 저장해 그림·영상 사본을 뜨고, 글 파일과
 # 처리 위치를 커밋한다. 글 모델은 부르지 않는다 — 채널 영어 이름이 없을 때만 Haiku 한 번. 손으로만 돌린다.
 on:
@@ -46,7 +46,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add content/
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
-          git commit -m "chore: 채널 로그 올림 (시험 생성 글)"
+          git commit -m "chore: 채널로그 올림 (시험 생성 글)"
           ok=0
           for i in 1 2 3; do
             if git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}" && git push; then ok=1; break; fi

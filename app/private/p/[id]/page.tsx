@@ -1,6 +1,6 @@
 /**
  * 숨긴 프로젝트의 글 — 로그인한 관리자에게만 열린다 (topic vibelog-hidden, lib/hidden-projects.ts).
- * 공개 전 채널의 채널 로그도 여기서 열린다 (lib/channels.ts PUBLIC_CHANNELS).
+ * 공개 전 채널의 채널로그도 여기서 열린다 (lib/channels.ts PUBLIC_CHANNELS).
  * 볼 때마다 로그인을 확인하므로 미리 만들어 두지 않는다. 관리자가 아니거나 공개된 글이면 404 —
  * 숨긴 글이 있는지조차 알리지 않는다.
  */

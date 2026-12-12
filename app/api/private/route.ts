@@ -1,6 +1,6 @@
 /**
  * 숨긴 프로젝트의 내용 — 로그인한 관리자에게만 (topic vibelog-hidden, lib/hidden-projects.ts).
- * 공개 전 채널(lib/channels.ts PUBLIC_CHANNELS 밖)의 채널 로그 글과 홈 "채널" 칸도 여기로만 내려간다.
+ * 공개 전 채널(lib/channels.ts PUBLIC_CHANNELS 밖)의 채널로그 글과 홈 "채널" 칸도 여기로만 내려간다.
  *
  * 방문자 화면은 미리 만들어 둔 그대로 보내고, 관리자로 확인된 브라우저만 여기서 숨긴 프로젝트·
  * 글·쇼츠·가리지 않은 지난 실행을 받아 끼워 넣는다 (components/private-data.tsx). 숨긴 내용이

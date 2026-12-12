@@ -13,6 +13,9 @@ export interface ChannelInfo {
   /** 영어 화면의 채널 이름 — 밤 실행이 처음 한 번 번역해 적는다 (scripts/channel-log.ts) */
   nameEn?: string;
   url?: string;
+  /** 채널 페이지의 설명 한두 문장 */
+  about?: string;
+  aboutEn?: string;
 }
 
 /** Tabler brand 아이콘 좌표 — 프로젝트 아이콘과 같은 세트, 같은 그리는 법 (components/project-icon.tsx) */
@@ -48,10 +51,10 @@ export function platformUrl(url: unknown): string | undefined {
 }
 
 /**
- * 방문자에게 보이는 채널 — 여기 적은 채널만 공개다. 비어 있으면 채널 로그 글·홈 "채널" 칸·피드 칩·
+ * 방문자에게 보이는 채널 — 여기 적은 채널만 공개다. 비어 있으면 채널로그 글·홈 "채널" 칸·피드 칩·
  * 사이트맵·RSS·지난 실행 줄에서 채널이 전부 빠지고, 관리자로 로그인했을 때만 "숨김" 칩과 함께 보인다
  * (app/api/private, components/private-data.tsx — 미공개 프로젝트와 같은 길).
- * 첫 채널 로그 시험 글을 보고 확인한 뒤 스터디노트를 공개했다 (12/12). 새 채널을 공개하려면 채널 id를 더한다.
+ * 첫 채널로그 시험 글을 보고 확인한 뒤 스터디노트를 공개했다 (12/12). 새 채널을 공개하려면 채널 id를 더한다.
  * 새 채널은 여기 넣기 전까지 숨김으로 시작한다. 밤 실행은 숨김과 상관없이 글을 쓴다.
  */
 export const PUBLIC_CHANNELS: ReadonlySet<string> = new Set<string>(["jessi-studynote"]);

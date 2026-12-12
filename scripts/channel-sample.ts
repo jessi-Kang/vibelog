@@ -1,7 +1,7 @@
 /**
- * channel-sample.ts — 게시물 기록 몇 개로 채널 로그 글을 시험 삼아 한 편 써 본다. 발행하지 않는다.
+ * channel-sample.ts — 게시물 기록 몇 개로 채널로그 글을 시험 삼아 한 편 써 본다. 발행하지 않는다.
  *
- * 첫 채널 로그가 나가기 전에, 밤 실행과 같은 지시문·읽기 검사·번역·안전 검사로 어떤 글이 나오는지
+ * 첫 채널로그가 나가기 전에, 밤 실행과 같은 지시문·읽기 검사·번역·안전 검사로 어떤 글이 나오는지
  * 보려고 만들었다 (12/12). 글 파일은 `sample/`에만 쓰고 커밋하지 않는다 — channel-sample.yml이
  * 아티팩트로 올린다. 처리 위치(channel-state.json)와 채널 목록(channels.json)도 건드리지 않는다.
  *
@@ -60,7 +60,7 @@ async function main(): Promise<void> {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const text = channelPostText(slug, date, name, platform, d, records, captionsEn);
   fs.writeFileSync(file, text);
-  summary(`## 채널 로그 시험 생성 — ${slug}/${date} (발행 안 함)\n`);
+  summary(`## 채널로그 시험 생성 — ${slug}/${date} (발행 안 함)\n`);
   summary(`게시물 ${records.length}개 · ${d.rewritten ? `막힌 문장 ${d.reviewed}개를 고쳐 다시 씀` : "다시 쓰기 없음"} · ${fmtTally(used)}\n`);
   summary("```markdown\n" + text + "\n```");
 }
