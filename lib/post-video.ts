@@ -21,6 +21,31 @@ export interface PostVideo {
   height: number;
   /** 글이 가리키는 자리 — 그림 크기에 대한 비율(0–1). 영상은 from–to초 사이에만 (components/marked-media.tsx) */
   marks?: PostMark[];
+  /** 웹에서 찾아 넣은 그림의 출처 — 캡션 끝에 "출처 이름"으로 링크한다. 내 캡처에는 없다 */
+  credit?: PostCredit;
+}
+
+export interface PostCredit {
+  name: string;
+  /** https 주소만 */
+  url?: string;
+}
+
+export function cleanCredit(v: unknown): PostCredit | undefined {
+  if (!v || typeof v !== "object") return undefined;
+  const c = v as Record<string, unknown>;
+  const name = typeof c.name === "string" ? c.name.replace(/[\u0000-\u001f]/g, "").trim().slice(0, 60) : "";
+  if (!name) return undefined;
+  let url: string | undefined;
+  if (typeof c.url === "string") {
+    try {
+      const u = new URL(c.url);
+      if (u.protocol === "https:" && !u.username && !u.password) url = u.toString();
+    } catch {
+      // 주소가 아니면 이름만 쓴다
+    }
+  }
+  return { name, ...(url ? { url } : {}) };
 }
 
 export interface PostMark {
@@ -69,8 +94,10 @@ export function cleanVideos(v: unknown): PostVideo[] {
     )
     .map((x) => {
       const marks = cleanMarks(x.marks);
-      const { marks: _drop, ...rest } = x;
+      const credit = cleanCredit(x.credit);
+      const { marks: _drop, credit: _dropC, ...rest } = x;
       void _drop;
-      return marks ? { ...rest, marks } : rest;
+      void _dropC;
+      return { ...rest, ...(marks ? { marks } : {}), ...(credit ? { credit } : {}) };
     });
 }

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import type { PostFigure } from "../scripts/figure-types";
-import { cleanVideos, type PostVideo } from "./post-video";
+import { cleanCredit, cleanVideos, type PostCredit, type PostVideo } from "./post-video";
 import { firstTermsOnly, plainTerms, termsOnly } from "./term-marker";
 import { aliasName, hiddenSlugs, isHiddenProject } from "./hidden-projects";
 import { allChannels, platformUrl } from "./channels";
@@ -121,6 +121,8 @@ export interface LabNoteRef {
   textEn?: string;
   /** 이 사이트에 올린 사진만 — /media/lab/<주제>/… */
   image?: string;
+  /** 웹에서 찾아 넣은 그림의 출처 (캡처가 아닐 때) */
+  imageCredit?: PostCredit;
 }
 
 export interface LabNoteInfo {
@@ -140,6 +142,7 @@ function parseLab(data: Record<string, unknown>): LabNoteInfo | undefined {
         text: String(n.text ?? "").slice(0, 600),
         ...(typeof n.textEn === "string" && n.textEn.trim() ? { textEn: n.textEn.slice(0, 900) } : {}),
         ...(image ? { image } : {}),
+        ...(image && cleanCredit(n.imageCredit) ? { imageCredit: cleanCredit(n.imageCredit) } : {}),
       };
     });
   return { notes };

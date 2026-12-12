@@ -11,6 +11,8 @@ export interface LabNote {
   text: string;
   textEn?: string;
   image?: string;
+  /** 메모에 캡처가 없어 웹에서 찾아 넣은 그림의 출처 */
+  imageCredit?: { name: string; url?: string };
 }
 
 /** 메모 한 장 — 글의 오른쪽 칸과 주제 페이지 "메모" 탭이 같이 쓴다 */
@@ -44,11 +46,23 @@ export function LabNoteCard({
         <button
           type="button"
           onClick={() => onOpen(n.image!, text)}
-          aria-label={en ? "View screenshot" : "캡처 크게 보기"}
+          aria-label={n.imageCredit ? (en ? "View image" : "그림 크게 보기") : en ? "View screenshot" : "캡처 크게 보기"}
           className="relative block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-sm bg-panel2 p-0"
         >
           <Image src={n.image} alt="" fill sizes="(min-width: 1024px) 320px, 100vw" className="object-cover object-top" />
         </button>
+      )}
+      {n.image && n.imageCredit && (
+        <span className="-mt-1 font-sans text-2xs text-muted">
+          {en ? "Source " : "출처 "}
+          {n.imageCredit.url ? (
+            <a href={n.imageCredit.url} target="_blank" rel="noopener noreferrer nofollow" className="hit relative underline decoration-line-strong underline-offset-2 transition-colors duration-150 hover:text-ink-soft">
+              {n.imageCredit.name}
+            </a>
+          ) : (
+            n.imageCredit.name
+          )}
+        </span>
       )}
       {href && (
         <Link href={href} className="hit relative mt-auto self-start font-sans text-xs text-accent transition-opacity duration-150 hover:opacity-85">
