@@ -14,6 +14,7 @@ import { fmtDate } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
 import { HiddenChip } from "@/components/private-data";
 import { VisibilityToggle } from "@/components/visibility-toggle";
+import { PrivateRepoLogs } from "@/components/private-repo-logs";
 import { ChannelPostsGrid } from "@/components/channel-posts-grid";
 import { CHANNEL_ICONS, PLATFORM_NAME, platformUrl, type ChannelInfo } from "@/lib/channels";
 import type { ChannelPostRef, DevlogEntry } from "@/lib/content";
@@ -106,7 +107,8 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
   );
 
   const timeline = (
-    <section className="flex flex-col gap-3.5">
+    <section className="flex flex-col gap-7">
+      {!hidden && <PrivateRepoLogs repo={channel.slug} />}
       <div className="flex flex-col gap-7">
         {logs.map((d, i) => (
           <DevlogTimelineEntry
