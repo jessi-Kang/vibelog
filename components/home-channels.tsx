@@ -28,7 +28,7 @@ export function HomeChannels({ channels: publicChannels }: { channels: ChannelCa
         {channels.map((c, i) => (
           <Link
             key={c.slug}
-            href={`/channels/${c.slug}`}
+            href={hidden.has(c.slug) ? `/private/channels/${c.slug}` : `/channels/${c.slug}`}
             className={`flex items-center gap-3 px-[18px] py-3 transition-colors duration-150 hover:bg-panel2 ${
               i < channels.length - 1 ? "border-b border-line" : ""
             }`}
