@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function LabPage() {
   return (
     <PageContainer>
-      <HomeLab topics={getLabCards()} emptyState about />
+      <HomeLab topics={getLabCards()} wide emptyState />
     </PageContainer>
   );
 }
