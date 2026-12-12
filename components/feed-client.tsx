@@ -8,7 +8,7 @@
  */
 import { useProjectFilter } from "@/lib/use-project-filter";
 import { useLang } from "./lang";
-import { ProjectFilter } from "./project-filter";
+import { SourceFilter, GROUP_ORDER, groupValue, type SourceGroup } from "./source-filter";
 import { EmptyState, SectionHeader, ShortMark } from "./ui";
 import { DevlogTimelineEntry } from "./vibelog";
 import { postPath } from "@/lib/post-id";
@@ -37,6 +37,9 @@ export interface FeedItem {
 export interface FeedProject {
   slug: string;
   name: string;
+  nameEn?: string;
+  /** 출처 구분 — 로그 목록의 거르기가 이것으로 묶는다 */
+  group: SourceGroup;
   status: string;
   lastActive: string;
   lastActiveEn?: string;
@@ -82,6 +85,7 @@ export function FeedClient({
           slug: p.slug,
           name: p.name,
           ...(p.nameEn ? { nameEn: p.nameEn } : {}),
+          group: "project" as const,
           status: p.status,
           lastActive: humanizeLastActive(p.lastActivity),
           lastActiveEn: humanizeLastActive(p.lastActivity, "en"),
@@ -90,17 +94,21 @@ export function FeedClient({
         ...(priv.channels ?? []).map((c) => ({
           slug: c.slug,
           name: c.name,
+          group: "channel" as const,
           status: "building",
           lastActive: humanizeLastActive(c.lastDate),
           lastActiveEn: humanizeLastActive(c.lastDate, "en"),
         })),
       ]
     : publicProjects;
-  const [filter, pick] = useProjectFilter(projects.map((p) => p.slug));
+  const [filter, pick] = useProjectFilter([...projects.map((p) => p.slug), ...GROUP_ORDER.map(groupValue)]);
 
   const counts: Record<string, number> = { all: items.length };
   for (const d of items) counts[d.repo] = (counts[d.repo] ?? 0) + 1;
-  const list = items.filter((d) => filter === "all" || d.repo === filter);
+  const groupOf = new Map(projects.map((p) => [p.slug, p.group]));
+  const list = items.filter(
+    (d) => filter === "all" || d.repo === filter || (filter.startsWith("g:") && groupValue(groupOf.get(d.repo) ?? "project") === filter),
+  );
   const proj = projects.find((p) => p.slug === filter);
 
 
@@ -115,15 +123,14 @@ export function FeedClient({
       <div className="-mt-6 flex flex-col gap-6 lg:-mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start lg:gap-16">
         <aside className="lg:sticky lg:top-24 lg:order-2 lg:flex lg:flex-col lg:gap-2.5">
           <div className="hidden font-sans text-xs text-muted lg:block">
-            {en ? "Filter by project" : "프로젝트로 거르기"}
+            {en ? "Filter by source" : "출처로 거르기"}
           </div>
-          <ProjectFilter
-            projects={projects}
+          <SourceFilter
+            sources={projects}
             counts={counts}
             value={filter}
             onChange={pick}
-            label={en ? "Filter by project" : "프로젝트로 거르기"}
-            stack
+            label={en ? "Filter by source" : "출처로 거르기"}
           />
         </aside>
         <div className="min-w-0 lg:order-1">
