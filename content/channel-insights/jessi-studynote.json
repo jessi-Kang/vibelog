@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T16:02:05.608Z",
+  "updatedAt": "2026-12-12T18:01:45.730Z",
   "account": {
     "days": {
       "2026-12-06": {
@@ -21,14 +21,14 @@
         "reach": 2124
       },
       "2026-12-12": {
-        "reach": 155,
+        "reach": 177,
         "followers": 51
       }
     },
     "followers": 51,
     "week": {
-      "views": 4802,
-      "reach": 3873,
+      "views": 4829,
+      "reach": 3880,
       "interactions": 156,
       "engaged": 132,
       "likes": 55,
@@ -59,7 +59,7 @@
       "snaps": {
         "2026-12-12": {
           "views": 1528,
-          "reach": 1349,
+          "reach": 1350,
           "saved": 27,
           "shares": 0,
           "likes": 13,
@@ -98,6 +98,22 @@
           "comments": 0,
           "avgWatch": 27.1,
           "skipRate": 59.9
+        }
+      }
+    },
+    "Dg21JmAT0rI": {
+      "type": "reel",
+      "postedAt": "2026-12-12T17:24:27.000Z",
+      "snaps": {
+        "2026-12-12": {
+          "views": 84,
+          "reach": 0,
+          "saved": 0,
+          "shares": 0,
+          "likes": 0,
+          "comments": 0,
+          "avgWatch": 36.2,
+          "skipRate": 0
         }
       }
     }
