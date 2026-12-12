@@ -334,7 +334,10 @@ export async function updateChannels(records: StoredChannelRecord[]): Promise<vo
 
 /** 밤 실행의 채널로그 단계 — 실행 기록 줄을 runLines에 더한다. 실패해도 던지지 않는다 */
 export async function runChannelLogs(date: string, runLines: RunLine[]): Promise<number> {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return 0;
+  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+    runLines.push({ text: "skip     · 채널 기록 저장소 키가 없어 채널로그를 건너뜁니다", textEn: "skip     · no channel record store key — channel logs skipped" });
+    return 0;
+  }
   let records: StoredChannelRecord[];
   try {
     records = await loadRecords();
@@ -343,7 +346,10 @@ export async function runChannelLogs(date: string, runLines: RunLine[]): Promise
     runLines.push({ text: "channel  · 기록을 읽지 못했습니다", textEn: "channel  · could not read channel records", kind: "fail" });
     return 0;
   }
-  if (!records.length) return 0;
+  if (!records.length) {
+    runLines.push({ text: "collect  · 받은 채널 기록이 없습니다", textEn: "collect  · no channel records received yet" });
+    return 0;
+  }
   await updateChannels(records);
 
   const state = readJson<Record<string, ChannelState>>(STATE_FILE, {});
@@ -362,9 +368,13 @@ export async function runChannelLogs(date: string, runLines: RunLine[]): Promise
   }
   fs.writeFileSync(ACTIVITY_FILE, `${JSON.stringify(activity, null, 2)}\n`);
 
+  // 채널 갈래의 첫 줄 — 데브로그의 "collect · 6 repos, 2 active"처럼 이번 밤에 읽은 양을 먼저 적는다
+  const head = runLines.length;
+  let fresh = 0;
   let written = 0;
   for (const [slug, all] of groups) {
     const { since, picked } = pickWindow(all, state[slug], date);
+    fresh += picked.length;
     const name = picked.at(-1)?.name ?? all.at(-1)?.name ?? slug;
     const platform = all.at(-1)!.platform;
     if (picked.length < MIN_CHANNEL_POSTS) {
@@ -408,6 +418,10 @@ export async function runChannelLogs(date: string, runLines: RunLine[]): Promise
       runLines.push({ text: `channel  · ${slug} 실패`, textEn: `channel  · ${slug} failed`, kind: "fail" });
     }
   }
+  runLines.splice(head, 0, {
+    text: `collect  · 채널 ${groups.size}개, 글이 안 된 게시물 ${fresh}개`,
+    textEn: `collect  · ${groups.size} channel${groups.size === 1 ? "" : "s"}, ${fresh} post${fresh === 1 ? "" : "s"} not yet in a log`,
+  });
   fs.writeFileSync(STATE_FILE, `${JSON.stringify(state, null, 2)}\n`);
   return written;
 }

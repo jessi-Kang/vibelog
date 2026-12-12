@@ -22,6 +22,7 @@ import { blobDel, blobGet, blobPut } from "./blob-cache";
 import { record } from "./record";
 import { findReadyAt, recordingBase } from "./recording-ready";
 import { posterAtSec, renderShort } from "./render";
+import { writeRunSection } from "./run-log";
 import { makeSmall } from "./small-video";
 import {
   overflowCaptions,
@@ -420,27 +421,17 @@ async function buildShorts(
 
 /** 단독 실행(=재생성)일 때만 홈 "지난 실행" 패널에 기록을 남긴다 */
 function writeRegenRunLog(repo: string, date: string, newScript: boolean): void {
-  fs.writeFileSync(
-    path.join(process.cwd(), "content", "run.json"),
-    JSON.stringify(
-      {
-        at: new Date().toISOString(),
-        lines: [
-          { text: `npx tsx scripts/shorts.ts ${repo}/${date}${newScript ? " --new-script" : ""}`, kind: "cmd" },
-          {
-            text: `shorts   · ${repo}/${date} 다시 만듦 (ko, en)${newScript ? " — 대본 새로 씀" : " — 대본 그대로"}`,
-            textEn: `shorts   · ${repo}/${date} remade (ko, en)${newScript ? " — new script" : " — same script"}`,
-          },
-          {
-            text: "publish  · content 커밋 → vercel 자동 배포",
-            textEn: "publish  · commit content → vercel auto-deploy",
-          },
-        ],
-      },
-      null,
-      2,
-    ) + "\n",
-  );
+  writeRunSection("devlog", [
+    { text: `npx tsx scripts/shorts.ts ${repo}/${date}${newScript ? " --new-script" : ""}`, kind: "cmd" },
+    {
+      text: `shorts   · ${repo}/${date} 다시 만듦 (ko, en)${newScript ? " — 대본 새로 씀" : " — 대본 그대로"}`,
+      textEn: `shorts   · ${repo}/${date} remade (ko, en)${newScript ? " — new script" : " — same script"}`,
+    },
+    {
+      text: "publish  · content 커밋 → vercel 자동 배포",
+      textEn: "publish  · commit content → vercel auto-deploy",
+    },
+  ]);
 }
 
 if (process.argv[1]?.endsWith("shorts.ts")) {

@@ -7,6 +7,7 @@ import { firstTermsOnly, plainTerms, termsOnly } from "./term-marker";
 import { aliasName, hiddenSlugs, isHiddenProject } from "./hidden-projects";
 import { allChannels, platformUrl } from "./channels";
 import { isHiddenChannel, isHiddenPost } from "./visibility";
+import type { RunLog } from "./run-log";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -171,17 +172,8 @@ export interface ShortsMeta {
   media?: { ko?: string; en?: string; koSm?: string; enSm?: string; poster?: string; posterEn?: string };
 }
 
-export interface RunLogLine {
-  text: string;
-  /** EN 모드 표기 — 없으면 text(ko) 폴백 */
-  textEn?: string;
-  kind?: "cmd" | "ok" | "fail" | "cur";
-}
-
-export interface RunLog {
-  at: string; // ISO
-  lines: RunLogLine[];
-}
+// 실행 기록 형식은 lib/run-log.ts — 갈래(데브로그·채널로그·실험로그)를 거기서 정한다
+export type { RunLog, RunLogLine } from "./run-log";
 
 /* ---------- projects ---------- */
 
@@ -611,6 +603,7 @@ export function getRunLog(opts: ContentOpts = {}): RunLog | null {
   if (!fs.existsSync(file)) return null;
   try {
     const log = JSON.parse(fs.readFileSync(file, "utf8")) as RunLog;
+    if (!Array.isArray(log.lines)) return null;
     if (showHidden || opts.all) return log;
     // 숨긴 채널(lib/channels.ts PUBLIC_CHANNELS 밖)을 말하는 줄은 통째로 뺀다 — 채널은 별칭 카드가 없다.
     // 채널 이름이 없는 채널 단계 줄("channel  · 실패")도 공개한 채널이 하나도 없으면 뺀다
@@ -618,7 +611,7 @@ export function getRunLog(opts: ContentOpts = {}): RunLog | null {
     const noPublicChannel = !allChannels().some((c) => !isHiddenChannel(c.slug));
     const aboutHiddenChannel = (t: string) =>
       hiddenCh.some((s) => t.includes(s)) || (noPublicChannel && /^channel\s/.test(t));
-    log.lines = log.lines.filter((l) => !aboutHiddenChannel(l.text));
+    log.lines = log.lines.filter((l) => !aboutHiddenChannel(l.text) && !(noPublicChannel && l.log === "channel"));
     // 숨긴 프로젝트를 말하는 줄은 남기되 이름을 "미공개 프로젝트 A"로 바꾼다. 글 주소
     // (Anchor/2026-10-17.md)도 날짜까지 통째로 바꾼다 — 주소에 레포 이름이 들어 있다.
     // 화면용 이름 목록(project-name.ts)에는 숨긴 프로젝트가 없으므로 projects.json에서 읽는다

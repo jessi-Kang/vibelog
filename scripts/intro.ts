@@ -40,6 +40,7 @@ import { parseSections, includeHiddenProjects } from "../lib/content";
 import { plainTerms } from "../lib/term-marker";
 import { pickIcon } from "./icons";
 import type { ProjectIcon } from "../lib/project-icon";
+import { writeRunSection } from "./run-log";
 
 // 파이프라인은 사이트에서 잠시 숨긴 프로젝트(lib/hidden-projects.ts)도 전부 본다
 includeHiddenProjects();
@@ -616,14 +617,7 @@ async function main(): Promise<void> {
   }
   if (arg === "icons") {
     const lines = await iconsOnly();
-    fs.writeFileSync(
-      path.join(process.cwd(), "content", "run.json"),
-      JSON.stringify(
-        { at: new Date().toISOString(), lines: [{ text: "npx tsx scripts/intro.ts icons", kind: "cmd" }, ...lines] },
-        null,
-        2,
-      ) + "\n",
-    );
+    writeRunSection("devlog", [{ text: "npx tsx scripts/intro.ts icons", kind: "cmd" }, ...lines]);
     return;
   }
   const projects: { slug: string; description?: string; status?: string; homepage?: string }[] = JSON.parse(
@@ -638,7 +632,7 @@ async function main(): Promise<void> {
       : arg.split(",").map((s) => s.trim());
   const octokit = githubClient();
   const owner = await getOwner(octokit);
-  const lines: { text: string; textEn?: string; kind?: string }[] = [{ text: `npx tsx scripts/intro.ts ${arg}`, kind: "cmd" }];
+  const lines: { text: string; textEn?: string; kind?: "cmd" | "ok" | "fail" }[] = [{ text: `npx tsx scripts/intro.ts ${arg}`, kind: "cmd" }];
   const tonight = new Date(Date.now() + 9 * 3600_000 - 6 * 3600_000).toISOString().slice(0, 10);
   let failed = 0;
   for (const repo of targets) {
@@ -709,10 +703,7 @@ async function main(): Promise<void> {
     }
   }
   lines.push({ text: "publish  · content 커밋 → vercel 자동 배포", textEn: "publish  · commit content → vercel auto-deploy" });
-  fs.writeFileSync(
-    path.join(process.cwd(), "content", "run.json"),
-    JSON.stringify({ at: new Date().toISOString(), lines }, null, 2) + "\n",
-  );
+  writeRunSection("devlog", lines);
   if (failed > 0) process.exitCode = 1;
 }
 
