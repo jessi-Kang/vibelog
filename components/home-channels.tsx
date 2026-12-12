@@ -10,11 +10,18 @@ import { CHANNEL_ICONS, PLATFORM_NAME } from "@/lib/channels";
 import { humanizeLastActive } from "@/lib/format";
 import { projectColor } from "@/lib/project-color";
 import { useLang } from "./lang";
-import { Card, SectionHeader } from "./ui";
+import { Card, EmptyState, SectionHeader } from "./ui";
 import { ProjectIcon } from "./project-icon";
 import { HiddenChip, usePrivate } from "./private-data";
 
-export function HomeChannels({ channels: publicChannels }: { channels: ChannelCard[] }) {
+export function HomeChannels({
+  channels: publicChannels,
+  emptyState = false,
+}: {
+  channels: ChannelCard[];
+  /** 채널 목록 페이지에서는 비어도 칸을 그린다 — 홈은 칸째 뺀다. 목록 페이지가 머리글·푸터만 남은 빈 화면으로 나갔다 (12/12) */
+  emptyState?: boolean;
+}) {
   const { lang } = useLang();
   const en = lang === "en";
   const priv = usePrivate();
@@ -25,7 +32,22 @@ export function HomeChannels({ channels: publicChannels }: { channels: ChannelCa
   const hiddenChannel = new Set(privCards.filter((c) => c.hiddenChannel).map((c) => c.slug));
   const chip = new Set(privCards.filter((c) => c.hiddenChannel || c.visibleLogs === 0).map((c) => c.slug));
   const channels = [...bySlug.values()].sort((a, b) => b.lastDate.localeCompare(a.lastDate));
-  if (channels.length === 0) return null;
+  if (channels.length === 0) {
+    if (!emptyState) return null;
+    return (
+      <section className="flex flex-col gap-3.5">
+        <SectionHeader title={en ? "Channels" : "채널"} />
+        <EmptyState
+          title={en ? "No public channel logs yet" : "공개한 채널로그가 아직 없습니다"}
+          body={
+            en
+              ? "Records from channels run without GitHub, like Instagram, gather here. A channel log is written on the night three posts have piled up."
+              : "인스타그램처럼 GitHub 없이 운영하는 채널의 기록이 여기 쌓입니다. 게시물이 3개 모인 밤에 채널로그가 나옵니다."
+          }
+        />
+      </section>
+    );
+  }
   return (
     <section className="flex flex-col gap-3.5">
       <SectionHeader title={en ? "Channels" : "채널"} />
