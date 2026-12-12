@@ -12,6 +12,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { projectColor } from "@/lib/project-color";
 import { useLang } from "./lang";
+import { ChevronDown } from "./ui";
 
 export type SourceGroup = "project" | "channel" | "lab";
 
@@ -151,9 +152,7 @@ export function SourceFilter({
             >
               {gName(g)}
               {num(total)}
-              <span aria-hidden className="ml-1 text-[10px] text-muted">
-                ▾
-              </span>
+              <ChevronDown size={16} className="-mr-1 ml-0.5 text-muted" />
             </button>
           );
         })}
