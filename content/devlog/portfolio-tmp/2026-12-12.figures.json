@@ -1,0 +1,1297 @@
+[
+ {
+  "section": "why",
+  "after": 0,
+  "alt": "경력 섹션 길이를 비교한 막대 그림으로, 프로젝트를 접기 전에는 약 4,300px, 접은 뒤에는 3,100px입니다.",
+  "altEn": "Bar chart comparing the Work Experience section height: about 4,300px before folding and 3,100px after.",
+  "caption": "회사마다 프로젝트를 접어 두니 데스크톱에서 경력 섹션이 약 4,300px에서 3,100px로 줄었습니다.",
+  "captionEn": "With projects folded under each company, the Work Experience section went from about 4,300px to 3,100px on desktop.",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 210",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "프로젝트를 접기 전과 뒤의 경력 섹션 길이 비교"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "32",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "경력 섹션 길이 (데스크톱)"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "81",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "접기 전"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "100",
+      "y": "62",
+      "width": "250",
+      "height": "28",
+      "rx": "3",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "340",
+      "y": "82",
+      "text-anchor": "end",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "4,300px"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "141",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "접은 뒤"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "100",
+      "y": "122",
+      "width": "180",
+      "height": "28",
+      "rx": "3",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "270",
+      "y": "142",
+      "text-anchor": "end",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "3,100px"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "20",
+      "y1": "170",
+      "x2": "370",
+      "y2": "170",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "194",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "회사 9곳 · 프로젝트 47개"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 210",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Work Experience section height before and after folding projects"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "32",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Work Experience height (desktop)"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "81",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Before"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "100",
+      "y": "62",
+      "width": "250",
+      "height": "28",
+      "rx": "3",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "340",
+      "y": "82",
+      "text-anchor": "end",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "4,300px"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "141",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Folded"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "100",
+      "y": "122",
+      "width": "180",
+      "height": "28",
+      "rx": "3",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "270",
+      "y": "142",
+      "text-anchor": "end",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "3,100px"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "20",
+      "y1": "170",
+      "x2": "370",
+      "y2": "170",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "194",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "9 companies · 47 projects"
+    }
+   ]
+  }
+ },
+ {
+  "section": "fail",
+  "after": 0,
+  "alt": "위에는 문제·해결·협업·결과가 좁은 가로 칸에 나란히 놓여 글이 짧게 꺾인 모습이고, 아래에는 왼쪽에 제목과 성과 숫자를 고정하고 오른쪽에 단계를 위아래로 쌓은 모습입니다.",
+  "altEn": "Top: problem, solution, collaboration and result in narrow side-by-side columns with text broken into short lines. Bottom: title and achievement number fixed on the left, steps stacked top to bottom on the right.",
+  "caption": "좁은 가로 칸에 늘어놓던 문제·해결·협업·결과를 오른쪽에 위아래로 쌓고, 제목과 성과 숫자는 왼쪽에 고정했습니다.",
+  "captionEn": "Problem, solution, collaboration and result moved from narrow side-by-side columns into a stack on the right, with the title and achievement number fixed on the left.",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 400",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "프로젝트 단계를 가로 칸에서 왼쪽 고정, 오른쪽 세로 쌓기로 바꾼 배치"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "28",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "처음: 가로로 나란히"
+    },
+    {
+     "tag": "g",
+     "attrs": {
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     },
+     "children": [
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "20",
+        "y": "42",
+        "width": "80",
+        "height": "120",
+        "rx": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "110",
+        "y": "42",
+        "width": "80",
+        "height": "120",
+        "rx": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "200",
+        "y": "42",
+        "width": "80",
+        "height": "120",
+        "rx": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "290",
+        "y": "42",
+        "width": "80",
+        "height": "120",
+        "rx": "3"
+       }
+      }
+     ]
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "66",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)",
+      "text-anchor": "middle"
+     },
+     "text": "문제"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "150",
+      "y": "66",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)",
+      "text-anchor": "middle"
+     },
+     "text": "해결"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "240",
+      "y": "66",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)",
+      "text-anchor": "middle"
+     },
+     "text": "협업"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "330",
+      "y": "66",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)",
+      "text-anchor": "middle"
+     },
+     "text": "결과"
+    },
+    {
+     "tag": "g",
+     "attrs": {
+      "fill": "var(--color-muted)"
+     },
+     "children": [
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "32",
+        "y": "82",
+        "width": "50",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "32",
+        "y": "94",
+        "width": "40",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "32",
+        "y": "106",
+        "width": "52",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "32",
+        "y": "118",
+        "width": "36",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "32",
+        "y": "130",
+        "width": "48",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "32",
+        "y": "142",
+        "width": "30",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "122",
+        "y": "82",
+        "width": "46",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "122",
+        "y": "94",
+        "width": "54",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "122",
+        "y": "106",
+        "width": "38",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "122",
+        "y": "118",
+        "width": "50",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "122",
+        "y": "130",
+        "width": "34",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "212",
+        "y": "82",
+        "width": "52",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "212",
+        "y": "94",
+        "width": "40",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "212",
+        "y": "106",
+        "width": "48",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "212",
+        "y": "118",
+        "width": "36",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "212",
+        "y": "130",
+        "width": "50",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "212",
+        "y": "142",
+        "width": "28",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "302",
+        "y": "82",
+        "width": "44",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "302",
+        "y": "94",
+        "width": "54",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "302",
+        "y": "106",
+        "width": "36",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "302",
+        "y": "118",
+        "width": "48",
+        "height": "3"
+       }
+      }
+     ]
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "60",
+      "y1": "176",
+      "x2": "330",
+      "y2": "176",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "g",
+     "attrs": {
+      "fill": "var(--color-line-strong)"
+     },
+     "children": [
+      {
+       "tag": "circle",
+       "attrs": {
+        "cx": "60",
+        "cy": "176",
+        "r": "4"
+       }
+      },
+      {
+       "tag": "circle",
+       "attrs": {
+        "cx": "150",
+        "cy": "176",
+        "r": "4"
+       }
+      },
+      {
+       "tag": "circle",
+       "attrs": {
+        "cx": "240",
+        "cy": "176",
+        "r": "4"
+       }
+      },
+      {
+       "tag": "circle",
+       "attrs": {
+        "cx": "330",
+        "cy": "176",
+        "r": "4"
+       }
+      }
+     ]
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "216",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "바꾼 뒤: 왼쪽 고정, 오른쪽 쌓기"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "230",
+      "width": "120",
+      "height": "146",
+      "rx": "3",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "32",
+      "y": "258",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "제목"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "32",
+      "y": "286",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "성과 숫자"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "32",
+      "y": "362",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "고정"
+    },
+    {
+     "tag": "g",
+     "attrs": {
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     },
+     "children": [
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "160",
+        "y": "230",
+        "width": "210",
+        "height": "32",
+        "rx": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "160",
+        "y": "268",
+        "width": "210",
+        "height": "32",
+        "rx": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "160",
+        "y": "306",
+        "width": "210",
+        "height": "32",
+        "rx": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "160",
+        "y": "344",
+        "width": "210",
+        "height": "32",
+        "rx": "3"
+       }
+      }
+     ]
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "176",
+      "y": "251",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "문제"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "176",
+      "y": "289",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "해결"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "176",
+      "y": "327",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "협업"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "176",
+      "y": "365",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "결과"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 400",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Project steps moved from side-by-side columns to a fixed left column and a stacked right column"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "28",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "At first: side by side"
+    },
+    {
+     "tag": "g",
+     "attrs": {
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     },
+     "children": [
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "20",
+        "y": "42",
+        "width": "80",
+        "height": "120",
+        "rx": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "110",
+        "y": "42",
+        "width": "80",
+        "height": "120",
+        "rx": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "200",
+        "y": "42",
+        "width": "80",
+        "height": "120",
+        "rx": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "290",
+        "y": "42",
+        "width": "80",
+        "height": "120",
+        "rx": "3"
+       }
+      }
+     ]
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "66",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)",
+      "text-anchor": "middle"
+     },
+     "text": "Problem"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "150",
+      "y": "66",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)",
+      "text-anchor": "middle"
+     },
+     "text": "Solution"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "240",
+      "y": "66",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)",
+      "text-anchor": "middle"
+     },
+     "text": "Collab"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "330",
+      "y": "66",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)",
+      "text-anchor": "middle"
+     },
+     "text": "Result"
+    },
+    {
+     "tag": "g",
+     "attrs": {
+      "fill": "var(--color-muted)"
+     },
+     "children": [
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "32",
+        "y": "82",
+        "width": "50",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "32",
+        "y": "94",
+        "width": "40",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "32",
+        "y": "106",
+        "width": "52",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "32",
+        "y": "118",
+        "width": "36",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "32",
+        "y": "130",
+        "width": "48",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "32",
+        "y": "142",
+        "width": "30",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "122",
+        "y": "82",
+        "width": "46",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "122",
+        "y": "94",
+        "width": "54",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "122",
+        "y": "106",
+        "width": "38",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "122",
+        "y": "118",
+        "width": "50",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "122",
+        "y": "130",
+        "width": "34",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "212",
+        "y": "82",
+        "width": "52",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "212",
+        "y": "94",
+        "width": "40",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "212",
+        "y": "106",
+        "width": "48",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "212",
+        "y": "118",
+        "width": "36",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "212",
+        "y": "130",
+        "width": "50",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "212",
+        "y": "142",
+        "width": "28",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "302",
+        "y": "82",
+        "width": "44",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "302",
+        "y": "94",
+        "width": "54",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "302",
+        "y": "106",
+        "width": "36",
+        "height": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "302",
+        "y": "118",
+        "width": "48",
+        "height": "3"
+       }
+      }
+     ]
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "60",
+      "y1": "176",
+      "x2": "330",
+      "y2": "176",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "g",
+     "attrs": {
+      "fill": "var(--color-line-strong)"
+     },
+     "children": [
+      {
+       "tag": "circle",
+       "attrs": {
+        "cx": "60",
+        "cy": "176",
+        "r": "4"
+       }
+      },
+      {
+       "tag": "circle",
+       "attrs": {
+        "cx": "150",
+        "cy": "176",
+        "r": "4"
+       }
+      },
+      {
+       "tag": "circle",
+       "attrs": {
+        "cx": "240",
+        "cy": "176",
+        "r": "4"
+       }
+      },
+      {
+       "tag": "circle",
+       "attrs": {
+        "cx": "330",
+        "cy": "176",
+        "r": "4"
+       }
+      }
+     ]
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "216",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "After: fixed left, stacked right"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "230",
+      "width": "120",
+      "height": "146",
+      "rx": "3",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "30",
+      "y": "258",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Title"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "30",
+      "y": "286",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Achievement"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "30",
+      "y": "306",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "number"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "30",
+      "y": "362",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "Fixed"
+    },
+    {
+     "tag": "g",
+     "attrs": {
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     },
+     "children": [
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "160",
+        "y": "230",
+        "width": "210",
+        "height": "32",
+        "rx": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "160",
+        "y": "268",
+        "width": "210",
+        "height": "32",
+        "rx": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "160",
+        "y": "306",
+        "width": "210",
+        "height": "32",
+        "rx": "3"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "160",
+        "y": "344",
+        "width": "210",
+        "height": "32",
+        "rx": "3"
+       }
+      }
+     ]
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "176",
+      "y": "251",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Problem"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "176",
+      "y": "289",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Solution"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "176",
+      "y": "327",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Collaboration"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "176",
+      "y": "365",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Result"
+    }
+   ]
+  }
+ }
+]
