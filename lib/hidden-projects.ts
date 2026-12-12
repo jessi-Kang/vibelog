@@ -1,4 +1,5 @@
 import projects from "../content/projects.json";
+import { overrideOf } from "./visibility";
 
 /**
  * 공개하기 전까지 사이트에서 숨기는 프로젝트 — 레포에 topic `vibelog-hidden`을 달면 1시간 안에
@@ -27,12 +28,19 @@ const BY_TOPIC = new Set(
   (projects as { slug: string; hidden?: boolean }[]).filter((p) => p.hidden).map((p) => p.slug),
 );
 
+/**
+ * 관리자가 사이트에서 숨김·공개를 정했으면 그것이 topic보다 앞선다 (lib/visibility.ts, 12/12).
+ * 인식 배치도 같은 순서로 projects.json의 hidden을 적는다 (scripts/collect.ts)
+ */
 export function isHiddenProject(slug: string): boolean {
+  const o = overrideOf("project", slug);
+  if (o) return o === "hidden";
   return BY_HAND_HIDDEN.has(slug) || BY_TOPIC.has(slug);
 }
 
 export function hiddenSlugs(): string[] {
-  return [...new Set([...BY_HAND_HIDDEN, ...BY_TOPIC])];
+  const all = (projects as { slug: string }[]).map((p) => p.slug);
+  return [...new Set([...BY_HAND_HIDDEN, ...BY_TOPIC, ...all])].filter(isHiddenProject);
 }
 
 /**
