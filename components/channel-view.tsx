@@ -1,7 +1,7 @@
 /**
  * 채널 페이지 본문 (/channels/<slug>) — 프로젝트 페이지와 같은 틀: 왼쪽에 채널 카드(이름·설명·사실),
  * 오른쪽에 채널로그·게시물 탭(프로젝트 페이지의 데브로그·쇼츠 탭과 같은 짜임). 채널에는 커밋·상태·스택이 없어서 사실 목록은
- * 게시물 수와 날짜로 채운다. 게시물을 누르면 그 자리에서 릴스는 재생, 사진은 크게 보기 (components/channel-posts-grid.tsx).
+ * 게시물 수와 날짜로 채운다. 성과 값이 쌓인 채널은 세 번째 탭 "성과"가 생긴다 (components/channel-insights.tsx). 게시물을 누르면 그 자리에서 릴스는 재생, 사진은 크게 보기 (components/channel-posts-grid.tsx).
  */
 import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
@@ -16,6 +16,9 @@ import { HiddenChip } from "@/components/private-data";
 import { VisibilityToggle } from "@/components/visibility-toggle";
 import { PrivateRepoLogs } from "@/components/private-repo-logs";
 import { ChannelPostsGrid } from "@/components/channel-posts-grid";
+import { ChannelInsights } from "@/components/channel-insights";
+import { buildInsightsView } from "@/lib/channel-insights";
+import { readChannelInsights } from "@/lib/channel-insights-file";
 import { CHANNEL_ICONS, PLATFORM_NAME, platformUrl, type ChannelInfo } from "@/lib/channels";
 import type { ChannelPostRef, DevlogEntry } from "@/lib/content";
 
@@ -34,6 +37,9 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
   const last = posts[0]?.postedAt;
   const profile = platformUrl(channel.url);
   const handle = profile?.match(/instagram\.com\/([^/?#]+)/)?.[1];
+  // 성과 값이 있는 채널만 "성과" 탭을 둔다 (밤 실행 scripts/channel-insights.ts가 쌓는다)
+  const store = readChannelInsights(channel.slug);
+  const insights = store ? buildInsightsView(store, posts) : undefined;
   const platform = PLATFORM_NAME[channel.platform] ?? { ko: channel.platform, en: channel.platform };
 
   const facts: [string, React.ReactNode, React.ReactNode][] = [
@@ -143,6 +149,7 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
           tabs={[
             { key: "logs", ko: "채널로그", en: "Channel log", count: logs.length, body: timeline },
             { key: "posts", ko: "게시물", en: "Posts", count: posts.length, body: grid },
+            ...(insights ? [{ key: "insights", ko: "성과", en: "Insights", body: <ChannelInsights data={insights} /> }] : []),
           ]}
         />
       </div>
