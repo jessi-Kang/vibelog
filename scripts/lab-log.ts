@@ -53,6 +53,8 @@ export interface LabNote {
   marks?: { x: number; y: number; w: number; h: number }[];
   /** 캡처 설명 — 메모를 받을 때 적어 두면 글 모델이 그 말을 바탕으로 캡션을 쓴다 */
   imageNote?: string;
+  /** 메모에 캡처가 없어 웹에서 찾아 넣은 그림의 출처 — 캡션 끝에 링크로 붙는다 (lib/post-video.ts PostCredit) */
+  imageCredit?: { name: string; url?: string };
 }
 
 export interface LabState {
@@ -134,6 +136,8 @@ const SYSTEM = `당신은 "vibelog"의 랩로그 작성자입니다. vibelog는 
 - 캡션은 한 줄(한국어 30자 안팎, 마침표 없이). 캡처를 보지 않은 사람이 무엇을 보는지 알 수 있게.
   "캡처 설명"이 있으면 그것을 바탕으로 쓰고, 없으면 메모 문장에서 그 캡처가 보여 주는 것만 씁니다.
 - held에 넣은 메모의 캡처는 넣지 않습니다. 한 메모의 캡처는 한 번만.
+- "웹에서 찾아 넣은 그림"은 내가 찍은 화면이 아닙니다. 본문에서 "제 화면"처럼 쓰지 않고, 캡션은 그림이
+  무엇인지만 씁니다(출처는 화면이 따로 붙입니다).
 
 ## 섹션
 "## 뭘 했나" — 어떤 도구로 무엇을 하다가 무엇을 봤는지. 첫 문장은 도구와 하던 일.
@@ -240,7 +244,7 @@ export function buildLabPrompt(topic: Topic, notes: LabNote[], date: string, rec
     if (n.task) lines.push(`하던 일: ${n.task}`);
     lines.push("메모:", quote(n.text));
     if (n.image) {
-      lines.push(`캡처: 있음${n.marks?.length ? ` (표시한 자리 ${n.marks.length}곳)` : ""}`);
+      lines.push(`${n.imageCredit ? `그림: 메모가 말한 것을 웹에서 찾아 넣은 그림 (${n.imageCredit.name})` : "캡처: 있음"}${n.marks?.length ? ` (표시한 자리 ${n.marks.length}곳)` : ""}`);
       if (n.imageNote) lines.push("캡처 설명:", quote(n.imageNote));
     }
     parts.push(lines.join("\n"));
@@ -312,6 +316,7 @@ export function labPostText(slug: string, date: string, d: GeneratedLab, notes: 
     text: n.text,
     ...(n.textEn ? { textEn: n.textEn } : {}),
     ...(n.image ? { image: n.image } : {}),
+    ...(n.image && n.imageCredit ? { imageCredit: n.imageCredit } : {}),
   }));
   const images = d.images
     .map((x) => ({ x, n: notes[x.note - 1] }))
@@ -325,6 +330,7 @@ export function labPostText(slug: string, date: string, d: GeneratedLab, notes: 
       width: n.width,
       height: n.height,
       ...(n.marks?.length ? { marks: n.marks } : {}),
+      ...(n.imageCredit ? { credit: n.imageCredit } : {}),
     }));
   const fm = [
     "---",
