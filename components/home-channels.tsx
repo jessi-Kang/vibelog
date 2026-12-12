@@ -81,6 +81,8 @@ export function HomeChannels({
   );
   const hiddenNote = (c: ChannelCard) =>
     hiddenLogs.has(c.slug) ? (en ? ` (${hiddenLogs.get(c.slug)} hidden)` : ` (숨긴 글 ${hiddenLogs.get(c.slug)})`) : "";
+  // 게시물이 하나도 없는 채널은 날짜 대신 "게시물 없음" — 빈 날짜를 날짜 셈에 넣으면 "NaN주 전"이 나온다
+  const lastActive = (c: ChannelCard) => (c.lastPost ? humanizeLastActive(c.lastPost, lang) : en ? "no posts yet" : "게시물 없음");
   const weekLine = (c: ChannelCard) =>
     en ? `${c.weekPosts} post${c.weekPosts === 1 ? "" : "s"} this week` : `이번 주 게시물 ${c.weekPosts}`;
 
@@ -112,7 +114,7 @@ export function HomeChannels({
               <div className="mt-auto flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-0.5 font-sans text-xs tabular-nums text-muted">
                 <span className="whitespace-nowrap">{platform(c)}</span>
                 <span className="whitespace-nowrap">
-                  {weekLine(c)} · {humanizeLastActive(c.lastPost, lang)}
+                  {c.lastPost ? `${weekLine(c)} · ${lastActive(c)}` : lastActive(c)}
                   {hiddenNote(c)}
                 </span>
               </div>
@@ -139,7 +141,7 @@ export function HomeChannels({
                 <span className="truncate">{name(c)}</span>
                 {hiddenChannel.has(c.slug) && <HiddenChip by="channel" />}
               </span>
-              <span className="flex-none text-right">{humanizeLastActive(c.lastPost, lang)}</span>
+              <span className="flex-none text-right">{lastActive(c)}</span>
             </Link>
           ))}
         </Card>

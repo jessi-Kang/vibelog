@@ -43,6 +43,7 @@ export default function LogPage() {
   }));
   // 채널도 칩으로 고를 수 있게 — 홈 채널 칸과 글 머리의 채널 이름이 ?project=<채널>로 온다
   for (const c of getChannelCards()) {
+    if (c.logs === 0) continue;
     projects.push({
       slug: c.slug,
       name: c.name,
