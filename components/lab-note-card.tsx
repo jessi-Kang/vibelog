@@ -6,6 +6,7 @@ import { lnoteId } from "@/lib/item-id";
 import { useLiveHidden } from "./live-hidden";
 import { HiddenChip, usePrivate } from "./private-data";
 import { VisibilityToggle } from "./visibility-toggle";
+import { Arrow } from "./ui";
 
 /** 랩로그의 원료 메모 (lib/content.ts LabNoteRef와 같은 모양) */
 export interface LabNote {
@@ -87,7 +88,7 @@ export function LabNoteCard({
       )}
       {href && (
         <Link href={href} className="hit relative mt-auto self-start font-sans text-xs text-accent transition-opacity duration-150 hover:opacity-85">
-          {en ? "Read the log →" : "이 메모로 쓴 글 →"}
+          {en ? "Read the log" : "이 메모로 쓴 글"} <Arrow />
         </Link>
       )}
     </div>

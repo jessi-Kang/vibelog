@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
 import { LangSwitch, useLang } from "./lang";
 import { NotifyBell } from "./notify-bell";
 import { backTarget, cameFrom, currentPostKind, currentPostRepo, onPostRepo, rememberPage, type BackTarget } from "@/lib/nav-memory";
-import { Wordmark } from "./ui";
+import { Arrow, Wordmark } from "./ui";
 
 const TABS = [
   { href: "/", ko: "홈", en: "Home" },
@@ -169,7 +169,7 @@ function BackRow() {
       }}
       className="hit -ml-1.5 flex min-h-8 min-w-0 items-center gap-1.5 rounded-md px-1.5 font-mono text-xs text-muted transition-colors duration-150 hover:bg-panel2 hover:text-ink"
     >
-      <span aria-hidden className="text-sm font-bold">←</span>
+      <Arrow dir="left" className="text-base" />
       <span className="truncate">{label}</span>
     </Link>
   );

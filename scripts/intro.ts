@@ -702,7 +702,7 @@ async function main(): Promise<void> {
       lines.push({ text: `intro    · ${repo} 실패`, textEn: `intro    · ${repo} failed`, kind: "fail" });
     }
   }
-  lines.push({ text: "publish  · content 커밋 → vercel 자동 배포", textEn: "publish  · commit content → vercel auto-deploy" });
+  lines.push({ text: "publish  · content 커밋 뒤 vercel 자동 배포", textEn: "publish  · commit content, then vercel auto-deploy" });
   writeRunSection("devlog", lines);
   if (failed > 0) process.exitCode = 1;
 }

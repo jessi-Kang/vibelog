@@ -13,7 +13,7 @@ import { T, useLang } from "./lang";
 import { projectBlurb, projectIconOf, projectName } from "@/lib/project-name";
 import { channelOf } from "@/lib/channels";
 import { ProjectIcon } from "./project-icon";
-import { Card, MonoMeta, StatusBadge } from "./ui";
+import { Arrow, Card, MonoMeta, StatusBadge } from "./ui";
 import { HiddenChip, usePrivate } from "./private-data";
 
 /** 자물쇠 (Tabler lock) — 미공개 프로젝트 카드 */
@@ -190,7 +190,7 @@ export function ProjectCard({
             rel="noopener noreferrer"
             className="hit relative z-[1] whitespace-nowrap text-accent transition-opacity duration-150 hover:opacity-85"
           >
-            {lang === "ko" ? "열기 ↗" : "open ↗"}
+            {lang === "ko" ? "열기" : "open"} <Arrow dir="out" />
           </a>
         )}
       </div>
@@ -368,7 +368,7 @@ export function RunLog({
             l.kind === "fail" ? (
               <span className="text-danger">✗</span>
             ) : l.kind === "cur" ? (
-              <span className="text-accent">→</span>
+              <Arrow className="text-accent" />
             ) : (
               <span className="text-accent/80">✓</span>
             );

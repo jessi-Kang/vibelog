@@ -106,7 +106,7 @@ export function mergeUnclear(a: Unclear[], b: Unclear[]): Unclear[] {
   return out.slice(0, 8);
 }
 
-/** "막힌 문장 3개 → 다시 씀 → 남은 것 0개" — 실행 기록·미리보기가 같이 쓴다 */
+/** "막힌 문장 3개, 다시 쓴 뒤 남은 것 0개" — 실행 기록·미리보기가 같이 쓴다 */
 export function fmtReadability(r: Readability): { ko: string; en: string } {
   if (r.error && !r.rewritten) {
     return { ko: `검사를 못 해 첫 원고 그대로 씀`, en: `check failed — kept the first draft` };
@@ -115,7 +115,7 @@ export function fmtReadability(r: Readability): { ko: string; en: string } {
     return { ko: `막힌 문장 없음`, en: `nothing unclear` };
   }
   return {
-    ko: `막힌 문장 ${r.before}개 → 다시 씀 → ${r.after == null ? "다시 검사 못 함" : `남은 것 ${r.after}개`}`,
-    en: `${r.before} unclear → rewritten → ${r.after == null ? "recheck failed" : `${r.after} left`}`,
+    ko: `막힌 문장 ${r.before}개, 다시 쓴 뒤 ${r.after == null ? "다시 검사 못 함" : `남은 것 ${r.after}개`}`,
+    en: `${r.before} unclear, after rewrite ${r.after == null ? "recheck failed" : `${r.after} left`}`,
   };
 }

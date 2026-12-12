@@ -361,7 +361,7 @@ function SkipWatchScatter({ reels, en }: { reels: InsightPostView[]; en: boolean
               <Txt key={v} num x={x(v)} y={H - 18} textAnchor="middle" className="fill-muted">{`${v}%`}</Txt>
             ))}
             <Txt x={(L + W - R) / 2} y={H - 2} textAnchor="middle">
-              {en ? "skipped within 3 seconds →" : "3초 안에 넘긴 비율 →"}
+              {en ? "skipped within 3 seconds" : "3초 안에 넘긴 비율"}
             </Txt>
             {[0, y1 / 2, y1].map((v) => (
               <g key={v}>
