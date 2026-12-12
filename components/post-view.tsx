@@ -76,7 +76,7 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
           ...(d.channel ? { channel: d.channel } : {}),
           project: {
             name: project?.name ?? projectName(d.repo),
-            nameEn: project?.nameEn,
+            nameEn: project?.nameEn ?? (project ? undefined : projectName(d.repo, true)),
             about: project?.about,
             aboutEn: project?.aboutEn,
             introHref: intro ? href(intro) : undefined,
