@@ -7,8 +7,11 @@
  *   다시 누르기·바깥 누르기·Esc로 닫는다. 열린 말풍선은 페이지에 하나.
  * - 밑줄은 글자에 붙인다. border-bottom은 줄 높이(1.75) 아래에 그어져 글자에서 멀리
  *   떨어졌다.
+ * - 말풍선의 글 시작이 용어의 첫 글자와 같은 세로줄에 오게 둔다(광학 정렬). 용어 가운데에
+ *   맞춰 펼치던 때는 말풍선이 본문 칼럼 왼쪽 밖으로 비어져 나와 어디에 붙은 것인지 흐렸고,
+ *   폭 280px에 긴 설명이 일곱 줄로 촘촘히 꺾였다 (12/12). 폭은 360px까지 쓴다.
  * - 말풍선은 화면 밖으로 나가지 않는다. 낱말이 화면 가장자리에 있으면 말풍선을 안쪽으로
- *   밀고 꼬리만 낱말을 가리킨다. 위에 자리가 없으면(고정 머리글 바로 아래) 아래로 띄운다.
+ *   밀고 꼬리만 낱말 가운데를 가리킨다. 위에 자리가 없으면(고정 머리글 바로 아래) 아래로 띄운다.
  *   좌표는 낱말의 첫 줄 상자로 잡는다 — 낱말이 두 줄로 갈리면 전체 상자의 가운데가
  *   낱말 밖이 된다.
  * - 본문 칼럼의 overflow에 잘리지 않게 body에 띄우고(fixed), 스크롤하면 따라간다.
@@ -19,7 +22,11 @@ import { createPortal } from "react-dom";
 const OPEN_EVENT = "vl-term-open";
 /** 화면 가장자리에서 띄울 거리 — 페이지 여백과 같다 */
 const EDGE = 16;
-const GAP = 7;
+const GAP = 9;
+/** 말풍선 안쪽 여백 + 테두리 — 글 시작을 용어 첫 글자에 맞출 때 이만큼 왼쪽으로 뺀다 */
+const INSET = 13;
+/** 꼬리가 둥근 모서리에 걸리지 않게 둘 거리 */
+const ARROW_MIN = 12;
 
 interface Pos {
   left: number;
@@ -48,14 +55,13 @@ export function TermTip({ note, children }: { note: string; children?: ReactNode
     const w = t.offsetWidth;
     const h = t.offsetHeight;
     const center = r.left + r.width / 2;
-    const left = Math.max(EDGE, Math.min(center - w / 2, vw - EDGE - w));
+    const left = Math.max(EDGE, Math.min(r.left - INSET, vw - EDGE - w));
     const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
     const below = r.top - GAP - h < Math.max(headerBottom, 0) + 4;
     setPos({
       left,
       top: below ? r.bottom + GAP : r.top - GAP - h,
-      // 꼬리는 말풍선 모서리의 둥근 부분에 걸리지 않게 안쪽 12px까지만
-      arrow: Math.max(12, Math.min(center - left, w - 12)),
+      arrow: Math.max(ARROW_MIN, Math.min(center - left, w - ARROW_MIN)),
       below,
     });
   }, []);
@@ -133,15 +139,19 @@ export function TermTip({ note, children }: { note: string; children?: ReactNode
               top: pos?.top ?? 0,
               visibility: pos ? "visible" : "hidden",
             }}
-            className="fixed z-40 block w-max max-w-[min(280px,calc(100vw-32px))] rounded-md border border-line-strong bg-panel2 px-3 py-2 text-sm leading-normal text-ink-soft shadow-[0_8px_20px_rgba(5,8,12,.5)] [overflow-wrap:anywhere] [word-break:keep-all]"
+            className="fixed z-40 block w-max max-w-[min(360px,calc(100vw-32px))] rounded-md border border-line-strong bg-panel2 px-3 py-2.5 text-sm leading-normal text-ink-soft shadow-[0_8px_20px_rgba(5,8,12,.5)] [overflow-wrap:anywhere] [word-break:keep-all]"
           >
             <b className="mb-0.5 block text-xs font-bold text-accent">{children}</b>
             {note}
+            {/* 꼬리: 말풍선과 같은 바탕의 네모를 45도 돌려 테두리 두 변만 보이게 한다 — 테두리색
+                삼각형만 두던 때는 꼬리가 바탕과 다른 색 조각으로 떠 보였다 */}
             <span
               aria-hidden
               style={{ left: pos?.arrow ?? 0 }}
-              className={`absolute block size-0 -translate-x-1/2 border-[6px] border-transparent ${
-                pos?.below ? "bottom-full border-b-line-strong" : "top-full border-t-line-strong"
+              className={`absolute block size-2.5 -translate-x-1/2 rotate-45 bg-panel2 ${
+                pos?.below
+                  ? "-top-[6px] border-l border-t border-line-strong"
+                  : "-bottom-[6px] border-b border-r border-line-strong"
               }`}
             />
           </span>,
