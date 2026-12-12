@@ -7,18 +7,14 @@
  */
 import { useState } from "react";
 import type { PostVideo } from "@/lib/post-video";
-
-/**
- * 자리는 가리킬 것의 실제 테두리로 적고, 그리는 테두리는 그보다 바깥에 둔다 — 자리에 딱 맞춰 그리면
- * 선이 가리킬 것의 가장자리와 바로 위 글자를 덮었다 (12/12). 바깥 여백을 그림 크기에 대한 비율로
- * 두어 폰에서 그림이 작아져도 선과 내용 사이가 같은 비율로 남는다. 위아래·양옆 여백은 눈으로 같게
- * 보이도록 그림 비율(대개 가로가 긴 캡처)에 맞춰 세로를 조금 더 준다.
- */
-const PAD_X = 0.008;
-const PAD_Y = 0.013;
+import { MediaLightbox } from "./lightbox";
+import { MarkBoxes } from "./mark-boxes";
+import { useLang } from "./lang";
 
 export function MarkedMedia({ video, label }: { video: PostVideo; label: string }) {
   const [t, setT] = useState(0);
+  const [open, setOpen] = useState(false);
+  const { lang } = useLang();
   const marks = video.marks ?? [];
   const shown = marks.filter((m) => video.kind === "image" || ((m.from ?? 0) <= t && t <= (m.to ?? Infinity)));
   const cls = "block h-auto max-h-[70vh] w-auto max-w-full rounded-md bg-bg";
@@ -26,9 +22,17 @@ export function MarkedMedia({ video, label }: { video: PostVideo; label: string 
   return (
     <div className="relative max-w-full">
       {video.kind === "image" ? (
-        // 이 사이트 안 파일만 (lib/post-video.ts) — 크기를 알고 있어 자리가 먼저 잡힌다
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={video.src} width={video.width} height={video.height} alt={label} loading="lazy" className={cls} style={style} />
+        // 이 사이트 안 파일만 (lib/post-video.ts) — 크기를 알고 있어 자리가 먼저 잡힌다.
+        // 누르면 크게 본다 — 캡처는 글 칸 폭으로 줄어 작은 글자를 읽기 어려웠다 (12/12)
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label={lang === "en" ? `View larger: ${label}` : `크게 보기: ${label}`}
+          className="block max-w-full cursor-zoom-in rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={video.src} width={video.width} height={video.height} alt="" loading="lazy" className={cls} style={style} />
+        </button>
       ) : (
         <video
           src={video.src}
@@ -44,19 +48,13 @@ export function MarkedMedia({ video, label }: { video: PostVideo; label: string 
           style={style}
         />
       )}
-      {shown.map((m, i) => (
-        <span
-          key={i}
-          aria-hidden
-          className="pointer-events-none absolute rounded-md border-2 border-accent md:border-[3px]"
-          style={{
-            left: `${(m.x - PAD_X) * 100}%`,
-            top: `${(m.y - PAD_Y) * 100}%`,
-            width: `${(m.w + 2 * PAD_X) * 100}%`,
-            height: `${(m.h + 2 * PAD_Y) * 100}%`,
-          }}
+      <MarkBoxes marks={shown} />
+      {open && video.kind === "image" && (
+        <MediaLightbox
+          media={{ kind: "image", src: video.src, label, fit: "screen", marks, width: video.width, height: video.height }}
+          onClose={() => setOpen(false)}
         />
-      ))}
+      )}
     </div>
   );
 }

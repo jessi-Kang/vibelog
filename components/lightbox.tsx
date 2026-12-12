@@ -9,9 +9,21 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLang } from "./lang";
+import { MarkBoxes } from "./mark-boxes";
+import type { PostMark } from "@/lib/post-video";
 
 export type LightboxMedia =
-  | { kind: "image"; src: string; label: string }
+  | {
+      kind: "image";
+      src: string;
+      label: string;
+      /** screen: 화면 안에 통째로 맞춘다(가로 캡처). 없으면 폰 캡처처럼 390 폭에 세로로 스크롤 */
+      fit?: "screen";
+      /** 글이 가리키는 자리 — 크게 봐도 같은 곳에 테두리 (components/mark-boxes.tsx) */
+      marks?: PostMark[];
+      width?: number;
+      height?: number;
+    }
   | {
       kind: "video";
       /** koSm·enSm: 540×960 작은 사본 — 작게 띄울 때 고른다 */
@@ -144,6 +156,23 @@ export function MediaLightbox({
           onClick={(e) => e.stopPropagation()}
           className="h-full w-full bg-bg-deep object-contain md:aspect-[9/16] md:h-[85dvh] md:w-auto md:rounded-lg md:border md:border-line"
         />
+      ) : media.fit === "screen" ? (
+        // 글에 끼운 가로 캡처 — 화면 안에 통째로 맞춰 띄운다. 테두리가 그림과 같이 줄도록
+        // 그림 크기에 딱 맞는 상자 안에 그린다
+        <div className="grid h-full w-full place-items-center bg-bg-deep p-4 md:bg-transparent md:p-8">
+          <div onClick={(e) => e.stopPropagation()} className="relative max-h-full max-w-full">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={media.src}
+              alt={media.label}
+              width={media.width}
+              height={media.height}
+              className="block h-auto max-h-[calc(100dvh-2rem)] w-auto max-w-[calc(100vw-2rem)] rounded-md bg-bg md:max-h-[85dvh] md:max-w-[calc(100vw-14rem)] md:rounded-lg"
+              style={media.width && media.height ? { aspectRatio: `${media.width} / ${media.height}` } : undefined}
+            />
+            {media.marks && <MarkBoxes marks={media.marks} />}
+          </div>
+        </div>
       ) : (
         // 폰 풀페이지 캡처는 세로로 매우 길다 — 팝업 안에서 세로 스크롤로 전체를 본다
         <div

@@ -610,7 +610,7 @@ export function PostClient({
         {labNotes.map((n, i) => (
           <li key={`${n.at}-${i}`}>
             {/* 본문 사이에 이미 넣은 캡처는 메모 칸에서 다시 그리지 않는다 — 같은 그림이 두 번 나왔다 */}
-            <LabNoteCard note={inBody.has(n.image ?? "") ? { ...n, image: undefined } : n} index={i + 1} en={en} onOpen={(src, label) => setMedia({ kind: "image", src, label })} />
+            <LabNoteCard note={inBody.has(n.image ?? "") ? { ...n, image: undefined } : n} index={i + 1} en={en} onOpen={(src, label) => setMedia({ kind: "image", src, label, fit: "screen" })} />
           </li>
         ))}
       </ol>

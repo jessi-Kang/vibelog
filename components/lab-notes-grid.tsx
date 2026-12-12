@@ -13,7 +13,7 @@ export function LabNotesGrid({ notes }: { notes: (LabNote & { logHref: string })
       <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2">
         {notes.map((n, i) => (
           <li key={`${n.at}-${i}`}>
-            <LabNoteCard note={n} en={lang === "en"} href={n.logHref} onOpen={(src, label) => setMedia({ kind: "image", src, label })} />
+            <LabNoteCard note={n} en={lang === "en"} href={n.logHref} onOpen={(src, label) => setMedia({ kind: "image", src, label, fit: "screen" })} />
           </li>
         ))}
       </ul>
