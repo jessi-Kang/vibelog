@@ -34,8 +34,8 @@
     "slug": "portfolio-tmp",
     "color": "#FF9EC7",
     "name": "portfolio-tmp",
-    "about": "허락한 사람에게만 열리는 개인 포트폴리오 사이트를 만드는 템플릿입니다.",
-    "aboutEn": "A template for building a personal portfolio site that opens only to the people you invite.",
+    "about": "링크를 받은 사람만 볼 수 있는 개인 포트폴리오 사이트를 만드는 템플릿입니다.",
+    "aboutEn": "A template for a personal portfolio site that only people with your link can see.",
     "icon": {
       "name": "tabler:briefcase",
       "paths": [
