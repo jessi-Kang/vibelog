@@ -64,7 +64,7 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
             </h1>
             <div className="flex flex-none items-center gap-3">
               {!hidden && <ShareButton path={`/channels/${channel.slug}`} />}
-              <VisibilityToggle kind="channel" id={channel.slug} hidden={hidden} />
+              <VisibilityToggle kind="channel" id={channel.slug} hidden={hidden} name={{ ko: channel.name, en: channel.nameEn }} />
               <ProjectIcon icon={CHANNEL_ICONS[channel.platform]} style={{ color }} />
             </div>
           </div>

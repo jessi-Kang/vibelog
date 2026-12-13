@@ -70,7 +70,7 @@ export function ProjectView({
           </h1>
           <div className="flex flex-none items-center gap-3">
             {!hidden && <ShareButton path={`/projects/${project.slug}`} />}
-            <VisibilityToggle kind="project" id={project.slug} hidden={hidden} />
+            <VisibilityToggle kind="project" id={project.slug} hidden={hidden} name={{ ko: project.name, en: project.nameEn }} />
             <ProjectIcon
               icon={project.icon}
               style={{ color: project.color ?? projectColor(project.slug) }}

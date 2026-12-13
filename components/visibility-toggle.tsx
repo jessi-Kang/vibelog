@@ -11,8 +11,11 @@
  * 쇼츠·채널 게시물·실험실 메모 하나는 숨기면 바로 반영된다 — 서버가 Blob의 바로 반영 목록에 먼저 적고
  * (lib/live-visibility.ts), 이 브라우저도 그 목록에 더한다 (components/live-hidden.tsx). 다시 공개하는 것은
  * 미리 만든 페이지에 그것이 빠져 있으면 배포를 기다린다. 팝업 안에서는 size="lg"로 닫기 버튼과 크기를 맞춘다.
+ *
+ * 누르면 먼저 확인 창을 띄운다 (12/13) — 눈 아이콘 하나만 보고는 무엇을 숨기거나 공개하는지 알기 어렵고,
+ * 잘못 누르면 바로 방문자 화면이 바뀐다. 창에는 대상 이름(`name`)과 방문자 화면에서 달라지는 것 한 가지만 쓴다.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { VisibilityKind } from "@/lib/visibility";
 import { fetchNotes } from "./notify-bell";
 import { useLang } from "./lang";
@@ -44,18 +47,38 @@ const LABEL: Record<VisibilityKind, { ko: string; en: string }> = {
 
 const FAST = new Set<VisibilityKind>(["short", "cpost", "lnote"]);
 
+/** 숨기면 방문자 화면에서 무엇이 달라지나 — 확인 창의 한 줄 */
+const HIDE_EFFECT: Record<VisibilityKind, { ko: string; en: string }> = {
+  post: { ko: "방문자 화면에서 이 글이 빠집니다.", en: "Visitors won't see this post." },
+  project: { ko: "방문자에게는 이름 없는 미공개 카드만 보이고 글·쇼츠가 빠집니다.", en: "Visitors see only an unnamed card. Its posts and shorts are removed." },
+  channel: { ko: "방문자에게는 이름 없는 미공개 카드만 보이고 채널로그·게시물이 빠집니다.", en: "Visitors see only an unnamed card. Its logs and posts are removed." },
+  lab: { ko: "방문자에게는 이름 없는 미공개 카드만 보이고 랩로그·메모·리서치가 빠집니다.", en: "Visitors see only an unnamed card. Its logs, notes and research are removed." },
+  short: { ko: "방문자 화면에서 바로 빠집니다.", en: "Visitors stop seeing it right away." },
+  cpost: { ko: "방문자 화면에서 바로 빠집니다.", en: "Visitors stop seeing it right away." },
+  lnote: { ko: "방문자 화면에서 바로 빠집니다.", en: "Visitors stop seeing it right away." },
+};
+const SHOW_EFFECT = { ko: "배포가 끝나면(몇 분) 방문자에게 보입니다.", en: "Visitors will see it once the deploy finishes (a few minutes)." };
+
+const josa = (word: string, withFinal: string, without: string) => {
+  const c = word.charCodeAt(word.length - 1);
+  return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 !== 0 ? withFinal : without;
+};
+
 export function VisibilityToggle({
   kind,
   id,
   hidden,
   className = "",
   size = "md",
+  name,
 }: {
   kind: VisibilityKind;
   id: string;
   hidden: boolean;
   className?: string;
   size?: "md" | "lg";
+  /** 확인 창에 쓸 대상 이름 — 글 제목, 프로젝트·채널·주제 이름, 메모 첫머리 */
+  name?: { ko: string; en?: string };
 }) {
   const { lang } = useLang();
   const en = lang === "en";
@@ -64,6 +87,7 @@ export function VisibilityToggle({
   const [pending, setPending] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     let dead = false;
@@ -108,6 +132,14 @@ export function VisibilityToggle({
   };
 
   const what = LABEL[kind][en ? "en" : "ko"];
+  const L = en ? "en" : "ko";
+  const shownName = name ? (en ? name.en ?? name.ko : name.ko) : "";
+  const thing = what.replace(/^이 /, "").replace(/^This /, "");
+  const question = en
+    ? `${target ? "Hide" : "Make"} this ${thing.toLowerCase()}${target ? "?" : " public?"}`
+    : `${what}${josa(what, "을", "를")} ${target ? "숨길까요?" : "공개할까요?"}`;
+  const effect = target ? HIDE_EFFECT[kind][L] : SHOW_EFFECT[L];
+  const close = () => dialog.current?.close();
   // 바꾸는 중이면 바꿀 상태의 아이콘을 옅게 — 배포가 끝나야 반영된다
   const shownHidden = pending ?? hidden;
   const label =
@@ -126,7 +158,7 @@ export function VisibilityToggle({
         onClick={(e) => {
           // 팝업 안에서 바탕 클릭(닫기)으로 번지지 않게
           e.stopPropagation();
-          void toggle();
+          dialog.current?.showModal();
         }}
         disabled={busy || pending !== null}
         aria-label={label}
@@ -139,6 +171,44 @@ export function VisibilityToggle({
       >
         {shownHidden ? <EyeOff size={size === "lg" ? 20 : 16} /> : <Eye size={size === "lg" ? 20 : 16} />}
       </button>
+      {/* 확인 창 — 팝업 안에서 열려도 Esc·바탕 클릭이 팝업 닫기로 번지지 않게 여기서 멈춘다 */}
+      <dialog
+        ref={dialog}
+        aria-labelledby={`vis-q-${kind}-${id}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          if (e.target === e.currentTarget) close();
+        }}
+        onKeyDown={(e) => e.stopPropagation()}
+        className="m-auto w-[min(400px,calc(100vw-32px))] rounded-xl border border-line-strong bg-panel p-0 text-left text-ink shadow-none backdrop:bg-black/60"
+      >
+        <div className="flex flex-col gap-3 p-5">
+          <h2 id={`vis-q-${kind}-${id}`} className="m-0 font-sans text-lg font-bold">
+            {question}
+          </h2>
+          {shownName && <p className="m-0 line-clamp-2 font-sans text-md font-medium text-ink">{shownName}</p>}
+          <p className="m-0 font-sans text-sm leading-relaxed text-ink-soft">{effect}</p>
+          <div className="mt-2 flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={close}
+              className="hit h-11 cursor-pointer rounded-lg border border-line-strong px-4 font-sans text-sm font-bold text-ink hover:bg-panel2"
+            >
+              {en ? "Cancel" : "취소"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                close();
+                void toggle();
+              }}
+              className={`hit h-11 cursor-pointer rounded-lg px-4 font-sans text-sm font-bold text-bg ${target ? "bg-warn hover:bg-warn/90" : "bg-accent hover:bg-accent/90"}`}
+            >
+              {target ? (en ? "Hide" : "숨기기") : en ? "Make public" : "공개하기"}
+            </button>
+          </div>
+        </div>
+      </dialog>
       <span aria-live="polite" className="sr-only">
         {pending !== null ? label : failed ? (en ? "Couldn't start the change. Try again." : "바꾸기를 시작하지 못했습니다. 다시 눌러 주세요.") : ""}
       </span>

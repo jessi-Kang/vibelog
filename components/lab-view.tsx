@@ -65,7 +65,7 @@ export function LabView({ topic, logs, research, hidden = false }: { topic: LabT
             </h1>
             <div className="flex flex-none items-center gap-3">
               {!hidden && <ShareButton path={`/lab/${topic.slug}`} />}
-              <VisibilityToggle kind="lab" id={topic.slug} hidden={hidden} />
+              <VisibilityToggle kind="lab" id={topic.slug} hidden={hidden} name={{ ko: topic.name, en: topic.nameEn }} />
               <ProjectIcon icon={labIcon(topic)} style={{ color }} />
             </div>
           </div>

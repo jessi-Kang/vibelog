@@ -101,7 +101,7 @@ function NoteDialog({ note: n, topic, onClose }: { note: Note; topic: string; on
             {n.hidden && <HiddenChip by="lnote" until={n.until} />}
           </span>
           <span className="flex flex-none items-center">
-            {n.id && !n.pending && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} />}
+            {n.id && !n.pending && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} name={{ ko: n.text, en: n.textEn }} />}
             <button
               type="button"
               onClick={onClose}
