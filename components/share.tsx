@@ -1,14 +1,15 @@
 "use client";
 /**
- * 공유 버튼 — 푸터의 조용한 진입점.
+ * 공유 버튼 — 푸터(사이트 메인)와 콘텐츠 하나하나(글·리서치·쇼츠·채널 게시물·실험실 메모).
  *
- * 폰에서는 OS 공유 시트를 열고(카톡·메시지 등으로 바로 넘어간다), 그게 없는
- * 데스크탑 브라우저에서는 주소를 클립보드에 복사하고 라벨로 알려 준다.
- * 두 경로 다 막힌 환경(권한 차단·비보안 컨텍스트)에서는 조용히 실패하지 않고
- * "복사 실패"를 보여 준다 — 눌렀는데 아무 일도 안 나는 게 제일 나쁘다.
+ * 홈 화면에 앱으로 설치하면(standalone) 주소창이 없어서, 지금 보고 있는 글이나 팝업으로 연 게시물의 주소를
+ * 꺼낼 길이 없었다 (12/13). 그래서 콘텐츠마다 버튼을 둔다.
  *
- * 공유 대상은 어느 페이지에서 누르든 **사이트 메인**이다.
- * 푸터는 모든 페이지에 있으니 "이 사이트를 알린다"는 뜻으로 고정한다.
+ * 폰에서는 OS 공유 시트를 열고(카톡·메시지 등으로 바로 넘어간다), 그게 없는 데스크탑 브라우저에서는 주소를
+ * 클립보드에 복사하고 아이콘 옆에 "링크를 복사했습니다"를 잠깐 띄운다. 두 길이 다 막힌 환경(권한 차단·비보안
+ * 컨텍스트)에서는 "복사하지 못했습니다"를 띄운다 — 눌렀는데 아무 일도 안 나는 게 제일 나쁘다.
+ *
+ * 숨긴 콘텐츠에는 이 버튼을 두지 않는다 — 부르는 쪽이 정한다.
  */
 import { useEffect, useRef, useState } from "react";
 import { SITE_URL } from "@/lib/site";
@@ -16,32 +17,60 @@ import { useLang } from "./lang";
 
 type State = "idle" | "copied" | "failed";
 
-export function ShareLink() {
-  const { lang } = useLang(); // 접근 이름도 헤더의 KO/EN을 따른다
+/** 팝업으로 여는 콘텐츠의 공유 주소 — 미리보기 카드를 그 콘텐츠로 띄우고 그 팝업이 열린 페이지로 보낸다 (app/s) */
+/** vid는 숨김에 쓰는 id와 같은 `<채널>/<게시물 코드>`·`<주제>/<메모 id>` (lib/item-id.ts) */
+export const shareCpostPath = (vid: string) => `/s/c/${vid.split("/").map(encodeURIComponent).join("/")}`;
+export const shareNotePath = (nid: string) => `/s/n/${nid.split("/").map(encodeURIComponent).join("/")}`;
+/** 쇼츠는 그 쇼츠가 붙은 글 주소에서 바로 재생한다 — 미리보기 카드도 그 글의 카드다 */
+export const shareShortPath = (postPath: string) => `${postPath}?open=short`;
+
+/**
+ * 공유 주소로 들어온 사람에게 그 팝업을 바로 연다 — 주소의 ?open=<값>과 맞는 것을 찾으면 한 번 열고 주소에서 지운다
+ * (닫은 뒤 새로고침해도 다시 열리지 않게). 목록이 늦게 채워지는 칸(받은 즉시 보이는 게시물)도 있어 목록이 바뀔 때마다 본다
+ */
+export function useOpenParam<T>(items: T[], match: (item: T, value: string) => boolean, open: (item: T) => void) {
+  const done = useRef(false);
+  const matchRef = useRef(match);
+  const openRef = useRef(open);
+  matchRef.current = match;
+  openRef.current = open;
+  useEffect(() => {
+    if (done.current) return;
+    const u = new URL(window.location.href);
+    const v = u.searchParams.get("open");
+    if (!v) {
+      done.current = true;
+      return;
+    }
+    const hit = items.find((x) => matchRef.current(x, v));
+    if (!hit) return;
+    done.current = true;
+    u.searchParams.delete("open");
+    window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
+    openRef.current(hit);
+  }, [items]);
+}
+
+function useShare(path: string) {
   const [state, setState] = useState<State>("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
   useEffect(
     () => () => {
       if (timer.current) clearTimeout(timer.current);
     },
     [],
   );
-
   const flash = (next: State) => {
     setState(next);
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setState("idle"), 2200);
   };
-
   const share = async () => {
-    const url = SITE_URL;
+    const url = path.startsWith("http") ? path : `${SITE_URL}${path}`;
     if (navigator.share) {
       try {
-        // 주소만 보낸다. 제목·설명을 같이 넘기면 카톡 같은 앱이 그걸 글자로
-        // 한 번 붙이고 미리보기 카드에서 또 보여 준다 — "소개 · vibelog -
-        // https://..."처럼 애매한 이름이 붙어 나갔다.
-        // 이름과 설명은 카드가 말하게 두는 편이 깔끔하다.
+        // 주소만 보낸다. 제목·설명을 같이 넘기면 카톡 같은 앱이 그걸 글자로 한 번 붙이고 미리보기 카드에서
+        // 또 보여 준다 — "소개 · vibelog - https://..."처럼 애매한 이름이 붙어 나갔다.
         await navigator.share({ url });
       } catch {
         // 사용자가 시트를 닫은 것도 여기로 온다 — 실패로 취급하지 않는다
@@ -55,53 +84,93 @@ export function ShareLink() {
       flash("failed");
     }
   };
+  return { state, share };
+}
 
-  const label =
-    state === "copied"
-      ? { ko: "주소가 복사됐습니다", en: "Link copied" }
-      : state === "failed"
-        ? { ko: "복사하지 못했습니다", en: "Couldn't copy" }
-        : { ko: "공유", en: "Share" };
+const TEXT = {
+  copied: { ko: "링크를 복사했습니다", en: "Link copied" },
+  failed: { ko: "복사하지 못했습니다", en: "Couldn't copy" },
+};
 
+/** Tabler share (선) — 복사되면 잠깐 체크로 바뀐다 */
+function ShareIcon({ size, done }: { size: number; done: boolean }) {
+  return (
+    <svg aria-hidden width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={done ? "text-accent" : undefined}>
+      {done ? (
+        <path d="M5 12l5 5l10 -10" />
+      ) : (
+        <>
+          <path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+          <path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+          <path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+          <path d="M8.7 10.7l6.6 -3.4" />
+          <path d="M8.7 13.3l6.6 3.4" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+/** 푸터의 공유 — 어느 페이지에서 누르든 사이트 메인을 알린다 */
+export function ShareLink() {
+  const { lang } = useLang(); // 접근 이름도 헤더의 KO/EN을 따른다
+  const { state, share } = useShare(SITE_URL);
+  const label = state === "idle" ? { ko: "사이트 공유", en: "Share this site" } : TEXT[state];
   return (
     <button
       type="button"
       onClick={() => void share()}
-      // 아이콘만 — 이름이 글자로 안 남으니 aria-label로 남기고,
-      // 결과는 라벨이 바뀌는 것으로 알린다. 탭 영역은 음수 마진으로 푸터 줄
-      // 높이를 안 밀면서 넓힌다.
+      // 탭 영역은 음수 마진으로 푸터 줄 높이를 안 밀면서 넓힌다
       aria-label={label[lang]}
       className="hit -my-2.5 flex cursor-pointer p-2.5 text-muted transition-colors duration-150 hover:text-ink"
     >
-      {/* 복사 결과는 눈으로도 보여야 한다 — 아이콘이 잠깐 체크로 바뀐다 */}
-      <svg
-        aria-hidden
-        width="15"
-        height="15"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={state === "copied" ? "text-accent" : undefined}
-      >
-        {state === "copied" ? (
-          <polyline points="4 12.5 9.5 18 20 6.5" />
-        ) : (
-          <>
-            <circle cx="18" cy="5" r="3" />
-            <circle cx="6" cy="12" r="3" />
-            <circle cx="18" cy="19" r="3" />
-            <line x1="8.6" y1="10.5" x2="15.4" y2="6.5" />
-            <line x1="8.6" y1="13.5" x2="15.4" y2="17.5" />
-          </>
-        )}
-      </svg>
-      {/* 스크린리더에는 결과를 말로 알린다 */}
+      <ShareIcon size={15} done={state === "copied"} />
       <span className="sr-only" aria-live="polite">
         {state === "idle" ? "" : label[lang]}
       </span>
     </button>
+  );
+}
+
+/**
+ * 콘텐츠 하나의 공유 — 글·리서치 제목 줄, 프로젝트·채널·주제 이름 줄, 메모 카드, 팝업 위쪽 줄.
+ * 크기와 테두리는 옆에 서는 숨김 눈 아이콘(components/visibility-toggle.tsx)과 같다. 팝업 안에서는 size="lg"로
+ * 닫기 버튼과 맞춘다.
+ */
+export function ShareButton({ path, size = "md", className = "" }: { path: string; size?: "md" | "lg"; className?: string }) {
+  const { lang } = useLang();
+  const { state, share } = useShare(path);
+  const msg = state === "idle" ? null : TEXT[state][lang];
+  return (
+    <span className={`relative inline-flex flex-none ${className}`}>
+      <button
+        type="button"
+        onClick={(e) => {
+          // 팝업 안에서 바탕 클릭(닫기)으로 번지지 않게
+          e.stopPropagation();
+          void share();
+        }}
+        aria-label={lang === "en" ? "Share link" : "링크 공유"}
+        title={lang === "en" ? "Share link" : "링크 공유"}
+        className={`hit relative grid cursor-pointer place-items-center border text-muted transition-colors duration-150 hover:text-ink ${
+          size === "lg" ? "h-9 w-9 rounded-md border-line bg-panel/95 text-ink-soft hover:bg-panel2 md:h-13 md:w-13 md:rounded-lg" : "h-[30px] w-[30px] rounded-lg border-line-strong hover:bg-panel2"
+        }`}
+      >
+        <ShareIcon size={size === "lg" ? 20 : 16} done={state === "copied"} />
+      </button>
+      {msg && (
+        <span
+          aria-hidden
+          className={`pointer-events-none absolute right-0 top-full z-20 mt-1.5 whitespace-nowrap rounded-md border px-2 py-1 font-sans text-xs font-medium ${
+            state === "copied" ? "border-line-strong bg-panel2 text-ink" : "border-warn/50 bg-warn-soft text-warn"
+          }`}
+        >
+          {msg}
+        </span>
+      )}
+      <span className="sr-only" aria-live="polite">
+        {msg ?? ""}
+      </span>
+    </span>
   );
 }

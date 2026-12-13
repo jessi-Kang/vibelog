@@ -12,6 +12,7 @@ import { PageContainer } from "@/components/page-container";
 import { T } from "@/components/lang";
 import { Arrow } from "@/components/ui";
 import { HiddenChip } from "@/components/private-data";
+import { ShareButton } from "@/components/share";
 import { ResearchMark } from "@/components/lab-research-card";
 import { PostVideoFigure } from "@/components/post-figure";
 import type { PostVideo } from "@/lib/post-video";
@@ -160,6 +161,8 @@ export function LabResearchView({
           {en ? "Research" : "리서치"}
         </span>
         {hidden && <HiddenChip by="research" until={until} />}
+        {/* 앱으로 설치하면 주소창이 없다 — 공개 전 리서치(관리자 화면)에는 두지 않는다 */}
+        {!hidden && <ShareButton path={`/lab/${topic.slug}/r/${r.id}`} className="ml-auto" />}
       </span>
       <h1 className="m-0 text-xl font-bold leading-snug tracking-[-.01em] lg:text-[28px]">{en ? (r.titleEn ?? r.title) : r.title}</h1>
       <span className="font-mono text-xs tabular-nums text-muted">

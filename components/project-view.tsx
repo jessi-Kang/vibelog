@@ -14,6 +14,7 @@ import { fmtDate, humanizeLastActive } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
 import { publicHomepage } from "@/lib/public-homepage";
 import { VisibilityToggle } from "@/components/visibility-toggle";
+import { ShareButton } from "@/components/share";
 import { PrivateRepoLogs } from "@/components/private-repo-logs";
 import type { DevlogEntry, Project, ShortsMeta } from "@/lib/content";
 import { EmptyUnlessHidden, HiddenAwareCount, HiddenAwareDate, HiddenAwareShortsGrid, HiddenAwareTabs } from "@/components/hidden-aware";
@@ -68,6 +69,7 @@ export function ProjectView({
             <T ko={project.name} en={project.nameEn ?? project.name} />
           </h1>
           <div className="flex flex-none items-center gap-3">
+            {!hidden && <ShareButton path={`/projects/${project.slug}`} />}
             <VisibilityToggle kind="project" id={project.slug} hidden={hidden} />
             <ProjectIcon
               icon={project.icon}

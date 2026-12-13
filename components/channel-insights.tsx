@@ -14,6 +14,7 @@ import { useLang } from "./lang";
 import { fmtNum } from "@/lib/format";
 import { multiKind, type InsightPostView, type InsightsView } from "@/lib/channel-insights";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
+import { shareCpostPath } from "./share";
 import { POST_COVER, PlayMark, StackMark, postMedia, postMediaLabel } from "./channel-posts-grid";
 import { useLiveHidden } from "./live-hidden";
 import { usePrivate } from "./private-data";
@@ -626,7 +627,11 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
   const row = (p: InsightPostView, v: number): Row => ({ key: p.code, label: `#${p.n} ${kindOf(p)}`, v, color: colorOf(p) });
   const [media, setMedia] = useState<LightboxMedia | null>(null);
   const captionOf = (p: InsightPostView) => (en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0];
-  const open = (p: InsightPostView) => setMedia(postMedia(p, captionOf(p)));
+  const open = (p: InsightPostView) => {
+    const m = postMedia(p, captionOf(p));
+    const vid = `${channel}/${p.code}`;
+    setMedia(m && p.code && !live.cpost.has(vid) ? { ...m, share: shareCpostPath(vid) } : m);
+  };
 
   // 카드의 3초 이탈·평균 시청 색 — 릴스가 둘 이상일 때 가장 좋은 값은 민트, 가장 나쁜 값은 주황
   const tone: Record<string, "good" | "bad" | undefined> = {};

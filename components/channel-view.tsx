@@ -13,6 +13,7 @@ import { DevlogTimelineEntry } from "@/components/vibelog";
 import { fmtDate } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
 import { VisibilityToggle } from "@/components/visibility-toggle";
+import { ShareButton } from "@/components/share";
 import { PrivateRepoLogs } from "@/components/private-repo-logs";
 import { ChannelInsights } from "@/components/channel-insights";
 import { buildInsightsView } from "@/lib/channel-insights";
@@ -62,6 +63,7 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
               <T ko={channel.name} en={channel.nameEn ?? channel.name} />
             </h1>
             <div className="flex flex-none items-center gap-3">
+              {!hidden && <ShareButton path={`/channels/${channel.slug}`} />}
               <VisibilityToggle kind="channel" id={channel.slug} hidden={hidden} />
               <ProjectIcon icon={CHANNEL_ICONS[channel.platform]} style={{ color }} />
             </div>

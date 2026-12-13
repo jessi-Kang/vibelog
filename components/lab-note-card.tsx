@@ -6,6 +6,7 @@ import { lnoteId } from "@/lib/item-id";
 import { useLiveHidden } from "./live-hidden";
 import { HiddenChip, usePrivate } from "./private-data";
 import { VisibilityToggle } from "./visibility-toggle";
+import { ShareButton, shareNotePath } from "./share";
 import { Arrow } from "./ui";
 
 /** 랩로그의 원료 메모 (lib/content.ts LabNoteRef와 같은 모양) */
@@ -45,6 +46,7 @@ export function LabNoteCard({
   onOpen,
   href,
   topic,
+  share = true,
 }: {
   note: LabNote;
   index?: number;
@@ -54,6 +56,8 @@ export function LabNoteCard({
   href?: string;
   /** 주제 — 있으면 관리자에게 숨김 눈 아이콘을 그린다 */
   topic?: string;
+  /** false면 공유 버튼을 두지 않는다 — 숨긴 글(관리자 화면)의 메모 */
+  share?: boolean;
 }) {
   const text = en ? (n.textEn ?? n.text) : n.text;
   return (
@@ -65,6 +69,7 @@ export function LabNoteCard({
         {n.tool && <span className="font-sans text-xs font-bold text-ink">{n.tool}</span>}
         {n.hidden && <HiddenChip by="lnote" until={n.until} />}
         <span className="ml-auto font-mono text-2xs tabular-nums text-muted">{n.at.slice(5, 10).replace("-", ".")}</span>
+        {share && topic && n.id && !n.pending && !n.hidden && <ShareButton path={shareNotePath(`${topic}/${n.id}`)} />}
         {topic && n.id && !n.pending && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} />}
       </span>
       <p className="m-0 font-sans text-sm leading-relaxed text-ink-soft">{text}</p>

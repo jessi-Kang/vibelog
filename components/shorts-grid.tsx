@@ -10,6 +10,7 @@ import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { postPath } from "@/lib/post-id";
 import { HiddenChip, usePrivate } from "./private-data";
 import { useLiveHidden } from "./live-hidden";
+import { shareShortPath } from "./share";
 import { shortId } from "@/lib/item-id";
 import { Arrow } from "./ui";
 import { PlayMark } from "./channel-posts-grid";
@@ -145,6 +146,8 @@ export function ShortsGrid({
                       ...(s.hiddenBy === "post" || s.hiddenBy === "project"
                         ? {}
                         : { visibility: { kind: "short" as const, id: shortId(s), hidden: shorts.find((x) => x.repo === s.repo && x.date === s.date)?.hiddenBy === "short" } }),
+                      // 숨긴 것(관리자 화면)은 공유하지 않는다 — 공유 주소는 그 쇼츠가 붙은 글에서 바로 재생한다
+                      ...(s.hiddenBy ? {} : { share: shareShortPath(postPath(s)) }),
                     })
                   }
                   className="group cursor-pointer p-0 text-left"

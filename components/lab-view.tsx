@@ -14,6 +14,7 @@ import { DevlogTimelineEntry } from "@/components/vibelog";
 import { fmtDate } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
 import { VisibilityToggle } from "@/components/visibility-toggle";
+import { ShareButton } from "@/components/share";
 import { LabNotesList, LabResearchList } from "@/components/lab-sources-list";
 import { labIcon, type LabTopic } from "@/lib/lab";
 import type { DevlogEntry, LabNoteRef } from "@/lib/content";
@@ -55,6 +56,7 @@ export function LabView({ topic, logs, research, hidden = false }: { topic: LabT
               <T ko={topic.name} en={topic.nameEn ?? topic.name} />
             </h1>
             <div className="flex flex-none items-center gap-3">
+              {!hidden && <ShareButton path={`/lab/${topic.slug}`} />}
               <VisibilityToggle kind="lab" id={topic.slug} hidden={hidden} />
               <ProjectIcon icon={labIcon(topic)} style={{ color }} />
             </div>
