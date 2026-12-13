@@ -347,6 +347,26 @@ export function ChevronDown({ size = 16, className = "" }: { size?: number; clas
   );
 }
 
+/** 넘어가기 표시 (Tabler chevron-right) — 상자 전체가 링크일 때 오른쪽 끝에 둔다 (글의 프로젝트 설명 상자). 색은 부모 글자색 */
+export function ChevronRight({ size = 16, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      aria-hidden
+      className={`flex-none ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="m9 6l6 6l-6 6" />
+    </svg>
+  );
+}
+
 /** 고른 항목 표시 (Tabler check) — 글자 ✓는 글꼴마다 굵기·높이가 달라 옆 글자와 어긋났다 (12/13). */
 export function CheckMark({ size = 16, className = "" }: { size?: number; className?: string }) {
   return (
