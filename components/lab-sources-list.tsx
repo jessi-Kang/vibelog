@@ -190,13 +190,13 @@ export function LabNotesList({ topic, notes: publicNotes }: { topic: string; not
   const showTool = tools.length > 1;
   return (
     <div className="flex flex-col gap-6">
-      <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-10 p-0 pt-2 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2 xl:grid-cols-3">
         {page.map((n) => (
           <li key={n.id ?? n.at}>
             <button
               type="button"
               onClick={() => setOpen(n)}
-              className="group flex h-full w-full cursor-pointer flex-col gap-3 text-left"
+              className="group flex h-full w-full cursor-pointer flex-col gap-3 rounded-md border border-line bg-panel p-4 text-left transition-colors duration-150 hover:border-line-strong"
             >
               <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted">
                 {showTool && n.tool && <span className="font-sans text-xs font-bold text-ink-soft">{n.tool}</span>}
@@ -212,7 +212,7 @@ export function LabNotesList({ topic, notes: publicNotes }: { topic: string; not
                 {en ? (n.textEn ?? n.text) : n.text}
               </span>
               {n.image && (
-                <span className="relative mt-auto block aspect-[16/9] w-full overflow-hidden rounded-sm border border-line bg-panel2">
+                <span className="relative mt-auto block aspect-[16/9] w-full overflow-hidden rounded-sm bg-panel2">
                   <Image src={n.image} alt="" fill sizes="(min-width: 1280px) 300px, (min-width: 768px) 45vw, 100vw" className="object-cover object-top" />
                 </span>
               )}
