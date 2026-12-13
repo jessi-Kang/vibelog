@@ -29,7 +29,7 @@ const ICONS = {
     "m14 14l1-1c.928-.893 2.072-.893 3 0l3 3",
   ],
   flask: ["M9 3h6m-5 6h4m-4-6v6L6 20a.7.7 0 0 0 .5 1h11a.7.7 0 0 0 .5-1L14 9V3"],
-  moon: ["M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z"],
+  refresh: ["M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4m-4 4a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"],
   file: ["M14 3v4a1 1 0 0 0 1 1h4", "M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2M9 9h1m-1 4h6m-6 4h6"],
   notes: ["M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zm4 2h6m-6 4h6m-6 4h4"],
 } as const;
@@ -105,12 +105,12 @@ function Box({
 }
 
 export function HowDiagram({ flows, lang }: { flows: HowFlow[]; lang: "ko" | "en" }) {
-  const night: Text = { ko: "AI 자동 실행", en: "Automatic AI run" };
+  const run: Text = { ko: "AI 자동 실행", en: "Automatic AI run" };
   const writes: Text = { ko: "AI가 한국어·영어로 씁니다", en: "AI writes it in Korean and English" };
   const label = lang === "ko" ? "기록이 글이 되는 흐름" : "How records become posts";
   return (
     <figure aria-label={label} className="m-0">
-      {/* 데스크톱 — 재료 | → | 밤 실행(한 칸, 줄을 가로지름) | → | 글 */}
+      {/* 데스크톱 — 재료 | → | 자동 실행(한 칸, 줄을 가로지름) | → | 글 */}
       <div
         className="hidden gap-y-3 sm:grid"
         style={{ gridTemplateColumns: "minmax(0,1fr) 44px 128px 44px minmax(0,1fr)" }}
@@ -119,8 +119,8 @@ export function HowDiagram({ flows, lang }: { flows: HowFlow[]; lang: "ko" | "en
           className="col-start-3 flex flex-col items-center justify-center gap-2 rounded-md bg-accent-soft p-3 text-center"
           style={{ gridRow: `1 / span ${flows.length}` }}
         >
-          <Icon name="moon" className="text-accent" />
-          <div className="text-sm font-bold text-ink">{night[lang]}</div>
+          <Icon name="refresh" className="text-accent" />
+          <div className="text-sm font-bold text-ink">{run[lang]}</div>
           <div className="text-xs leading-relaxed text-ink-soft">{writes[lang]}</div>
         </div>
         {flows.map((f, i) => (
@@ -141,7 +141,7 @@ export function HowDiagram({ flows, lang }: { flows: HowFlow[]; lang: "ko" | "en
         ))}
       </div>
 
-      {/* 모바일 — 데스크톱 그림을 세로로 돌린 꼴: 재료들 ↓ 밤 실행 ↓ 글들 (같은 순서라 줄이 짝이다) */}
+      {/* 모바일 — 데스크톱 그림을 세로로 돌린 꼴: 재료들 ↓ 자동 실행 ↓ 글들 (같은 순서라 줄이 짝이다) */}
       <div className="flex flex-col sm:hidden">
         <div className="flex flex-col gap-2">
           {flows.map((f) => (
@@ -150,9 +150,9 @@ export function HowDiagram({ flows, lang }: { flows: HowFlow[]; lang: "ko" | "en
         </div>
         <ArrowDown />
         <div className="flex items-center gap-3 rounded-md bg-accent-soft p-3">
-          <Icon name="moon" className="text-accent" />
+          <Icon name="refresh" className="text-accent" />
           <div className="flex min-w-0 flex-col gap-0.5">
-            <div className="text-sm font-bold text-ink">{night[lang]}</div>
+            <div className="text-sm font-bold text-ink">{run[lang]}</div>
             <div className="text-xs leading-relaxed text-ink-soft">{writes[lang]}</div>
           </div>
         </div>
