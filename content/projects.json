@@ -29,9 +29,7 @@
     "todayCommits": 13,
     "totalCommits": 68,
     "countsDate": "2026-12-13",
-    "theme": "blueprint",
-    "hidden": true,
-    "alias": "B"
+    "theme": "blueprint"
   },
   {
     "slug": "vibelog",
