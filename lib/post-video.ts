@@ -73,17 +73,30 @@ function cleanMarks(v: unknown): PostMark[] | undefined {
 
 const LOCAL = /^\/media\/[\w./-]+$/;
 
-/** 이 사이트 안 파일만 남긴다 — 손으로 쓰는 파일이라 형식이 틀려도 화면은 안전해야 한다 */
-export function cleanVideos(v: unknown): PostVideo[] {
+/** 우리 Blob 저장소의 그림 — 공개 전 실험실 소스와 검수 중인 랩로그만 쓴다 (lib/lab-blob.ts). 관리자에게만 그려진다 */
+export function isBlobMedia(v: unknown): v is string {
+  if (typeof v !== "string") return false;
+  try {
+    const u = new URL(v);
+    return u.protocol === "https:" && u.hostname.endsWith(".public.blob.vercel-storage.com") && !u.username && !u.password;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 이 사이트 안 파일만 남긴다 — 손으로 쓰는 파일이라 형식이 틀려도 화면은 안전해야 한다.
+ * blob이면 우리 Blob 저장소 그림도 받는다 — 검수 중인 랩로그는 공개 전이라 그림이 아직 레포에 없다 (12/13)
+ */
+export function cleanVideos(v: unknown, opts: { blob?: boolean } = {}): PostVideo[] {
+  const okSrc = (s: unknown) => typeof s === "string" && ((LOCAL.test(s) && !s.includes("..")) || (opts.blob === true && isBlobMedia(s)));
   if (!Array.isArray(v)) return [];
   return v
     .filter(
     (x): x is PostVideo =>
       x &&
       typeof x === "object" &&
-      typeof x.src === "string" &&
-      LOCAL.test(x.src) &&
-      !x.src.includes("..") &&
+      okSrc(x.src) &&
       (x.poster === undefined || (typeof x.poster === "string" && LOCAL.test(x.poster) && !x.poster.includes(".."))) &&
       typeof x.section === "string" &&
       Number.isInteger(x.after) &&

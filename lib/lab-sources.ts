@@ -1,0 +1,171 @@
+/**
+ * 실험실 소스(메모·리서치)의 공개 기준 — 공개된 랩로그가 쓴 소스만 방문자에게 보인다 (12/13).
+ * 채팅에서 받아 적은 소스는 Blob에 두고(lib/lab-blob.ts) 관리자에게만 숨김 칩과 함께 보인다. 밤 실행이 그 소스로
+ * 랩로그를 쓰면 글도 Blob에 24시간 두고(검수), 공개될 때 글과 소스가 같이 레포로 옮겨진다 (scripts/lab-release.ts).
+ * 공개 예약이 걸린 것은 칩 옆에 공개 시각이 붙는다. 서버에서만 쓴다.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { getDevlogs, inReview, parseDevlogRaw, type DevlogEntry, type LabNoteRef } from "./content";
+import { hasBlob } from "./channel-store";
+import { readPending, readReviewLogs } from "./lab-blob";
+import { loadResearch, parseResearch, readMinutes, type LabResearch } from "./lab-research";
+import { postPath } from "./post-id";
+import { cleanCredit, isBlobMedia } from "./post-video";
+import { isHiddenLabNote, overrideOf } from "./visibility";
+
+/** 소스 칸의 리서치 카드 — 본문 없이 */
+export interface LabResearchCard {
+  id: string;
+  at: string;
+  title: string;
+  titleEn?: string;
+  summary: string;
+  summaryEn?: string;
+  tool?: string;
+  sources: number;
+  minutes: number;
+  href: string;
+  /** 이 리서치를 쓴 글 — 아직 글에 들어가지 않았으면 없다 */
+  logHref?: string;
+  /** 공개 전 소스 — 관리자에게만. until은 그 소스를 쓴 글이 검수를 마치고 공개되는 시각 */
+  hidden?: boolean;
+  until?: string;
+}
+
+/** 공개 전 메모 — 관리자에게만 */
+export type PendingNote = LabNoteRef & { logHref?: string; hidden: true; until?: string };
+
+const IMAGE_RE = /^\/media\/lab\/[a-z0-9-]+\/[A-Za-z0-9._-]+\.(png|jpe?g|webp)$/;
+
+/** 메모 한 줄 — 화면에 쓰는 칸만 (task는 글 모델의 맥락이라 내려보내지 않는다). blob: 공개 전 메모의 그림은 Blob에 있다 */
+function cleanNote(n: Record<string, unknown>, blob = false): LabNoteRef | null {
+  if (typeof n?.id !== "string" || typeof n.at !== "string" || typeof n.text !== "string") return null;
+  const image = typeof n.image === "string" && (IMAGE_RE.test(n.image) || (blob && isBlobMedia(n.image))) ? n.image : undefined;
+  const credit = image ? cleanCredit(n.imageCredit) : undefined;
+  return {
+    id: String(n.id),
+    at: String(n.at),
+    ...(typeof n.tool === "string" ? { tool: n.tool.slice(0, 40) } : {}),
+    text: String(n.text).slice(0, 600),
+    ...(typeof n.textEn === "string" ? { textEn: n.textEn.slice(0, 900) } : {}),
+    ...(image ? { image } : {}),
+    ...(credit ? { imageCredit: credit } : {}),
+  };
+}
+
+/** content/lab-notes/<주제>.json */
+export function labNotesFile(topic: string): LabNoteRef[] {
+  try {
+    const raw = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content", "lab-notes", `${topic}.json`), "utf8")) as Record<string, unknown>[];
+    return raw.map((n) => cleanNote(n)).filter((n): n is LabNoteRef => n !== null);
+  } catch {
+    return [];
+  }
+}
+
+export function researchCard(r: LabResearch, href: string, logHref?: string): LabResearchCard {
+  return {
+    id: r.id,
+    at: r.at,
+    title: r.title,
+    ...(r.titleEn ? { titleEn: r.titleEn } : {}),
+    summary: r.summary,
+    ...(r.summaryEn ? { summaryEn: r.summaryEn } : {}),
+    ...(r.tool ? { tool: r.tool } : {}),
+    sources: r.sources.length,
+    minutes: readMinutes(r),
+    href,
+    ...(logHref ? { logHref } : {}),
+  };
+}
+
+/** 공개된 랩로그가 쓴 소스 id와 그 글 주소 */
+function usedBy(topic: string, all: boolean): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const d of getDevlogs(topic, all ? { all: true } : {})) {
+    if (!d.lab) continue;
+    const href = all ? `/private${postPath(d)}` : postPath(d);
+    for (const n of d.lab.notes) if (n.id && !out.has(n.id)) out.set(n.id, href);
+    for (const r of d.lab.research ?? []) if (!out.has(r.id)) out.set(r.id, href);
+  }
+  return out;
+}
+
+/** 방문자에게 보이는 리서치 — 공개된 랩로그가 쓴 것 */
+export function publicResearch(topic: string): LabResearchCard[] {
+  const used = usedBy(topic, false);
+  return loadResearch(topic)
+    .filter((r) => used.has(r.id))
+    .map((r) => researchCard(r, `/lab/${topic}/r/${r.id}`, used.get(r.id)));
+}
+
+export function isPublicResearch(topic: string, id: string): boolean {
+  return usedBy(topic, false).has(id);
+}
+
+/** 검수 중인 랩로그 — Blob에 있는 것. 레포에 reviewUntil이 남은 글(12/13 전 방식)도 같이 센다 */
+export async function reviewLogs(): Promise<DevlogEntry[]> {
+  const fromBlob = hasBlob()
+    ? (await readReviewLogs().catch(() => [])).map((x) => parseDevlogRaw(x.text, x.topic, `${x.date}.md`, { dayNo: 0, blob: true })).filter((e) => e.lab && e.date)
+    : [];
+  const fromRepo = getDevlogs(undefined, { all: true }).filter((d) => d.lab && inReview(d));
+  return [...fromBlob, ...fromRepo.filter((d) => !fromBlob.some((b) => b.repo === d.repo && b.date === d.date))];
+}
+
+/** Blob의 공개 전 소스 원문 — 한 주제 */
+async function blobSources(topic: string): Promise<{ notes: LabNoteRef[]; research: LabResearch[] }> {
+  if (!hasBlob()) return { notes: [], research: [] };
+  const items = await readPending(topic).catch(() => []);
+  const notes: LabNoteRef[] = [];
+  const research: LabResearch[] = [];
+  for (const x of items) {
+    try {
+      if (x.kind === "note") {
+        const n = cleanNote(JSON.parse(x.text) as Record<string, unknown>, true);
+        if (n) notes.push(n);
+      } else {
+        const r = parseResearch(topic, x.text, { blob: true });
+        if (r) research.push(r);
+      }
+    } catch {
+      // 깨진 파일은 건너뛴다
+    }
+  }
+  return { notes, research };
+}
+
+/** 공개 전 리서치 한 편 — 관리자 리서치 페이지 (app/private/lab/[slug]/r/[id]) */
+export async function pendingResearch(topic: string, id: string): Promise<LabResearch | undefined> {
+  return (await blobSources(topic)).research.find((r) => r.id === id);
+}
+
+/**
+ * 관리자에게만 — 아직 공개된 글에 들어가지 않은 메모·리서치. 검수 중인 글에 든 것은 그 글(관리자 주소)과 공개 시각을 잇는다.
+ * Blob의 것과, 레포에 있지만 아직 공개된 글이 쓰지 않은 것(12/13 전에 레포에 적은 미룬 메모)을 같이 준다.
+ * 하나씩 숨긴 메모는 따로 간다 (app/api/private hiddenLabNotes)
+ */
+export async function pendingSources(topic: string, reviews?: DevlogEntry[]): Promise<{ notes: PendingNote[]; research: LabResearchCard[] }> {
+  const pub = usedBy(topic, false);
+  const review = new Map<string, { href: string; until?: string }>();
+  for (const d of (reviews ?? (await reviewLogs())).filter((x) => x.repo === topic)) {
+    // 관리자가 그 글을 따로 숨기거나 먼저 공개했으면 예약 시각은 뜻이 없다
+    const v = { href: `/private${postPath(d)}`, until: overrideOf("post", `${d.repo}/${d.date}`) ? undefined : d.lab?.reviewUntil };
+    for (const n of d.lab?.notes ?? []) if (n.id) review.set(n.id, v);
+    for (const r of d.lab?.research ?? []) review.set(r.id, v);
+  }
+  const blob = await blobSources(topic);
+  const seen = new Set<string>();
+  const first = (id: string | undefined) => Boolean(id) && !pub.has(id!) && !seen.has(id!) && Boolean(seen.add(id!));
+  const tag = (id: string) => {
+    const v = review.get(id);
+    return v ? { logHref: v.href, ...(v.until ? { until: v.until } : {}) } : {};
+  };
+  const notes: PendingNote[] = [...blob.notes, ...labNotesFile(topic)]
+    .filter((n) => first(n.id) && !isHiddenLabNote(topic, n.id))
+    .map((n) => ({ ...n, hidden: true as const, ...tag(n.id!) }));
+  const research: LabResearchCard[] = [...blob.research, ...loadResearch(topic)]
+    .filter((r) => first(r.id))
+    .map((r) => ({ ...researchCard(r, `/private/lab/${topic}/r/${r.id}`), hidden: true, ...tag(r.id) }));
+  return { notes, research };
+}

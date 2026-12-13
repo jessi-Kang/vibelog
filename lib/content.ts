@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import type { PostFigure } from "../scripts/figure-types";
-import { cleanCredit, cleanVideos, type PostCredit, type PostVideo } from "./post-video";
+import { cleanCredit, cleanVideos, isBlobMedia, type PostCredit, type PostVideo } from "./post-video";
 import { firstTermsOnly, plainTerms, termsOnly } from "./term-marker";
 import { aliasName, hiddenSlugs, isHiddenProject } from "./hidden-projects";
 import { allChannels, platformUrl } from "./channels";
@@ -155,16 +155,31 @@ export interface LabNoteRef {
   imageCredit?: PostCredit;
 }
 
-export interface LabNoteInfo {
-  notes: LabNoteRef[];
+/** 랩로그가 쓴 리서치 — 글 머리 정보·소스 칸에 쓰는 요약만 (본문은 lib/lab-research.ts) */
+export interface LabResearchRef {
+  id: string;
+  at: string;
+  title: string;
+  titleEn?: string;
 }
 
-function parseLab(data: Record<string, unknown>): LabNoteInfo | undefined {
+export interface LabNoteInfo {
+  notes: LabNoteRef[];
+  research?: LabResearchRef[];
+  /**
+   * 검수가 끝나는 시각 — 랩로그는 발행 뒤 24시간 관리자에게만 보이고(12/13), 1시간마다 도는 인식 배치가
+   * 이 시각이 지난 글에서 이 줄을 지워 공개한다 (scripts/lab-release.ts). 값이 있는 동안은 숨긴 글과 같다
+   */
+  reviewUntil?: string;
+}
+
+function parseLab(data: Record<string, unknown>, blob = false): LabNoteInfo | undefined {
   if (typeof data.lab !== "string") return undefined;
   const notes = (Array.isArray(data.notes) ? data.notes : [])
     .filter((n): n is Record<string, unknown> => Boolean(n) && typeof n === "object")
     .map((n) => {
-      const image = typeof n.image === "string" && /^\/media\/lab\/[a-z0-9-]+\/[A-Za-z0-9._-]+\.(png|jpe?g|webp)$/.test(n.image) ? n.image : undefined;
+      const image =
+        typeof n.image === "string" && (/^\/media\/lab\/[a-z0-9-]+\/[A-Za-z0-9._-]+\.(png|jpe?g|webp)$/.test(n.image) || (blob && isBlobMedia(n.image))) ? n.image : undefined;
       return {
         ...(typeof n.id === "string" && /^[A-Za-z0-9._-]{1,100}$/.test(n.id) ? { id: n.id } : {}),
         at: String(n.at ?? ""),
@@ -176,8 +191,21 @@ function parseLab(data: Record<string, unknown>): LabNoteInfo | undefined {
         ...(image && cleanCredit(n.imageCredit) ? { imageCredit: cleanCredit(n.imageCredit) } : {}),
       };
     });
-  return { notes };
+  const research = (Array.isArray(data.research) ? data.research : [])
+    .filter((r): r is Record<string, unknown> => Boolean(r) && typeof r === "object")
+    .filter((r) => typeof r.id === "string" && /^r-[a-z0-9-]{1,80}$/.test(r.id) && typeof r.title === "string")
+    .map((r) => ({
+      id: String(r.id),
+      at: String(r.at ?? ""),
+      title: String(r.title).slice(0, 140),
+      ...(typeof r.titleEn === "string" && r.titleEn.trim() ? { titleEn: r.titleEn.slice(0, 200) } : {}),
+    }));
+  const reviewUntil = typeof data.reviewUntil === "string" && !Number.isNaN(Date.parse(data.reviewUntil)) ? data.reviewUntil : undefined;
+  return { notes, ...(research.length ? { research } : {}), ...(reviewUntil ? { reviewUntil } : {}) };
 }
+
+/** 검수 중인 랩로그 — 방문자에게는 숨긴 글과 같다 */
+export const inReview = (e: { lab?: LabNoteInfo }): boolean => Boolean(e.lab?.reviewUntil);
 
 export interface ChannelPostRef {
   postedAt: string;
@@ -599,9 +627,24 @@ function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
   let dayNo = 0;
   files.forEach((f) => {
     const raw = fs.readFileSync(path.join(dir, f), "utf8");
+    const e = parseDevlogRaw(raw, r, f, { dir, dayNo: dayNo + 1 });
+    if (!e.intro) dayNo++;
+    entries.push(e);
+  });
+  if (cacheContent) repoCache.set(key, entries);
+  return entries;
+}
+
+/**
+ * 글 파일 한 편 — dir이 있으면 옆 파일(삽화·영상)도 읽는다. blob: 검수 중인 랩로그는 Blob에 있고 그림도
+ * 아직 Blob 주소다 (lib/lab-blob.ts) — 그때만 Blob 그림을 받는다
+ */
+export function parseDevlogRaw(raw: string, r: string, f: string, opts: { dir?: string; dayNo: number; blob?: boolean }): DevlogEntry {
+  {
+    const { dir } = opts;
     const { data, content } = matter(raw);
     const intro = data.intro === true;
-    if (!intro) dayNo++;
+    const dayNo = opts.dayNo;
     const date = String(data.date ?? f.replace(/\.mdx?$/, ""));
     const [ko, en] = content.split(/<!--\s*en\s*-->/);
     // 같은 용어의 설명 표시([[용어|설명]])는 글에서 처음 한 번만 — 언어마다 따로 센다
@@ -625,12 +668,12 @@ function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
     const pulls = readPulls(data.pulls);
     // 삽화는 사이드카 JSON이다 — SVG를 frontmatter에 넣으면 글이 안 읽힌다.
     // 파이프라인이 검증을 통과한 것만 쓴다 (scripts/figure-types.ts).
-    const figures = readFigures(dir, f);
+    const figures = dir ? readFigures(dir, f) : [];
     // 랩로그는 메모에 붙은 캡처를 frontmatter images로 받아 영상과 같은 자리(문단 사이)에 넣는다
-    const videos = [...readVideos(dir, f), ...(typeof data.lab === "string" ? cleanVideos(data.images).map((v) => ({ ...v, kind: "image" as const })) : [])];
+    const videos = [...(dir ? readVideos(dir, f) : []), ...(typeof data.lab === "string" ? cleanVideos(data.images, { blob: opts.blob }).map((v) => ({ ...v, kind: "image" as const })) : [])];
     const channel = parseChannel(data);
-    const lab = parseLab(data);
-    entries.push({
+    const lab = parseLab(data, opts.blob);
+    return {
       repo: r,
       date,
       title: termsOnly(String(data.title ?? date)),
@@ -669,10 +712,8 @@ function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
       ...(intro ? { intro: true } : {}),
       ...(channel ? { channel } : {}),
       ...(lab ? { lab } : {}),
-    });
-  });
-  if (cacheContent) repoCache.set(key, entries);
-  return entries;
+    };
+  }
 }
 
 /** 글은 두고 그 글이 모은 게시물·메모 가운데 하나씩 숨긴 것만 뺀다 (lib/visibility.ts cpost·lnote) */
@@ -707,7 +748,7 @@ export function getDevlogs(repo?: string, opts: ContentOpts = {}): DevlogEntry[]
   const entries: DevlogEntry[] = dirs.flatMap((dir) =>
     names(dir).flatMap((r) =>
       repoDevlogs(dir, r)
-        .filter((e) => showHidden || opts.all === true || !isHiddenPost(e.repo, e.date))
+        .filter((e) => showHidden || opts.all === true || (!isHiddenPost(e.repo, e.date) && !inReview(e)))
         .map((e) => (showHidden || opts.all === true ? { ...e } : withoutHiddenItems(e))),
     ),
   );

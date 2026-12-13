@@ -13,12 +13,19 @@
  * 미루고 남은 메모가 3개가 안 되면 그날 글을 쓰지 않는다.
  *
  * 캡처는 글 모델이 섹션·문단 자리만 고르고, 그림 크기·표시 자리는 메모에 적힌 값을 그대로 쓴다.
+ *
+ * 12/13부터 공개 전 메모·리서치는 Blob에 있고(lib/lab-blob.ts), 쓴 글도 레포가 아니라 Blob에 24시간 둔다(검수).
+ * 공개는 scripts/lab-release.ts가 한다 — 글과 글이 쓴 소스를 그때 레포로 옮긴다.
  */
 import fs from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import { plainTerms } from "../lib/term-marker";
 import { isHiddenLabNote } from "../lib/visibility";
+import { loadResearch, parseResearch, type LabResearch } from "../lib/lab-research";
+import { putReviewLog, readPending } from "../lib/lab-blob";
+import { hasBlob } from "../lib/channel-store";
+import { isBlobMedia } from "../lib/post-video";
 import { HEADING_RULE, parseJson, reviewReadability, rewriteAsk, type GeneratedDevlog } from "./generate";
 import { CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
 import { createMessage } from "./models";
@@ -29,6 +36,8 @@ import { checkSafety, SafetyBlockError } from "./safety";
 import { fmtTally, noteUsage, takeUsage } from "./usage";
 
 export const MIN_LAB_NOTES = 3;
+/** 랩로그 검수 기간 — 발행 뒤 이만큼 관리자에게만 보인다 (12/13) */
+export const REVIEW_MS = 24 * 3600_000;
 const ROOT = process.cwd();
 const LAB_DIR = path.join(ROOT, "content", "lab");
 const NOTES_DIR = path.join(ROOT, "content", "lab-notes");
@@ -56,6 +65,80 @@ export interface LabNote {
   imageNote?: string;
   /** 메모에 캡처가 없어 웹에서 찾아 넣은 그림의 출처 — 캡션 끝에 링크로 붙는다 (lib/post-video.ts PostCredit) */
   imageCredit?: { name: string; url?: string };
+  /** 리서치(content/lab-research/<주제>/)를 메모와 같은 재료로 넘길 때 — text에는 요약이 들어간다 (12/13) */
+  research?: { title: string; titleEn?: string; excerpt: string };
+  /** 리서치 본문의 그림 — 글 모델이 "pic" 번호로 골라 본문에 넣는다. 표시 자리(marks)는 리서치를 쓸 때 정한 것 그대로 */
+  pics?: LabPic[];
+}
+
+export interface LabPic {
+  src: string;
+  width: number;
+  height: number;
+  caption: string;
+  marks?: { x: number; y: number; w: number; h: number }[];
+  credit?: { name: string; url?: string };
+}
+
+/** 이 사이트 그림이거나, 공개 전 소스의 Blob 그림 (lib/lab-blob.ts) */
+const okImage = (v: unknown): v is string => typeof v === "string" && (IMAGE_RE.test(v) || isBlobMedia(v));
+
+/** 리서치 본문을 글 재료로 넘길 만큼만 — 소제목·문단을 그대로, 앞에서 이만큼 */
+const RESEARCH_EXCERPT = 2500;
+
+function researchSource(r: LabResearch): LabNote {
+  return {
+    id: r.id,
+    at: r.at,
+    ...(r.tool ? { tool: r.tool } : {}),
+    text: r.summary,
+    ...(r.summaryEn ? { textEn: r.summaryEn } : {}),
+    research: { title: r.title, ...(r.titleEn ? { titleEn: r.titleEn } : {}), excerpt: r.body.slice(0, RESEARCH_EXCERPT) },
+    ...(r.images.length
+      ? {
+          pics: r.images.map((v) => ({
+            src: v.src,
+            width: v.width,
+            height: v.height,
+            caption: v.caption,
+            ...(v.marks?.length ? { marks: v.marks.map(({ x, y, w, h }) => ({ x, y, w, h })) } : {}),
+            ...(v.credit ? { credit: v.credit } : {}),
+          })),
+        }
+      : {}),
+  };
+}
+
+/** 공개 전 소스 — 채팅에서 받은 메모·리서치는 Blob에 있다 (lib/lab-blob.ts, 12/13) */
+async function blobSources(slug: string): Promise<LabNote[]> {
+  if (!hasBlob()) return [];
+  const out: LabNote[] = [];
+  for (const x of await readPending(slug)) {
+    try {
+      if (x.kind === "note") {
+        const n = JSON.parse(x.text) as LabNote;
+        if (typeof n?.id !== "string" || typeof n.at !== "string" || typeof n.text !== "string") continue;
+        out.push(n.image && !okImage(n.image) ? { ...n, image: undefined } : n);
+      } else {
+        const r = parseResearch(slug, x.text, { blob: true });
+        if (r) out.push(researchSource(r));
+      }
+    } catch {
+      // 깨진 파일은 건너뛴다
+    }
+  }
+  return out.filter((n) => !isHiddenLabNote(slug, n.id));
+}
+
+/**
+ * 이번 밤 재료 전부 — 메모와 리서치를 남긴 순서로. 리서치는 메모처럼 하나로 센다 (소스 3개면 글).
+ * 레포에 있는 것(이미 공개된 소스와 12/13 전에 적은 미룬 메모)과 Blob의 공개 전 소스를 합친다
+ */
+export async function loadSources(slug: string): Promise<LabNote[]> {
+  const repo = [...loadNotes(slug), ...loadResearch(slug).map(researchSource)];
+  const blob = await blobSources(slug);
+  const ids = new Set(repo.map((n) => n.id));
+  return [...repo, ...blob.filter((n) => !ids.has(n.id))].sort((a, b) => a.at.localeCompare(b.at));
 }
 
 export interface LabState {
@@ -93,7 +176,7 @@ export function loadNotes(slug: string): LabNote[] {
   const raw = readJson<unknown[]>(path.join(NOTES_DIR, `${slug}.json`), []);
   return (Array.isArray(raw) ? raw : [])
     .filter((n): n is LabNote => Boolean(n) && typeof n === "object" && typeof (n as LabNote).id === "string" && typeof (n as LabNote).at === "string" && typeof (n as LabNote).text === "string")
-    .map((n) => (n.image && !IMAGE_RE.test(n.image) ? { ...n, image: undefined } : n))
+    .map((n) => (n.image && !okImage(n.image) ? { ...n, image: undefined } : n))
     // 관리자가 숨긴 메모는 글 재료로 쓰지 않는다 (content/visibility.json의 lnote)
     .filter((n) => !isHiddenLabNote(slug, n.id))
     .sort((a, b) => a.at.localeCompare(b.at));
@@ -132,6 +215,12 @@ const SYSTEM = `당신은 "vibelog"의 랩로그 작성자입니다. vibelog는 
 - 줄기에 들어가지 않는 메모, 무엇을 하다가 남긴 것인지 재료만으로 알 수 없는 메모는 글에 넣지 않고
   "held"에 번호를 적습니다. 그 메모는 다음 글 재료로 넘어갑니다. 억지로 끼워 넣지 않습니다.
 
+## 리서치
+"(리서치)"가 붙은 재료는 메모를 남긴 사람이 정리 안 된 생각을 남기고, 그것을 웹에서 찾아본 글입니다. 제목·요약·본문 발췌가 있습니다.
+- 리서치에 적힌 사실은 "찾아보니"처럼 찾아본 것으로 씁니다. 제가 직접 겪은 것처럼 쓰지 않습니다.
+- 리서치 본문에 없는 숫자·사실을 더하지 않습니다. 출처 이름은 쓰지 않습니다(리서치 페이지가 따로 보여 줍니다).
+- 메모와 리서치가 같은 이야기를 하면 메모(겪은 일)를 줄기로, 리서치를 그 까닭이나 배경으로 씁니다.
+
 ## 캡처
 캡처가 붙은 메모 중 글을 이해하는 데 도움이 되는 것은 본문 문단 사이에 넣습니다. "images"에 메모 번호,
 섹션(did 뭘 했나 / why 왜 / next 다음 할 것), 그 섹션의 몇 번째 문단 뒤인지(0부터), 캡션을 적습니다.
@@ -139,6 +228,8 @@ const SYSTEM = `당신은 "vibelog"의 랩로그 작성자입니다. vibelog는 
 - 캡션은 한 줄(한국어 30자 안팎, 마침표 없이). 캡처를 보지 않은 사람이 무엇을 보는지 알 수 있게.
   "캡처 설명"이 있으면 그것을 바탕으로 쓰고, 없으면 메모 문장에서 그 캡처가 보여 주는 것만 씁니다.
 - held에 넣은 메모의 캡처는 넣지 않습니다. 한 메모의 캡처는 한 번만.
+- 리서치의 그림은 "pic"에 그 리서치의 그림 번호를 함께 적어 고릅니다. 한 리서치에서 그림 여럿을 고를 수 있습니다.
+  그 그림에 표시가 있으면 본문이 그 자리를 가리키게 씁니다.
 - "웹에서 찾아 넣은 그림"은 내가 찍은 화면이 아닙니다. 본문에서 "제 화면"처럼 쓰지 않고, 캡션은 그림이
   무엇인지만 씁니다(출처는 화면이 따로 붙입니다).
 
@@ -168,10 +259,12 @@ ${HEADING_RULE}
 제목이 말하지 않은 것 하나를 씁니다.
 
 반드시 아래 JSON 하나만 출력합니다 (코드펜스 없이):
-{"title": "한국어 제목 (…했습니다 체)", "titleEn": "English title", "summary": "한국어 요약 한 문장", "summaryEn": "English summary sentence", "ko": "한국어 마크다운", "en": "English markdown", "held": [미룬 메모 번호], "images": [{"note": 메모 번호, "section": "did", "after": 0, "caption": "한국어 캡션", "captionEn": "English caption"}]}`;
+{"title": "한국어 제목 (…했습니다 체)", "titleEn": "English title", "summary": "한국어 요약 한 문장", "summaryEn": "English summary sentence", "ko": "한국어 마크다운", "en": "English markdown", "held": [미룬 메모 번호], "images": [{"note": 메모 번호, "pic": 리서치 그림 번호(리서치일 때만), "section": "did", "after": 0, "caption": "한국어 캡션", "captionEn": "English caption"}]}`;
 
 interface LabImageAsk {
   note: number;
+  /** 리서치의 그림 번호 (1부터) */
+  pic?: number;
   section: "did" | "why" | "next";
   after: number;
   caption: string;
@@ -243,6 +336,14 @@ export function buildLabPrompt(topic: Topic, notes: LabNote[], date: string, rec
   if (devlogs.length) parts.push("## 그 무렵의 데브로그 (배경)", ...devlogs);
   if (shapes.length) parts.push(repeatWriteBlock(shapes, "글"));
   notes.forEach((n, i) => {
+    if (n.research) {
+      const lines = [`## 메모 ${i + 1} (리서치) — ${n.at}`, `제목: ${n.research.title}`];
+      if (n.tool) lines.push(`쓰던 도구: ${n.tool}`);
+      lines.push("요약:", quote(n.text), "본문 발췌:", quote(n.research.excerpt));
+      (n.pics ?? []).forEach((p, k) => lines.push(`그림 ${k + 1}: ${p.credit ? `웹에서 찾아 넣은 그림 (${p.credit.name})` : "캡처"} — ${p.caption}${p.marks?.length ? ` (표시한 자리 ${p.marks.length}곳)` : ""}`));
+      parts.push(lines.join("\n"));
+      return;
+    }
     const lines = [`## 메모 ${i + 1} — ${n.at}`];
     if (n.tool) lines.push(`쓰던 도구: ${n.tool}`);
     if (n.task) lines.push(`하던 일: ${n.task}`);
@@ -270,12 +371,24 @@ export function parseLab(text: string, notes: LabNote[]): GeneratedLab {
   const raw = JSON.parse(cleaned.slice(cleaned.indexOf("{"), cleaned.lastIndexOf("}") + 1)) as { held?: unknown; images?: unknown };
   const okNum = (v: unknown): v is number => typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= notes.length;
   const held = [...new Set((Array.isArray(raw.held) ? raw.held : []).filter(okNum))];
-  const seen = new Set<number>();
+  const seen = new Set<string>();
+  const hasPic = (x: LabImageAsk) => {
+    const n = notes[x.note - 1];
+    if (n.research) return Number.isInteger(x.pic) && x.pic! >= 1 && x.pic! <= (n.pics?.length ?? 0);
+    return Boolean(n.image);
+  };
   const images = (Array.isArray(raw.images) ? raw.images : [])
     .filter((x): x is LabImageAsk => Boolean(x) && typeof x === "object")
-    .filter((x) => okNum(x.note) && notes[x.note - 1].image && !held.includes(x.note) && ["did", "why", "next"].includes(x.section) && typeof x.caption === "string" && x.caption.trim().length > 0)
-    .filter((x) => !seen.has(x.note) && Boolean(seen.add(x.note)))
-    .map((x) => ({ note: x.note, section: x.section, after: Number.isInteger(x.after) && x.after >= 0 ? x.after : 0, caption: x.caption.trim().slice(0, 80), ...(typeof x.captionEn === "string" && x.captionEn.trim() ? { captionEn: x.captionEn.trim().slice(0, 120) } : {}) }));
+    .filter((x) => okNum(x.note) && hasPic(x) && !held.includes(x.note) && ["did", "why", "next"].includes(x.section) && typeof x.caption === "string" && x.caption.trim().length > 0)
+    .filter((x) => !seen.has(`${x.note}/${x.pic ?? 0}`) && Boolean(seen.add(`${x.note}/${x.pic ?? 0}`)))
+    .map((x) => ({
+      note: x.note,
+      ...(notes[x.note - 1].research ? { pic: x.pic } : {}),
+      section: x.section,
+      after: Number.isInteger(x.after) && x.after >= 0 ? x.after : 0,
+      caption: x.caption.trim().slice(0, 80),
+      ...(typeof x.captionEn === "string" && x.captionEn.trim() ? { captionEn: x.captionEn.trim().slice(0, 120) } : {}),
+    }));
   return { ...base, held, images };
 }
 
@@ -311,9 +424,12 @@ export async function writeLabPost(topic: Topic, notes: LabNote[], date: string)
 }
 
 /** 랩로그 파일 — 글이 쓴 메모와 본문 캡처. 미룬 메모는 넣지 않는다 */
-export function labPostText(slug: string, date: string, d: GeneratedLab, notes: LabNote[]): string {
+export function labPostText(slug: string, date: string, d: GeneratedLab, notes: LabNote[], reviewUntil = new Date(Date.now() + REVIEW_MS).toISOString()): string {
   const used = notes.filter((_, i) => !d.held.includes(i + 1));
-  const noteRefs = used.map((n) => ({
+  const researchRefs = used
+    .filter((n) => n.research)
+    .map((n) => ({ id: n.id, at: n.at, title: n.research!.title, ...(n.research!.titleEn ? { titleEn: n.research!.titleEn } : {}) }));
+  const noteRefs = used.filter((n) => !n.research).map((n) => ({
     // id는 메모 하나를 숨길 때 쓴다 (lib/visibility.ts lnote)
     id: n.id,
     at: n.at,
@@ -324,19 +440,25 @@ export function labPostText(slug: string, date: string, d: GeneratedLab, notes: 
     ...(n.image ? { image: n.image } : {}),
     ...(n.image && n.imageCredit ? { imageCredit: n.imageCredit } : {}),
   }));
+  // 메모의 캡처, 또는 리서치가 고른 그림 — 크기·표시 자리·출처는 소스에 적힌 값 그대로
   const images = d.images
-    .map((x) => ({ x, n: notes[x.note - 1] }))
-    .filter(({ n }) => n.image && n.width && n.height)
-    .map(({ x, n }) => ({
+    .map((x) => {
+      const n = notes[x.note - 1];
+      const p = x.pic ? n.pics?.[x.pic - 1] : undefined;
+      const pic = p ?? (n.image ? { src: n.image, width: n.width, height: n.height, marks: n.marks, credit: n.imageCredit } : undefined);
+      return { x, pic };
+    })
+    .filter(({ pic }) => pic?.src && pic.width && pic.height)
+    .map(({ x, pic }) => ({
       section: x.section,
       after: x.after,
-      src: n.image,
+      src: pic!.src,
       caption: x.caption,
       ...(x.captionEn ? { captionEn: x.captionEn } : {}),
-      width: n.width,
-      height: n.height,
-      ...(n.marks?.length ? { marks: n.marks } : {}),
-      ...(n.imageCredit ? { credit: n.imageCredit } : {}),
+      width: pic!.width,
+      height: pic!.height,
+      ...(pic!.marks?.length ? { marks: pic!.marks } : {}),
+      ...(pic!.credit ? { credit: pic!.credit } : {}),
     }));
   const fm = [
     "---",
@@ -347,6 +469,9 @@ export function labPostText(slug: string, date: string, d: GeneratedLab, notes: 
     `date: "${date}"`,
     `lab: ${JSON.stringify(slug)}`,
     `notes: ${JSON.stringify(noteRefs)}`,
+    ...(researchRefs.length ? [`research: ${JSON.stringify(researchRefs)}`] : []),
+    // 발행 뒤 24시간은 관리자만 본다 — 인식 배치가 이 시각이 지나면 줄을 지워 공개한다 (scripts/lab-release.ts)
+    `reviewUntil: ${JSON.stringify(reviewUntil)}`,
     ...(images.length ? [`images: ${JSON.stringify(images)}`] : []),
     "---",
   ].join("\n");
@@ -369,14 +494,14 @@ export async function runLabLogs(date: string, runLines: RunLine[]): Promise<num
   let fresh = 0;
   let written = 0;
   for (const topic of topics) {
-    const notes = loadNotes(topic.slug);
+    const notes = await loadSources(topic.slug);
     const { since, heldBefore, picked } = pickLabWindow(notes, state[topic.slug], date);
     fresh += picked.length;
     if (picked.length < MIN_LAB_NOTES) {
       if (picked.length)
         runLines.push({
-          text: `skip     · ${topic.slug} 메모가 아직 ${picked.length}개 — ${MIN_LAB_NOTES}개가 모이면 랩로그를 씁니다`,
-          textEn: `skip     · ${topic.slug} ${picked.length} note${picked.length === 1 ? "" : "s"} so far — a lab log comes at ${MIN_LAB_NOTES}`,
+          text: `skip     · ${topic.slug} 소스가 아직 ${picked.length}개 — ${MIN_LAB_NOTES}개가 모이면 랩로그를 씁니다`,
+          textEn: `skip     · ${topic.slug} ${picked.length} source${picked.length === 1 ? "" : "s"} so far — a lab log comes at ${MIN_LAB_NOTES}`,
         });
       continue;
     }
@@ -391,21 +516,22 @@ export async function runLabLogs(date: string, runLines: RunLine[]): Promise<num
         // 줄기에 들어간 메모가 모자라면 이번엔 쓰지 않는다 — 처리 위치를 옮기지 않아 다음 밤에 다시 본다
         takeUsage("lab");
         runLines.push({
-          text: `skip     · ${topic.slug} 이어지는 메모가 ${usedCount}개뿐이라 랩로그를 미룹니다`,
-          textEn: `skip     · ${topic.slug} only ${usedCount} notes fit one story — lab log postponed`,
+          text: `skip     · ${topic.slug} 이어지는 소스가 ${usedCount}개뿐이라 랩로그를 미룹니다`,
+          textEn: `skip     · ${topic.slug} only ${usedCount} sources fit one story — lab log postponed`,
         });
         continue;
       }
       const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...d.images.map((x) => `${x.caption}\n${x.captionEn ?? ""}`)].join("\n\n"));
       if (out.flags.length > 0) throw new SafetyBlockError("랩로그", out.flags);
-      fs.mkdirSync(path.dirname(file), { recursive: true });
-      fs.writeFileSync(file, labPostText(topic.slug, date, d, picked));
+      // 검수 중인 글은 레포(공개)에 두지 않고 Blob에 둔다 — 공개될 때 scripts/lab-release.ts가 레포로 옮긴다 (12/13)
+      if (!hasBlob()) throw new Error("Blob 키가 없어 검수 중인 글을 둘 곳이 없습니다");
+      await putReviewLog(topic.slug, date, labPostText(topic.slug, date, d, picked));
       state[topic.slug] = { lastAt, lastDate: date, daySince: since, held, heldSince: heldBefore, lastRun: new Date().toISOString() };
       written++;
       const used = takeUsage("lab");
       runLines.push({
-        text: `lab      · ${topic.slug}/${date} 메모 ${usedCount}개로 랩로그 (ko, en)${held.length ? ` · ${held.length}개는 다음 글로` : ""}${d.rewritten ? ` · 막힌 문장 ${d.reviewed}개 고침` : ""} · ${fmtTally(used)}`,
-        textEn: `lab      · ${topic.slug}/${date} lab log from ${usedCount} notes (ko, en)${held.length ? ` · ${held.length} held for later` : ""} · ${fmtTally(used, "en")}`,
+        text: `lab      · ${topic.slug}/${date} 소스 ${usedCount}개로 랩로그 (ko, en) · 24시간 검수 뒤 공개${held.length ? ` · ${held.length}개는 다음 글로` : ""}${d.rewritten ? ` · 막힌 문장 ${d.reviewed}개 고침` : ""} · ${fmtTally(used)}`,
+        textEn: `lab      · ${topic.slug}/${date} lab log from ${usedCount} sources (ko, en) · public after a 24-hour review${held.length ? ` · ${held.length} held for later` : ""} · ${fmtTally(used, "en")}`,
       });
     } catch (err) {
       takeUsage("lab");
@@ -419,8 +545,8 @@ export async function runLabLogs(date: string, runLines: RunLine[]): Promise<num
   }
   if (fresh > 0)
     runLines.splice(head, 0, {
-      text: `collect  · 실험실 주제 ${topics.length}개, 글이 안 된 메모 ${fresh}개`,
-      textEn: `collect  · ${topics.length} lab topic${topics.length === 1 ? "" : "s"}, ${fresh} note${fresh === 1 ? "" : "s"} not yet in a log`,
+      text: `collect  · 실험실 주제 ${topics.length}개, 글이 안 된 소스 ${fresh}개`,
+      textEn: `collect  · ${topics.length} lab topic${topics.length === 1 ? "" : "s"}, ${fresh} source${fresh === 1 ? "" : "s"} not yet in a log`,
     });
   fs.writeFileSync(LAB_STATE_FILE, `${JSON.stringify(state, null, 2)}\n`);
   return written;
