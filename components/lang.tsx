@@ -23,6 +23,16 @@ const LangContext = createContext<{
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("ko");
   useEffect(() => {
+    // 공유 주소의 ?lang= 이 저장값보다 앞선다 — 영어 화면에서 공유한 링크는 받은 사람에게도 영어로 열린다 (12/13).
+    // 받은 사람의 저장값은 바꾸지 않고, 주소에서도 지운다(다시 열면 자기 설정으로 본다)
+    const u = new URL(window.location.href);
+    const fromUrl = u.searchParams.get("lang");
+    if (fromUrl === "en" || fromUrl === "ko") {
+      setLangState(fromUrl);
+      u.searchParams.delete("lang");
+      window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
+      return;
+    }
     try {
       const stored = localStorage.getItem(KEY);
       if (stored === "en") setLangState("en");

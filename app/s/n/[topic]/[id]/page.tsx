@@ -18,6 +18,7 @@ export const dynamic = "force-dynamic";
 
 interface Props {
   params: Promise<{ topic: string; id: string }>;
+  searchParams: Promise<{ lang?: string }>;
 }
 
 async function find(topic: string, id: string): Promise<LabNoteRef | undefined> {
@@ -31,14 +32,15 @@ async function find(topic: string, id: string): Promise<LabNoteRef | undefined> 
 
 const short = (s: string) => (s.length > 120 ? `${s.slice(0, 119)}…` : s);
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { topic, id } = await params;
+  const en = (await searchParams).lang === "en"; // 영어 화면에서 공유한 주소 — 미리보기 카드도 영어로
   const n = await find(topic, id);
   const t = labTopicOf(topic);
   if (!n || !t) return { title: topic, robots: { index: false } };
-  const title = `${t.name} · 메모`;
-  const description = short(n.text);
-  const url = `/s/n/${topic}/${id}`;
+  const title = en ? `${t.nameEn || t.name} · Note` : `${t.name} · 메모`;
+  const description = short(en ? n.textEn || n.text : n.text);
+  const url = `/s/n/${topic}/${id}${en ? "?lang=en" : ""}`;
   const images = n.image ? [{ url: n.image }] : undefined;
   return {
     title,
@@ -49,17 +51,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function SharedLabNote({ params }: Props) {
+export default async function SharedLabNote({ params, searchParams }: Props) {
   const { topic, id } = await params;
+  const en = (await searchParams).lang === "en";
   const n = await find(topic, id);
   const t = labTopicOf(topic);
   if (!n || !t) notFound();
   return (
     <ShareLanding
-      to={`/lab/${topic}?tab=notes&open=${encodeURIComponent(id)}`}
+      to={`/lab/${topic}?tab=notes&open=${encodeURIComponent(id)}${en ? "&lang=en" : ""}`}
       image={n.image}
-      title={t.name}
-      text={n.text}
+      title={en ? t.nameEn || t.name : t.name}
+      text={en ? n.textEn || n.text : n.text}
       label={{ ko: "메모 보기", en: "View note" }}
     />
   );
