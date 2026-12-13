@@ -69,7 +69,7 @@ type RunLine = { text: string; textEn?: string; kind?: "cmd" | "ok" | "fail" };
 async function screenInput(a: RepoActivity): Promise<{ material: RepoActivity | null; line: RunLine }> {
   const texts = [
     ...a.commits.map((c) => withoutTrailers(c.message)),
-    ...a.mergedPRs.map((p) => `${p.title}\n${p.body}`),
+    ...a.mergedPRs.map((p) => `${p.title}\n${p.body}\n${p.commits.map((c) => c.message).join("\n")}`),
     ...a.devlogFiles.map((f) => f.content),
   ];
   const v = await checkSafetyMany(texts);
@@ -489,6 +489,58 @@ async function writeDevlog(
     .filter(([sha]) => cached.has(sha))
     .map(([sha]) => [sha, cached.get(sha)]);
 
+  // 커밋을 PR 제목 아래 묶는다 (12/13) — PR은 작업 한 건이라 제목 한 줄이 그 아래 커밋들이 무슨
+  // 일이었는지 말한다. PR 수만 세던 때(prs)는 Claude가 작업마다 열고 바로 병합하는 PR이라
+  // 방문자에게 뜻이 없었다. PR은 대부분 스쿼시로 병합돼 main에는 커밋 하나만 남으므로,
+  // PR 브랜치의 원래 커밋을 같이 적어 화면이 그 커밋들을 제목 아래 펼친다.
+  // 이 글의 커밋이 들어 있는 PR만 적고, 원래 커밋이 하나뿐인 PR은 화면이 묶지 않는다.
+  const inPost = new Set(shas.map(([sha]) => sha));
+  const pulls = a.mergedPRs
+    .map((p) => ({ p, own: [...new Set(p.shas.map((x) => x.slice(0, 7)))].filter((x) => inPost.has(x)) }))
+    .filter(({ own }) => own.length > 0)
+    .sort((x, y) => x.p.number - y.p.number);
+  const oldPullEn = new Map<number, string>();
+  try {
+    const old = matter(fs.readFileSync(file, "utf8")).data;
+    if (Array.isArray(old.pulls))
+      for (const g of old.pulls) {
+        if (!Array.isArray(g)) continue;
+        if (g[2]) oldPullEn.set(Number(g[0]), String(g[2]));
+        if (Array.isArray(g[4])) for (const c of g[4]) if (Array.isArray(c) && c[2]) cached.set(String(c[0]), String(c[2]));
+      }
+  } catch {
+    // 파일 없음
+  }
+  // 앞 PR의 브랜치 위에서 이어 만든 PR은 앞 PR의 커밋까지 같이 딸려 온다 — 앞 PR에 이미 펼친
+  // 커밋은 뒤 PR에서 뺀다 (번호 순서로 본다)
+  const used = new Set<string>();
+  for (const x of pulls) {
+    x.p = { ...x.p, commits: x.p.commits.filter((c) => !used.has(c.sha)) };
+    if (x.p.commits.length > 1) for (const c of x.p.commits) used.add(c.sha);
+  }
+  const grouped = pulls.filter(({ p }) => p.commits.length > 1);
+  const titleNeed = grouped.filter(({ p }) => !oldPullEn.has(p.number));
+  const innerNeed = grouped.flatMap(({ p }) => p.commits).filter((c) => !cached.has(c.sha.slice(0, 7)));
+  try {
+    const translated = await translateCommitLines([
+      ...titleNeed.map(({ p }) => p.title),
+      ...innerNeed.map((c) => c.message.split("\n")[0]),
+    ]);
+    titleNeed.forEach(({ p }, i) => oldPullEn.set(p.number, translated[i]));
+    innerNeed.forEach((c, i) => cached.set(c.sha.slice(0, 7), translated[titleNeed.length + i]));
+  } catch (err) {
+    console.warn(`- ${repo}/${date} PR 제목·커밋 번역 실패 (ko로 폴백):`, err);
+  }
+  const pullRows = pulls.map(({ p, own }) => [
+    p.number,
+    p.title,
+    oldPullEn.get(p.number) ?? "",
+    own,
+    p.commits.length > 1
+      ? p.commits.map((c) => [c.sha.slice(0, 7), c.message.split("\n")[0], cached.get(c.sha.slice(0, 7)) ?? ""])
+      : [],
+  ]);
+
   const frontmatter = [
     "---",
     `title: ${JSON.stringify(d.title)}`,
@@ -501,7 +553,7 @@ async function writeDevlog(
     `failStory: ${d.failStory === true}`,
     ...(typeof d.shortWorthy === "boolean" ? [`shortWorthy: ${d.shortWorthy}`] : []),
     ...(d.continues ? [`continues: "${d.continues}"`] : []),
-    `prs: ${a.mergedPRs.length}`,
+    ...(pullRows.length > 0 ? [`pulls: ${JSON.stringify(pullRows)}`] : []),
     `shas: ${JSON.stringify(shas)}`,
     ...(shasEn.length > 0 ? [`shasEn: ${JSON.stringify(shasEn)}`] : []),
     "---",

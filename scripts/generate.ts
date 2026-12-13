@@ -14,7 +14,7 @@ import { plainExamples, plainReviewItems, plainWriteRules } from "./plain-meanin
 import { recentDevlogShapes, REPEAT_TAG, repeatReviewBlock, repeatWriteBlock } from "./recent-shapes";
 
 export type { Readability, Unclear };
-import type { RepoActivity } from "./collect";
+import { MAX_PRS, type RepoActivity } from "./collect";
 
 export interface GeneratedDevlog {
   title: string;
@@ -258,7 +258,7 @@ function buildUserPrompt(
   if (a.mergedPRs.length > 0) {
     parts.push(
       "## 머지된 PR",
-      ...a.mergedPRs.map((p) => `- #${p.number} ${p.title}\n${p.body}`),
+      ...a.mergedPRs.slice(0, MAX_PRS).map((p) => `- #${p.number} ${p.title}\n${p.body}`),
     );
   }
   if (a.commits.length > 0) {
