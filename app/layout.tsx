@@ -108,7 +108,7 @@ export default function RootLayout({
               name: "vibelog",
               url: SITE_URL,
               description:
-                "바이브 코딩으로 만들고 운영하는 것들의 제작기를 자동 발행하는 블로그",
+                "바이브 코딩으로 만들고 운영하는 것들의 제작기를 자동으로 쓰는 블로그",
               inLanguage: "ko",
               author: { "@type": "Person", name: "Jessi" },
             }),
