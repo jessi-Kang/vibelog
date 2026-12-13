@@ -737,16 +737,18 @@ async function main(): Promise<void> {
         channelLines.push({ text: "channel  · 실패", textEn: "channel  · failed", kind: "fail" });
       }
     }
-    try {
-      // 손으로 띄운 `lab` 실행은 맥락 표시가 없어도 창 전체로 쓴다 (scripts/lab-log.ts)
-      await runLabLogs(today, labLines, { manual: labOnly });
-    } catch (err) {
-      console.error("[lab] 단계 실패:", hideHosts(err));
-      labLines.push({ text: "lab      · 실패", textEn: "lab      · failed", kind: "fail" });
+    // 랩로그는 손으로 띄운 `lab` 입력에서만 API로 쓴다 — 평소에는 메모를 받은 세션이 직접 쓴다 (scripts/lab-source.ts post)
+    if (labOnly) {
+      try {
+        await runLabLogs(today, labLines);
+      } catch (err) {
+        console.error("[lab] 단계 실패:", hideHosts(err));
+        labLines.push({ text: "lab      · 실패", textEn: "lab      · failed", kind: "fail" });
+      }
     }
-    markTried(labOnly ? ready.filter((r) => r.kind === "lab") : ready);
-    writeRunSections(labOnly ? { lab: labLines } : { channel: channelLines, lab: labLines });
-    for (const l of [...channelLines, ...labLines]) console.log(l.text);
+    markTried(ready);
+    writeRunSections(labOnly ? { lab: labLines } : { channel: channelLines });
+    for (const l of [...channelLines, ...(labOnly ? labLines : [])]) console.log(l.text);
     return;
   }
 
@@ -1067,14 +1069,8 @@ async function main(): Promise<void> {
     channelLines.push({ text: "channel  · 실패 — 레포 글은 계속", textEn: "channel  · failed — repo posts continue", kind: "fail" });
   }
 
-  // 랩로그 — 실험실 주제의 메모로 쓰는 글 (scripts/lab-log.ts). 채널로그처럼 따로 가고 실패해도 레포 글을 막지 않는다
-  const labLines: RunLine[] = [];
-  try {
-    await runLabLogs(todayKST(), labLines);
-  } catch (err) {
-    console.error("[lab] 단계 실패:", hideHosts(err));
-    labLines.push({ text: "lab      · 실패 — 레포 글은 계속", textEn: "lab      · failed — repo posts continue", kind: "fail" });
-  }
+  // 랩로그는 밤 실행이 쓰지 않는다 (12/14) — 메모를 받은 세션이 맥락이 맞으면 그 자리에서 직접 쓴다
+  // (scripts/lab-source.ts post). API로 쓰면 멤버십과 따로 비용이 든다. 손으로 띄운 `lab` 입력만 API로 쓴다
 
   // 쇼츠보다 먼저 projects.json을 갱신한다 — 쇼츠(script.ts)가 여기서
   // homepage(데모 URL)·theme을 읽으므로, 이 실행에서 처음 감지된 배포
@@ -1194,7 +1190,7 @@ async function main(): Promise<void> {
     text: "publish  · content 커밋 뒤 vercel 자동 배포",
     textEn: "publish  · commit content, then vercel auto-deploy",
   });
-  writeRunSections({ devlog: runLines, channel: channelLines, lab: labLines });
+  writeRunSections({ devlog: runLines, channel: channelLines });
   fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + "\n");
   console.log("projects.json / state.json / run.json 갱신 완료");
   if (failed > 0) process.exitCode = 1;

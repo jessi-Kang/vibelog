@@ -11,14 +11,11 @@
  * - `lab/pending/<주제>/research-<id>-….md` — 리서치 한 편 (content/lab-research 파일과 같은 꼴)
  * - `lab/pending/<주제>/media/<이름>-….<확장자>` — 메모·리서치 그림
  * - `lab/review/<주제>/<날짜>-….md` — 검수 중인 랩로그 (content/lab 파일과 같은 꼴, 그림은 Blob 주소)
- * - `lab/ready/<주제>-….json` — 한 글로 묶을 메모 id들 `{at, ids}`. 랩로그는 개수가 아니라 이 표시가 있을 때만 쓴다
  */
 import { del, list, put } from "@vercel/blob";
 
 export const LAB_PENDING = "lab/pending/";
 export const LAB_REVIEW = "lab/review/";
-/** 글로 묶일 맥락이 모인 메모 — 메모를 받은 세션이 판단해 적는다 (12/14, scripts/lab-source.ts ready) */
-export const LAB_READY = "lab/ready/";
 const TOPIC_RE = /^[a-z0-9-]{1,40}$/;
 const ID_RE = /^[A-Za-z0-9._-]{1,100}$/;
 
@@ -137,38 +134,3 @@ export async function readReviewLogs(): Promise<{ topic: string; date: string; u
   return out.filter((x): x is NonNullable<typeof x> => x !== null);
 }
 
-export interface LabReady {
-  topic: string;
-  at: string;
-  ids: string[];
-  url: string;
-}
-
-/** 한 글로 묶을 메모를 적는다 — 같은 주제의 앞 표시는 지운다 */
-export async function putReady(topic: string, ids: string[]): Promise<LabReady> {
-  checkTopic(topic);
-  if (!ids.length || ids.some((i) => !ID_RE.test(i))) throw new Error("메모 id가 틀렸습니다");
-  const old = (await listLab(`${LAB_READY}${topic}-`)).map((b) => b.url);
-  const at = new Date().toISOString();
-  const b = await put(`${LAB_READY}${topic}.json`, JSON.stringify({ at, ids }), { access: "public", addRandomSuffix: true, contentType: "application/json" });
-  if (old.length) await del(old);
-  return { topic, at, ids, url: b.url };
-}
-
-/** 주제마다 가장 늦은 표시 */
-export async function readReady(): Promise<Map<string, LabReady>> {
-  const out = new Map<string, LabReady>();
-  for (const b of await listLab(LAB_READY)) {
-    const m = /^lab\/ready\/([a-z0-9-]{1,40})-[A-Za-z0-9]+\.json$/.exec(b.pathname);
-    if (!m) continue;
-    try {
-      const j = JSON.parse(await readBlobText(b.url)) as { at?: unknown; ids?: unknown };
-      if (typeof j.at !== "string" || !Array.isArray(j.ids)) continue;
-      const r = { topic: m[1], at: j.at, ids: j.ids.filter((x): x is string => typeof x === "string"), url: b.url };
-      if (!out.has(r.topic) || out.get(r.topic)!.at < r.at) out.set(r.topic, r);
-    } catch {
-      // 깨진 표시는 건너뛴다
-    }
-  }
-  return out;
-}
