@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { lnoteId } from "@/lib/item-id";
+import type { PostMark } from "@/lib/post-video";
 import { useLiveHidden } from "./live-hidden";
 import { HiddenChip, usePrivate } from "./private-data";
 import { VisibilityToggle } from "./visibility-toggle";
@@ -19,6 +20,10 @@ export interface LabNote {
   image?: string;
   /** 메모에 캡처가 없어 웹에서 찾아 넣은 그림의 출처 */
   imageCredit?: { name: string; url?: string };
+  /** 그림 크기와 글이 가리키는 자리 — 상세 보기가 원래 비율로 그리고 테두리를 얹는다 */
+  width?: number;
+  height?: number;
+  marks?: PostMark[];
   /** 관리자가 이 메모 하나를 숨겼다 — 관리자 자료(app/api/private)에서 온 것만 붙는다 */
   hidden?: boolean;
   /** 아직 공개되지 않은 소스 — 숨김 칩만 붙이고 눈 아이콘은 두지 않는다(공개는 그 소스를 쓴 글이 공개될 때 같이 된다) */
