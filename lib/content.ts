@@ -525,16 +525,11 @@ export function parseHeadings(markdown: string): SectionHeadings {
 /**
  * 목록·카드의 요약 — 본문 "뭘 했나"의 첫 문장을 쓴다.
  *
- * 첫 문장이 길면 목록이 들쭉날쭉해진다. 실제로 한 편만 86자라 다른 줄(17~48자)
- * 사이에서 통째로 튀었다.
- * 그래서 넘치면 절(節) 경계에서 끊고 줄임표를 붙인다 — 목록의 요약은 완결된
- * 문장이 아니라 미끼다. 본문은 건드리지 않는다 (파이프라인이 쓴 글이다).
- *
- * 근본은 첫 문장을 짧게 쓰게 하는 것이고 그건 프롬프트에 넣었다 (generate.ts).
- * 여기는 이미 발행된 글과 앞으로의 예외를 받아 내는 자리다.
+ * 문장은 자르지 않고 통째로 넘긴다. 길이는 화면이 정한다 — 목록은 두 줄까지 보이고
+ * 넘칠 때만 CSS가 말줄임을 붙인다(components/vibelog.tsx `PostRow`). 글자 수로 자르던
+ * 때(55자)는 폭이 남는 데스크톱에서도 문장 가운데에 "…"가 붙었고, 글 모델이 따로 쓴
+ * 요약(frontmatter summary)은 완결 문장이라 한 목록에 둘이 섞였다 (12/13).
  */
-const SUMMARY_MAX = 55;
-const SUMMARY_CUT = 50;
 
 /** 글자 두 개씩 묶은 조각이 얼마나 겹치나 (0–1). 띄어쓰기·문장부호는 보지 않는다 */
 export function bigramOverlap(a: string, b: string): number {
@@ -570,13 +565,7 @@ function firstSentence(text?: string, title?: string): string | undefined {
   const fresh = title
     ? sentences.find((x) => bigramOverlap(x, title) < SAME_AS_TITLE)
     : undefined;
-  const one = (fresh ?? sentences[0] ?? plain.slice(0, 90)).trim();
-  if (one.length <= SUMMARY_MAX) return one;
-  const head = one.slice(0, SUMMARY_CUT);
-  // 쉼표·줄표 같은 절 경계가 있으면 거기서, 없으면 낱말 경계에서 끊는다
-  const clause = Math.max(head.lastIndexOf(", "), head.lastIndexOf(" — "));
-  const at = clause > 20 ? clause : head.lastIndexOf(" ");
-  return `${(at > 20 ? head.slice(0, at) : head).trimEnd()}…`;
+  return (fresh ?? sentences[0] ?? plain).trim();
 }
 
 /** 홈 잔디 재료 — 날짜(KST)별 0~23시 커밋 수. 파이프라인이 매일 밤 쌓는다 */
