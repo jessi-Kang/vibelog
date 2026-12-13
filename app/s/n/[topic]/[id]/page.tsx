@@ -12,10 +12,9 @@ import { isHiddenLabNote, isHiddenLabTopic } from "@/lib/visibility";
 import { hiddenIds, readLive } from "@/lib/live-visibility";
 import { ShareLanding } from "@/components/share-landing";
 
-export const revalidate = 600;
-export function generateStaticParams() {
-  return [];
-}
+// 바로 반영 숨김 목록(readLive)을 캐시 없이 읽으므로 요청마다 만든다 — 미리 만드는 페이지(ISR)로 두면 그 읽기에서
+// 런타임 오류(정적에서 동적으로 바뀜)가 나 500이 됐다. 공유 링크를 연 사람과 미리보기 읽는 쪽만 부른다
+export const dynamic = "force-dynamic";
 
 interface Props {
   params: Promise<{ topic: string; id: string }>;
