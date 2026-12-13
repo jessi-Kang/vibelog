@@ -146,8 +146,8 @@ export function SourceMenu({ state, set }: Ctx) {
         aria-controls={id}
         aria-label={en ? `Sort and filter: ${now}` : `정렬·거르기: ${now}`}
         onClick={() => setOpen(!open)}
-        className={`hit flex h-[30px] min-w-[30px] cursor-pointer items-center justify-center gap-1.5 rounded-md border px-[7px] text-sm transition-colors duration-150 sm:px-2.5 ${
-          changed ? "border-accent text-accent" : "border-line text-ink-soft hover:border-line-strong hover:text-ink"
+        className={`hit flex h-[30px] min-w-[30px] cursor-pointer items-center justify-center gap-1.5 -mr-[7px] rounded-md px-[7px] text-sm transition-colors duration-150 hover:bg-panel2 sm:-mr-2.5 sm:px-2.5 ${
+          changed ? "text-accent" : "text-ink-soft hover:text-ink"
         } ${open ? "bg-panel2" : ""}`}
       >
         <AdjustIcon />
