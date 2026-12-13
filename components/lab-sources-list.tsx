@@ -186,61 +186,40 @@ export function LabNotesList({ topic, notes: publicNotes }: { topic: string; not
   useOpenParam(notes, (n, v) => n.id === v && !n.pending && !n.hidden, setOpen);
   if (shown.length === 0) return null;
   const page = shown.slice(0, limit);
-  const groups: { tool: string; items: Note[] }[] = [];
-  for (const n of page) {
-    const t = n.tool ?? "";
-    const g = groups.find((x) => x.tool === t);
-    if (g) g.items.push(n);
-    else groups.push({ tool: t, items: [n] });
-  }
-  const hidden = shown.filter((n) => n.hidden);
-  const untils = [...new Set(hidden.map((n) => n.until))];
+  // 도구가 하나뿐이면 카드마다 같은 이름이 되풀이되므로 둘 이상일 때만 단다
+  const showTool = tools.length > 1;
   return (
     <div className="flex flex-col gap-6">
-      {hidden.length > 0 && (
-        <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-xs text-muted">
-          <EyeOff size={14} />
-          {en ? `${hidden.length} hidden note${hidden.length === 1 ? "" : "s"}` : `숨긴 메모 ${hidden.length}개`}
-          {untils.length === 1 && untils[0] && (
-            <>
-              <span aria-hidden="true">·</span>
-              <PublishAt at={untils[0]} />
-            </>
-          )}
-        </p>
-      )}
-      {groups.map((g) => (
-        <section key={g.tool || "-"} className="flex flex-col">
-          <h3 className="m-0 flex min-h-9 items-center gap-2 border-b border-line-strong">
-            <span className="font-sans text-sm font-bold text-ink">{g.tool || (en ? "Other" : "기타")}</span>
-            <span className="font-mono text-2xs tabular-nums text-muted">{g.items.length}</span>
-          </h3>
-          <ul className="m-0 list-none p-0">
-            {g.items.map((n) => (
-              <li key={n.id ?? n.at} className="border-b border-line last:border-b-0">
-                <button type="button" onClick={() => setOpen(n)} className="group flex min-h-12 w-full cursor-pointer items-center gap-3 py-2.5 text-left">
-                  <span className="min-w-0 flex-1 truncate font-sans text-sm text-ink-soft transition-colors duration-150 group-hover:text-ink">
-                    {en ? (n.textEn ?? n.text) : n.text}
+      <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2 xl:grid-cols-3">
+        {page.map((n) => (
+          <li key={n.id ?? n.at}>
+            <button
+              type="button"
+              onClick={() => setOpen(n)}
+              className="group flex h-full w-full cursor-pointer flex-col gap-3 rounded-md border border-line bg-panel p-4 text-left transition-colors duration-150 hover:border-line-strong"
+            >
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted">
+                {showTool && n.tool && <span className="font-sans text-xs font-bold text-ink-soft">{n.tool}</span>}
+                <span className="font-mono text-2xs tabular-nums">{day(n.at)}</span>
+                {n.hidden && (
+                  <span role="img" aria-label={en ? "Hidden note" : "숨긴 메모"}>
+                    <EyeOff size={14} />
                   </span>
-                  {n.image && (
-                    <span className="relative block h-8 w-12 flex-none overflow-hidden rounded-xs bg-panel2">
-                      <Image src={n.image} alt="" fill sizes="48px" className="object-cover object-top" />
-                    </span>
-                  )}
-                  <span className="flex flex-none items-center gap-2 text-muted">
-                    {n.hidden && (
-                      <span role="img" aria-label={en ? "Hidden note" : "숨긴 메모"}>
-                        <EyeOff size={14} />
-                      </span>
-                    )}
-                    <span className="font-mono text-2xs tabular-nums">{day(n.at)}</span>
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+                )}
+                {n.hidden && n.until && <PublishAt at={n.until} />}
+              </span>
+              <span className="line-clamp-4 font-sans text-sm leading-relaxed text-ink-soft transition-colors duration-150 group-hover:text-ink">
+                {en ? (n.textEn ?? n.text) : n.text}
+              </span>
+              {n.image && (
+                <span className="relative mt-auto block aspect-[16/9] w-full overflow-hidden rounded-sm bg-panel2">
+                  <Image src={n.image} alt="" fill sizes="(min-width: 1280px) 300px, (min-width: 768px) 45vw, 100vw" className="object-cover object-top" />
+                </span>
+              )}
+            </button>
+          </li>
+        ))}
+      </ul>
       {shown.length > limit && <MoreButton left={shown.length - limit} onClick={() => setLimit((l) => l + PAGE)} />}
       {open && <NoteDialog note={open} topic={topic} onClose={() => setOpen(null)} />}
     </div>
