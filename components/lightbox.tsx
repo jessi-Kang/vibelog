@@ -214,7 +214,7 @@ export function MediaLightbox({
         className={`absolute right-4 top-[max(1rem,env(safe-area-inset-top))] z-10 flex items-start gap-2 md:right-8 md:top-8 md:gap-3 ${overlayCls}`}
       >
         {media.share && !hiddenNow && <ShareButton path={media.share} size="lg" />}
-        {vis && <VisibilityToggle kind={vis.kind} id={vis.id} hidden={hiddenNow} size="lg" />}
+        {vis && <VisibilityToggle kind={vis.kind} id={vis.id} hidden={hiddenNow} size="lg" name={{ ko: media.label.replace(/^Short: | 쇼츠$/g, "") }} />}
         <button
           type="button"
           aria-label={site.lang === "en" ? "Close" : "닫기"}
