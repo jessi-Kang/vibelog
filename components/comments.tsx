@@ -13,7 +13,8 @@
  * DB가 없는 배포(DATABASE_URL 없음)에서는 아무것도 그리지 않는다.
  */
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { login, logout } from "@/app/actions/auth";
+import { login } from "@/app/actions/auth";
+import { signOutAndReload } from "@/lib/sign-out";
 import { useLang } from "./lang";
 import { PersonIcon } from "./person-icon";
 
@@ -418,7 +419,7 @@ function Writer({ me, onDone, onMe }: { me: Me; onDone: () => void; onMe: (m: Me
           label={en ? "My account" : "내 계정 메뉴"}
           items={[
             { label: me.mailReplies ? (en ? "Stop reply emails" : "답글 메일 받지 않기") : en ? "Get reply emails" : "답글 메일 받기", onSelect: toggleMail },
-            { label: en ? "Sign out" : "로그아웃", onSelect: () => logout(location.pathname) },
+            { label: en ? "Sign out" : "로그아웃", onSelect: () => void signOutAndReload() },
           ]}
         />
       </div>}
