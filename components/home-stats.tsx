@@ -187,12 +187,10 @@ export function HomeStats({
     <div className="flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between md:gap-8">
       {/* 좁은 화면에서도 2단 격자 — 한 줄로 흘리면 "3 + 1"로 애매하게 끊긴다
           */}
-      {/* 데스크톱은 잔디 옆에 나란히 세로 가운데로 맞추는데, 잔디 밑의 시각 눈금 줄(9px + 간격 6px)까지
-          높이로 쳐서 통계가 칸보다 14px 아래로 처졌다 (10/11). 같은 15px을 아래에 비워 칸 덩어리의
-          가운데에 맞춘다 — 눈금 줄 높이는 commit-heatmap.tsx에서 9px로 못 박았다.
-          거기서 조금 더 내린다(데스크톱 4px, 태블릿 2px): 글자 픽셀로는 위아래가 19px씩 같았는데, 위는 크고
-          밝은 숫자·아래는 작고 옅은 이름이라 눈에는 위로 치우쳐 보였다 (10/11) */}
-      <div className="flex flex-col gap-3 md:max-w-[440px] md:flex-1 md:gap-4 md:pb-[11px] lg:max-w-[480px] lg:gap-5 lg:pb-[7px]">
+      {/* 데스크톱은 잔디 옆에 나란히 두고 위아래 끝을 잔디 칸 덩어리에 맞춘다 (12/14) — "최근 7일"은 잔디 첫 줄
+          높이에, 숫자 아랫줄은 잔디 마지막 줄에. 세로 가운데로 맞추던 때는 머리글이 잔디 위로 떠 보였다.
+          아래 15px은 잔디 밑 시각 눈금 줄(9px + 간격 6px, commit-heatmap.tsx에서 못 박음)이다 */}
+      <div className="flex flex-col gap-3 md:max-w-[440px] md:flex-1 md:self-stretch md:justify-between md:gap-4 md:pb-[15px] lg:max-w-[480px] lg:gap-5">
         <h2 className="m-0 font-alnum text-xs font-normal text-muted md:text-2xs lg:text-sm">
           <T ko="최근 7일" en="Last 7 days" />
         </h2>
