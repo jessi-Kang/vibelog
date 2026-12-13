@@ -1,0 +1,850 @@
+[
+ {
+  "section": "did",
+  "after": 0,
+  "alt": "Editorial, Swiss, Terminal 테마의 첫 화면 배치를 나란히 놓은 그림",
+  "altEn": "The first-screen layouts of the Editorial, Swiss, and Terminal themes side by side",
+  "caption": "Editorial은 왼쪽 아래에 큰 제목을 쓰고, Swiss는 굵은 글자와 격자를, Terminal은 격자 배경과 커서를 씁니다.",
+  "captionEn": "Editorial puts a large title in the lower left, Swiss uses bold type and a grid, and Terminal uses a grid background and a cursor.",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 240",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Editorial, Swiss, Terminal 테마가 첫 화면을 서로 다른 배치로 그리는 모습"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "10",
+      "y": "20",
+      "width": "110",
+      "height": "170",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "22",
+      "y": "34",
+      "width": "40",
+      "height": "4",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "22",
+      "y": "130",
+      "width": "84",
+      "height": "14",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "22",
+      "y": "152",
+      "width": "62",
+      "height": "14",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "22",
+      "y": "174",
+      "width": "36",
+      "height": "4",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "140",
+      "y": "20",
+      "width": "110",
+      "height": "170",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "150",
+      "y": "32",
+      "width": "72",
+      "height": "16",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "150",
+      "y": "60",
+      "width": "42",
+      "height": "55",
+      "fill": "none",
+      "stroke": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "198",
+      "y": "60",
+      "width": "42",
+      "height": "55",
+      "fill": "none",
+      "stroke": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "150",
+      "y": "121",
+      "width": "42",
+      "height": "55",
+      "fill": "none",
+      "stroke": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "198",
+      "y": "121",
+      "width": "42",
+      "height": "55",
+      "fill": "none",
+      "stroke": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "158",
+      "y": "74",
+      "width": "18",
+      "height": "26",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "206",
+      "y": "74",
+      "width": "18",
+      "height": "26",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "158",
+      "y": "135",
+      "width": "18",
+      "height": "26",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "206",
+      "y": "135",
+      "width": "18",
+      "height": "26",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "270",
+      "y": "20",
+      "width": "110",
+      "height": "170",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "g",
+     "attrs": {
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     },
+     "children": [
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "290",
+        "y1": "22",
+        "x2": "290",
+        "y2": "188"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "310",
+        "y1": "22",
+        "x2": "310",
+        "y2": "188"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "330",
+        "y1": "22",
+        "x2": "330",
+        "y2": "188"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "350",
+        "y1": "22",
+        "x2": "350",
+        "y2": "188"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "370",
+        "y1": "22",
+        "x2": "370",
+        "y2": "188"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "272",
+        "y1": "50",
+        "x2": "378",
+        "y2": "50"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "272",
+        "y1": "80",
+        "x2": "378",
+        "y2": "80"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "272",
+        "y1": "110",
+        "x2": "378",
+        "y2": "110"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "272",
+        "y1": "140",
+        "x2": "378",
+        "y2": "140"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "272",
+        "y1": "170",
+        "x2": "378",
+        "y2": "170"
+       }
+      }
+     ]
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "282",
+      "y": "122",
+      "font-family": "var(--font-mono)",
+      "font-size": "18",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "$"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "298",
+      "y": "107",
+      "width": "10",
+      "height": "18",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "65",
+      "y": "222",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Editorial"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "222",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Swiss"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "325",
+      "y": "222",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Terminal"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 240",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "The Editorial, Swiss, and Terminal themes each draw the first screen with a different layout"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "10",
+      "y": "20",
+      "width": "110",
+      "height": "170",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "22",
+      "y": "34",
+      "width": "40",
+      "height": "4",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "22",
+      "y": "130",
+      "width": "84",
+      "height": "14",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "22",
+      "y": "152",
+      "width": "62",
+      "height": "14",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "22",
+      "y": "174",
+      "width": "36",
+      "height": "4",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "140",
+      "y": "20",
+      "width": "110",
+      "height": "170",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "150",
+      "y": "32",
+      "width": "72",
+      "height": "16",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "150",
+      "y": "60",
+      "width": "42",
+      "height": "55",
+      "fill": "none",
+      "stroke": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "198",
+      "y": "60",
+      "width": "42",
+      "height": "55",
+      "fill": "none",
+      "stroke": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "150",
+      "y": "121",
+      "width": "42",
+      "height": "55",
+      "fill": "none",
+      "stroke": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "198",
+      "y": "121",
+      "width": "42",
+      "height": "55",
+      "fill": "none",
+      "stroke": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "158",
+      "y": "74",
+      "width": "18",
+      "height": "26",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "206",
+      "y": "74",
+      "width": "18",
+      "height": "26",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "158",
+      "y": "135",
+      "width": "18",
+      "height": "26",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "206",
+      "y": "135",
+      "width": "18",
+      "height": "26",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "270",
+      "y": "20",
+      "width": "110",
+      "height": "170",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "g",
+     "attrs": {
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     },
+     "children": [
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "290",
+        "y1": "22",
+        "x2": "290",
+        "y2": "188"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "310",
+        "y1": "22",
+        "x2": "310",
+        "y2": "188"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "330",
+        "y1": "22",
+        "x2": "330",
+        "y2": "188"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "350",
+        "y1": "22",
+        "x2": "350",
+        "y2": "188"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "370",
+        "y1": "22",
+        "x2": "370",
+        "y2": "188"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "272",
+        "y1": "50",
+        "x2": "378",
+        "y2": "50"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "272",
+        "y1": "80",
+        "x2": "378",
+        "y2": "80"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "272",
+        "y1": "110",
+        "x2": "378",
+        "y2": "110"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "272",
+        "y1": "140",
+        "x2": "378",
+        "y2": "140"
+       }
+      },
+      {
+       "tag": "line",
+       "attrs": {
+        "x1": "272",
+        "y1": "170",
+        "x2": "378",
+        "y2": "170"
+       }
+      }
+     ]
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "282",
+      "y": "122",
+      "font-family": "var(--font-mono)",
+      "font-size": "18",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "$"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "298",
+      "y": "107",
+      "width": "10",
+      "height": "18",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "65",
+      "y": "222",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Editorial"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "222",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Swiss"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "325",
+      "y": "222",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Terminal"
+    }
+   ]
+  }
+ },
+ {
+  "section": "fail",
+  "after": 0,
+  "alt": "획이 끊겨 I4.7MM처럼 읽히던 숫자가 고친 뒤 14.7MM으로 읽히는 그림",
+  "altEn": "A number that read like I4.7MM because of a broken stroke reads as 14.7MM after the fix",
+  "caption": "보도니 서체를 크게 쓰자 1의 획이 끊겨 14.7MM이 I4.7MM처럼 읽혔는데, 획이 더 가늘어지지 않게 묶어서 고쳤습니다.",
+  "captionEn": "At a large size, Bodoni broke the stroke of the 1 so 14.7MM read like I4.7MM, and holding the stroke width fixed it.",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 240",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "고치기 전에는 I4.7MM처럼 읽히고, 고친 뒤에는 14.7MM으로 읽히는 첫 화면 숫자"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "30",
+      "y": "36",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "전 — 1의 획이 끊김"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "30",
+      "y": "94",
+      "font-family": "var(--font-mono)",
+      "font-size": "44",
+      "fill": "var(--color-warn)"
+     },
+     "text": "I4.7MM"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "30",
+      "y": "146",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "후 — 획 굵기를 묶어 둠"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "30",
+      "y": "204",
+      "font-family": "var(--font-mono)",
+      "font-size": "44",
+      "fill": "var(--color-accent)"
+     },
+     "text": "14.7MM"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "320",
+      "y1": "70",
+      "x2": "320",
+      "y2": "168",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "312,166 328,166 320,182",
+      "fill": "var(--color-line-strong)"
+     }
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 240",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Before the fix the first-screen number reads like I4.7MM, after the fix it reads as 14.7MM"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "30",
+      "y": "36",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Before — the 1 broke apart"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "30",
+      "y": "94",
+      "font-family": "var(--font-mono)",
+      "font-size": "44",
+      "fill": "var(--color-warn)"
+     },
+     "text": "I4.7MM"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "30",
+      "y": "146",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "After — stroke width held"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "30",
+      "y": "204",
+      "font-family": "var(--font-mono)",
+      "font-size": "44",
+      "fill": "var(--color-accent)"
+     },
+     "text": "14.7MM"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "320",
+      "y1": "70",
+      "x2": "320",
+      "y2": "168",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "312,166 328,166 320,182",
+      "fill": "var(--color-line-strong)"
+     }
+    }
+   ]
+  }
+ }
+]
