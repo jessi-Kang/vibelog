@@ -107,10 +107,15 @@ const TEXT = {
   failed: { ko: "복사하지 못했습니다", en: "Couldn't copy" },
 };
 
-/** Tabler share (선) — 복사되면 잠깐 체크로 바뀐다 */
+/**
+ * Tabler share (선) — 복사되면 잠깐 체크로 바뀐다.
+ * 동그라미가 오른쪽에 둘, 왼쪽에 하나라 테두리 상자로 가운데에 두면 무게가 오른쪽으로 쏠려 버튼 안에서 치우쳐 보였다
+ * (잉크 무게중심이 30px 버튼에서 1.6px 오른쪽). 그림만 왼쪽으로 1.5단위(24 중, 무게중심이 치우친 만큼) 옮겨 눈으로 보는 가운데에 맞춘다 — 체크는 그대로
+ */
+const SHARE_NUDGE = 1.5;
 function ShareIcon({ size, done }: { size: number; done: boolean }) {
   return (
-    <svg aria-hidden width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={done ? "text-accent" : undefined}>
+    <svg aria-hidden width={size} height={size} viewBox={done ? "0 0 24 24" : `${SHARE_NUDGE} 0 24 24`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={done ? "text-accent" : undefined}>
       {done ? (
         <path d="M5 12l5 5l10 -10" />
       ) : (
