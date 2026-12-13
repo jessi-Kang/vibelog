@@ -8,10 +8,10 @@ import { fmtDate, fmtShort, getProject, type DevlogEntry } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
 import { projectIconOf, projectName } from "@/lib/project-name";
 import { isHiddenProject } from "@/lib/hidden-projects";
-import { isHiddenChannel, isHiddenLabTopic, isHiddenPost } from "@/lib/visibility";
+import { isHiddenChannel, isHiddenLabTopic, isHiddenPost, overrideOf } from "@/lib/visibility";
 import { labTopicOf } from "@/lib/lab";
 import { VisibilityToggle } from "@/components/visibility-toggle";
-import { HiddenChip } from "@/components/private-data";
+import { HiddenChip, PublishAt } from "@/components/private-data";
 
 export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: DevlogEntry[]; hidden?: boolean }) {
   const project = getProject(d.repo, { all: hidden });
@@ -48,6 +48,10 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
 
   // 글 하나의 숨김·공개 — 프로젝트·채널째 숨겨져 있으면 그쪽 페이지에서 바꾼다 (글만 공개해도 안 보이므로)
   const parentHidden = d.channel ? isHiddenChannel(d.repo) : d.lab ? isHiddenLabTopic(d.repo) : isHiddenProject(d.repo);
+  // 검수 중인 랩로그 — 관리자가 따로 숨기거나 먼저 공개하지 않았으면 예약 시각을 숨김 표시 옆에 둔다
+  const inReviewNow = Boolean(d.lab?.reviewUntil);
+  const override = overrideOf("post", `${d.repo}/${d.date}`);
+  const reviewAt = inReviewNow && !override ? d.lab?.reviewUntil : undefined;
 
   return (
     <>
@@ -78,7 +82,13 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
             <span className="mt-1.5 md:mt-2.5">
               <HiddenChip by={d.channel ? "channel" : "project"} />
             </span>
-          ) : <VisibilityToggle kind="post" id={`${d.repo}/${d.date}`} hidden={isHiddenPost(d.repo, d.date)} className="mt-0.5 md:mt-1" />
+          ) : (
+            <span className="flex items-center gap-2">
+              {/* 검수 중인 랩로그는 공개 예약이 걸린 숨김이다 — "공개하기"를 누르면 예약을 기다리지 않고 공개된다 (scripts/lab-release.ts) */}
+              {reviewAt && <PublishAt at={reviewAt} />}
+              <VisibilityToggle kind="post" id={`${d.repo}/${d.date}`} hidden={isHiddenPost(d.repo, d.date) || (inReviewNow && override !== "public")} className="mt-0.5 md:mt-1" />
+            </span>
+          )
         }
         post={{
           repo: d.repo,

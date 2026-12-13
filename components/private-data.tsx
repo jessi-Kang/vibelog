@@ -8,6 +8,7 @@
  */
 import { useEffect, useState } from "react";
 import type { ChannelCard, ChannelPostRef, LabCard, LabNoteRef, Project, RunLog, ShortsMeta } from "@/lib/content";
+import type { LabResearchCard, PendingNote } from "@/lib/lab-sources";
 import { fetchNotes } from "./notify-bell";
 import { useLang } from "./lang";
 
@@ -23,6 +24,8 @@ export interface PrivateDevlog {
   intro?: boolean;
   hasFail?: boolean;
   short?: boolean;
+  /** 공개 예약 — 검수 중인 랩로그가 이 시각에 공개된다 (lib/lab-sources.ts reviewLogs) */
+  until?: string;
   href: string;
   /** 무엇을 숨겨서 안 보이나 — 글 하나, 채널째, 프로젝트째 */
   hiddenBy: HiddenBy;
@@ -31,7 +34,7 @@ export interface PrivateDevlog {
 }
 
 /** short·cpost·lnote는 쇼츠·게시물·메모 하나만 숨긴 것 */
-export type HiddenBy = "post" | "channel" | "project" | "lab" | "short" | "cpost" | "lnote";
+export type HiddenBy = "post" | "channel" | "project" | "lab" | "short" | "cpost" | "lnote" | "research";
 
 export interface PrivateData {
   projects: Project[];
@@ -41,6 +44,8 @@ export interface PrivateData {
   hiddenChannelPosts?: (ChannelPostRef & { repo: string; logHref?: string })[];
   /** 하나씩 숨긴 실험실 메모 — repo는 주제 */
   hiddenLabNotes?: (LabNoteRef & { repo: string; logHref: string })[];
+  /** 실험실 주제마다 아직 공개된 랩로그에 들어가지 않은 소스 (lib/lab-sources.ts pendingSources) */
+  labPending?: Record<string, { notes: PendingNote[]; research: LabResearchCard[] }>;
   /** 공개 전 채널의 홈 "채널" 칸 (lib/channels.ts PUBLIC_CHANNELS) */
   channels?: (ChannelCard & { hiddenChannel?: boolean; visibleLogs?: number })[];
   /** 숨긴 실험실 주제와 글을 숨긴 공개 주제의 칸 — 채널 칸과 같다 */
@@ -87,14 +92,34 @@ const HIDDEN_LABEL: Record<HiddenBy, { ko: string; en: string }> = {
   short: { ko: "숨긴 쇼츠", en: "hidden short" },
   cpost: { ko: "숨긴 게시물", en: "hidden post" },
   lnote: { ko: "숨긴 메모", en: "hidden note" },
+  research: { ko: "숨긴 리서치", en: "hidden research" },
 };
 
-export function HiddenChip({ by }: { by: HiddenBy }) {
+/**
+ * 공개 예약 시각 — 한국 시각으로 (밤 실행·인식 배치가 한국 시각으로 돈다). 랩로그는 발행 뒤 24시간 검수하고
+ * 공개되고, 그 글이 쓴 메모·리서치도 같이 공개된다 (12/13). 상태 칩을 따로 두지 않고 숨김 칩 옆에 시각만 붙인다
+ */
+export function PublishAt({ at }: { at: string }) {
+  const { lang } = useLang();
+  const k = new Date(new Date(at).getTime() + 9 * 3600_000);
+  const md = `${k.getUTCMonth() + 1}/${k.getUTCDate()}`;
+  const h = k.getUTCHours();
+  return <span className="whitespace-nowrap font-sans text-2xs text-muted">{lang === "en" ? `public ${md} ${h}:00 KST` : `${md} ${h}시 공개`}</span>;
+}
+
+export function HiddenChip({ by, until }: { by: HiddenBy; until?: string }) {
   const { lang } = useLang();
   const l = HIDDEN_LABEL[by];
-  return (
+  const chip = (
     <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-xs border border-line-strong px-1.5 py-px font-sans text-2xs font-medium leading-normal text-muted">
       {lang === "en" ? l.en : l.ko}
+    </span>
+  );
+  if (!until) return chip;
+  return (
+    <span className="inline-flex shrink-0 items-center gap-1.5">
+      {chip}
+      <PublishAt at={until} />
     </span>
   );
 }
