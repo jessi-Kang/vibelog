@@ -8,7 +8,7 @@
  * 아이콘은 댓글의 관리자 아이콘과 같은 터미널·민트(lib/avatar.ts), 크기는 종과 같은 30px.
  */
 import { useEffect, useId, useRef, useState } from "react";
-import { logout } from "@/app/actions/auth";
+import { signOutAndReload } from "@/lib/sign-out";
 import { ADMIN_AVATAR } from "@/lib/avatar";
 import { AVATAR_PATHS } from "@/lib/avatar-icons";
 import { fetchNotes } from "./notify-bell";
@@ -78,7 +78,7 @@ export function AdminMenu() {
             disabled={leaving}
             onClick={() => {
               setLeaving(true);
-              void logout(location.pathname + location.search);
+              void signOutAndReload();
             }}
             className="flex min-h-11 cursor-pointer items-center whitespace-nowrap rounded-sm px-3 text-left text-sm text-ink-soft transition-colors duration-150 hover:bg-line hover:text-ink focus-visible:bg-line disabled:cursor-default disabled:text-muted"
           >

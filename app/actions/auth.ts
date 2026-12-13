@@ -13,6 +13,11 @@ export async function login(back: string) {
   await signIn("google", { redirectTo: safePath(back) });
 }
 
-export async function logout(back: string) {
-  await signOut({ redirectTo: safePath(back) });
+/**
+ * 쿠키만 지우고 돌아온다 — 페이지 이동은 부른 쪽이 새로 불러오기로 한다(`signOutAndReload`).
+ * 서버 함수 안에서 같은 페이지로 돌려보내면 Next가 화면을 새로 그리지 않고 제자리 이동만 해서,
+ * 머리글 메뉴가 "로그아웃하는 중"에 멈춰 있었다 (12/13).
+ */
+export async function logout() {
+  await signOut({ redirect: false });
 }
