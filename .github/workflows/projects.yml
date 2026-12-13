@@ -1,6 +1,6 @@
 name: projects
 
-# 새 프로젝트 인식 전용 배치 — topic `vibelog`를 단 레포가 밤 23:00 일반 실행을
+# 새 프로젝트 인식 전용 배치 — topic `vibelog`를 단 레포가 새벽 4시 일반 실행을
 # 기다리지 않고 1시간 안에 카드로 뜨게 한다. 프로젝트 목록(slug 집합)이 바뀔 때만
 # projects.json을 다시 쓰고 커밋한다. 글·쇼츠·state.json은 devlog.yml 몫.
 on:
@@ -13,6 +13,8 @@ on:
 
 permissions:
   contents: write
+  # 채널로그·랩로그 원료가 모였으면 devlog.yml을 띄운다 (맨 아래 단계)
+  actions: write
 
 # devlog와 다른 그룹 — 같은 그룹에 넣으면 대기 중인 devlog 실행이 이 배치에
 # 밀려 취소될 수 있다. 커밋 경합은 커밋 단계의 rebase가 푼다.
@@ -110,3 +112,16 @@ jobs:
           if [ -f .lab-pushed ]; then npx tsx scripts/lab-release.ts --cleanup || echo "정리 실패 — 다음 회차에 같은 글을 다시 옮긴다(결과는 같다)"; fi
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+
+      # 게시물·메모가 3개 모인 채널·주제가 있으면 채널로그·랩로그를 바로 쓰는 실행을 띄운다 (12/14).
+      # 채널 게시물은 기록을 받는 라우트가 먼저 띄우고, 세션이 Blob에 올리는 실험실 메모는 여기서 받는다.
+      # 검사는 비용이 없고, 같은 원료로는 다시 띄우지 않는다 (scripts/logs-ready.ts)
+      - name: Dispatch channel and lab logs
+        id: logs
+        run: npx tsx scripts/logs-ready.ts || echo "logs-ready 실패 — 다음 회차에 다시 본다"
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+      - if: steps.logs.outputs.ready == '1'
+        run: gh workflow run devlog.yml --ref main -f logs=true
+        env:
+          GH_TOKEN: ${{ github.token }}
