@@ -60,7 +60,7 @@ const HOW_FLOWS: HowFlow[] = [
     source: { ko: "실험실 메모", en: "Lab notes" },
     parts: { ko: "한 줄 메모 · 캡처 · 리서치 · 쓰던 도구와 하던 일", en: "One-line notes in chat · screenshots · research · the tool and the task" },
     output: { ko: "랩로그", en: "Lab log" },
-    extra: { ko: "메모 3개가 모이면", en: "Once three notes gather" },
+    extra: { ko: "메모·리서치 3개가 모이면", en: "Once three notes or research pieces gather" },
     outIcon: "notes",
   },
 ];
@@ -85,12 +85,16 @@ const SECTIONS: Section[] = [
     title: { ko: "어떻게 돌아가나", en: "How it works" },
     body: [
       {
-        ko: "기록은 세 갈래로 들어옵니다. 코드를 만드는 프로젝트에서는 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약이 들어오고, GitHub 없이 AI와 같이 운영하는 SNS 채널에서는 게시물을 올릴 때마다 캡션과 게시물 형식, 만들 때 하려던 것, 콘텐츠를 만든 AI에게 준 지시문이 들어옵니다. 둘 다 아닌 기록은 실험실에 주제별로 모읍니다. 첫 주제는 AI랑 일하면서, 놀면서 알게 된 것들이고, 작업하던 AI 채팅에 남긴 한 줄 메모와 캡처, 그 메모에서 출발해 찾아본 리서치가 들어옵니다. AI가 그 기록을 읽고 한국어·영어로 글을 씁니다. [[devlog]]는 매일 새벽 4시에 하루치 커밋으로, [[channellog]]와 [[lablog]]는 게시물·메모가 3개 모이면 바로 씁니다. 랩로그는 쓴 뒤 하루 동안 제가 먼저 읽고, 그다음 공개됩니다.",
-        en: "Records come in three ways. Projects that build code send commit messages, changed files, PRs and work-session summaries; social channels I run with AI, without GitHub, send a record with every post: the caption, the format, what I meant to do with it, and the instructions I gave the AI that made it. Records that are neither go to the lab, sorted by topic. The first topic is what I've learned working and playing with AI, and it gets the one-line notes and screenshots I leave in the AI chat I work in, plus research that starts from those notes. AI reads those records and writes posts in Korean and English: the [[devlog]] every day at 4am from the day's commits, and the [[channellog]] and [[lablog]] as soon as three posts or notes have gathered. A lab log stays with me for a day to read first, then goes public.",
+        ko: "기록은 세 갈래로 들어옵니다. 코드를 만드는 프로젝트에서는 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약이 들어옵니다. GitHub 없이 AI와 같이 운영하는 SNS 채널에서는 게시물을 올릴 때마다 캡션과 게시물 형식, 만들 때 하려던 것, 콘텐츠를 만든 AI에게 준 지시문이 들어오고, 올린 게시물은 그때 바로 채널 페이지에 보입니다. 둘 다 아닌 기록은 실험실에 주제별로 모읍니다. 첫 주제는 AI랑 일하면서, 놀면서 알게 된 것들이고, 작업하던 AI 채팅에 남긴 한 줄 메모와 캡처, 그 메모에서 출발해 찾아본 리서치가 들어옵니다.",
+        en: "Records come in three ways. Projects that build code send commit messages, changed files, PRs and work-session summaries. Social channels I run with AI, without GitHub, send a record with every post: the caption, the format, what I meant to do with it, and the instructions I gave the AI that made it; the post itself shows up on the channel page right away. Records that are neither go to the lab, sorted by topic. The first topic is what I've learned working and playing with AI, and it gets the one-line notes and screenshots I leave in the AI chat I work in, plus research that starts from those notes.",
       },
       {
-        ko: "화면에서 달라진 것이 있는 날에는 데브로그를 [[shorts]]로도 만듭니다. 대본을 뽑고, 제 AI 보이스로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다. 채널로그는 글 옆에 그 글이 다룬 게시물을 올린 순서대로 놓습니다.",
-        en: "On days when something changed on screen, the devlog also becomes a [[shorts]]: a drafted script, narration in my AI voice, and recordings of the actual deployed site. A channel log places the posts it covers beside it, in the order they went up.",
+        ko: "AI가 그 기록을 읽고 한국어·영어로 글을 씁니다. [[devlog]]는 매일 새벽 4시에 하루치 커밋으로 쓰고, [[channellog]]와 [[lablog]]는 게시물·메모가 3개 모이면 바로 씁니다. 채널로그에는 올린 지 일주일이 지난 게시물의 반응을 같은 형식의 앞 게시물들과 견준 결과도 들어갑니다.",
+        en: "AI reads those records and writes posts in Korean and English: the [[devlog]] every day at 4am from the day's commits, and the [[channellog]] and [[lablog]] as soon as three posts or notes have gathered. A channel log also reports how posts did after their first week, compared with earlier posts of the same format.",
+      },
+      {
+        ko: "화면에서 달라진 것이 있는 날에는 데브로그를 [[shorts]]로도 만듭니다. 같은 프로젝트의 쇼츠는 일주일에 한 편까지입니다. 대본을 뽑고, 제 AI 보이스로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다. 아직 공개하지 않은 프로젝트는 화면을 녹화하지 않고 그림과 다이어그램으로만 만듭니다. 채널로그는 글 옆에 그 글이 다룬 게시물을 올린 순서대로 놓습니다.",
+        en: "On days when something changed on screen, the devlog also becomes a [[shorts]], at most one a week per project: a drafted script, narration in my AI voice, and recordings of the actual deployed site. Projects that aren't public yet get no screen recordings; their Shorts use only illustrations and diagrams. A channel log places the posts it covers beside it, in the order they went up.",
       },
     ],
     diagram: HOW_FLOWS,
@@ -103,12 +107,12 @@ const SECTIONS: Section[] = [
     ],
     after: [
       {
-        ko: "글과 영상은 자동으로 나가고, 품질이 마음에 안 드는 날에만 제가 버튼 하나로 다시 만들게 합니다.",
-        en: "Posts and videos go out on their own; only on days when the quality isn't right do I press one button to have them remade.",
+        ko: "글과 영상은 제가 읽기 전에 나갑니다. 그래서 내기 전에 AI가 처음 읽는 사람이 되어 막히는 문장을 골라 한 번 고쳐 쓰고, 비밀 키나 연락처 같은 것이 들어갔는지 검사해 걸리면 그날은 내지 않습니다. 품질이 마음에 안 드는 날에는 제가 버튼 하나로 다시 만들게 합니다.",
+        en: "Posts and videos go out before I read them. So before they go, an AI reads each one as a first-time reader, picks the sentences it gets stuck on and has them rewritten once, and a check looks for things like secret keys or contact details; if it finds one, nothing goes out that day. On days when the quality isn't right, I press one button to have them remade.",
       },
       {
-        ko: "새 프로젝트는 [[repo]]에 [[topic]] 하나를 붙이면 등록됩니다. topic을 달면 1시간 안에 카드가 생기고, 이유까지 적은 커밋이 5개 모인 날부터 데브로그가 쌓입니다.",
-        en: "Registering a new project takes one label: a [[repo]] [[topic]]. Add the topic and a card appears within an hour; the devlog starts piling up on the first day with five commits that explain why.",
+        ko: "새 프로젝트는 [[repo]]에 [[topic]] 하나를 붙이면 등록됩니다. topic을 달면 1시간 안에 카드가 생깁니다. 첫 글은 레포에 올라온 기획서나 코드를 읽고 쓰는 소개 글이고, 그다음부터는 이유까지 적은 커밋이 5개 모인 날마다 데브로그가 나옵니다.",
+        en: "Registering a new project takes one label: a [[repo]] [[topic]]. Add the topic and a card appears within an hour. The first post is an introduction written from the plan or code in the repo; after that, a devlog goes up on each day with five commits that explain why.",
       },
     ],
   },
