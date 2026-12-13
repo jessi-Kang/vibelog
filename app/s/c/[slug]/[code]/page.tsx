@@ -23,6 +23,7 @@ export const dynamic = "force-dynamic";
 
 interface Props {
   params: Promise<{ slug: string; code: string }>;
+  searchParams: Promise<{ lang?: string }>;
 }
 
 async function find(slug: string, code: string): Promise<ChannelPostRef | undefined> {
@@ -36,14 +37,16 @@ async function find(slug: string, code: string): Promise<ChannelPostRef | undefi
 
 const firstLine = (s: string) => s.split("\n")[0].trim().slice(0, 120);
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug, code } = await params;
+  const en = (await searchParams).lang === "en"; // 영어 화면에서 공유한 주소 — 미리보기 카드도 영어로
   const p = await find(slug, code);
   const c = channelOf(slug);
   if (!p || !c) return { title: slug, robots: { index: false } };
-  const title = `${c.name} · ${p.type === "reel" ? "릴스" : "게시물"}`;
-  const description = firstLine(p.caption) || c.about || c.name;
-  const url = `/s/c/${slug}/${code}`;
+  const name = en ? c.nameEn || c.name : c.name;
+  const title = `${name} · ${p.type === "reel" ? (en ? "Reel" : "릴스") : en ? "Post" : "게시물"}`;
+  const description = (en ? firstLine(p.captionEn ?? "") : "") || firstLine(p.caption) || (en ? c.aboutEn : undefined) || c.about || name;
+  const url = `/s/c/${slug}/${code}${en ? "?lang=en" : ""}`;
   const images = p.image ? [{ url: p.image }] : undefined;
   return {
     title,
@@ -54,17 +57,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function SharedChannelPost({ params }: Props) {
+export default async function SharedChannelPost({ params, searchParams }: Props) {
   const { slug, code } = await params;
+  const en = (await searchParams).lang === "en";
   const p = await find(slug, code);
   const c = channelOf(slug);
   if (!p || !c) notFound();
   return (
     <ShareLanding
-      to={`/channels/${slug}?tab=posts&open=${encodeURIComponent(code)}`}
+      to={`/channels/${slug}?tab=posts&open=${encodeURIComponent(code)}${en ? "&lang=en" : ""}`}
       image={p.image}
-      title={c.name}
-      text={firstLine(p.caption)}
+      title={en ? c.nameEn || c.name : c.name}
+      text={(en ? firstLine(p.captionEn ?? "") : "") || firstLine(p.caption)}
       label={{ ko: "게시물 보기", en: "View post" }}
     />
   );

@@ -51,7 +51,15 @@ export function useOpenParam<T>(items: T[], match: (item: T, value: string) => b
   }, [items]);
 }
 
+/** 영어 화면에서 공유하면 주소에 lang=en을 붙인다 — 받은 사람도 영어로 열린다 (components/lang.tsx가 읽는다) */
+export function withLang(url: string, lang: "ko" | "en") {
+  if (lang !== "en") return url;
+  const [base, hash = ""] = url.split("#");
+  return `${base}${base.includes("?") ? "&" : "?"}lang=en${hash ? `#${hash}` : ""}`;
+}
+
 function useShare(path: string) {
+  const { lang } = useLang();
   const [state, setState] = useState<State>("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(
@@ -66,7 +74,7 @@ function useShare(path: string) {
     timer.current = setTimeout(() => setState("idle"), 2200);
   };
   const share = async () => {
-    const url = path.startsWith("http") ? path : `${SITE_URL}${path}`;
+    const url = withLang(path.startsWith("http") ? path : `${SITE_URL}${path}`, lang);
     if (navigator.share) {
       try {
         // 주소만 보낸다. 제목·설명을 같이 넘기면 카톡 같은 앱이 그걸 글자로 한 번 붙이고 미리보기 카드에서
