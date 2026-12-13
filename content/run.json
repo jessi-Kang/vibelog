@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-13T05:36:31.229Z",
+  "at": "2026-12-13T19:07:30.207Z",
   "lines": [
     {
       "text": "npx tsx scripts/run.ts",
@@ -31,53 +31,53 @@
       "log": "devlog"
     },
     {
-      "text": "safety   · vibelog 재료 198개 통과 · Jev 토큰 214,470",
-      "textEn": "safety   · vibelog 198 inputs passed · Jev tokens 214,470",
+      "text": "safety   · vibelog 재료 271개 통과 · Jev 토큰 261,281",
+      "textEn": "safety   · vibelog 271 inputs passed · Jev tokens 261,281",
       "log": "devlog"
     },
     {
-      "text": "generate · vibelog/2026-12-13.md (ko, en) · 토큰 in 171,904 · out 11,428 · cache 17,252",
-      "textEn": "generate · vibelog/2026-12-13.md (ko, en) · tokens in 171,904 · out 11,428 · cache 17,252",
+      "text": "generate · vibelog/2026-12-13.md (ko, en) · 토큰 in 206,730 · out 9,359 · cache 17,432",
+      "textEn": "generate · vibelog/2026-12-13.md (ko, en) · tokens in 206,730 · out 9,359 · cache 17,432",
       "log": "devlog"
     },
     {
-      "text": "review   · vibelog/2026-12-13 막힌 문장 6개, 다시 쓴 뒤 남은 것 3개 · 토큰 in 11,411 · out 2,903",
-      "textEn": "review   · vibelog/2026-12-13 6 unclear, after rewrite 3 left · tokens in 11,411 · out 2,903",
+      "text": "review   · vibelog/2026-12-13 막힌 문장 3개, 다시 쓴 뒤 남은 것 3개 · 토큰 in 11,291 · out 3,229",
+      "textEn": "review   · vibelog/2026-12-13 3 unclear, after rewrite 3 left · tokens in 11,291 · out 3,229",
       "log": "devlog"
     },
     {
-      "text": "ground   · vibelog/2026-12-13 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 71,869 · out 636",
-      "textEn": "ground   · vibelog/2026-12-13 nothing beyond the commits · tokens in 71,869 · out 636",
+      "text": "ground   · vibelog/2026-12-13 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 90,403 · out 607",
+      "textEn": "ground   · vibelog/2026-12-13 nothing beyond the commits · tokens in 90,403 · out 607",
       "log": "devlog"
     },
     {
-      "text": "figures  · vibelog/2026-12-13 2장 · 토큰 in 1,990 · out 6,243",
-      "textEn": "figures  · vibelog/2026-12-13 2 figures · tokens in 1,990 · out 6,243",
+      "text": "figures  · vibelog/2026-12-13 2장 · 토큰 in 1,639 · out 5,537",
+      "textEn": "figures  · vibelog/2026-12-13 2 figures · tokens in 1,639 · out 5,537",
       "log": "devlog"
     },
     {
-      "text": "safety   · portfolio-tmp 재료 23개 통과 · Jev 토큰 22,303",
-      "textEn": "safety   · portfolio-tmp 23 inputs passed · Jev tokens 22,303",
+      "text": "safety   · portfolio-tmp 재료 33개 통과 · Jev 토큰 31,588",
+      "textEn": "safety   · portfolio-tmp 33 inputs passed · Jev tokens 31,588",
       "log": "devlog"
     },
     {
-      "text": "generate · portfolio-tmp/2026-12-13.md (ko, en) · 토큰 in 47,475 · out 7,710 · cache 34,504",
-      "textEn": "generate · portfolio-tmp/2026-12-13.md (ko, en) · tokens in 47,475 · out 7,710 · cache 34,504",
+      "text": "generate · portfolio-tmp/2026-12-13.md (ko, en) · 토큰 in 61,004 · out 9,193 · cache 34,864",
+      "textEn": "generate · portfolio-tmp/2026-12-13.md (ko, en) · tokens in 61,004 · out 9,193 · cache 34,864",
       "log": "devlog"
     },
     {
-      "text": "review   · portfolio-tmp/2026-12-13 막힌 문장 3개, 다시 쓴 뒤 남은 것 5개 · 토큰 in 10,919 · out 2,018",
-      "textEn": "review   · portfolio-tmp/2026-12-13 3 unclear, after rewrite 5 left · tokens in 10,919 · out 2,018",
+      "text": "review   · portfolio-tmp/2026-12-13 막힌 문장 6개, 다시 쓴 뒤 남은 것 4개 · 토큰 in 11,198 · out 2,669",
+      "textEn": "review   · portfolio-tmp/2026-12-13 6 unclear, after rewrite 4 left · tokens in 11,198 · out 2,669",
       "log": "devlog"
     },
     {
-      "text": "ground   · portfolio-tmp/2026-12-13 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 17,977 · out 501",
-      "textEn": "ground   · portfolio-tmp/2026-12-13 nothing beyond the commits · tokens in 17,977 · out 501",
+      "text": "ground   · portfolio-tmp/2026-12-13 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 24,336 · out 469",
+      "textEn": "ground   · portfolio-tmp/2026-12-13 nothing beyond the commits · tokens in 24,336 · out 469",
       "log": "devlog"
     },
     {
-      "text": "figures  · portfolio-tmp/2026-12-13 2장 · 토큰 in 1,673 · out 6,586 · cache 9,222",
-      "textEn": "figures  · portfolio-tmp/2026-12-13 2 figures · tokens in 1,673 · out 6,586 · cache 9,222",
+      "text": "figures  · portfolio-tmp/2026-12-13 2장 · 토큰 in 1,805 · out 5,925 · cache 9,402",
+      "textEn": "figures  · portfolio-tmp/2026-12-13 2 figures · tokens in 1,805 · out 5,925 · cache 9,402",
       "log": "devlog"
     },
     {
@@ -117,8 +117,8 @@
     }
   ],
   "sections": {
-    "devlog": "2026-12-13T05:36:31.229Z",
-    "channel": "2026-12-13T05:36:31.229Z",
-    "lab": "2026-12-13T05:36:31.229Z"
+    "devlog": "2026-12-13T19:07:30.207Z",
+    "channel": "2026-12-13T19:07:30.207Z",
+    "lab": "2026-12-13T19:07:30.207Z"
   }
 }
