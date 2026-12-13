@@ -8,6 +8,7 @@
  */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { channelOf } from "@/lib/channels";
 import { getDevlogs, type ChannelPostRef } from "@/lib/content";
 import { shortcode } from "@/lib/channel-insights";
@@ -26,14 +27,20 @@ interface Props {
   searchParams: Promise<{ lang?: string }>;
 }
 
-async function find(slug: string, code: string): Promise<ChannelPostRef | undefined> {
+// 미리보기 카드(generateMetadata)와 페이지가 같은 요청에서 한 번만 읽게 묶는다. 숨김 목록과 새 게시물은
+// 둘 다 Blob이라 같이 읽는다 — 차례로 읽던 때는 링크를 연 뒤 두 번 기다렸다 (12/14)
+const find = cache(async (slug: string, code: string): Promise<ChannelPostRef | undefined> => {
   if (!/^[\w-]{1,40}$/.test(code) || !channelOf(slug) || isHiddenChannel(slug) || isHiddenChannelPost(slug, code)) return undefined;
-  const live = await readLive().catch(() => ({}));
-  if (hiddenIds(live).cpost.includes(`${slug}/${code}`)) return undefined;
   const logged = getDevlogs(slug).flatMap((d) => d.channel?.posts ?? []);
-  const hit = logged.find((p) => shortcode(p.permalink) === code) ?? (await pendingChannelPosts(slug).catch(() => [])).find((p) => shortcode(p.permalink) === code);
+  const inLog = logged.find((p) => shortcode(p.permalink) === code);
+  const [live, pending] = await Promise.all([
+    readLive().catch(() => ({})),
+    inLog ? Promise.resolve([]) : pendingChannelPosts(slug).catch(() => []),
+  ]);
+  if (hiddenIds(live).cpost.includes(`${slug}/${code}`)) return undefined;
+  const hit = inLog ?? pending.find((p) => shortcode(p.permalink) === code);
   return hit && !isRemovedPost(slug, hit.permalink) ? hit : undefined;
-}
+});
 
 const firstLine = (s: string) => s.split("\n")[0].trim().slice(0, 120);
 
