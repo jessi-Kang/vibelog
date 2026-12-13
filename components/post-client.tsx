@@ -29,7 +29,7 @@ import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { multiKind } from "@/lib/channel-insights";
 import { Thumb } from "./shorts-grid";
 import { POST_COVER, PlayMark, StackMark } from "./channel-posts-grid";
-import { Arrow, Card, EmptyState, SectionHeader, ShortMark } from "./ui";
+import { Arrow, Card, EmptyState, FailMark, SectionHeader, ShortMark } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
 import { LabNoteCard, type LabNote } from "./lab-note-card";
 import { HiddenChip, usePrivate } from "./private-data";
@@ -840,7 +840,7 @@ export function PostClient({
                           : `커밋 ${d.commits}`,
                       ]
                     : []),
-                  ...(d.hasFail ? [{ text: en ? "rabbit hole" : "삽질", tone: "warn" as const }] : []),
+                  ...(d.hasFail ? [{ text: <FailMark label={en ? "rabbit hole" : "삽질"} inRow /> }] : []),
                 ]}
               />
             ))}

@@ -9,7 +9,7 @@
 import { useProjectFilter } from "@/lib/use-project-filter";
 import { useLang } from "./lang";
 import { SourceFilter, GROUP_ORDER, groupValue, type SourceGroup } from "./source-filter";
-import { EmptyState, SectionHeader, ShortMark } from "./ui";
+import { EmptyState, FailMark, SectionHeader, ShortMark } from "./ui";
 import { DevlogTimelineEntry } from "./vibelog";
 import { postPath } from "@/lib/post-id";
 import { fmtDate, humanizeLastActive } from "@/lib/format";
@@ -186,11 +186,11 @@ export function FeedClient({
                         : `커밋 ${d.commits}`,
                     ]
                   : []),
-                ...(d.hasFail
-                  ? [{ text: en ? "rabbit hole" : "삽질", tone: "warn" as const }]
-                  : []),
                 ...(d.hasShort
                   ? [{ text: <ShortMark label={en ? "has short" : "쇼츠 있음"} inRow /> }]
+                  : []),
+                ...(d.hasFail
+                  ? [{ text: <FailMark label={en ? "rabbit hole" : "삽질"} inRow /> }]
                   : []),
               ]}
             />
