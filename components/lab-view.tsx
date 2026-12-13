@@ -6,7 +6,7 @@ import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
 import { T } from "@/components/lang";
-import { Card, EmptyState, FactGroups } from "@/components/ui";
+import { Card, EmptyState, CardFacts } from "@/components/ui";
 import { ViewTabs } from "@/components/view-tabs";
 import { DevlogTimelineEntry } from "@/components/vibelog";
 import { fmtDate } from "@/lib/content";
@@ -59,9 +59,7 @@ export function LabView({ topic, logs, hidden = false }: { topic: LabTopic; logs
             {topic.about ? <T ko={topic.about} en={topic.aboutEn ?? topic.about} /> : <T ko="설명이 아직 없습니다." en="No description yet." />}
           </p>
         </div>
-        <div className="w-full border-t border-line pt-4 md:border-t-0 md:pt-0 lg:border-t-0 lg:pt-1">
-          <FactGroups groups={factGroups} />
-        </div>
+        <CardFacts groups={factGroups} />
       </section>
     </Card>
   );

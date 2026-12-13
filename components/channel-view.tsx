@@ -7,7 +7,7 @@ import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
 import { T } from "@/components/lang";
-import { Card, EmptyState, FactGroups, LinkRows } from "@/components/ui";
+import { Card, EmptyState, CardFacts, LinkRows } from "@/components/ui";
 import { ChannelPostsFact, EmptyUnlessHidden, HiddenAwareChannelGrid, HiddenAwareCount, HiddenAwareDate, HiddenAwareTabs } from "@/components/hidden-aware";
 import { DevlogTimelineEntry } from "@/components/vibelog";
 import { fmtDate } from "@/lib/content";
@@ -79,9 +79,7 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
           )}
 
         </div>
-        <div className="w-full border-t border-line pt-4 md:border-t-0 md:pt-0 lg:border-t-0 lg:pt-1">
-          <FactGroups groups={factGroups} />
-        </div>
+        <CardFacts groups={factGroups} />
       </section>
     </Card>
   );
