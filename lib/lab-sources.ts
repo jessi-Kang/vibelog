@@ -11,7 +11,7 @@ import { hasBlob } from "./channel-store";
 import { readPending, readReviewLogs } from "./lab-blob";
 import { loadResearch, parseResearch, readMinutes, type LabResearch } from "./lab-research";
 import { postPath } from "./post-id";
-import { cleanCredit, isBlobMedia } from "./post-video";
+import { cleanCredit, cleanMarks, isBlobMedia } from "./post-video";
 import { isHiddenLabNote, overrideOf } from "./visibility";
 
 /** 소스 칸의 리서치 카드 — 본문 없이 */
@@ -38,11 +38,14 @@ export type PendingNote = LabNoteRef & { logHref?: string; hidden: true; until?:
 
 const IMAGE_RE = /^\/media\/lab\/[a-z0-9-]+\/[A-Za-z0-9._-]+\.(png|jpe?g|webp)$/;
 
+const size = (v: unknown) => typeof v === "number" && v > 0 && v < 20000;
+
 /** 메모 한 줄 — 화면에 쓰는 칸만 (task는 글 모델의 맥락이라 내려보내지 않는다). blob: 공개 전 메모의 그림은 Blob에 있다 */
 function cleanNote(n: Record<string, unknown>, blob = false): LabNoteRef | null {
   if (typeof n?.id !== "string" || typeof n.at !== "string" || typeof n.text !== "string") return null;
   const image = typeof n.image === "string" && (IMAGE_RE.test(n.image) || (blob && isBlobMedia(n.image))) ? n.image : undefined;
   const credit = image ? cleanCredit(n.imageCredit) : undefined;
+  const marks = image ? cleanMarks(n.marks) : undefined;
   return {
     id: String(n.id),
     at: String(n.at),
@@ -51,6 +54,8 @@ function cleanNote(n: Record<string, unknown>, blob = false): LabNoteRef | null 
     ...(typeof n.textEn === "string" ? { textEn: n.textEn.slice(0, 900) } : {}),
     ...(image ? { image } : {}),
     ...(credit ? { imageCredit: credit } : {}),
+    ...(image && size(n.width) && size(n.height) ? { width: n.width as number, height: n.height as number } : {}),
+    ...(image && marks ? { marks } : {}),
   };
 }
 

@@ -58,7 +58,7 @@ export interface PostMark {
 }
 
 const unit = (n: unknown) => typeof n === "number" && n >= 0 && n <= 1;
-function cleanMarks(v: unknown): PostMark[] | undefined {
+export function cleanMarks(v: unknown): PostMark[] | undefined {
   if (!Array.isArray(v)) return undefined;
   const ok = v
     .filter((m) => m && typeof m === "object" && unit(m.x) && unit(m.y) && unit(m.w) && unit(m.h) && m.x + m.w <= 1.001 && m.y + m.h <= 1.001)

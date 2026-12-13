@@ -18,14 +18,22 @@ import { ShareButton } from "@/components/share";
 import { LabNotesList, LabResearchList } from "@/components/lab-sources-list";
 import { labIcon, type LabTopic } from "@/lib/lab";
 import type { DevlogEntry, LabNoteRef } from "@/lib/content";
-import type { LabResearchCard } from "@/lib/lab-sources";
+import { labNotesFile, type LabResearchCard } from "@/lib/lab-sources";
 
 const kstDay = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 
 export function LabView({ topic, logs, research, hidden = false }: { topic: LabTopic; logs: DevlogEntry[]; research: LabResearchCard[]; hidden?: boolean }) {
   const color = projectColor(topic.slug);
+  // 글 frontmatter의 메모에는 그림 크기·가리킬 자리가 없다 — 메모 파일에서 같은 id의 값을 붙여 상세 보기가 원래 비율과 테두리로 그린다
+  const file = new Map(labNotesFile(topic.slug).map((n) => [n.id, n]));
   const notes: (LabNoteRef & { logHref: string })[] = logs
-    .flatMap((d) => (d.lab?.notes ?? []).map((n) => ({ ...n, logHref: hidden ? `/private${postPath(d)}` : postPath(d) })))
+    .flatMap((d) =>
+      (d.lab?.notes ?? []).map((n) => {
+        const f = n.id ? file.get(n.id) : undefined;
+        const extra = f && f.image === n.image ? { width: f.width, height: f.height, marks: f.marks } : {};
+        return { ...n, ...extra, logHref: hidden ? `/private${postPath(d)}` : postPath(d) };
+      }),
+    )
     .sort((a, b) => b.at.localeCompare(a.at));
   const tools = [...new Set(notes.map((n) => n.tool).filter((t): t is string => Boolean(t)))];
   const times = [...notes.map((n) => n.at), ...research.map((r) => r.at)].sort();

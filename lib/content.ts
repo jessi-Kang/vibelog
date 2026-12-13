@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import type { PostFigure } from "../scripts/figure-types";
-import { cleanCredit, cleanVideos, isBlobMedia, type PostCredit, type PostVideo } from "./post-video";
+import { cleanCredit, cleanVideos, isBlobMedia, type PostCredit, type PostMark, type PostVideo } from "./post-video";
 import { firstTermsOnly, plainTerms, termsOnly } from "./term-marker";
 import { aliasName, hiddenSlugs, isHiddenProject } from "./hidden-projects";
 import { allChannels, platformUrl } from "./channels";
@@ -153,6 +153,11 @@ export interface LabNoteRef {
   image?: string;
   /** 웹에서 찾아 넣은 그림의 출처 (캡처가 아닐 때) */
   imageCredit?: PostCredit;
+  /** 그림 크기 — 상세 보기가 비율대로 자리를 잡는다 */
+  width?: number;
+  height?: number;
+  /** 글이 가리키는 자리 (그림 크기에 대한 비율) — 메모를 받을 때 그림을 보고 적는다 */
+  marks?: PostMark[];
 }
 
 /** 랩로그가 쓴 리서치 — 글 머리 정보·소스 칸에 쓰는 요약만 (본문은 lib/lab-research.ts) */
