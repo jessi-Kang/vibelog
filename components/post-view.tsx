@@ -11,6 +11,7 @@ import { isHiddenProject } from "@/lib/hidden-projects";
 import { isHiddenChannel, isHiddenLabTopic, isHiddenPost, overrideOf } from "@/lib/visibility";
 import { labTopicOf } from "@/lib/lab";
 import { VisibilityToggle } from "@/components/visibility-toggle";
+import { ShareButton } from "@/components/share";
 import { HiddenChip, PublishAt } from "@/components/private-data";
 
 export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: DevlogEntry[]; hidden?: boolean }) {
@@ -86,6 +87,8 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
             <span className="flex items-center gap-2">
               {/* 검수 중인 랩로그는 공개 예약이 걸린 숨김이다 — "공개하기"를 누르면 예약을 기다리지 않고 공개된다 (scripts/lab-release.ts) */}
               {reviewAt && <PublishAt at={reviewAt} />}
+              {/* 앱으로 설치하면 주소창이 없어 글 주소를 꺼낼 길이 이것뿐이다. 숨긴 글(관리자 화면)에는 두지 않는다 */}
+              {!hidden && <ShareButton path={postPath(d)} className="mt-0.5 md:mt-1" />}
               <VisibilityToggle kind="post" id={`${d.repo}/${d.date}`} hidden={isHiddenPost(d.repo, d.date) || (inReviewNow && override !== "public")} className="mt-0.5 md:mt-1" />
             </span>
           )

@@ -1,0 +1,67 @@
+/**
+ * 실험실 메모 하나의 공유 주소 — /s/n/<주제>/<메모 id>. 메모는 주제 페이지에서 팝업으로만 열려 자기 주소가 없었다.
+ * 미리보기 카드를 그 메모(문장·캡처)로 띄우고, 사람은 그 메모가 열린 주제 페이지로 보낸다
+ * (components/share-landing.tsx, 주제 페이지는 ?open=으로 연다 — components/lab-sources-list.tsx).
+ * 공개된 랩로그가 쓴 메모만 있다 — 숨긴 주제·숨긴 메모·공개 전 메모는 없는 주소다.
+ */
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getDevlogs, type LabNoteRef } from "@/lib/content";
+import { labTopicOf } from "@/lib/lab";
+import { isHiddenLabNote, isHiddenLabTopic } from "@/lib/visibility";
+import { hiddenIds, readLive } from "@/lib/live-visibility";
+import { ShareLanding } from "@/components/share-landing";
+
+export const revalidate = 600;
+export function generateStaticParams() {
+  return [];
+}
+
+interface Props {
+  params: Promise<{ topic: string; id: string }>;
+}
+
+async function find(topic: string, id: string): Promise<LabNoteRef | undefined> {
+  if (!labTopicOf(topic) || isHiddenLabTopic(topic) || isHiddenLabNote(topic, id)) return undefined;
+  const live = await readLive().catch(() => ({}));
+  if (hiddenIds(live).lnote.includes(`${topic}/${id}`)) return undefined;
+  return getDevlogs(topic)
+    .flatMap((d) => d.lab?.notes ?? [])
+    .find((n) => n.id === id);
+}
+
+const short = (s: string) => (s.length > 120 ? `${s.slice(0, 119)}…` : s);
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { topic, id } = await params;
+  const n = await find(topic, id);
+  const t = labTopicOf(topic);
+  if (!n || !t) return { title: topic, robots: { index: false } };
+  const title = `${t.name} · 메모`;
+  const description = short(n.text);
+  const url = `/s/n/${topic}/${id}`;
+  const images = n.image ? [{ url: n.image }] : undefined;
+  return {
+    title,
+    description,
+    robots: { index: false },
+    openGraph: { url, title, description, ...(images ? { images } : {}) },
+    twitter: { card: images ? "summary_large_image" : "summary", title, description, ...(images ? { images: images.map((i) => i.url) } : {}) },
+  };
+}
+
+export default async function SharedLabNote({ params }: Props) {
+  const { topic, id } = await params;
+  const n = await find(topic, id);
+  const t = labTopicOf(topic);
+  if (!n || !t) notFound();
+  return (
+    <ShareLanding
+      to={`/lab/${topic}?tab=notes&open=${encodeURIComponent(id)}`}
+      image={n.image}
+      title={t.name}
+      text={n.text}
+      label={{ ko: "메모 보기", en: "View note" }}
+    />
+  );
+}

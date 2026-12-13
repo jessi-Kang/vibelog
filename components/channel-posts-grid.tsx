@@ -15,6 +15,8 @@ import type { ChannelPostRef } from "@/lib/content";
 import { cpostId } from "@/lib/item-id";
 import { useLiveHidden } from "./live-hidden";
 import { HiddenChip, usePrivate } from "./private-data";
+import { shareCpostPath, useOpenParam } from "./share";
+import { shortcode } from "@/lib/channel-insights";
 
 /** 게시물을 팝업으로 열 값 — 릴스는 영상, 사진은 낱장 전부. 사본이 없으면 null (게시물 탭·성과 탭이 같이 쓴다) */
 export function postMedia(
@@ -97,6 +99,15 @@ export function ChannelPostsGrid({ channel, posts: all }: { channel: string; pos
   const [media, setMedia] = useState<LightboxMedia | null>(null);
   const posts = useShownPosts(channel, all);
   const captionOf = (p: GridPost) => (en ? (p.captionEn ?? p.caption) : p.caption);
+  const openOf = (p: (typeof posts)[number]): LightboxMedia | null => {
+    const base = postMedia(p, captionOf(p));
+    return base && p.vid ? { ...base, visibility: { kind: "cpost", id: p.vid, hidden: Boolean(all.find((x) => x.permalink === p.permalink)?.hidden) }, ...(p.hidden ? {} : { share: shareCpostPath(p.vid) }) } : base;
+  };
+  // 게시물 공유 주소(app/s/c)로 들어오면 그 게시물을 바로 연다 — 값은 게시물 코드
+  useOpenParam(posts, (p, v) => shortcode(p.permalink) === v, (p) => {
+    const m = openOf(p);
+    if (m) setMedia(m);
+  });
   const cls = `group relative block ${POST_COVER} w-full cursor-pointer overflow-hidden rounded-sm border-0 bg-panel2 p-0`;
 
   const inner = (p: GridPost) => (
@@ -123,8 +134,7 @@ export function ChannelPostsGrid({ channel, posts: all }: { channel: string; pos
       <ul className="m-0 grid list-none grid-cols-3 gap-1.5 p-0 sm:gap-2">
         {posts.map((p) => {
           const label = captionOf(p);
-          const base = postMedia(p, label);
-          const open = base && p.vid ? { ...base, visibility: { kind: "cpost" as const, id: p.vid, hidden: Boolean(all.find((x) => x.permalink === p.permalink)?.hidden) } } : base;
+          const open = openOf(p);
           return (
             <li key={`${p.postedAt}-${p.permalink ?? ""}`} className="flex flex-col gap-1">
               {open ? (

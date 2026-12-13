@@ -23,7 +23,7 @@ import { ReactionCards } from "./reaction-cards";
 import type { ChannelReaction } from "@/lib/content";
 import { TermTip } from "./term-tip";
 import { Comments } from "./comments";
-import { postId } from "@/lib/post-id";
+import { postId, postPath } from "@/lib/post-id";
 import type { PluggableList } from "unified";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { multiKind } from "@/lib/channel-insights";
@@ -34,6 +34,7 @@ import { DevlogCompactEntry } from "./vibelog";
 import { LabNoteCard, type LabNote } from "./lab-note-card";
 import { HiddenChip, usePrivate } from "./private-data";
 import { useLiveHidden } from "./live-hidden";
+import { shareCpostPath, shareShortPath, useOpenParam } from "./share";
 import { useShownPosts } from "./channel-posts-grid";
 import { useShownNotes } from "./lab-note-card";
 import { ResearchMark } from "./lab-research-card";
@@ -320,7 +321,10 @@ export function PostClient({
       lang: v,
       label: `${post.title} 쇼츠`,
       visibility: { kind: "short", id: `${post.repo}/${post.date}`, hidden: false },
+      ...(hidden ? {} : { share: shareShortPath(postPath(post)) }),
     });
+  // 쇼츠 공유 주소(?open=short)로 들어오면 그 쇼츠를 바로 튼다
+  useOpenParam(short?.media?.ko || short?.media?.en ? [short] : [], (_, v) => v === "short", () => openShort(lang));
 
   // 프로젝트 이름은 메타 줄 맨 앞에 둔다 (시안 B —
   // docs/post-project-and-kind.html). 전에는 "상단 경로가 이미 말한다"며 뺐는데,
@@ -545,7 +549,7 @@ export function PostClient({
   const kindOf = (p: ChannelPost) =>
     p.type === "reel" ? (en ? "Reel" : "릴스") : p.slides ? multiKind(p.slides.length, p.slides.filter((x) => x.video).length, en) : p.count ? multiKind(p.count, 0, en) : p.type === "post" ? (en ? "Photo" : "사진") : en ? "Post" : "게시물";
   const openChannelPost = (p: (typeof channelPosts)[number]) => {
-    const visibility = p.vid ? { visibility: { kind: "cpost" as const, id: p.vid, hidden: false } } : {};
+    const visibility = p.vid ? { visibility: { kind: "cpost" as const, id: p.vid, hidden: false }, ...(hidden || p.hidden ? {} : { share: shareCpostPath(p.vid) }) } : {};
     setMedia(
       p.video
         ? { kind: "video", sources: { ko: p.video }, lang: "ko", label: captionOf(p), ...visibility }
@@ -651,7 +655,7 @@ export function PostClient({
         {labNotes.map((n, i) => (
           <li key={`${n.at}-${i}`}>
             {/* 본문 사이에 이미 넣은 캡처는 메모 칸에서 다시 그리지 않는다 — 같은 그림이 두 번 나왔다 */}
-            <LabNoteCard note={inBody.has(n.image ?? "") ? { ...n, image: undefined } : n} topic={post.repo} index={i + 1} en={en} onOpen={(src, label) => setMedia({ kind: "image", src, label, fit: "screen" })} />
+            <LabNoteCard note={inBody.has(n.image ?? "") ? { ...n, image: undefined } : n} topic={post.repo} share={!hidden} index={i + 1} en={en} onOpen={(src, label) => setMedia({ kind: "image", src, label, fit: "screen" })} />
           </li>
         ))}
       </ol>
