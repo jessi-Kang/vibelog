@@ -23,6 +23,7 @@
  *   npx tsx scripts/intro.ts icons        # 소개 글은 있는데 아이콘이 없는 프로젝트에 아이콘만
  *   npx tsx scripts/intro.ts redo         # 이미 있는 소개 글을 지금 지시문으로 같은 날짜에 다시 쓴다
  */
+import { publishedAt } from "./published-at";
 import fs from "node:fs";
 import { writePublicProjects } from "./public-projects";
 import path from "node:path";
@@ -503,6 +504,7 @@ export function writeIntroPost(repo: string, date: string, it: Intro): string {
     `title: ${JSON.stringify(it.title)}`,
     `titleEn: ${JSON.stringify(it.titleEn)}`,
     `date: "${date}"`,
+    `publishedAt: "${publishedAt(file)}"`,
     `repo: "${repo}"`,
     "intro: true",
     "---",

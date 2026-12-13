@@ -13,6 +13,7 @@
  * 프롬프트 원문은 AI에게 하는 말이라, 글 모델에는 지시가 아니라 인용한 재료로 넘긴다. 완성된 글은
  * 데브로그와 같은 발행 전 안전 검사를 거친다.
  */
+import { publishedAt } from "./published-at";
 import fs from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
@@ -337,6 +338,7 @@ export function channelPostText(slug: string, date: string, name: string, platfo
     ...(d.summary ? [`summary: ${JSON.stringify(d.summary)}`] : []),
     ...(d.summaryEn ? [`summaryEn: ${JSON.stringify(d.summaryEn)}`] : []),
     `date: "${date}"`,
+    `publishedAt: "${publishedAt(postFile(slug, date))}"`,
     `channel: ${JSON.stringify(slug)}`,
     `platform: ${JSON.stringify(platform)}`,
     `name: ${JSON.stringify(name)}`,
