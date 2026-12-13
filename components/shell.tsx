@@ -169,7 +169,7 @@ function BackRow() {
       }}
       className="hit -ml-1.5 flex min-h-8 min-w-0 items-center gap-1.5 rounded-md px-1.5 font-mono text-xs text-muted transition-colors duration-150 hover:bg-panel2 hover:text-ink"
     >
-      <Arrow dir="left" className="text-base" />
+      <Arrow bare dir="left" className="text-base" />
       <span className="truncate">{label}</span>
     </Link>
   );

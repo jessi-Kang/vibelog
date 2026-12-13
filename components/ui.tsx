@@ -239,7 +239,7 @@ export function LinkRows({
           <>
             <span className="-translate-y-px truncate">{l.label}</span>
             <span aria-hidden className="flex-none opacity-70">
-              <Arrow dir={l.external ? "out" : "right"} />
+              <Arrow bare dir={l.external ? "out" : "right"} />
             </span>
           </>
         );
@@ -312,7 +312,10 @@ export function ChevronDown({ size = 16, className = "" }: { size?: number; clas
 /**
  * 링크 화살표 (Tabler arrow-right·arrow-left·arrow-up-right) — 사이트에는 글자 화살표(→ ← ↗)를 쓰지 않는다.
  * 글자 화살표는 글꼴마다 굵기·높이가 달라 옆 글자와 어긋나 보였다 (12/13). 크기는 옆 글자에 맞춰 1em,
- * 세로는 글자 가운데에 맞춘다. 색은 부모 글자색을 따른다
+ * 세로는 글자 가운데에 맞춘다. 색은 부모 글자색을 따른다.
+ * 글자와의 간격은 아이콘이 직접 띄운다(0.35em) — 쓰는 곳에서 띄어쓰기로 띄우던 때는 부모가 flex면
+ * 띄어쓰기가 지워져 화살표가 글자에 붙었고, flex가 아닌 곳은 띄어쓰기 한 칸이 화살표 안 여백과 겹쳐 좁았다 (12/13).
+ * 그래서 쓰는 곳은 띄어쓰기 없이 글자 바로 뒤(왼쪽 화살표는 바로 앞)에 둔다. 혼자 서거나 부모 gap이 띄우는 자리는 `bare`
  */
 const ARROW_PATHS = {
   right: "M5 12h14m-6 6l6-6m-6-6l6 6",
@@ -320,14 +323,23 @@ const ARROW_PATHS = {
   out: "M17 7L7 17M8 7h9v9",
 } as const;
 
-export function Arrow({ dir = "right", className = "" }: { dir?: keyof typeof ARROW_PATHS; className?: string }) {
+export function Arrow({
+  dir = "right",
+  bare = false,
+  className = "",
+}: {
+  dir?: keyof typeof ARROW_PATHS;
+  bare?: boolean;
+  className?: string;
+}) {
+  const gap = bare ? "" : dir === "left" ? "mr-[0.35em]" : "ml-[0.35em]";
   return (
     <svg
       viewBox="0 0 24 24"
       width="1em"
       height="1em"
       aria-hidden
-      className={`inline-block flex-none align-[-0.125em] ${className}`}
+      className={`inline-block flex-none align-[-0.125em] ${gap} ${className}`}
       fill="none"
       stroke="currentColor"
       strokeWidth={2}

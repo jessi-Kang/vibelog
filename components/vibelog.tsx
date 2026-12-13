@@ -190,7 +190,7 @@ export function ProjectCard({
             rel="noopener noreferrer"
             className="hit relative z-[1] whitespace-nowrap text-accent transition-opacity duration-150 hover:opacity-85"
           >
-            {lang === "ko" ? "열기" : "open"} <Arrow dir="out" />
+            {lang === "ko" ? "열기" : "open"}<Arrow dir="out" />
           </a>
         )}
       </div>
@@ -368,7 +368,7 @@ export function RunLog({
             l.kind === "fail" ? (
               <span className="text-danger">✗</span>
             ) : l.kind === "cur" ? (
-              <Arrow className="text-accent" />
+              <Arrow bare className="text-accent" />
             ) : (
               <span className="text-accent/80">✓</span>
             );
