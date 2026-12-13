@@ -12,7 +12,7 @@ import { isHiddenChannel, isHiddenLabTopic, isHiddenPost, overrideOf } from "@/l
 import { labTopicOf } from "@/lib/lab";
 import { VisibilityToggle } from "@/components/visibility-toggle";
 import { ShareButton } from "@/components/share";
-import { HiddenChip, PublishAt } from "@/components/private-data";
+import { PublishAt } from "@/components/private-data";
 
 export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: DevlogEntry[]; hidden?: boolean }) {
   const project = getProject(d.repo, { all: hidden });
@@ -48,6 +48,7 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
   const intro = d.intro ? undefined : all.find((x) => x.repo === d.repo && x.intro);
 
   // 글 하나의 숨김·공개 — 프로젝트·채널째 숨겨져 있으면 그쪽 페이지에서 바꾼다 (글만 공개해도 안 보이므로)
+  const parentName = { ko: project?.name ?? (d.lab ? labTopicOf(d.repo)?.name : undefined) ?? projectName(d.repo), en: project?.nameEn ?? (d.lab ? labTopicOf(d.repo)?.nameEn : undefined) };
   const parentHidden = d.channel ? isHiddenChannel(d.repo) : d.lab ? isHiddenLabTopic(d.repo) : isHiddenProject(d.repo);
   // 검수 중인 랩로그 — 관리자가 따로 숨기거나 먼저 공개하지 않았으면 예약 시각을 숨김 표시 옆에 둔다
   const inReviewNow = Boolean(d.lab?.reviewUntil);
@@ -78,12 +79,9 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
         sameProject={sameProject}
         hidden={hidden}
         titleAside={
-          // 채널·프로젝트째 숨긴 글은 여기서 바꿀 수 없어 눈 아이콘 대신 무엇이 숨겨졌는지만 적는다
-          parentHidden ? (
-            <span className="mt-1.5 md:mt-2.5">
-              <HiddenChip by={d.channel ? "channel" : "project"} />
-            </span>
-          ) : (
+          // 채널·프로젝트·주제째 숨긴 글은 글 하나만 공개해도 안 보이므로 제목 옆에는 아무것도 두지 않고,
+          // 메타 줄의 프로젝트(채널·주제) 이름 옆 눈 아이콘이 그쪽을 바꾼다 (projectAside, 12/13)
+          parentHidden ? undefined : (
             <span className="flex items-center gap-2">
               {/* 검수 중인 랩로그는 공개 예약이 걸린 숨김이다 — "공개하기"를 누르면 예약을 기다리지 않고 공개된다 (scripts/lab-release.ts) */}
               {reviewAt && <PublishAt at={reviewAt} />}
@@ -92,6 +90,12 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
               <VisibilityToggle kind="post" id={`${d.repo}/${d.date}`} hidden={isHiddenPost(d.repo, d.date) || (inReviewNow && override !== "public")} name={{ ko: d.title, en: d.titleEn }} className="mt-0.5 md:mt-1" />
             </span>
           )
+        }
+        projectAside={
+          // 칩으로 무엇이 숨겨졌는지만 적던 때는 풀려면 프로젝트 페이지로 가야 했다. 누르면 확인 창이 대상 이름을 보여 준다
+          parentHidden ? (
+            <VisibilityToggle kind={d.channel ? "channel" : d.lab ? "lab" : "project"} id={d.repo} hidden name={parentName} size="sm" />
+          ) : undefined
         }
         post={{
           repo: d.repo,
