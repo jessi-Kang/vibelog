@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { LabView } from "@/components/lab-view";
 import { getDevlogs } from "@/lib/content";
 import { allLabTopics, labTopicOf } from "@/lib/lab";
+import { publicResearch } from "@/lib/lab-sources";
 import { isHiddenLabTopic } from "@/lib/visibility";
 
 interface Props {
@@ -33,5 +34,5 @@ export default async function LabTopicPage({ params }: Props) {
   const { slug } = await params;
   const topic = labTopicOf(slug);
   if (!topic || isHiddenLabTopic(slug)) notFound();
-  return <LabView topic={topic} logs={getDevlogs(slug).filter((d) => d.lab)} />;
+  return <LabView topic={topic} logs={getDevlogs(slug).filter((d) => d.lab)} research={publicResearch(slug)} />;
 }

@@ -21,6 +21,10 @@ export interface LabNote {
   imageCredit?: { name: string; url?: string };
   /** 관리자가 이 메모 하나를 숨겼다 — 관리자 자료(app/api/private)에서 온 것만 붙는다 */
   hidden?: boolean;
+  /** 아직 공개되지 않은 소스 — 숨김 칩만 붙이고 눈 아이콘은 두지 않는다(공개는 그 소스를 쓴 글이 공개될 때 같이 된다) */
+  pending?: boolean;
+  /** 공개 예약 — 그 소스를 쓴 글이 검수를 마치고 공개되는 시각 */
+  until?: string;
 }
 
 /**
@@ -59,9 +63,9 @@ export function LabNoteCard({
           <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-panel2 px-1.5 font-mono text-2xs text-ink">{index}</span>
         )}
         {n.tool && <span className="font-sans text-xs font-bold text-ink">{n.tool}</span>}
-        {n.hidden && <HiddenChip by="lnote" />}
+        {n.hidden && <HiddenChip by="lnote" until={n.until} />}
         <span className="ml-auto font-mono text-2xs tabular-nums text-muted">{n.at.slice(5, 10).replace("-", ".")}</span>
-        {topic && n.id && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} />}
+        {topic && n.id && !n.pending && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} />}
       </span>
       <p className="m-0 font-sans text-sm leading-relaxed text-ink-soft">{text}</p>
       {n.image && (

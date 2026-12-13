@@ -8,6 +8,8 @@ import { notFound } from "next/navigation";
 import { LabView } from "@/components/lab-view";
 import { getDevlogs } from "@/lib/content";
 import { labTopicOf } from "@/lib/lab";
+import { loadResearch } from "@/lib/lab-research";
+import { researchCard } from "@/lib/lab-sources";
 import { hasDb } from "@/lib/db";
 import { isHiddenLabTopic } from "@/lib/visibility";
 import { viewer } from "@/lib/session";
@@ -21,5 +23,11 @@ export default async function PrivateLabPage({ params }: { params: Promise<{ slu
   const { slug } = await params;
   const topic = labTopicOf(slug);
   if (!topic || !isHiddenLabTopic(slug)) notFound();
-  return <LabView topic={topic} logs={getDevlogs(slug, { all: true }).filter((d) => d.lab)} hidden />;
+  const logs = getDevlogs(slug, { all: true }).filter((d) => d.lab);
+  // 숨긴 주제는 글이 쓴 리서치만 — 아직 글이 안 된 것은 관리자 자료(labPending)가 칩과 함께 더한다
+  const used = new Set(logs.flatMap((d) => d.lab?.research?.map((r) => r.id) ?? []));
+  const research = loadResearch(slug)
+    .filter((r) => used.has(r.id))
+    .map((r) => researchCard(r, `/private/lab/${slug}/r/${r.id}`));
+  return <LabView topic={topic} logs={logs} research={research} hidden />;
 }
