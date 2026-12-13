@@ -14,7 +14,7 @@ import { useLang } from "./lang";
 import { fmtNum } from "@/lib/format";
 import { multiKind, type InsightPostView, type InsightsView } from "@/lib/channel-insights";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
-import { PlayMark, StackMark, postMedia, postMediaLabel } from "./channel-posts-grid";
+import { POST_COVER, PlayMark, StackMark, postMedia, postMediaLabel } from "./channel-posts-grid";
 import { useLiveHidden } from "./live-hidden";
 import { usePrivate } from "./private-data";
 
@@ -568,7 +568,7 @@ function PostCard({ p, tone, en, onOpen }: { p: InsightPostView; tone: Record<st
           type="button"
           onClick={() => onOpen(p)}
           aria-label={postMediaLabel(p, caption, en)}
-          className="group relative block aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-md border-0 bg-panel2 p-0 [grid-area:img]"
+          className={`group relative block ${POST_COVER} w-full cursor-pointer overflow-hidden rounded-md border-0 bg-panel2 p-0 [grid-area:img]`}
         >
           {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 640px) 150px, 56px" className="object-cover object-center transition-opacity duration-150 group-hover:opacity-85" />}
           {(p.type === "reel" || (p.count ?? 0) > 1) && (
@@ -578,7 +578,7 @@ function PostCard({ p, tone, en, onOpen }: { p: InsightPostView; tone: Record<st
           )}
         </button>
       ) : (
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md bg-panel2 [grid-area:img]">
+        <div className={`relative ${POST_COVER} w-full overflow-hidden rounded-md bg-panel2 [grid-area:img]`}>
           {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 640px) 150px, 56px" className="object-cover object-center" />}
         </div>
       )}
