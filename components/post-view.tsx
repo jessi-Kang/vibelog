@@ -10,6 +10,7 @@ import { projectIconOf, projectName } from "@/lib/project-name";
 import { isHiddenProject } from "@/lib/hidden-projects";
 import { isHiddenChannel, isHiddenLabTopic, isHiddenPost, overrideOf } from "@/lib/visibility";
 import { labTopicOf } from "@/lib/lab";
+import { channelOf } from "@/lib/channels";
 import { VisibilityToggle } from "@/components/visibility-toggle";
 import { ShareButton } from "@/components/share";
 import { PublishAt } from "@/components/private-data";
@@ -122,8 +123,8 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
           project: {
             name: project?.name ?? projectName(d.repo),
             nameEn: project?.nameEn ?? (project ? undefined : projectName(d.repo, true)),
-            about: project?.about ?? (d.lab ? labTopicOf(d.repo)?.about : undefined),
-            aboutEn: project?.aboutEn ?? (d.lab ? labTopicOf(d.repo)?.aboutEn : undefined),
+            about: project?.about ?? (d.lab ? labTopicOf(d.repo)?.about : d.channel ? channelOf(d.repo)?.about : undefined),
+            aboutEn: project?.aboutEn ?? (d.lab ? labTopicOf(d.repo)?.aboutEn : d.channel ? channelOf(d.repo)?.aboutEn : undefined),
             introHref: intro ? href(intro) : undefined,
             icon: project?.icon ?? projectIconOf(d.repo),
           },
