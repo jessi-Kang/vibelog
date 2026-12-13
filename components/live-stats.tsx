@@ -8,9 +8,11 @@
 import { useEffect, useState } from "react";
 import type { RepoStats } from "@/app/api/repo-stats/route";
 import { fmtNum, humanizeLastActive } from "@/lib/format";
+import { sharedFetch } from "@/lib/shared-fetch";
 import { useLang } from "./lang";
 
-const cache = new Map<string, Promise<RepoStats>>();
+/** 서버 캐시와 같은 5분 — 지나면 페이지를 옮길 때 다시 받는다 */
+const share = sharedFetch<RepoStats>(5 * 60_000);
 
 async function fetchStats(slug: string): Promise<RepoStats> {
   const res = await fetch(`/api/repo-stats?slug=${encodeURIComponent(slug)}`);
@@ -22,15 +24,11 @@ function useRepoStats(slug: string): RepoStats | null {
   const [stats, setStats] = useState<RepoStats | null>(null);
   useEffect(() => {
     let dead = false;
-    if (!cache.has(slug)) cache.set(slug, fetchStats(slug));
-    cache
-      .get(slug)!
+    share(slug, () => fetchStats(slug))
       .then((s) => {
         if (!dead) setStats(s);
       })
-      .catch(() => {
-        cache.delete(slug); // 다음 방문에서 재시도
-      });
+      .catch(() => {}); // 실패한 요청은 sharedFetch가 지워 다음 방문에서 다시 묻는다
     return () => {
       dead = true;
     };

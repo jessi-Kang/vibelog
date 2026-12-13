@@ -6,19 +6,18 @@
  */
 import { useEffect, useState } from "react";
 import type { ChannelPostRef } from "@/lib/content";
+import { sharedFetch } from "@/lib/shared-fetch";
 
-const shared = new Map<string, Promise<ChannelPostRef[]>>();
+/** 서버가 CDN에 1분 두므로 그만큼 지나면 페이지를 옮길 때 다시 받는다 */
+const share = sharedFetch<ChannelPostRef[]>(60_000);
 
 export function loadLiveChannelPosts(slug: string): Promise<ChannelPostRef[]> {
-  let p = shared.get(slug);
-  if (!p) {
-    p = fetch(`/api/channel-posts/${encodeURIComponent(slug)}`)
+  return share(slug, () =>
+    fetch(`/api/channel-posts/${encodeURIComponent(slug)}`)
       .then((r) => (r.ok ? (r.json() as Promise<{ posts?: ChannelPostRef[] }>) : { posts: [] }))
       .then((d) => (Array.isArray(d.posts) ? d.posts : []))
-      .catch(() => []);
-    shared.set(slug, p);
-  }
-  return p;
+      .catch(() => []),
+  );
 }
 
 /** 같은 게시물인가 — 주소가 있으면 주소로, 없으면 올린 시각으로 (lib/channel-pending.ts postId와 같다) */

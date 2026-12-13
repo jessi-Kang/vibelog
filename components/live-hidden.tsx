@@ -9,18 +9,20 @@
  */
 import { useEffect, useState } from "react";
 import type { ItemKind } from "@/lib/item-id";
+import { sharedFetch } from "@/lib/shared-fetch";
 
 type Sets = Record<ItemKind, Set<string>>;
 
 const empty = (): Sets => ({ short: new Set(), cpost: new Set(), lnote: new Set() });
 let loaded: Sets | null = null;
-let loading: Promise<Sets> | null = null;
+/** 서버 목록이 CDN에 10초 머무니, 그보다 조금 길게 두고 페이지를 옮길 때 다시 받는다 */
+const share = sharedFetch<Sets>(20_000);
 /** 이 브라우저에서 누른 것 — 받아 온 목록보다 앞선다 */
 const local = new Map<string, boolean>();
 const listeners = new Set<() => void>();
 
 function load(): Promise<Sets> {
-  loading ??= fetch("/api/visibility-live")
+  return share("live", () => fetch("/api/visibility-live")
     .then((r): Promise<Partial<Record<ItemKind, unknown>>> | Partial<Record<ItemKind, unknown>> => (r.ok ? r.json() : {}))
     .then((d) => {
       const s = empty();
@@ -31,8 +33,7 @@ function load(): Promise<Sets> {
       return s;
     })
     .catch(() => empty())
-    .then((s) => (loaded = s));
-  return loading;
+    .then((s) => (loaded = s)));
 }
 
 function current(): Sets {
