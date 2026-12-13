@@ -17,7 +17,7 @@
 import { postCells, type HourCell, type PostMark } from "@/lib/commit-hours";
 import { fmtNum } from "@/lib/format";
 import { useLang } from "./lang";
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 
 /** 한 시간 커밋 수 → 0~4단계. 경계는 실제 분포(한 시간 최대 22)에 맞췄다 */
 function level(count: number): 0 | 1 | 2 | 3 | 4 {
@@ -64,7 +64,13 @@ export function CommitHeatmap({
   logs?: PostMark[];
 }) {
   const { lang } = useLang();
-  const [picked, setPicked] = useState<HourCell | null>(null);
+  // 고른 칸 — 칸 위에 말풍선 하나로만 알린다 (12/14). 눈금 줄의 "24시" 자리에 이름을 넣던 때는
+  // 글자 폭만큼 눈금이 왼쪽으로 밀렸고, 브라우저 기본 말풍선(title)까지 같이 떠 같은 말이 두 번 나왔다
+  const [picked, setPicked] = useState<{ c: HourCell; row: number } | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const tipRef = useRef<HTMLDivElement>(null);
+  const pointer = useRef("");
+  const [tipPos, setTipPos] = useState<{ left: number; top: number } | null>(null);
   const marks = useMemo(() => postCells(posts), [posts]);
   const marksOf = (c: HourCell) => marks.get(`${c.date}|${c.hour}`) ?? [];
   const noteCells = useMemo(() => postCells(notes), [notes]);
@@ -84,6 +90,23 @@ export function CommitHeatmap({
       : `${m}/${d} ${c.hour}:00 · ${fmtNum(c.count)} commits${n ? ` · ${n} post${n === 1 ? "" : "s"}` : ""}${k ? ` · ${k} note${k === 1 ? "" : "s"}` : ""}${g ? ` · ${g} log${g === 1 ? "" : "s"}` : ""}`;
   };
 
+  // 말풍선 자리 — 고른 칸 바로 위 가운데에 두되 잔디 폭 밖으로 나가지 않게 양끝에서 멈춘다
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    const tip = tipRef.current;
+    if (!picked || !grid || !tip) return setTipPos(null);
+    const cell = grid.children[picked.row]?.children[picked.c.hour] as HTMLElement | undefined;
+    if (!cell) return setTipPos(null);
+    const g = grid.getBoundingClientRect();
+    const r = cell.getBoundingClientRect();
+    const w = tip.offsetWidth;
+    const center = r.left - g.left + r.width / 2;
+    setTipPos({
+      left: Math.min(Math.max(center - w / 2, 0), g.width - w),
+      top: r.top - g.top - tip.offsetHeight - 6,
+    });
+  }, [picked, lang]);
+
   return (
     <figure
       className="m-0 flex flex-col gap-1.5"
@@ -94,18 +117,21 @@ export function CommitHeatmap({
           : `activity grid, last ${days} days — commits, posts and notes, white where a log went up, 24 hours across, one day per row`
       }
     >
-      <div aria-hidden className="flex flex-col gap-[3px]">
-        {rows.map((row) => (
+      <div className="relative">
+      <div ref={gridRef} aria-hidden className="flex flex-col gap-[3px]" onPointerLeave={(e) => e.pointerType === "mouse" && setPicked(null)}>
+        {rows.map((row, ri) => (
           <div key={row[0].date} className="flex gap-[3px]">
             {row.map((c) => (
               <button
                 key={c.hour}
                 type="button"
                 tabIndex={-1}
-                title={label(c)}
-                onClick={() => setPicked(c)}
-                onMouseEnter={() => setPicked(c)}
-                onMouseLeave={() => setPicked(null)}
+                // 마우스는 올리면 열고, 폰은 누르면 열고 같은 칸을 다시 누르면 닫는다
+                onPointerEnter={(e) => e.pointerType === "mouse" && setPicked({ c, row: ri })}
+                onPointerDown={(e) => (pointer.current = e.pointerType)}
+                onClick={() => {
+                  if (pointer.current !== "mouse") setPicked((p) => (p && p.c === c ? null : { c, row: ri }));
+                }}
                 // 칸은 늘 정사각 — 가로로 늘이면 잔디가 아니라 막대가 된다.
                 // 폭은 컨테이너가 준 만큼 쓴다 (md부터는 통계 줄 옆자리다).
                 className="aspect-square flex-1 cursor-pointer rounded-[2px] transition-opacity duration-150 hover:opacity-75"
@@ -115,6 +141,18 @@ export function CommitHeatmap({
           </div>
         ))}
       </div>
+      {picked && (
+        <div
+          ref={tipRef}
+          aria-hidden
+          // 자리를 재기 전에는 숨겨 둔다 — 한 번 엉뚱한 곳에 그려졌다가 옮겨 가지 않게
+          className="pointer-events-none absolute z-10 whitespace-nowrap rounded-md border border-line-strong bg-panel2 px-2.5 py-1.5 font-alnum text-xs leading-tight tabular-nums text-ink shadow-[0_8px_20px_rgba(5,8,12,.5)]"
+          style={{ left: tipPos?.left ?? 0, top: tipPos?.top ?? 0, visibility: tipPos ? "visible" : "hidden" }}
+        >
+          {label(picked.c)}
+        </div>
+      )}
+      </div>
 
       {/* 축 눈금과 고른 칸을 한 줄에 — 위에 요약 줄을 따로 두면 바로 옆
           통계 줄과 같은 숫자가 두 번 적힌다. 숫자는 통계 줄이 맡는다. */}
@@ -123,7 +161,7 @@ export function CommitHeatmap({
       {/* 한글 글꼴로 — 코딩용 글꼴엔 한글이 없어 "시"·"최근 7일"만 기기마다 다른 글꼴로 바뀌었다. 숫자 폭은 tabular-nums로 맞춘다 */}
       <figcaption className="flex h-[9px] items-baseline justify-between gap-3 font-alnum text-[9px] leading-none tabular-nums text-muted">
         {/* 24시는 오른쪽 끝에 붙인다 (12/14) — 18시 뒤가 비어 하루가 어디서 끝나는지 안 보였다.
-            칸을 고르면 그 자리에 고른 칸 이름이 들어간다 */}
+            눈금 줄은 칸을 골라도 바뀌지 않는다 */}
         <span aria-hidden className="flex flex-1">
           {[0, 6, 12, 18].map((h) => (
             <span key={h} className="flex-1">
@@ -132,7 +170,7 @@ export function CommitHeatmap({
           ))}
         </span>
         <span aria-hidden className="flex-none tabular-nums">
-          {picked ? label(picked) : lang === "ko" ? "24시" : "24:00"}
+          {lang === "ko" ? "24시" : "24:00"}
         </span>
       </figcaption>
     </figure>
