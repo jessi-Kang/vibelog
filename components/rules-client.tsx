@@ -169,7 +169,7 @@ export function RulesClient({
         ]}
         aside={
           <Link href="/about" className="hit self-start px-1 font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85">
-            <Arrow dir="left" /> {lang === "ko" ? "소개로" : "Back to About"}
+            <Arrow dir="left" />{lang === "ko" ? "소개로" : "Back to About"}
           </Link>
         }
       >

@@ -14,7 +14,7 @@ export default function NotFound() {
             href="/log"
             className="flex h-8 items-center rounded-sm border border-line bg-panel2 px-3 text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]"
           >
-            전체 로그 <Arrow />
+            전체 로그<Arrow />
           </Link>
         }
       />

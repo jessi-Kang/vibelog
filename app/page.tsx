@@ -103,7 +103,7 @@ export default function Home() {
     <section className="flex flex-col gap-3.5">
       <SectionHeader
         title={<T ko="최근 로그" en="Recent logs" />}
-        aside={devlogs.length ? <><T ko="전체" en="all" /> <Arrow /></> : undefined}
+        aside={devlogs.length ? <><T ko="전체" en="all" /><Arrow /></> : undefined}
         href="/log"
       />
       {devlogs.length === 0 ? (
