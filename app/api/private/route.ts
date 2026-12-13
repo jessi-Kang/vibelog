@@ -28,6 +28,20 @@ export async function GET() {
   if (!v?.isAdmin) return new Response(null, { status: 404, headers: { "cache-control": "private, no-store" } });
 
   const all = { all: true };
+  // Blob을 읽는 셋은 서로 기다리지 않게 먼저 띄운다 — 차례로 읽던 때는 관리자 화면이 몇 초씩 늦게 채워졌다 (12/14)
+  const reviewsP = reviewLogs();
+  const labPendingP = reviewsP.then((reviews) =>
+    Promise.all(allLabTopics().map(async (t) => [t.slug, await pendingSources(t.slug, reviews).catch(() => ({ notes: [], research: [] }))] as const)).then((x) =>
+      Object.fromEntries(x),
+    ),
+  );
+  const pendingPostsP = hasBlob()
+    ? Promise.all(
+        allChannels()
+          .filter((c) => !isHiddenChannel(c.slug) && !c.slug.startsWith("test-"))
+          .map((c) => pendingChannelPosts(c.slug, "only").then((ps) => ps.map((p) => ({ ...p, repo: c.slug })), () => [])),
+      ).then((x) => x.flat())
+    : Promise.resolve([]);
   const projects = getProjects(all)
     .filter((p) => isHiddenProject(p.slug))
     .map((p) => ({ ...p, href: `/private/projects/${p.slug}` }));
@@ -45,7 +59,7 @@ export async function GET() {
           : null;
   const hiddenPost = (d: { repo: string; date: string; channel?: unknown; lab?: LabNoteInfo }) => hiddenBy(d) !== null;
   // 검수 중인 랩로그는 Blob에 있다 — 숨긴 글처럼 끼우고, 칩 옆에 공개 시각을 붙인다 (lib/lab-sources.ts)
-  const reviews = await reviewLogs();
+  const reviews = await reviewsP;
   const devlogs = [...getDevlogs(undefined, all).filter((d) => hiddenPost(d) && !inReview(d)), ...reviews]
     .sort((a, b) => b.date.localeCompare(a.date))
     .map((d) => ({
@@ -118,17 +132,13 @@ export async function GET() {
     .flatMap((d) =>
       (d.channel?.posts ?? []).filter((p) => isHiddenChannelPost(d.repo, shortcode(p.permalink))).map((p) => ({ ...p, repo: d.repo, logHref: postPath(d) })),
     );
-  if (hasBlob()) {
-    const live = allChannels().filter((c) => !isHiddenChannel(c.slug) && !c.slug.startsWith("test-"));
-    const pending = await Promise.all(live.map((c) => pendingChannelPosts(c.slug, "only").then((ps) => ps.map((p) => ({ ...p, repo: c.slug })), () => [])));
-    hiddenChannelPosts.push(...pending.flat());
-  }
+  hiddenChannelPosts.push(...(await pendingPostsP));
   // 하나씩 숨긴 실험실 메모 — 공개한 주제의 공개한 글에 든 것
   const hiddenLabNotes = getDevlogs(undefined, all)
     .filter((d) => d.lab && !isHiddenLabTopic(d.repo) && !isHiddenPost(d.repo, d.date) && !inReview(d))
     .flatMap((d) => (d.lab?.notes ?? []).filter((n) => isHiddenLabNote(d.repo, n.id)).map((n) => ({ ...n, repo: d.repo, logHref: postPath(d) })));
   // 아직 공개된 랩로그에 들어가지 않은 실험실 소스 — 채팅에서 받아 Blob에 적은 즉시 관리자에게만 보인다 (12/13)
-  const labPending = Object.fromEntries(await Promise.all(allLabTopics().map(async (t) => [t.slug, await pendingSources(t.slug, reviews)] as const)));
+  const labPending = await labPendingP;
   return Response.json(
     { projects, devlogs, shorts, channels, lab, hiddenChannelPosts, hiddenLabNotes, labPending, run: getRunLog(all) },
     { headers: { "cache-control": "private, no-store" } },

@@ -56,21 +56,34 @@ export interface PrivateData {
 }
 
 let shared: Promise<PrivateData | null> | null = null;
+let sharedAt = 0;
+let last: PrivateData | null = null;
+/** 페이지를 옮겨 다녀도 이만큼 지난 값은 다시 받는다 — 한 번 받은 값을 탭을 닫을 때까지 쓰던 때는 사이트를 연 뒤
+ * 올린 메모가 새로 고치기 전까지 실험실에 나오지 않았다 (12/14) */
+const FRESH_MS = 20_000;
 
 function load(): Promise<PrivateData | null> {
-  shared ??= fetchNotes()
-    .then((n) =>
-      n?.admin
-        ? fetch("/api/private", { cache: "no-store" }).then((r) => (r.ok ? (r.json() as Promise<PrivateData>) : null))
-        : null,
-    )
-    .catch(() => null);
+  if (shared && Date.now() - sharedAt > FRESH_MS) shared = null;
+  if (!shared) {
+    sharedAt = Date.now();
+    shared = fetchNotes()
+      .then((n) =>
+        n?.admin
+          ? fetch("/api/private", { cache: "no-store" }).then((r) => (r.ok ? (r.json() as Promise<PrivateData>) : null))
+          : null,
+      )
+      .catch(() => null)
+      .then((d) => {
+        if (d) last = d;
+        return d;
+      });
+  }
   return shared;
 }
 
-/** 관리자면 숨긴 내용, 아니면 null (방문자 화면은 그대로) */
+/** 관리자면 숨긴 내용, 아니면 null (방문자 화면은 그대로). 다시 받는 동안은 앞서 받은 값을 먼저 보여 준다 */
 export function usePrivate(): PrivateData | null {
-  const [data, setData] = useState<PrivateData | null>(null);
+  const [data, setData] = useState<PrivateData | null>(last);
   useEffect(() => {
     let dead = false;
     void load().then((d) => {
