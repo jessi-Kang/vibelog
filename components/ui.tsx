@@ -230,7 +230,7 @@ export function LinkRows({
   links: { href: string; label: ReactNode; external?: boolean; color?: string; tone?: "accent" | "muted" }[];
 }) {
   return (
-    <ul className="m-0 flex list-none flex-col self-stretch border-y border-line p-0">
+    <ul data-link-rows className="m-0 flex list-none flex-col self-stretch border-y border-line p-0">
       {links.map((l, i) => {
         const cls = `group flex min-h-11 items-center justify-between gap-3 font-sans text-sm transition-colors duration-150 ${
           l.tone === "muted" ? "text-muted hover:text-ink" : l.color ? "hover:opacity-85" : "text-accent hover:opacity-85"
@@ -282,6 +282,19 @@ export function FactGroups({ groups }: { groups: [string, ReactNode, ReactNode][
           ))}
         </dl>
       ))}
+    </div>
+  );
+}
+
+/**
+ * 소개 카드 아래 칸의 정보 표 — 좁은 화면(한 줄로 쌓일 때)은 위에 선을 긋는다.
+ * 바로 위 칸이 링크 목록(`LinkRows`)으로 끝나면 그 목록의 아랫선이 이미 있어 선을 긋지 않는다 —
+ * 둘 다 긋던 때는 폰에서 링크 아래에 선 두 줄이 16px 틈을 두고 겹쳐 보였다 (12/13).
+ */
+export function CardFacts({ groups }: { groups: [string, ReactNode, ReactNode][][] }) {
+  return (
+    <div className="w-full border-t border-line pt-4 md:border-t-0 md:pt-0 lg:pt-1 [:has(>[data-link-rows]:last-child)+&]:border-t-0 max-md:[:has(>[data-link-rows]:last-child)+&]:pt-0">
+      <FactGroups groups={groups} />
     </div>
   );
 }

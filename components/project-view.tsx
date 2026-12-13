@@ -7,7 +7,7 @@ import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
 import { T } from "@/components/lang";
-import { Card, EmptyState, FactGroups, LinkRows, ShortMark, StatusBadge } from "@/components/ui";
+import { Card, EmptyState, CardFacts, LinkRows, ShortMark, StatusBadge } from "@/components/ui";
 import { DevlogTimelineEntry } from "@/components/vibelog";
 import { LiveLastActive, LiveRepoStat } from "@/components/live-stats";
 import { fmtDate, humanizeLastActive } from "@/lib/content";
@@ -99,9 +99,7 @@ export function ProjectView({
           ]}
         />
       </div>
-      <div className="w-full border-t border-line pt-4 md:border-t-0 md:pt-0 lg:border-t-0 lg:pt-1">
-        <FactGroups groups={factGroups} />
-      </div>
+      <CardFacts groups={factGroups} />
       {project.stack.length === 0 && project.status === "idea" && (
         <EmptyState
           compact
