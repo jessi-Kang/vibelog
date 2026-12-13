@@ -738,7 +738,8 @@ async function main(): Promise<void> {
       }
     }
     try {
-      await runLabLogs(today, labLines);
+      // 손으로 띄운 `lab` 실행은 맥락 표시가 없어도 창 전체로 쓴다 (scripts/lab-log.ts)
+      await runLabLogs(today, labLines, { manual: labOnly });
     } catch (err) {
       console.error("[lab] 단계 실패:", hideHosts(err));
       labLines.push({ text: "lab      · 실패", textEn: "lab      · failed", kind: "fail" });
