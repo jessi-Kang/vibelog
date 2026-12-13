@@ -29,7 +29,7 @@ import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { multiKind } from "@/lib/channel-insights";
 import { Thumb } from "./shorts-grid";
 import { POST_COVER, PlayMark, StackMark } from "./channel-posts-grid";
-import { Arrow, Card, EmptyState, FailMark, SectionHeader, ShortMark } from "./ui";
+import { Arrow, Card, ChevronRight, EmptyState, FailMark, SectionHeader, ShortMark } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
 import { LabNoteCard, type LabNote } from "./lab-note-card";
 import { HiddenChip, usePrivate } from "./private-data";
@@ -399,25 +399,32 @@ export function PostClient({
           )}
         </span>
       </div>
-      {/* 프로젝트 설명 — 처음 들어온 사람이 이 프로젝트가 무엇인지 알고 읽게. 소개 글이
-          코드를 읽고 쓴 한두 문장이고, 누르면 소개 글로 간다 (docs/project-intro.html ②) */}
+      {/* 프로젝트 설명 — 글 주소로 바로 들어온 사람이 무슨 프로젝트의 글인지 알고 읽게. 소개 글이
+          쓴 한두 문장이고, 상자 전체가 소개 글로 가는 링크다. 설명만 두던 때는 어느 프로젝트
+          얘기인지 상자 안에서 알 수 없어 이름을 머리에 둔다 (12/14 시안 B안). 넓은 화면은 색 바탕
+          아이콘 칸 + 이름·설명 + 오른쪽 꺾쇠, 폰은 아이콘 칸을 빼고 이름 줄 하나 + 설명으로 줄인다 */}
       {about && post.project.introHref && (
         <Link
           href={post.project.introHref}
-          // 연한 바탕을 깐다 — 본문과 다른, 프로젝트에 대한 말이라는 것이 보이게 (10/11)
-          className={`group mt-1 grid rounded-md bg-panel px-3.5 py-3 grid-cols-[20px_minmax(0,1fr)] gap-3`}
+          className="group mt-1 flex flex-col gap-1 rounded-md bg-panel px-3.5 py-3 transition-colors duration-150 hover:bg-panel2 md:grid md:grid-cols-[40px_minmax(0,1fr)_20px] md:items-center md:gap-3.5 md:px-4 md:py-3.5"
+          style={{ ["--pc" as string]: color }}
         >
-          {/* 아이콘만 둔다 — 아이콘 밑 색 세로선은 설명이 두 줄이면 짧은 토막으로 남아
-              흘린 자국처럼 보였다 (12/12) */}
-          <span className="pt-0.5"><ProjectIcon icon={post.project.icon} size={20} style={{ color }} /></span>
-          <span className="flex flex-col gap-1">
-            <span className="text-sm leading-relaxed text-muted">{about}</span>
-            {/* 상자 전체가 링크라 이 줄은 갈 곳만 알린다 — 프로젝트 색으로 칠하면 본문보다 눈에 띄어
-                옅은 회색으로 두고, 누르려 할 때만 프로젝트 색이 든다 (10/17). 한글이라 고정폭 글꼴을 쓰지 않는다 */}
-            <span className="font-sans text-xs text-muted transition-colors duration-150 group-hover:text-[var(--pc)]" style={{ ["--pc" as string]: color }}>
-              {en ? "About this project" : "이 프로젝트 소개"}<Arrow />
-            </span>
+          <span
+            className="hidden size-10 place-items-center rounded-lg md:grid"
+            style={{ backgroundColor: withAlpha(color, 0.12) }}
+          >
+            <ProjectIcon icon={post.project.icon} size={22} style={{ color }} />
           </span>
+          <span className="flex min-w-0 flex-col gap-0.5">
+            <span className="flex items-center gap-2">
+              <ProjectIcon icon={post.project.icon} size={16} className="md:hidden" style={{ color }} />
+              <span className="min-w-0 text-sm font-bold text-ink">{projectName}</span>
+              <span className="sr-only">{en ? "About this project" : "프로젝트 소개"}</span>
+              <ChevronRight size={16} className="ml-auto text-muted transition-colors duration-150 group-hover:text-[var(--pc)] md:hidden" />
+            </span>
+            <span className="text-sm leading-relaxed text-ink-soft">{about}</span>
+          </span>
+          <ChevronRight size={20} className="hidden text-muted transition-colors duration-150 group-hover:text-[var(--pc)] md:block" />
         </Link>
       )}
     </section>
