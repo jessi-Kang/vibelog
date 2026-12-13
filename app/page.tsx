@@ -16,6 +16,7 @@ import {
   getDevlogs,
   getAllProjects,
   getProjectCards,
+  getRecordTimes,
   getRunLog,
 } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
@@ -171,7 +172,7 @@ export default function Home() {
             보였다 */}
         <HomeStats
           sources={factSources}
-          activity={projects.map((p) => p.lastActivity)}
+          records={getRecordTimes()}
           hours={commitHours}
           buildDate={todayKST()}
           posts={channelPosts}

@@ -8,6 +8,7 @@ import { firstTermsOnly, plainTerms, termsOnly } from "./term-marker";
 import { aliasName, hiddenSlugs, isHiddenProject } from "./hidden-projects";
 import { allChannels, platformUrl } from "./channels";
 import { allLabTopics } from "./lab";
+import { loadResearch } from "./lab-research";
 import { aliasesFor, hiddenAliasName } from "./hidden-aliases";
 import { isHiddenChannel, isHiddenChannelPost, isHiddenLabNote, isHiddenLabTopic, isHiddenPost, isHiddenShort } from "./visibility";
 import { shortcode } from "./channel-insights";
@@ -1068,6 +1069,45 @@ function labNoteTimes(slug: string, all?: boolean): string[] {
   } catch {
     return [];
   }
+}
+
+/**
+ * 홈 통계 칸의 재료 — 메뉴의 갈래(프로젝트·채널·실험실)마다 원료와 글의 날짜·시각 (12/13).
+ * 숫자는 브라우저가 방문한 날 기준 최근 7일로 센다(정적 빌드라 날짜가 굳지 않게). 방문자에게 공개된 것만 —
+ * 숨긴 글·채널·주제·메모는 빠지고, 관리자 화면은 components/home-stats.tsx가 숨긴 것을 더한다.
+ * 실험실 소스는 공개된 랩로그가 쓴 것만 레포에 있다. 채널 게시물은 받는 즉시 공개라 브라우저가 새 게시물을 더 받는다
+ */
+export interface RecordTimes {
+  /** 글 날짜(KST) — 갈래별 */
+  devlogs: string[];
+  channelLogs: string[];
+  labLogs: string[];
+  /** 원료 시각(ISO) */
+  posts: string[];
+  notes: string[];
+  /** 새 게시물을 받아 올 공개 채널 */
+  channels: string[];
+}
+
+export function getRecordTimes(): RecordTimes {
+  const since = kstDate(new Date(Date.now() - 9 * 86400_000).toISOString());
+  const logs = getDevlogs().filter((d) => d.date >= since);
+  const notes: string[] = [];
+  for (const t of allLabTopics()) {
+    if (!labVisible(t.slug)) continue;
+    notes.push(...labNoteTimes(t.slug), ...loadResearch(t.slug).map((r) => r.at));
+  }
+  const recent = (iso: string) => kstDate(iso) >= since;
+  return {
+    devlogs: logs.filter((d) => !d.channel && !d.lab).map((d) => d.date),
+    channelLogs: logs.filter((d) => d.channel).map((d) => d.date),
+    labLogs: logs.filter((d) => d.lab).map((d) => d.date),
+    posts: getChannelPostTimes().filter(recent),
+    notes: notes.filter(recent),
+    channels: allChannels()
+      .map((c) => c.slug)
+      .filter((slug) => channelVisible(slug) && !slug.startsWith("test-")),
+  };
 }
 
 export function getLabCards(opts: ContentOpts = {}): LabCard[] {
