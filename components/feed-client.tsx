@@ -30,6 +30,7 @@ export interface FeedItem {
   intro?: boolean;
   /** 관리자 화면의 숨긴 글 — "숨김" 칩, 주소는 /private/p/… */
   hiddenBy?: HiddenBy;
+  until?: string;
   href?: string;
 }
 
@@ -72,6 +73,7 @@ export function FeedClient({
           hasShort: Boolean(d.short),
           intro: d.intro,
           hiddenBy: d.hiddenBy,
+          ...(d.until ? { until: d.until } : {}),
           href: d.href,
         })),
       ].sort((a, b) => b.date.localeCompare(a.date))
@@ -174,7 +176,7 @@ export function FeedClient({
               summary={en ? (d.summaryEn ?? d.summary) : d.summary}
               last={i === list.length - 1}
               meta={[
-                ...(d.hiddenBy ? [{ text: <HiddenChip by={d.hiddenBy} /> }] : []),
+                ...(d.hiddenBy ? [{ text: <HiddenChip by={d.hiddenBy} until={d.until} /> }] : []),
                 // 소개 글은 커밋 수가 없다 — 대신 무슨 글인지 붙인다
                 ...(d.intro ? [{ text: en ? "project intro" : "프로젝트 소개", tone: "soft" as const }] : []),
                 ...(d.commits

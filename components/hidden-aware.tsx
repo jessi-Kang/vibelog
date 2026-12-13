@@ -21,7 +21,7 @@ import { ShortsGrid } from "./shorts-grid";
 import { usePrivate, type PrivateDevlog } from "./private-data";
 import { livePostId, useLiveChannelPosts } from "./live-channel-posts";
 
-export type HiddenKind = "logs" | "dayLogs" | "channelPosts" | "shorts";
+export type HiddenKind = "logs" | "dayLogs" | "channelPosts" | "shorts" | "labNotes" | "labResearch";
 
 const kstDay = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 
@@ -32,8 +32,15 @@ function useHidden(repo: string, on: boolean, live = false) {
   const shorts: ShortsMeta[] = on ? (priv?.shorts ?? []).filter((s) => s.repo === repo && (s.hiddenBy === "post" || s.hiddenBy === "short")) : [];
   // 하나씩 숨긴 게시물 — 글째 숨긴 것은 posts가 이미 담는다
   const hiddenPosts: GridPost[] = on ? (priv?.hiddenChannelPosts ?? []).filter((p) => p.repo === repo).map(({ repo: _r, ...p }) => ({ ...p, hidden: true })) : [];
+  // 실험실 소스 — 아직 공개된 글에 들어가지 않은 메모·리서치와 하나씩 숨긴 메모 (lib/lab-sources.ts)
+  const pend = on ? priv?.labPending?.[repo] : undefined;
+  const labNotes = (pend?.notes.length ?? 0) + (on ? (priv?.hiddenLabNotes ?? []).filter((n) => n.repo === repo).length : 0);
   const count = (kind: HiddenKind) =>
-    kind === "logs"
+    kind === "labNotes"
+      ? labNotes
+      : kind === "labResearch"
+        ? (pend?.research.length ?? 0)
+        : kind === "logs"
       ? posts.length
       : kind === "dayLogs"
         ? posts.filter((d) => !d.intro).length

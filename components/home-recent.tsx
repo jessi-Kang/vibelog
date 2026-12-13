@@ -19,6 +19,7 @@ export interface RecentItem {
   intro?: boolean;
   hasFail?: boolean;
   hiddenBy?: HiddenBy;
+  until?: string;
 }
 
 export function HomeRecent({ items, max }: { items: RecentItem[]; max: number }) {
@@ -39,7 +40,7 @@ export function HomeRecent({ items, max }: { items: RecentItem[]; max: number })
           title={<T ko={d.title} en={d.titleEn ?? d.title} />}
           last={i === a.length - 1}
           meta={[
-            ...(d.hiddenBy ? [{ text: <HiddenChip by={d.hiddenBy} /> }] : []),
+            ...(d.hiddenBy ? [{ text: <HiddenChip by={d.hiddenBy} until={d.until} /> }] : []),
             ...(d.intro ? [{ text: <T ko="프로젝트 소개" en="project intro" />, tone: "soft" as const }] : []),
             ...(d.commits
               ? [

@@ -36,6 +36,7 @@ import { HiddenChip, usePrivate } from "./private-data";
 import { useLiveHidden } from "./live-hidden";
 import { useShownPosts } from "./channel-posts-grid";
 import { useShownNotes } from "./lab-note-card";
+import { ResearchMark } from "./lab-research-card";
 import { fmtDate } from "@/lib/format";
 import { PostFigure as Figure, PostVideoFigure } from "./post-figure";
 import type { PostVideo } from "@/lib/post-video";
@@ -98,7 +99,7 @@ export interface PostData {
   /** 채널로그 — 커밋 대신 SNS 게시물로 쓴 글 (scripts/channel-log.ts) */
   channel?: { platform: string; posts: ChannelPost[]; reactions?: ChannelReaction[] };
   /** 랩로그 — 실험실 주제의 메모로 쓴 글 (scripts/lab-log.ts) */
-  lab?: { notes: LabNote[] };
+  lab?: { notes: LabNote[]; research?: { id: string; at: string; title: string; titleEn?: string }[] };
   /** 화면에 쓰는 프로젝트 이름과, 소개 글이 코드를 읽고 쓴 프로젝트 설명 */
   project: {
     name: string;
@@ -619,11 +620,33 @@ export function PostClient({
   // 나란히 볼 수 있게. 사진이 있으면 누르면 크게 보기
   const labNotes = shownLabNotes;
   const inBody = new Set((post.videos ?? []).map((v) => v.src));
-  const labAside = labNotes.length > 0 && (
+  // 이 글이 읽은 리서치 — 길어서 카드로 펴지 않고 한 줄씩, 누르면 리서치 페이지로 간다 (12/13)
+  const labResearch = post.lab?.research ?? [];
+  const labAside = (labNotes.length > 0 || labResearch.length > 0) && (
     <aside className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
-      <h2 className="m-0 text-md font-bold text-ink">
+      {labResearch.length > 0 && (
+        <>
+          <h2 className="m-0 text-md font-bold text-ink">{en ? `Research in this log · ${labResearch.length}` : `이 글이 읽은 리서치 ${labResearch.length}편`}</h2>
+          <ul className="m-0 mb-3 list-none border-t border-line p-0">
+            {labResearch.map((r) => (
+              <li key={r.id} className="border-b border-line">
+                <Link href={`${hidden ? "/private" : ""}/lab/${post.repo}/r/${r.id}`} className="group flex min-h-12 items-center gap-2.5 py-2">
+                  <span className="flex-none text-accent">
+                    <ResearchMark />
+                  </span>
+                  <span className="min-w-0 flex-1 font-sans text-sm text-ink-soft transition-colors duration-150 group-hover:text-ink">{en ? (r.titleEn ?? r.title) : r.title}</span>
+                  <span className="flex-none text-muted">
+                    <Arrow bare />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {labNotes.length > 0 && <h2 className="m-0 text-md font-bold text-ink">
         {en ? `Notes in this log · ${labNotes.length}` : `이 글이 모은 메모 ${labNotes.length}개`}
-      </h2>
+      </h2>}
       <ol className="m-0 flex list-none flex-col gap-3 p-0">
         {labNotes.map((n, i) => (
           <li key={`${n.at}-${i}`}>

@@ -7,12 +7,14 @@
  * 방문자 페이지 소스에 남지 않게 하려는 것이다. 관리자가 아니면 내용 없이 404 — 숨긴 것이
  * 있는지조차 알리지 않는다.
  */
-import { type ChannelPostRef, fmtShort, getChannelCards, getDevlogs, getLabCards, getProjects, getRunLog, getShorts } from "@/lib/content";
-import { isHiddenChannel, isHiddenChannelPost, isHiddenLabNote, isHiddenLabTopic, isHiddenPost, isHiddenShort } from "@/lib/visibility";
+import { type ChannelPostRef, type LabNoteInfo, fmtShort, inReview, getChannelCards, getDevlogs, getLabCards, getProjects, getRunLog, getShorts } from "@/lib/content";
+import { isHiddenChannel, isHiddenChannelPost, isHiddenLabNote, isHiddenLabTopic, isHiddenPost, isHiddenShort, overrideOf } from "@/lib/visibility";
 import { shortcode } from "@/lib/channel-insights";
 import { pendingChannelPosts } from "@/lib/channel-pending";
 import { hasBlob } from "@/lib/channel-store";
 import { allChannels } from "@/lib/channels";
+import { allLabTopics } from "@/lib/lab";
+import { pendingSources, reviewLogs } from "@/lib/lab-sources";
 import { hasDb } from "@/lib/db";
 import { isHiddenProject } from "@/lib/hidden-projects";
 import { aliasesFor } from "@/lib/hidden-aliases";
@@ -31,19 +33,21 @@ export async function GET() {
     .map((p) => ({ ...p, href: `/private/projects/${p.slug}` }));
   // 프로젝트·채널째 숨긴 글과, 관리자가 글 하나만 숨긴 것 (lib/visibility.ts)
   // 무엇 때문에 안 보이나 — 칩이 "숨긴 글"·"숨긴 채널"·"숨긴 프로젝트"로 대상을 말한다
-  const hiddenBy = (d: { repo: string; date: string; channel?: unknown; lab?: unknown }) =>
+  const hiddenBy = (d: { repo: string; date: string; channel?: unknown; lab?: LabNoteInfo }) =>
     d.channel && isHiddenChannel(d.repo)
       ? ("channel" as const)
       : d.lab && isHiddenLabTopic(d.repo)
         ? ("lab" as const)
       : !d.channel && !d.lab && isHiddenProject(d.repo)
         ? ("project" as const)
-        : isHiddenPost(d.repo, d.date)
+        : isHiddenPost(d.repo, d.date) || inReview(d)
           ? ("post" as const)
           : null;
-  const hiddenPost = (d: { repo: string; date: string; channel?: unknown; lab?: unknown }) => hiddenBy(d) !== null;
-  const devlogs = getDevlogs(undefined, all)
-    .filter(hiddenPost)
+  const hiddenPost = (d: { repo: string; date: string; channel?: unknown; lab?: LabNoteInfo }) => hiddenBy(d) !== null;
+  // 검수 중인 랩로그는 Blob에 있다 — 숨긴 글처럼 끼우고, 칩 옆에 공개 시각을 붙인다 (lib/lab-sources.ts)
+  const reviews = await reviewLogs();
+  const devlogs = [...getDevlogs(undefined, all).filter((d) => hiddenPost(d) && !inReview(d)), ...reviews]
+    .sort((a, b) => b.date.localeCompare(a.date))
     .map((d) => ({
       repo: d.repo,
       date: d.date,
@@ -57,7 +61,8 @@ export async function GET() {
       ...(d.hasFail ? { hasFail: true } : {}),
       ...(d.short ? { short: true } : {}),
       href: `/private${postPath(d)}`,
-      hiddenBy: hiddenBy(d)!,
+      hiddenBy: hiddenBy(d) ?? ("post" as const),
+      ...(d.lab?.reviewUntil && !overrideOf("post", `${d.repo}/${d.date}`) ? { until: d.lab.reviewUntil } : {}),
       ...(d.channel ? { channelPosts: d.channel.posts } : {}),
     }));
   const titles = new Map(getDevlogs(undefined, all).map((d) => [`${d.repo}/${d.date}`, d] as const));
@@ -119,10 +124,12 @@ export async function GET() {
   }
   // 하나씩 숨긴 실험실 메모 — 공개한 주제의 공개한 글에 든 것
   const hiddenLabNotes = getDevlogs(undefined, all)
-    .filter((d) => d.lab && !isHiddenLabTopic(d.repo) && !isHiddenPost(d.repo, d.date))
+    .filter((d) => d.lab && !isHiddenLabTopic(d.repo) && !isHiddenPost(d.repo, d.date) && !inReview(d))
     .flatMap((d) => (d.lab?.notes ?? []).filter((n) => isHiddenLabNote(d.repo, n.id)).map((n) => ({ ...n, repo: d.repo, logHref: postPath(d) })));
+  // 아직 공개된 랩로그에 들어가지 않은 실험실 소스 — 채팅에서 받아 Blob에 적은 즉시 관리자에게만 보인다 (12/13)
+  const labPending = Object.fromEntries(await Promise.all(allLabTopics().map(async (t) => [t.slug, await pendingSources(t.slug, reviews)] as const)));
   return Response.json(
-    { projects, devlogs, shorts, channels, lab, hiddenChannelPosts, hiddenLabNotes, run: getRunLog(all) },
+    { projects, devlogs, shorts, channels, lab, hiddenChannelPosts, hiddenLabNotes, labPending, run: getRunLog(all) },
     { headers: { "cache-control": "private, no-store" } },
   );
 }

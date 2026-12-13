@@ -35,3 +35,7 @@ content/shorts/**/*.jpg
 art-samples/
 art-try-*
 /sample/
+
+# 랩로그 공개 배치가 실행 중에만 쓰는 목록 (scripts/lab-release.ts)
+.lab-release.json
+.lab-pushed
