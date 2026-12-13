@@ -7,7 +7,7 @@ import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
 import { T } from "@/components/lang";
-import { Card, EmptyState, CardFacts, LinkRows, ShortMark, StatusBadge } from "@/components/ui";
+import { Card, EmptyState, CardFacts, LinkRows, ShortMark, FailMark, StatusBadge } from "@/components/ui";
 import { DevlogTimelineEntry } from "@/components/vibelog";
 import { LiveLastActive, LiveRepoStat } from "@/components/live-stats";
 import { fmtDate, humanizeLastActive } from "@/lib/content";
@@ -166,11 +166,11 @@ export function ProjectView({
                       },
                     ]
                   : []),
-                ...(d.hasFail
-                  ? [{ text: <T ko="삽질" en="rabbit hole" />, tone: "warn" as const }]
-                  : []),
                 ...(d.short
                   ? [{ text: <T ko={<ShortMark label="쇼츠 있음" inRow />} en={<ShortMark label="has short" inRow />} /> }]
+                  : []),
+                ...(d.hasFail
+                  ? [{ text: <T ko={<FailMark label="삽질" inRow />} en={<FailMark label="rabbit hole" inRow />} /> }]
                   : []),
               ]}
             />

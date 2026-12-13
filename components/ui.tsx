@@ -187,6 +187,31 @@ export function ShortMark({ label, size = 12, inRow = false }: { label: string; 
   );
 }
 
+/** 삽질 표시 — 그날 이야기의 중심이 삽질인 글 (frontmatter failStory). 되돌아오는 화살표 선 아이콘(Tabler
+ *  `arrow-loop-left`, 12/13). 글자 배지("삽질")는 낡아 보였고, 삽 그림은 한국어 속어를 옮긴 것이라
+ *  영어 화면에서 뜻이 통하지 않았다. 쇼츠 필름 표시(ShortMark)와 같은 크기·자리 */
+export function FailMark({ label, size = 12, inRow = false }: { label: string; size?: number; inRow?: boolean }) {
+  return (
+    <span className={`inline-flex text-warn${inRow ? " translate-y-[2px]" : ""}`} title={label}>
+      <svg
+        role="img"
+        aria-label={label}
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="block shrink-0"
+      >
+        <path d="M13 21V8a4 4 0 1 1 4 4H4m4 4-4-4 4-4" />
+      </svg>
+    </span>
+  );
+}
+
 export function MonoMeta({
   items,
   className = "",
