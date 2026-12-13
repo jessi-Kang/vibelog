@@ -41,23 +41,31 @@ export function CommitHeatmap({
   rows,
   days,
   posts = [],
+  notes = [],
 }: {
   rows: HourCell[][];
   days: number;
-  /** 채널 게시물 — 커밋 색은 그대로 두고 그 칸 아래에 밑줄을 긋는다 (12/12) */
+  /** 채널 게시물 — 칸 색에 더하고 그 칸 아래에 밑줄을 긋는다 (12/12) */
   posts?: PostMark[];
+  /** 실험실 메모·리서치 — 칸 색에만 더한다 (12/13) */
+  notes?: PostMark[];
 }) {
   const { lang } = useLang();
   const [picked, setPicked] = useState<HourCell | null>(null);
   const marks = useMemo(() => postCells(posts), [posts]);
   const marksOf = (c: HourCell) => marks.get(`${c.date}|${c.hour}`) ?? [];
+  const noteCells = useMemo(() => postCells(notes), [notes]);
+  const notesOf = (c: HourCell) => (noteCells.get(`${c.date}|${c.hour}`) ?? []).length;
+  // 칸 색은 그 시간에 남긴 기록의 합 — 커밋·게시물·메모 (12/13). 옆 통계 윗줄 세 칸이 같은 원료다
+  const total = (c: HourCell) => c.count + marksOf(c).length + notesOf(c);
 
   const label = (c: HourCell) => {
     const [, m, d] = c.date.split("-");
     const n = marksOf(c).length;
+    const k = notesOf(c);
     return lang === "ko"
-      ? `${Number(m)}월 ${Number(d)}일 ${c.hour}시 · 커밋 ${fmtNum(c.count)}개${n ? ` · 게시물 ${n}개` : ""}`
-      : `${m}/${d} ${c.hour}:00 · ${fmtNum(c.count)} commits${n ? ` · ${n} post${n === 1 ? "" : "s"}` : ""}`;
+      ? `${Number(m)}월 ${Number(d)}일 ${c.hour}시 · 커밋 ${fmtNum(c.count)}개${n ? ` · 게시물 ${n}개` : ""}${k ? ` · 메모 ${k}개` : ""}`
+      : `${m}/${d} ${c.hour}:00 · ${fmtNum(c.count)} commits${n ? ` · ${n} post${n === 1 ? "" : "s"}` : ""}${k ? ` · ${k} note${k === 1 ? "" : "s"}` : ""}`;
   };
 
   return (
@@ -66,8 +74,8 @@ export function CommitHeatmap({
       // 합계는 안 읽는다 — 바로 옆 통계 줄이 같은 숫자를 이미 말한다
       aria-label={
         lang === "ko"
-          ? `최근 ${days}일 커밋 격자 — 가로 24시간, 세로 하루`
-          : `commit grid, last ${days} days — 24 hours across, one day per row`
+          ? `최근 ${days}일 기록 격자 — 커밋·게시물·메모, 가로 24시간, 세로 하루`
+          : `activity grid, last ${days} days — commits, posts and notes, 24 hours across, one day per row`
       }
     >
       <div aria-hidden className="flex flex-col gap-[3px]">
@@ -85,7 +93,7 @@ export function CommitHeatmap({
                 // 칸은 늘 정사각 — 가로로 늘이면 잔디가 아니라 막대가 된다.
                 // 폭은 컨테이너가 준 만큼 쓴다 (md부터는 통계 줄 옆자리다).
                 className="relative aspect-square flex-1 cursor-pointer rounded-[2px] transition-opacity duration-150 hover:opacity-75"
-                style={{ background: FILL[level(c.count)] }}
+                style={{ background: FILL[level(total(c))] }}
               >
                 {/* 게시물 표시 — 칸 아래 짧은 흰 밑줄 (12/12 시안 A). 채널 색 점을 칸 가운데에 찍던 첫 시안은
                     너무 튀었다. 흰색은 민트 칸·빈 칸 어디서나 보이고, 사이트에 없던 색을 더하지 않는다 */}
