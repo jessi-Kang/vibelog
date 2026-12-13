@@ -150,16 +150,21 @@ export async function pendingResearch(topic: string, id: string): Promise<LabRes
  * Blob의 것과, 레포에 있지만 아직 공개된 글이 쓰지 않은 것(12/13 전에 레포에 적은 미룬 메모)을 같이 준다.
  * 하나씩 숨긴 메모는 따로 간다 (app/api/private hiddenLabNotes)
  */
-export async function pendingSources(topic: string, reviews?: DevlogEntry[]): Promise<{ notes: PendingNote[]; research: LabResearchCard[] }> {
+export async function pendingSources(
+  topic: string,
+  reviews?: DevlogEntry[] | Promise<DevlogEntry[]>,
+): Promise<{ notes: PendingNote[]; research: LabResearchCard[] }> {
+  // Blob 소스와 검수 중인 글은 서로 기다리지 않게 같이 읽는다 (12/14)
+  const blobP = blobSources(topic);
   const pub = usedBy(topic, false);
   const review = new Map<string, { href: string; until?: string }>();
-  for (const d of (reviews ?? (await reviewLogs())).filter((x) => x.repo === topic)) {
+  for (const d of (await (reviews ?? reviewLogs())).filter((x) => x.repo === topic)) {
     // 관리자가 그 글을 따로 숨기거나 먼저 공개했으면 예약 시각은 뜻이 없다
     const v = { href: `/private${postPath(d)}`, until: overrideOf("post", `${d.repo}/${d.date}`) ? undefined : d.lab?.reviewUntil };
     for (const n of d.lab?.notes ?? []) if (n.id) review.set(n.id, v);
     for (const r of d.lab?.research ?? []) review.set(r.id, v);
   }
-  const blob = await blobSources(topic);
+  const blob = await blobP;
   const seen = new Set<string>();
   const first = (id: string | undefined) => Boolean(id) && !pub.has(id!) && !seen.has(id!) && Boolean(seen.add(id!));
   const tag = (id: string) => {

@@ -30,11 +30,10 @@ export async function GET() {
   const all = { all: true };
   // Blob을 읽는 셋은 서로 기다리지 않게 먼저 띄운다 — 차례로 읽던 때는 관리자 화면이 몇 초씩 늦게 채워졌다 (12/14)
   const reviewsP = reviewLogs();
-  const labPendingP = reviewsP.then((reviews) =>
-    Promise.all(allLabTopics().map(async (t) => [t.slug, await pendingSources(t.slug, reviews).catch(() => ({ notes: [], research: [] }))] as const)).then((x) =>
-      Object.fromEntries(x),
-    ),
-  );
+  // 주제마다 Blob 소스 읽기는 검수 중인 글을 기다리지 않고 바로 시작한다
+  const labPendingP = Promise.all(
+    allLabTopics().map(async (t) => [t.slug, await pendingSources(t.slug, reviewsP).catch(() => ({ notes: [], research: [] }))] as const),
+  ).then((x) => Object.fromEntries(x));
   const pendingPostsP = hasBlob()
     ? Promise.all(
         allChannels()

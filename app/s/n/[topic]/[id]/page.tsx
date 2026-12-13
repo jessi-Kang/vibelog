@@ -6,6 +6,7 @@
  */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { getDevlogs, type LabNoteRef } from "@/lib/content";
 import { labTopicOf } from "@/lib/lab";
 import { isHiddenLabNote, isHiddenLabTopic } from "@/lib/visibility";
@@ -21,14 +22,15 @@ interface Props {
   searchParams: Promise<{ lang?: string }>;
 }
 
-async function find(topic: string, id: string): Promise<LabNoteRef | undefined> {
+// 미리보기 카드(generateMetadata)와 페이지가 같은 요청에서 Blob을 한 번만 읽게 묶는다 (12/14)
+const find = cache(async (topic: string, id: string): Promise<LabNoteRef | undefined> => {
   if (!labTopicOf(topic) || isHiddenLabTopic(topic) || isHiddenLabNote(topic, id)) return undefined;
   const live = await readLive().catch(() => ({}));
   if (hiddenIds(live).lnote.includes(`${topic}/${id}`)) return undefined;
   return getDevlogs(topic)
     .flatMap((d) => d.lab?.notes ?? [])
     .find((n) => n.id === id);
-}
+});
 
 const short = (s: string) => (s.length > 120 ? `${s.slice(0, 119)}…` : s);
 

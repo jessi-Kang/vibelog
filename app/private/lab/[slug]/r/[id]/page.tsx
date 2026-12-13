@@ -25,9 +25,11 @@ export default async function PrivateResearchPage({ params }: { params: Promise<
   if (!topic) notFound();
   const hiddenTopic = isHiddenLabTopic(slug);
   if (!hiddenTopic && isPublicResearch(slug, id)) redirect(`/lab/${slug}/r/${id}`);
+  // 공개 전 리서치와 검수 중인 글은 둘 다 Blob이라 같이 읽는다 (12/14)
+  const reviewsP = reviewLogs();
   const r = loadResearch(slug).find((x) => x.id === id) ?? (await pendingResearch(slug, id));
   if (!r) notFound();
-  const logs = [...(await reviewLogs()), ...getDevlogs(slug, { all: true })];
+  const logs = [...(await reviewsP), ...getDevlogs(slug, { all: true })];
   const log = logs.find((d) => d.repo === slug && d.lab?.research?.some((x) => x.id === id));
   return (
     <LabResearchView

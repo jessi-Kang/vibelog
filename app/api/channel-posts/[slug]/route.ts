@@ -3,7 +3,8 @@
  * 채널 페이지는 미리 만들어 두므로, 브라우저가 여기서 받아 탭에 끼운다 (components/live-channel-posts.tsx).
  *
  * 숨긴 채널은 관리자에게만 — 아니면 내용 없이 404 (app/api/private와 같다).
- * 공개 채널은 CDN에 1분 둔다: 방문마다 Blob 목록을 읽지 않으면서, 올린 뒤 1분 안에는 보이게.
+ * 공개 채널은 CDN에 1분 둔다: 방문마다 Blob 목록을 읽지 않으면서, 올린 뒤 2분 안에는 보이게.
+ * 지난 값을 내주며 새로 받는 시간은 1분까지 — 5분이던 때는 한산한 채널에서 6분 전 목록이 나갈 수 있었다 (12/14).
  */
 import { pendingChannelPosts } from "@/lib/channel-pending";
 import { hasBlob } from "@/lib/channel-store";
@@ -24,7 +25,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     const v = hasDb() ? await viewer() : null;
     if (!v?.isAdmin) return new Response(null, NONE);
   }
-  const cache = hidden ? "private, no-store" : "public, s-maxage=60, stale-while-revalidate=300";
+  const cache = hidden ? "private, no-store" : "public, s-maxage=60, stale-while-revalidate=60";
   if (!hasBlob()) return Response.json({ posts: [] }, { headers: { "cache-control": cache } });
   try {
     const posts = await pendingChannelPosts(slug);
