@@ -1,0 +1,72 @@
+/**
+ * 채널 게시물 하나의 공유 주소 — /s/c/<채널>/<게시물 코드>. 게시물은 채널 페이지에서 팝업으로만 열려 자기 주소가
+ * 없었다. 미리보기 카드를 그 게시물(표지·캡션 첫 줄)로 띄우고, 사람은 그 게시물이 열린 채널 페이지로 보낸다
+ * (components/share-landing.tsx, 채널 페이지는 ?open=으로 연다 — components/channel-posts-grid.tsx).
+ *
+ * 받은 즉시 보이는 게시물(아직 글에 들어가지 않은 것)도 공유되므로 미리 만들지 않고 처음 열릴 때 만들어 10분 둔다.
+ * 숨긴 채널·숨긴 게시물·플랫폼에서 지운 게시물은 없는 주소다.
+ */
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { channelOf } from "@/lib/channels";
+import { getDevlogs, type ChannelPostRef } from "@/lib/content";
+import { shortcode } from "@/lib/channel-insights";
+import { isHiddenChannel, isHiddenChannelPost } from "@/lib/visibility";
+import { isRemovedPost } from "@/lib/channel-removed";
+import { pendingChannelPosts } from "@/lib/channel-pending";
+import { hiddenIds, readLive } from "@/lib/live-visibility";
+import { ShareLanding } from "@/components/share-landing";
+
+export const revalidate = 600;
+export function generateStaticParams() {
+  return [];
+}
+
+interface Props {
+  params: Promise<{ slug: string; code: string }>;
+}
+
+async function find(slug: string, code: string): Promise<ChannelPostRef | undefined> {
+  if (!/^[\w-]{1,40}$/.test(code) || !channelOf(slug) || isHiddenChannel(slug) || isHiddenChannelPost(slug, code)) return undefined;
+  const live = await readLive().catch(() => ({}));
+  if (hiddenIds(live).cpost.includes(`${slug}/${code}`)) return undefined;
+  const logged = getDevlogs(slug).flatMap((d) => d.channel?.posts ?? []);
+  const hit = logged.find((p) => shortcode(p.permalink) === code) ?? (await pendingChannelPosts(slug).catch(() => [])).find((p) => shortcode(p.permalink) === code);
+  return hit && !isRemovedPost(slug, hit.permalink) ? hit : undefined;
+}
+
+const firstLine = (s: string) => s.split("\n")[0].trim().slice(0, 120);
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug, code } = await params;
+  const p = await find(slug, code);
+  const c = channelOf(slug);
+  if (!p || !c) return { title: slug, robots: { index: false } };
+  const title = `${c.name} · ${p.type === "reel" ? "릴스" : "게시물"}`;
+  const description = firstLine(p.caption) || c.about || c.name;
+  const url = `/s/c/${slug}/${code}`;
+  const images = p.image ? [{ url: p.image }] : undefined;
+  return {
+    title,
+    description,
+    robots: { index: false },
+    openGraph: { url, title, description, ...(images ? { images } : {}) },
+    twitter: { card: images ? "summary_large_image" : "summary", title, description, ...(images ? { images: images.map((i) => i.url) } : {}) },
+  };
+}
+
+export default async function SharedChannelPost({ params }: Props) {
+  const { slug, code } = await params;
+  const p = await find(slug, code);
+  const c = channelOf(slug);
+  if (!p || !c) notFound();
+  return (
+    <ShareLanding
+      to={`/channels/${slug}?tab=posts&open=${encodeURIComponent(code)}`}
+      image={p.image}
+      title={c.name}
+      text={firstLine(p.caption)}
+      label={{ ko: "게시물 보기", en: "View post" }}
+    />
+  );
+}
