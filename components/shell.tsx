@@ -11,6 +11,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LangSwitch, useLang } from "./lang";
 import { NotifyBell } from "./notify-bell";
+import { AdminMenu } from "./admin-menu";
 import { backTarget, cameFrom, currentPostKind, currentPostRepo, onPostRepo, rememberPage, type BackTarget } from "@/lib/nav-memory";
 import { Arrow, Wordmark } from "./ui";
 
@@ -247,6 +248,7 @@ export function SiteHeader({ counts }: { counts?: TabCounts }) {
             )}
             {/* 전역 KO/EN — 모바일은 첫 줄 우측(상세에서도 보인다) */}
             <span className="flex items-center gap-2 md:hidden">
+              <AdminMenu />
               <NotifyBell />
               <LangSwitch />
             </span>
@@ -257,6 +259,7 @@ export function SiteHeader({ counts }: { counts?: TabCounts }) {
           <div className="hidden items-center gap-4 md:flex md:gap-10">
             <Tabs active={tab} counts={counts} />
             <span className="hidden items-center gap-2 md:flex">
+              <AdminMenu />
               <NotifyBell />
               <LangSwitch />
             </span>
