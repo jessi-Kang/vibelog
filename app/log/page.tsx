@@ -12,7 +12,7 @@ import {
 
 export const metadata: Metadata = {
   title: "로그",
-  description: "모든 프로젝트·채널·실험실의 로그 전체 피드 — 매일 밤 커밋·게시물·메모 기록에서 자동으로 만들어집니다.",
+  description: "모든 프로젝트·채널·실험실의 로그 전체 피드 — 커밋·게시물·메모 기록에서 자동으로 만들어집니다.",
   alternates: { canonical: "/log" },
 };
 

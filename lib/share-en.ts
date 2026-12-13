@@ -21,7 +21,7 @@ export interface EnCard {
   card: { eyebrow: string; title: string; sub?: string; meta: string };
 }
 
-const SITE_EN = "Build logs of the things I make and run with vibe coding. Every night, the day's records become new logs automatically.";
+const SITE_EN = "Build logs of the things I make and run with vibe coding. When records gather, new logs go up automatically.";
 const SLUG = /^[\w.-]{1,100}$/;
 
 export function enCard(segs: string[]): EnCard | null {

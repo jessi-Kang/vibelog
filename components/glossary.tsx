@@ -37,21 +37,21 @@ const GLOSSARY: Record<string, Record<Lang, Entry>> = {
   pipeline: {
     ko: {
       term: "파이프라인",
-      note: "사람이 누르지 않아도 정해진 순서대로 돌아가는 자동 작업 묶음입니다. 여기서는 매일 밤 커밋을 읽어 글을 쓰고 영상까지 만들어 올리는 과정 전체를 말합니다.",
+      note: "사람이 누르지 않아도 정해진 순서대로 돌아가는 자동 작업 묶음입니다. 여기서는 커밋을 읽어 글을 쓰고 영상까지 만들어 올리는 과정 전체를 말합니다.",
     },
     en: {
       term: "pipeline",
-      note: "A chain of steps that runs itself, in order, without anyone pressing a button. Here it means the whole nightly run: read the commits, write the post, make the video, publish.",
+      note: "A chain of steps that runs itself, in order, without anyone pressing a button. Here it means the whole automatic run: read the commits, write the post, make the video, publish.",
     },
   },
   devlog: {
     ko: {
       term: "데브로그",
-      note: "만드는 과정을 적은 글입니다. 개발(dev)과 기록(log)을 붙인 말이고, 이 사이트에는 매일 밤 프로젝트마다 한 편씩 올라옵니다.",
+      note: "만드는 과정을 적은 글입니다. 개발(dev)과 기록(log)을 붙인 말이고, 이 사이트에는 매일 새벽 프로젝트마다 한 편씩 올라옵니다.",
     },
     en: {
       term: "devlog",
-      note: "A build log (dev + log): a post about how something is being made. One goes up here every night for each project.",
+      note: "A build log (dev + log): a post about how something is being made. One goes up here every morning for each project.",
     },
   },
   lablog: {
