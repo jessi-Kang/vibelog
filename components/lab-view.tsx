@@ -89,7 +89,7 @@ export function LabView({ topic, logs, research, hidden = false }: { topic: LabT
           <EmptyState
             fill
             title={<T ko="아직 랩로그가 없습니다" en="No lab logs yet" />}
-            body={<T ko="소스가 3개 모인 밤에 첫 글이 나옵니다." en="The first log is written on the night three sources have piled up." />}
+            body={<T ko="메모가 3개 모이면 첫 글을 쓰고, 하루 뒤 공개합니다." en="The first log is written once three notes have piled up, and goes public a day later." />}
           />
         </EmptyUnlessHidden>
       )}

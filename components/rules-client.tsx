@@ -177,8 +177,8 @@ export function RulesClient({
           <SectionHeader title={lang === "ko" ? "커밋 규칙과 쇼츠 테마" : "Commit rules and Shorts themes"} />
           <p className="m-0 text-[15px] leading-relaxed text-ink-soft">
             {lang === "ko"
-              ? "새 프로젝트를 vibelog에 올릴 때 그 레포에 붙이는 두 가지입니다. 커밋 규칙은 레포의 CLAUDE.md에, 쇼츠 테마는 레포 topic에 넣습니다. 이 사이트의 글과 영상은 전부 이 규칙을 따른 커밋에서 나옵니다."
-              : "Two things I add to every repo I put on vibelog: the commit rules go in the repo's CLAUDE.md, the Shorts theme goes in a repo topic. Every post and video on this site comes from commits that follow these rules."}
+              ? "새 프로젝트를 vibelog에 올릴 때 그 레포에 붙이는 두 가지입니다. 커밋 규칙은 레포의 CLAUDE.md에, 쇼츠 테마는 레포 topic에 넣습니다. 프로젝트의 데브로그와 쇼츠는 이 규칙을 따른 커밋에서 나옵니다."
+              : "Two things I add to every repo I put on vibelog: the commit rules go in the repo's CLAUDE.md, the Shorts theme goes in a repo topic. Every project devlog and Short comes from commits that follow these rules."}
           </p>
         </div>
 
@@ -187,8 +187,8 @@ export function RulesClient({
           <h2 className="text-lg font-bold text-ink">{lang === "ko" ? "커밋 규칙과 대화 비공개" : "Commit rules and chat privacy"}</h2>
           <p className="m-0 text-[15px] leading-relaxed text-ink-soft">
             {lang === "ko"
-              ? "커밋 메시지가 밤마다 글과 쇼츠의 재료가 됩니다. 본문이 40자 이상인 커밋이 5개 모여야 그날 글이 나오므로, 이 블록이 없으면 글이 아예 안 나올 수 있습니다. 커밋 메시지는 그대로 공개되므로, AI와 나눈 말이 커밋에 들어가지 않게 하는 규칙도 같이 붙입니다."
-              : "Commit messages are the raw material for each night's post and Short. A post needs five commits with bodies of 40+ characters, so without this block there may be no post at all. Commit messages go public as written, so a rule that keeps my chats with the AI out of commits comes with it."}
+              ? "커밋 메시지가 데브로그와 쇼츠의 재료가 됩니다. 본문이 40자 이상인 커밋이 5개 모여야 그날 글이 나오므로, 이 블록이 없으면 글이 아예 안 나올 수 있습니다. 커밋 메시지는 그대로 공개되므로, AI와 나눈 말이 커밋에 들어가지 않게 하는 규칙도 같이 붙입니다."
+              : "Commit messages are the raw material for the devlog and Shorts. A post needs five commits with bodies of 40+ characters, so without this block there may be no post at all. Commit messages go public as written, so a rule that keeps my chats with the AI out of commits comes with it."}
           </p>
           <div className="min-w-0 rounded-lg border border-line bg-panel">
             <div className="flex items-center justify-between gap-3 border-b border-line py-2 pl-4 pr-2">

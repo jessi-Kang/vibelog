@@ -34,44 +34,54 @@ const GLOSSARY: Record<string, Record<Lang, Entry>> = {
       note: 'A commit is a save point left after each finished chunk of work. Some days there are more than a hundred. "21 commits today" on the home page means twenty-one save points today, and the grid below sorts them by hour.',
     },
   },
+  record: {
+    ko: {
+      term: "기록",
+      note: "만들면서 남기는 것들입니다. 프로젝트의 커밋, SNS 채널에 올린 게시물, 실험실에 남긴 메모가 여기에 들어갑니다.",
+    },
+    en: {
+      term: "records",
+      note: "What I leave behind while making things: commits in projects, posts on social channels, and notes in the lab.",
+    },
+  },
   pipeline: {
     ko: {
       term: "파이프라인",
-      note: "사람이 누르지 않아도 정해진 순서대로 돌아가는 자동 작업 묶음입니다. 여기서는 커밋을 읽어 글을 쓰고 영상까지 만들어 올리는 과정 전체를 말합니다.",
+      note: "사람이 누르지 않아도 정해진 순서대로 돌아가는 자동 작업 묶음입니다. 여기서는 커밋·게시물·메모를 읽어 글을 쓰고 영상까지 만들어 올리는 과정 전체를 말합니다.",
     },
     en: {
       term: "pipeline",
-      note: "A chain of steps that runs itself, in order, without anyone pressing a button. Here it means the whole automatic run: read the commits, write the post, make the video, publish.",
+      note: "A chain of steps that runs itself, in order, without anyone pressing a button. Here it means the whole automatic run: read the commits, posts and notes, write the post, make the video, publish.",
     },
   },
   devlog: {
     ko: {
       term: "데브로그",
-      note: "만드는 과정을 적은 글입니다. 개발(dev)과 기록(log)을 붙인 말이고, 이 사이트에는 매일 새벽 프로젝트마다 한 편씩 올라옵니다.",
+      note: "만드는 과정을 적은 글입니다. 개발(dev)과 기록(log)을 붙인 말이고, 이 사이트에는 커밋이 모인 날의 다음 새벽 4시에 프로젝트마다 한 편씩 올라옵니다.",
     },
     en: {
       term: "devlog",
-      note: "A build log (dev + log): a post about how something is being made. One goes up here every morning for each project.",
+      note: "A build log (dev + log): a post about how something is being made. One goes up at 4am for each project after a day with enough commits.",
     },
   },
   lablog: {
     ko: {
       term: "랩로그",
-      note: "프로젝트도 채널도 아닌 기록을 주제별로 모아 쓰는 글입니다. 쓰던 도구와 하던 일을 붙인 짧은 메모가 한 주제에 3개 모인 밤에, 앞의 메모와 같은 날 데브로그를 함께 읽고 글 한 편으로 씁니다.",
+      note: "프로젝트도 채널도 아닌 기록을 주제별로 모아 쓰는 글입니다. 쓰던 도구와 하던 일을 붙인 짧은 메모가 한 주제에 3개 모이면 바로, 앞의 메모와 같은 날 데브로그를 함께 읽고 글 한 편으로 씁니다.",
     },
     en: {
       term: "lab logs",
-      note: "Posts written from records that are neither a project nor a channel, sorted by topic. Once a topic has three short notes, each tagged with the tool and the task, that night's run reads them alongside earlier notes and the same day's devlogs and writes one post.",
+      note: "Posts written from records that are neither a project nor a channel, sorted by topic. Once a topic has three short notes, each tagged with the tool and the task, the run reads them right away alongside earlier notes and the same day's devlogs and writes one post.",
     },
   },
   channellog: {
     ko: {
       term: "채널로그",
-      note: "GitHub 없이 운영하는 SNS 채널의 제작기입니다. 게시물을 올릴 때마다 캡션과 형식, 만들 때 하려던 것을 기록으로 받아 두었다가, 게시물이 3개 모인 밤에 글 한 편으로 씁니다.",
+      note: "GitHub 없이 운영하는 SNS 채널의 제작기입니다. 게시물을 올릴 때마다 캡션과 형식, 만들 때 하려던 것을 기록으로 받아 두었다가, 게시물이 3개 모이면 바로 글 한 편으로 씁니다.",
     },
     en: {
       term: "channel logs",
-      note: "The making-of for social channels I run without GitHub. Each post sends a record (caption, format, what I meant to do), and once three posts gather, that night's run writes them up as one post.",
+      note: "The making-of for social channels I run without GitHub. Each post sends a record (caption, format, what I meant to do), and once three posts gather, the run writes them up right away as one post.",
     },
   },
   shorts: {

@@ -30,8 +30,8 @@ interface Ref {
 
 
 const INTRO = {
-  ko: "안녕하세요. 저는 제시, 바이브 코딩을 즐기는 바이브 코더입니다. 여기는 제가 만들고 있는 것들의 기록이죠. 여기 올라오는 글은 [[commit]]을 재료로 [[pipeline]]이 씁니다. 단, 이 소개만은 예외입니다. 부디 같이 즐겨주세요.",
-  en: "Hi, I'm Jessi — a vibe coder who enjoys vibe coding. This is a record of the things I'm building. The posts here are written by a [[pipeline]], with my [[commit]] as the material. Only this introduction is the exception. I hope you'll enjoy it with me.",
+  ko: "안녕하세요. 저는 제시, 바이브 코딩을 즐기는 바이브 코더입니다. 여기는 제가 만들고 있는 것들의 기록이죠. 여기 올라오는 글은 제가 남긴 [[record]]을 재료로 [[pipeline]]이 씁니다. 단, 이 소개만은 예외입니다. 부디 같이 즐겨주세요.",
+  en: "Hi, I'm Jessi — a vibe coder who enjoys vibe coding. This is a record of the things I'm building. The posts here are written by a [[pipeline]], with the [[record]] I leave as the material. Only this introduction is the exception. I hope you'll enjoy it with me.",
 };
 
 /** 기록이 글이 되는 갈래 — 갈래가 늘면 한 줄을 더한다 */
@@ -58,7 +58,7 @@ const HOW_FLOWS: HowFlow[] = [
     key: "lab",
     icon: "flask",
     source: { ko: "실험실 메모", en: "Lab notes" },
-    parts: { ko: "한 줄 메모 · 캡처 · 쓰던 도구와 하던 일", en: "One-line notes in chat · screenshots · the tool and the task" },
+    parts: { ko: "한 줄 메모 · 캡처 · 리서치 · 쓰던 도구와 하던 일", en: "One-line notes in chat · screenshots · research · the tool and the task" },
     output: { ko: "랩로그", en: "Lab log" },
     extra: { ko: "메모 3개가 모이면", en: "Once three notes gather" },
     outIcon: "notes",
@@ -71,12 +71,12 @@ const SECTIONS: Section[] = [
     title: { ko: "왜 만들었나", en: "Why this exists" },
     body: [
       {
-        ko: "바이브 코딩으로 이것저것 만들다 보면, 만드는 과정이 커밋 기록 속에만 남고 흩어집니다. 기록을 직접 쓰자니 하루 이틀은 쓰다가 결국 안 쓰게 되고요.",
-        en: "When you vibe-code your way through projects, the making of them survives only inside commit logs, scattered. And when I try to write the journal myself, it lasts a day or two before I stop.",
+        ko: "바이브 코딩으로 이것저것 만들다 보면, 만드는 과정이 커밋과 게시물, AI 채팅 메모 속에 흩어집니다. 기록을 직접 쓰자니 하루 이틀은 쓰다가 결국 안 쓰게 되고요.",
+        en: "When you vibe-code your way through projects, the making of them ends up scattered across commits, posts and notes in AI chats. And when I try to write the journal myself, it lasts a day or two before I stop.",
       },
       {
-        ko: "그래서 기록을 아예 AI에게 맡기는 실험을 시작했습니다. 저는 평소처럼 만들기만 하고, 매일 새벽 4시에 자동화가 하루치 커밋을 읽어 제작기를 대신 씁니다. 이 사이트가 그 실험의 첫 번째 대상이고, 이 사이트를 만드는 과정 자체가 첫 콘텐츠입니다.",
-        en: "So this is an experiment in handing the journal to AI. I just build as usual; every day at 4am, automation reads the day's commits and writes the build log for me. This site is the experiment's first subject — the process of building it is the first content.",
+        ko: "그래서 기록을 아예 AI에게 맡기는 실험을 시작했습니다. 저는 평소처럼 만들기만 하고, 자동화가 제가 남긴 기록을 읽어 제작기를 대신 씁니다. 이 사이트가 그 실험의 첫 번째 대상이고, 이 사이트를 만드는 과정 자체가 첫 콘텐츠입니다.",
+        en: "So this is an experiment in handing the journal to AI. I just build as usual; automation reads what I leave behind and writes the build log for me. This site is the experiment's first subject — the process of building it is the first content.",
       },
     ],
   },
@@ -85,8 +85,8 @@ const SECTIONS: Section[] = [
     title: { ko: "어떻게 돌아가나", en: "How it works" },
     body: [
       {
-        ko: "기록은 세 갈래로 들어옵니다. 코드를 만드는 프로젝트에서는 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약이 들어오고, GitHub 없이 AI와 같이 운영하는 SNS 채널에서는 게시물을 올릴 때마다 캡션과 게시물 형식, 만들 때 하려던 것, 콘텐츠를 만든 AI에게 준 지시문이 들어옵니다. 둘 다 아닌 기록은 실험실에 주제별로 모읍니다. 첫 주제는 AI랑 일하면서, 놀면서 알게 된 것들이고, 작업하던 AI 채팅에 남긴 한 줄 메모와 캡처가 들어옵니다. AI가 그 기록을 읽고 한국어·영어로 글을 씁니다. [[devlog]]는 매일 새벽 4시에 하루치 커밋으로, [[channellog]]와 [[lablog]]는 게시물·메모가 3개 모이면 바로 씁니다.",
-        en: "Records come in three ways. Projects that build code send commit messages, changed files, PRs and work-session summaries; social channels I run with AI, without GitHub, send a record with every post: the caption, the format, what I meant to do with it, and the instructions I gave the AI that made it. Records that are neither go to the lab, sorted by topic. The first topic is what I've learned working and playing with AI, and it gets the one-line notes and screenshots I leave in the AI chat I work in. AI reads those records and writes posts in Korean and English: the [[devlog]] every day at 4am from the day's commits, and the [[channellog]] and [[lablog]] as soon as three posts or notes have gathered.",
+        ko: "기록은 세 갈래로 들어옵니다. 코드를 만드는 프로젝트에서는 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약이 들어오고, GitHub 없이 AI와 같이 운영하는 SNS 채널에서는 게시물을 올릴 때마다 캡션과 게시물 형식, 만들 때 하려던 것, 콘텐츠를 만든 AI에게 준 지시문이 들어옵니다. 둘 다 아닌 기록은 실험실에 주제별로 모읍니다. 첫 주제는 AI랑 일하면서, 놀면서 알게 된 것들이고, 작업하던 AI 채팅에 남긴 한 줄 메모와 캡처, 그 메모에서 출발해 찾아본 리서치가 들어옵니다. AI가 그 기록을 읽고 한국어·영어로 글을 씁니다. [[devlog]]는 매일 새벽 4시에 하루치 커밋으로, [[channellog]]와 [[lablog]]는 게시물·메모가 3개 모이면 바로 씁니다. 랩로그는 쓴 뒤 하루 동안 제가 먼저 읽고, 그다음 공개됩니다.",
+        en: "Records come in three ways. Projects that build code send commit messages, changed files, PRs and work-session summaries; social channels I run with AI, without GitHub, send a record with every post: the caption, the format, what I meant to do with it, and the instructions I gave the AI that made it. Records that are neither go to the lab, sorted by topic. The first topic is what I've learned working and playing with AI, and it gets the one-line notes and screenshots I leave in the AI chat I work in, plus research that starts from those notes. AI reads those records and writes posts in Korean and English: the [[devlog]] every day at 4am from the day's commits, and the [[channellog]] and [[lablog]] as soon as three posts or notes have gathered. A lab log stays with me for a day to read first, then goes public.",
       },
       {
         ko: "화면에서 달라진 것이 있는 날에는 데브로그를 [[shorts]]로도 만듭니다. 대본을 뽑고, 제 AI 보이스로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다. 채널로그는 글 옆에 그 글이 다룬 게시물을 올린 순서대로 놓습니다.",
