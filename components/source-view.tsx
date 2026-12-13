@@ -9,6 +9,7 @@
  */
 import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import { useLang } from "./lang";
+import { CheckMark } from "./ui";
 
 export type SourceOrder = "new" | "old";
 
@@ -123,17 +124,17 @@ export function SourceMenu({ state, set }: Ctx) {
         pick();
         setOpen(false);
       }}
-      className={`flex min-h-10 cursor-pointer items-center gap-4 whitespace-nowrap rounded-sm px-3 text-left text-base transition-colors duration-150 hover:bg-line focus-visible:bg-line ${on ? "bg-line/60 text-ink" : "text-ink-soft hover:text-ink"}`}
+      className={`flex min-h-[44px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-sm pl-2 pr-3 text-left text-base transition-colors duration-150 hover:bg-line focus-visible:bg-line ${on ? "bg-line/60 text-ink" : "text-ink-soft hover:text-ink"}`}
     >
-      <span className="flex-1">{label}</span>
+      {/* 체크는 이름 앞 고정 칸에 둔다 — 숫자 뒤에 두던 때는 고르지 않은 줄의 빈 체크 칸이
+          숫자 오른쪽에 여백으로 남아 숫자가 줄 끝에서 떠 보였다 (12/13) */}
+      <span className="flex w-4 flex-none justify-center text-accent">{on && <CheckMark size={16} />}</span>
+      <span className="flex-1 pr-4">{label}</span>
       {count != null && <span className="font-mono text-xs tabular-nums text-muted">{count}</span>}
-      <span aria-hidden="true" className={`w-3 text-sm text-accent ${on ? "" : "invisible"}`}>
-        ✓
-      </span>
     </button>
   );
 
-  const heading = (text: string) => <span className="px-3 pb-1 pt-2 text-2xs font-bold text-muted">{text}</span>;
+  const heading = (text: string) => <span className="pb-1 pl-8 pr-3 pt-2 text-2xs font-bold text-muted">{text}</span>;
   const total = state.options.reduce((n, o) => n + o.count, 0);
 
   return (
