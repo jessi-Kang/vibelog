@@ -50,6 +50,12 @@ export interface RepoPR {
   title: string;
   body: string;
   mergedAt: string;
+  /** 이 PR로 main에 들어온 커밋 — 스쿼시 병합이면 병합 커밋 하나, 아니면 브랜치 커밋들.
+   *  글 화면의 git log가 커밋을 PR 제목 아래 묶는 데 쓴다 */
+  shas: string[];
+  /** PR 브랜치에서 쓴 원래 커밋 (병합 커밋 제외) — 스쿼시 병합이면 main에는 없고 여기에만 남는다.
+   *  글 화면이 PR 제목 아래 이 커밋들을 펼친다 */
+  commits: { sha: string; message: string }[];
 }
 
 export interface RepoDevlogFile {
@@ -144,7 +150,7 @@ export type State = Record<string, RepoState>;
 const COMMIT_PAGES = 10;
 /** 파일 목록은 커밋마다 따로 불러야 해서 최근 것만 받는다. 나머지 커밋은 메시지만 재료가 된다 */
 const COMMIT_FILES = 20;
-const MAX_PRS = 10;
+export const MAX_PRS = 10;
 const MAX_DEVLOG_FILES = 5;
 const README_MAX_CHARS = 3000;
 /** 체크포인트가 없는 첫 수집은 최근 7일만 본다 — 오래된 히스토리로 첫 글을 오염시키지 않기 위해 */
@@ -333,17 +339,29 @@ export async function getMergedPRs(
       state: "closed",
       sort: "updated",
       direction: "desc",
-      per_page: 30,
+      per_page: 100,
     });
-    return data
-      .filter((p) => p.merged_at && p.merged_at >= since)
-      .slice(0, MAX_PRS)
-      .map((p) => ({
-        number: p.number,
-        title: p.title,
-        body: (p.body ?? "").slice(0, 2000),
-        mergedAt: p.merged_at as string,
-      }));
+    // 개수로 자르지 않는다 — 10개에서 자르던 때 하루 PR이 10개를 넘으면 숫자가 10에 멈췄고,
+    // 커밋을 PR로 묶을 때 잘린 PR의 커밋은 묶이지 않는다. 모델에 넘길 때만 MAX_PRS로 자른다
+    const merged = data.filter((p) => p.merged_at && p.merged_at >= since);
+    return await Promise.all(
+      merged.map(async (p) => {
+        const inner = await octokit.rest.pulls
+          .listCommits({ owner, repo, pull_number: p.number, per_page: 100 })
+          .then((r) => r.data.map((c) => ({ sha: c.sha, message: c.commit.message })))
+          .catch(() => [] as { sha: string; message: string }[]);
+        const shas = [...new Set([...(p.merge_commit_sha ? [p.merge_commit_sha] : []), ...inner.map((c) => c.sha)])];
+        const commits = inner.filter((c) => !/^Merge (branch|remote-tracking branch|pull request)/.test(c.message));
+        return {
+          number: p.number,
+          title: p.title,
+          body: (p.body ?? "").slice(0, 2000),
+          mergedAt: p.merged_at as string,
+          shas,
+          commits,
+        };
+      }),
+    );
   } catch {
     return [];
   }

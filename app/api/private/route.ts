@@ -53,7 +53,6 @@ export async function GET() {
       ...(d.summary ? { summary: d.summary } : {}),
       ...(d.summaryEn ? { summaryEn: d.summaryEn } : {}),
       ...(d.commits != null ? { commits: d.commits } : {}),
-      ...(d.prs ? { prs: d.prs } : {}),
       ...(d.intro ? { intro: true } : {}),
       ...(d.hasFail ? { hasFail: true } : {}),
       ...(d.short ? { short: true } : {}),

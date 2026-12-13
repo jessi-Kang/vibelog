@@ -25,7 +25,6 @@ export interface FeedItem {
   summary?: string;
   summaryEn?: string;
   commits?: number;
-  prs?: number;
   hasFail: boolean;
   hasShort: boolean;
   intro?: boolean;
@@ -69,7 +68,6 @@ export function FeedClient({
           summary: d.summary,
           summaryEn: d.summaryEn,
           commits: d.commits,
-          prs: d.prs,
           hasFail: Boolean(d.hasFail),
           hasShort: Boolean(d.short),
           intro: d.intro,
@@ -182,8 +180,8 @@ export function FeedClient({
                 ...(d.commits
                   ? [
                       en
-                        ? `${d.commits} commit${d.commits === 1 ? "" : "s"}${d.prs ? ` · ${d.prs} PR${d.prs === 1 ? "" : "s"}` : ""}`
-                        : `커밋 ${d.commits}${d.prs ? ` · PR ${d.prs}` : ""}`,
+                        ? `${d.commits} commit${d.commits === 1 ? "" : "s"}`
+                        : `커밋 ${d.commits}`,
                     ]
                   : []),
                 ...(d.hasFail

@@ -20,7 +20,6 @@ export interface PrivateDevlog {
   summary?: string;
   summaryEn?: string;
   commits?: number;
-  prs?: number;
   intro?: boolean;
   hasFail?: boolean;
   short?: boolean;
