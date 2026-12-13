@@ -8,7 +8,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { projectColor, withAlpha } from "@/lib/project-color";
 import { hasRealFail } from "@/lib/has-fail";
-import { gitLogRows, type PostPull } from "@/lib/git-log-rows";
+import { gitLogRows, splitPrTail, splitType, type PostPull } from "@/lib/git-log-rows";
 import { useEffect, useState, type AnchorHTMLAttributes } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import { keepBackslashes } from "@/lib/md-backslash";
@@ -769,29 +769,47 @@ export function PostClient({
             {(showAllShas ? logRows : logRows.slice(0, 10)).map((row, i, visible) => {
               const line = i < visible.length - 1 || shasTruncated ? "border-b border-line" : "";
               const msgOf = (sha: string, msg: string) =>
-                en ? (post.shasEn?.find(([x]) => x === sha)?.[1] ?? msg) : msg;
+                en ? splitPrTail(post.shasEn?.find(([x]) => x === sha)?.[1] ?? msg).text : msg;
+              // 왼쪽 칸은 커밋 타입 — 쇼츠 커밋 그래프와 같은 색(feat 강조색, fix 경고색, 나머지 회색).
+              // 해시와 PR 번호는 글 끝에 작게 붙여 폰에서도 글이 칸 폭을 다 쓴다 (12/13 시안 B안)
+              const typeCls = (t: string) => (t === "feat" ? "text-accent" : t === "fix" ? "text-warn" : "text-muted");
+              const tail = (text: string) => (
+                <span className="ml-1.5 whitespace-nowrap font-mono text-xs text-muted">{text}</span>
+              );
+              const line1 = (msg: string, tailText: string, kid = false) => {
+                const { type, text } = splitType(msg);
+                return (
+                  <div className={`flex gap-2.5 text-sm leading-normal ${kid ? "py-1" : ""}`}>
+                    <span className={`w-[6ch] flex-none pt-0.5 font-mono text-xs ${typeCls(type)}`}>{type}</span>
+                    <span className="min-w-0 text-ink-soft">
+                      {text}
+                      {tail(tailText)}
+                    </span>
+                  </div>
+                );
+              };
               if (row.kind === "commit")
                 return (
-                  <div key={`${row.sha}-${i}`} className={`flex gap-3 py-2.5 text-sm leading-normal ${line}`}>
-                    <span className="w-[7ch] flex-none pt-0.5 font-mono text-xs text-muted">{row.sha}</span>
-                    <span className="text-ink-soft">{msgOf(row.sha, row.msg)}</span>
+                  <div key={`${row.sha}-${i}`} className={`py-2.5 ${line}`}>
+                    {line1(
+                      en && row.msgEn ? row.msgEn : en ? msgOf(row.sha, row.msg) : row.msg,
+                      row.pr ? `${row.sha} · #${row.pr}` : row.sha,
+                    )}
                   </div>
                 );
               // 커밋 여러 개가 들어간 PR — 제목 한 줄이 그 커밋들이 무슨 일이었는지 말한다
               return (
                 <div key={`pr-${row.pull.number}`} className={`py-2.5 ${line}`}>
-                  <div className="flex gap-3 text-sm leading-normal">
-                    <span className="w-[7ch] flex-none pt-0.5 font-mono text-xs text-muted">#{row.pull.number}</span>
-                    <span className="font-medium text-ink">
-                      {(en ? row.pull.titleEn || row.pull.title : row.pull.title).replace(/^[a-z]+(\([^)]*\))?:\s*/, "")}
+                  <div className="flex gap-2.5 text-sm leading-normal">
+                    <span className="w-[6ch] flex-none pt-0.5 font-mono text-xs text-ink">PR</span>
+                    <span className="min-w-0 font-medium text-ink">
+                      {splitType(en ? row.pull.titleEn || row.pull.title : row.pull.title).text}
+                      {tail(en ? `#${row.pull.number} · ${row.count} commits` : `#${row.pull.number} · 커밋 ${row.count}`)}
                     </span>
                   </div>
-                  <div className="mt-1.5 ml-1 flex flex-col border-l border-line pl-3">
+                  <div className="mt-1.5 ml-[3px] flex flex-col border-l-2 border-line-strong pl-3">
                     {row.commits.map(([sha, msg, msgEn]) => (
-                      <div key={sha} className="flex gap-3 py-1 text-sm leading-normal">
-                        <span className="flex-none pt-0.5 font-mono text-xs text-muted">{sha}</span>
-                        <span className="text-ink-soft">{en && msgEn ? msgEn : msgOf(sha, msg)}</span>
-                      </div>
+                      <div key={sha}>{line1(en && msgEn ? msgEn : msgOf(sha, msg), sha, true)}</div>
                     ))}
                   </div>
                 </div>
