@@ -3,6 +3,7 @@
  * 숨긴 프로젝트의 글(hidden)은 검색엔진용 정보를 넣지 않고, 이어 읽기 목록과 댓글을 두지 않는다.
  */
 import { ldJson } from "@/lib/ld-json";
+import { postGraph } from "@/lib/structured-data";
 import { PostClient } from "@/components/post-client";
 import { fmtDate, fmtShort, getProject, type DevlogEntry } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
@@ -61,17 +62,9 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
       {!hidden && (
         <script
           type="application/ld+json"
-          // 검색엔진용 글 정보 — 발행일·작성 주체를 구조화해 노출
+          // 검색엔진·AI 답변 엔진용 글 정보 — 발행 시각·쓴 사람·속한 프로젝트와 빵부스러기 (lib/structured-data.ts)
           dangerouslySetInnerHTML={{
-            __html: ldJson({
-              "@context": "https://schema.org",
-              "@type": "BlogPosting",
-              headline: d.title,
-              datePublished: `${d.date}T14:00:00Z`,
-              inLanguage: "ko",
-              author: { "@type": "Person", name: "Jessi" },
-              ...(d.summary ? { description: d.summary } : {}),
-            }),
+            __html: ldJson(postGraph(d, parentName.ko)),
           }}
         />
       )}

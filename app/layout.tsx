@@ -1,5 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import { ldJson } from "@/lib/ld-json";
+import { PERSON, WEBSITE } from "@/lib/structured-data";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/shell";
@@ -102,16 +103,7 @@ export default function RootLayout({
           type="application/ld+json"
           // 검색엔진용 사이트 요약 — 사람 눈에는 안 보인다
           dangerouslySetInnerHTML={{
-            __html: ldJson({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: "vibelog",
-              url: SITE_URL,
-              description:
-                "바이브 코딩으로 만들고 운영하는 것들의 제작기를 자동 발행하는 블로그",
-              inLanguage: "ko",
-              author: { "@type": "Person", name: "Jessi" },
-            }),
+            __html: ldJson({ "@context": "https://schema.org", "@graph": [WEBSITE, PERSON] }),
           }}
         />
         {/* 방문 통계 (Vercel Web Analytics) — 쿠키를 쓰지 않는다. 글 끝 "이 이야기의
