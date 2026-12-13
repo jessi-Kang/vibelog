@@ -5,8 +5,8 @@
     "nameEn": "Vibelog",
     "serviceName": "바이브 로그",
     "serviceNameEn": "Vibelog",
-    "about": "바이브 코딩으로 만들고 운영하는 것들의 제작기를 제가 남긴 기록으로 자동으로 쓰는 블로그입니다.",
-    "aboutEn": "A blog that writes build logs of what I make and run with vibe coding, automatically, from the records I leave.",
+    "about": "바이브 코딩 프로젝트의 커밋을 읽어 매일 밤 제작기 글과 쇼츠를 저절로 올리는 블로그입니다.",
+    "aboutEn": "A blog that reads the commits of vibe-coded projects and publishes build diaries and Shorts every night on its own.",
     "icon": {
       "name": "tabler:notebook",
       "paths": [
