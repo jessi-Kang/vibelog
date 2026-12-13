@@ -61,7 +61,7 @@ on:
         required: false
         default: ""
       logs:
-        description: "채널로그·랩로그만 지금 쓰기 — 게시물 3개가 모인 채널, 맥락 표시가 적힌 실험실 주제의 글을 바로 쓴다. 채널 기록을 받는 라우트·메모를 받은 세션·인식 배치(scripts/logs-ready.ts)가 띄운다 (채널·주제마다 Opus 1–2번)"
+        description: "채널로그만 지금 쓰기 — 게시물 3개가 모인 채널의 글을 바로 쓴다. 채널 기록을 받는 라우트와 인식 배치(scripts/logs-ready.ts)가 띄운다 (채널마다 Opus 1–2번). 랩로그는 메모를 받은 세션이 직접 쓴다"
         required: false
         type: boolean
         default: false

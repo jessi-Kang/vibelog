@@ -6,16 +6,15 @@
  * 적고, 캡처는 `public/media/lab/<주제>/`에 둔다. 캡처에서 글이 가리킬 자리(marks)도 그때 사람이 보는
  * 그림으로 정해 적는다. 이 단계의 모델은 자리를 짐작하지 않는다.
  *
- * 밤 실행(run.ts)이 여기를 불러 주제마다 지난 글 뒤에 들어온 메모를 모으고, 3개 이상이면 글을 한 편
+ * (12/14 전) 밤 실행(run.ts)이 여기를 불러 주제마다 지난 글 뒤에 들어온 메모를 모으고, 3개 이상이면 글을 한 편
  * 쓴다 — 채널로그의 "게시물 3개"와 같은 자리다. 글 모델은 메모를 도구·하던 일로 묶어 줄기 하나를
  * 잡고, 그날 앞뒤의 데브로그 제목으로 무엇을 만들던 중이었는지 맞춘다. 줄기에 들어가지 않거나 맥락이
  * 모자란 메모는 `held`로 돌려받아 다음 글로 미룬다(처리 위치는 지나가도 미룬 메모는 state에 남긴다).
  * 미루고 남은 메모가 2개가 안 되면 그날 글을 쓰지 않는다.
  *
- * 12/14부터 개수로 쓰지 않는다 — 메모를 받은 세션이 앞 메모와 한 글로 묶일 맥락이 찼다고 판단하면
- * `scripts/lab-source.ts ready`로 묶을 메모 id를 Blob에 적고(lib/lab-blob.ts LAB_READY), 이 단계는 그 표시가 있는
- * 주제만, 표시에 든 메모만으로 쓴다. 개수로 쓰던 때는 서로 다른 일의 메모가 섞여 모델이 대부분을 미뤘다
- * (12/13 첫 글: 8개 중 3개만 쓰고 5개 미룸).
+ * 12/14부터 이 모델 호출은 손으로 띄운 `lab` 입력에서만 쓴다 — 평소 랩로그는 메모를 받은 세션이 앞 메모와
+ * 한 글로 묶일 맥락이 맞으면 그 자리에서 직접 써서 올린다 (scripts/lab-source.ts post, API 비용 없음).
+ * 글 꼴(labPostText)·검수·공개 흐름은 같다.
  *
  * 캡처는 글 모델이 섹션·문단 자리만 고르고, 그림 크기·표시 자리는 메모에 적힌 값을 그대로 쓴다.
  *
@@ -29,7 +28,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { plainTerms } from "../lib/term-marker";
 import { isHiddenLabNote } from "../lib/visibility";
 import { loadResearch, parseResearch, type LabResearch } from "../lib/lab-research";
-import { deleteLab, putReviewLog, readPending, readReady, type LabReady } from "../lib/lab-blob";
+import { putReviewLog, readPending } from "../lib/lab-blob";
 import { hasBlob } from "../lib/channel-store";
 import { isBlobMedia } from "../lib/post-video";
 import { HEADING_RULE, parseJson, reviewReadability, rewriteAsk, type GeneratedDevlog } from "./generate";
@@ -41,7 +40,7 @@ import { recentDevlogShapes, repeatWriteBlock } from "./recent-shapes";
 import { checkSafety, SafetyBlockError } from "./safety";
 import { fmtTally, noteUsage, takeUsage } from "./usage";
 
-/** 한 글에 들어갈 소스의 최소 — 글을 쓸지는 개수가 아니라 맥락 표시가 정한다 (12/14, lib/lab-blob.ts LAB_READY) */
+/** 한 글에 들어갈 소스의 최소 — 쓸지 말지는 개수가 아니라 맥락으로 정한다 (12/14, scripts/lab-source.ts post) */
 export const MIN_LAB_NOTES = 2;
 /** 랩로그 검수 기간 — 발행 뒤 이만큼 관리자에게만 보인다 (12/13) */
 export const REVIEW_MS = 24 * 3600_000;
@@ -495,41 +494,22 @@ function isManual(file: string): boolean {
 }
 
 /** 밤 실행의 랩로그 단계 — 실행 기록 줄을 runLines에 더한다. 실패해도 던지지 않는다 */
-export async function runLabLogs(date: string, runLines: RunLine[], opts: { manual?: boolean } = {}): Promise<number> {
+export async function runLabLogs(date: string, runLines: RunLine[]): Promise<number> {
   const topics = readJson<Topic[]>(TOPICS_FILE, []);
   const state = readJson<Record<string, LabState>>(LAB_STATE_FILE, {});
   const head = runLines.length;
   let fresh = 0;
   let written = 0;
-  const marks = hasBlob() ? await readReady().catch(() => new Map<string, LabReady>()) : new Map<string, LabReady>();
   for (const topic of topics) {
     const notes = await loadSources(topic.slug);
-    const win = pickLabWindow(notes, state[topic.slug], date);
-    const { since, heldBefore } = win;
-    fresh += win.picked.length;
-    const mark = marks.get(topic.slug);
-    // 맥락 표시가 없으면 쓰지 않는다 — 손으로 띄운 `lab` 실행(--lab-only)만 표시 없이 창 전체로 쓴다
-    if (!mark && !opts.manual) {
-      if (win.picked.length)
-        runLines.push({
-          text: `skip     · ${topic.slug} 글로 묶일 메모가 아직 없습니다 (소스 ${win.picked.length}개)`,
-          textEn: `skip     · ${topic.slug} no notes ready to form one story yet (${win.picked.length} source${win.picked.length === 1 ? "" : "s"})`,
-        });
-      continue;
-    }
-    const picked = mark ? notes.filter((n) => mark.ids.includes(n.id)) : win.picked;
-    // 표시에 없는 창 안의 메모는 다음 글로 넘긴다 — 처리 위치가 지나가도 잃지 않게
-    const rest = mark ? win.picked.filter((n) => !mark.ids.includes(n.id)).map((n) => n.id) : [];
-    const dropMark = async () => {
-      if (mark) await deleteLab([mark.url]).catch(() => undefined);
-    };
+    const { since, heldBefore, picked } = pickLabWindow(notes, state[topic.slug], date);
+    fresh += picked.length;
     if (picked.length < MIN_LAB_NOTES) {
       if (picked.length)
         runLines.push({
           text: `skip     · ${topic.slug} 소스가 아직 ${picked.length}개 — ${MIN_LAB_NOTES}개가 모이면 랩로그를 씁니다`,
           textEn: `skip     · ${topic.slug} ${picked.length} source${picked.length === 1 ? "" : "s"} so far — a lab log comes at ${MIN_LAB_NOTES}`,
         });
-      await dropMark();
       continue;
     }
     const file = path.join(LAB_DIR, topic.slug, `${date}.md`);
@@ -538,7 +518,7 @@ export async function runLabLogs(date: string, runLines: RunLine[], opts: { manu
       const d = await writeLabPost(topic, picked, date);
       const usedCount = picked.length - d.held.length;
       const lastAt = picked.reduce((m, n) => (n.at > m ? n.at : m), "");
-      const held = [...d.held.map((i) => picked[i - 1].id), ...rest];
+      const held = d.held.map((i) => picked[i - 1].id);
       if (usedCount < MIN_LAB_NOTES) {
         // 줄기에 들어간 메모가 모자라면 이번엔 쓰지 않는다 — 처리 위치를 옮기지 않아 다음 밤에 다시 본다
         takeUsage("lab");
@@ -546,7 +526,6 @@ export async function runLabLogs(date: string, runLines: RunLine[], opts: { manu
           text: `skip     · ${topic.slug} 이어지는 소스가 ${usedCount}개뿐이라 랩로그를 미룹니다`,
           textEn: `skip     · ${topic.slug} only ${usedCount} sources fit one story — lab log postponed`,
         });
-        await dropMark();
         continue;
       }
       const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...d.images.map((x) => `${x.caption}\n${x.captionEn ?? ""}`)].join("\n\n"));
@@ -556,7 +535,6 @@ export async function runLabLogs(date: string, runLines: RunLine[], opts: { manu
       await putReviewLog(topic.slug, date, labPostText(topic.slug, date, d, picked));
       state[topic.slug] = { lastAt, lastDate: date, daySince: since, held, heldSince: heldBefore, lastRun: new Date().toISOString() };
       written++;
-      await dropMark();
       const used = takeUsage("lab");
       runLines.push({
         text: `lab      · ${topic.slug}/${date} 소스 ${usedCount}개로 랩로그 (ko, en) · 24시간 검수 뒤 공개${held.length ? ` · ${held.length}개는 다음 글로` : ""}${d.rewritten ? ` · 막힌 문장 ${d.reviewed}개 고침` : ""} · ${fmtTally(used)}`,

@@ -10,13 +10,18 @@
  *     id·at이 없으면 붙인다. --image를 주면 그림을 올려 image에 넣는다
  *   npx tsx scripts/lab-source.ts research <주제> <리서치.md>
  *     frontmatter images의 src가 이 파일 옆의 그림 파일이면 올려서 Blob 주소로 바꾼다. id가 없으면 붙인다
- *   npx tsx scripts/lab-source.ts ready <주제> <id,id,...>
- *     랩로그는 개수가 아니라 맥락이 모이면 쓴다 (12/14). 메모를 올린 세션이 그 주제의 글이 안 된 메모(pending)를 읽고,
- *     이번 메모와 앞 메모가 한 글로 묶일 만큼 맥락이 찼으면 묶을 id를 적는다 — 같은 도구·같은 일을 두고 겪은 것이
- *     이어지거나, 하나의 발견·아쉬움을 여러 메모가 함께 말할 때. 판단은 세션이 하므로 API 비용이 없다.
- *     적은 뒤 devlog.yml `logs` 실행을 바로 띄우고(글 모델 Opus 비용), 띄우지 못하면 1시간 인식 배치가 받는다
+ *   npx tsx scripts/lab-source.ts post <주제> <글.json>
+ *     랩로그는 메모를 받은 세션이 직접 쓴다 (12/14 — API로 쓰면 멤버십과 따로 비용이 든다). 메모를 올린 뒤 pending을 읽고,
+ *     이번 메모와 앞 메모가 한 글로 묶일 맥락이 맞으면(같은 도구·같은 일을 두고 겪은 것이 이어지거나, 하나의 발견·아쉬움을
+ *     여러 메모가 함께 말할 때) 그 자리에서 글을 써 올린다. 맞지 않으면 쓰지 않고 다음 메모를 기다린다. 개수는 따지지 않는다(2개 이상).
+ *     글.json: {notes: [메모 id…], title, titleEn, summary, summaryEn, ko, en, images?: [{note, pic?, section, after, caption, captionEn}]}
+ *       ko·en은 content/lab/<주제>/*.md 본문과 같은 꼴(`## 뭘 했나 | 소제목`·`## 왜 | …`, 메모에 계획이 있을 때만 `## 다음 할 것`,
+ *       영어는 `## What I did | …`). 존댓말, 말하는 사람은 "저". 메모에 없는 것은 쓰지 않는다. images.note는 notes 순번(1부터),
+ *       section은 did·why·next, after는 그 섹션의 문단 순번 — 크기·표시 자리는 메모에 적힌 값을 그대로 쓴다.
+ *     안전 검사를 거쳐 검수 중인 글(Blob lab/review/)로 올리고 content/lab-state.json·content/run.json을 고친다 — 이 둘을 main에 커밋한다.
+ *     24시간 뒤(또는 관리자가 먼저 공개하면) 인식 배치가 공개한다
  *   npx tsx scripts/lab-source.ts pending <주제>
- *     글이 안 된 메모·리서치를 시각 순으로 — ready를 판단할 때 읽는다
+ *     글이 안 된 메모·리서치를 시각 순으로 — 글로 묶일지 판단할 때 읽는다
  *   npx tsx scripts/lab-source.ts list [주제]
  *   npx tsx scripts/lab-source.ts rm <주소>
  *
@@ -27,9 +32,10 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import matter from "gray-matter";
-import { execFileSync } from "node:child_process";
-import { deleteLab, listLab, LAB_PENDING, putPendingMedia, putPendingNote, putPendingResearch, putReady } from "../lib/lab-blob";
-import { LAB_STATE_FILE, loadSources, pickLabWindow, type LabState } from "./lab-log";
+import { deleteLab, listLab, LAB_PENDING, putPendingMedia, putPendingNote, putPendingResearch, putReviewLog } from "../lib/lab-blob";
+import { labPostText, LAB_STATE_FILE, loadSources, MIN_LAB_NOTES, pickLabWindow, type GeneratedLab, type LabState } from "./lab-log";
+import { checkSafety } from "./safety";
+import { writeRunSection } from "./run-log";
 import { parseResearch, RESEARCH_ID_RE } from "../lib/lab-research";
 import { allLabTopics } from "../lib/lab";
 
@@ -80,34 +86,56 @@ async function research(topic: string, file: string) {
 }
 
 /** 지난 글 뒤의 메모와 지난 글이 미룬 메모 */
-async function windowNotes(topic: string) {
-  let st: LabState | undefined;
+function readState(): Record<string, LabState> {
   try {
-    st = (JSON.parse(fs.readFileSync(LAB_STATE_FILE, "utf8")) as Record<string, LabState>)[topic];
+    return JSON.parse(fs.readFileSync(LAB_STATE_FILE, "utf8")) as Record<string, LabState>;
   } catch {
-    st = undefined;
+    return {};
   }
-  return pickLabWindow(await loadSources(topic), st, "").picked;
+}
+
+const todayKST = () => new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+
+/** 지난 글 뒤의 메모와 지난 글이 미룬 메모 */
+async function windowOf(topic: string, date = "") {
+  return pickLabWindow(await loadSources(topic), readState()[topic], date);
 }
 
 async function pending(topic: string) {
-  for (const n of await windowNotes(topic)) console.log(`${n.id} · ${n.at.slice(0, 16)} · ${n.tool ?? "-"} · ${n.text.replace(/\s+/g, " ").slice(0, 160)}`);
+  for (const n of (await windowOf(topic)).picked) console.log(`${n.id} · ${n.at.slice(0, 16)} · ${n.tool ?? "-"} · ${n.text.replace(/\s+/g, " ").slice(0, 160)}`);
 }
 
-async function ready(topic: string, ids: string[]) {
-  const known = new Set((await windowNotes(topic)).map((n) => n.id));
-  const bad = ids.filter((i) => !known.has(i));
+async function post(topic: string, file: string) {
+  const draft = JSON.parse(fs.readFileSync(file, "utf8")) as Partial<GeneratedLab> & { notes?: unknown };
+  const ids = Array.isArray(draft.notes) ? draft.notes.filter((x): x is string => typeof x === "string") : [];
+  for (const k of ["title", "titleEn", "summary", "summaryEn", "ko", "en"] as const)
+    if (typeof draft[k] !== "string" || !String(draft[k]).trim()) throw new Error(`${k}가 비었습니다`);
+  if (ids.length < MIN_LAB_NOTES) throw new Error(`한 글로 묶을 메모를 ${MIN_LAB_NOTES}개 이상 적는다`);
+  const date = todayKST();
+  const { since, heldBefore, picked: win } = await windowOf(topic, date);
+  const byId = new Map(win.map((n) => [n.id, n] as const));
+  const bad = ids.filter((i) => !byId.has(i));
   if (bad.length) throw new Error(`글이 안 된 메모가 아닙니다: ${bad.join(", ")} — pending으로 확인한다`);
-  if (ids.length < 2) throw new Error("한 글로 묶을 메모를 2개 이상 적는다");
-  const mark = await putReady(topic, ids);
-  console.log(`맥락 표시 ${topic}: 메모 ${ids.length}개`);
-  // 바로 띄운다 — 막히면(권한·연결) 1시간 인식 배치가 표시를 받는다 (scripts/logs-ready.ts)
-  try {
-    execFileSync("gh", ["api", "-X", "POST", "repos/jessi-Kang/vibelog/actions/workflows/devlog.yml/dispatches", "-f", "ref=main", "-f", "inputs[logs]=true"], { stdio: "pipe" });
-    console.log("랩로그 실행을 띄웠습니다");
-  } catch {
-    console.log(`실행을 바로 띄우지 못했습니다 — 1시간 안에 인식 배치가 띄웁니다 (${mark.at})`);
-  }
+  const notes = ids.map((i) => byId.get(i)!);
+  const images = (Array.isArray(draft.images) ? draft.images : []).filter((x) => x && Number.isInteger(x.note) && x.note >= 1 && x.note <= notes.length);
+  const d = { ...(draft as GeneratedLab), held: [], images };
+  const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...images.map((x) => `${x.caption}\n${x.captionEn ?? ""}`)].join("\n\n"));
+  if (out.flags.length) throw new Error(`안전 검사에 걸렸습니다: ${out.flags.join(", ")} — 고쳐서 다시 올린다`);
+  const url = await putReviewLog(topic, date, labPostText(topic, date, d, notes));
+  // 쓰지 않은 메모는 다음 글로 넘긴다 — 처리 위치가 지나가도 잃지 않게
+  const held = win.filter((n) => !ids.includes(n.id)).map((n) => n.id);
+  const lastAt = notes.reduce((m, n) => (n.at > m ? n.at : m), "");
+  const state = readState();
+  state[topic] = { lastAt, lastDate: date, daySince: since, held, heldSince: heldBefore, lastRun: new Date().toISOString() };
+  fs.writeFileSync(LAB_STATE_FILE, `${JSON.stringify(state, null, 2)}\n`);
+  writeRunSection("lab", [
+    {
+      text: `lab      · ${topic}/${date} 소스 ${notes.length}개로 랩로그 (ko, en) · 메모를 받은 세션이 씀 · 24시간 검수 뒤 공개${held.length ? ` · ${held.length}개는 다음 글로` : ""}`,
+      textEn: `lab      · ${topic}/${date} lab log from ${notes.length} sources (ko, en) · written by the session that took the notes · public after a 24-hour review${held.length ? ` · ${held.length} held for later` : ""}`,
+    },
+  ]);
+  console.log(`랩로그 ${topic}/${date} 올림 (검수 중): ${url}`);
+  console.log("content/lab-state.json·content/run.json을 main에 커밋한다");
 }
 
 async function main() {
@@ -117,10 +145,10 @@ async function main() {
     await note(needTopic(a), b, i >= 0 ? rest[i + 1] : undefined);
   } else if (cmd === "research") await research(needTopic(a), b);
   else if (cmd === "pending") await pending(needTopic(a));
-  else if (cmd === "ready") await ready(needTopic(a), (b ?? "").split(",").map((x) => x.trim()).filter(Boolean));
+  else if (cmd === "post") await post(needTopic(a), b);
   else if (cmd === "list") for (const x of await listLab(`${LAB_PENDING}${a ? `${a}/` : ""}`)) console.log(x.pathname, x.url);
   else if (cmd === "rm") await deleteLab([a]);
-  else throw new Error("쓰는 법: note|research|pending|ready|list|rm (파일 맨 위 설명)");
+  else throw new Error("쓰는 법: note|research|pending|post|list|rm (파일 맨 위 설명)");
 }
 
 main().catch((e) => {
