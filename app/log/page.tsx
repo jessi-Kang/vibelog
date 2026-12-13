@@ -27,7 +27,6 @@ export default function LogPage() {
     summary: d.summary,
     summaryEn: d.summaryEn,
     commits: d.commits,
-    prs: d.prs,
     hasFail: d.hasFail,
     hasShort: Boolean(d.short),
     intro: Boolean(d.intro),

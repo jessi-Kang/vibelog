@@ -16,7 +16,6 @@ export interface RecentItem {
   title: string;
   titleEn?: string;
   commits?: number;
-  prs?: number;
   intro?: boolean;
   hasFail?: boolean;
   hiddenBy?: HiddenBy;
@@ -47,8 +46,8 @@ export function HomeRecent({ items, max }: { items: RecentItem[]; max: number })
                   {
                     text: (
                       <T
-                        ko={`커밋 ${d.commits}${d.prs ? ` · PR ${d.prs}` : ""}`}
-                        en={`${d.commits} commit${d.commits === 1 ? "" : "s"}${d.prs ? ` · ${d.prs} PR${d.prs === 1 ? "" : "s"}` : ""}`}
+                        ko={`커밋 ${d.commits}`}
+                        en={`${d.commits} commit${d.commits === 1 ? "" : "s"}`}
                       />
                     ),
                   },

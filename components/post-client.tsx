@@ -8,6 +8,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { projectColor, withAlpha } from "@/lib/project-color";
 import { hasRealFail } from "@/lib/has-fail";
+import { gitLogRows, type PostPull } from "@/lib/git-log-rows";
 import { useEffect, useState, type AnchorHTMLAttributes } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import { keepBackslashes } from "@/lib/md-backslash";
@@ -51,7 +52,6 @@ export interface NearbyPost {
   title: string;
   titleEn?: string;
   commits?: number;
-  prs?: number;
   intro?: boolean;
   hasFail?: boolean;
   /** 채널로그면 원료 게시물 수 — 커밋 수 자리에 쓴다 */
@@ -92,9 +92,10 @@ export interface PostData {
   titleEn?: string;
   day: number;
   commits?: number;
-  prs?: number;
   shas?: [string, string][];
   shasEn?: [string, string][];
+  /** 이 글의 커밋이 들어간 PR — 커밋 둘 이상인 PR은 git log에서 제목 아래 묶는다 */
+  pulls?: PostPull[];
   sections: { did?: string; why?: string; fail?: string; next?: string; built?: string; news?: string; reaction?: string };
   sectionsEn: { did?: string; why?: string; fail?: string; next?: string; built?: string; news?: string; reaction?: string };
   /** 그 글이 쓴 소제목 — 없으면 아래에 정해 둔 말을 그린다 (lib/content.ts splitHeading) */
@@ -278,7 +279,8 @@ export function PostClient({
   // 원료 git log — 10개 넘는 날은 접어서 시작 (frontmatter엔 전부 실려 있다)
   const [showAllShas, setShowAllShas] = useState(false);
   /** 접혀 있어 아래에 "전부 보기" 버튼이 따라붙는 상태 */
-  const shasTruncated = !showAllShas && (post.shas?.length ?? 0) > 10;
+  const logRows = gitLogRows(post.shas ?? [], post.pulls ?? []);
+  const shasTruncated = !showAllShas && logRows.length > 10;
   const en = lang === "en";
   const s = en ? post.sectionsEn : post.sections;
   const figsOf = (k: FigSection): PostFigure[] =>
@@ -345,7 +347,6 @@ export function PostClient({
         ? [en ? `${post.lab.notes.length} note${post.lab.notes.length === 1 ? "" : "s"}` : `메모 ${post.lab.notes.length}개`, en ? "lab log" : "랩로그"]
         : [
           ...(post.commits != null ? [en ? `${post.commits} commit${post.commits === 1 ? "" : "s"}` : `커밋 ${post.commits}`] : []),
-          ...(post.prs ? [`PR ${post.prs}`] : []),
           `DAY ${String(post.day).padStart(2, "0")}`,
         ];
   const head = (
@@ -364,7 +365,7 @@ export function PostClient({
         </h1>
         {titleAside}
       </div>
-      {/* 메타 줄은 두 묶음이다 — "누구의 언제"(프로젝트 · 날짜)와 "얼마나"(커밋·PR·day).
+      {/* 메타 줄은 두 묶음이다 — "누구의 언제"(프로젝트 · 날짜)와 "얼마나"(커밋·day).
           묶음 안은 끊지 않고 묶음째로만 줄을 바꾼다. 한 줄로 이어 두던 때는 320에서
           "· day 29"만 다음 줄로 떨어져 애매한 두 줄이 됐다 (12/12). 한글이 섞여 고정폭
           글꼴을 쓰지 않는다 — 고정폭 글꼴에는 한글이 없어 글자 사이가 벌어졌다 */}
@@ -749,28 +750,38 @@ export function PostClient({
                 `!showAllShas`뿐이라 버튼이 없는 열 개 이하짜리 글에서도 그어졌다
                 — 카드 테두리 바로 위에 선이 하나 떠 있었다.
                 대부분의 글이 이 경우다. */}
-            {(showAllShas ? post.shas : post.shas.slice(0, 10)).map(
-              ([sha, msg], i, visible) => (
-                <div
-                  key={`${sha}-${i}`}
-                  className={`flex gap-3 py-2.5 text-sm leading-normal ${
-                    i < visible.length - 1 || shasTruncated
-                      ? "border-b border-line"
-                      : ""
-                  }`}
-                >
-                  <span className="flex-none pt-0.5 font-mono text-xs text-muted">
-                    {sha}
-                  </span>
-                  <span className="text-ink-soft">
-                    {en
-                      ? (post.shasEn?.find(([x]) => x === sha)?.[1] ?? msg)
-                      : msg}
-                  </span>
+            {(showAllShas ? logRows : logRows.slice(0, 10)).map((row, i, visible) => {
+              const line = i < visible.length - 1 || shasTruncated ? "border-b border-line" : "";
+              const msgOf = (sha: string, msg: string) =>
+                en ? (post.shasEn?.find(([x]) => x === sha)?.[1] ?? msg) : msg;
+              if (row.kind === "commit")
+                return (
+                  <div key={`${row.sha}-${i}`} className={`flex gap-3 py-2.5 text-sm leading-normal ${line}`}>
+                    <span className="w-[7ch] flex-none pt-0.5 font-mono text-xs text-muted">{row.sha}</span>
+                    <span className="text-ink-soft">{msgOf(row.sha, row.msg)}</span>
+                  </div>
+                );
+              // 커밋 여러 개가 들어간 PR — 제목 한 줄이 그 커밋들이 무슨 일이었는지 말한다
+              return (
+                <div key={`pr-${row.pull.number}`} className={`py-2.5 ${line}`}>
+                  <div className="flex gap-3 text-sm leading-normal">
+                    <span className="w-[7ch] flex-none pt-0.5 font-mono text-xs text-muted">#{row.pull.number}</span>
+                    <span className="font-medium text-ink">
+                      {(en ? row.pull.titleEn || row.pull.title : row.pull.title).replace(/^[a-z]+(\([^)]*\))?:\s*/, "")}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 ml-1 flex flex-col border-l border-line pl-3">
+                    {row.commits.map(([sha, msg, msgEn]) => (
+                      <div key={sha} className="flex gap-3 py-1 text-sm leading-normal">
+                        <span className="flex-none pt-0.5 font-mono text-xs text-muted">{sha}</span>
+                        <span className="text-ink-soft">{en && msgEn ? msgEn : msgOf(sha, msg)}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              ),
-            )}
-            {post.shas.length > 10 && !showAllShas && (
+              );
+            })}
+            {logRows.length > 10 && !showAllShas && (
               <button
                 type="button"
                 onClick={() => setShowAllShas(true)}
@@ -813,8 +824,8 @@ export function PostClient({
                   ...(d.commits
                     ? [
                         en
-                          ? `${d.commits} commit${d.commits === 1 ? "" : "s"}${d.prs ? ` · ${d.prs} PR${d.prs === 1 ? "" : "s"}` : ""}`
-                          : `커밋 ${d.commits}${d.prs ? ` · PR ${d.prs}` : ""}`,
+                          ? `${d.commits} commit${d.commits === 1 ? "" : "s"}`
+                          : `커밋 ${d.commits}`,
                       ]
                     : []),
                   ...(d.hasFail ? [{ text: en ? "rabbit hole" : "삽질", tone: "warn" as const }] : []),

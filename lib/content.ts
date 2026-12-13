@@ -1,3 +1,4 @@
+import type { PostPull } from "./git-log-rows";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -58,6 +59,30 @@ export interface Project {
 }
 
 /** 데브로그 본문의 고정 구조 — "뭘 했다 / 왜 / 삽질 포인트 / 다음 할 것" */
+/** frontmatter `pulls: [[번호, 제목, 영어 제목, [이 글의 sha…], [[원래 커밋 sha, 메시지, 영어]…]]]` */
+function readPulls(v: unknown): PostPull[] {
+  if (!Array.isArray(v)) return [];
+  return v.flatMap((g) =>
+    Array.isArray(g) && typeof g[0] === "number" && typeof g[1] === "string" && Array.isArray(g[3])
+      ? [
+          {
+            number: g[0],
+            title: g[1],
+            ...(g[2] ? { titleEn: String(g[2]) } : {}),
+            shas: g[3].map(String),
+            ...(Array.isArray(g[4]) && g[4].length > 1
+              ? {
+                  commits: g[4]
+                    .filter((c: unknown): c is unknown[] => Array.isArray(c))
+                    .map((c) => [String(c[0]), String(c[1]), c[2] ? String(c[2]) : ""] as [string, string, string]),
+                }
+              : {}),
+          },
+        ]
+      : [],
+  );
+}
+
 export interface DevlogSections {
   did?: string;
   why?: string;
@@ -89,7 +114,8 @@ export interface DevlogEntry {
   summary?: string; // 목록용 — "뭘 했다" 첫 문장
   summaryEn?: string; // 목록용 — EN 본문 "What I did" 첫 문장
   commits?: number; // 원료 커밋 수 (frontmatter)
-  prs?: number;
+  /** 이 글의 커밋이 들어간 PR — 화면의 git log가 커밋 둘 이상인 PR을 제목 아래 묶는다 (scripts/run.ts) */
+  pulls?: PostPull[];
   shas?: [string, string][]; // 원료 git log [sha, 한 줄 메시지]
   shasEn?: [string, string][]; // 커밋 메시지 영어 번역 (파이프라인 생성)
   day: number; // 이 레포의 몇 번째 글
@@ -596,6 +622,7 @@ function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
         : undefined;
     const shas = parseShas(data.shas);
     const shasEn = parseShas(data.shasEn);
+    const pulls = readPulls(data.pulls);
     // 삽화는 사이드카 JSON이다 — SVG를 frontmatter에 넣으면 글이 안 읽힌다.
     // 파이프라인이 검증을 통과한 것만 쓴다 (scripts/figure-types.ts).
     const figures = readFigures(dir, f);
@@ -632,7 +659,7 @@ function repoDevlogs(devlogDir: string, r: string): DevlogEntry[] {
           ? { summaryEn: firstSentence(plainTerms(sectionsEn.did), data.titleEn ? String(data.titleEn) : undefined) }
           : {}),
       ...(typeof data.commits === "number" ? { commits: data.commits } : {}),
-      ...(typeof data.prs === "number" ? { prs: data.prs } : {}),
+      ...(pulls.length ? { pulls } : {}),
       ...(shas ? { shas } : {}),
       ...(shasEn ? { shasEn } : {}),
       ...(figures?.length ? { figures } : {}),
