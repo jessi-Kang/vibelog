@@ -1,9 +1,11 @@
 /**
  * 채널로그·랩로그를 쓸 원료가 모였나 (12/14).
  *
- * 채널로그·랩로그는 하루치 실행(새벽 4시)을 기다리지 않고 게시물·메모가 3개 모이면 바로 쓴다.
- * 채널 게시물은 기록을 받는 라우트(app/api/channel)가 바로 실행을 띄우고, 실험실 메모·리서치는
- * 세션이 Blob에 올리므로 1시간마다 도는 인식 배치(projects.yml)가 이 검사를 돌려 띄운다.
+ * 채널로그는 하루치 실행(새벽 4시)을 기다리지 않고 게시물이 3개 모이면 바로 쓴다. 채널 게시물은 기록을 받는
+ * 라우트(app/api/channel)가 바로 실행을 띄운다.
+ * 랩로그는 개수로 쓰지 않는다 (12/14) — 메모를 받은 세션이 앞 메모와 한 글로 묶일 맥락이 찼다고 보면
+ * `scripts/lab-source.ts ready`로 표시를 적고 그 자리에서 실행을 띄운다. 띄우기가 막혔으면 1시간마다 도는
+ * 인식 배치(projects.yml)가 이 검사로 그 표시를 받아 띄운다.
  * 라우트가 띄우지 못한 게시물도 여기서 받는다.
  *
  * 같은 원료로 거듭 띄우지 않는다: 글을 미루거나(줄기에 든 메모가 모자람) 안전 검사에 걸리면 처리
@@ -16,7 +18,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { isTestChannel, loadRecords, MIN_CHANNEL_POSTS, pickWindow, STATE_FILE, type ChannelState } from "./channel-log";
-import { LAB_STATE_FILE, loadSources, MIN_LAB_NOTES, pickLabWindow, type LabState } from "./lab-log";
+import { readReady } from "../lib/lab-blob";
+import { hasBlob } from "../lib/channel-store";
 
 const TRIED_FILE = path.join(process.cwd(), "content", "logs-tried.json");
 const TOPICS_FILE = path.join(process.cwd(), "content", "lab.json");
@@ -63,12 +66,11 @@ export async function findReady(): Promise<Ready[]> {
     if (picked.length >= MIN_CHANNEL_POSTS && latest > (tried.channel[slug] ?? "")) out.push({ kind: "channel", slug, count: picked.length, latest });
   }
 
-  const labState = readJson<Record<string, LabState>>(LAB_STATE_FILE, {});
-  for (const { slug } of readJson<{ slug: string }[]>(TOPICS_FILE, [])) {
-    const { picked } = pickLabWindow(await loadSources(slug), labState[slug], "");
-    const latest = max(picked.map((n) => n.at));
-    const seen = max([labState[slug]?.lastAt ?? "", tried.lab[slug] ?? ""]);
-    if (picked.length >= MIN_LAB_NOTES && latest > seen) out.push({ kind: "lab", slug, count: picked.length, latest });
+  // 랩로그는 개수가 아니라 맥락 표시로 띄운다 — 메모를 받은 세션이 한 글로 묶일 메모를 적어 둔 주제 (scripts/lab-source.ts ready)
+  if (hasBlob()) {
+    for (const [slug, mark] of await readReady()) {
+      if (mark.at > (tried.lab[slug] ?? "")) out.push({ kind: "lab", slug, count: mark.ids.length, latest: mark.at });
+    }
   }
   return out;
 }
