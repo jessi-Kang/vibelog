@@ -1,6 +1,6 @@
 "use client";
 /**
- * 홈 통계 줄 + 잔디 — 한 덩어리다. 둘 다 "커밋이 몇 번"을 말한다.
+ * 홈 통계 칸 + 잔디 — 한 덩어리다. 통계는 메뉴 갈래마다 원료·글의 최근 7일 수, 잔디는 그 7일의 커밋.
  *
  * 수치는 방문 시점 실시간이다. 낮에 커밋해도 숫자가 올라야 한다. 페이지는 정적 빌드라 서버 값이 굳으므로 숫자만 따로 받아 온다.
  *
@@ -21,7 +21,7 @@
  */
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
-  activeThisWeek,
+  addDays,
   HEATMAP_DAYS,
   hourRows,
   todayKst,
@@ -32,6 +32,9 @@ import {
 import { fmtNum } from "@/lib/format";
 import { CommitHeatmap } from "./commit-heatmap";
 import { T } from "./lang";
+import { loadLiveChannelPosts } from "./live-channel-posts";
+import { usePrivate } from "./private-data";
+import type { RecordTimes } from "@/lib/content";
 
 export interface FactSource {
   /** 저장된 카운트의 기준 날짜(KST) — 오늘이 아니면 todayCommits는 어제 것 */
@@ -62,16 +65,16 @@ function Fact({ n, label }: { n: number | string; label: ReactNode }) {
 
 export function HomeStats({
   sources,
-  activity,
   hours,
   buildDate,
   posts = [],
+  records,
 }: {
   sources: FactSource[];
+  /** 갈래별 원료·글의 날짜 — 최근 7일로 센다 (lib/content.ts getRecordTimes) */
+  records: RecordTimes;
   /** 채널 게시물 — 잔디의 그 시간 칸에 밑줄로 */
   posts?: PostMark[];
-  /** 프로젝트마다 마지막 활동 날짜 — "만드는 중"은 이 중 최근 7일 안인 것의 수 */
-  activity: string[];
   hours: CommitHours;
   /** 빌드 시점의 오늘(KST) — 마운트 전 첫 렌더용 (홈은 정적 빌드다) */
   buildDate: string;
@@ -104,11 +107,7 @@ export function HomeStats({
     };
   }, []);
 
-  // 폴백(저장값): 오늘은 countsDate가 오늘일 때만, 주간은 그대로
-  const storedToday = sources.reduce(
-    (n, s) => n + (s.countsDate === today ? (s.todayCommits ?? 0) : 0),
-    0,
-  );
+  // 폴백(저장값)
   const storedWeek = sources.reduce((n, s) => n + (s.weekCommits ?? 0), 0);
 
   // 열어 둔 화면이 자정을 넘기면 서버가 센 날짜가 어제 것이 된다 — 그때는
@@ -120,30 +119,61 @@ export function HomeStats({
     [hours, today, fresh],
   );
 
+  // 새 게시물 — 채널로그 글이 되기 전 게시물은 밤 실행 전까지 빌드에 없다. 채널 페이지와 같은 요청을 받아 더한다
+  const [livePosts, setLivePosts] = useState<string[]>([]);
+  useEffect(() => {
+    let dead = false;
+    void Promise.all(records.channels.map(loadLiveChannelPosts)).then((lists) => {
+      if (!dead) setLivePosts(lists.flat().map((p) => p.postedAt));
+    });
+    return () => {
+      dead = true;
+    };
+  }, [records.channels]);
+
+  // 관리자 화면은 숨긴 것까지 센다 — 숨긴 글, 하나씩 숨긴 게시물·메모, 아직 공개된 랩로그에 들어가지 않은 메모·리서치
+  const priv = usePrivate();
+
+  /**
+   * 무엇을 세는가 (12/13): 메뉴의 갈래마다 원료 하나와 그 원료로 쓴 글 하나 — 프로젝트는 커밋·데브로그,
+   * 채널은 게시물·채널로그, 실험실은 메모(리서치 포함)·랩로그. 윗줄이 원료, 아랫줄이 글이고 열은 메뉴 순서다.
+   * 모두 잔디와 같은 최근 7일(오늘 포함, KST). 갈래가 늘면 열을 하나 더한다
+   */
+  const from = addDays(today, -6);
+  const kst = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
+  const inWeek = (d: string) => d >= from && d <= today;
+  const countTimes = (list: string[]) =>
+    new Set(list.filter((t) => !Number.isNaN(new Date(t).getTime())).map((t) => new Date(t).toISOString())).size;
+  const weekTimes = (list: string[]) => countTimes(list.filter((t) => inWeek(kst(t))));
+
+  const chanSlugs = new Set([...records.channels, ...(priv?.channels ?? []).map((c) => c.slug)]);
+  const labSlugs = new Set((priv?.lab ?? []).map((t) => t.slug));
+  const hiddenLogs = (priv?.devlogs ?? []).filter((d) => inWeek(d.date));
+  const hiddenOf = (kind: "devlog" | "channel" | "lab") =>
+    hiddenLogs.filter((d) => (chanSlugs.has(d.repo) || d.channelPosts ? "channel" : labSlugs.has(d.repo) || d.until ? "lab" : "devlog") === kind).length;
+
+  const postTimes = [
+    ...records.posts,
+    ...livePosts,
+    ...(priv?.hiddenChannelPosts ?? []).map((p) => p.postedAt),
+    ...hiddenLogs.flatMap((d) => (d.channelPosts ?? []).map((p) => p.postedAt)),
+  ];
+  const noteTimes = [
+    ...records.notes,
+    ...(priv?.hiddenLabNotes ?? []).map((n) => n.at),
+    ...Object.values(priv?.labPending ?? {}).flatMap((p) => [...p.notes.map((n) => n.at), ...p.research.map((r) => r.at)]),
+  ];
+
   const facts: [string, number | string, ReactNode][] =
     sources.length === 0
       ? [["w", "—", <T key="w" ko="첫 실행 대기" en="waiting for first run" />]]
       : [
-          [
-            "t",
-            fresh?.today ?? storedToday,
-            <T key="t" ko="오늘 커밋" en="commits today" />,
-          ],
-          [
-            "k",
-            fresh?.week ?? storedWeek,
-            <T key="k" ko="이번 주 커밋" en="commits this week" />,
-          ],
-          [
-            "p",
-            grid.peak,
-            <T key="p" ko="한 시간 최대" en="peak in an hour" />,
-          ],
-          [
-            "a",
-            activity.filter((d) => activeThisWeek(d, today)).length,
-            <T key="a" ko="만드는 중" en="building" />,
-          ],
+          ["k", fresh?.week ?? storedWeek, <T key="k" ko="커밋" en="commits" />],
+          ["p", weekTimes(postTimes), <T key="p" ko="게시물" en="posts" />],
+          ["n", weekTimes(noteTimes), <T key="n" ko="메모" en="notes" />],
+          ["d", records.devlogs.filter(inWeek).length + hiddenOf("devlog"), <T key="d" ko="데브로그" en="devlogs" />],
+          ["c", records.channelLogs.filter(inWeek).length + hiddenOf("channel"), <T key="c" ko="채널로그" en="channel logs" />],
+          ["l", records.labLogs.filter(inWeek).length + hiddenOf("lab"), <T key="l" ko="랩로그" en="lab logs" />],
         ];
 
   return (
@@ -157,10 +187,15 @@ export function HomeStats({
           가운데에 맞춘다 — 눈금 줄 높이는 commit-heatmap.tsx에서 9px로 못 박았다.
           거기서 조금 더 내린다(데스크톱 4px, 태블릿 2px): 글자 픽셀로는 위아래가 19px씩 같았는데, 위는 크고
           밝은 숫자·아래는 작고 옅은 이름이라 눈에는 위로 치우쳐 보였다 (10/11) */}
-      <div className="grid grid-cols-2 gap-x-5 gap-y-3.5 font-mono text-xs leading-snug text-muted md:max-w-[340px] md:flex-1 md:gap-x-7 md:gap-y-4 md:pb-[11px] lg:max-w-[380px] lg:gap-y-5 lg:pb-[7px]">
-        {facts.map(([k, n, l]) => (
-          <Fact key={k} n={n} label={l} />
-        ))}
+      <div className="flex flex-col gap-3 md:max-w-[440px] md:flex-1 md:gap-4 md:pb-[11px] lg:max-w-[480px] lg:gap-5 lg:pb-[7px]">
+        <h2 className="m-0 font-alnum text-xs font-normal text-muted md:text-2xs lg:text-sm">
+          <T ko="최근 7일" en="Last 7 days" />
+        </h2>
+        <div className="grid grid-cols-3 gap-x-5 gap-y-3.5 font-mono text-xs leading-snug text-muted md:gap-x-6 md:gap-y-4 lg:gap-y-5">
+          {facts.map(([k, n, l]) => (
+            <Fact key={k} n={n} label={l} />
+          ))}
+        </div>
       </div>
       <div className="md:w-[56%] md:flex-none lg:w-[552px]">
         <CommitHeatmap rows={grid.rows} days={HEATMAP_DAYS} posts={posts} />

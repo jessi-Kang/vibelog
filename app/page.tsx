@@ -16,6 +16,7 @@ import {
   getDevlogs,
   getAllProjects,
   getProjectCards,
+  getRecordTimes,
   getRunLog,
 } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
@@ -160,8 +161,8 @@ export default function Home() {
           </h1>
           <p className="m-0 text-md leading-relaxed text-muted md:whitespace-nowrap md:text-[16px]">
             <T
-              ko="바이브 코딩으로 만드는 서비스들의 제작기. 데브로그는 매일 밤 커밋에서 자동으로 만들어집니다."
-              en="Build logs of vibe-coded services. Devlogs are generated automatically from commits, every night."
+              ko="바이브 코딩으로 만들고 운영하는 것들의 제작기. 매일 밤 그날 남긴 기록으로 글이 자동으로 올라옵니다."
+              en="Build logs of the things I make and run with vibe coding. Every night, the day's records become new logs automatically."
             />
           </p>
         </div>
@@ -171,7 +172,7 @@ export default function Home() {
             보였다 */}
         <HomeStats
           sources={factSources}
-          activity={projects.map((p) => p.lastActivity)}
+          records={getRecordTimes()}
           hours={commitHours}
           buildDate={todayKST()}
           posts={channelPosts}

@@ -9,7 +9,7 @@ import type { ChannelPostRef } from "@/lib/content";
 
 const shared = new Map<string, Promise<ChannelPostRef[]>>();
 
-function load(slug: string): Promise<ChannelPostRef[]> {
+export function loadLiveChannelPosts(slug: string): Promise<ChannelPostRef[]> {
   let p = shared.get(slug);
   if (!p) {
     p = fetch(`/api/channel-posts/${encodeURIComponent(slug)}`)
@@ -30,7 +30,7 @@ export function useLiveChannelPosts(slug: string | undefined, known: Pick<Channe
   useEffect(() => {
     if (!slug) return;
     let dead = false;
-    void load(slug).then((d) => {
+    void loadLiveChannelPosts(slug).then((d) => {
       if (!dead) setPosts(d);
     });
     return () => {

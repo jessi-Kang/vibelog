@@ -112,11 +112,8 @@ export function CommitHeatmap({
           ))}
         </span>
         <span aria-hidden className="flex-none tabular-nums">
-          {picked
-            ? label(picked)
-            : lang === "ko"
-              ? `최근 ${days}일`
-              : `last ${days} days`}
+          {/* "최근 7일"은 옆 통계 칸 머리에 한 번만 적는다 (12/13) — 여기는 고른 칸만 */}
+          {picked ? label(picked) : null}
         </span>
       </figcaption>
     </figure>
