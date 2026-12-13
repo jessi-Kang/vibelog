@@ -51,11 +51,18 @@ export function useOpenParam<T>(items: T[], match: (item: T, value: string) => b
   }, [items]);
 }
 
-/** 영어 화면에서 공유하면 주소에 lang=en을 붙인다 — 받은 사람도 영어로 열린다 (components/lang.tsx가 읽는다) */
+/**
+ * 영어 화면에서 공유한 주소 — 받은 사람도 영어로 열린다 (components/lang.tsx가 lang=en을 읽는다).
+ * 팝업 주소(/s/c·/s/n)는 열릴 때마다 만드는 페이지라 lang=en만 붙이면 미리보기 카드도 영어가 된다. 나머지는
+ * 미리 만든 페이지라 카드가 한국어로 굳어 있어 /s/en<원래 주소>로 보낸다 (lib/share-en.ts)
+ */
 export function withLang(url: string, lang: "ko" | "en") {
   if (lang !== "en") return url;
-  const [base, hash = ""] = url.split("#");
-  return `${base}${base.includes("?") ? "&" : "?"}lang=en${hash ? `#${hash}` : ""}`;
+  const u = new URL(url, SITE_URL);
+  if (u.origin !== new URL(SITE_URL).origin) return url;
+  if (u.pathname.startsWith("/s/")) u.searchParams.set("lang", "en");
+  else u.pathname = `/s/en${u.pathname === "/" ? "" : u.pathname}`;
+  return u.toString();
 }
 
 function useShare(path: string) {

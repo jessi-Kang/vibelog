@@ -11,13 +11,14 @@ import { useEffect } from "react";
 import { T } from "./lang";
 import { Arrow } from "./ui";
 
-export function ShareLanding({ to, image, title, text, label }: { to: string; image?: string; title: string; text: string; label: { ko: string; en: string } }) {
+export function ShareLanding({ to, image, title, heading, text, label }: { to: string; image?: string; title: string; heading?: string; text: string; label: { ko: string; en: string } }) {
   useEffect(() => {
     window.location.replace(to);
   }, [to]);
   return (
     <div className="mx-auto flex w-full max-w-[420px] flex-col gap-4 px-4 py-12">
       <span className="font-sans text-xs font-bold text-accent">{title}</span>
+      {heading && <h1 className="m-0 font-sans text-xl font-bold leading-snug text-ink">{heading}</h1>}
       {image && (
         <div className="relative aspect-[3/4] w-full overflow-hidden rounded-md bg-panel2">
           <Image src={image} alt="" fill sizes="420px" className="object-cover" />
