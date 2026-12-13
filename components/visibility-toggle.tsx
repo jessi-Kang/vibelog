@@ -76,7 +76,7 @@ export function VisibilityToggle({
   id: string;
   hidden: boolean;
   className?: string;
-  size?: "md" | "lg";
+  size?: "sm" | "md" | "lg";
   /** 확인 창에 쓸 대상 이름 — 글 제목, 프로젝트·채널·주제 이름, 메모 첫머리 */
   name?: { ko: string; en?: string };
 }) {
@@ -164,12 +164,12 @@ export function VisibilityToggle({
         aria-label={label}
         title={label}
         className={`hit relative grid cursor-pointer place-items-center border transition-colors duration-150 disabled:cursor-default ${
-          size === "lg" ? "h-9 w-9 rounded-md bg-panel/95 md:h-13 md:w-13 md:rounded-lg" : "h-[30px] w-[30px] rounded-lg"
+          size === "lg" ? "h-9 w-9 rounded-md bg-panel/95 md:h-13 md:w-13 md:rounded-lg" : size === "sm" ? "h-[22px] w-[22px] rounded-md" : "h-[30px] w-[30px] rounded-lg"
         } ${
           shownHidden ? "border-warn/50 text-warn hover:bg-warn-soft" : "border-line-strong text-muted hover:bg-panel2 hover:text-ink"
         } ${pending !== null || busy ? "opacity-50" : ""}`}
       >
-        {shownHidden ? <EyeOff size={size === "lg" ? 20 : 16} /> : <Eye size={size === "lg" ? 20 : 16} />}
+        {shownHidden ? <EyeOff size={size === "lg" ? 20 : size === "sm" ? 13 : 16} /> : <Eye size={size === "lg" ? 20 : size === "sm" ? 13 : 16} />}
       </button>
       {/* 확인 창 — 팝업 안에서 열려도 Esc·바탕 클릭이 팝업 닫기로 번지지 않게 여기서 멈춘다 */}
       <dialog

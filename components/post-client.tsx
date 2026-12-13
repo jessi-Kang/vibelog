@@ -237,6 +237,7 @@ export function PostClient({
   sameProject = [],
   hidden = false,
   titleAside,
+  projectAside,
 }: {
   post: PostData;
   nearby?: NearbyPost[];
@@ -244,6 +245,8 @@ export function PostClient({
   sameProject?: { href: string; date: string; title: string; titleEn?: string }[];
   /** 제목 줄 끝 — 관리자의 숨김·공개 눈 아이콘 (components/visibility-toggle.tsx) */
   titleAside?: React.ReactNode;
+  /** 메타 줄 프로젝트 이름 바로 뒤 — 프로젝트째 숨긴 글의 눈 아이콘 */
+  projectAside?: React.ReactNode;
   /** 숨긴 프로젝트의 글 — 관리자 전용 주소(/private/p/…)로만 열린다. "숨김" 칩을 달고 댓글은 두지 않는다 */
   hidden?: boolean;
 }) {
@@ -378,6 +381,7 @@ export function PostClient({
           >
             {projectName}
           </Link>
+          {projectAside}
           <span aria-hidden>·</span>
           <span>{fmtDate(post.date, lang)}</span>
         </span>
