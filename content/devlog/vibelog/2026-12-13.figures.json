@@ -1,0 +1,610 @@
+[
+ {
+  "section": "did",
+  "after": 0,
+  "alt": "메모 5개 중 3개를 넘는 자리에 선이 그어져 있고, 메모가 3개 넘게 모인 밤에 랩로그 하나가 나오는 흐름.",
+  "altEn": "Five memo cards with a line drawn past the third; on a night when more than 3 memos have gathered, one lab log comes out.",
+  "caption": "메모가 3개 넘게 모인 밤에 랩로그가 나오고, 첫 랩로그에는 메모 5개가 들어갔습니다.",
+  "captionEn": "A lab log comes out on a night when more than 3 memos have gathered, and the first one used 5 memos.",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 230",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "메모가 3개 넘게 모인 밤에 랩로그가 나오는 흐름"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "30",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "메모 5개"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "220",
+      "y": "30",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "3개 넘게 모이면"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "45",
+      "width": "54",
+      "height": "54",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "86",
+      "y": "45",
+      "width": "54",
+      "height": "54",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "152",
+      "y": "45",
+      "width": "54",
+      "height": "54",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "218",
+      "y": "45",
+      "width": "54",
+      "height": "54",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "284",
+      "y": "45",
+      "width": "54",
+      "height": "54",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "212",
+      "y1": "38",
+      "x2": "212",
+      "y2": "108",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2",
+      "stroke-dasharray": "4 4"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "115",
+      "x2": "195",
+      "y2": "160",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "188,158 202,158 195,170",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "207",
+      "y": "146",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "밤에"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "120",
+      "y": "174",
+      "width": "150",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "201",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink)"
+     },
+     "text": "랩로그"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 230",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "A lab log comes out on a night when more than 3 memos have gathered"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "30",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "5 memos"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "220",
+      "y": "30",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "more than 3"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "45",
+      "width": "54",
+      "height": "54",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "86",
+      "y": "45",
+      "width": "54",
+      "height": "54",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "152",
+      "y": "45",
+      "width": "54",
+      "height": "54",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "218",
+      "y": "45",
+      "width": "54",
+      "height": "54",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "284",
+      "y": "45",
+      "width": "54",
+      "height": "54",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "212",
+      "y1": "38",
+      "x2": "212",
+      "y2": "108",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2",
+      "stroke-dasharray": "4 4"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "115",
+      "x2": "195",
+      "y2": "160",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "188,158 202,158 195,170",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "207",
+      "y": "146",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "at night"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "120",
+      "y": "174",
+      "width": "150",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "201",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink)"
+     },
+     "text": "lab log"
+    }
+   ]
+  }
+ },
+ {
+  "section": "why",
+  "after": 0,
+  "alt": "공개 전 메모와 검수 중인 랩로그가 Blob에 있다가, 예약 시각이 지나면 GitHub에서 누구나 열 수 있는 레포로 옮겨지는 흐름.",
+  "altEn": "Unpublished memos and lab logs under review sit in Blob, and once the scheduled time passes they move into the repo, which anyone can open on GitHub.",
+  "caption": "공개 전 메모와 검수 중인 랩로그는 Blob에 두었다가, 예약 시각이 지나면 누구나 볼 수 있는 레포로 옮깁니다.",
+  "captionEn": "Unpublished memos and lab logs under review stay in Blob, and move into the public repo once the scheduled time passes.",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 315",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "메모와 랩로그가 Blob에 있다가 예약 시각이 지나면 공개 레포로 옮겨지는 흐름"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "40",
+      "y": "20",
+      "width": "310",
+      "height": "100",
+      "rx": "10",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "46",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink)"
+     },
+     "text": "Blob"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "76",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "공개 전 메모"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "102",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "검수 중 랩로그"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "124",
+      "x2": "195",
+      "y2": "182",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "187,180 203,180 195,193",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "210",
+      "y": "162",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "예약 시각이 지나면"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "40",
+      "y": "196",
+      "width": "310",
+      "height": "100",
+      "rx": "10",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "224",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink)"
+     },
+     "text": "레포 · 공개"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "254",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "GitHub에서"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "278",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "누구나 열어 볼 수 있음"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 315",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Memos and lab logs sit in Blob and move into the public repo once the scheduled time passes"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "40",
+      "y": "20",
+      "width": "310",
+      "height": "100",
+      "rx": "10",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "46",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink)"
+     },
+     "text": "Blob"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "76",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "unpublished memos"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "102",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "lab logs in review"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "124",
+      "x2": "195",
+      "y2": "182",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "187,180 203,180 195,193",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "210",
+      "y": "162",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "after scheduled time"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "40",
+      "y": "196",
+      "width": "310",
+      "height": "100",
+      "rx": "10",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "224",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink)"
+     },
+     "text": "repo · public"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "254",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "on GitHub,"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "278",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "anyone can open it"
+    }
+   ]
+  }
+ }
+]

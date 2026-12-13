@@ -19,6 +19,7 @@ import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { useLang } from "./lang";
 import { byOrder, useSourceView } from "./source-view";
 import { Arrow } from "./ui";
+import { useOpenParam } from "./share";
 import type { LabResearchCard } from "@/lib/lab-sources";
 
 const PAGE = 20;
@@ -181,6 +182,8 @@ export function LabNotesList({ topic, notes: publicNotes }: { topic: string; not
   const shown = byOrder(filter === "all" ? notes : notes.filter((n) => n.tool === filter), (n) => n.at, order);
   const [limit, setLimit] = useState(PAGE);
   const [open, setOpen] = useState<Note | null>(null);
+  // 메모 공유 주소(app/s/n)로 들어오면 그 메모를 바로 연다 — 값은 메모 id
+  useOpenParam(notes, (n, v) => n.id === v && !n.pending && !n.hidden, setOpen);
   if (shown.length === 0) return null;
   const page = shown.slice(0, limit);
   const groups: { tool: string; items: Note[] }[] = [];

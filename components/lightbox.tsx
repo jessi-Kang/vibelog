@@ -5,7 +5,7 @@
  * 모바일: 진짜 풀스크린. 컨트롤(닫기·한/영)은 오버레이로 떠 있다가 몇 초 뒤
  * 자동으로 사라지고, 화면을 탭하면 다시 나타난다 — 쇼츠 플랫폼과 같은 문법.
  * (상단 바로 분리하는 안은 풀스크린 몰입을 깨서 반려)
- * 닫기: ✕ 버튼 · ESC · 스크림 클릭. 열려 있는 동안 페이지 스크롤 잠금.
+ * 닫기: 닫기 버튼 · ESC · 스크림 클릭. 열려 있는 동안 페이지 스크롤 잠금.
  * 여러 장(slides)이면 좌우 화살표·키보드 ←→·옆으로 밀기(손가락을 따라 끌린다)로 넘기고 몇 번째 장인지 띄운다 —
  * 인스타 여러 장 게시물을 열었는데 첫 장만 보이고 나머지를 볼 길이 없었다 (12/12).
  */
@@ -17,6 +17,7 @@ import type { PostMark } from "@/lib/post-video";
 import type { ItemKind } from "@/lib/item-id";
 import { VisibilityToggle } from "./visibility-toggle";
 import { useLiveHidden } from "./live-hidden";
+import { ShareButton } from "./share";
 
 /** 관리자가 팝업 안에서 숨기고 보이게 할 것 — hidden은 미리 만든 페이지·관리자 자료가 아는 상태.
  * 방금 숨긴 것(바로 반영 목록)은 팝업이 더해 본다. 방문자에게는 버튼이 그려지지 않는다 */
@@ -47,7 +48,11 @@ export type LightboxMedia = (
       lang?: "ko" | "en";
       label: string;
     }
-) & { visibility?: LightboxVisibility };
+) & {
+  visibility?: LightboxVisibility;
+  /** 공유 주소(이 사이트 경로) — 있으면 닫기 옆에 공유 버튼. 숨긴 것이면 그리지 않는다 (components/share.tsx) */
+  share?: string;
+};
 
 const UI_HIDE_MS = 2600;
 
@@ -64,6 +69,7 @@ export function MediaLightbox({
   const site = useLang(); // aria 라벨용 — 재생 언어와는 별개
   const live = useLiveHidden();
   const vis = media.visibility;
+  const hiddenNow = Boolean(vis && (vis.hidden || live[vis.kind].has(vis.id)));
   const [lang, setLang] = useState<"ko" | "en">(
     media.kind === "video" ? (media.lang ?? "ko") : "ko",
   );
@@ -202,21 +208,26 @@ export function MediaLightbox({
           ))}
         </div>
       )}
-      {vis && (
-        // 관리자에게만 — 닫기 버튼 왼쪽 (방문자에게는 VisibilityToggle이 아무것도 그리지 않는다)
-        <div onClick={(e) => e.stopPropagation()} className={`absolute right-[3.75rem] top-[max(1rem,env(safe-area-inset-top))] z-10 md:right-[6rem] md:top-8 ${overlayCls}`}>
-          <VisibilityToggle kind={vis.kind} id={vis.id} hidden={vis.hidden || live[vis.kind].has(vis.id)} size="lg" />
-        </div>
-      )}
-      <button
-        type="button"
-        aria-label={site.lang === "en" ? "Close" : "닫기"}
-        onClick={onClose}
-        // 노치 폰 풀스크린에서 상태바 밑에 깔리지 않게 safe-area만큼 내린다
-        className={`absolute right-4 top-[max(1rem,env(safe-area-inset-top))] z-10 grid h-9 w-9 cursor-pointer place-items-center rounded-md border border-line bg-panel/95 font-mono text-sm font-bold text-ink-soft transition-colors duration-150 hover:bg-panel2 md:right-8 md:top-8 md:h-13 md:w-13 md:rounded-lg md:text-lg ${overlayCls}`}
+      {/* 오른쪽 위 줄 — 공유·숨김(관리자에게만)·닫기. 한 줄에 세워 방문자에게 숨김 자리가 비어 보이지 않게 한다 */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className={`absolute right-4 top-[max(1rem,env(safe-area-inset-top))] z-10 flex items-start gap-2 md:right-8 md:top-8 md:gap-3 ${overlayCls}`}
       >
-        ✕
-      </button>
+        {media.share && !hiddenNow && <ShareButton path={media.share} size="lg" />}
+        {vis && <VisibilityToggle kind={vis.kind} id={vis.id} hidden={hiddenNow} size="lg" />}
+        <button
+          type="button"
+          aria-label={site.lang === "en" ? "Close" : "닫기"}
+          onClick={onClose}
+          // 노치 폰 풀스크린에서 상태바 밑에 깔리지 않게 safe-area만큼 내린다
+          className="grid h-9 w-9 cursor-pointer place-items-center rounded-md border border-line bg-panel/95 text-ink-soft transition-colors duration-150 hover:bg-panel2 md:h-13 md:w-13 md:rounded-lg"
+        >
+          <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M18 6l-12 12" />
+            <path d="M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
       {media.kind === "video" ? (
         <video
           key={videoSrc}
