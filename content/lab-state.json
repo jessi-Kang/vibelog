@@ -1,15 +1,20 @@
 {
   "ai-tools": {
     "lastAt": "2026-12-12T14:56:04Z",
-    "lastDate": "2026-12-12",
+    "lastDate": "2026-12-14",
+    "daySince": "2026-12-12T14:56:04Z",
     "held": [
+      "2026-12-12-projects-image-marks",
+      "2026-12-12-projects-context",
+      "n-20261214-0605-3b2aab"
+    ],
+    "heldSince": [
       "2026-12-12-projects-image-marks",
       "2026-12-12-projects-other-project",
       "2026-12-12-projects-debug-access",
       "2026-12-12-projects-context",
       "2026-12-12-projects-reaction"
     ],
-    "heldSince": [],
-    "lastRun": "2026-12-12T15:06:30.639Z"
+    "lastRun": "2026-12-13T21:45:09.144Z"
   }
 }

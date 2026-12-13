@@ -96,6 +96,11 @@
       "log": "devlog"
     },
     {
+      "text": "npx tsx scripts/run.ts --logs-only",
+      "kind": "cmd",
+      "log": "channel"
+    },
+    {
       "text": "collect  · 채널 1개, 글이 안 된 게시물 2개",
       "textEn": "collect  · 1 channel, 2 posts not yet in a log",
       "log": "channel"
@@ -106,19 +111,24 @@
       "log": "channel"
     },
     {
-      "text": "collect  · 실험실 주제 1개, 글이 안 된 소스 5개",
-      "textEn": "collect  · 1 lab topic, 5 sources not yet in a log",
+      "text": "npx tsx scripts/run.ts --logs-only",
+      "kind": "cmd",
       "log": "lab"
     },
     {
-      "text": "skip     · ai-tools 이어지는 소스가 2개뿐이라 랩로그를 미룹니다",
-      "textEn": "skip     · ai-tools only 2 sources fit one story — lab log postponed",
+      "text": "collect  · 실험실 주제 1개, 글이 안 된 소스 6개",
+      "textEn": "collect  · 1 lab topic, 6 sources not yet in a log",
+      "log": "lab"
+    },
+    {
+      "text": "lab      · ai-tools/2026-12-14 소스 3개로 랩로그 (ko, en) · 24시간 검수 뒤 공개 · 3개는 다음 글로 · 막힌 문장 6개 고침 · 토큰 in 12,485 · out 7,292 · cache 14,072",
+      "textEn": "lab      · ai-tools/2026-12-14 lab log from 3 sources (ko, en) · public after a 24-hour review · 3 held for later · tokens in 12,485 · out 7,292 · cache 14,072",
       "log": "lab"
     }
   ],
   "sections": {
     "devlog": "2026-12-13T19:07:30.207Z",
-    "channel": "2026-12-13T19:07:30.207Z",
-    "lab": "2026-12-13T19:07:30.207Z"
+    "channel": "2026-12-13T21:45:09.946Z",
+    "lab": "2026-12-13T21:45:09.946Z"
   }
 }
