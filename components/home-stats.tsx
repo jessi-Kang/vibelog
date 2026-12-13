@@ -168,6 +168,8 @@ export function HomeStats({
   const uniq = (list: string[]) => [...new Set(list.filter((t) => !Number.isNaN(new Date(t).getTime())).map((t) => new Date(t).toISOString()))];
   const heatPosts = uniq([...posts.map((p) => p.at), ...postTimes]).map((at) => ({ at }));
   const heatNotes = uniq(noteTimes).map((at) => ({ at }));
+  // 글이 나온 시간 — 칸을 흰 계열로 칠한다 (12/14). 관리자 화면은 숨긴 글·검수 중 랩로그도
+  const heatLogs = uniq([...records.published, ...hiddenLogs.flatMap((d) => (d.publishedAt ? [d.publishedAt] : []))]).map((at) => ({ at }));
 
   const facts: [string, number | string, ReactNode][] =
     sources.length === 0
@@ -201,7 +203,7 @@ export function HomeStats({
         </div>
       </div>
       <div className="md:w-[56%] md:flex-none lg:w-[552px]">
-        <CommitHeatmap rows={grid.rows} days={HEATMAP_DAYS} posts={heatPosts} notes={heatNotes} />
+        <CommitHeatmap rows={grid.rows} days={HEATMAP_DAYS} posts={heatPosts} notes={heatNotes} logs={heatLogs} />
       </div>
     </div>
   );

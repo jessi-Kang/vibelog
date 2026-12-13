@@ -112,6 +112,8 @@ export interface DevlogEntry {
   headingsEn?: SectionHeadings;
   /** 실제 삽질이 있는 글인지 — "특별한 삽질은 없었습니다" 류는 false */
   hasFail: boolean;
+  /** 글이 처음 나온 시각(ISO) — 홈 잔디가 그 시간 칸을 흰 계열로 칠한다 (12/14, scripts/published-at.ts). 그 전 글은 없다 */
+  publishedAt?: string;
   summary?: string; // 목록용 — "뭘 했다" 첫 문장
   summaryEn?: string; // 목록용 — EN 본문 "What I did" 첫 문장
   commits?: number; // 원료 커밋 수 (frontmatter)
@@ -684,6 +686,7 @@ export function parseDevlogRaw(raw: string, r: string, f: string, opts: { dir?: 
       // frontmatter failStory). 전에는 삽질 섹션이 있으면 붙였는데, 형식상 늘
       // 채워져 27편 전부에 붙었다. 값이 없는 글은 안 붙인다.
       hasFail: data.failStory === true,
+      ...(typeof data.publishedAt === "string" && !Number.isNaN(new Date(data.publishedAt).getTime()) ? { publishedAt: data.publishedAt } : {}),
       // 요약은 목록·RSS·링크 미리보기 카드에 쓰여 말풍선을 못 띄운다 — 괄호 표기로
       // 글 모델이 따로 쓴 요약(frontmatter summary)이 먼저다 — 제목이 말하지 않은 것을
       // 말하라고 시킨 한 문장이다. 없는 글은 "뭘 했나"에서 제목과 다른 첫 문장을 쓴다
@@ -1074,6 +1077,8 @@ export interface RecordTimes {
   /** 원료 시각(ISO) */
   posts: string[];
   notes: string[];
+  /** 글이 나온 시각(ISO) — 데브로그·채널로그·랩로그 모두. 잔디가 그 칸을 흰 계열로 칠한다 */
+  published: string[];
   /** 새 게시물을 받아 올 공개 채널 */
   channels: string[];
 }
@@ -1093,6 +1098,7 @@ export function getRecordTimes(): RecordTimes {
     labLogs: logs.filter((d) => d.lab).map((d) => d.date),
     posts: getChannelPostTimes().filter(recent),
     notes: notes.filter(recent),
+    published: logs.flatMap((d) => (d.publishedAt && recent(d.publishedAt) ? [d.publishedAt] : [])),
     channels: allChannels()
       .map((c) => c.slug)
       .filter((slug) => channelVisible(slug) && !slug.startsWith("test-")),
