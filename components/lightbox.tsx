@@ -6,8 +6,8 @@
  * 자동으로 사라지고, 화면을 탭하면 다시 나타난다 — 쇼츠 플랫폼과 같은 문법.
  * (상단 바로 분리하는 안은 풀스크린 몰입을 깨서 반려)
  * 닫기: ✕ 버튼 · ESC · 스크림 클릭. 열려 있는 동안 페이지 스크롤 잠금.
- * 여러 장(slides)이면 좌우 화살표·키보드 ←→·옆으로 밀기로 넘기고 몇 번째 장인지 띄운다 — 인스타 여러 장
- * 게시물을 열었는데 첫 장만 보이고 나머지를 볼 길이 없었다 (12/12).
+ * 여러 장(slides)이면 좌우 화살표·키보드 ←→·옆으로 밀기(손가락을 따라 끌린다)로 넘기고 몇 번째 장인지 띄운다 —
+ * 인스타 여러 장 게시물을 열었는데 첫 장만 보이고 나머지를 볼 길이 없었다 (12/12).
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLang } from "./lang";
@@ -87,7 +87,8 @@ export function MediaLightbox({
     },
     [total],
   );
-  const swipeX = useRef<number | null>(null);
+  const drag = useRef<{ x: number; y: number; locked: boolean } | null>(null);
+  const [dragDx, setDragDx] = useState(0);
   // 마우스로 밀어 넘긴 뒤 떨어지는 클릭이 바탕 클릭(닫기)으로 읽히지 않게 한 번 삼킨다
   const swiped = useRef(false);
 
@@ -223,20 +224,44 @@ export function MediaLightbox({
           className="h-full w-full bg-bg-deep object-contain md:aspect-[9/16] md:h-[85dvh] md:w-auto md:rounded-lg md:border md:border-line"
         />
       ) : pages ? (
-        // 여러 장 게시물 — 화면 안에 통째로 맞추고, 옆으로 밀어 넘긴다
+        // 여러 장 게시물 — 장을 가로로 이어 붙인 띠를 손가락을 따라 끌고, 놓으면 가까운 장으로 붙는다.
+        // 끝에 닿으면 덜 끌린다. 영상 장도 같은 띠 위에 있어서 영상 위에서 밀어도 넘어간다 —
+        // 그림 위에서만 받던 때는 영상만 든 게시물(영상 5개)을 폰에서 넘길 수 없었다 (12/13)
         <div
-          className="grid h-full w-full place-items-center bg-bg-deep md:bg-transparent"
+          className="relative h-full w-full touch-pan-y overflow-hidden bg-bg-deep select-none md:bg-transparent"
           onPointerDown={(e) => {
-            swipeX.current = e.clientX;
+            // 마우스로 영상 위를 끌면 재생 막대를 옮기는 것이다 — 데스크톱은 화살표·←→로 넘긴다
+            if (e.pointerType === "mouse" && (e.target as HTMLElement).tagName === "VIDEO") return;
+            drag.current = { x: e.clientX, y: e.clientY, locked: false };
+          }}
+          onPointerMove={(e) => {
+            const d = drag.current;
+            if (!d) return;
+            const dx = e.clientX - d.x;
+            if (!d.locked) {
+              if (Math.abs(e.clientY - d.y) > Math.abs(dx) && Math.abs(e.clientY - d.y) > 8) {
+                drag.current = null;
+                return;
+              }
+              if (Math.abs(dx) < 8) return;
+              d.locked = true;
+            }
+            const edge = (page === 0 && dx > 0) || (page === total - 1 && dx < 0);
+            setDragDx(edge ? dx / 3 : dx);
           }}
           onPointerUp={(e) => {
-            if (swipeX.current == null) return;
-            const dx = e.clientX - swipeX.current;
-            swipeX.current = null;
-            if (Math.abs(dx) > 40) {
-              swiped.current = true;
-              go(dx < 0 ? 1 : -1);
-            }
+            const d = drag.current;
+            drag.current = null;
+            if (!d?.locked) return;
+            const dx = e.clientX - d.x;
+            const w = e.currentTarget.clientWidth || 1;
+            setDragDx(0);
+            swiped.current = true;
+            if (Math.abs(dx) > Math.min(60, w * 0.18)) go(dx < 0 ? 1 : -1);
+          }}
+          onPointerCancel={() => {
+            drag.current = null;
+            setDragDx(0);
           }}
           onClick={(e) => {
             if (swiped.current) {
@@ -245,42 +270,51 @@ export function MediaLightbox({
             }
           }}
         >
-          {pages[page].video ? (
-            <video
-              key={pages[page].video}
-              src={pages[page].video}
-              poster={pages[page].image}
-              controls
-              {...NO_DOWNLOAD}
-              autoPlay
-              playsInline
-              aria-label={total > 1 ? `${media.label} (${page + 1}/${total})` : media.label}
-              onClick={(e) => e.stopPropagation()}
-              className="block h-full w-full bg-bg-deep object-contain md:h-[85dvh] md:w-auto md:max-w-[calc(100vw-14rem)] md:rounded-lg"
-            />
-          ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={pages[page].image}
-              src={pages[page].image}
-              alt={total > 1 ? `${media.label} (${page + 1}/${total})` : media.label}
-              draggable={false}
-              onClick={(e) => e.stopPropagation()}
-              className="block h-full w-full touch-pan-y select-none object-contain md:h-[85dvh] md:w-auto md:max-w-[calc(100vw-14rem)] md:rounded-lg"
-            />
-          )}
-          {/* 다음 장의 그림을 미리 받아 둔다 — 넘길 때 빈 화면이 깜박이지 않게 */}
-          {page + 1 < total && pages[page + 1].image && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={pages[page + 1].image} alt="" aria-hidden="true" className="hidden" />
-          )}
+          <div
+            className={`flex h-full w-full ${dragDx === 0 ? "transition-transform duration-300 ease-out motion-reduce:transition-none" : ""}`}
+            style={{ transform: `translateX(calc(${-page * 100}% + ${dragDx}px))` }}
+          >
+            {pages.map((slide, i) => (
+              <div
+                key={`${i}-${slide.video ?? slide.image}`}
+                aria-hidden={i !== page}
+                className="grid h-full w-full flex-none place-items-center"
+              >
+                {Math.abs(i - page) > 1 ? null : slide.video && i === page ? (
+                  <video
+                    src={slide.video}
+                    poster={slide.image}
+                    controls
+                    {...NO_DOWNLOAD}
+                    autoPlay
+                    playsInline
+                    aria-label={total > 1 ? `${media.label} (${page + 1}/${total})` : media.label}
+                    onClick={(e) => e.stopPropagation()}
+                    className="block h-full w-full touch-pan-y bg-bg-deep object-contain md:h-[85dvh] md:w-auto md:max-w-[calc(100vw-14rem)] md:rounded-lg"
+                  />
+                ) : slide.image ? (
+                  // 옆 장은 그림(영상이면 표지)만 그려 둔다 — 끄는 동안 다음 장이 보이고, 영상은 그 장에 왔을 때 튼다
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={slide.image}
+                    alt={i === page ? (total > 1 ? `${media.label} (${page + 1}/${total})` : media.label) : ""}
+                    draggable={false}
+                    onClick={(e) => e.stopPropagation()}
+                    className="block h-full w-full object-contain md:h-[85dvh] md:w-auto md:max-w-[calc(100vw-14rem)] md:rounded-lg"
+                  />
+                ) : null}
+              </div>
+            ))}
+          </div>
           {total > 1 && (
             <>
               {navBtn(-1)}
               {navBtn(1)}
+              {/* 몇 번째 장인지는 늘 보인다 — 다른 단추처럼 사라지면 여러 장인 줄 모르고 닫았다.
+                  폰에서는 위 가운데(닫기 단추 높이) — 아래에 두면 영상 재생 막대와 겹쳤다 */}
               <div
                 aria-live="polite"
-                className={`absolute bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-10 -translate-x-1/2 rounded-full border border-line bg-panel/95 px-3 py-1 font-mono text-sm tabular-nums text-ink-soft md:bottom-8 ${overlayCls}`}
+                className="absolute left-1/2 top-[max(1rem,env(safe-area-inset-top))] z-10 flex h-9 -translate-x-1/2 items-center rounded-full border border-line bg-panel/95 px-3 font-mono text-sm tabular-nums text-ink-soft md:top-auto md:bottom-3 md:h-auto md:py-1"
               >
                 {page + 1} / {total}
               </div>

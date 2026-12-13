@@ -34,6 +34,10 @@ export function postMediaLabel(p: Pick<ChannelPostRef, "video" | "image" | "imag
   return p.video ? (en ? `Play reel: ${label}` : `릴스 재생: ${label}`) : n > 1 ? (en ? `View ${n} slides: ${label}` : `${n}장 넘겨 보기: ${label}`) : en ? `View photo: ${label}` : `사진 크게 보기: ${label}`;
 }
 
+/** 게시물 표지 비율 — 게시물 탭·글의 원료 칸·성과 카드가 같이 쓴다. 릴스(9:16)와 여러 장(1:1·4:5)을 각자
+ * 비율로 세우던 때는 글 옆 원료 칸의 카드 높이가 게시물마다 달랐다 (12/13). 인스타 프로필 격자와 같은 3:4 */
+export const POST_COVER = "aspect-[3/4]";
+
 export function PlayMark() {
   return (
     <svg width={12} height={12} viewBox="0 0 24 24" aria-hidden="true" className="block">
@@ -93,7 +97,7 @@ export function ChannelPostsGrid({ channel, posts: all }: { channel: string; pos
   const [media, setMedia] = useState<LightboxMedia | null>(null);
   const posts = useShownPosts(channel, all);
   const captionOf = (p: GridPost) => (en ? (p.captionEn ?? p.caption) : p.caption);
-  const cls = "group relative block aspect-[3/4] w-full cursor-pointer overflow-hidden rounded-sm border-0 bg-panel2 p-0";
+  const cls = `group relative block ${POST_COVER} w-full cursor-pointer overflow-hidden rounded-sm border-0 bg-panel2 p-0`;
 
   const inner = (p: GridPost) => (
     <>
