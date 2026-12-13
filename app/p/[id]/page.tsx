@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PageContainer } from "@/components/page-container";
 import { PostView } from "@/components/post-view";
 import { getDevlogs } from "@/lib/content";
+import { publishedTime } from "@/lib/structured-data";
 import { findByPostId, postId, postPath } from "@/lib/post-id";
 
 interface Props {
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: path,
       title: d.title,
       description,
-      publishedTime: d.publishedAt ?? `${d.date}T19:00:00Z`, // 처음 발행 시각, 없으면 새벽 4시 KST 실행 근사
+      publishedTime: publishedTime(d), // 처음 발행 시각, 없으면 새벽 4시 KST 실행 근사
     },
     // twitter는 부모(layout)에서 안 물려받는다 — 안 적으면 글 제목 대신
     // 사이트 이름이 미리보기에 뜬다. 이미지는 opengraph-image.tsx가 채운다.

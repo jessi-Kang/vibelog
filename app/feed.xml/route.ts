@@ -2,6 +2,7 @@ import { projectName } from "@/lib/project-name";
 import { getDevlogs } from "@/lib/content";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { postPath } from "@/lib/post-id";
+import { publishedTime } from "@/lib/structured-data";
 
 // 빌드 시점에 정적 생성 — 글은 파이프라인 커밋 → 재배포로만 늘어난다
 export const dynamic = "force-static";
@@ -23,8 +24,8 @@ export function GET() {
     .slice(0, 30)
     .map((d) => {
       const url = `${SITE_URL}${postPath(d)}`;
-      // 밤 실행이 23:00 KST(14:00 UTC)에 커밋한다 — 발행 시각 근사
-      const pubDate = new Date(`${d.date}T14:00:00Z`).toUTCString();
+      // 처음 발행 시각 — 없으면 새벽 4시 KST 실행 근사 (lib/structured-data.ts)
+      const pubDate = new Date(publishedTime(d)).toUTCString();
       const desc = d.summary ?? d.title;
       return `    <item>
       <title>${esc(`${projectName(d.repo)} — ${d.title}`)}</title>
