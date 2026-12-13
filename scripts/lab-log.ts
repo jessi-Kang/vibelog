@@ -17,6 +17,7 @@
  * 12/13부터 공개 전 메모·리서치는 Blob에 있고(lib/lab-blob.ts), 쓴 글도 레포가 아니라 Blob에 24시간 둔다(검수).
  * 공개는 scripts/lab-release.ts가 한다 — 글과 글이 쓴 소스를 그때 레포로 옮긴다.
  */
+import { publishedAt } from "./published-at";
 import fs from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
@@ -467,6 +468,7 @@ export function labPostText(slug: string, date: string, d: GeneratedLab, notes: 
     ...(d.summary ? [`summary: ${JSON.stringify(d.summary)}`] : []),
     ...(d.summaryEn ? [`summaryEn: ${JSON.stringify(d.summaryEn)}`] : []),
     `date: "${date}"`,
+    `publishedAt: "${publishedAt(path.join(LAB_DIR, slug, `${date}.md`))}"`,
     `lab: ${JSON.stringify(slug)}`,
     `notes: ${JSON.stringify(noteRefs)}`,
     ...(researchRefs.length ? [`research: ${JSON.stringify(researchRefs)}`] : []),

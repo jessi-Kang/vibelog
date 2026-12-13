@@ -16,6 +16,8 @@ export interface PrivateDevlog {
   repo: string;
   date: string;
   dateShort: string;
+  /** 글이 처음 나온 시각 — 홈 잔디 (12/14) */
+  publishedAt?: string;
   title: string;
   titleEn?: string;
   summary?: string;

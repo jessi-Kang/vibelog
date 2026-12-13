@@ -8,6 +8,7 @@
  *                                          # 바뀌었을 때만 projects.json을 다시 쓴다.
  *                                          # 글·쇼츠·state는 건드리지 않는다 (짧은 주기 배치용)
  */
+import { publishedAt } from "./published-at";
 import { checkDevlogs } from "./check-markdown";
 import fs from "node:fs";
 import path from "node:path";
@@ -553,6 +554,7 @@ async function writeDevlog(
     ...(d.summary ? [`summary: ${JSON.stringify(d.summary)}`] : []),
     ...(d.summaryEn ? [`summaryEn: ${JSON.stringify(d.summaryEn)}`] : []),
     `date: "${date}"`,
+    `publishedAt: "${publishedAt(file)}"`,
     `repo: ${JSON.stringify(repo)}`,
     `commits: ${a.commits.length}`,
     `failStory: ${d.failStory === true}`,

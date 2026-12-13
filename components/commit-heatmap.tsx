@@ -37,18 +37,31 @@ const FILL = [
   "var(--color-accent)",
 ] as const;
 
+// 글이 나온 칸 — 같은 4단계를 흰 계열로 (12/14 시안 B). 진하기는 그 시간 기록의 합 그대로다.
+// 게시물 밑줄·테두리를 따로 얹던 안은 칸 하나에 표시가 둘이 되어 뺐다
+const LOG_FILL = [
+  "color-mix(in srgb, var(--color-ink) 30%, var(--color-panel2))",
+  "color-mix(in srgb, var(--color-ink) 30%, var(--color-panel2))",
+  "color-mix(in srgb, var(--color-ink) 52%, var(--color-panel2))",
+  "color-mix(in srgb, var(--color-ink) 76%, var(--color-panel2))",
+  "var(--color-ink)",
+] as const;
+
 export function CommitHeatmap({
   rows,
   days,
   posts = [],
   notes = [],
+  logs = [],
 }: {
   rows: HourCell[][];
   days: number;
-  /** 채널 게시물 — 칸 색에 더하고 그 칸 아래에 밑줄을 긋는다 (12/12) */
+  /** 채널 게시물 — 칸 색에 더한다 */
   posts?: PostMark[];
   /** 실험실 메모·리서치 — 칸 색에만 더한다 (12/13) */
   notes?: PostMark[];
+  /** 글(데브로그·채널로그·랩로그)이 나온 시각 — 그 칸을 흰 계열로 칠한다. 글은 합에 더하지 않는다 */
+  logs?: PostMark[];
 }) {
   const { lang } = useLang();
   const [picked, setPicked] = useState<HourCell | null>(null);
@@ -56,6 +69,8 @@ export function CommitHeatmap({
   const marksOf = (c: HourCell) => marks.get(`${c.date}|${c.hour}`) ?? [];
   const noteCells = useMemo(() => postCells(notes), [notes]);
   const notesOf = (c: HourCell) => (noteCells.get(`${c.date}|${c.hour}`) ?? []).length;
+  const logCells = useMemo(() => postCells(logs), [logs]);
+  const logsOf = (c: HourCell) => (logCells.get(`${c.date}|${c.hour}`) ?? []).length;
   // 칸 색은 그 시간에 남긴 기록의 합 — 커밋·게시물·메모 (12/13). 옆 통계 윗줄 세 칸이 같은 원료다
   const total = (c: HourCell) => c.count + marksOf(c).length + notesOf(c);
 
@@ -63,9 +78,10 @@ export function CommitHeatmap({
     const [, m, d] = c.date.split("-");
     const n = marksOf(c).length;
     const k = notesOf(c);
+    const g = logsOf(c);
     return lang === "ko"
-      ? `${Number(m)}월 ${Number(d)}일 ${c.hour}시 · 커밋 ${fmtNum(c.count)}개${n ? ` · 게시물 ${n}개` : ""}${k ? ` · 메모 ${k}개` : ""}`
-      : `${m}/${d} ${c.hour}:00 · ${fmtNum(c.count)} commits${n ? ` · ${n} post${n === 1 ? "" : "s"}` : ""}${k ? ` · ${k} note${k === 1 ? "" : "s"}` : ""}`;
+      ? `${Number(m)}월 ${Number(d)}일 ${c.hour}시 · 커밋 ${fmtNum(c.count)}개${n ? ` · 게시물 ${n}개` : ""}${k ? ` · 메모 ${k}개` : ""}${g ? ` · 글 ${g}편` : ""}`
+      : `${m}/${d} ${c.hour}:00 · ${fmtNum(c.count)} commits${n ? ` · ${n} post${n === 1 ? "" : "s"}` : ""}${k ? ` · ${k} note${k === 1 ? "" : "s"}` : ""}${g ? ` · ${g} log${g === 1 ? "" : "s"}` : ""}`;
   };
 
   return (
@@ -74,8 +90,8 @@ export function CommitHeatmap({
       // 합계는 안 읽는다 — 바로 옆 통계 줄이 같은 숫자를 이미 말한다
       aria-label={
         lang === "ko"
-          ? `최근 ${days}일 기록 격자 — 커밋·게시물·메모, 가로 24시간, 세로 하루`
-          : `activity grid, last ${days} days — commits, posts and notes, 24 hours across, one day per row`
+          ? `최근 ${days}일 기록 격자 — 커밋·게시물·메모, 글이 나온 칸은 흰색, 가로 24시간, 세로 하루`
+          : `activity grid, last ${days} days — commits, posts and notes, white where a log went up, 24 hours across, one day per row`
       }
     >
       <div aria-hidden className="flex flex-col gap-[3px]">
@@ -92,15 +108,9 @@ export function CommitHeatmap({
                 onMouseLeave={() => setPicked(null)}
                 // 칸은 늘 정사각 — 가로로 늘이면 잔디가 아니라 막대가 된다.
                 // 폭은 컨테이너가 준 만큼 쓴다 (md부터는 통계 줄 옆자리다).
-                className="relative aspect-square flex-1 cursor-pointer rounded-[2px] transition-opacity duration-150 hover:opacity-75"
-                style={{ background: FILL[level(total(c))] }}
-              >
-                {/* 게시물 표시 — 칸 아래 짧은 흰 밑줄 (12/12 시안 A). 채널 색 점을 칸 가운데에 찍던 첫 시안은
-                    너무 튀었다. 흰색은 민트 칸·빈 칸 어디서나 보이고, 사이트에 없던 색을 더하지 않는다 */}
-                {marksOf(c).length > 0 && (
-                  <span className="absolute bottom-[12%] left-[18%] right-[18%] h-[2px] rounded-full bg-ink" />
-                )}
-              </button>
+                className="aspect-square flex-1 cursor-pointer rounded-[2px] transition-opacity duration-150 hover:opacity-75"
+                style={{ background: (logsOf(c) > 0 ? LOG_FILL : FILL)[level(total(c))] }}
+              />
             ))}
           </div>
         ))}

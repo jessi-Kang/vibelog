@@ -59,6 +59,7 @@ export async function GET() {
       ...(d.commits != null ? { commits: d.commits } : {}),
       ...(d.intro ? { intro: true } : {}),
       ...(d.hasFail ? { hasFail: true } : {}),
+      ...(d.publishedAt ? { publishedAt: d.publishedAt } : {}),
       ...(d.short ? { short: true } : {}),
       href: `/private${postPath(d)}`,
       hiddenBy: hiddenBy(d) ?? ("post" as const),
