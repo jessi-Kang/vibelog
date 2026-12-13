@@ -349,6 +349,13 @@ export function PostClient({
           ...(post.commits != null ? [en ? `${post.commits} commit${post.commits === 1 ? "" : "s"}` : `커밋 ${post.commits}`] : []),
           `DAY ${String(post.day).padStart(2, "0")}`,
         ];
+  // 프로젝트 설명 상자가 가는 곳 — 프로젝트는 소개 글, 채널·실험실 주제는 소개 글이 없어 그 페이지
+  const aboutHref = post.project.introHref ?? (post.channel || post.lab ? projectHref : undefined);
+  const aboutLabel = post.channel
+    ? (en ? "About this channel" : "채널 소개")
+    : post.lab
+      ? (en ? "About this topic" : "주제 소개")
+      : (en ? "About this project" : "프로젝트 소개");
   const head = (
     <section className="flex flex-col gap-3">
       {post.intro && (
@@ -402,10 +409,11 @@ export function PostClient({
       {/* 프로젝트 설명 — 글 주소로 바로 들어온 사람이 무슨 프로젝트의 글인지 알고 읽게. 소개 글이
           쓴 한두 문장이고, 상자 전체가 소개 글로 가는 링크다. 설명만 두던 때는 어느 프로젝트
           얘기인지 상자 안에서 알 수 없어 이름을 머리에 둔다 (12/14 시안 B안). 넓은 화면은 색 바탕
-          아이콘 칸 + 이름·설명 + 오른쪽 꺾쇠, 폰은 아이콘 칸을 빼고 이름 줄 하나 + 설명으로 줄인다 */}
-      {about && post.project.introHref && (
+          아이콘 칸 + 이름·설명 + 오른쪽 꺾쇠, 폰은 아이콘 칸을 빼고 이름 줄 하나 + 설명으로 줄인다.
+          채널로그·랩로그는 소개 글이 없어 채널·주제 페이지로 간다 */}
+      {about && aboutHref && (
         <Link
-          href={post.project.introHref}
+          href={aboutHref}
           className="group mt-1 flex flex-col gap-1 rounded-md bg-panel px-3.5 py-3 transition-colors duration-150 hover:bg-panel2 md:grid md:grid-cols-[40px_minmax(0,1fr)_20px] md:items-center md:gap-3.5 md:px-4 md:py-3.5"
           style={{ ["--pc" as string]: color }}
         >
@@ -419,7 +427,7 @@ export function PostClient({
             <span className="flex items-center gap-2">
               <ProjectIcon icon={post.project.icon} size={16} className="md:hidden" style={{ color }} />
               <span className="min-w-0 text-sm font-bold text-ink">{projectName}</span>
-              <span className="sr-only">{en ? "About this project" : "프로젝트 소개"}</span>
+              <span className="sr-only">{aboutLabel}</span>
               <ChevronRight size={16} className="ml-auto text-muted transition-colors duration-150 group-hover:text-[var(--pc)] md:hidden" />
             </span>
             <span className="text-sm leading-relaxed text-ink-soft">{about}</span>
