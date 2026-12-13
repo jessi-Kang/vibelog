@@ -14,6 +14,10 @@
  *     랩로그는 메모를 받은 세션이 직접 쓴다 (12/14 — API로 쓰면 멤버십과 따로 비용이 든다). 메모를 올린 뒤 pending을 읽고,
  *     이번 메모와 앞 메모가 한 글로 묶일 맥락이 맞으면(같은 도구·같은 일을 두고 겪은 것이 이어지거나, 하나의 발견·아쉬움을
  *     여러 메모가 함께 말할 때) 그 자리에서 글을 써 올린다. 맞지 않으면 쓰지 않고 다음 메모를 기다린다. 개수는 따지지 않는다(2개 이상).
+ *     메모를 올릴 때 리서치할 것이 있는지도 본다 (12/14) — 메모가 말한 도구·기능을 메모만으로는 설명할 수 없거나 앞 메모와
+ *     이어지지 않으면, 세션이 웹에서 그 메모와 관련된 사실(공식 문서·발표·보도)을 찾아 research로 올린다. 리서치도 소스 하나로
+ *     세므로 메모 하나와 그 리서치로 글이 묶일 수 있다. 리서치는 사실 확인만 하고, 겪은 일은 메모에 있는 만큼만 쓴다.
+ *     랩로그는 주제마다 하루 한 편이라(주소가 주제/날짜) 같은 날 글이 이미 있으면 post가 거절한다 — 글.json을 두고 다음 날 올린다.
  *     글.json: {notes: [메모 id…], title, titleEn, summary, summaryEn, ko, en, images?: [{note, pic?, section, after, caption, captionEn}]}
  *       ko·en은 content/lab/<주제>/*.md 본문과 같은 꼴(`## 뭘 했나 | 소제목`·`## 왜 | …`, 메모에 계획이 있을 때만 `## 다음 할 것`,
  *       영어는 `## What I did | …`). 존댓말, 말하는 사람은 "저". 메모에 없는 것은 쓰지 않는다. images.note는 notes 순번(1부터),
@@ -32,7 +36,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import matter from "gray-matter";
-import { deleteLab, listLab, LAB_PENDING, putPendingMedia, putPendingNote, putPendingResearch, putReviewLog } from "../lib/lab-blob";
+import { deleteLab, listLab, LAB_PENDING, LAB_REVIEW, putPendingMedia, putPendingNote, putPendingResearch, putReviewLog } from "../lib/lab-blob";
 import { labPostText, LAB_STATE_FILE, loadSources, MIN_LAB_NOTES, pickLabWindow, type GeneratedLab, type LabState } from "./lab-log";
 import { checkSafety } from "./safety";
 import { writeRunSection } from "./run-log";
@@ -112,6 +116,9 @@ async function post(topic: string, file: string) {
     if (typeof draft[k] !== "string" || !String(draft[k]).trim()) throw new Error(`${k}가 비었습니다`);
   if (ids.length < MIN_LAB_NOTES) throw new Error(`한 글로 묶을 메모를 ${MIN_LAB_NOTES}개 이상 적는다`);
   const date = todayKST();
+  // 랩로그는 주제마다 하루 한 편이다(주소가 주제/날짜) — 같은 날 두 번째 글은 앞 글을 덮으므로 다음 날 올린다
+  const taken = fs.existsSync(path.join("content", "lab", topic, `${date}.md`)) || (await listLab(`${LAB_REVIEW}${topic}/${date}`)).length > 0;
+  if (taken) throw new Error(`${topic}/${date} 랩로그가 이미 있습니다 — 덮어쓰지 않는다. 글.json을 두고 다음 날 올린다`);
   const { since, heldBefore, picked: win } = await windowOf(topic, date);
   const byId = new Map(win.map((n) => [n.id, n] as const));
   const bad = ids.filter((i) => !byId.has(i));
