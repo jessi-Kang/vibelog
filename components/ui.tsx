@@ -371,14 +371,23 @@ export function CheckMark({ size = 16, className = "" }: { size?: number; classN
  * 링크 화살표 (Tabler arrow-right·arrow-left·arrow-up-right) — 사이트에는 글자 화살표(→ ← ↗)를 쓰지 않는다.
  * 글자 화살표는 글꼴마다 굵기·높이가 달라 옆 글자와 어긋나 보였다 (12/13). 크기는 옆 글자에 맞춰 1em,
  * 세로는 글자 가운데에 맞춘다. 색은 부모 글자색을 따른다.
- * 글자와의 간격은 아이콘이 직접 띄운다(0.35em) — 쓰는 곳에서 띄어쓰기로 띄우던 때는 부모가 flex면
+ * 글자와의 간격은 아이콘이 직접 띄운다(0.4em) — 쓰는 곳에서 띄어쓰기로 띄우던 때는 부모가 flex면
  * 띄어쓰기가 지워져 화살표가 글자에 붙었고, flex가 아닌 곳은 띄어쓰기 한 칸이 화살표 안 여백과 겹쳐 좁았다 (12/13).
  * 그래서 쓰는 곳은 띄어쓰기 없이 글자 바로 뒤(왼쪽 화살표는 바로 앞)에 둔다. 혼자 서거나 부모 gap이 띄우는 자리는 `bare`
+ * 그림 칸은 선이 그려진 폭만큼만 잡는다(VIEW). 24칸 그대로 두던 때는 화살표 양옆에 0.2em씩 빈 칸이 붙어,
+ * 테두리 버튼 끝에 놓이면 오른쪽 여백이 왼쪽보다 넓어 보였다 (12/13 "전체 로그" 버튼).
  */
 const ARROW_PATHS = {
   right: "M5 12h14m-6 6l6-6m-6-6l6 6",
   left: "M5 12h14M5 12l6 6m-6-6l6-6",
   out: "M17 7L7 17M8 7h9v9",
+} as const;
+
+/** 선 굵기 2의 반(1)까지 넣은 가로 범위 — 세로는 24칸 그대로 두어 글자 가운데 맞춤을 바꾸지 않는다 */
+const ARROW_VIEW = {
+  right: { x: 4, w: 16 },
+  left: { x: 4, w: 16 },
+  out: { x: 6, w: 12 },
 } as const;
 
 export function Arrow({
@@ -390,11 +399,12 @@ export function Arrow({
   bare?: boolean;
   className?: string;
 }) {
-  const gap = bare ? "" : dir === "left" ? "mr-[0.35em]" : "ml-[0.35em]";
+  const gap = bare ? "" : dir === "left" ? "mr-[0.4em]" : "ml-[0.4em]";
+  const v = ARROW_VIEW[dir];
   return (
     <svg
-      viewBox="0 0 24 24"
-      width="1em"
+      viewBox={`${v.x} 0 ${v.w} 24`}
+      width={`${v.w / 24}em`}
       height="1em"
       aria-hidden
       className={`inline-block flex-none align-[-0.125em] ${gap} ${className}`}

@@ -58,7 +58,7 @@ function Icon({ name, className = "" }: { name: keyof typeof ICONS; className?: 
 /** 가로 화살표 — 데스크톱에서 칸 사이 */
 function ArrowH({ dashed }: { dashed?: boolean }) {
   return (
-    <div aria-hidden className="flex w-full items-center self-center px-1">
+    <div aria-hidden className="flex w-full items-center self-center px-2">
       <div className={`h-0 flex-1 border-t-2 ${dashed ? "border-dashed border-line-strong" : "border-line-strong"}`} />
       <svg viewBox="0 0 8 10" width={8} height={10} className="text-line-strong">
         <path d="M0 0l8 5l-8 5z" fill="currentColor" />
@@ -113,7 +113,7 @@ export function HowDiagram({ flows, lang }: { flows: HowFlow[]; lang: "ko" | "en
       {/* 데스크톱 — 재료 | → | 밤 실행(한 칸, 줄을 가로지름) | → | 글 */}
       <div
         className="hidden gap-y-3 sm:grid"
-        style={{ gridTemplateColumns: "minmax(0,1fr) 36px 128px 36px minmax(0,1fr)" }}
+        style={{ gridTemplateColumns: "minmax(0,1fr) 44px 128px 44px minmax(0,1fr)" }}
       >
         <div
           className="col-start-3 flex flex-col items-center justify-center gap-2 rounded-md bg-accent-soft p-3 text-center"
