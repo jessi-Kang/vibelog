@@ -6,8 +6,8 @@
  * 자동으로 사라지고, 화면을 탭하면 다시 나타난다 — 쇼츠 플랫폼과 같은 문법.
  * (상단 바로 분리하는 안은 풀스크린 몰입을 깨서 반려)
  * 닫기: ✕ 버튼 · ESC · 스크림 클릭. 열려 있는 동안 페이지 스크롤 잠금.
- * 여러 장(slides)이면 좌우 화살표·키보드 ←→·옆으로 밀기로 넘기고 몇 번째 장인지 띄운다 — 인스타 여러 장
- * 게시물을 열었는데 첫 장만 보이고 나머지를 볼 길이 없었다 (12/12).
+ * 여러 장(slides)이면 좌우 화살표·키보드 ←→·옆으로 밀기(손가락을 따라 끌린다)로 넘기고 몇 번째 장인지 띄운다 —
+ * 인스타 여러 장 게시물을 열었는데 첫 장만 보이고 나머지를 볼 길이 없었다 (12/12).
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLang } from "./lang";
@@ -87,7 +87,13 @@ export function MediaLightbox({
     },
     [total],
   );
-  const swipeX = useRef<number | null>(null);
+  const drag = useRef<{ x: number; y: number; locked: boolean } | null>(null);
+  const [dragDx, setDragDx] = useState(0);
+  // 장 틀의 가로:세로 — 지금 장의 그림·영상이 실제 크기를 알려 주면 맞춘다 (처음엔 인스타 여러 장 기본 4:5)
+  const [ratio, setRatio] = useState(4 / 5);
+  const fitRatio = useCallback((w: number, h: number) => {
+    if (w > 0 && h > 0) setRatio(Math.round((w / h) * 1000) / 1000);
+  }, []);
   // 마우스로 밀어 넘긴 뒤 떨어지는 클릭이 바탕 클릭(닫기)으로 읽히지 않게 한 번 삼킨다
   const swiped = useRef(false);
 
@@ -223,20 +229,44 @@ export function MediaLightbox({
           className="h-full w-full bg-bg-deep object-contain md:aspect-[9/16] md:h-[85dvh] md:w-auto md:rounded-lg md:border md:border-line"
         />
       ) : pages ? (
-        // 여러 장 게시물 — 화면 안에 통째로 맞추고, 옆으로 밀어 넘긴다
+        // 여러 장 게시물 — 장을 가로로 이어 붙인 띠를 손가락을 따라 끌고, 놓으면 가까운 장으로 붙는다.
+        // 끝에 닿으면 덜 끌린다. 영상 장도 같은 띠 위에 있어서 영상 위에서 밀어도 넘어간다 —
+        // 그림 위에서만 받던 때는 영상만 든 게시물(영상 5개)을 폰에서 넘길 수 없었다 (12/13)
         <div
-          className="grid h-full w-full place-items-center bg-bg-deep md:bg-transparent"
+          className="relative flex h-full w-full touch-pan-y select-none flex-col items-center justify-center gap-3 overflow-hidden bg-bg-deep md:bg-transparent"
           onPointerDown={(e) => {
-            swipeX.current = e.clientX;
+            // 마우스로 영상 위를 끌면 재생 막대를 옮기는 것이다 — 데스크톱은 화살표·←→로 넘긴다
+            if (e.pointerType === "mouse" && (e.target as HTMLElement).tagName === "VIDEO") return;
+            drag.current = { x: e.clientX, y: e.clientY, locked: false };
+          }}
+          onPointerMove={(e) => {
+            const d = drag.current;
+            if (!d) return;
+            const dx = e.clientX - d.x;
+            if (!d.locked) {
+              if (Math.abs(e.clientY - d.y) > Math.abs(dx) && Math.abs(e.clientY - d.y) > 8) {
+                drag.current = null;
+                return;
+              }
+              if (Math.abs(dx) < 8) return;
+              d.locked = true;
+            }
+            const edge = (page === 0 && dx > 0) || (page === total - 1 && dx < 0);
+            setDragDx(edge ? dx / 3 : dx);
           }}
           onPointerUp={(e) => {
-            if (swipeX.current == null) return;
-            const dx = e.clientX - swipeX.current;
-            swipeX.current = null;
-            if (Math.abs(dx) > 40) {
-              swiped.current = true;
-              go(dx < 0 ? 1 : -1);
-            }
+            const d = drag.current;
+            drag.current = null;
+            if (!d?.locked) return;
+            const dx = e.clientX - d.x;
+            const w = e.currentTarget.clientWidth || 1;
+            setDragDx(0);
+            swiped.current = true;
+            if (Math.abs(dx) > Math.min(60, w * 0.18)) go(dx < 0 ? 1 : -1);
+          }}
+          onPointerCancel={() => {
+            drag.current = null;
+            setDragDx(0);
           }}
           onClick={(e) => {
             if (swiped.current) {
@@ -245,45 +275,67 @@ export function MediaLightbox({
             }
           }}
         >
-          {pages[page].video ? (
-            <video
-              key={pages[page].video}
-              src={pages[page].video}
-              poster={pages[page].image}
-              controls
-              {...NO_DOWNLOAD}
-              autoPlay
-              playsInline
-              aria-label={total > 1 ? `${media.label} (${page + 1}/${total})` : media.label}
-              onClick={(e) => e.stopPropagation()}
-              className="block h-full w-full bg-bg-deep object-contain md:h-[85dvh] md:w-auto md:max-w-[calc(100vw-14rem)] md:rounded-lg"
-            />
-          ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={pages[page].image}
-              src={pages[page].image}
-              alt={total > 1 ? `${media.label} (${page + 1}/${total})` : media.label}
-              draggable={false}
-              onClick={(e) => e.stopPropagation()}
-              className="block h-full w-full touch-pan-y select-none object-contain md:h-[85dvh] md:w-auto md:max-w-[calc(100vw-14rem)] md:rounded-lg"
-            />
-          )}
-          {/* 다음 장의 그림을 미리 받아 둔다 — 넘길 때 빈 화면이 깜박이지 않게 */}
-          {page + 1 < total && pages[page + 1].image && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={pages[page + 1].image} alt="" aria-hidden="true" className="hidden" />
-          )}
+          {/* 장 틀은 그림 비율대로 잡는다 — 화면 높이를 다 쓰던 때는 영상 재생 막대가 그림에서 멀리 화면 맨 아래에
+              붙었고, 몇 번째 장인지 표시를 둘 자리가 그림 곁에 없었다 */}
+          <div
+            className="relative flex-none overflow-hidden [--fh:calc(100dvh-5rem)] [--fw:100vw] md:rounded-lg md:[--fh:calc(100dvh-8rem)] md:[--fw:calc(100vw-14rem)]"
+            style={{ aspectRatio: String(ratio), width: `min(var(--fw), calc(var(--fh) * ${ratio}))` }}
+          >
+            <div
+              className={`flex h-full w-full ${dragDx === 0 ? "transition-transform duration-300 ease-out motion-reduce:transition-none" : ""}`}
+              style={{ transform: `translateX(calc(${-page * 100}% + ${dragDx}px))` }}
+            >
+              {pages.map((slide, i) => (
+                <div
+                  key={`${i}-${slide.video ?? slide.image}`}
+                  aria-hidden={i !== page}
+                  className="h-full w-full flex-none"
+                >
+                  {Math.abs(i - page) > 1 ? null : slide.video && i === page ? (
+                    <video
+                      src={slide.video}
+                      poster={slide.image}
+                      controls
+                      {...NO_DOWNLOAD}
+                      autoPlay
+                      playsInline
+                      aria-label={total > 1 ? `${media.label} (${page + 1}/${total})` : media.label}
+                      onLoadedMetadata={(e) => fitRatio(e.currentTarget.videoWidth, e.currentTarget.videoHeight)}
+                      onClick={(e) => e.stopPropagation()}
+                      className="block h-full w-full touch-pan-y bg-bg-deep object-contain"
+                    />
+                  ) : slide.image ? (
+                    // 옆 장은 그림(영상이면 표지)만 그려 둔다 — 끄는 동안 다음 장이 보이고, 영상은 그 장에 왔을 때 튼다
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={slide.image}
+                      alt={i === page ? (total > 1 ? `${media.label} (${page + 1}/${total})` : media.label) : ""}
+                      draggable={false}
+                      onLoad={i === page ? (e) => fitRatio(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight) : undefined}
+                      onClick={(e) => e.stopPropagation()}
+                      className="block h-full w-full object-contain"
+                    />
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </div>
           {total > 1 && (
             <>
               {navBtn(-1)}
               {navBtn(1)}
-              <div
-                aria-live="polite"
-                className={`absolute bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-10 -translate-x-1/2 rounded-full border border-line bg-panel/95 px-3 py-1 font-mono text-sm tabular-nums text-ink-soft md:bottom-8 ${overlayCls}`}
-              >
-                {page + 1} / {total}
+              {/* 몇 번째 장인지는 그림 바로 아래 점으로 — 인스타 여러 장과 같은 자리. 숫자는 화면 낭독기에만 읽힌다 */}
+              <div className="flex h-2 items-center gap-1.5" aria-hidden="true">
+                {pages.map((_, i) => (
+                  <span
+                    key={i}
+                    className={`block h-1.5 rounded-full transition-all duration-200 motion-reduce:transition-none ${i === page ? "w-4 bg-ink" : "w-1.5 bg-line-strong"}`}
+                  />
+                ))}
               </div>
+              <span aria-live="polite" className="sr-only">
+                {page + 1} / {total}
+              </span>
             </>
           )}
         </div>

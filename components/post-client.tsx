@@ -28,6 +28,7 @@ import type { PluggableList } from "unified";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { multiKind } from "@/lib/channel-insights";
 import { Thumb } from "./shorts-grid";
+import { POST_COVER, PlayMark, StackMark } from "./channel-posts-grid";
 import { Arrow, Card, EmptyState, SectionHeader, ShortMark } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
 import { LabNoteCard, type LabNote } from "./lab-note-card";
@@ -73,15 +74,6 @@ export interface ChannelPost {
   slides?: { image?: string; video?: string }[];
   caption: string;
   captionEn?: string;
-}
-
-/** 재생 표시 — Tabler player-play (채움) */
-function PlayMark({ size }: { size: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className="block">
-      <path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" fill="currentColor" />
-    </svg>
-  );
 }
 
 export interface PostData {
@@ -583,18 +575,15 @@ export function PostClient({
                       ? `View post ${i + 1} image: ${caption}`
                       : `${i + 1}번 게시물 그림 크게 보기: ${caption}`
                 }
-                className={`group relative block w-[88px] flex-none cursor-pointer overflow-hidden rounded-sm bg-panel2 p-0 disabled:cursor-default ${
-                  p.type === "reel" ? "aspect-[9/16]" : "aspect-square self-start"
-                }`}
+                className={`group relative block w-[88px] flex-none cursor-pointer self-start overflow-hidden rounded-sm bg-panel2 p-0 disabled:cursor-default ${POST_COVER}`}
               >
                 {p.image && (
                   <Image src={p.image} alt="" fill sizes="88px" className="object-cover" />
                 )}
-                {p.video && (
-                  <span className="absolute inset-0 flex items-center justify-center">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/55 pl-0.5 text-white">
-                      <PlayMark size={14} />
-                    </span>
+                {/* 표지 위 표시는 게시물 탭·성과 카드와 같은 오른쪽 위 작은 원 — 가운데 큰 재생 단추가 표지 글자를 가렸다 */}
+                {(p.video || (p.slides?.length ?? p.count ?? 0) > 1) && (
+                  <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/55 text-white">
+                    {p.video ? <PlayMark /> : <StackMark />}
                   </span>
                 )}
               </button>
