@@ -112,6 +112,8 @@ export function CommitHeatmap({
           통계가 칸 덩어리의 가운데에 오게 한다 (home-stats.tsx의 HEAT_CAPTION) */}
       {/* 한글 글꼴로 — 코딩용 글꼴엔 한글이 없어 "시"·"최근 7일"만 기기마다 다른 글꼴로 바뀌었다. 숫자 폭은 tabular-nums로 맞춘다 */}
       <figcaption className="flex h-[9px] items-baseline justify-between gap-3 font-alnum text-[9px] leading-none tabular-nums text-muted">
+        {/* 24시는 오른쪽 끝에 붙인다 (12/14) — 18시 뒤가 비어 하루가 어디서 끝나는지 안 보였다.
+            칸을 고르면 그 자리에 고른 칸 이름이 들어간다 */}
         <span aria-hidden className="flex flex-1">
           {[0, 6, 12, 18].map((h) => (
             <span key={h} className="flex-1">
@@ -120,8 +122,7 @@ export function CommitHeatmap({
           ))}
         </span>
         <span aria-hidden className="flex-none tabular-nums">
-          {/* "최근 7일"은 옆 통계 칸 머리에 한 번만 적는다 (12/13) — 여기는 고른 칸만 */}
-          {picked ? label(picked) : null}
+          {picked ? label(picked) : lang === "ko" ? "24시" : "24:00"}
         </span>
       </figcaption>
     </figure>
