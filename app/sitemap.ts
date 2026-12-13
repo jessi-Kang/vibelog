@@ -1,14 +1,24 @@
 import type { MetadataRoute } from "next";
-import { getChannelCards, getDevlogs, getProjects } from "@/lib/content";
+import { getChannelCards, getDevlogs, getLabCards, getProjects } from "@/lib/content";
+import { allLabTopics } from "@/lib/lab";
+import { loadResearch } from "@/lib/lab-research";
+import { isPublicResearch } from "@/lib/lab-sources";
 import { SITE_URL } from "@/lib/site";
 import { postPath } from "@/lib/post-id";
+import { publishedTime } from "@/lib/structured-data";
+import { isHiddenLabTopic } from "@/lib/visibility";
 
-// 글 발행 시각 근사 — 밤 실행이 23:00 KST(14:00 UTC)에 커밋한다
-const publishedAt = (date: string) => new Date(`${date}T14:00:00Z`);
+// 날짜만 있는 값(채널·실험실 마지막 글)은 새벽 4시 KST 실행 근사
+const atDate = (date: string) => new Date(`${date}T19:00:00Z`);
 
+// 방문자에게 보이는 것만 싣는다 — getProjects·getDevlogs·getChannelCards·getLabCards가 숨긴 것을 뺀다.
+// 익명 카드를 섞는 *List 함수는 쓰지 않는다 (private- 주소가 들어간다)
 export default function sitemap(): MetadataRoute.Sitemap {
   const devlogs = getDevlogs();
-  const latest = devlogs[0] ? publishedAt(devlogs[0].date) : new Date();
+  const latest = devlogs[0] ? new Date(publishedTime(devlogs[0])) : new Date();
+  const research = allLabTopics()
+    .filter((t) => !isHiddenLabTopic(t.slug))
+    .flatMap((t) => loadResearch(t.slug).filter((r) => isPublicResearch(t.slug, r.id)).map((r) => ({ topic: t.slug, r })));
 
   return [
     { url: SITE_URL, lastModified: latest, priority: 1 },
@@ -16,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/shorts`, lastModified: latest, priority: 0.6 },
     { url: `${SITE_URL}/projects`, lastModified: latest, priority: 0.8 },
     { url: `${SITE_URL}/channels`, lastModified: latest, priority: 0.6 },
+    { url: `${SITE_URL}/lab`, lastModified: latest, priority: 0.6 },
     { url: `${SITE_URL}/about`, priority: 0.4 },
     { url: `${SITE_URL}/about/rules`, priority: 0.3 },
     ...getProjects().map((p) => ({
@@ -23,16 +34,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(p.lastActivity),
       priority: 0.8,
     })),
-    // 공개한 채널만 — getChannelCards가 PUBLIC_CHANNELS 밖을 뺀다
     ...getChannelCards().map((c) => ({
       url: `${SITE_URL}/channels/${c.slug}`,
-      ...(c.lastDate ? { lastModified: publishedAt(c.lastDate) } : {}),
+      ...(c.lastDate ? { lastModified: atDate(c.lastDate) } : {}),
+      priority: 0.7,
+    })),
+    ...getLabCards().map((t) => ({
+      url: `${SITE_URL}/lab/${t.slug}`,
+      ...(t.lastDate ? { lastModified: atDate(t.lastDate) } : {}),
       priority: 0.7,
     })),
     ...devlogs.map((d) => ({
       url: `${SITE_URL}${postPath(d)}`,
-      lastModified: publishedAt(d.date),
+      lastModified: new Date(publishedTime(d)),
       priority: 0.7,
+    })),
+    ...research.map(({ topic, r }) => ({
+      url: `${SITE_URL}/lab/${topic}/r/${r.id}`,
+      lastModified: new Date(r.at),
+      priority: 0.6,
     })),
   ];
 }
