@@ -7,7 +7,7 @@ import type { ProjectLatest } from "@/components/vibelog";
 
 export const metadata: Metadata = {
   title: "프로젝트",
-  description: "바이브 코딩으로 만들고 있는 프로젝트 목록 — 프로젝트마다 매일 밤 커밋에서 데브로그와 쇼츠가 만들어집니다.",
+  description: "바이브 코딩으로 만들고 있는 프로젝트 목록 — 프로젝트마다 매일 새벽 커밋에서 데브로그와 쇼츠가 만들어집니다.",
   alternates: { canonical: "/projects" },
 };
 

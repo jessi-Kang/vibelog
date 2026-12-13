@@ -24,6 +24,7 @@ import { generateFigures } from "./figures";
 import { fmtTally, takeUsage } from "./usage";
 import { runChannelLogs } from "./channel-log";
 import { runLabLogs } from "./lab-log";
+import { findReady, markTried, type Ready } from "./logs-ready";
 import { writeRunSections } from "./run-log";
 import { fmtNum } from "../lib/format";
 import { getDevlog, getDevlogs, getProject, parseSections, recentPosts, includeHiddenProjects } from "../lib/content";
@@ -144,7 +145,8 @@ const STATE_FILE = path.join(CONTENT_DIR, "state.json");
 const PROJECTS_FILE = path.join(CONTENT_DIR, "projects.json");
 const HOURS_FILE = path.join(CONTENT_DIR, "commit-hours.json");
 
-/** 화면의 "오늘" — countsDate·오늘 커밋 창. 벽시계 KST 날짜 그대로다 */
+/** 화면의 "오늘" — countsDate·오늘 커밋 창. 벽시계 KST 날짜 그대로다.
+ *  채널로그·랩로그 날짜도 이것이다 — 원료가 모이면 바로 쓰므로 "그 밤"이 아니라 쓴 날짜를 단다 (12/14) */
 function todayKST(): string {
   return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 }
@@ -157,11 +159,12 @@ function todayKST(): string {
  * 날도 있었다. 23:00 회차가 KST 자정을 넘겨 돌면 그날 글이 다음 날짜로
  * 찍힌다 — 2026-09-11 글이 02:52에 발행돼 그날 낮 작업이 통째로 빠진 사고.
  *
- * 6시간을 빼서 "새벽에 돈 회차는 어젯밤 회차"로 친다. 23:00 정시 실행도,
- * 03:00까지 밀린 실행도 같은 날짜 글로 들어간다. 낮에 수동으로 돌리면
- * 그날 날짜 그대로다 (경계는 KST 06:00).
+ * 10시간을 빼서 "새벽에 돈 회차는 어젯밤 회차"로 친다. 12/14부터 하루치 실행은 새벽 4시에 돈다 —
+ * 새벽까지 작업하는 날이 많아 23:00에 돌면 그 뒤 커밋이 다음 날 글로 넘어갔다. 4시 정시 실행도,
+ * 예비 회차가 몇 시간 밀린 실행도 전날 날짜 글로 들어간다. 오전 10시 뒤에 수동으로 돌리면
+ * 그날 날짜 그대로다 (경계는 KST 10:00, 23:00에 돌던 때는 06:00).
  */
-const NIGHT_SHIFT_HOURS = 6;
+const NIGHT_SHIFT_HOURS = 10;
 export function publishDateKST(now = Date.now()): string {
   return new Date(now + (9 - NIGHT_SHIFT_HOURS) * 3600 * 1000)
     .toISOString()
@@ -713,18 +716,34 @@ async function main(): Promise<void> {
   const state = loadState();
   const date = publishDateKST();
 
-  // 랩로그만 — 메모가 모인 날 밤을 기다리지 않고 바로 써 본다 (Run workflow의 `lab` 입력).
-  // 레포 글·쇼츠·채널로그는 건드리지 않고, 실행 기록도 랩로그 갈래만 바꾼다
-  if (process.argv.includes("--lab-only")) {
-    const labLines: RunLine[] = [{ text: "npx tsx scripts/run.ts --lab-only", kind: "cmd" }];
+  // 채널로그·랩로그만 — 게시물·메모가 3개 모이면 하루치 실행을 기다리지 않고 바로 쓴다 (12/14, Run workflow의
+  // `logs` 입력 — 채널 기록을 받는 라우트와 1시간마다 도는 인식 배치의 scripts/logs-ready.ts가 띄운다).
+  // `--lab-only`(`lab` 입력)는 랩로그만. 레포 글·쇼츠는 건드리지 않고, 실행 기록도 그 갈래만 바꾼다
+  if (process.argv.includes("--logs-only") || process.argv.includes("--lab-only")) {
+    const labOnly = process.argv.includes("--lab-only");
+    const cmd = { text: `npx tsx scripts/run.ts ${labOnly ? "--lab-only" : "--logs-only"}`, kind: "cmd" as const };
+    const today = todayKST();
+    // 이번 실행이 본 원료를 적어 둔다 — 글을 미뤄도 같은 원료로 1시간마다 다시 띄우지 않게 (scripts/logs-ready.ts)
+    const ready = await findReady().catch(() => [] as Ready[]);
+    const channelLines: RunLine[] = [cmd];
+    const labLines: RunLine[] = [cmd];
+    if (!labOnly) {
+      try {
+        await runChannelLogs(today, channelLines);
+      } catch (err) {
+        console.error("[channel] 단계 실패:", hideHosts(err));
+        channelLines.push({ text: "channel  · 실패", textEn: "channel  · failed", kind: "fail" });
+      }
+    }
     try {
-      await runLabLogs(date, labLines);
+      await runLabLogs(today, labLines);
     } catch (err) {
       console.error("[lab] 단계 실패:", hideHosts(err));
       labLines.push({ text: "lab      · 실패", textEn: "lab      · failed", kind: "fail" });
     }
-    writeRunSections({ lab: labLines });
-    for (const l of labLines) console.log(l.text);
+    markTried(labOnly ? ready.filter((r) => r.kind === "lab") : ready);
+    writeRunSections(labOnly ? { lab: labLines } : { channel: channelLines, lab: labLines });
+    for (const l of [...channelLines, ...labLines]) console.log(l.text);
     return;
   }
 
@@ -1035,9 +1054,11 @@ async function main(): Promise<void> {
   // 채널로그 — GitHub 없이 운영하는 채널의 기록으로 쓰는 글 (scripts/channel-log.ts).
   // 레포 글과 따로 간다: 실패해도 레포 글·쇼츠를 막지 않는다
   // 줄은 실행 기록의 채널로그 갈래에 따로 모은다 (lib/run-log.ts)
+  // 원료가 모이면 바로 쓰는 실행(--logs-only)이 따로 있어, 여기는 그 실행이 놓친 것을 받는 예비다.
+  // 날짜는 그 실행과 같은 벽시계 날짜 — "그 밤" 날짜를 쓰면 낮에 쓴 글을 같은 날짜로 다시 쓴다
   const channelLines: RunLine[] = [];
   try {
-    await runChannelLogs(date, channelLines);
+    await runChannelLogs(todayKST(), channelLines);
   } catch (err) {
     console.error("[channel] 단계 실패:", hideHosts(err));
     channelLines.push({ text: "channel  · 실패 — 레포 글은 계속", textEn: "channel  · failed — repo posts continue", kind: "fail" });
@@ -1046,7 +1067,7 @@ async function main(): Promise<void> {
   // 랩로그 — 실험실 주제의 메모로 쓰는 글 (scripts/lab-log.ts). 채널로그처럼 따로 가고 실패해도 레포 글을 막지 않는다
   const labLines: RunLine[] = [];
   try {
-    await runLabLogs(date, labLines);
+    await runLabLogs(todayKST(), labLines);
   } catch (err) {
     console.error("[lab] 단계 실패:", hideHosts(err));
     labLines.push({ text: "lab      · 실패 — 레포 글은 계속", textEn: "lab      · failed — repo posts continue", kind: "fail" });

@@ -5,7 +5,7 @@ on:
     # GitHub cron은 제때 안 돈다 — 회차를 통째로 건너뛰거나(9/11 23:00),
     # 3시간 넘게 밀려서 돈다(9/10 예정 14:00 → 실행 17:27). 그래서 회차를
     # 밤새 넉넉히 깔아 두고, 날짜는 실행 시각이 아니라 "그 밤"으로 잡는다
-    # (run.ts publishDateKST — KST 06:00 전 실행은 전날 밤 회차로 친다).
+    # (run.ts publishDateKST — KST 10:00 전 실행은 전날 밤 회차로 친다).
     # 먼저 돈 회차가 발행을 끝내면 뒤 회차는 SCHEDULE_GUARD가 바로 종료해
     # 이중 발행·TTS 중복 비용이 없다.
     #
@@ -14,10 +14,12 @@ on:
     # 그래서 진짜 시계는 Vercel Cron이 쥔다 — vercel.json의 crons가
     # /api/cron/devlog를 부르고, 그 라우트가 여기를 workflow_dispatch로
     # 띄운다 (guard: true). 아래 예약은 그 시계가 죽었을 때의 예비다.
-    - cron: "0 14 * * *" # 23:00 KST — 정시
-    - cron: "45 14 * * *" # 23:45 KST
-    - cron: "0 16 * * *" # 01:00 KST
-    - cron: "0 18 * * *" # 03:00 KST — 마지막 기회 (경계 06:00 KST)
+    # 12/14부터 새벽 4시 — 새벽까지 작업하는 날이 많아 23:00에 돌면 그 뒤 커밋이 다음 날 글로 넘어갔다.
+    # 채널로그·랩로그는 여기서 기다리지 않고 원료가 모이면 바로 쓴다 (아래 logs 입력)
+    - cron: "0 19 * * *" # 04:00 KST — 정시
+    - cron: "30 19 * * *" # 04:30 KST
+    - cron: "0 20 * * *" # 05:00 KST
+    - cron: "0 22 * * *" # 07:00 KST — 마지막 기회 (경계 10:00 KST)
   workflow_dispatch:
     inputs:
       regen:
@@ -58,6 +60,11 @@ on:
         description: "글을 지금 지시문으로 다시 써서 원래 글과 나란히 보기 — 예: vibelog/2026-09-22,apart/2026-09-21. 발행 안 함, 결과는 실행 요약에 (글당 Opus 1–2번)"
         required: false
         default: ""
+      logs:
+        description: "채널로그·랩로그만 지금 쓰기 — 게시물·메모가 3개 이상 모인 채널·주제의 글을 바로 쓴다. 채널 기록을 받는 라우트와 인식 배치(scripts/logs-ready.ts)가 띄운다 (채널·주제마다 Opus 1–2번)"
+        required: false
+        type: boolean
+        default: false
       lab:
         description: "랩로그만 지금 쓰기 — true면 실험실 메모가 3개 이상 모인 주제의 랩로그를 바로 쓴다. 레포 글·쇼츠는 안 건드린다 (주제마다 Opus 1–2번)"
         required: false
@@ -77,7 +84,9 @@ permissions:
 # 쇼츠 파일만 고치고 처리 위치(state.json)는 건드리지 않아, 밤 발행과 같이 돌아도 겹치는 파일은 run.json뿐이다
 # — 그건 아래 커밋 단계에서 밤 발행 쪽을 남긴다
 concurrency:
-  group: ${{ (inputs.regen || inputs.poster || inputs.small) && 'devlog-shorts' || 'devlog' }}
+  # 채널로그·랩로그만 쓰는 실행도 따로 줄을 선다 — 하루치 실행 중에 게시물이 모여 띄운 실행이 뒤이어 뜬 예비 회차에
+  # 밀려 취소되지 않게. 겹치는 파일은 run.json뿐이고 갈래별로 따로 적는다 (scripts/run-log.ts)
+  group: ${{ (inputs.regen || inputs.poster || inputs.small) && 'devlog-shorts' || (inputs.logs || inputs.lab) && 'devlog-logs' || 'devlog' }}
   cancel-in-progress: false
 
 jobs:
@@ -102,7 +111,7 @@ jobs:
 
       # ---- 쇼츠 툴체인 (ELEVENLABS 키가 있을 때만 — 없으면 run.ts가 쇼츠를 건너뜀) ----
       - name: Install shorts toolchain (ffmpeg, CJK fonts, Chromium)
-        if: ${{ env.HAS_ELEVENLABS == 'true' && !inputs.preview && !inputs.script_only && !inputs.lab }}
+        if: ${{ env.HAS_ELEVENLABS == 'true' && !inputs.preview && !inputs.script_only && !inputs.lab && !inputs.logs }}
         run: |
           # 러너에 기본 등록된 크롬·엣지 저장소는 쓰지 않는데, 갱신 경합
           # (Hash Sum mismatch)으로 실행을 두 번 죽였다(run #14·#15 — .list만
@@ -115,7 +124,7 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Install video (Remotion) deps
-        if: ${{ env.HAS_ELEVENLABS == 'true' && !inputs.preview && !inputs.script_only && !inputs.lab }}
+        if: ${{ env.HAS_ELEVENLABS == 'true' && !inputs.preview && !inputs.script_only && !inputs.lab && !inputs.logs }}
         working-directory: video
         run: npm ci
 
@@ -134,6 +143,12 @@ jobs:
                 echo "REGEN_FAILED=$REGEN_FAILED $t" >> "$GITHUB_ENV"
               fi
             done
+          elif [ "$LOGS" = "true" ]; then
+            # 채널로그·랩로그만 — 원료가 3개 모인 채널·주제의 글을 바로 쓴다. 레포 글·쇼츠는 안 건드린다
+            npx tsx scripts/channel-removed.ts || echo "removed 단계 실패 — 건너뜀"
+            npx tsx scripts/channel-media-repair.ts || echo "media-repair 단계 실패 — 건너뜀"
+            npx tsx scripts/run.ts --logs-only
+            npx tsx scripts/channel-carousel.ts || echo "carousel 단계 실패 — 건너뜀"
           elif [ "$LAB" = "true" ]; then
             # 랩로그만 — 실험실 메모로 글을 쓴다 (scripts/lab-log.ts). 레포 글·쇼츠는 안 건드린다
             npx tsx scripts/run.ts --lab-only
@@ -184,6 +199,7 @@ jobs:
           PREVIEW: ${{ inputs.preview }}
           REWRITE: ${{ inputs.rewrite }}
           LAB: ${{ inputs.lab }}
+          LOGS: ${{ inputs.logs }}
           # 예약 회차와, 예약을 대신하는 호출(Vercel Cron → guard: true)에만
           # 켠다 — 이 밤에 이미 발행했으면 조용히 종료해 이중 발행·TTS 중복
           # 비용을 막는다. 손으로 돌리는 Run workflow는 가드 없음.
@@ -229,6 +245,7 @@ jobs:
           INTRO: ${{ inputs.intro }}
           REWRITE: ${{ inputs.rewrite }}
           LAB: ${{ inputs.lab }}
+          LOGS: ${{ inputs.logs }}
         run: |
           git config user.name "vibelog-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -244,6 +261,8 @@ jobs:
           else
             if [ -n "$REWRITE" ]; then
               git commit -m "chore: 지난 글 다시 씀 ($REWRITE)"
+            elif [ "$LOGS" = "true" ]; then
+              git commit -m "chore: 채널로그·랩로그 발행"
             elif [ "$LAB" = "true" ]; then
               git commit -m "chore: 랩로그 발행"
             elif [ -n "$INTRO" ]; then
@@ -260,7 +279,7 @@ jobs:
               # 날짜는 글과 같은 "그 밤" 기준이어야 한다 (run.ts publishDateKST과
               # 같은 식: KST에서 6시간 뺀 날짜). 벽시계로 찍었더니 23:49에 시작한
               # 실행이 자정을 넘겨 커밋해 글은 09-12인데 메시지만 09-13이었다.
-              git commit -m "chore: 데브로그 자동 발행 ($(TZ=Asia/Seoul date -d '-6 hours' +%F))"
+              git commit -m "chore: 데브로그 자동 발행 ($(TZ=Asia/Seoul date -d '-10 hours' +%F))"
             fi
             # 실행 중 브랜치에 새 커밋이 올라왔을 수 있다(세션·연속 실행과의 경합) —
             # 리베이스 후 푸시. -X theirs: 충돌 시 이 실행의 결과가 이긴다.

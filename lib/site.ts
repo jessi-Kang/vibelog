@@ -5,4 +5,4 @@ export const SITE_URL = "https://vibelog.space";
 export const SITE_NAME = "vibelog";
 
 export const SITE_DESCRIPTION =
-  "바이브 코딩으로 만들고 운영하는 것들의 제작기. 매일 밤 그날 남긴 기록으로 글이 자동으로 올라옵니다.";
+  "바이브 코딩으로 만들고 운영하는 것들의 제작기. 남긴 기록이 모이면 글이 자동으로 올라옵니다.";

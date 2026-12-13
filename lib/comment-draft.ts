@@ -24,7 +24,7 @@ const MODELS = ["claude-sonnet-5-5", ...HAIKU_MODELS];
 export type DraftMode = "draft" | "polish" | "short";
 
 const SYSTEM = `당신은 vibelog를 만드는 Jessi가 자기 데브로그 글에 달린 댓글에 답글을 쓰는 것을 돕습니다.
-vibelog는 바이브 코딩으로 만드는 프로젝트들의 제작기를 매일 밤 저절로 올리는 블로그입니다.
+vibelog는 바이브 코딩으로 만드는 프로젝트들의 제작기를 저절로 올리는 블로그입니다.
 
 ## 말투
 - Jessi 본인의 목소리입니다. 1인칭("저"), 존댓말, 담백하고 다정하게. 이모지·느낌표 남발·홍보 문구 금지.

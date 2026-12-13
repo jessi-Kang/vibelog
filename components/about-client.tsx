@@ -30,8 +30,8 @@ interface Ref {
 
 
 const INTRO = {
-  ko: "안녕하세요. 저는 제시, 바이브 코딩을 즐기는 바이브 코더입니다. 여기는 제가 만들고 있는 것들의 기록이죠. 여기 올라오는 글은 [[commit]]을 재료로 [[pipeline]]이 매일 밤 씁니다. 단, 이 소개만은 예외입니다. 부디 같이 즐겨주세요.",
-  en: "Hi, I'm Jessi — a vibe coder who enjoys vibe coding. This is a record of the things I'm building. The posts here are written every night by a [[pipeline]], with my [[commit]] as the material. Only this introduction is the exception. I hope you'll enjoy it with me.",
+  ko: "안녕하세요. 저는 제시, 바이브 코딩을 즐기는 바이브 코더입니다. 여기는 제가 만들고 있는 것들의 기록이죠. 여기 올라오는 글은 [[commit]]을 재료로 [[pipeline]]이 씁니다. 단, 이 소개만은 예외입니다. 부디 같이 즐겨주세요.",
+  en: "Hi, I'm Jessi — a vibe coder who enjoys vibe coding. This is a record of the things I'm building. The posts here are written by a [[pipeline]], with my [[commit]] as the material. Only this introduction is the exception. I hope you'll enjoy it with me.",
 };
 
 /** 기록이 글이 되는 갈래 — 갈래가 늘면 한 줄을 더한다 */
@@ -75,8 +75,8 @@ const SECTIONS: Section[] = [
         en: "When you vibe-code your way through projects, the making of them survives only inside commit logs, scattered. And when I try to write the journal myself, it lasts a day or two before I stop.",
       },
       {
-        ko: "그래서 기록을 아예 AI에게 맡기는 실험을 시작했습니다. 저는 평소처럼 만들기만 하고, 매일 밤 11시에 자동화가 그날의 커밋을 읽어 제작기를 대신 씁니다. 이 사이트가 그 실험의 첫 번째 대상이고, 이 사이트를 만드는 과정 자체가 첫 콘텐츠입니다.",
-        en: "So this is an experiment in handing the journal to AI. I just build as usual; every night at 11, automation reads the day's commits and writes the build log for me. This site is the experiment's first subject — the process of building it is the first content.",
+        ko: "그래서 기록을 아예 AI에게 맡기는 실험을 시작했습니다. 저는 평소처럼 만들기만 하고, 매일 새벽 4시에 자동화가 하루치 커밋을 읽어 제작기를 대신 씁니다. 이 사이트가 그 실험의 첫 번째 대상이고, 이 사이트를 만드는 과정 자체가 첫 콘텐츠입니다.",
+        en: "So this is an experiment in handing the journal to AI. I just build as usual; every day at 4am, automation reads the day's commits and writes the build log for me. This site is the experiment's first subject — the process of building it is the first content.",
       },
     ],
   },
@@ -85,12 +85,12 @@ const SECTIONS: Section[] = [
     title: { ko: "어떻게 돌아가나", en: "How it works" },
     body: [
       {
-        ko: "기록은 세 갈래로 들어옵니다. 코드를 만드는 프로젝트에서는 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약이 들어오고, GitHub 없이 AI와 같이 운영하는 SNS 채널에서는 게시물을 올릴 때마다 캡션과 게시물 형식, 만들 때 하려던 것, 콘텐츠를 만든 AI에게 준 지시문이 들어옵니다. 둘 다 아닌 기록은 실험실에 주제별로 모읍니다. 첫 주제는 AI랑 일하면서, 놀면서 알게 된 것들이고, 작업하던 AI 채팅에 남긴 한 줄 메모와 캡처가 들어옵니다. 매일 밤 11시에 AI가 그날 모인 기록을 읽고 한국어·영어로 [[devlog]]와 [[channellog]], [[lablog]]를 씁니다.",
-        en: "Records come in three ways. Projects that build code send commit messages, changed files, PRs and work-session summaries; social channels I run with AI, without GitHub, send a record with every post: the caption, the format, what I meant to do with it, and the instructions I gave the AI that made it. Records that are neither go to the lab, sorted by topic. The first topic is what I've learned working and playing with AI, and it gets the one-line notes and screenshots I leave in the AI chat I work in. Every night at 11, AI reads what has gathered and writes the [[devlog]], [[channellog]] and [[lablog]] in Korean and English.",
+        ko: "기록은 세 갈래로 들어옵니다. 코드를 만드는 프로젝트에서는 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약이 들어오고, GitHub 없이 AI와 같이 운영하는 SNS 채널에서는 게시물을 올릴 때마다 캡션과 게시물 형식, 만들 때 하려던 것, 콘텐츠를 만든 AI에게 준 지시문이 들어옵니다. 둘 다 아닌 기록은 실험실에 주제별로 모읍니다. 첫 주제는 AI랑 일하면서, 놀면서 알게 된 것들이고, 작업하던 AI 채팅에 남긴 한 줄 메모와 캡처가 들어옵니다. AI가 그 기록을 읽고 한국어·영어로 글을 씁니다. [[devlog]]는 매일 새벽 4시에 하루치 커밋으로, [[channellog]]와 [[lablog]]는 게시물·메모가 3개 모이면 바로 씁니다.",
+        en: "Records come in three ways. Projects that build code send commit messages, changed files, PRs and work-session summaries; social channels I run with AI, without GitHub, send a record with every post: the caption, the format, what I meant to do with it, and the instructions I gave the AI that made it. Records that are neither go to the lab, sorted by topic. The first topic is what I've learned working and playing with AI, and it gets the one-line notes and screenshots I leave in the AI chat I work in. AI reads those records and writes posts in Korean and English: the [[devlog]] every day at 4am from the day's commits, and the [[channellog]] and [[lablog]] as soon as three posts or notes have gathered.",
       },
       {
-        ko: "화면에서 달라진 것이 있는 날에는 데브로그를 [[shorts]]로도 만듭니다. 대본을 뽑고, 제 AI 보이스로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다. 채널로그는 게시물이 3개 모인 밤에 쓰고, 글 옆에 그 글이 다룬 게시물을 올린 순서대로 놓습니다.",
-        en: "On days when something changed on screen, the devlog also becomes a [[shorts]]: a drafted script, narration in my AI voice, and recordings of the actual deployed site. A channel log is written on the night three posts have gathered, with the posts it covers placed beside it in the order they went up.",
+        ko: "화면에서 달라진 것이 있는 날에는 데브로그를 [[shorts]]로도 만듭니다. 대본을 뽑고, 제 AI 보이스로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다. 채널로그는 글 옆에 그 글이 다룬 게시물을 올린 순서대로 놓습니다.",
+        en: "On days when something changed on screen, the devlog also becomes a [[shorts]]: a drafted script, narration in my AI voice, and recordings of the actual deployed site. A channel log places the posts it covers beside it, in the order they went up.",
       },
     ],
     diagram: HOW_FLOWS,
@@ -103,12 +103,12 @@ const SECTIONS: Section[] = [
     ],
     after: [
       {
-        ko: "글과 영상은 밤마다 자동으로 나가고, 품질이 마음에 안 드는 날에만 제가 버튼 하나로 다시 만들게 합니다.",
-        en: "Posts and videos go out on their own every night; only on days when the quality isn't right do I press one button to have them remade.",
+        ko: "글과 영상은 자동으로 나가고, 품질이 마음에 안 드는 날에만 제가 버튼 하나로 다시 만들게 합니다.",
+        en: "Posts and videos go out on their own; only on days when the quality isn't right do I press one button to have them remade.",
       },
       {
-        ko: "새 프로젝트는 [[repo]]에 [[topic]] 하나를 붙이면 등록됩니다. topic을 달면 1시간 안에 카드가 생기고, 이유까지 적은 커밋이 5개 모인 밤부터 데브로그가 쌓입니다.",
-        en: "Registering a new project takes one label: a [[repo]] [[topic]]. Add the topic and a card appears within an hour; the devlog starts piling up on the first night with five commits that explain why.",
+        ko: "새 프로젝트는 [[repo]]에 [[topic]] 하나를 붙이면 등록됩니다. topic을 달면 1시간 안에 카드가 생기고, 이유까지 적은 커밋이 5개 모인 날부터 데브로그가 쌓입니다.",
+        en: "Registering a new project takes one label: a [[repo]] [[topic]]. Add the topic and a card appears within an hour; the devlog starts piling up on the first day with five commits that explain why.",
       },
     ],
   },
@@ -121,8 +121,8 @@ const SECTIONS: Section[] = [
         en: "What comes next is being worked out by trying things. Right now I'm changing what shape the posts and videos take, which days get a short, and which channels to add, and watching how each one goes.",
       },
       {
-        ko: "새 프로젝트를 시작하면 카드가 하나 늘어나고, 새 채널을 열면 채널이 하나 늘어납니다. 그 기록도 같은 방식으로 밤마다 쌓입니다.",
-        en: "When I start a new project, one more card appears; when I open a new channel, one more channel does. Their records pile up the same way, every night.",
+        ko: "새 프로젝트를 시작하면 카드가 하나 늘어나고, 새 채널을 열면 채널이 하나 늘어납니다. 그 기록도 같은 방식으로 쌓입니다.",
+        en: "When I start a new project, one more card appears; when I open a new channel, one more channel does. Their records pile up the same way.",
       },
     ],
   },

@@ -80,8 +80,8 @@ export default function Home() {
           }
           body={
             <T
-              ko="매일 23:00 실행부터 여기에 쌓입니다."
-              en="They gather here from the nightly 23:00 run."
+              ko="다음 자동 실행부터 여기에 쌓입니다."
+              en="They gather here from the next automatic run."
             />
           }
         />
@@ -91,8 +91,8 @@ export default function Home() {
           title={<T ko="아직 실행 기록이 없습니다" en="No run records yet" />}
           body={
             <T
-              ko="매일 23:00에 자동으로 돕니다."
-              en="Runs automatically at 23:00 every night."
+              ko="매일 새벽 4시에 자동으로 돕니다."
+              en="Runs automatically every day at 4am."
             />
           }
         />
@@ -161,8 +161,8 @@ export default function Home() {
           </h1>
           <p className="m-0 text-md leading-relaxed text-muted md:whitespace-nowrap md:text-[16px]">
             <T
-              ko="바이브 코딩으로 만들고 운영하는 것들의 제작기. 매일 밤 그날 남긴 기록으로 글이 자동으로 올라옵니다."
-              en="Build logs of the things I make and run with vibe coding. Every night, the day's records become new logs automatically."
+              ko="바이브 코딩으로 만들고 운영하는 것들의 제작기. 남긴 기록이 모이면 글이 자동으로 올라옵니다."
+              en="Build logs of the things I make and run with vibe coding. When records gather, new logs go up automatically."
             />
           </p>
         </div>
