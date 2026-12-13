@@ -151,8 +151,8 @@ export function FeedClient({
                 ? `No commits since ${proj.lastActiveEn ?? proj.lastActive}.`
                 : `${proj.lastActive}부터 커밋이 없습니다.`
               : en
-                ? "The first post goes up the night code lands in the repo."
-                : "레포에 코드가 올라온 밤에 첫 글이 나옵니다."
+                ? "The first post goes up at 4am after a plan or code lands in the repo."
+                : "레포에 기획서나 코드가 올라온 다음 새벽 4시에 첫 글이 나옵니다."
           }
           action={
             <button

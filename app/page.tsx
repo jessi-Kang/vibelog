@@ -113,8 +113,8 @@ export default function Home() {
           title={<T ko="아직 글이 없습니다" en="No posts yet" />}
           body={
             <T
-              ko="레포에 코드가 올라온 밤에 첫 글이 올라옵니다."
-              en="The first post goes up the night code lands in a repo."
+              ko="레포에 기획서나 코드가 올라온 다음 새벽 4시에 첫 글이 올라옵니다."
+              en="The first post goes up at 4am after a plan or code lands in a repo."
             />
           }
         />

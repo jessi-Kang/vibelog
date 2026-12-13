@@ -113,8 +113,8 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
             title={<T ko="아직 채널로그가 없습니다" en="No channel logs yet" />}
             body={
               <T
-                ko="게시물이 3개 모인 밤에 첫 글이 나옵니다."
-                en="The first log is written on the night three posts have piled up."
+                ko="게시물이 3개 모이면 바로 첫 글이 나옵니다."
+                en="The first log is written as soon as three posts have piled up."
               />
             }
           />

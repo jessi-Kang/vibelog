@@ -133,8 +133,8 @@ export function ProjectView({
           // 첫 글은 소개 글이다 (scripts/intro.ts) — "커밋이 생기면 첫 글"이던 안내는 그 전의 규칙이었다
           body={
             <T
-              ko="레포에 코드가 올라온 밤에 소개 글이 올라옵니다."
-              en="The intro post goes up the night code lands in the repo."
+              ko="레포에 기획서나 코드가 올라온 다음 새벽 4시에 소개 글이 올라옵니다."
+              en="The intro post goes up at 4am after a plan or code lands in the repo."
             />
           }
         />
