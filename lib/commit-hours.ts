@@ -102,7 +102,7 @@ export interface PostMark {
   at: string;
 }
 
-/** 게시물 → "날짜(KST)|시" 칸별 목록. 커밋 수와 섞지 않는다 — 통계 줄의 커밋 수와 잔디 색이 서로 맞아야 한다 */
+/** 게시물·메모 → "날짜(KST)|시" 칸별 목록. 잔디가 칸 색(커밋과의 합)과 게시물 밑줄에 쓴다 */
 export function postCells(posts: PostMark[]): Map<string, PostMark[]> {
   const out = new Map<string, PostMark[]>();
   for (const p of posts) {
