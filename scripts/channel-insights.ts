@@ -131,11 +131,12 @@ async function collectAccount(ig: Json, store: ChannelInsights, day: string, now
   const reach = await get(`${id}/insights`, { metric: "reach", period: "day", since: String(sec - 7 * 86400), until: String(sec) });
   for (const m of ((reach?.data as Json[]) ?? [])) {
     for (const v of ((m.values as Json[]) ?? [])) {
-      const end = typeof v.end_time === "string" ? new Date(v.end_time) : undefined;
+      const start = typeof v.end_time === "string" ? new Date(v.end_time) : undefined;
       const value = num(v.value);
-      if (!end || value === undefined) continue;
-      // end_time은 Meta 기준 하루(미국 서부 자정)가 끝난 시각 = KST 오후 5시. 그 KST 날짜로 적는다
-      const d = new Date(end.getTime() + 9 * 3600_000).toISOString().slice(0, 10);
+      if (!start || value === undefined) continue;
+      // end_time은 이름과 달리 Meta 하루(미국 서부 자정부터 24시간)가 시작한 시각이다 — KST 오후 5시부터 다음 날 오후 5시까지.
+      // 12/11 새벽에 올린 게시물의 도달이 12/10 칸에 잡혀 확인했다. 그 하루가 끝나는 KST 날짜로 적는다
+      const d = new Date(start.getTime() + 33 * 3600_000).toISOString().slice(0, 10);
       store.account.days[d] = { ...store.account.days[d], reach: value };
     }
   }
