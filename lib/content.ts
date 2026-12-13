@@ -70,7 +70,7 @@ function readPulls(v: unknown): PostPull[] {
             title: g[1],
             ...(g[2] ? { titleEn: String(g[2]) } : {}),
             shas: g[3].map(String),
-            ...(Array.isArray(g[4]) && g[4].length > 1
+            ...(Array.isArray(g[4]) && g[4].length > 0
               ? {
                   commits: g[4]
                     .filter((c: unknown): c is unknown[] => Array.isArray(c))

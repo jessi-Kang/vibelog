@@ -516,10 +516,12 @@ async function writeDevlog(
   const used = new Set<string>();
   for (const x of pulls) {
     x.p = { ...x.p, commits: x.p.commits.filter((c) => !used.has(c.sha)) };
-    if (x.p.commits.length > 1) for (const c of x.p.commits) used.add(c.sha);
+    for (const c of x.p.commits) used.add(c.sha);
   }
-  const grouped = pulls.filter(({ p }) => p.commits.length > 1);
-  const titleNeed = grouped.filter(({ p }) => !oldPullEn.has(p.number));
+  // 커밋 하나짜리 PR도 원래 커밋을 적는다 — main의 스쿼시 커밋 제목은 PR 제목이라 타입이 빠진
+  // 것이 있었다(12/13). 화면은 그 커밋 메시지를 쓴다
+  const grouped = pulls.filter(({ p }) => p.commits.length > 0);
+  const titleNeed = grouped.filter(({ p }) => p.commits.length > 1 && !oldPullEn.has(p.number));
   const innerNeed = grouped.flatMap(({ p }) => p.commits).filter((c) => !cached.has(c.sha.slice(0, 7)));
   try {
     const translated = await translateCommitLines([
@@ -536,7 +538,7 @@ async function writeDevlog(
     p.title,
     oldPullEn.get(p.number) ?? "",
     own,
-    p.commits.length > 1
+    p.commits.length > 0
       ? p.commits.map((c) => [c.sha.slice(0, 7), c.message.split("\n")[0], cached.get(c.sha.slice(0, 7)) ?? ""])
       : [],
   ]);
