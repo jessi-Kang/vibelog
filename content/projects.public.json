@@ -1,19 +1,17 @@
 [
   {
-    "slug": "portfolio-tmp",
-    "name": "portfolio-tmp",
+    "slug": "apart",
+    "name": "아파트 감별사",
+    "nameEn": "Apartment Authenticator",
     "icon": {
-      "name": "tabler:briefcase",
+      "name": "tabler:building-community",
       "paths": [
         {
-          "d": "M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm5-2V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-4 5v.01"
-        },
-        {
-          "d": "M3 13a20 20 0 0 0 18 0"
+          "d": "m8 9l5 5v7H8v-4m0 4H3v-7l5-5m1 1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17h-8m0-14v.01M17 7v.01M17 11v.01M17 15v.01"
         }
       ]
     },
-    "color": "#FF9EC7"
+    "color": "#B9A7FF"
   },
   {
     "slug": "vibelog",
@@ -29,18 +27,20 @@
     }
   },
   {
-    "slug": "apart",
-    "name": "아파트 감별사",
-    "nameEn": "Apartment Authenticator",
+    "slug": "portfolio-tmp",
+    "name": "portfolio-tmp",
     "icon": {
-      "name": "tabler:building-community",
+      "name": "tabler:briefcase",
       "paths": [
         {
-          "d": "m8 9l5 5v7H8v-4m0 4H3v-7l5-5m1 1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17h-8m0-14v.01M17 7v.01M17 11v.01M17 15v.01"
+          "d": "M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm5-2V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-4 5v.01"
+        },
+        {
+          "d": "M3 13a20 20 0 0 0 18 0"
         }
       ]
     },
-    "color": "#B9A7FF"
+    "color": "#FF9EC7"
   },
   {
     "slug": "lie-detective",
