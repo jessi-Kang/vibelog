@@ -4,6 +4,7 @@
  * 글 모델의 문장은 위 본문에 있고, 여기 숫자는 모델을 거치지 않는다.
  * 같은 형식 게시물이 5개가 안 된 동안은 판정 없이 값만 보이고, 카드 아래 한 줄로 까닭을 적는다.
  */
+import { captionTitle } from "@/lib/caption-title";
 import type { ChannelReaction } from "@/lib/content";
 import { metricLabel, METRIC_NAME, type ReactionMetric } from "@/lib/channel-insights";
 import { fmtNum } from "@/lib/format";
@@ -38,7 +39,7 @@ export function ReactionCards({ items, en }: { items: ChannelReaction[]; en: boo
             <span className="font-mono tabular-nums text-muted">{kstMd(r.postedAt)}</span>
             <span className="text-muted">{r.type === "reel" ? (en ? "Reel" : "릴스") : en ? "Photo" : "사진"}</span>
             <span className="min-w-0 font-bold text-ink [overflow-wrap:anywhere] [word-break:normal]">
-              {(en && r.captionEn) || r.caption}
+              {captionTitle((en && r.captionEn) || r.caption)}
             </span>
           </p>
           {/* 하려던 것은 보낸 쪽이 한국어로 적은 것만 있어 영어 화면에는 두지 않는다 */}

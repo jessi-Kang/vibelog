@@ -4,6 +4,7 @@
  * 데스크톱(lg): 본문은 왼쪽 읽기 컬럼(≈680), 쇼츠 썸네일은 오른쪽 340px
  * 고정 레일 — 남는 좌우 여백을 미디어에 쓴다. 모바일·태블릿: 기존 세로 순서.
  */
+import { captionTitle } from "@/lib/caption-title";
 import Link from "next/link";
 import Image from "next/image";
 import { projectColor, withAlpha } from "@/lib/project-color";
@@ -620,7 +621,7 @@ export function PostClient({
                   <span className="font-mono text-2xs text-muted">{p.postedAt.slice(5, 10).replace("-", ".")}</span>
                   {p.hidden && <HiddenChip by="cpost" />}
                 </span>
-                <span className="line-clamp-3 font-sans text-sm leading-normal text-ink-soft">{caption}</span>
+                <span className="line-clamp-3 font-sans text-sm leading-normal text-ink-soft">{captionTitle(caption)}</span>
                 {p.permalink && (
                   <a
                     href={p.permalink}
