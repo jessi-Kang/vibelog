@@ -124,7 +124,7 @@ export function ChannelPostsGrid({ channel, posts: all }: { channel: string; pos
         </span>
       )}
       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-1.5 pt-5 text-left font-mono text-2xs text-white">
-        {kstDay(p.postedAt).slice(5).replace("-", ".")}
+        {kstDay(p.postedAt)}
       </span>
     </>
   );

@@ -30,9 +30,9 @@ export function fmtDate(date: string, lang: "ko" | "en" = "ko"): string {
   return `${date} · ${lang === "ko" ? DOW[dow] : DOW_EN[dow]}`;
 }
 
-/** 리스트용 "09.14" */
+/** 리스트용 "2026-09-14" — 연도를 뺐던 "09.14"는 해가 바뀌면 어느 해인지 알 수 없었다 (12/14) */
 export function fmtShort(date: string): string {
-  return date.slice(5).replace("-", ".");
+  return date.slice(0, 10);
 }
 
 /** 1,234 — 천 단위 콤마. 로케일 고정: 서버·클라이언트가 갈리면 hydration이 깨진다 */
@@ -40,9 +40,9 @@ export function fmtNum(n: number): string {
   return n.toLocaleString("en-US");
 }
 
-/** ISO 시각 → "09.10 02:21" (KST) — 실행 기록의 시각 */
+/** ISO 시각 → "2026-09-10 02:21" (KST) — 실행 기록의 시각 */
 export function fmtKstStamp(iso: string): string {
   const d = new Date(new Date(iso).getTime() + 9 * 3600 * 1000);
   const p = (n: number) => String(n).padStart(2, "0");
-  return `${p(d.getUTCMonth() + 1)}.${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+  return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
 }
