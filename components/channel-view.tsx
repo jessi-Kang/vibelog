@@ -15,7 +15,7 @@ import { postPath } from "@/lib/post-id";
 import { VisibilityToggle } from "@/components/visibility-toggle";
 import { ShareButton } from "@/components/share";
 import { PrivateRepoLogs } from "@/components/private-repo-logs";
-import { ChannelInsights } from "@/components/channel-insights";
+import { ChannelInsights, InsightsAsOf } from "@/components/channel-insights";
 import { buildInsightsView } from "@/lib/channel-insights";
 import { readChannelInsights } from "@/lib/channel-insights-file";
 import { CHANNEL_ICONS, PLATFORM_NAME, platformUrl, type ChannelInfo } from "@/lib/channels";
@@ -148,7 +148,11 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
   return (
     <PageContainer>
       <div className="contents lg:grid lg:flex-1 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-12">
-        <div className="contents lg:sticky lg:top-[90px] lg:block">{head}</div>
+        <div className="contents lg:sticky lg:top-[90px] lg:flex lg:flex-col lg:gap-4">
+          {head}
+          {/* 성과 탭이 넓은 화면에서 #번호별 게시물 목록을 여기에 띄운다 (components/channel-insights.tsx `PostKey`) */}
+          <div id="channel-aside" className="hidden lg:block" />
+        </div>
         <HiddenAwareTabs
           repo={channel.slug}
           on={!hidden}
@@ -157,7 +161,7 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
           tabs={[
             { key: "logs", ko: "채널로그", en: "Channel log", count: logs.length, add: "logs", body: timeline },
             { key: "posts", ko: "게시물", en: "Posts", count: posts.length, add: "channelPosts", body: grid, source: true },
-            ...(insights ? [{ key: "insights", ko: "성과", en: "Insights", body: <ChannelInsights channel={channel.slug} data={insights} /> }] : []),
+            ...(insights ? [{ key: "insights", ko: "성과", en: "Insights", body: <ChannelInsights channel={channel.slug} data={insights} />, aside: <InsightsAsOf updatedAt={insights.updatedAt} /> }] : []),
           ]}
         />
       </div>

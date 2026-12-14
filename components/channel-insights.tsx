@@ -1,6 +1,6 @@
 "use client";
 /**
- * 채널 페이지 "성과" 탭 — 밤 실행이 쌓은 인스타 성과 값(lib/channel-insights.ts)을 숫자 칸·그래프·게시물 카드로 그린다.
+ * 채널 페이지 "성과" 탭 — 밤 실행이 쌓은 인스타 성과 값(lib/channel-insights.ts)을 숫자 칸·그래프·게시물별 표로 그린다.
  * 시안은 /channel-log/insights-mock의 insights.html(확정)과 charts.html(값이 쌓이면 섞는 그래프 4종, 12/12).
  *
  * 그래프는 칸의 실제 폭을 재서 그 폭의 viewBox로 그린다 — 고정 viewBox를 늘리면 글자까지 같이 커지고 줄어든다.
@@ -8,7 +8,8 @@
  * 산점도는 릴스 5개부터, 요일·시간 칸은 7일 값이 있는 게시물 20개부터, 팔로워 선은 7일 치부터.
  * 식별색은 최근 게시물 4개에만 주고(--color-post-1..4), 그보다 오래된 게시물은 회색이다 — 색을 돌려 쓰지 않는다.
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useLang } from "./lang";
 import { fmtNum } from "@/lib/format";
@@ -44,9 +45,6 @@ const colPath = (x: number, base: number, w: number, top: number) => {
   const h = base - top;
   return h > 4 ? `M${x},${base} V${top + 4} q0,-4 4,-4 h${w - 8} q4,0 4,4 V${base} Z` : `M${x},${base} V${top} h${w} V${base} Z`;
 };
-const rowPath = (x: number, y: number, w: number, h: number) =>
-  w > 4 ? `M${x},${y} h${w - 4} q4,0 4,4 v${h - 8} q0,4 -4,4 h${-(w - 4)} Z` : `M${x},${y} h${w} v${h} h${-w} Z`;
-
 function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [w, setW] = useState(0);
@@ -102,58 +100,11 @@ const Grid2 = ({ children }: { children: ReactNode }) => (
 
 // ---- 막대 ----
 
-interface Row {
-  key: string;
-  label: string;
-  v: number;
-  color: string;
-}
-
-function HBars({ rows, max, unit = "", avg, avgLabel, label }: { rows: Row[]; max: number; unit?: string; avg?: number; avgLabel?: string; label: string }) {
-  const show = (v: number) => `${v >= 1000 ? fmtNum(v) : v}${unit}`;
-  const rowH = 34;
-  const T = 6;
-  const H = T + rows.length * rowH + (avg !== undefined ? 22 : 4);
-  return (
-    <Measured minH={H}>
-      {(W) => {
-        const L = 72;
-        const R = 52;
-        const x = (v: number) => L + ((W - L - R) * Math.min(v, max)) / max;
-        return (
-          <Svg w={W} h={H} label={`${label}: ${rows.map((r) => `${r.label} ${show(r.v)}`).join(", ")}`}>
-            {rows.map((r, i) => {
-              const y = T + i * rowH + 8;
-              return (
-                <g key={r.key}>
-                  <Txt x={0} y={y + 12} className="fill-ink-soft" fontSize={12.5}>
-                    {r.label}
-                  </Txt>
-                  <rect x={L} y={y} width={W - L - R} height={16} rx={4} fill="var(--color-panel2)" />
-                  <path d={rowPath(L, y, Math.max(4, x(r.v) - L), 16)} fill={r.color}>
-                    <title>{`${r.label} ${show(r.v)}`}</title>
-                  </path>
-                  <Txt num x={W - 4} y={y + 12} textAnchor="end">
-                    {show(r.v)}
-                  </Txt>
-                </g>
-              );
-            })}
-            {avg !== undefined && (
-              <g>
-                <line x1={x(avg)} x2={x(avg)} y1={T} y2={T + rows.length * rowH + 4} stroke="var(--color-ink-soft)" strokeWidth={1.5} strokeDasharray="3 3" />
-                <Txt x={x(avg)} y={T + rows.length * rowH + 18} textAnchor="middle">{`${avgLabel} ${avg}${unit}`}</Txt>
-              </g>
-            )}
-          </Svg>
-        );
-      }}
-    </Measured>
-  );
-}
+/** 날짜별 도달은 쌓인 날을 30일까지 그린다 — 7일만 그리던 때는 그 전 날이 쌓여 있어도 화면에서 볼 길이 없었다 (12/14) */
+const REACH_DAYS = 30;
 
 function ReachColumns({ days, posts, en }: { days: InsightsView["days"]; posts: InsightPostView[]; en: boolean }) {
-  const last = days.filter((d) => d.reach !== undefined).slice(-7);
+  const last = days.filter((d) => d.reach !== undefined).slice(-REACH_DAYS);
   const byDay = new Map<string, InsightPostView[]>();
   for (const p of [...posts].reverse()) byDay.set(kstDay(p.postedAt), [...(byDay.get(kstDay(p.postedAt)) ?? []), p]);
   const max = niceMax(Math.max(...last.map((d) => d.reach ?? 0)));
@@ -166,6 +117,8 @@ function ReachColumns({ days, posts, en }: { days: InsightsView["days"]; posts: 
         const T = 30;
         const B = 30;
         const bw = (W - L - R) / last.length;
+        // 칸이 좁으면 날짜는 몇 칸 걸러 적고, 막대 위 숫자는 빼고 툴팁으로만 둔다
+        const every = bw < 26 ? Math.ceil(26 / bw) : 1;
         const y = (n: number) => T + (H - T - B) * (1 - n / max);
         const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(max * f));
         return (
@@ -180,27 +133,29 @@ function ReachColumns({ days, posts, en }: { days: InsightsView["days"]; posts: 
             ))}
             {last.map((d, i) => {
               const cx = L + bw * i + bw / 2;
-              const w = Math.min(36, bw - 10);
+              const w = Math.max(3, Math.min(36, bw - (bw < 20 ? 3 : 10)));
               const n = d.reach ?? 0;
               const ps = byDay.get(d.date) ?? [];
               return (
                 <g key={d.date}>
                   {n > 0 && (
                     <path d={colPath(cx - w / 2, y(0), w, y(n))} fill={AXIS}>
-                      <title>{`${md(d.date)} ${en ? "accounts reached" : "도달한 계정"} ${fmtNum(n)}`}</title>
+                      <desc>{`${md(d.date)} ${en ? "accounts reached" : "도달한 계정"} ${fmtNum(n)}${ps.length ? ` · ${en ? "posted" : "게시"} ${ps.map((q) => `#${q.n}`).join(" ")}` : ""}`}</desc>
                     </path>
                   )}
-                  {n >= max * 0.05 && (
+                  {n >= max * 0.05 && bw >= 30 && (
                     <Txt num x={cx} y={y(n) - 6} textAnchor="middle">
                       {W < 400 ? compact(n) : fmtNum(n)}
                     </Txt>
                   )}
-                  <Txt x={cx} y={H - 8} textAnchor="middle">
-                    {W < 400 ? String(Number(d.date.slice(8))) : md(d.date)}
-                  </Txt>
+                  {(last.length - 1 - i) % every === 0 && (
+                    <Txt x={cx} y={H - 8} textAnchor="middle">
+                      {W < 400 || bw < 44 ? String(Number(d.date.slice(8))) : md(d.date)}
+                    </Txt>
+                  )}
                   {ps.map((p, j) => (
                     <circle key={p.code} cx={cx - (ps.length - 1) * 6 + j * 12} cy={12} r={5} fill={colorOf(p)} stroke="var(--color-panel)" strokeWidth={2}>
-                      <title>{`#${p.n} ${en ? "posted" : "게시"}`}</title>
+                      <desc>{`#${p.n} ${en ? "posted" : "게시"}`}</desc>
                     </circle>
                   ))}
                 </g>
@@ -249,7 +204,7 @@ function ReactionMultiples({ posts, en }: { posts: InsightPostView[]; en: boolea
                       <g key={p.code}>
                         {v !== undefined && v > 0 && (
                           <path d={colPath(x0, H - B, bw, top)} fill={colorOf(p)}>
-                            <title>{`#${p.n} · ${en ? `${enName} per 1,000 plays` : `1,000 재생당 ${ko}`} ${v}`}</title>
+                            <desc>{`#${p.n} · ${en ? `${enName} per 1,000 plays` : `1,000 재생당 ${ko}`} ${v}`}</desc>
                           </path>
                         )}
                         <Txt num x={x0 + bw / 2} y={top - 5} textAnchor="middle">
@@ -318,7 +273,7 @@ function CumulativeViews({ posts, en }: { posts: InsightPostView[]; en: boolean 
                   <polyline points={pts.map((s) => `${x(s.age)},${y(s.views ?? 0)}`).join(" ")} fill="none" stroke={colorOf(p)} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
                   {pts.map((s) => (
                     <circle key={s.age} cx={x(s.age)} cy={y(s.views ?? 0)} r={8} fill="transparent">
-                      <title>{`#${p.n} · ${s.age}${en ? "d" : "일째"} ${fmtNum(s.views ?? 0)}`}</title>
+                      <desc>{`#${p.n} · ${en ? `day ${s.age}, ${fmtNum(s.views ?? 0)} plays so far` : `올린 뒤 ${s.age}일째 누적 재생 ${fmtNum(s.views ?? 0)}`}`}</desc>
                     </circle>
                   ))}
                 </g>
@@ -354,7 +309,9 @@ function SkipWatchScatter({ reels, en }: { reels: InsightPostView[]; en: boolean
         return (
           <Svg w={W} h={H} label={`${en ? "Reels: 3-second skip rate and average watch time" : "릴스 3초 이탈과 평균 시청"}: ${pts.map((d) => `#${d.p.n} ${d.sx}% ${d.wy}${en ? "s" : "초"}`).join(", ")}`}>
             {/* 평균보다 덜 넘기고 오래 본 자리 */}
-            <rect x={L} y={T} width={Math.max(0, x(ax) - L)} height={Math.max(0, y(ay) - T)} fill="var(--color-accent-soft)" />
+            <rect x={L} y={T} width={Math.max(0, x(ax) - L)} height={Math.max(0, y(ay) - T)} fill="var(--color-accent-soft)">
+              <desc>{en ? `Skip rate below the average (${ax}%) and watch time above the average (${ay}s)` : `3초 이탈이 평균(${ax}%)보다 낮고 평균 시청이 평균(${ay}초)보다 긴 자리`}</desc>
+            </rect>
             <Txt x={L + 6} y={T + 16} className="fill-accent">
               {en ? "fewer skips, longer watch" : "덜 넘기고 오래 봄"}
             </Txt>
@@ -373,19 +330,18 @@ function SkipWatchScatter({ reels, en }: { reels: InsightPostView[]; en: boolean
             {pts.map((d) =>
               d.p.color ? (
                 <circle key={d.p.code} cx={x(d.sx)} cy={y(d.wy)} r={6} fill={colorOf(d.p)} stroke="var(--color-panel)" strokeWidth={2}>
-                  <title>{`#${d.p.n} · ${d.sx}% · ${d.wy}${en ? "s" : "초"}`}</title>
+                  <desc>{`#${d.p.n} · ${en ? "3s skip" : "3초 이탈"} ${d.sx}% · ${en ? "avg watch" : "평균 시청"} ${d.wy}${en ? "s" : "초"}`}</desc>
                 </circle>
               ) : (
-                <circle key={d.p.code} cx={x(d.sx)} cy={y(d.wy)} r={5} fill="none" stroke="var(--color-muted)" strokeWidth={1.5}>
-                  <title>{`#${d.p.n} · ${d.sx}% · ${d.wy}${en ? "s" : "초"}`}</title>
+                <circle key={d.p.code} cx={x(d.sx)} cy={y(d.wy)} r={5} fill="transparent" stroke="var(--color-muted)" strokeWidth={1.5}>
+                  <desc>{`#${d.p.n} · ${en ? "3s skip" : "3초 이탈"} ${d.sx}% · ${en ? "avg watch" : "평균 시청"} ${d.wy}${en ? "s" : "초"}`}</desc>
                 </circle>
               ),
             )}
-            {pts
-              .filter((d) => d.p.color)
-              .map((d) => (
-                <Txt key={d.p.code} x={x(d.sx) + 9} y={y(d.wy) + 4} className="fill-ink-soft">{`#${d.p.n}`}</Txt>
-              ))}
+            {/* 색 없는(오래된) 게시물도 번호를 단다 — 번호 없는 빈 동그라미는 무엇인지 알 수 없었다 (12/14) */}
+            {pts.map((d) => (
+              <Txt key={d.p.code} x={x(d.sx) + 9} y={y(d.wy) + 4} className={d.p.color ? "fill-ink-soft" : "fill-muted"}>{`#${d.p.n}`}</Txt>
+            ))}
           </Svg>
         );
       }}
@@ -433,7 +389,7 @@ function PostTimeMatrix({ posts, en }: { posts: InsightPostView[]; en: boolean }
                 return (
                   <g key={`${di}-${si}`}>
                     <rect x={L + cw * di} y={T + ch * si} width={cw} height={ch} fill={v === undefined ? "var(--color-panel2)" : "var(--color-accent)"} fillOpacity={v === undefined ? 1 : f} stroke={GRID} strokeWidth={1}>
-                      <title>{v === undefined ? `${en ? DOW_EN[di] : DOW_KO[di]} ${h}${en ? "h" : "시"} —` : `${en ? DOW_EN[di] : DOW_KO[di]} ${h}${en ? "h" : "시"} · ${fmtNum(v)}`}</title>
+                      <desc>{v === undefined ? `${en ? DOW_EN[di] : DOW_KO[di]} ${h}${en ? "h" : "시"} —` : `${en ? DOW_EN[di] : DOW_KO[di]} ${h}${en ? "h" : "시"} · ${fmtNum(v)}`}</desc>
                     </rect>
                     {v !== undefined && (
                       <Txt num x={L + cw * di + cw / 2} y={T + ch * si + ch / 2 + 4} textAnchor="middle" className={f > 0.55 ? "fill-accent-ink" : "fill-ink"}>
@@ -509,7 +465,7 @@ function FollowerLine({ days, posts, en }: { days: InsightsView["days"]; posts: 
             <polyline points={pts.map((d) => `${x(d.date)},${y(d.followers)}`).join(" ")} fill="none" stroke="var(--color-accent)" strokeWidth={2} strokeLinejoin="round" />
             {pts.map((d) => (
               <circle key={d.date} cx={x(d.date)} cy={y(d.followers)} r={8} fill="transparent">
-                <title>{`${md(d.date)} ${en ? "followers" : "팔로워"} ${d.followers}`}</title>
+                <desc>{`${md(d.date)} ${en ? "followers" : "팔로워"} ${d.followers}`}</desc>
               </circle>
             ))}
             <Txt num x={x(lastPt.date)} y={y(lastPt.followers) - 10} textAnchor="end">
@@ -520,7 +476,7 @@ function FollowerLine({ days, posts, en }: { days: InsightsView["days"]; posts: 
               .map((p, i, all) => (
                 // 같은 날 올린 게시물은 위로 쌓는다 — 한 점에 겹치면 하나만 보였다
                 <circle key={p.code} cx={x(kstDay(p.postedAt))} cy={H - B - 10 * all.slice(0, i).filter((q) => kstDay(q.postedAt) === kstDay(p.postedAt)).length} r={4} fill={colorOf(p)} stroke="var(--color-panel)" strokeWidth={2}>
-                  <title>{`#${p.n} ${en ? "posted" : "게시"} ${md(kstDay(p.postedAt))}`}</title>
+                  <desc>{`#${p.n} ${en ? "posted" : "게시"} ${md(kstDay(p.postedAt))}`}</desc>
                 </circle>
               ))}
           </Svg>
@@ -532,80 +488,336 @@ function FollowerLine({ days, posts, en }: { days: InsightsView["days"]; posts: 
 
 // ---- 게시물 카드 ----
 
-function PostCard({ p, tone, en, onOpen }: { p: InsightPostView; tone: Record<string, "good" | "bad" | undefined>; en: boolean; onOpen: (p: InsightPostView) => void }) {
-  const s = p.latest;
-  const reel = p.type === "reel";
-  const caption = (en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0];
+/**
+ * 게시물별 값 — 한 게시물이 한 줄인 표 (12/14). 게시물마다 카드를 세우고 그 위에 재생·3초 이탈·평균 시청 막대를
+ * 따로 두던 때는 같은 게시물 값이 화면에 세 번 나왔고, 게시물이 늘수록 카드가 쌓여 탭이 4,500px까지 길어졌다.
+ * 넓은 화면은 표, 좁은 화면은 줄마다 표지·캡션 아래 칸 넷 + 나머지 값 한 줄. 표지를 누르면 게시물 팝업.
+ */
+/** 표에 처음 펴 두는 게시물 수 — 나머지는 "N개 더 보기" (게시물이 30일 치까지 쌓이면 표만 화면 여러 장이 된다) */
+const TABLE_ROWS = 5;
+
+function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[]; tone: Record<string, "good" | "bad" | undefined>; en: boolean; onOpen: (p: InsightPostView) => void }) {
+  const [more, setMore] = useState(false);
+  const posts = more ? all : all.slice(0, TABLE_ROWS);
+  const left = all.length - posts.length;
   const v = (n: number | undefined, unit = "") => (n === undefined ? "—" : `${fmtNum(n)}${unit}`);
-  const cells: [string, string, string, string?][] = reel
-    ? [
-        ["재생", "Plays", v(s.views)],
-        ["도달", "Reach", v(s.reach)],
-        ["저장", "Saves", v(s.saved)],
-        ["공유", "Shares", v(s.shares)],
-        ["좋아요", "Likes", v(s.likes)],
-        ["댓글", "Comments", v(s.comments)],
-        ["3초 이탈", "3s skip", v(s.skipRate, "%"), tone[`skip-${p.code}`]],
-        ["평균 시청", "Avg watch", v(s.avgWatch, en ? "s" : "초"), tone[`watch-${p.code}`]],
-      ]
-    : [
-        ["조회", "Views", v(s.views)],
-        ["도달", "Reach", v(s.reach)],
-        ["저장", "Saves", v(s.saved)],
-        ["공유", "Shares", v(s.shares)],
-        ["좋아요", "Likes", v(s.likes)],
-        ["댓글", "Comments", v(s.comments)],
-        ["팔로우", "Follows", v(s.follows)],
-        ["프로필", "Profile", v(s.profileVisits)],
-      ];
-  const t = kst(p.postedAt);
-  const when = `${t.getUTCMonth() + 1}.${t.getUTCDate()} ${String(t.getUTCHours()).padStart(2, "0")}:${String(t.getUTCMinutes()).padStart(2, "0")}`;
-  const kind = reel ? (en ? "Reel" : "릴스") : p.count ? multiKind(p.count, p.videos, en) : en ? "Photo" : "사진";
+  const sec = en ? "s" : "초";
+  const toneCls = (t?: "good" | "bad") => (t === "good" ? "text-accent" : t === "bad" ? "text-warn" : "text-ink");
+  const maxViews = Math.max(1, ...all.map((p) => p.latest.views ?? 0));
+  const caption = (p: InsightPostView) => (en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0];
+  const kind = (p: InsightPostView) => (p.type === "reel" ? (en ? "Reel" : "릴스") : p.count ? multiKind(p.count, p.videos, en) : en ? "Photo" : "사진");
+  const when = (p: InsightPostView) => {
+    const t = kst(p.postedAt);
+    return `${t.getUTCMonth() + 1}.${t.getUTCDate()} ${String(t.getUTCHours()).padStart(2, "0")}:${String(t.getUTCMinutes()).padStart(2, "0")}`;
+  };
+  const cover = (p: InsightPostView, cls: string) =>
+    postMedia(p, caption(p)) ? (
+      <button
+        type="button"
+        onClick={() => onOpen(p)}
+        aria-label={postMediaLabel(p, caption(p), en)}
+        className={`group relative block ${POST_COVER} ${cls} flex-none cursor-pointer overflow-hidden rounded-sm border-0 bg-panel2 p-0`}
+      >
+        {p.image && <Image src={p.image} alt="" fill sizes="56px" className="object-cover object-center transition-opacity duration-150 group-hover:opacity-85" />}
+        {(p.type === "reel" || (p.count ?? 0) > 1) && (
+          <span className="absolute right-0.5 top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-black/55 text-white [&_svg]:h-2.5 [&_svg]:w-2.5">
+            {p.type === "reel" ? <PlayMark /> : <StackMark />}
+          </span>
+        )}
+      </button>
+    ) : (
+      <div className={`relative ${POST_COVER} ${cls} flex-none overflow-hidden rounded-sm bg-panel2`}>
+        {p.image && <Image src={p.image} alt="" fill sizes="56px" className="object-cover object-center" />}
+      </div>
+    );
+  const head = (p: InsightPostView) => (
+    <div className="flex min-w-0 flex-col gap-1">
+      <div className="flex flex-wrap items-center gap-x-2 font-mono text-xs text-muted">
+        <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />
+        <span className="text-ink-soft">{`#${p.n} ${kind(p)}`}</span>
+        <span>{when(p)}</span>
+      </div>
+      {/* 캡션은 일본어가 많다 — 띄어쓰기 없는 글이 keep-all에 묶여 칸 밖으로 나가지 않게 글자 단위로 끊는다 */}
+      <p className="m-0 line-clamp-2 text-sm leading-[1.45] text-ink [overflow-wrap:anywhere] [word-break:normal]">{caption(p)}</p>
+    </div>
+  );
+  // 릴스와 사진이 다른 값 둘 — 릴스는 3초 이탈·평균 시청, 사진은 팔로우·프로필 방문
+  const special = (p: InsightPostView): [string, string, string?][] =>
+    p.type === "reel"
+      ? [
+          [en ? "3s skip" : "3초 이탈", v(p.latest.skipRate, "%"), tone[`skip-${p.code}`]],
+          [en ? "Avg watch" : "평균 시청", v(p.latest.avgWatch, sec), tone[`watch-${p.code}`]],
+        ]
+      : [
+          [en ? "Follows" : "팔로우", v(p.latest.follows)],
+          [en ? "Profile" : "프로필", v(p.latest.profileVisits)],
+        ];
+  const TH = "border-l border-line px-2.5 py-2 text-right text-xs font-normal text-muted whitespace-nowrap";
+  const TD = "border-l border-line px-2.5 py-2.5 text-right font-mono text-sm tabular-nums whitespace-nowrap align-middle";
   return (
-    <article className="grid items-start gap-3 rounded-lg border border-line bg-panel p-3 [grid-template-areas:'img_head'_'mx_mx'_'when_when'] [grid-template-columns:56px_minmax(0,1fr)] sm:gap-x-4 sm:gap-y-2.5 sm:p-4 sm:[grid-template-areas:'img_head'_'img_mx'_'img_when'] sm:[grid-template-columns:150px_minmax(0,1fr)]">
-      {/* 표지를 누르면 게시물 탭과 같은 팝업으로 게시물을 본다 — 성과를 읽다 무슨 게시물이었는지 궁금해지는 자리다 (12/12) */}
-      {postMedia(p, caption) ? (
+    <>
+      {/* 넓은 화면 — 표 */}
+      <table className="hidden w-full border-collapse md:table">
+        <thead>
+          <tr className="border-b border-line">
+            <th className="px-2.5 py-2 text-left text-xs font-normal text-muted">{en ? "Post" : "게시물"}</th>
+            {(
+              [
+                ["plays", "Plays", "재생"],
+                ["reach", "Reach", "도달"],
+                ["skip", "3s skip", "3초 이탈"],
+                ["watch", "Avg watch", "평균 시청"],
+                ["saved", "Saves", "저장"],
+                ["shares", "Shares", "공유"],
+                ["likes", "Likes", "좋아요"],
+                ["comments", "Comments", "댓글"],
+              ] as const
+            ).map(([k, e, ko]) => (
+              <th key={k} className={TH}>
+                <span data-tip={note(k, en)} className={TIP_LABEL}>
+                  {en ? e : ko}
+                </span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {posts.map((p) => {
+            const reel = p.type === "reel";
+            return (
+              <tr key={p.code} className="border-b border-line last:border-b-0">
+                <td className="py-2.5 pl-0 pr-2.5 align-middle">
+                  <div className="flex min-w-0 gap-3">
+                    {cover(p, "w-10")}
+                    <div className="min-w-0 flex-1">
+                      {head(p)}
+                      {!reel && (
+                        <p className="m-0 mt-1 font-mono text-xs text-muted">{special(p).map(([k, val]) => `${k} ${val}`).join(" · ")}</p>
+                      )}
+                    </div>
+                  </div>
+                </td>
+                <td className={`${TD} relative text-ink`}>
+                  {v(p.latest.views)}
+                  {/* 재생 수끼리 견주는 막대 — 게시물별 재생 그래프를 대신한다. 숫자 줄 높이를 늘리지 않게 숫자 아래에 띄운다 (옆 칸 숫자와 가운데가 어긋났다) */}
+                  <span className="absolute inset-x-2.5 top-[calc(50%+13px)] block h-1 rounded-full bg-panel2" aria-hidden>
+                    <span className="block h-1 rounded-full" style={{ width: `${Math.max(4, ((p.latest.views ?? 0) / maxViews) * 100)}%`, background: colorOf(p) }} />
+                  </span>
+                </td>
+                <td className={`${TD} text-ink`}>{v(p.latest.reach)}</td>
+                <td className={`${TD} ${reel ? toneCls(tone[`skip-${p.code}`]) : "text-muted"}`}>{reel ? v(p.latest.skipRate, "%") : "—"}</td>
+                <td className={`${TD} ${reel ? toneCls(tone[`watch-${p.code}`]) : "text-muted"}`}>{reel ? v(p.latest.avgWatch, sec) : "—"}</td>
+                <td className={`${TD} text-ink`}>{v(p.latest.saved)}</td>
+                <td className={`${TD} text-ink`}>{v(p.latest.shares)}</td>
+                <td className={`${TD} text-ink`}>{v(p.latest.likes)}</td>
+                <td className={`${TD} text-ink`}>{v(p.latest.comments)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+
+      {/* 좁은 화면 — 줄마다 칸 넷 + 나머지 한 줄 */}
+      <ul className="m-0 flex list-none flex-col p-0 md:hidden">
+        {posts.map((p) => {
+          const cells: [string, string, string?][] = [
+            [p.type === "reel" ? (en ? "Plays" : "재생") : en ? "Views" : "조회", v(p.latest.views)],
+            [en ? "Reach" : "도달", v(p.latest.reach)],
+            ...special(p),
+          ];
+          const cellTip = (["plays", "reach", ...(p.type === "reel" ? ["skip", "watch"] : ["follows", "profile"])] as (keyof typeof NOTES)[]).map((k) => note(k, en));
+          const rest = [
+            [en ? "Saves" : "저장", p.latest.saved],
+            [en ? "Shares" : "공유", p.latest.shares],
+            [en ? "Likes" : "좋아요", p.latest.likes],
+            [en ? "Comments" : "댓글", p.latest.comments],
+          ] as const;
+          return (
+            <li key={p.code} className="flex flex-col gap-2.5 border-b border-line py-3 first:pt-0 last:border-b-0 last:pb-0">
+              <div className="flex min-w-0 gap-3">
+                {cover(p, "w-11")}
+                {head(p)}
+              </div>
+              <dl className="m-0 grid grid-cols-4 gap-px overflow-hidden rounded-md border border-line bg-line">
+                {cells.map(([k, val, tn], ci) => (
+                  <div key={k} data-tip={cellTip[ci]} className="flex min-w-0 flex-col gap-0.5 bg-panel2 px-2 py-1.5">
+                    <dt className="truncate text-2xs text-muted">{k}</dt>
+                    <dd className={`m-0 font-mono text-sm font-bold tabular-nums ${toneCls(tn as "good" | "bad" | undefined)}`}>{val}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="m-0 font-mono text-xs text-muted">{rest.map(([k, n]) => `${k} ${v(n)}`).join(" · ")}</p>
+            </li>
+          );
+        })}
+      </ul>
+      {left > 0 && (
         <button
           type="button"
-          onClick={() => onOpen(p)}
-          aria-label={postMediaLabel(p, caption, en)}
-          className={`group relative block ${POST_COVER} w-full cursor-pointer overflow-hidden rounded-md border-0 bg-panel2 p-0 [grid-area:img]`}
+          onClick={() => setMore(true)}
+          className="hit relative min-h-11 cursor-pointer self-center rounded-md border border-line bg-transparent px-4 font-sans text-sm text-ink-soft transition-colors duration-150 hover:border-line-strong hover:text-ink"
         >
-          {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 640px) 150px, 56px" className="object-cover object-center transition-opacity duration-150 group-hover:opacity-85" />}
-          {(p.type === "reel" || (p.count ?? 0) > 1) && (
-            <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/55 text-white sm:right-1.5 sm:top-1.5 sm:h-6 sm:w-6">
-              {p.type === "reel" ? <PlayMark /> : <StackMark />}
-            </span>
-          )}
+          {en ? `Show ${left} more` : `${left}개 더 보기`}
         </button>
-      ) : (
-        <div className={`relative ${POST_COVER} w-full overflow-hidden rounded-md bg-panel2 [grid-area:img]`}>
-          {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 640px) 150px, 56px" className="object-cover object-center" />}
-        </div>
       )}
-      <div className="flex min-w-0 flex-col gap-1.5 [grid-area:head]">
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
-          <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />
-          <span>{`#${p.n} ${kind}`}</span>
-          <span>{when}</span>
-        </div>
-        {/* 캡션은 일본어가 많다 — 띄어쓰기 없는 글이 keep-all에 묶여 카드 밖으로 나가지 않게 글자 단위로 끊는다 */}
-        <p className="m-0 text-md font-medium leading-[1.45] text-ink [overflow-wrap:anywhere] [word-break:normal]">{caption}</p>
-      </div>
-      <dl className="m-0 grid min-w-0 grid-cols-4 gap-px overflow-hidden rounded-md border border-line bg-line [grid-area:mx]">
-        {cells.map(([ko, enL, val, tn]) => (
-          <div key={ko} className="flex min-w-0 flex-col gap-0.5 bg-panel2 px-2.5 py-2">
-            <dt className="text-2xs text-muted">{en ? enL : ko}</dt>
-            <dd className={`m-0 font-mono text-md font-bold ${tn === "good" ? "text-accent" : tn === "bad" ? "text-warn" : "text-ink"}`}>{val}</dd>
-          </div>
-        ))}
-      </dl>
-      <span className="text-xs text-muted [grid-area:when]">{en ? `Values as of ${md(p.latestDay)}` : `${md(p.latestDay)} 기준 값`}</span>
-    </article>
+    </>
   );
 }
 
+
+// ---- 왼쪽 칸의 게시물 번호 목록 ----
+//
+// 그래프는 게시물을 #번호로만 부른다. 넓은 화면에서는 채널 카드 아래 빈 칸에 번호별 표지·캡션을 붙여 두어
+// 그래프를 읽으면서 어느 게시물인지 옆에서 견준다 (12/14). 좁은 화면은 왼쪽 칸이 없어 표가 그 일을 한다.
+
+function PostKey({ posts, en, onOpen }: { posts: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void }) {
+  const caption = (p: InsightPostView) => (en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0];
+  return (
+    <section className="flex min-h-0 flex-col gap-2 rounded-lg border border-line bg-panel p-4">
+      <h3 className="m-0 text-sm font-medium text-ink">{en ? "Posts by number" : "번호별 게시물"}</h3>
+      <ul className="m-0 flex max-h-[calc(100vh-520px)] min-h-[180px] list-none flex-col overflow-y-auto p-0">
+        {posts.map((p) => (
+          <li key={p.code} className="flex items-center gap-2.5 border-b border-line py-2 last:border-b-0">
+            {postMedia(p, caption(p)) ? (
+              <button
+                type="button"
+                onClick={() => onOpen(p)}
+                aria-label={postMediaLabel(p, caption(p), en)}
+                className={`group relative block ${POST_COVER} w-8 flex-none cursor-pointer overflow-hidden rounded-xs border-0 bg-panel2 p-0`}
+              >
+                {p.image && <Image src={p.image} alt="" fill sizes="32px" className="object-cover object-center transition-opacity duration-150 group-hover:opacity-85" />}
+              </button>
+            ) : (
+              <div className={`relative ${POST_COVER} w-8 flex-none overflow-hidden rounded-xs bg-panel2`}>
+                {p.image && <Image src={p.image} alt="" fill sizes="32px" className="object-cover object-center" />}
+              </div>
+            )}
+            <span className="flex w-9 flex-none items-center gap-1.5 font-mono text-xs tabular-nums text-ink-soft">
+              <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />#{p.n}
+            </span>
+            <span className="line-clamp-2 min-w-0 flex-1 text-xs leading-[1.5] text-ink-soft [overflow-wrap:anywhere] [word-break:normal]">{caption(p)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// ---- 마우스를 올리면 뜨는 설명 ----
+//
+// 그래프의 막대·점은 <desc>에, 값 이름(숫자 칸·표 머리)은 data-tip에 설명을 둔다. 탭 칸 하나가 마우스 올림을 받아
+// 그 요소 위에 말풍선을 띄운다 — 폰은 누르면 뜬다. 브라우저 기본 title 말풍선은 1초 넘게 늦게 뜨고 폰에선 안 떠서
+// 그래프에 무엇이 그려졌는지 알 길이 없었다 (12/14).
+
+interface Tip {
+  text: string;
+  x: number;
+  y: number;
+  below: boolean;
+}
+
+function tipOf(el: Element | null, root: Element): { text: string; el: Element } | undefined {
+  for (let n = el; n && n !== root; n = n.parentElement) {
+    const data = n.getAttribute("data-tip");
+    if (data) return { text: data, el: n };
+    const desc = n.querySelector(":scope > desc");
+    if (desc?.textContent) return { text: desc.textContent, el: n };
+  }
+  return undefined;
+}
+
+function useHoverTip() {
+  const [tip, setTip] = useState<Tip | null>(null);
+  const cur = useRef<Element | null>(null);
+  const show = useCallback((e: React.PointerEvent<HTMLElement>) => {
+    const hit = tipOf(e.target as Element, e.currentTarget);
+    if (!hit) {
+      cur.current = null;
+      setTip(null);
+      return;
+    }
+    if (hit.el === cur.current) return;
+    cur.current = hit.el;
+    const r = hit.el.getBoundingClientRect();
+    const below = r.top < 140;
+    setTip({ text: hit.text, x: r.left + r.width / 2, y: below ? r.bottom : r.top, below });
+  }, []);
+  const hide = useCallback(() => {
+    cur.current = null;
+    setTip(null);
+  }, []);
+  useEffect(() => {
+    if (!tip) return;
+    window.addEventListener("scroll", hide, { passive: true });
+    return () => window.removeEventListener("scroll", hide);
+  }, [tip, hide]);
+  // 손가락은 떼는 순간 pointerleave가 와서 말풍선이 바로 닫힌다 — 터치는 다음 누르기·스크롤로 닫는다
+  const leave = useCallback((e: React.PointerEvent<HTMLElement>) => e.pointerType === "mouse" && hide(), [hide]);
+  return { tip, handlers: { onPointerOver: show, onPointerDown: show, onPointerLeave: leave } };
+}
+
+function HoverBubble({ tip }: { tip: Tip | null }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [left, setLeft] = useState<number | null>(null);
+  useEffect(() => {
+    if (!tip || !ref.current) return setLeft(null);
+    const w = ref.current.offsetWidth;
+    setLeft(Math.min(Math.max(16, tip.x - w / 2), window.innerWidth - 16 - w));
+  }, [tip]);
+  if (!tip || typeof document === "undefined") return null;
+  return createPortal(
+    <div
+      ref={ref}
+      role="tooltip"
+      className="pointer-events-none fixed z-50 max-w-[min(320px,calc(100vw-32px))] rounded-md border border-line-strong bg-panel2 px-3 py-2 font-sans text-xs leading-[1.6] text-ink shadow-lg"
+      style={{ left: left ?? tip.x, top: tip.y, transform: tip.below ? "translateY(8px)" : "translateY(calc(-100% - 8px))", visibility: left === null ? "hidden" : "visible" }}
+    >
+      {tip.text}
+    </div>,
+    document.body,
+  );
+}
+
+/** 값 이름 — 점선 밑줄을 긋고 data-tip에 뜻을 둔다 */
+const TIP_LABEL = "cursor-help underline decoration-line-strong decoration-dotted decoration-1 underline-offset-[3px]";
+
+const NOTES: Record<string, [string, string]> = {
+  views7: ["최근 7일 동안 릴스·게시물·스토리가 화면에 나온 횟수", "Times your reels, posts and stories were shown in the last 7 days"],
+  reach7: ["최근 7일 동안 한 번이라도 본 계정 수 — 같은 계정은 한 번만 센다", "Accounts that saw anything in the last 7 days, each counted once"],
+  saves7: ["최근 7일 동안 게시물을 저장한 횟수", "Times your posts were saved in the last 7 days"],
+  engaged7: ["최근 7일 동안 좋아요·댓글·저장·공유 중 하나라도 한 계정 수", "Accounts that liked, commented, saved or shared in the last 7 days"],
+  followers: ["지금 팔로워 수", "Current followers"],
+  plays: ["릴스가 재생된 횟수 — 다시 본 것도 센다. 사진은 화면에 나온 횟수", "Times the reel was played, replays included. For photos, times shown"],
+  reach: ["이 게시물을 본 계정 수", "Accounts that saw this post"],
+  skip: ["재생한 사람 중 3초 안에 넘긴 비율 — 낮을수록 첫 장면이 붙잡았다는 뜻 (Meta 추정치)", "Share of plays skipped within 3 seconds; lower means the opening held (Meta estimate)"],
+  watch: ["한 번 재생할 때 평균으로 본 시간", "Average time watched per play"],
+  saved: ["이 게시물을 저장한 횟수", "Times this post was saved"],
+  shares: ["이 게시물을 공유한 횟수", "Times this post was shared"],
+  likes: ["좋아요 수", "Likes"],
+  comments: ["댓글 수", "Comments"],
+  follows: ["이 게시물을 보고 팔로우한 계정 수", "Accounts that followed from this post"],
+  profile: ["이 게시물에서 프로필을 누른 횟수", "Profile visits from this post"],
+};
+const note = (k: keyof typeof NOTES, en: boolean) => NOTES[k][en ? 1 : 0];
+
 // ---- 탭 ----
+
+/** 기준일 — 탭 줄 오른쪽에 둔다 (components/view-tabs.tsx `aside`). 좁은 화면은 날짜만 */
+export function InsightsAsOf({ updatedAt }: { updatedAt: string }) {
+  const { lang } = useLang();
+  const d = md(kstDay(updatedAt));
+  return lang === "en" ? (
+    <>
+      As of {d}
+      <span className="hidden sm:inline"> · last 2 days still counting</span>
+    </>
+  ) : (
+    <>
+      {d} 기준
+      <span className="hidden sm:inline"> · 최근 2일은 집계 중</span>
+    </>
+  );
+}
 
 export function ChannelInsights({ channel, data: raw }: { channel: string; data: InsightsView }) {
   const { lang } = useLang();
@@ -616,15 +828,11 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
   const en = lang === "en";
   const w = data.week;
   const colored = data.posts.filter((p) => p.color).sort((a, b) => a.n - b.n);
-  const coloredReels = colored.filter((p) => p.type === "reel");
-  const skipRows = coloredReels.filter((p) => p.latest.skipRate !== undefined);
-  const watchRows = coloredReels.filter((p) => p.latest.avgWatch !== undefined);
+  const latestDay = data.posts.map((p) => p.latestDay).sort().at(-1) ?? kstDay(data.updatedAt);
   const reelsBoth = data.posts.filter((p) => p.type === "reel" && p.latest.skipRate !== undefined && p.latest.avgWatch !== undefined);
   const with7 = data.posts.filter((p) => p.reach7 !== undefined);
   const followerDays = data.days.filter((d) => d.followers !== undefined);
   const hasLines = colored.some((p) => p.series.filter((s) => s.views !== undefined).length >= 2);
-  const kindOf = (p: InsightPostView) => (p.type === "reel" ? (en ? "Reel" : "릴스") : en ? "Photo" : "사진");
-  const row = (p: InsightPostView, v: number): Row => ({ key: p.code, label: `#${p.n} ${kindOf(p)}`, v, color: colorOf(p) });
   const [media, setMedia] = useState<LightboxMedia | null>(null);
   const captionOf = (p: InsightPostView) => (en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0];
   const open = (p: InsightPostView) => {
@@ -648,9 +856,11 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
   const saves1k = per1k(w.saves, w.views);
   const fFirst = followerDays[0]?.followers;
   const fLast = followerDays[followerDays.length - 1]?.followers;
-  const kpis: [string, string, number | undefined, ReactNode][] = [
-    ["7일 조회", "7-day views", w.views, en ? "reels, posts and stories" : "릴스·게시물·스토리 합"],
-    ["도달한 계정", "Accounts reached", w.reach, en ? "unique accounts" : "중복 없이"],
+  const pw = data.prevWeek;
+  const kpiTip = ["views7", "reach7", "saves7", "engaged7", "followers"] as const;
+  const kpis: [string, string, number | undefined, ReactNode, number | undefined][] = [
+    ["7일 조회", "7-day views", w.views, en ? "reels, posts and stories" : "릴스·게시물·스토리 합", pw?.views],
+    ["도달한 계정", "Accounts reached", w.reach, en ? "unique accounts" : "중복 없이", pw?.reach],
     [
       "저장",
       "Saves",
@@ -666,8 +876,9 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
           </>
         )
       ) : undefined,
+      pw?.saves,
     ],
-    ["반응한 계정", "Accounts engaged", w.engaged, en ? `likes ${w.likes ?? "—"} · shares ${w.shares ?? "—"}` : `좋아요 ${w.likes ?? "—"} · 공유 ${w.shares ?? "—"}`],
+    ["반응한 계정", "Accounts engaged", w.engaged, en ? `likes ${w.likes ?? "—"} · shares ${w.shares ?? "—"}` : `좋아요 ${w.likes ?? "—"} · 공유 ${w.shares ?? "—"}`, pw?.engaged],
     [
       "팔로워",
       "Followers",
@@ -679,115 +890,59 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
         : en
           ? `tracking since ${md(kstDay(data.updatedAt))}`
           : `${md(kstDay(data.updatedAt))}부터 기록`,
+      undefined,
     ],
   ];
 
+  const hover = useHoverTip();
+  // 이 탭이 보일 때만(숨은 탭은 폭 0) 왼쪽 칸에 번호 목록을 띄운다
+  const [rootRef, rootW] = useWidth<HTMLDivElement>();
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => setSlot(document.getElementById("channel-aside")), []);
   return (
-    <div className="flex flex-col gap-3.5">
-      {/* 기준일은 화면 전체에 걸린 보조 표기 — 작은 글자로 KPI 위 오른쪽에 따로 둔다. 범례와 같은 크기로 붙어 있어 어디까지가 범례인지 갈리지 않았다 (12/12) */}
-      <p className="m-0 self-end font-sans text-xs text-muted">
-        {en
-          ? `As of ${md(kstDay(data.updatedAt))} · last 2 days still counting`
-          : `${md(kstDay(data.updatedAt))} 기준 · 최근 2일은 집계 중`}
-      </p>
-      {/* 5칸을 2+3으로 — 한 줄에 다 안 들어가는 폭에서 마지막 칸 하나만 다음 줄에 남지 않게 */}
-      <div className="grid grid-cols-6 gap-2 sm:gap-3">
-        {kpis.map(([ko, enL, n, d], i) => (
-          <div key={ko} className={`flex min-w-0 flex-col gap-1 rounded-lg border border-line bg-panel px-3 py-3 sm:px-4 sm:py-3.5 ${i < 2 ? "col-span-3" : "col-span-2"}`}>
-            <span className="text-sm text-muted">{en ? enL : ko}</span>
-            <span className="font-mono text-xl font-bold text-ink">{n === undefined ? "—" : fmtNum(n)}</span>
-            {d && <span className="text-xs text-muted">{d}</span>}
-          </div>
-        ))}
+    <div ref={rootRef} className="flex flex-col gap-3.5" {...hover.handlers}>
+      <HoverBubble tip={hover.tip} />
+      {slot && rootW > 0 && data.posts.length > 0 && createPortal(<PostKey posts={data.posts} en={en} onOpen={open} />, slot)}
+      {/* 좁은 화면은 5칸을 2+3으로 — 마지막 칸 하나만 다음 줄에 남지 않게. 넓은 화면은 한 줄 */}
+      <div className="grid grid-cols-6 gap-2 sm:gap-3 md:grid-cols-5">
+        {kpis.map(([ko, enL, n, d, prev], i) => {
+          // 7일 전에 읽은 7일 합과 견준다 — 값이 쌓이기 전에는 그리지 않는다
+          const diff = n !== undefined && prev ? Math.round(((n - prev) / prev) * 100) : undefined;
+          return (
+            <div key={ko} className={`flex min-w-0 flex-col gap-1 rounded-lg border border-line bg-panel px-3 py-3 sm:px-4 sm:py-3.5 md:col-span-1 ${i < 2 ? "col-span-3" : "col-span-2"}`}>
+              <span className="text-sm text-muted">
+                <span data-tip={note(kpiTip[i], en)} className={TIP_LABEL}>
+                  {en ? enL : ko}
+                </span>
+              </span>
+              <span className="font-mono text-xl font-bold text-ink">{n === undefined ? "—" : fmtNum(n)}</span>
+              {d && <span className="text-xs text-muted">{d}</span>}
+              {diff !== undefined && (
+                <span className={`font-mono text-xs ${diff > 0 ? "text-accent" : diff < 0 ? "text-warn" : "text-muted"}`}>
+                  {en ? `${diff > 0 ? "+" : ""}${diff}% vs prior week` : `지난 7일보다 ${diff > 0 ? "+" : ""}${diff}%`}
+                </span>
+              )}
+            </div>
+          );
+        })}
       </div>
 
-      {/* 그래프 색 범례 — 아래 그래프들이 같이 쓰는 색이라 KPI와 그래프 사이에 테두리 칸으로 묶는다 */}
-      {colored.length > 0 && (
-        <div className="flex flex-col gap-2 rounded-lg border border-line px-3 py-2.5 sm:px-4">
-          <span className="text-xs text-muted">{en ? "Chart colors" : "그래프 색"}</span>
-          <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1.5 p-0 text-sm text-ink-soft">
-            {colored.map((p) => (
-              <li key={p.code} className="flex min-w-0 max-w-full">
-                {/* 그래프의 #번호가 어떤 게시물인지 — 범례를 누르면 그 게시물을 팝업으로 연다 */}
-                {postMedia(p, captionOf(p)) ? (
-                  <button
-                    type="button"
-                    onClick={() => open(p)}
-                    aria-label={postMediaLabel(p, `#${p.n} ${captionOf(p)}`, en)}
-                    className="hit relative flex min-w-0 max-w-full cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 text-left text-sm text-ink-soft transition-colors duration-150 hover:text-ink"
-                  >
-                    <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />
-                    <span className="truncate underline decoration-line-strong decoration-1 underline-offset-[3px]">
-                      <span className="font-mono tabular-nums text-ink">#{p.n}</span> {captionOf(p)}
-                    </span>
-                  </button>
-                ) : (
-                  <span className="flex min-w-0 items-center gap-1.5">
-                    <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />
-                    <span className="truncate">
-                      <span className="font-mono tabular-nums text-ink">#{p.n}</span> {captionOf(p)}
-                    </span>
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
+      {data.posts.length > 0 && (
+        <Panel title={en ? "Each post" : "게시물별 값"} note={en ? `Values as of ${md(latestDay)}` : `${md(latestDay)} 기준 값`}>
+          <PostTable posts={data.posts} tone={tone} en={en} onOpen={open} />
+        </Panel>
       )}
 
-      <Grid2>
-        {colored.length > 0 && (
-          <Panel title={en ? "Plays per post so far" : "게시물별 재생 · 지금까지"}>
-            <HBars
-              label={en ? "Plays per post" : "게시물별 재생"}
-              rows={colored.map((p) => row(p, p.latest.views ?? 0))}
-              max={niceMax(Math.max(...colored.map((p) => p.latest.views ?? 0)))}
-            />
-          </Panel>
-        )}
-        {data.days.some((d) => d.reach !== undefined) && (
-          <Panel
-            title={en ? "Accounts reached by day, and posts" : "날짜별 도달한 계정과 게시"}
-            note={en ? "Dots: days with a post" : "점: 게시한 날"}
-          >
-            <ReachColumns days={data.days} posts={data.posts} en={en} />
-          </Panel>
-        )}
-      </Grid2>
+      {data.days.some((d) => d.reach !== undefined) && (
+        <Panel title={en ? "Accounts reached by day, and posts" : "날짜별 도달한 계정과 게시"} note={en ? "Dots: days with a post" : "점: 게시한 날"}>
+          <ReachColumns days={data.days} posts={data.posts} en={en} />
+        </Panel>
+      )}
 
       {hasLines && (
         <Panel title={en ? "Cumulative plays by days since posting" : "올린 뒤 며칠째 누적 재생"}>
           <CumulativeViews posts={colored} en={en} />
         </Panel>
-      )}
-
-      {(skipRows.length > 0 || watchRows.length > 0) && (
-        <Grid2>
-          {skipRows.length > 0 && (
-            <Panel title={en ? "Skipped within 3 seconds · reels" : "3초 안에 넘긴 비율 · 릴스"} tag={en ? "Meta estimate" : "Meta 추정치"}>
-              <HBars
-                label={en ? "Skipped within 3 seconds" : "3초 안에 넘긴 비율"}
-                rows={skipRows.map((p) => row(p, p.latest.skipRate ?? 0))}
-                max={100}
-                unit="%"
-                avg={skipRows.length > 1 ? mean(skipRows.map((p) => p.latest.skipRate ?? 0)) : undefined}
-                avgLabel={en ? `average of ${skipRows.length} reels` : `릴스 ${skipRows.length}개 평균`}
-              />
-            </Panel>
-          )}
-          {watchRows.length > 0 && (
-            <Panel title={en ? "Average watch time · reels" : "평균 시청 시간 · 릴스"}>
-              <HBars
-                label={en ? "Average watch time" : "평균 시청 시간"}
-                rows={watchRows.map((p) => row(p, p.latest.avgWatch ?? 0))}
-                max={niceMax(Math.max(...watchRows.map((p) => p.latest.avgWatch ?? 0)))}
-                unit={en ? "s" : "초"}
-                avg={watchRows.length > 1 ? mean(watchRows.map((p) => p.latest.avgWatch ?? 0)) : undefined}
-                avgLabel={en ? `average of ${watchRows.length} reels` : `릴스 ${watchRows.length}개 평균`}
-              />
-            </Panel>
-          )}
-        </Grid2>
       )}
 
       {reelsBoth.length >= 5 && (
@@ -824,16 +979,6 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
         </Grid2>
       )}
 
-      {data.posts.length > 0 && (
-        <section className="mt-2 flex flex-col gap-3">
-          <h3 className="m-0 text-base font-medium text-ink">{en ? "Each post" : "게시물별 값"}</h3>
-          <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))]">
-            {data.posts.map((p) => (
-              <PostCard key={p.code} p={p} tone={tone} en={en} onOpen={open} />
-            ))}
-          </div>
-        </section>
-      )}
       {media && <MediaLightbox media={media} onClose={() => setMedia(null)} />}
     </div>
   );

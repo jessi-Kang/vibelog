@@ -26,6 +26,16 @@ export interface InsightPost {
   snaps: Record<string, PostSnap>;
 }
 
+export interface WeekSums {
+  views?: number;
+  reach?: number;
+  interactions?: number;
+  engaged?: number;
+  likes?: number;
+  shares?: number;
+  saves?: number;
+}
+
 export interface ChannelInsights {
   updatedAt: string;
   account: {
@@ -33,7 +43,9 @@ export interface ChannelInsights {
     /** 날짜별 도달한 계정 수, 팔로워 수(팔로워 100명부터 Meta가 준다) */
     days: Record<string, { reach?: number; followers?: number }>;
     /** 최근 7일 합 — 읽은 날의 값 */
-    week?: { views?: number; reach?: number; interactions?: number; engaged?: number; likes?: number; shares?: number; saves?: number };
+    week?: WeekSums;
+    /** 읽은 날(KST)별 7일 합 — week는 밤마다 덮이므로 지난 주와 견주려고 날짜째 쌓는다 (12/14부터) */
+    weeks?: Record<string, WeekSums>;
   };
   /** 게시물 주소의 짧은 코드(instagram.com/reel/<코드>/)별 */
   posts: Record<string, InsightPost>;
@@ -89,7 +101,9 @@ export interface InsightPostView {
 export interface InsightsView {
   updatedAt: string;
   followers?: number;
-  week: NonNullable<ChannelInsights["account"]["week"]>;
+  week: WeekSums;
+  /** 7일 전에 읽은 7일 합 — 있으면 숫자 칸이 지난 주와 견준다 */
+  prevWeek?: WeekSums;
   days: { date: string; reach?: number; followers?: number }[];
   /** 새 게시물부터 */
   posts: InsightPostView[];
@@ -137,9 +151,22 @@ export function buildInsightsView(store: ChannelInsights, channelPosts: ChannelP
     updatedAt: store.updatedAt,
     ...(store.account.followers !== undefined ? { followers: store.account.followers } : {}),
     week: store.account.week ?? {},
+    ...prevWeekOf(store),
     days,
     posts: posts.reverse(),
   };
+}
+
+/** 마지막으로 읽은 날에서 7일 전(없으면 6·8일 전)의 7일 합 */
+function prevWeekOf(store: ChannelInsights): { prevWeek?: WeekSums } {
+  const weeks = store.account.weeks ?? {};
+  const last = Object.keys(weeks).sort().at(-1);
+  if (!last) return {};
+  for (const back of [7, 6, 8]) {
+    const d = new Date(Date.parse(`${last}T00:00:00Z`) - back * 86400_000).toISOString().slice(0, 10);
+    if (weeks[d]) return { prevWeek: weeks[d] };
+  }
+  return {};
 }
 
 // ---- 반응 판정 (채널로그 글의 "반응" 섹션) ----
