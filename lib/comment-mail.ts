@@ -16,7 +16,7 @@ const ADMIN_EVERY_MS = 10 * 60 * 1000;
 
 function kst(d: Date): string {
   const k = new Date(d.getTime() + 9 * 3600 * 1000);
-  return `${k.getUTCMonth() + 1}/${k.getUTCDate()} ${String(k.getUTCHours()).padStart(2, "0")}:${String(k.getUTCMinutes()).padStart(2, "0")}`;
+  return `${k.toISOString().slice(0, 10)} ${String(k.getUTCHours()).padStart(2, "0")}:${String(k.getUTCMinutes()).padStart(2, "0")}`;
 }
 
 function mailPost(postId: string): MailPost | null {

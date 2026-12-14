@@ -23,7 +23,7 @@ import { useOpenParam } from "./share";
 import type { LabResearchCard } from "@/lib/lab-sources";
 
 const PAGE = 20;
-const day = (at: string) => at.slice(5, 10).replace("-", ".");
+const day = (at: string) => new Date(new Date(at).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 
 type Note = LabNote & { logHref?: string };
 
@@ -49,7 +49,7 @@ function MoreButton({ left, onClick }: { left: number; onClick: () => void }) {
 const fullTime = (at: string) => {
   const k = new Date(new Date(at).getTime() + 9 * 3600_000);
   if (Number.isNaN(k.getTime())) return at.slice(0, 10);
-  return `${k.getUTCFullYear()}.${k.getUTCMonth() + 1}.${k.getUTCDate()} ${String(k.getUTCHours()).padStart(2, "0")}:${String(k.getUTCMinutes()).padStart(2, "0")}`;
+  return `${k.toISOString().slice(0, 10)} ${String(k.getUTCHours()).padStart(2, "0")}:${String(k.getUTCMinutes()).padStart(2, "0")}`;
 };
 
 /**

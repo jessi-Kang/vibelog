@@ -27,7 +27,9 @@ const GRID = "var(--color-line)";
 const AXIS = "var(--color-line-strong)";
 const kst = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000);
 const kstDay = (iso: string) => kst(iso).toISOString().slice(0, 10);
-const md = (day: string) => `${Number(day.slice(5, 7))}.${Number(day.slice(8, 10))}`;
+// 화면 글자·말풍선의 날짜는 연도까지 쓴다(2026-12-14, 사이트 날짜 표기와 같다). 그래프 축 눈금만 좁아서 월.일로 줄인다 — 위 제목·기준일이 연도를 말한다 (12/14)
+const md = (day: string) => day;
+const tick = (day: string) => `${Number(day.slice(5, 7))}.${Number(day.slice(8, 10))}`;
 const per1k = (v: number | undefined, views: number | undefined) =>
   v === undefined || !views || views < 100 ? undefined : Math.round((v / views) * 10000) / 10;
 const mean = (xs: number[]) => Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 10) / 10;
@@ -151,7 +153,7 @@ function ReachColumns({ days, posts, en }: { days: InsightsView["days"]; posts: 
                   )}
                   {(last.length - 1 - i) % every === 0 && (
                     <Txt x={cx} y={H - 8} textAnchor="middle">
-                      {W < 400 || bw < 44 ? String(Number(d.date.slice(8))) : md(d.date)}
+                      {W < 400 || bw < 44 ? String(Number(d.date.slice(8))) : tick(d.date)}
                     </Txt>
                   )}
                   {ps.map((p, j) => (
@@ -596,7 +598,7 @@ function FollowerLine({ days, posts, en }: { days: InsightsView["days"]; posts: 
             )}
             {tickDays.map((d) => (
               <Txt key={d.date} x={x(d.date)} y={H - 8} textAnchor="middle">
-                {md(d.date)}
+                {tick(d.date)}
               </Txt>
             ))}
             <polyline points={pts.map((d) => `${x(d.date)},${y(d.followers)}`).join(" ")} fill="none" stroke="var(--color-accent)" strokeWidth={2} strokeLinejoin="round" />
@@ -645,7 +647,7 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
   const kind = (p: InsightPostView) => (p.type === "reel" ? (en ? "Reel" : "릴스") : p.count ? multiKind(p.count, p.videos, en) : en ? "Photo" : "사진");
   const when = (p: InsightPostView) => {
     const t = kst(p.postedAt);
-    return `${t.getUTCMonth() + 1}.${t.getUTCDate()} ${String(t.getUTCHours()).padStart(2, "0")}:${String(t.getUTCMinutes()).padStart(2, "0")}`;
+    return `${kstDay(p.postedAt)} ${String(t.getUTCHours()).padStart(2, "0")}:${String(t.getUTCMinutes()).padStart(2, "0")}`;
   };
   const cover = (p: InsightPostView, cls: string) =>
     postMedia(p, caption(p)) ? (
@@ -1022,8 +1024,8 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
       data.followers,
       followerDays.length >= 2 && fFirst !== undefined && fLast !== undefined
         ? en
-          ? `${fLast - fFirst >= 0 ? "+" : ""}${fLast - fFirst} since ${md(followerDays[0].date)}`
-          : `${md(followerDays[0].date)}부터 ${fLast - fFirst >= 0 ? "+" : ""}${fLast - fFirst}`
+          ? `${fLast - fFirst >= 0 ? "+" : ""}${fLast - fFirst} · since ${md(followerDays[0].date)}`
+          : `${fLast - fFirst >= 0 ? "+" : ""}${fLast - fFirst} · ${md(followerDays[0].date)}부터`
         : en
           ? `tracking since ${md(kstDay(data.updatedAt))}`
           : `${md(kstDay(data.updatedAt))}부터 기록`,
@@ -1053,7 +1055,16 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
                 </span>
               </span>
               <span className="font-mono text-xl font-bold text-ink">{n === undefined ? "—" : fmtNum(n)}</span>
-              {d && <span className="text-xs text-muted">{d}</span>}
+              {/* " · "로 나눈 덩어리째 줄을 넘긴다 — "+6"이나 숫자 하나만 다음 줄로 떨어지지 않게 */}
+              {d && (
+                <span className="flex flex-wrap gap-x-1 text-xs text-muted">
+                  {typeof d === "string"
+                    ? d.split(" · ").map((t, ti, all) => (
+                        <span key={ti} className="inline-block">{ti < all.length - 1 ? `${t} ·` : t}</span>
+                      ))
+                    : d}
+                </span>
+              )}
               {diff !== undefined && (
                 <span className={`font-mono text-xs ${diff > 0 ? "text-accent" : diff < 0 ? "text-warn" : "text-muted"}`}>
                   {en ? `${diff > 0 ? "+" : ""}${diff}% vs prior week` : `지난 7일보다 ${diff > 0 ? "+" : ""}${diff}%`}

@@ -618,7 +618,7 @@ export function PostClient({
                     {i + 1}
                   </span>
                   <span className="font-sans text-xs font-medium text-ink">{kindOf(p)}</span>
-                  <span className="font-mono text-2xs text-muted">{p.postedAt.slice(5, 10).replace("-", ".")}</span>
+                  <span className="font-mono text-2xs text-muted">{new Date(new Date(p.postedAt).getTime() + 9 * 3600_000).toISOString().slice(0, 10)}</span>
                   {p.hidden && <HiddenChip by="cpost" />}
                 </span>
                 <span className="line-clamp-3 font-sans text-sm leading-normal text-ink-soft">{captionTitle(caption)}</span>

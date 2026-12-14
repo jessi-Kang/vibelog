@@ -19,7 +19,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function kstMd(iso: string): string {
   const t = new Date(new Date(iso).getTime() + 9 * 3600_000);
-  return Number.isNaN(t.getTime()) ? "" : `${t.getUTCMonth() + 1}/${t.getUTCDate()}`;
+  return Number.isNaN(t.getTime()) ? "" : t.toISOString().slice(0, 10);
 }
 
 function fmtVal(m: Pick<ReactionMetric, "key">, v: number, en: boolean): string {
