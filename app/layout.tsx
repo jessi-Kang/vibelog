@@ -43,7 +43,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
-  },  // Google Search Console 소유 확인 — 지우면 확인이 풀린다. 공개되는 값이라 비밀이 아니다
+  },
+  // Google Search Console 소유 확인 — 지우면 확인이 풀린다. 공개되는 값이라 비밀이 아니다
   verification: { google: "5XX8RxfxWvAD18ItJ59nBQ9DeIkNfCGlOhzGGGb06gI" },
 };
 
