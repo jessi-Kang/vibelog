@@ -8,7 +8,8 @@
  * 산점도는 릴스 5개부터, 요일·시간 칸은 7일 값이 있는 게시물 20개부터, 팔로워 선은 7일 치부터.
  * 식별색은 최근 게시물 4개에만 주고(--color-post-1..4), 그보다 오래된 게시물은 회색이다 — 색을 돌려 쓰지 않는다.
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useLang } from "./lang";
 import { fmtNum } from "@/lib/format";
@@ -139,7 +140,7 @@ function ReachColumns({ days, posts, en }: { days: InsightsView["days"]; posts: 
                 <g key={d.date}>
                   {n > 0 && (
                     <path d={colPath(cx - w / 2, y(0), w, y(n))} fill={AXIS}>
-                      <title>{`${md(d.date)} ${en ? "accounts reached" : "도달한 계정"} ${fmtNum(n)}`}</title>
+                      <desc>{`${md(d.date)} ${en ? "accounts reached" : "도달한 계정"} ${fmtNum(n)}${ps.length ? ` · ${en ? "posted" : "게시"} ${ps.map((q) => `#${q.n}`).join(" ")}` : ""}`}</desc>
                     </path>
                   )}
                   {n >= max * 0.05 && bw >= 30 && (
@@ -154,7 +155,7 @@ function ReachColumns({ days, posts, en }: { days: InsightsView["days"]; posts: 
                   )}
                   {ps.map((p, j) => (
                     <circle key={p.code} cx={cx - (ps.length - 1) * 6 + j * 12} cy={12} r={5} fill={colorOf(p)} stroke="var(--color-panel)" strokeWidth={2}>
-                      <title>{`#${p.n} ${en ? "posted" : "게시"}`}</title>
+                      <desc>{`#${p.n} ${en ? "posted" : "게시"}`}</desc>
                     </circle>
                   ))}
                 </g>
@@ -203,7 +204,7 @@ function ReactionMultiples({ posts, en }: { posts: InsightPostView[]; en: boolea
                       <g key={p.code}>
                         {v !== undefined && v > 0 && (
                           <path d={colPath(x0, H - B, bw, top)} fill={colorOf(p)}>
-                            <title>{`#${p.n} · ${en ? `${enName} per 1,000 plays` : `1,000 재생당 ${ko}`} ${v}`}</title>
+                            <desc>{`#${p.n} · ${en ? `${enName} per 1,000 plays` : `1,000 재생당 ${ko}`} ${v}`}</desc>
                           </path>
                         )}
                         <Txt num x={x0 + bw / 2} y={top - 5} textAnchor="middle">
@@ -272,7 +273,7 @@ function CumulativeViews({ posts, en }: { posts: InsightPostView[]; en: boolean 
                   <polyline points={pts.map((s) => `${x(s.age)},${y(s.views ?? 0)}`).join(" ")} fill="none" stroke={colorOf(p)} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
                   {pts.map((s) => (
                     <circle key={s.age} cx={x(s.age)} cy={y(s.views ?? 0)} r={8} fill="transparent">
-                      <title>{`#${p.n} · ${s.age}${en ? "d" : "일째"} ${fmtNum(s.views ?? 0)}`}</title>
+                      <desc>{`#${p.n} · ${en ? `day ${s.age}, ${fmtNum(s.views ?? 0)} plays so far` : `올린 뒤 ${s.age}일째 누적 재생 ${fmtNum(s.views ?? 0)}`}`}</desc>
                     </circle>
                   ))}
                 </g>
@@ -308,7 +309,9 @@ function SkipWatchScatter({ reels, en }: { reels: InsightPostView[]; en: boolean
         return (
           <Svg w={W} h={H} label={`${en ? "Reels: 3-second skip rate and average watch time" : "릴스 3초 이탈과 평균 시청"}: ${pts.map((d) => `#${d.p.n} ${d.sx}% ${d.wy}${en ? "s" : "초"}`).join(", ")}`}>
             {/* 평균보다 덜 넘기고 오래 본 자리 */}
-            <rect x={L} y={T} width={Math.max(0, x(ax) - L)} height={Math.max(0, y(ay) - T)} fill="var(--color-accent-soft)" />
+            <rect x={L} y={T} width={Math.max(0, x(ax) - L)} height={Math.max(0, y(ay) - T)} fill="var(--color-accent-soft)">
+              <desc>{en ? `Skip rate below the average (${ax}%) and watch time above the average (${ay}s)` : `3초 이탈이 평균(${ax}%)보다 낮고 평균 시청이 평균(${ay}초)보다 긴 자리`}</desc>
+            </rect>
             <Txt x={L + 6} y={T + 16} className="fill-accent">
               {en ? "fewer skips, longer watch" : "덜 넘기고 오래 봄"}
             </Txt>
@@ -327,11 +330,11 @@ function SkipWatchScatter({ reels, en }: { reels: InsightPostView[]; en: boolean
             {pts.map((d) =>
               d.p.color ? (
                 <circle key={d.p.code} cx={x(d.sx)} cy={y(d.wy)} r={6} fill={colorOf(d.p)} stroke="var(--color-panel)" strokeWidth={2}>
-                  <title>{`#${d.p.n} · ${d.sx}% · ${d.wy}${en ? "s" : "초"}`}</title>
+                  <desc>{`#${d.p.n} · ${en ? "3s skip" : "3초 이탈"} ${d.sx}% · ${en ? "avg watch" : "평균 시청"} ${d.wy}${en ? "s" : "초"}`}</desc>
                 </circle>
               ) : (
-                <circle key={d.p.code} cx={x(d.sx)} cy={y(d.wy)} r={5} fill="none" stroke="var(--color-muted)" strokeWidth={1.5}>
-                  <title>{`#${d.p.n} · ${d.sx}% · ${d.wy}${en ? "s" : "초"}`}</title>
+                <circle key={d.p.code} cx={x(d.sx)} cy={y(d.wy)} r={5} fill="transparent" stroke="var(--color-muted)" strokeWidth={1.5}>
+                  <desc>{`#${d.p.n} · ${en ? "3s skip" : "3초 이탈"} ${d.sx}% · ${en ? "avg watch" : "평균 시청"} ${d.wy}${en ? "s" : "초"}`}</desc>
                 </circle>
               ),
             )}
@@ -386,7 +389,7 @@ function PostTimeMatrix({ posts, en }: { posts: InsightPostView[]; en: boolean }
                 return (
                   <g key={`${di}-${si}`}>
                     <rect x={L + cw * di} y={T + ch * si} width={cw} height={ch} fill={v === undefined ? "var(--color-panel2)" : "var(--color-accent)"} fillOpacity={v === undefined ? 1 : f} stroke={GRID} strokeWidth={1}>
-                      <title>{v === undefined ? `${en ? DOW_EN[di] : DOW_KO[di]} ${h}${en ? "h" : "시"} —` : `${en ? DOW_EN[di] : DOW_KO[di]} ${h}${en ? "h" : "시"} · ${fmtNum(v)}`}</title>
+                      <desc>{v === undefined ? `${en ? DOW_EN[di] : DOW_KO[di]} ${h}${en ? "h" : "시"} —` : `${en ? DOW_EN[di] : DOW_KO[di]} ${h}${en ? "h" : "시"} · ${fmtNum(v)}`}</desc>
                     </rect>
                     {v !== undefined && (
                       <Txt num x={L + cw * di + cw / 2} y={T + ch * si + ch / 2 + 4} textAnchor="middle" className={f > 0.55 ? "fill-accent-ink" : "fill-ink"}>
@@ -462,7 +465,7 @@ function FollowerLine({ days, posts, en }: { days: InsightsView["days"]; posts: 
             <polyline points={pts.map((d) => `${x(d.date)},${y(d.followers)}`).join(" ")} fill="none" stroke="var(--color-accent)" strokeWidth={2} strokeLinejoin="round" />
             {pts.map((d) => (
               <circle key={d.date} cx={x(d.date)} cy={y(d.followers)} r={8} fill="transparent">
-                <title>{`${md(d.date)} ${en ? "followers" : "팔로워"} ${d.followers}`}</title>
+                <desc>{`${md(d.date)} ${en ? "followers" : "팔로워"} ${d.followers}`}</desc>
               </circle>
             ))}
             <Txt num x={x(lastPt.date)} y={y(lastPt.followers) - 10} textAnchor="end">
@@ -473,7 +476,7 @@ function FollowerLine({ days, posts, en }: { days: InsightsView["days"]; posts: 
               .map((p, i, all) => (
                 // 같은 날 올린 게시물은 위로 쌓는다 — 한 점에 겹치면 하나만 보였다
                 <circle key={p.code} cx={x(kstDay(p.postedAt))} cy={H - B - 10 * all.slice(0, i).filter((q) => kstDay(q.postedAt) === kstDay(p.postedAt)).length} r={4} fill={colorOf(p)} stroke="var(--color-panel)" strokeWidth={2}>
-                  <title>{`#${p.n} ${en ? "posted" : "게시"} ${md(kstDay(p.postedAt))}`}</title>
+                  <desc>{`#${p.n} ${en ? "posted" : "게시"} ${md(kstDay(p.postedAt))}`}</desc>
                 </circle>
               ))}
           </Svg>
@@ -550,7 +553,7 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
           [en ? "Profile" : "프로필", v(p.latest.profileVisits)],
         ];
   const TH = "px-2.5 py-2 text-right text-xs font-normal text-muted whitespace-nowrap";
-  const TD = "px-2.5 py-2.5 text-right font-mono text-sm tabular-nums whitespace-nowrap align-top";
+  const TD = "px-2.5 py-2.5 text-right font-mono text-sm tabular-nums whitespace-nowrap align-middle";
   return (
     <>
       {/* 넓은 화면 — 표 */}
@@ -558,14 +561,24 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
         <thead>
           <tr className="border-b border-line">
             <th className="px-2.5 py-2 text-left text-xs font-normal text-muted">{en ? "Post" : "게시물"}</th>
-            <th className={TH}>{en ? "Plays" : "재생"}</th>
-            <th className={TH}>{en ? "Reach" : "도달"}</th>
-            <th className={TH}>{en ? "3s skip" : "3초 이탈"}</th>
-            <th className={TH}>{en ? "Avg watch" : "평균 시청"}</th>
-            <th className={TH}>{en ? "Saves" : "저장"}</th>
-            <th className={TH}>{en ? "Shares" : "공유"}</th>
-            <th className={TH}>{en ? "Likes" : "좋아요"}</th>
-            <th className={TH}>{en ? "Comments" : "댓글"}</th>
+            {(
+              [
+                ["plays", "Plays", "재생"],
+                ["reach", "Reach", "도달"],
+                ["skip", "3s skip", "3초 이탈"],
+                ["watch", "Avg watch", "평균 시청"],
+                ["saved", "Saves", "저장"],
+                ["shares", "Shares", "공유"],
+                ["likes", "Likes", "좋아요"],
+                ["comments", "Comments", "댓글"],
+              ] as const
+            ).map(([k, e, ko]) => (
+              <th key={k} className={TH}>
+                <span data-tip={note(k, en)} className={TIP_LABEL}>
+                  {en ? e : ko}
+                </span>
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody>
@@ -573,7 +586,7 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
             const reel = p.type === "reel";
             return (
               <tr key={p.code} className="border-b border-line last:border-b-0">
-                <td className="py-2.5 pl-0 pr-2.5 align-top">
+                <td className="py-2.5 pl-0 pr-2.5 align-middle">
                   <div className="flex min-w-0 gap-3">
                     {cover(p, "w-10")}
                     <div className="min-w-0 flex-1">
@@ -584,10 +597,10 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
                     </div>
                   </div>
                 </td>
-                <td className={`${TD} text-ink`}>
+                <td className={`${TD} relative text-ink`}>
                   {v(p.latest.views)}
-                  {/* 재생 수끼리 견주는 막대 — 게시물별 재생 그래프를 대신한다 */}
-                  <span className="mt-1.5 block h-1 rounded-full bg-panel2" aria-hidden>
+                  {/* 재생 수끼리 견주는 막대 — 게시물별 재생 그래프를 대신한다. 숫자 줄 높이를 늘리지 않게 숫자 아래에 띄운다 (옆 칸 숫자와 가운데가 어긋났다) */}
+                  <span className="absolute inset-x-2.5 top-[calc(50%+13px)] block h-1 rounded-full bg-panel2" aria-hidden>
                     <span className="block h-1 rounded-full" style={{ width: `${Math.max(4, ((p.latest.views ?? 0) / maxViews) * 100)}%`, background: colorOf(p) }} />
                   </span>
                 </td>
@@ -612,6 +625,7 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
             [en ? "Reach" : "도달", v(p.latest.reach)],
             ...special(p),
           ];
+          const cellTip = (["plays", "reach", ...(p.type === "reel" ? ["skip", "watch"] : ["follows", "profile"])] as (keyof typeof NOTES)[]).map((k) => note(k, en));
           const rest = [
             [en ? "Saves" : "저장", p.latest.saved],
             [en ? "Shares" : "공유", p.latest.shares],
@@ -625,8 +639,8 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
                 {head(p)}
               </div>
               <dl className="m-0 grid grid-cols-4 gap-px overflow-hidden rounded-md border border-line bg-line">
-                {cells.map(([k, val, tn]) => (
-                  <div key={k} className="flex min-w-0 flex-col gap-0.5 bg-panel2 px-2 py-1.5">
+                {cells.map(([k, val, tn], ci) => (
+                  <div key={k} data-tip={cellTip[ci]} className="flex min-w-0 flex-col gap-0.5 bg-panel2 px-2 py-1.5">
                     <dt className="truncate text-2xs text-muted">{k}</dt>
                     <dd className={`m-0 font-mono text-sm font-bold tabular-nums ${toneCls(tn as "good" | "bad" | undefined)}`}>{val}</dd>
                   </div>
@@ -650,6 +664,103 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
   );
 }
 
+
+// ---- 마우스를 올리면 뜨는 설명 ----
+//
+// 그래프의 막대·점은 <desc>에, 값 이름(숫자 칸·표 머리)은 data-tip에 설명을 둔다. 탭 칸 하나가 마우스 올림을 받아
+// 그 요소 위에 말풍선을 띄운다 — 폰은 누르면 뜬다. 브라우저 기본 title 말풍선은 1초 넘게 늦게 뜨고 폰에선 안 떠서
+// 그래프에 무엇이 그려졌는지 알 길이 없었다 (12/14).
+
+interface Tip {
+  text: string;
+  x: number;
+  y: number;
+  below: boolean;
+}
+
+function tipOf(el: Element | null, root: Element): { text: string; el: Element } | undefined {
+  for (let n = el; n && n !== root; n = n.parentElement) {
+    const data = n.getAttribute("data-tip");
+    if (data) return { text: data, el: n };
+    const desc = n.querySelector(":scope > desc");
+    if (desc?.textContent) return { text: desc.textContent, el: n };
+  }
+  return undefined;
+}
+
+function useHoverTip() {
+  const [tip, setTip] = useState<Tip | null>(null);
+  const cur = useRef<Element | null>(null);
+  const show = useCallback((e: React.PointerEvent<HTMLElement>) => {
+    const hit = tipOf(e.target as Element, e.currentTarget);
+    if (!hit) {
+      cur.current = null;
+      setTip(null);
+      return;
+    }
+    if (hit.el === cur.current) return;
+    cur.current = hit.el;
+    const r = hit.el.getBoundingClientRect();
+    const below = r.top < 140;
+    setTip({ text: hit.text, x: r.left + r.width / 2, y: below ? r.bottom : r.top, below });
+  }, []);
+  const hide = useCallback(() => {
+    cur.current = null;
+    setTip(null);
+  }, []);
+  useEffect(() => {
+    if (!tip) return;
+    window.addEventListener("scroll", hide, { passive: true });
+    return () => window.removeEventListener("scroll", hide);
+  }, [tip, hide]);
+  // 손가락은 떼는 순간 pointerleave가 와서 말풍선이 바로 닫힌다 — 터치는 다음 누르기·스크롤로 닫는다
+  const leave = useCallback((e: React.PointerEvent<HTMLElement>) => e.pointerType === "mouse" && hide(), [hide]);
+  return { tip, handlers: { onPointerOver: show, onPointerDown: show, onPointerLeave: leave } };
+}
+
+function HoverBubble({ tip }: { tip: Tip | null }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [left, setLeft] = useState<number | null>(null);
+  useEffect(() => {
+    if (!tip || !ref.current) return setLeft(null);
+    const w = ref.current.offsetWidth;
+    setLeft(Math.min(Math.max(16, tip.x - w / 2), window.innerWidth - 16 - w));
+  }, [tip]);
+  if (!tip || typeof document === "undefined") return null;
+  return createPortal(
+    <div
+      ref={ref}
+      role="tooltip"
+      className="pointer-events-none fixed z-50 max-w-[min(320px,calc(100vw-32px))] rounded-md border border-line-strong bg-panel2 px-3 py-2 font-sans text-xs leading-[1.6] text-ink shadow-lg"
+      style={{ left: left ?? tip.x, top: tip.y, transform: tip.below ? "translateY(8px)" : "translateY(calc(-100% - 8px))", visibility: left === null ? "hidden" : "visible" }}
+    >
+      {tip.text}
+    </div>,
+    document.body,
+  );
+}
+
+/** 값 이름 — 점선 밑줄을 긋고 data-tip에 뜻을 둔다 */
+const TIP_LABEL = "cursor-help underline decoration-line-strong decoration-dotted decoration-1 underline-offset-[3px]";
+
+const NOTES: Record<string, [string, string]> = {
+  views7: ["최근 7일 동안 릴스·게시물·스토리가 화면에 나온 횟수", "Times your reels, posts and stories were shown in the last 7 days"],
+  reach7: ["최근 7일 동안 한 번이라도 본 계정 수 — 같은 계정은 한 번만 센다", "Accounts that saw anything in the last 7 days, each counted once"],
+  saves7: ["최근 7일 동안 게시물을 저장한 횟수", "Times your posts were saved in the last 7 days"],
+  engaged7: ["최근 7일 동안 좋아요·댓글·저장·공유 중 하나라도 한 계정 수", "Accounts that liked, commented, saved or shared in the last 7 days"],
+  followers: ["지금 팔로워 수", "Current followers"],
+  plays: ["릴스가 재생된 횟수 — 다시 본 것도 센다. 사진은 화면에 나온 횟수", "Times the reel was played, replays included. For photos, times shown"],
+  reach: ["이 게시물을 본 계정 수", "Accounts that saw this post"],
+  skip: ["재생한 사람 중 3초 안에 넘긴 비율 — 낮을수록 첫 장면이 붙잡았다는 뜻 (Meta 추정치)", "Share of plays skipped within 3 seconds; lower means the opening held (Meta estimate)"],
+  watch: ["한 번 재생할 때 평균으로 본 시간", "Average time watched per play"],
+  saved: ["이 게시물을 저장한 횟수", "Times this post was saved"],
+  shares: ["이 게시물을 공유한 횟수", "Times this post was shared"],
+  likes: ["좋아요 수", "Likes"],
+  comments: ["댓글 수", "Comments"],
+  follows: ["이 게시물을 보고 팔로우한 계정 수", "Accounts that followed from this post"],
+  profile: ["이 게시물에서 프로필을 누른 횟수", "Profile visits from this post"],
+};
+const note = (k: keyof typeof NOTES, en: boolean) => NOTES[k][en ? 1 : 0];
 
 // ---- 탭 ----
 
@@ -708,6 +819,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
   const fFirst = followerDays[0]?.followers;
   const fLast = followerDays[followerDays.length - 1]?.followers;
   const pw = data.prevWeek;
+  const kpiTip = ["views7", "reach7", "saves7", "engaged7", "followers"] as const;
   const kpis: [string, string, number | undefined, ReactNode, number | undefined][] = [
     ["7일 조회", "7-day views", w.views, en ? "reels, posts and stories" : "릴스·게시물·스토리 합", pw?.views],
     ["도달한 계정", "Accounts reached", w.reach, en ? "unique accounts" : "중복 없이", pw?.reach],
@@ -744,8 +856,10 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
     ],
   ];
 
+  const hover = useHoverTip();
   return (
-    <div className="flex flex-col gap-3.5">
+    <div className="flex flex-col gap-3.5" {...hover.handlers}>
+      <HoverBubble tip={hover.tip} />
       {/* 좁은 화면은 5칸을 2+3으로 — 마지막 칸 하나만 다음 줄에 남지 않게. 넓은 화면은 한 줄 */}
       <div className="grid grid-cols-6 gap-2 sm:gap-3 md:grid-cols-5">
         {kpis.map(([ko, enL, n, d, prev], i) => {
@@ -753,7 +867,11 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
           const diff = n !== undefined && prev ? Math.round(((n - prev) / prev) * 100) : undefined;
           return (
             <div key={ko} className={`flex min-w-0 flex-col gap-1 rounded-lg border border-line bg-panel px-3 py-3 sm:px-4 sm:py-3.5 md:col-span-1 ${i < 2 ? "col-span-3" : "col-span-2"}`}>
-              <span className="text-sm text-muted">{en ? enL : ko}</span>
+              <span className="text-sm text-muted">
+                <span data-tip={note(kpiTip[i], en)} className={TIP_LABEL}>
+                  {en ? enL : ko}
+                </span>
+              </span>
               <span className="font-mono text-xl font-bold text-ink">{n === undefined ? "—" : fmtNum(n)}</span>
               {d && <span className="text-xs text-muted">{d}</span>}
               {diff !== undefined && (
