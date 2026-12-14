@@ -5,6 +5,7 @@
  * 같은 형식 게시물이 5개가 안 된 동안은 판정 없이 값만 보이고, 카드 아래 한 줄로 까닭을 적는다.
  */
 import { captionTitle } from "@/lib/caption-title";
+import { InfoNote } from "./ui";
 import type { ChannelReaction } from "@/lib/content";
 import { metricLabel, METRIC_NAME, type ReactionMetric } from "@/lib/channel-insights";
 import { fmtNum } from "@/lib/format";
@@ -71,9 +72,9 @@ export function ReactionCards({ items, en }: { items: ChannelReaction[]; en: boo
             })}
           </dl>
           {r.metrics.every((m) => !m.verdict) && (
-            <p className="m-0 mt-2 text-xs text-muted">
+            <InfoNote divided className="mt-3">
               {en ? `Compared from 5 posts of this format · now ${r.baseCount}` : `같은 형식 5개부터 비교 · 지금 ${r.baseCount}개`}
-            </p>
+            </InfoNote>
           )}
         </li>
       ))}

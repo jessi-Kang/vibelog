@@ -439,3 +439,27 @@ export function Arrow({
   );
 }
 
+
+/** Tabler info-circle — 안내 문구 앞에 단다 */
+export function InfoIcon({ size = 14, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden className={`flex-none ${className}`} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0" />
+      <path d="M12 9h.01" />
+      <path d="M11 12h1v4h1" />
+    </svg>
+  );
+}
+
+/**
+ * 안내 문구(기준일·그래프 읽는 법·비교 조건) — 데이터와 섞여 그 줄의 값처럼 읽히지 않게 인포 아이콘을 앞에 달고,
+ * `divided`면 위에 선을 그어 떼어 놓는다 (12/14 — "2026-12-14 기준 값"이 마지막 게시물 줄에 붙어 그 게시물 정보로 읽혔다).
+ */
+export function InfoNote({ children, divided = false, className = "" }: { children: ReactNode; divided?: boolean; className?: string }) {
+  return (
+    <p className={`m-0 flex items-start gap-1.5 text-xs leading-[1.6] text-muted ${divided ? "mt-1 border-t border-line pt-3" : ""} ${className}`}>
+      <InfoIcon size={14} className="mt-[2px]" />
+      <span className="min-w-0">{children}</span>
+    </p>
+  );
+}
