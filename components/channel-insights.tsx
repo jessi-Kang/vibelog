@@ -194,6 +194,8 @@ function ReactionMultiples({ posts, en }: { posts: InsightPostView[]; en: boolea
               const n = posts.length;
               const bw = Math.min(30, W / (n * 1.5 + 0.5));
               const gap = (W - bw * n) / (n + 1);
+              // 막대 사이가 좁으면 소수점 값이 옆 값과 겹쳤다("14.614.5") — 좁을 때는 정수로 줄인다 (12/14)
+              const tight = bw + gap < 36;
               return (
                 <Svg w={W} h={H} label={`${en ? `${enName} per 1,000 plays` : `1,000 재생당 ${ko}`}: ${posts.map((p, i) => `#${p.n} ${vals[mi][i] ?? "—"}`).join(", ")}`}>
                   <line x1={0} x2={W} y1={H - B} y2={H - B} stroke={AXIS} />
@@ -208,8 +210,9 @@ function ReactionMultiples({ posts, en }: { posts: InsightPostView[]; en: boolea
                             <desc>{`#${p.n} · ${en ? `${enName} per 1,000 plays` : `1,000 재생당 ${ko}`} ${v}`}</desc>
                           </path>
                         )}
-                        <Txt num x={x0 + bw / 2} y={top - 5} textAnchor="middle">
-                          {v === undefined ? "—" : v}
+                        <Txt num x={x0 + bw / 2} y={top - 5} textAnchor="middle" fontSize={tight ? 11 : 12}>
+                          {v === undefined ? "—" : tight ? Math.round(v) : v}
+                          {tight && v !== undefined && <desc>{String(v)}</desc>}
                         </Txt>
                         <Txt x={x0 + bw / 2} y={H - 6} textAnchor="middle">{`#${p.n}`}</Txt>
                       </g>
@@ -441,9 +444,10 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
           );
         }}
       </Measured>
-      <div className="grid min-w-0 gap-x-6 gap-y-3 sm:grid-cols-2">
+      {/* 그래프와 목록은 다른 정보다 — 선으로 떼고, 칸별 묶음은 각자 테두리 안에 둔다 (축 이름과 목록 머리가 붙어 한 덩어리로 읽혔다) */}
+      <div className="grid min-w-0 gap-3 border-t border-line pt-4 sm:grid-cols-2">
         {groups.map((g) => (
-          <div key={g.q} className="flex min-w-0 flex-col gap-1.5">
+          <div key={g.q} className="flex min-w-0 flex-col gap-1 rounded-md border border-line bg-panel2/40 px-3 pt-2.5 pb-1">
             <span data-tip={en ? QUAD[g.q].tipEn : QUAD[g.q].tipKo} className={`self-start text-xs font-medium ${TIP_LABEL}`} style={{ color: QUAD[g.q].color }}>
               {en ? QUAD[g.q].en : QUAD[g.q].ko}
             </span>
