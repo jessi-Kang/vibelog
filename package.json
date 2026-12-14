@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "next dev",
-    "prebuild": "tsx scripts/public-projects.ts",
+    "prebuild": "tsx scripts/public-projects.ts && tsx scripts/check-seo-routes.ts",
     "build": "next build",
     "start": "next start"
   },
