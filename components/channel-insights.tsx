@@ -290,63 +290,195 @@ function CumulativeViews({ posts, en }: { posts: InsightPostView[]; en: boolean 
   );
 }
 
-function SkipWatchScatter({ reels, en }: { reels: InsightPostView[]; en: boolean }) {
-  const pts = reels.map((p) => ({ p, sx: p.latest.skipRate ?? 0, wy: p.latest.avgWatch ?? 0 }));
-  const x0 = Math.max(0, Math.floor(Math.min(...pts.map((d) => d.sx)) / 10) * 10 - 10);
-  const x1 = Math.min(100, Math.ceil(Math.max(...pts.map((d) => d.sx)) / 10) * 10 + 10);
-  const y1 = niceMax(Math.max(...pts.map((d) => d.wy)) * 1.1);
-  const ax = mean(pts.map((d) => d.sx));
-  const ay = mean(pts.map((d) => d.wy));
+// 릴스 3초 이탈 × 평균 시청 — 네 칸으로 나눠 읽는다 (12/14).
+// 기준선은 이 채널 릴스의 중앙값이다. 한두 편이 크게 튀어도 선이 끌려가지 않게 평균 대신 중앙값을 쓰고, 값을 선 끝에 적는다.
+// 칸 이름은 짧게(좋음·훅 약함·전개 약함·둘 다 약함), 뜻은 말풍선으로. 점은 칸 색으로 칠하고 번호를 안에 넣으며,
+// 겹치는 점은 그리는 자리만 밀어 내고 원래 자리와 가는 선으로 잇는다. 아래 목록이 칸별로 번호마다 제목과 값을 준다
+// (탭 칸이 680px 안팎이라 옆에 두면 그래프가 좁아졌다).
+type Quad = "good" | "hook" | "body" | "both";
+const QUAD: Record<Quad, { ko: string; en: string; tipKo: string; tipEn: string; color: string; soft: string }> = {
+  good: { ko: "좋음", en: "Strong", tipKo: "3초 안에 덜 넘기고 오래 본 릴스", tipEn: "Fewer early skips and longer watch", color: "var(--color-accent)", soft: "rgba(94, 225, 195, 0.12)" },
+  hook: { ko: "훅 약함", en: "Weak hook", tipKo: "초반에 많이 넘겼지만 남은 사람은 오래 본 릴스", tipEn: "Many skipped early, but those who stayed watched long", color: "var(--color-preview)", soft: "rgba(127, 176, 255, 0.10)" },
+  body: { ko: "전개 약함", en: "Weak middle", tipKo: "초반은 버텼지만 중간에 나간 릴스", tipEn: "Held the first seconds, then people left", color: "var(--color-rest)", soft: "rgba(184, 166, 232, 0.10)" },
+  both: { ko: "둘 다 약함", en: "Both weak", tipKo: "바로 넘기고 짧게 본 릴스", tipEn: "Skipped early and watched briefly", color: "var(--color-warn)", soft: "rgba(255, 180, 84, 0.10)" },
+};
+const QUAD_ORDER: Quad[] = ["good", "hook", "body", "both"];
+const median = (xs: number[]) => {
+  const a = [...xs].sort((m, n) => m - n);
+  const h = Math.floor(a.length / 2);
+  return Math.round((a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2) * 10) / 10;
+};
+
+function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void }) {
+  const ax = median(reels.map((p) => p.latest.skipRate ?? 0));
+  const ay = median(reels.map((p) => p.latest.avgWatch ?? 0));
+  const pts = reels.map((p) => {
+    const sx = p.latest.skipRate ?? 0;
+    const wy = p.latest.avgWatch ?? 0;
+    const q: Quad = sx <= ax ? (wy >= ay ? "good" : "body") : wy >= ay ? "hook" : "both";
+    return { p, sx, wy, q };
+  });
+  const x0 = Math.max(0, Math.floor(Math.min(...pts.map((d) => d.sx)) / 5) * 5 - 5);
+  const x1 = Math.min(100, Math.ceil(Math.max(...pts.map((d) => d.sx)) / 5) * 5 + 5);
+  const y1 = niceMax(Math.max(...pts.map((d) => d.wy)) * 1.15);
+  const sec = en ? "s" : "초";
+  const title = (p: InsightPostView) => captionTitle(en ? (p.captionEn ?? p.caption) : p.caption);
+  const groups = QUAD_ORDER.map((q) => ({ q, items: pts.filter((d) => d.q === q).sort((m, n) => n.p.n - m.p.n) })).filter((g) => g.items.length);
   return (
-    <Measured minH={260}>
-      {(W) => {
-        const H = W < 400 ? 230 : 260;
-        const L = 44;
-        const R = 12;
-        const T = 12;
-        const B = 34;
-        const x = (v: number) => L + ((W - L - R) * (v - x0)) / (x1 - x0);
-        const y = (v: number) => T + (H - T - B) * (1 - v / y1);
-        return (
-          <Svg w={W} h={H} label={`${en ? "Reels: 3-second skip rate and average watch time" : "릴스 3초 이탈과 평균 시청"}: ${pts.map((d) => `#${d.p.n} ${d.sx}% ${d.wy}${en ? "s" : "초"}`).join(", ")}`}>
-            {/* 평균보다 덜 넘기고 오래 본 자리 */}
-            <rect x={L} y={T} width={Math.max(0, x(ax) - L)} height={Math.max(0, y(ay) - T)} fill="var(--color-accent-soft)">
-              <desc>{en ? `Reels with skip rate under ${ax}% and watch time over ${ay}s (the reel averages)` : `릴스 평균보다 3초 이탈이 낮고(${ax}% 미만) 오래 본(${ay}초 넘게) 자리`}</desc>
-            </rect>
-            <Txt x={L + 6} y={T + 16} className="fill-accent">
-              {en ? "fewer skips, longer watch" : "덜 넘기고 오래 봄"}
-            </Txt>
-            {[x0, (x0 + x1) / 2, x1].map((v) => (
-              <Txt key={v} num x={x(v)} y={H - 18} textAnchor="middle" className="fill-muted">{`${v}%`}</Txt>
-            ))}
-            <Txt x={(L + W - R) / 2} y={H - 2} textAnchor="middle">
-              {en ? "skipped within 3 seconds" : "3초 안에 넘긴 비율"}
-            </Txt>
-            {[0, y1 / 2, y1].map((v) => (
-              <g key={v}>
-                <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={GRID} />
-                <Txt num x={L - 8} y={y(v) + 4} textAnchor="end" className="fill-muted">{`${v}${en ? "s" : "초"}`}</Txt>
-              </g>
-            ))}
-            {pts.map((d) =>
-              d.p.color ? (
-                <circle key={d.p.code} cx={x(d.sx)} cy={y(d.wy)} r={6} fill={colorOf(d.p)} stroke="var(--color-panel)" strokeWidth={2}>
-                  <desc>{`#${d.p.n} · ${en ? "3s skip" : "3초 이탈"} ${d.sx}% · ${en ? "avg watch" : "평균 시청"} ${d.wy}${en ? "s" : "초"}`}</desc>
-                </circle>
-              ) : (
-                <circle key={d.p.code} cx={x(d.sx)} cy={y(d.wy)} r={5} fill="transparent" stroke="var(--color-muted)" strokeWidth={1.5}>
-                  <desc>{`#${d.p.n} · ${en ? "3s skip" : "3초 이탈"} ${d.sx}% · ${en ? "avg watch" : "평균 시청"} ${d.wy}${en ? "s" : "초"}`}</desc>
-                </circle>
-              ),
-            )}
-            {/* 색 없는(오래된) 게시물도 번호를 단다 — 번호 없는 빈 동그라미는 무엇인지 알 수 없었다 (12/14) */}
-            {pts.map((d) => (
-              <Txt key={d.p.code} x={x(d.sx) + 9} y={y(d.wy) + 4} className={d.p.color ? "fill-ink-soft" : "fill-muted"}>{`#${d.p.n}`}</Txt>
-            ))}
-          </Svg>
-        );
-      }}
-    </Measured>
+    <div className="flex min-w-0 flex-col gap-4">
+      <Measured minH={300}>
+        {(W) => {
+          const H = W < 400 ? 280 : 330;
+          const L = 40;
+          const R = 8;
+          const T = 26;
+          const B = 40;
+          const x = (v: number) => L + ((W - L - R) * (v - x0)) / (x1 - x0);
+          const y = (v: number) => T + (H - T - B) * (1 - v / y1);
+          const r = W < 400 ? 10 : 11;
+          const bx = x(ax);
+          const by = y(ay);
+          // 겹치는 점 밀어 내기 — 그리는 자리만 옮긴다
+          const pos = pts.map((d) => ({ cx: x(d.sx), cy: y(d.wy), ox: x(d.sx), oy: y(d.wy) }));
+          for (let it = 0; it < 60; it++) {
+            for (let i = 0; i < pos.length; i++)
+              for (let j = i + 1; j < pos.length; j++) {
+                const dx = pos[j].cx - pos[i].cx;
+                const dy = pos[j].cy - pos[i].cy;
+                const dist = Math.hypot(dx, dy) || 0.01;
+                const need = 2 * r + 3;
+                if (dist < need) {
+                  const push = (need - dist) / 2;
+                  const ux = dist > 0.01 ? dx / dist : 1;
+                  const uy = dist > 0.01 ? dy / dist : 0;
+                  pos[i].cx -= ux * push;
+                  pos[i].cy -= uy * push;
+                  pos[j].cx += ux * push;
+                  pos[j].cy += uy * push;
+                }
+              }
+            for (const q of pos) {
+              q.cx = Math.min(W - R - r, Math.max(L + r, q.cx));
+              q.cy = Math.min(H - B - r, Math.max(T + r, q.cy));
+            }
+          }
+          const fs = W < 400 ? 11.5 : 12.5;
+          const quadRect: Record<Quad, [number, number, number, number]> = {
+            good: [L, T, bx - L, by - T],
+            hook: [bx, T, W - R - bx, by - T],
+            body: [L, by, bx - L, H - B - by],
+            both: [bx, by, W - R - bx, H - B - by],
+          };
+          const xt = [x0, ...[1, 2, 3].map((k) => Math.round(x0 + ((x1 - x0) * k) / 4)), x1];
+          return (
+            <Svg w={W} h={H} label={`${en ? "Reels: 3-second skip rate and average watch time" : "릴스 3초 이탈과 평균 시청"}: ${pts.map((d) => `#${d.p.n} ${d.sx}% ${d.wy}${sec} ${en ? QUAD[d.q].en : QUAD[d.q].ko}`).join(", ")}`}>
+              {QUAD_ORDER.map((q) => {
+                const [qx, qy, qw, qh] = quadRect[q];
+                const top = q === "good" || q === "hook";
+                const left = q === "good" || q === "body";
+                return (
+                  <g key={q}>
+                    <rect x={qx} y={qy} width={Math.max(0, qw)} height={Math.max(0, qh)} fill={QUAD[q].soft}>
+                      <desc>{en ? QUAD[q].tipEn : QUAD[q].tipKo}</desc>
+                    </rect>
+                    {qw > 56 && qh > 24 && (
+                      <Txt x={left ? qx + 8 : qx + qw - 8} y={top ? qy + 18 : qy + qh - 9} textAnchor={left ? "start" : "end"} fontSize={fs} style={{ fill: QUAD[q].color }}>
+                        {en ? QUAD[q].en : QUAD[q].ko}
+                        <desc>{en ? QUAD[q].tipEn : QUAD[q].tipKo}</desc>
+                      </Txt>
+                    )}
+                  </g>
+                );
+              })}
+              {[0, y1 / 2, y1].map((v) => (
+                <g key={v}>
+                  <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={GRID} strokeOpacity={0.6} />
+                  <Txt num x={L - 6} y={y(v) + 4} textAnchor="end" className="fill-muted">{`${v}${sec}`}</Txt>
+                </g>
+              ))}
+              {xt.map((v) => (
+                <Txt key={v} num x={x(v)} y={H - B + 16} textAnchor="middle" className="fill-muted">{`${v}%`}</Txt>
+              ))}
+              <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={AXIS} />
+              {/* 기준선 — 값을 선 끝에 적는다 */}
+              <line x1={bx} x2={bx} y1={T} y2={H - B} stroke="var(--color-line-strong)" strokeDasharray="4 4" />
+              <line x1={L} x2={W - R} y1={by} y2={by} stroke="var(--color-line-strong)" strokeDasharray="4 4" />
+              <Txt num x={W - R - 4} y={by - 5} textAnchor="end" className="fill-ink-soft" fontSize={11}>
+                {`${en ? "median" : "기준"} ${ay}${sec}`}
+                <desc>{en ? `Median average watch time of this channel's reels: ${ay}s` : `이 채널 릴스 평균 시청의 중앙값 ${ay}초`}</desc>
+              </Txt>
+              <Txt num x={bx + 5} y={T + 14} className="fill-ink-soft" fontSize={11}>
+                {`${en ? "median" : "기준"} ${ax}%`}
+                <desc>{en ? `Median 3-second skip rate of this channel's reels: ${ax}%` : `이 채널 릴스 3초 이탈의 중앙값 ${ax}%`}</desc>
+              </Txt>
+              <Txt x={L - 34} y={12} fontSize={fs}>
+                {en ? "Average watch (s) · higher is better" : "평균 시청(초) · 높을수록 좋음"}
+              </Txt>
+              <Txt x={(L + W - R) / 2} y={H - 4} textAnchor="middle" fontSize={fs}>
+                {en ? "Skipped within 3 seconds (%) · lower is better" : "3초 안에 넘긴 비율(%) · 낮을수록 좋음"}
+              </Txt>
+              {pts.map((d, i) => {
+                const q = pos[i];
+                const moved = Math.hypot(q.cx - q.ox, q.cy - q.oy) > 3;
+                return (
+                  <g key={d.p.code}>
+                    {moved && (
+                      <>
+                        <line x1={q.ox} y1={q.oy} x2={q.cx} y2={q.cy} stroke={QUAD[d.q].color} strokeOpacity={0.7} />
+                        <circle cx={q.ox} cy={q.oy} r={2} fill={QUAD[d.q].color} />
+                      </>
+                    )}
+                    <circle cx={q.cx} cy={q.cy} r={r} fill={QUAD[d.q].color} stroke="var(--color-panel)" strokeWidth={2}>
+                      <desc>{`#${d.p.n} · ${en ? QUAD[d.q].en : QUAD[d.q].ko} · ${en ? "3s skip" : "3초 이탈"} ${d.sx}% · ${en ? "avg watch" : "평균 시청"} ${d.wy}${sec}`}</desc>
+                    </circle>
+                    <text x={q.cx} y={q.cy + 4} textAnchor="middle" fontSize={11.5} className="pointer-events-none fill-accent-ink font-mono font-bold">
+                      {d.p.n}
+                    </text>
+                  </g>
+                );
+              })}
+            </Svg>
+          );
+        }}
+      </Measured>
+      <div className="grid min-w-0 gap-x-6 gap-y-3 sm:grid-cols-2">
+        {groups.map((g) => (
+          <div key={g.q} className="flex min-w-0 flex-col gap-1.5">
+            <span data-tip={en ? QUAD[g.q].tipEn : QUAD[g.q].tipKo} className={`self-start text-xs font-medium ${TIP_LABEL}`} style={{ color: QUAD[g.q].color }}>
+              {en ? QUAD[g.q].en : QUAD[g.q].ko}
+            </span>
+            <ul className="m-0 flex list-none flex-col p-0">
+              {g.items.map((d) => (
+                <li key={d.p.code} className="border-b border-line last:border-b-0">
+                  <button
+                    type="button"
+                    onClick={() => onOpen(d.p)}
+                    className="flex min-h-11 w-full min-w-0 cursor-pointer items-start gap-2.5 border-0 bg-transparent px-0 py-2 text-left font-sans transition-colors duration-150 hover:bg-panel2"
+                  >
+                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full font-mono text-2xs font-bold text-accent-ink" style={{ background: QUAD[g.q].color }}>
+                      {d.p.n}
+                    </span>
+                    <span className="flex min-w-0 flex-col gap-0.5">
+                      <span className="truncate text-sm text-ink">{title(d.p)}</span>
+                      <span className="flex flex-wrap gap-x-3 font-mono text-xs tabular-nums text-muted">
+                        {[
+                          `${en ? "skip" : "이탈"} ${d.sx}%`,
+                          `${en ? "watch" : "시청"} ${d.wy}${sec}`,
+                          `${en ? "reach" : "도달"} ${fmtNum(d.p.latest.reach ?? 0)}`,
+                          `${en ? "saves" : "저장"} ${fmtNum(d.p.latest.saved ?? 0)}`,
+                        ].map((t) => (
+                          <span key={t} className="whitespace-nowrap">{t}</span>
+                        ))}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -948,7 +1080,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
 
       {reelsBoth.length >= 5 && (
         <Panel title={en ? "Reels: skip rate and watch time" : "릴스 3초 이탈과 평균 시청"}>
-          <SkipWatchScatter reels={reelsBoth} en={en} />
+          <SkipWatchScatter reels={reelsBoth} en={en} onOpen={open} />
         </Panel>
       )}
 
