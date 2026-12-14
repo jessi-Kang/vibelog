@@ -43,7 +43,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
-  },
+  },  // Google Search Console 소유 확인 — 지우면 확인이 풀린다. 공개되는 값이라 비밀이 아니다
+  verification: { google: "5XX8RxfxWvAD18ItJ59nBQ9DeIkNfCGlOhzGGGb06gI" },
 };
 
 /** 블로그가 시작한 해 — 푸터는 "시작한 해–올해"로 적는다 (같은 해면 한 번만) */
