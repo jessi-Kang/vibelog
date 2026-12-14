@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-13T19:07:30.207Z",
+  "at": "2026-12-14T08:34:59.290Z",
   "lines": [
     {
       "text": "npx tsx scripts/run.ts",
@@ -11,8 +11,8 @@
       "log": "devlog"
     },
     {
-      "text": "skip     · apart 본문을 쓴 커밋이 아직 1개 (전체 1개) — 5개가 모이면 글을 씁니다",
-      "textEn": "skip     · apart only 1 of 1 commit have a body — a post comes at 5",
+      "text": "skip     · portfolio-tmp 본문을 쓴 커밋이 아직 2개 (전체 2개) — 5개가 모이면 글을 씁니다",
+      "textEn": "skip     · portfolio-tmp only 2 of 2 commits have a body — a post comes at 5",
       "log": "devlog"
     },
     {
@@ -31,63 +31,63 @@
       "log": "devlog"
     },
     {
-      "text": "safety   · vibelog 재료 271개 통과 · Jev 토큰 261,281",
-      "textEn": "safety   · vibelog 271 inputs passed · Jev tokens 261,281",
+      "text": "safety   · vibelog 재료 20개 통과 · Jev 토큰 19,231",
+      "textEn": "safety   · vibelog 20 inputs passed · Jev tokens 19,231",
       "log": "devlog"
     },
     {
-      "text": "generate · vibelog/2026-12-13.md (ko, en) · 토큰 in 206,730 · out 9,359 · cache 17,432",
-      "textEn": "generate · vibelog/2026-12-13.md (ko, en) · tokens in 206,730 · out 9,359 · cache 17,432",
+      "text": "generate · vibelog/2026-12-14.md (ko, en) · 토큰 in 33,328 · out 8,245 · cache 17,432",
+      "textEn": "generate · vibelog/2026-12-14.md (ko, en) · tokens in 33,328 · out 8,245 · cache 17,432",
       "log": "devlog"
     },
     {
-      "text": "review   · vibelog/2026-12-13 막힌 문장 3개, 다시 쓴 뒤 남은 것 3개 · 토큰 in 11,291 · out 3,229",
-      "textEn": "review   · vibelog/2026-12-13 3 unclear, after rewrite 3 left · tokens in 11,291 · out 3,229",
+      "text": "review   · vibelog/2026-12-14 막힌 문장 5개, 다시 쓴 뒤 남은 것 6개 · 토큰 in 11,420 · out 2,889",
+      "textEn": "review   · vibelog/2026-12-14 5 unclear, after rewrite 6 left · tokens in 11,420 · out 2,889",
       "log": "devlog"
     },
     {
-      "text": "ground   · vibelog/2026-12-13 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 90,403 · out 607",
-      "textEn": "ground   · vibelog/2026-12-13 nothing beyond the commits · tokens in 90,403 · out 607",
+      "text": "ground   · vibelog/2026-12-14 커밋 메시지보다 구체적인 문장 1개, 다시 쓴 뒤 남은 것 0개 · 토큰 in 14,186 · out 1,141",
+      "textEn": "ground   · vibelog/2026-12-14 1 beyond the commits, after rewrite 0 left · tokens in 14,186 · out 1,141",
       "log": "devlog"
     },
     {
-      "text": "figures  · vibelog/2026-12-13 2장 · 토큰 in 1,639 · out 5,537",
-      "textEn": "figures  · vibelog/2026-12-13 2 figures · tokens in 1,639 · out 5,537",
+      "text": "figures  · vibelog/2026-12-14 2장 · 토큰 in 1,536 · out 7,871",
+      "textEn": "figures  · vibelog/2026-12-14 2 figures · tokens in 1,536 · out 7,871",
       "log": "devlog"
     },
     {
-      "text": "safety   · portfolio-tmp 재료 33개 통과 · Jev 토큰 31,588",
-      "textEn": "safety   · portfolio-tmp 33 inputs passed · Jev tokens 31,588",
+      "text": "safety   · apart 재료 6개 통과 · Jev 토큰 4,836",
+      "textEn": "safety   · apart 6 inputs passed · Jev tokens 4,836",
       "log": "devlog"
     },
     {
-      "text": "generate · portfolio-tmp/2026-12-13.md (ko, en) · 토큰 in 61,004 · out 9,193 · cache 34,864",
-      "textEn": "generate · portfolio-tmp/2026-12-13.md (ko, en) · tokens in 61,004 · out 9,193 · cache 34,864",
+      "text": "generate · apart/2026-12-14.md (ko, en) · 토큰 in 21,413 · out 7,091 · cache 34,864",
+      "textEn": "generate · apart/2026-12-14.md (ko, en) · tokens in 21,413 · out 7,091 · cache 34,864",
       "log": "devlog"
     },
     {
-      "text": "review   · portfolio-tmp/2026-12-13 막힌 문장 6개, 다시 쓴 뒤 남은 것 4개 · 토큰 in 11,198 · out 2,669",
-      "textEn": "review   · portfolio-tmp/2026-12-13 6 unclear, after rewrite 4 left · tokens in 11,198 · out 2,669",
+      "text": "review   · apart/2026-12-14 막힌 문장 6개, 다시 쓴 뒤 남은 것 1개 · 토큰 in 10,906 · out 2,830",
+      "textEn": "review   · apart/2026-12-14 6 unclear, after rewrite 1 left · tokens in 10,906 · out 2,830",
       "log": "devlog"
     },
     {
-      "text": "ground   · portfolio-tmp/2026-12-13 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 24,336 · out 469",
-      "textEn": "ground   · portfolio-tmp/2026-12-13 nothing beyond the commits · tokens in 24,336 · out 469",
+      "text": "ground   · apart/2026-12-14 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 4,172 · out 4",
+      "textEn": "ground   · apart/2026-12-14 nothing beyond the commits · tokens in 4,172 · out 4",
       "log": "devlog"
     },
     {
-      "text": "figures  · portfolio-tmp/2026-12-13 2장 · 토큰 in 1,805 · out 5,925 · cache 9,402",
-      "textEn": "figures  · portfolio-tmp/2026-12-13 2 figures · tokens in 1,805 · out 5,925 · cache 9,402",
+      "text": "figures  · apart/2026-12-14 2장 · 토큰 in 1,477 · out 9,356 · cache 9,402",
+      "textEn": "figures  · apart/2026-12-14 2 figures · tokens in 1,477 · out 9,356 · cache 9,402",
       "log": "devlog"
     },
     {
-      "text": "skip     · vibelog 앞 쇼츠(2026-12-11)에서 2일밖에 안 지나 만들지 않습니다 — 7일에 한 편",
-      "textEn": "skip     · vibelog no short — last one was 2 day(s) ago (2026-12-11), one per 7 days",
+      "text": "skip     · vibelog 오늘 일은 화면에서 달라진 것이 없어 쇼츠를 만들지 않습니다",
+      "textEn": "skip     · vibelog no short — nothing a viewer can see changed today",
       "log": "devlog"
     },
     {
-      "text": "skip     · portfolio-tmp 앞 쇼츠(2026-12-11)에서 2일밖에 안 지나 만들지 않습니다 — 7일에 한 편",
-      "textEn": "skip     · portfolio-tmp no short — last one was 2 day(s) ago (2026-12-11), one per 7 days",
+      "text": "skip     · apart 오늘 일은 화면에서 달라진 것이 없어 쇼츠를 만들지 않습니다",
+      "textEn": "skip     · apart no short — nothing a viewer can see changed today",
       "log": "devlog"
     },
     {
@@ -96,18 +96,13 @@
       "log": "devlog"
     },
     {
-      "text": "npx tsx scripts/run.ts --logs-only",
-      "kind": "cmd",
-      "log": "channel"
-    },
-    {
       "text": "collect  · 채널 1개, 글이 안 된 게시물 3개",
       "textEn": "collect  · 1 channel, 3 posts not yet in a log",
       "log": "channel"
     },
     {
-      "text": "channel  · jessi-studynote/2026-12-14 게시물 3개로 채널로그 (ko, en) · 막힌 문장 4개 고침 · 토큰 in 18,193 · out 5,215 · cache 27,640",
-      "textEn": "channel  · jessi-studynote/2026-12-14 channel log from 3 posts (ko, en) · tokens in 18,193 · out 5,215 · cache 27,640",
+      "text": "channel  · jessi-studynote/2026-12-14 게시물 3개로 채널로그 (ko, en) · 막힌 문장 5개 고침 · 토큰 in 18,230 · out 5,889 · cache 13,820",
+      "textEn": "channel  · jessi-studynote/2026-12-14 channel log from 3 posts (ko, en) · tokens in 18,230 · out 5,889 · cache 13,820",
       "log": "channel"
     },
     {
@@ -127,8 +122,8 @@
     }
   ],
   "sections": {
-    "devlog": "2026-12-13T19:07:30.207Z",
-    "channel": "2026-12-13T23:04:29.804Z",
+    "devlog": "2026-12-14T08:34:59.290Z",
+    "channel": "2026-12-14T08:34:59.290Z",
     "lab": "2026-12-13T21:45:09.946Z"
   }
 }

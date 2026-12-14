@@ -1,0 +1,1168 @@
+[
+ {
+  "section": "why",
+  "after": 0,
+  "alt": "자바스크립트를 돌리지 않는 크롤러에는 게임 화면의 빈 틀만 보이고, 따로 만든 이용 안내 화면에는 문답 글이 적혀 있습니다.",
+  "altEn": "A crawler that doesn't run JavaScript sees only the empty outline of the game screen, while the separate help page holds question-and-answer text.",
+  "caption": "크롤러에는 게임 화면의 틀만 보여서, 설명 글은 이용 안내 화면에 따로 모았습니다.",
+  "captionEn": "A crawler saw only the outline of the game screen, so the help text went on its own page.",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 240",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "크롤러가 읽을 때 게임 화면은 빈 틀이고 이용 안내 화면에는 글이 있다"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "32",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "게임 화면"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "290",
+      "y": "32",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "이용 안내 화면"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "30",
+      "y": "48",
+      "width": "140",
+      "height": "140",
+      "rx": "10",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "48",
+      "y": "66",
+      "width": "104",
+      "height": "24",
+      "rx": "4",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-dasharray": "5 4"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "48",
+      "y": "102",
+      "width": "104",
+      "height": "68",
+      "rx": "4",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-dasharray": "5 4"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "220",
+      "y": "48",
+      "width": "140",
+      "height": "140",
+      "rx": "10",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "238",
+      "y": "66",
+      "width": "80",
+      "height": "7",
+      "rx": "3",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "238",
+      "y": "82",
+      "width": "104",
+      "height": "6",
+      "rx": "3",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "238",
+      "y": "95",
+      "width": "92",
+      "height": "6",
+      "rx": "3",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "238",
+      "y": "116",
+      "width": "70",
+      "height": "7",
+      "rx": "3",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "238",
+      "y": "132",
+      "width": "104",
+      "height": "6",
+      "rx": "3",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "238",
+      "y": "145",
+      "width": "84",
+      "height": "6",
+      "rx": "3",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "238",
+      "y": "158",
+      "width": "98",
+      "height": "6",
+      "rx": "3",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "218",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "글이 거의 없음"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "290",
+      "y": "218",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "문답 글이 있음"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 240",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "To a crawler, the game screen is an empty outline while the help page has text"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "32",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Game screen"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "290",
+      "y": "32",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Help page"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "30",
+      "y": "48",
+      "width": "140",
+      "height": "140",
+      "rx": "10",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "48",
+      "y": "66",
+      "width": "104",
+      "height": "24",
+      "rx": "4",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-dasharray": "5 4"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "48",
+      "y": "102",
+      "width": "104",
+      "height": "68",
+      "rx": "4",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-dasharray": "5 4"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "220",
+      "y": "48",
+      "width": "140",
+      "height": "140",
+      "rx": "10",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "238",
+      "y": "66",
+      "width": "80",
+      "height": "7",
+      "rx": "3",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "238",
+      "y": "82",
+      "width": "104",
+      "height": "6",
+      "rx": "3",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "238",
+      "y": "95",
+      "width": "92",
+      "height": "6",
+      "rx": "3",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "238",
+      "y": "116",
+      "width": "70",
+      "height": "7",
+      "rx": "3",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "238",
+      "y": "132",
+      "width": "104",
+      "height": "6",
+      "rx": "3",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "238",
+      "y": "145",
+      "width": "84",
+      "height": "6",
+      "rx": "3",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "238",
+      "y": "158",
+      "width": "98",
+      "height": "6",
+      "rx": "3",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "218",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Almost no text"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "290",
+      "y": "218",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Q and A text"
+    }
+   ]
+  }
+ },
+ {
+  "section": "fail",
+  "after": 0,
+  "alt": "대표 주소를 전체 설정에 한 번 적었을 때는 홈과 게임 화면이 모두 홈 주소를 가리켰고, 화면마다 따로 적은 뒤에는 각 화면이 자기 주소를 가리킵니다.",
+  "altEn": "With the main address set once site-wide, the home and game pages all pointed to the home address; set on each page, every page points to its own address.",
+  "caption": "대표 주소를 전체 설정에 한 번 적었더니 모든 화면이 홈 주소를 가리켜서, 화면마다 따로 적어 맞췄습니다.",
+  "captionEn": "Set once site-wide, the main address pointed every page to the home page, so I wrote it on each page separately.",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 380",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "전체 설정에 한 번 적으면 모든 화면이 홈 주소를 가리키고, 화면마다 적으면 각자 자기 주소를 가리킨다"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "30",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "전체 설정에 한 번"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "48",
+      "width": "110",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "75",
+      "y": "71",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "홈"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "96",
+      "width": "110",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "75",
+      "y": "119",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "게임 화면"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "144",
+      "width": "110",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "75",
+      "y": "167",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "게임 화면"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "130",
+      "y1": "66",
+      "x2": "240",
+      "y2": "112",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "130",
+      "y1": "114",
+      "x2": "240",
+      "y2": "114",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "130",
+      "y1": "162",
+      "x2": "240",
+      "y2": "116",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "250,114 240,108 240,120",
+      "fill": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "250",
+      "y": "96",
+      "width": "120",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "310",
+      "y": "119",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "홈 주소"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "20",
+      "y1": "198",
+      "x2": "370",
+      "y2": "198",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "222",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "화면마다 따로"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "236",
+      "width": "110",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "75",
+      "y": "259",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "홈"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "284",
+      "width": "110",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "75",
+      "y": "307",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "게임 화면"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "332",
+      "width": "110",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "75",
+      "y": "355",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "게임 화면"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "130",
+      "y1": "254",
+      "x2": "240",
+      "y2": "254",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "250,254 240,248 240,260",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "130",
+      "y1": "302",
+      "x2": "240",
+      "y2": "302",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "250,302 240,296 240,308",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "130",
+      "y1": "350",
+      "x2": "240",
+      "y2": "350",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "250,350 240,344 240,356",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "250",
+      "y": "236",
+      "width": "120",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "310",
+      "y": "259",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "홈 주소"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "250",
+      "y": "284",
+      "width": "120",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "310",
+      "y": "307",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "그 화면 주소"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "250",
+      "y": "332",
+      "width": "120",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "310",
+      "y": "355",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "그 화면 주소"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 380",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Set once site-wide, every page points to the home address; set per page, each points to its own address"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "30",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Set once, site-wide"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "48",
+      "width": "110",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "75",
+      "y": "71",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Home"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "96",
+      "width": "110",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "75",
+      "y": "119",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Game page"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "144",
+      "width": "110",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "75",
+      "y": "167",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Game page"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "130",
+      "y1": "66",
+      "x2": "240",
+      "y2": "112",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "130",
+      "y1": "114",
+      "x2": "240",
+      "y2": "114",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "130",
+      "y1": "162",
+      "x2": "240",
+      "y2": "116",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "250,114 240,108 240,120",
+      "fill": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "250",
+      "y": "96",
+      "width": "120",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "310",
+      "y": "119",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Home URL"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "20",
+      "y1": "198",
+      "x2": "370",
+      "y2": "198",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "222",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Set on each page"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "236",
+      "width": "110",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "75",
+      "y": "259",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Home"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "284",
+      "width": "110",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "75",
+      "y": "307",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Game page"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "332",
+      "width": "110",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "75",
+      "y": "355",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Game page"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "130",
+      "y1": "254",
+      "x2": "240",
+      "y2": "254",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "250,254 240,248 240,260",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "130",
+      "y1": "302",
+      "x2": "240",
+      "y2": "302",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "250,302 240,296 240,308",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "130",
+      "y1": "350",
+      "x2": "240",
+      "y2": "350",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "250,350 240,344 240,356",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "250",
+      "y": "236",
+      "width": "120",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "310",
+      "y": "259",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Home URL"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "250",
+      "y": "284",
+      "width": "120",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "310",
+      "y": "307",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Its own URL"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "250",
+      "y": "332",
+      "width": "120",
+      "height": "36",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "310",
+      "y": "355",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Its own URL"
+    }
+   ]
+  }
+ }
+]

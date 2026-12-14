@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T22:01:42.440Z",
+  "updatedAt": "2026-12-14T08:35:00.369Z",
   "account": {
     "days": {
       "2026-12-07": {
@@ -26,19 +26,22 @@
         "reach": 546
       },
       "2026-12-14": {
-        "reach": 349,
+        "reach": 481,
         "followers": 57
+      },
+      "2026-12-15": {
+        "reach": 0
       }
     },
     "followers": 57,
     "week": {
-      "views": 5778,
-      "reach": 4451,
-      "interactions": 180,
-      "engaged": 143,
-      "likes": 74,
+      "views": 5931,
+      "reach": 4578,
+      "interactions": 186,
+      "engaged": 144,
+      "likes": 79,
       "shares": 3,
-      "saves": 93
+      "saves": 94
     }
   },
   "posts": {
@@ -103,11 +106,11 @@
           "skipRate": 65.1
         },
         "2026-12-14": {
-          "views": 1547,
-          "reach": 1364,
+          "views": 1550,
+          "reach": 1368,
           "saved": 27,
           "shares": 0,
-          "likes": 14,
+          "likes": 15,
           "comments": 0,
           "avgWatch": 31.5,
           "skipRate": 65.1
@@ -175,8 +178,8 @@
           "skipRate": 59.7
         },
         "2026-12-14": {
-          "views": 2861,
-          "reach": 2335,
+          "views": 2862,
+          "reach": 2337,
           "saved": 63,
           "shares": 2,
           "likes": 38,
@@ -211,14 +214,14 @@
           "skipRate": 70.6
         },
         "2026-12-14": {
-          "views": 475,
+          "views": 476,
           "reach": 444,
           "saved": 2,
           "shares": 1,
           "likes": 7,
           "comments": 0,
           "avgWatch": 10.5,
-          "skipRate": 70.6
+          "skipRate": 70.4
         }
       }
     },
@@ -237,14 +240,30 @@
           "skipRate": 68.3
         },
         "2026-12-14": {
-          "views": 344,
-          "reach": 301,
+          "views": 346,
+          "reach": 302,
           "saved": 1,
           "shares": 0,
-          "likes": 4,
+          "likes": 5,
           "comments": 0,
           "avgWatch": 14.2,
-          "skipRate": 68.1
+          "skipRate": 67.6
+        }
+      }
+    },
+    "Dg5ZFS4hYyB": {
+      "type": "reel",
+      "postedAt": "2026-12-13T23:00:03.000Z",
+      "snaps": {
+        "2026-12-14": {
+          "views": 152,
+          "reach": 132,
+          "saved": 1,
+          "shares": 0,
+          "likes": 3,
+          "comments": 0,
+          "avgWatch": 8.5,
+          "skipRate": 81.3
         }
       }
     }
