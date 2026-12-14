@@ -335,11 +335,10 @@ function SkipWatchScatter({ reels, en }: { reels: InsightPostView[]; en: boolean
                 </circle>
               ),
             )}
-            {pts
-              .filter((d) => d.p.color)
-              .map((d) => (
-                <Txt key={d.p.code} x={x(d.sx) + 9} y={y(d.wy) + 4} className="fill-ink-soft">{`#${d.p.n}`}</Txt>
-              ))}
+            {/* 색 없는(오래된) 게시물도 번호를 단다 — 번호 없는 빈 동그라미는 무엇인지 알 수 없었다 (12/14) */}
+            {pts.map((d) => (
+              <Txt key={d.p.code} x={x(d.sx) + 9} y={y(d.wy) + 4} className={d.p.color ? "fill-ink-soft" : "fill-muted"}>{`#${d.p.n}`}</Txt>
+            ))}
           </Svg>
         );
       }}
@@ -654,6 +653,23 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
 
 // ---- 탭 ----
 
+/** 기준일 — 탭 줄 오른쪽에 둔다 (components/view-tabs.tsx `aside`). 좁은 화면은 날짜만 */
+export function InsightsAsOf({ updatedAt }: { updatedAt: string }) {
+  const { lang } = useLang();
+  const d = md(kstDay(updatedAt));
+  return lang === "en" ? (
+    <>
+      As of {d}
+      <span className="hidden sm:inline"> · last 2 days still counting</span>
+    </>
+  ) : (
+    <>
+      {d} 기준
+      <span className="hidden sm:inline"> · 최근 2일은 집계 중</span>
+    </>
+  );
+}
+
 export function ChannelInsights({ channel, data: raw }: { channel: string; data: InsightsView }) {
   const { lang } = useLang();
   // 관리자가 방금 숨긴 게시물은 방문자 화면의 그래프·카드에서 뺀다 (components/live-hidden.tsx)
@@ -730,12 +746,6 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
 
   return (
     <div className="flex flex-col gap-3.5">
-      {/* 기준일은 화면 전체에 걸린 보조 표기 — 작은 글자로 KPI 위 오른쪽에 따로 둔다. 범례와 같은 크기로 붙어 있어 어디까지가 범례인지 갈리지 않았다 (12/12) */}
-      <p className="m-0 self-end font-sans text-xs text-muted">
-        {en
-          ? `As of ${md(kstDay(data.updatedAt))} · last 2 days still counting`
-          : `${md(kstDay(data.updatedAt))} 기준 · 최근 2일은 집계 중`}
-      </p>
       {/* 좁은 화면은 5칸을 2+3으로 — 마지막 칸 하나만 다음 줄에 남지 않게. 넓은 화면은 한 줄 */}
       <div className="grid grid-cols-6 gap-2 sm:gap-3 md:grid-cols-5">
         {kpis.map(([ko, enL, n, d, prev], i) => {

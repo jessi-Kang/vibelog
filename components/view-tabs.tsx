@@ -19,6 +19,8 @@ export interface ViewTab {
   body: ReactNode;
   /** 원료 목록(게시물·메모·쇼츠) — 이 탭을 골랐을 때 탭 줄 오른쪽에 정렬·거르기 버튼을 둔다 (components/source-view.tsx) */
   source?: boolean;
+  /** 이 탭을 골랐을 때 탭 줄 오른쪽에 두는 짧은 글 — 탭 칸 위에 한 줄을 따로 두면 오른쪽 끝에만 글이 있어 왼쪽이 빈다 (성과 탭의 기준일, 12/14) */
+  aside?: ReactNode;
 }
 
 /** 탭 하나의 정렬·거르기 값 — 탭 칸 안의 목록과 탭 줄의 버튼이 같이 본다 */
@@ -76,6 +78,7 @@ export function ViewTabs({ tabs, label }: { tabs: ViewTab[]; label: string }) {
         })}
         {/* 원료 탭을 골랐을 때만 — 목록 위에 줄을 더하지 않고 탭 줄의 빈 오른쪽을 쓴다 */}
         {tabs[curIndex]?.source && <SourceMenu {...slots[curIndex]} />}
+        {tabs[curIndex]?.aside && <span className="ml-auto self-center pl-3 text-right font-sans text-xs text-muted">{tabs[curIndex].aside}</span>}
       </div>
       {tabs.map((t, i) => (
         <div key={t.key} role="tabpanel" id={`panel-${t.key}`} aria-labelledby={`tab-${t.key}`} hidden={t.key !== cur} className="flex flex-1 flex-col">

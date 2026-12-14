@@ -15,7 +15,7 @@ import { postPath } from "@/lib/post-id";
 import { VisibilityToggle } from "@/components/visibility-toggle";
 import { ShareButton } from "@/components/share";
 import { PrivateRepoLogs } from "@/components/private-repo-logs";
-import { ChannelInsights } from "@/components/channel-insights";
+import { ChannelInsights, InsightsAsOf } from "@/components/channel-insights";
 import { buildInsightsView } from "@/lib/channel-insights";
 import { readChannelInsights } from "@/lib/channel-insights-file";
 import { CHANNEL_ICONS, PLATFORM_NAME, platformUrl, type ChannelInfo } from "@/lib/channels";
@@ -157,7 +157,7 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
           tabs={[
             { key: "logs", ko: "채널로그", en: "Channel log", count: logs.length, add: "logs", body: timeline },
             { key: "posts", ko: "게시물", en: "Posts", count: posts.length, add: "channelPosts", body: grid, source: true },
-            ...(insights ? [{ key: "insights", ko: "성과", en: "Insights", body: <ChannelInsights channel={channel.slug} data={insights} /> }] : []),
+            ...(insights ? [{ key: "insights", ko: "성과", en: "Insights", body: <ChannelInsights channel={channel.slug} data={insights} />, aside: <InsightsAsOf updatedAt={insights.updatedAt} /> }] : []),
           ]}
         />
       </div>
