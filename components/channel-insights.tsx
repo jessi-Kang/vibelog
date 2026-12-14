@@ -155,7 +155,7 @@ function ReachColumns({ days, posts, en }: { days: InsightsView["days"]; posts: 
                   )}
                   {ps.map((p, j) => (
                     <circle key={p.code} cx={cx - (ps.length - 1) * 6 + j * 12} cy={12} r={5} fill={colorOf(p)} stroke="var(--color-panel)" strokeWidth={2}>
-                      <desc>{`#${p.n} ${en ? "posted" : "게시"}`}</desc>
+                      <desc>{`#${p.n} ${en ? "posted this day" : "이날 게시"}`}</desc>
                     </circle>
                   ))}
                 </g>
@@ -310,7 +310,7 @@ function SkipWatchScatter({ reels, en }: { reels: InsightPostView[]; en: boolean
           <Svg w={W} h={H} label={`${en ? "Reels: 3-second skip rate and average watch time" : "릴스 3초 이탈과 평균 시청"}: ${pts.map((d) => `#${d.p.n} ${d.sx}% ${d.wy}${en ? "s" : "초"}`).join(", ")}`}>
             {/* 평균보다 덜 넘기고 오래 본 자리 */}
             <rect x={L} y={T} width={Math.max(0, x(ax) - L)} height={Math.max(0, y(ay) - T)} fill="var(--color-accent-soft)">
-              <desc>{en ? `Skip rate below the average (${ax}%) and watch time above the average (${ay}s)` : `3초 이탈이 평균(${ax}%)보다 낮고 평균 시청이 평균(${ay}초)보다 긴 자리`}</desc>
+              <desc>{en ? `Reels with skip rate under ${ax}% and watch time over ${ay}s (the reel averages)` : `릴스 평균보다 3초 이탈이 낮고(${ax}% 미만) 오래 본(${ay}초 넘게) 자리`}</desc>
             </rect>
             <Txt x={L + 6} y={T + 16} className="fill-accent">
               {en ? "fewer skips, longer watch" : "덜 넘기고 오래 봄"}
@@ -769,7 +769,7 @@ function HoverBubble({ tip }: { tip: Tip | null }) {
     <div
       ref={ref}
       role="tooltip"
-      className="pointer-events-none fixed z-50 max-w-[min(320px,calc(100vw-32px))] rounded-md border border-line-strong bg-panel2 px-3 py-2 font-sans text-xs leading-[1.6] text-ink shadow-lg"
+      className="pointer-events-none fixed z-50 w-max max-w-[min(360px,calc(100vw-32px))] rounded-md border border-line-strong bg-panel2 px-3 py-2 font-sans text-xs leading-[1.6] text-ink shadow-lg"
       style={{ left: left ?? tip.x, top: tip.y, transform: tip.below ? "translateY(8px)" : "translateY(calc(-100% - 8px))", visibility: left === null ? "hidden" : "visible" }}
     >
       {tip.text}
@@ -783,20 +783,20 @@ const TIP_LABEL = "cursor-help underline decoration-line-strong decoration-dotte
 
 const NOTES: Record<string, [string, string]> = {
   views7: ["최근 7일 동안 릴스·게시물·스토리가 화면에 나온 횟수", "Times your reels, posts and stories were shown in the last 7 days"],
-  reach7: ["최근 7일 동안 한 번이라도 본 계정 수 — 같은 계정은 한 번만 센다", "Accounts that saw anything in the last 7 days, each counted once"],
-  saves7: ["최근 7일 동안 게시물을 저장한 횟수", "Times your posts were saved in the last 7 days"],
-  engaged7: ["최근 7일 동안 좋아요·댓글·저장·공유 중 하나라도 한 계정 수", "Accounts that liked, commented, saved or shared in the last 7 days"],
+  reach7: ["최근 7일 동안 한 번이라도 본 계정 수", "Accounts that saw anything in the last 7 days"],
+  saves7: ["최근 7일 동안 저장된 횟수", "Saves in the last 7 days"],
+  engaged7: ["최근 7일 동안 좋아요·댓글·저장·공유를 한 계정 수", "Accounts that liked, commented, saved or shared in the last 7 days"],
   followers: ["지금 팔로워 수", "Current followers"],
-  plays: ["릴스가 재생된 횟수 — 다시 본 것도 센다. 사진은 화면에 나온 횟수", "Times the reel was played, replays included. For photos, times shown"],
+  plays: ["재생된 횟수, 사진은 화면에 나온 횟수", "Plays, or times shown for photos"],
   reach: ["이 게시물을 본 계정 수", "Accounts that saw this post"],
-  skip: ["재생한 사람 중 3초 안에 넘긴 비율 — 낮을수록 첫 장면이 붙잡았다는 뜻 (Meta 추정치)", "Share of plays skipped within 3 seconds; lower means the opening held (Meta estimate)"],
+  skip: ["재생한 사람 중 3초 안에 넘긴 비율. 낮을수록 좋습니다", "Share of plays skipped within 3 seconds. Lower is better"],
   watch: ["한 번 재생할 때 평균으로 본 시간", "Average time watched per play"],
-  saved: ["이 게시물을 저장한 횟수", "Times this post was saved"],
-  shares: ["이 게시물을 공유한 횟수", "Times this post was shared"],
+  saved: ["저장된 횟수", "Saves"],
+  shares: ["공유된 횟수", "Shares"],
   likes: ["좋아요 수", "Likes"],
   comments: ["댓글 수", "Comments"],
   follows: ["이 게시물을 보고 팔로우한 계정 수", "Accounts that followed from this post"],
-  profile: ["이 게시물에서 프로필을 누른 횟수", "Profile visits from this post"],
+  profile: ["이 게시물에서 프로필로 들어간 횟수", "Profile visits from this post"],
 };
 const note = (k: keyof typeof NOTES, en: boolean) => NOTES[k][en ? 1 : 0];
 
