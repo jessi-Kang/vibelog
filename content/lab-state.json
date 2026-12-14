@@ -1,20 +1,18 @@
 {
   "ai-tools": {
-    "lastAt": "2026-12-12T14:56:04Z",
-    "lastDate": "2026-12-14",
+    "lastAt": "2026-12-13T22:20:00Z",
+    "lastDate": "2026-12-15",
     "daySince": "2026-12-12T14:56:04Z",
     "held": [
       "2026-12-12-projects-image-marks",
       "2026-12-12-projects-context",
-      "n-20261214-0605-3b2aab"
+      "r-20261214-0725-6e6264"
     ],
     "heldSince": [
       "2026-12-12-projects-image-marks",
-      "2026-12-12-projects-other-project",
-      "2026-12-12-projects-debug-access",
       "2026-12-12-projects-context",
-      "2026-12-12-projects-reaction"
+      "n-20261214-0605-3b2aab"
     ],
-    "lastRun": "2026-12-13T21:45:09.144Z"
+    "lastRun": "2026-12-14T15:11:20.559Z"
   }
 }

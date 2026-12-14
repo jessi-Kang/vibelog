@@ -106,24 +106,14 @@
       "log": "channel"
     },
     {
-      "text": "npx tsx scripts/run.ts --logs-only",
-      "kind": "cmd",
-      "log": "lab"
-    },
-    {
-      "text": "collect  · 실험실 주제 1개, 글이 안 된 소스 6개",
-      "textEn": "collect  · 1 lab topic, 6 sources not yet in a log",
-      "log": "lab"
-    },
-    {
-      "text": "lab      · ai-tools/2026-12-14 소스 3개로 랩로그 (ko, en) · 24시간 검수 뒤 공개 · 3개는 다음 글로 · 막힌 문장 6개 고침 · 토큰 in 12,485 · out 7,292 · cache 14,072",
-      "textEn": "lab      · ai-tools/2026-12-14 lab log from 3 sources (ko, en) · public after a 24-hour review · 3 held for later · tokens in 12,485 · out 7,292 · cache 14,072",
+      "text": "lab      · ai-tools/2026-12-15 소스 2개로 랩로그 (ko, en) · 메모를 받은 세션이 씀 · 24시간 검수 뒤 공개 · 3개는 다음 글로",
+      "textEn": "lab      · ai-tools/2026-12-15 lab log from 2 sources (ko, en) · written by the session that took the notes · public after a 24-hour review · 3 held for later",
       "log": "lab"
     }
   ],
   "sections": {
     "devlog": "2026-12-14T08:34:59.290Z",
     "channel": "2026-12-14T08:34:59.290Z",
-    "lab": "2026-12-13T21:45:09.946Z"
+    "lab": "2026-12-14T15:11:20.560Z"
   }
 }
