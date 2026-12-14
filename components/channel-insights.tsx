@@ -20,6 +20,7 @@ import { shareCpostPath } from "./share";
 import { POST_COVER, PlayMark, StackMark, postMedia, postMediaLabel } from "./channel-posts-grid";
 import { useLiveHidden } from "./live-hidden";
 import { usePrivate } from "./private-data";
+import { InfoNote } from "./ui";
 
 const POST_COLOR = ["var(--color-line-strong)", "var(--color-post-1)", "var(--color-post-2)", "var(--color-post-3)", "var(--color-post-4)"];
 const colorOf = (p: InsightPostView) => POST_COLOR[p.color ?? 0];
@@ -92,7 +93,7 @@ function Panel({ title, tag, note, children }: { title: ReactNode; tag?: ReactNo
         {tag && <span className="whitespace-nowrap rounded-full border border-line-strong px-2 text-2xs text-muted">{tag}</span>}
       </div>
       {children}
-      {note && <p className="m-0 text-xs leading-[1.7] text-muted">{note}</p>}
+      {note && <InfoNote divided>{note}</InfoNote>}
     </section>
   );
 }
