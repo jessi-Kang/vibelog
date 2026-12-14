@@ -552,8 +552,8 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
           [en ? "Follows" : "팔로우", v(p.latest.follows)],
           [en ? "Profile" : "프로필", v(p.latest.profileVisits)],
         ];
-  const TH = "px-2.5 py-2 text-right text-xs font-normal text-muted whitespace-nowrap";
-  const TD = "px-2.5 py-2.5 text-right font-mono text-sm tabular-nums whitespace-nowrap align-middle";
+  const TH = "border-l border-line px-2.5 py-2 text-right text-xs font-normal text-muted whitespace-nowrap";
+  const TD = "border-l border-line px-2.5 py-2.5 text-right font-mono text-sm tabular-nums whitespace-nowrap align-middle";
   return (
     <>
       {/* 넓은 화면 — 표 */}
