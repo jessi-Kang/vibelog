@@ -665,6 +665,44 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
 }
 
 
+// ---- 왼쪽 칸의 게시물 번호 목록 ----
+//
+// 그래프는 게시물을 #번호로만 부른다. 넓은 화면에서는 채널 카드 아래 빈 칸에 번호별 표지·캡션을 붙여 두어
+// 그래프를 읽으면서 어느 게시물인지 옆에서 견준다 (12/14). 좁은 화면은 왼쪽 칸이 없어 표가 그 일을 한다.
+
+function PostKey({ posts, en, onOpen }: { posts: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void }) {
+  const caption = (p: InsightPostView) => (en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0];
+  return (
+    <section className="flex min-h-0 flex-col gap-2 rounded-lg border border-line bg-panel p-4">
+      <h3 className="m-0 text-sm font-medium text-ink">{en ? "Posts by number" : "번호별 게시물"}</h3>
+      <ul className="m-0 flex max-h-[calc(100vh-520px)] min-h-[180px] list-none flex-col overflow-y-auto p-0">
+        {posts.map((p) => (
+          <li key={p.code} className="flex items-center gap-2.5 border-b border-line py-2 last:border-b-0">
+            {postMedia(p, caption(p)) ? (
+              <button
+                type="button"
+                onClick={() => onOpen(p)}
+                aria-label={postMediaLabel(p, caption(p), en)}
+                className={`group relative block ${POST_COVER} w-8 flex-none cursor-pointer overflow-hidden rounded-xs border-0 bg-panel2 p-0`}
+              >
+                {p.image && <Image src={p.image} alt="" fill sizes="32px" className="object-cover object-center transition-opacity duration-150 group-hover:opacity-85" />}
+              </button>
+            ) : (
+              <div className={`relative ${POST_COVER} w-8 flex-none overflow-hidden rounded-xs bg-panel2`}>
+                {p.image && <Image src={p.image} alt="" fill sizes="32px" className="object-cover object-center" />}
+              </div>
+            )}
+            <span className="flex w-9 flex-none items-center gap-1.5 font-mono text-xs tabular-nums text-ink-soft">
+              <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />#{p.n}
+            </span>
+            <span className="line-clamp-2 min-w-0 flex-1 text-xs leading-[1.5] text-ink-soft [overflow-wrap:anywhere] [word-break:normal]">{caption(p)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 // ---- 마우스를 올리면 뜨는 설명 ----
 //
 // 그래프의 막대·점은 <desc>에, 값 이름(숫자 칸·표 머리)은 data-tip에 설명을 둔다. 탭 칸 하나가 마우스 올림을 받아
@@ -857,9 +895,14 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
   ];
 
   const hover = useHoverTip();
+  // 이 탭이 보일 때만(숨은 탭은 폭 0) 왼쪽 칸에 번호 목록을 띄운다
+  const [rootRef, rootW] = useWidth<HTMLDivElement>();
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => setSlot(document.getElementById("channel-aside")), []);
   return (
-    <div className="flex flex-col gap-3.5" {...hover.handlers}>
+    <div ref={rootRef} className="flex flex-col gap-3.5" {...hover.handlers}>
       <HoverBubble tip={hover.tip} />
+      {slot && rootW > 0 && data.posts.length > 0 && createPortal(<PostKey posts={data.posts} en={en} onOpen={open} />, slot)}
       {/* 좁은 화면은 5칸을 2+3으로 — 마지막 칸 하나만 다음 줄에 남지 않게. 넓은 화면은 한 줄 */}
       <div className="grid grid-cols-6 gap-2 sm:gap-3 md:grid-cols-5">
         {kpis.map(([ko, enL, n, d, prev], i) => {

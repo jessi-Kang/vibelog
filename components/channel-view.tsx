@@ -148,7 +148,11 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
   return (
     <PageContainer>
       <div className="contents lg:grid lg:flex-1 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-12">
-        <div className="contents lg:sticky lg:top-[90px] lg:block">{head}</div>
+        <div className="contents lg:sticky lg:top-[90px] lg:flex lg:flex-col lg:gap-4">
+          {head}
+          {/* 성과 탭이 넓은 화면에서 #번호별 게시물 목록을 여기에 띄운다 (components/channel-insights.tsx `PostKey`) */}
+          <div id="channel-aside" className="hidden lg:block" />
+        </div>
         <HiddenAwareTabs
           repo={channel.slug}
           on={!hidden}
