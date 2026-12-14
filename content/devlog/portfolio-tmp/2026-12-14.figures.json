@@ -1,0 +1,658 @@
+[
+ {
+  "section": "why",
+  "after": 0,
+  "alt": "전과 후를 나란히 놓은 그림입니다. 전에는 아래쪽 행을 골라도 상세 칸이 페이지 위쪽, 화면 밖에 있었고, 후에는 상세 칸이 화면 안에서 고른 행 옆에 보입니다.",
+  "altEn": "Side-by-side before and after: before, picking a row near the bottom left the details at the top of the page, outside the screen; after, the details column sits inside the screen next to the chosen row.",
+  "caption": "아래쪽 행을 고르면 상세가 페이지 위쪽에 그려져 화면 밖에 있었는데, 지금은 상세 칸이 헤더 아래에 붙어 고른 행 옆에 보입니다.",
+  "captionEn": "Picking a row near the bottom used to draw the details at the top of the page, off screen; the details column now stays pinned under the header beside the chosen row.",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 330",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "토큰 목록 아래쪽 행을 골랐을 때 상세 칸이 화면 밖에 있던 전과, 화면 안 고른 행 옆에 보이는 후"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "36",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)",
+      "text-anchor": "middle"
+     },
+     "text": "전 · 상세가 화면 밖"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "290",
+      "y": "36",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)",
+      "text-anchor": "middle"
+     },
+     "text": "후 · 상세가 화면 안"
+    },
+    {
+     "tag": "g",
+     "attrs": {
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line)"
+     },
+     "children": [
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "66",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "88",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "110",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "132",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "154",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "176",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "198",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "220",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "264",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "66",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "88",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "110",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "132",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "154",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "176",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "198",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "220",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "264",
+        "width": "70",
+        "height": "14"
+       }
+      }
+     ]
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "25",
+      "y": "242",
+      "width": "70",
+      "height": "14",
+      "fill": "var(--color-line-strong)",
+      "stroke": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "215",
+      "y": "242",
+      "width": "70",
+      "height": "14",
+      "fill": "var(--color-line-strong)",
+      "stroke": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "105",
+      "y": "66",
+      "width": "70",
+      "height": "60",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "140",
+      "y": "102",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)",
+      "text-anchor": "middle"
+     },
+     "text": "상세"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "295",
+      "y": "196",
+      "width": "70",
+      "height": "60",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "330",
+      "y": "232",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)",
+      "text-anchor": "middle"
+     },
+     "text": "상세"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "285",
+      "y1": "249",
+      "x2": "295",
+      "y2": "240",
+      "stroke": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "18",
+      "y": "150",
+      "width": "164",
+      "height": "140",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-dasharray": "5 4"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "208",
+      "y": "150",
+      "width": "164",
+      "height": "140",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-dasharray": "5 4"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "318",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)",
+      "text-anchor": "middle"
+     },
+     "text": "점선 안이 보이는 화면"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 330",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Before, picking a row near the bottom of the token list left the details off screen; after, they show inside the screen beside the chosen row"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "36",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)",
+      "text-anchor": "middle"
+     },
+     "text": "Before · off screen"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "290",
+      "y": "36",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)",
+      "text-anchor": "middle"
+     },
+     "text": "After · in view"
+    },
+    {
+     "tag": "g",
+     "attrs": {
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line)"
+     },
+     "children": [
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "66",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "88",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "110",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "132",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "154",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "176",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "198",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "220",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "25",
+        "y": "264",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "66",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "88",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "110",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "132",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "154",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "176",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "198",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "220",
+        "width": "70",
+        "height": "14"
+       }
+      },
+      {
+       "tag": "rect",
+       "attrs": {
+        "x": "215",
+        "y": "264",
+        "width": "70",
+        "height": "14"
+       }
+      }
+     ]
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "25",
+      "y": "242",
+      "width": "70",
+      "height": "14",
+      "fill": "var(--color-line-strong)",
+      "stroke": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "215",
+      "y": "242",
+      "width": "70",
+      "height": "14",
+      "fill": "var(--color-line-strong)",
+      "stroke": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "105",
+      "y": "66",
+      "width": "70",
+      "height": "60",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "140",
+      "y": "102",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)",
+      "text-anchor": "middle"
+     },
+     "text": "Details"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "295",
+      "y": "196",
+      "width": "70",
+      "height": "60",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "330",
+      "y": "232",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)",
+      "text-anchor": "middle"
+     },
+     "text": "Details"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "285",
+      "y1": "249",
+      "x2": "295",
+      "y2": "240",
+      "stroke": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "18",
+      "y": "150",
+      "width": "164",
+      "height": "140",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-dasharray": "5 4"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "208",
+      "y": "150",
+      "width": "164",
+      "height": "140",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-dasharray": "5 4"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "318",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)",
+      "text-anchor": "middle"
+     },
+     "text": "Dashed box = visible screen"
+    }
+   ]
+  }
+ }
+]

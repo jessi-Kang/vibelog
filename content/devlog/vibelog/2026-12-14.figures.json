@@ -2,879 +2,897 @@
  {
   "section": "did",
   "after": 0,
-  "alt": "나는 채팅으로 Claude 세션에 메모를 보내고, 세션이 메모와 웹 리서치를 합쳐 랩로그 한 편을 씁니다.",
-  "altEn": "I send notes to a Claude session in chat, and the session combines the notes with web research to write one lab log post.",
-  "caption": "메모를 받은 Claude 세션이 웹에서 찾은 리서치를 더해 랩로그 한 편을 씁니다.",
-  "captionEn": "The Claude session that gets my notes adds research from the web and writes one lab log post.",
+  "alt": "1280px 화면에서 성과 탭 길이가 4,534px에서 2,354px로 줄어든 것을 막대 두 개로 견준 그림.",
+  "altEn": "Two bars comparing the performance tab height on a 1280px screen: 4,534px before and 2,354px after.",
+  "caption": "막대 그래프 3개와 게시물 카드를 표 한 장으로 합쳐서, 1280px 화면에서 탭 길이가 4,534px에서 2,354px로 줄었습니다.",
+  "captionEn": "With the 3 bar charts and the post cards merged into one table, the tab on a 1280px screen went from 4,534px to 2,354px tall.",
   "node": {
    "tag": "svg",
    "attrs": {
-    "viewBox": "0 0 390 290",
+    "viewBox": "0 0 390 420",
     "role": "img"
    },
    "children": [
     {
      "tag": "title",
      "attrs": {},
-     "text": "나에게서 메모를 받은 Claude 세션이 메모와 웹 리서치를 묶어 랩로그 한 편을 쓰는 흐름"
+     "text": "1280px 화면에서 성과 탭 길이가 4,534px에서 2,354px로 줄어든 비교"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "125",
+      "y": "48",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "4,534px"
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "20",
-      "y": "20",
+      "x": "80",
+      "y": "60",
       "width": "90",
-      "height": "44",
-      "rx": "8",
+      "height": "300",
+      "rx": "4",
       "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
      }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "65",
-      "y": "48",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "나"
     },
     {
      "tag": "line",
      "attrs": {
-      "x1": "112",
-      "y1": "42",
-      "x2": "180",
-      "y2": "42",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "2"
+      "x1": "80",
+      "y1": "106",
+      "x2": "170",
+      "y2": "106",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
      }
     },
     {
-     "tag": "polygon",
+     "tag": "line",
      "attrs": {
-      "points": "188,42 178,36 178,48",
-      "fill": "var(--color-muted)"
+      "x1": "80",
+      "y1": "153",
+      "x2": "170",
+      "y2": "153",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "80",
+      "y1": "200",
+      "x2": "170",
+      "y2": "200",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "80",
+      "y1": "240",
+      "x2": "170",
+      "y2": "240",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "80",
+      "y1": "280",
+      "x2": "170",
+      "y2": "280",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "80",
+      "y1": "320",
+      "x2": "170",
+      "y2": "320",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
      }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "148",
-      "y": "32",
+      "x": "125",
+      "y": "135",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "그래프 3개"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "125",
+      "y": "265",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "카드"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "265",
+      "y": "192",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "2,354px"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "220",
+      "y": "204",
+      "width": "90",
+      "height": "156",
+      "rx": "4",
+      "fill": "var(--color-accent-soft)",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "220",
+      "y1": "230",
+      "x2": "310",
+      "y2": "230",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "220",
+      "y1": "256",
+      "x2": "310",
+      "y2": "256",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "220",
+      "y1": "308",
+      "x2": "310",
+      "y2": "308",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "220",
+      "y1": "334",
+      "x2": "310",
+      "y2": "334",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "265",
+      "y": "288",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "표 한 장"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "125",
+      "y": "385",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "메모"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "190",
-      "y": "20",
-      "width": "180",
-      "height": "44",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
+     "text": "전"
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "280",
-      "y": "48",
+      "x": "265",
+      "y": "385",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Claude 세션"
-    },
-    {
-     "tag": "line",
-     "attrs": {
-      "x1": "260",
-      "y1": "66",
-      "x2": "110",
-      "y2": "116",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "2"
-     }
-    },
-    {
-     "tag": "line",
-     "attrs": {
-      "x1": "290",
-      "y1": "66",
-      "x2": "290",
-      "y2": "116",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "2"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "20",
-      "y": "120",
-      "width": "160",
-      "height": "44",
-      "rx": "8",
-      "fill": "var(--color-panel2)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "100",
-      "y": "148",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "메모"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "195",
-      "y": "148",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "18",
+      "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "+"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "210",
-      "y": "120",
-      "width": "160",
-      "height": "44",
-      "rx": "8",
-      "fill": "var(--color-panel2)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "290",
-      "y": "148",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "웹 리서치"
-    },
-    {
-     "tag": "line",
-     "attrs": {
-      "x1": "100",
-      "y1": "166",
-      "x2": "165",
-      "y2": "212",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "2"
-     }
-    },
-    {
-     "tag": "line",
-     "attrs": {
-      "x1": "290",
-      "y1": "166",
-      "x2": "225",
-      "y2": "212",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "2"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "105",
-      "y": "220",
-      "width": "180",
-      "height": "48",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-accent)",
-      "stroke-width": "2"
-     }
+     "text": "후"
     },
     {
      "tag": "text",
      "attrs": {
       "x": "195",
-      "y": "250",
+      "y": "410",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-accent)"
+      "font-size": "15",
+      "fill": "var(--color-muted)"
      },
-     "text": "랩로그 한 편"
+     "text": "1280px 화면"
     }
    ]
   },
   "nodeEn": {
    "tag": "svg",
    "attrs": {
-    "viewBox": "0 0 390 290",
+    "viewBox": "0 0 390 420",
     "role": "img"
    },
    "children": [
     {
      "tag": "title",
      "attrs": {},
-     "text": "A Claude session gets notes from me and combines them with web research into one lab log post"
+     "text": "Performance tab height on a 1280px screen, 4,534px before and 2,354px after"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "125",
+      "y": "48",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "4,534px"
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "20",
-      "y": "20",
+      "x": "80",
+      "y": "60",
       "width": "90",
-      "height": "44",
-      "rx": "8",
+      "height": "300",
+      "rx": "4",
       "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
      }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "65",
-      "y": "48",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Me"
     },
     {
      "tag": "line",
      "attrs": {
-      "x1": "112",
-      "y1": "42",
-      "x2": "180",
-      "y2": "42",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "2"
+      "x1": "80",
+      "y1": "106",
+      "x2": "170",
+      "y2": "106",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
      }
     },
     {
-     "tag": "polygon",
+     "tag": "line",
      "attrs": {
-      "points": "188,42 178,36 178,48",
-      "fill": "var(--color-muted)"
+      "x1": "80",
+      "y1": "153",
+      "x2": "170",
+      "y2": "153",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "80",
+      "y1": "200",
+      "x2": "170",
+      "y2": "200",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "80",
+      "y1": "240",
+      "x2": "170",
+      "y2": "240",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "80",
+      "y1": "280",
+      "x2": "170",
+      "y2": "280",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "80",
+      "y1": "320",
+      "x2": "170",
+      "y2": "320",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
      }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "148",
-      "y": "32",
+      "x": "125",
+      "y": "135",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "3 charts"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "125",
+      "y": "265",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "cards"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "265",
+      "y": "192",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "2,354px"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "220",
+      "y": "204",
+      "width": "90",
+      "height": "156",
+      "rx": "4",
+      "fill": "var(--color-accent-soft)",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "220",
+      "y1": "230",
+      "x2": "310",
+      "y2": "230",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "220",
+      "y1": "256",
+      "x2": "310",
+      "y2": "256",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "220",
+      "y1": "308",
+      "x2": "310",
+      "y2": "308",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "220",
+      "y1": "334",
+      "x2": "310",
+      "y2": "334",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "265",
+      "y": "288",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "one table"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "125",
+      "y": "385",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "notes"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "190",
-      "y": "20",
-      "width": "180",
-      "height": "44",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
+     "text": "Before"
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "280",
-      "y": "48",
+      "x": "265",
+      "y": "385",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Claude session"
-    },
-    {
-     "tag": "line",
-     "attrs": {
-      "x1": "260",
-      "y1": "66",
-      "x2": "110",
-      "y2": "116",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "2"
-     }
-    },
-    {
-     "tag": "line",
-     "attrs": {
-      "x1": "290",
-      "y1": "66",
-      "x2": "290",
-      "y2": "116",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "2"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "20",
-      "y": "120",
-      "width": "160",
-      "height": "44",
-      "rx": "8",
-      "fill": "var(--color-panel2)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "100",
-      "y": "148",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Notes"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "195",
-      "y": "148",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "18",
+      "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "+"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "210",
-      "y": "120",
-      "width": "160",
-      "height": "44",
-      "rx": "8",
-      "fill": "var(--color-panel2)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "290",
-      "y": "148",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Web research"
-    },
-    {
-     "tag": "line",
-     "attrs": {
-      "x1": "100",
-      "y1": "166",
-      "x2": "165",
-      "y2": "212",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "2"
-     }
-    },
-    {
-     "tag": "line",
-     "attrs": {
-      "x1": "290",
-      "y1": "166",
-      "x2": "225",
-      "y2": "212",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "2"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "105",
-      "y": "220",
-      "width": "180",
-      "height": "48",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-accent)",
-      "stroke-width": "2"
-     }
+     "text": "After"
     },
     {
      "tag": "text",
      "attrs": {
       "x": "195",
-      "y": "250",
+      "y": "410",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-accent)"
+      "font-size": "15",
+      "fill": "var(--color-muted)"
      },
-     "text": "One lab log post"
+     "text": "on a 1280px screen"
     }
    ]
   }
  },
  {
-  "section": "fail",
+  "section": "why",
   "after": 0,
-  "alt": "고치기 전에는 같은 날 두 번째 글이 검수 중인 앞 글을 지웠고, 고친 뒤에는 앞 글이 검수를 계속 받고 두 번째 글은 다음 날 올라갑니다.",
-  "altEn": "Before the fix, a second post on the same day deleted the earlier post in review; after the fix, the earlier post stays in review and the second post goes up the next day.",
-  "caption": "같은 날 두 번째 글을 올리면 검수 중이던 앞 글이 지워졌는데, 고친 뒤에는 올리기가 거절되고 다음 날 올라갑니다.",
-  "captionEn": "A second post on the same day used to delete the earlier post in review; after the fix, the upload is refused and goes out the next day.",
+  "alt": "가로축은 3초 이탈, 세로축은 평균 시청인 그래프를 좋음, 훅 약함, 전개 약함, 둘 다 약함 칸으로 나눈 그림.",
+  "altEn": "A chart with 3-second drop-off across and average watch time up, split into good, weak hook, weak middle, and both weak areas.",
+  "caption": "3초 이탈이 적고 오래 본 게시물은 좋음 칸에, 3초 안에 많이 넘긴 게시물은 훅 약함 칸에, 시청이 짧은 게시물은 전개 약함 칸에 점이 찍힙니다.",
+  "captionEn": "Posts with little 3-second drop-off and long watch time land in good, many early swipes land in weak hook, and short watch time lands in weak middle.",
   "node": {
    "tag": "svg",
    "attrs": {
-    "viewBox": "0 0 390 300",
+    "viewBox": "0 0 390 350",
     "role": "img"
    },
    "children": [
     {
      "tag": "title",
      "attrs": {},
-     "text": "랩로그 주소가 주제와 날짜로 정해져, 고치기 전에는 두 번째 글이 앞 글을 지웠고 고친 뒤에는 다음 날로 미뤄지는 모습"
+     "text": "3초 이탈과 평균 시청을 두 축으로 나눈 그래프의 칸 이름"
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "195",
-      "y": "30",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-muted)"
-     },
-     "text": "주소 = 주제 + 날짜"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "20",
-      "y": "72",
+      "x": "30",
+      "y": "20",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "고치기 전"
+     "text": "↑ 평균 시청"
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "20",
-      "y": "85",
-      "width": "160",
-      "height": "48",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-warn)",
-      "stroke-dasharray": "5 4"
+      "x": "60",
+      "y": "32",
+      "width": "155",
+      "height": "134",
+      "fill": "var(--color-accent-soft)"
      }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "100",
-      "y": "115",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-muted)"
-     },
-     "text": "검수 중인 글"
     },
     {
      "tag": "line",
      "attrs": {
-      "x1": "40",
-      "y1": "110",
-      "x2": "160",
-      "y2": "110",
-      "stroke": "var(--color-warn)",
-      "stroke-width": "2"
+      "x1": "60",
+      "y1": "32",
+      "x2": "60",
+      "y2": "300",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
      }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "100",
-      "y": "156",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-warn)"
-     },
-     "text": "지워짐"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "230",
-      "y": "85",
-      "width": "140",
-      "height": "48",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "300",
-      "y": "115",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "두 번째 글"
     },
     {
      "tag": "line",
      "attrs": {
-      "x1": "228",
-      "y1": "109",
-      "x2": "192",
-      "y2": "109",
-      "stroke": "var(--color-warn)",
-      "stroke-width": "2"
+      "x1": "60",
+      "y1": "300",
+      "x2": "370",
+      "y2": "300",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
      }
     },
     {
-     "tag": "polygon",
+     "tag": "line",
      "attrs": {
-      "points": "183,109 193,103 193,115",
-      "fill": "var(--color-warn)"
+      "x1": "215",
+      "y1": "32",
+      "x2": "215",
+      "y2": "300",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1",
+      "stroke-dasharray": "4 4"
      }
     },
     {
-     "tag": "text",
+     "tag": "line",
      "attrs": {
-      "x": "20",
-      "y": "200",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "고친 뒤"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "20",
-      "y": "212",
-      "width": "160",
-      "height": "48",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
+      "x1": "60",
+      "y1": "166",
+      "x2": "370",
+      "y2": "166",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1",
+      "stroke-dasharray": "4 4"
      }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "100",
-      "y": "242",
+      "x": "137",
+      "y": "105",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "16",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "검수 중인 글"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "100",
-      "y": "283",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "검수 계속"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "230",
-      "y": "212",
-      "width": "140",
-      "height": "48",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-accent)",
-      "stroke-width": "2"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "300",
-      "y": "242",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "두 번째 글"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "300",
-      "y": "283",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
       "fill": "var(--color-accent)"
      },
-     "text": "다음 날 올림"
+     "text": "좋음"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "292",
+      "y": "105",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "훅 약함"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "137",
+      "y": "240",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "전개 약함"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "292",
+      "y": "240",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-warn)"
+     },
+     "text": "둘 다 약함"
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "100",
+      "cy": "60",
+      "r": "5",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "175",
+      "cy": "135",
+      "r": "5",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "255",
+      "cy": "70",
+      "r": "5",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "110",
+      "cy": "270",
+      "r": "5",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "335",
+      "cy": "275",
+      "r": "5",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "250",
+      "cy": "200",
+      "r": "5",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "370",
+      "y": "325",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "3초 이탈 →"
     }
    ]
   },
   "nodeEn": {
    "tag": "svg",
    "attrs": {
-    "viewBox": "0 0 390 300",
+    "viewBox": "0 0 390 350",
     "role": "img"
    },
    "children": [
     {
      "tag": "title",
      "attrs": {},
-     "text": "A lab log address is set by topic and date; before the fix a second post deleted the earlier one, after the fix it moves to the next day"
+     "text": "Area names on the chart of 3-second drop-off and average watch time"
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "195",
-      "y": "30",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-muted)"
-     },
-     "text": "Address = topic + date"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "20",
-      "y": "72",
+      "x": "30",
+      "y": "20",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "Before the fix"
+     "text": "↑ avg watch time"
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "20",
-      "y": "85",
-      "width": "160",
-      "height": "48",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-warn)",
-      "stroke-dasharray": "5 4"
+      "x": "60",
+      "y": "32",
+      "width": "155",
+      "height": "134",
+      "fill": "var(--color-accent-soft)"
      }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "100",
-      "y": "115",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-muted)"
-     },
-     "text": "Post in review"
     },
     {
      "tag": "line",
      "attrs": {
-      "x1": "35",
-      "y1": "110",
-      "x2": "165",
-      "y2": "110",
-      "stroke": "var(--color-warn)",
-      "stroke-width": "2"
+      "x1": "60",
+      "y1": "32",
+      "x2": "60",
+      "y2": "300",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
      }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "100",
-      "y": "156",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-warn)"
-     },
-     "text": "Deleted"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "230",
-      "y": "85",
-      "width": "140",
-      "height": "48",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "300",
-      "y": "115",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Second post"
     },
     {
      "tag": "line",
      "attrs": {
-      "x1": "228",
-      "y1": "109",
-      "x2": "192",
-      "y2": "109",
-      "stroke": "var(--color-warn)",
-      "stroke-width": "2"
+      "x1": "60",
+      "y1": "300",
+      "x2": "370",
+      "y2": "300",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
      }
     },
     {
-     "tag": "polygon",
+     "tag": "line",
      "attrs": {
-      "points": "183,109 193,103 193,115",
-      "fill": "var(--color-warn)"
+      "x1": "215",
+      "y1": "32",
+      "x2": "215",
+      "y2": "300",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1",
+      "stroke-dasharray": "4 4"
      }
     },
     {
-     "tag": "text",
+     "tag": "line",
      "attrs": {
-      "x": "20",
-      "y": "200",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "After the fix"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "20",
-      "y": "212",
-      "width": "160",
-      "height": "48",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
+      "x1": "60",
+      "y1": "166",
+      "x2": "370",
+      "y2": "166",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1",
+      "stroke-dasharray": "4 4"
      }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "100",
-      "y": "242",
+      "x": "137",
+      "y": "105",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "16",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Post in review"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "100",
-      "y": "283",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "Stays in review"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "230",
-      "y": "212",
-      "width": "140",
-      "height": "48",
-      "rx": "8",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-accent)",
-      "stroke-width": "2"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "300",
-      "y": "242",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "16",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Second post"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "300",
-      "y": "283",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
       "fill": "var(--color-accent)"
      },
-     "text": "Goes up next day"
+     "text": "good"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "292",
+      "y": "105",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "weak hook"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "137",
+      "y": "240",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "weak middle"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "292",
+      "y": "240",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-warn)"
+     },
+     "text": "both weak"
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "100",
+      "cy": "60",
+      "r": "5",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "175",
+      "cy": "135",
+      "r": "5",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "255",
+      "cy": "70",
+      "r": "5",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "110",
+      "cy": "270",
+      "r": "5",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "335",
+      "cy": "275",
+      "r": "5",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "250",
+      "cy": "200",
+      "r": "5",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "370",
+      "y": "325",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "3-second drop-off →"
     }
    ]
   }
