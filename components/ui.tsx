@@ -461,6 +461,7 @@ const ARROW_PATHS = {
   right: "M5 12h14m-6 6l6-6m-6-6l6 6",
   left: "M5 12h14M5 12l6 6m-6-6l6-6",
   out: "M17 7L7 17M8 7h9v9",
+  up: "M12 5v14m6-8l-6-6m-6 6l6-6",
 } as const;
 
 /** 선 굵기 2의 반(1)까지 넣은 가로 범위 — 세로는 24칸 그대로 두어 글자 가운데 맞춤을 바꾸지 않는다 */
@@ -468,6 +469,7 @@ const ARROW_VIEW = {
   right: { x: 4, w: 16 },
   left: { x: 4, w: 16 },
   out: { x: 6, w: 12 },
+  up: { x: 4, w: 16 },
 } as const;
 
 export function Arrow({
