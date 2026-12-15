@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: "대상 종류 (project / channel / lab / post / short / cpost / lnote)"
+        description: "대상 종류 (project / channel / lab / post / short / cpost / lnote / research)"
         required: true
       id:
-        description: "대상 — 프로젝트·채널 id, 글·쇼츠는 repo/YYYY-MM-DD, 게시물은 채널/코드, 메모는 주제/시각"
+        description: "대상 — 프로젝트·채널 id, 글·쇼츠는 repo/YYYY-MM-DD, 게시물은 채널/코드, 메모·리서치는 주제/id"
         required: true
       state:
         description: "hidden 또는 public"
@@ -47,11 +47,19 @@ jobs:
           ID: ${{ inputs.id }}
           STATE: ${{ inputs.state }}
 
+      # 글이 되기 전 메모·리서치를 공개하면 Blob에서 레포로 옮긴다 (scripts/lab-release.ts, 비용 없음).
+      # Blob 원본은 아래 푸시가 된 뒤에 지운다
+      - name: Release lab source
+        if: ${{ (inputs.kind == 'lnote' || inputs.kind == 'research' || inputs.kind == 'post') && inputs.state == 'public' }}
+        run: npx tsx scripts/lab-release.ts --write
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+
       - name: Commit
         run: |
           git config user.name "vibelog-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add content/
+          git add content/ public/media/lab
           if git diff --cached --quiet; then
             echo "변경 없음 — 커밋 생략"
             exit 0
@@ -64,3 +72,9 @@ jobs:
             sleep $((i * 5))
           done
           [ "$ok" = 1 ]
+
+      - name: Clean up released lab sources
+        if: ${{ (inputs.kind == 'lnote' || inputs.kind == 'research' || inputs.kind == 'post') && inputs.state == 'public' }}
+        run: npx tsx scripts/lab-release.ts --cleanup
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}

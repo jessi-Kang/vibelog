@@ -4,6 +4,7 @@
  * (components/share-landing.tsx, 주제 페이지는 ?open=으로 연다 — components/lab-sources-list.tsx).
  * 공개된 랩로그가 쓴 메모만 있다 — 숨긴 주제·숨긴 메모·공개 전 메모는 없는 주소다.
  */
+import { forcedPublicNotes } from "@/lib/lab-sources";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
@@ -27,9 +28,8 @@ const find = cache(async (topic: string, id: string): Promise<LabNoteRef | undef
   if (!labTopicOf(topic) || isHiddenLabTopic(topic) || isHiddenLabNote(topic, id)) return undefined;
   const live = await readLive().catch(() => ({}));
   if (hiddenIds(live).lnote.includes(`${topic}/${id}`)) return undefined;
-  return getDevlogs(topic)
-    .flatMap((d) => d.lab?.notes ?? [])
-    .find((n) => n.id === id);
+  // 공개된 글이 쓴 메모와, 글이 되기 전에 관리자가 공개한 메모 (12/15)
+  return [...getDevlogs(topic).flatMap((d) => d.lab?.notes ?? []), ...forcedPublicNotes(topic)].find((n) => n.id === id);
 });
 
 const short = (s: string) => (s.length > 120 ? `${s.slice(0, 119)}…` : s);

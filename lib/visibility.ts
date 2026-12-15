@@ -13,6 +13,7 @@
  * - post: 공개 (프로젝트·채널이 숨김이면 그 글도 숨김)
  *
  * - short·cpost·lnote: 공개 (쇼츠 하나·채널 게시물 하나·실험실 메모 하나)
+ * - research: 공개 예약을 따른다 (실험실 리서치 하나 — 공개된 랩로그가 쓰면 공개)
  *
  * 쇼츠·게시물·메모 하나는 문제가 생겼을 때 바로 내리려고 둔다 (12/13). 이 셋은 커밋·배포를 기다리지 않는다 —
  * 누르면 Blob의 목록(lib/live-visibility.ts)에 먼저 적고, 방문자 브라우저가 그 목록을 받아 그 자리에서 뺀다
@@ -43,6 +44,8 @@ export const VISIBILITY_KINDS = {
   cpost: /^[A-Za-z0-9._-]{1,100}\/[A-Za-z0-9_-]{1,64}$/,
   /** 실험실 메모 하나 — `주제/메모 id` (content/lab-notes/<주제>.json의 id) */
   lnote: /^[a-z0-9-]{1,100}\/[A-Za-z0-9._-]{1,100}$/,
+  /** 실험실 리서치 하나 — `주제/리서치 id` (12/15). 공개 예약과 상관없이 관리자가 공개·숨김을 정한다 */
+  research: /^[a-z0-9-]{1,100}\/r-[a-z0-9-]{1,80}$/,
 } as const;
 export type VisibilityKind = keyof typeof VISIBILITY_KINDS;
 
@@ -89,6 +92,10 @@ export function isHiddenChannelPost(slug: string, code: string | undefined): boo
 }
 
 /** 실험실 메모 하나를 숨겼나 — 메모 id로 (남긴 시각은 겹칠 수 있다) */
+export function isHiddenResearch(topic: string, id: string): boolean {
+  return overrideOf("research", `${topic}/${id}`) === "hidden";
+}
+
 export function isHiddenLabNote(topic: string, id: string | undefined): boolean {
   return Boolean(id) && overrideOf("lnote", `${topic}/${id}`) === "hidden";
 }

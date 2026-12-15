@@ -43,6 +43,7 @@ const LABEL: Record<VisibilityKind, { ko: string; en: string }> = {
   short: { ko: "이 쇼츠", en: "This short" },
   cpost: { ko: "이 게시물", en: "This post" },
   lnote: { ko: "이 메모", en: "This note" },
+  research: { ko: "이 리서치", en: "This research" },
 };
 
 const FAST = new Set<VisibilityKind>(["short", "cpost", "lnote"]);
@@ -56,6 +57,7 @@ const HIDE_EFFECT: Record<VisibilityKind, { ko: string; en: string }> = {
   short: { ko: "방문자 화면에서 바로 빠집니다.", en: "Visitors stop seeing it right away." },
   cpost: { ko: "방문자 화면에서 바로 빠집니다.", en: "Visitors stop seeing it right away." },
   lnote: { ko: "방문자 화면에서 바로 빠집니다.", en: "Visitors stop seeing it right away." },
+  research: { ko: "배포가 끝나면(몇 분) 방문자 화면에서 빠집니다.", en: "Visitors stop seeing it once the deploy finishes (a few minutes)." },
 };
 const SHOW_EFFECT = { ko: "배포가 끝나면(몇 분) 방문자에게 보입니다.", en: "Visitors will see it once the deploy finishes (a few minutes)." };
 

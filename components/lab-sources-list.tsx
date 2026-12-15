@@ -19,7 +19,7 @@ import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { useLang } from "./lang";
 import { byOrder, useSourceView } from "./source-view";
 import { Arrow } from "./ui";
-import { useOpenParam } from "./share";
+import { ShareButton, useOpenParam } from "./share";
 import type { LabResearchCard } from "@/lib/lab-sources";
 
 const PAGE = 20;
@@ -101,7 +101,7 @@ function NoteDialog({ note: n, topic, onClose }: { note: Note; topic: string; on
             {n.hidden && n.until && <PublishAt at={n.until} />}
           </span>
           <span className="flex flex-none items-center">
-            {n.id && !n.pending && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} name={{ ko: n.text, en: n.textEn }} />}
+            {n.id && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} name={{ ko: n.text, en: n.textEn }} />}
             <button
               type="button"
               onClick={onClose}
@@ -240,8 +240,8 @@ export function LabResearchList({ topic, research: publicResearch }: { topic: st
     <div className="flex flex-col">
       <ul className="m-0 list-none border-t border-line p-0">
         {shown.slice(0, limit).map((r) => (
-          <li key={r.id} className="border-b border-line">
-            <Link href={r.href} className="group flex min-h-14 items-start gap-3 py-3">
+          <li key={r.id} className="flex items-start gap-2 border-b border-line">
+            <Link href={r.href} className="group flex min-h-14 min-w-0 flex-1 items-start gap-3 py-3">
               <span className="flex-none pt-[3px] text-accent">
                 <ResearchMark />
               </span>
@@ -252,15 +252,15 @@ export function LabResearchList({ topic, research: publicResearch }: { topic: st
                   <span className="font-mono tabular-nums">{day(r.at)}</span>
                   <span aria-hidden>·</span>
                   <span>{en ? `${r.sources} source${r.sources === 1 ? "" : "s"} · ${r.minutes} min` : `출처 ${r.sources}곳 · ${r.minutes}분`}</span>
-                  {r.hidden && (
-                    <span role="img" aria-label={en ? "Hidden research" : "숨긴 리서치"}>
-                      <EyeOff size={14} />
-                    </span>
-                  )}
                   {r.hidden && r.until && <PublishAt at={r.until} />}
                 </span>
               </span>
             </Link>
+            {/* 공유·숨김은 줄 링크 밖에 둔다 — 링크 안의 버튼은 누르면 페이지로 넘어간다. 숨김 상태는 눈 아이콘이 보여 준다 */}
+            <span className="flex flex-none items-center gap-3 pt-3">
+              {!r.hidden && <ShareButton path={r.href} />}
+              <VisibilityToggle kind="research" id={`${topic}/${r.id}`} hidden={Boolean(r.hidden)} name={{ ko: r.title, en: r.titleEn }} />
+            </span>
           </li>
         ))}
       </ul>

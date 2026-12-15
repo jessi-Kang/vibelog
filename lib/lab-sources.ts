@@ -97,16 +97,31 @@ function usedBy(topic: string, all: boolean): Map<string, string> {
   return out;
 }
 
-/** 방문자에게 보이는 리서치 — 공개된 랩로그가 쓴 것 */
+/**
+ * 리서치 공개 여부 — 관리자가 정한 값(숨김·공개 버튼)이 공개 예약보다 앞선다 (12/15). 정한 적 없으면 공개된 랩로그가 쓴 것만.
+ * 글이 되기 전에 "공개"를 누른 리서치는 lab-release가 레포로 옮긴 뒤부터 레포에 있다
+ */
+function researchShown(topic: string, id: string, used: Map<string, string>): boolean {
+  const v = overrideOf("research", `${topic}/${id}`);
+  return v ? v === "public" : used.has(id);
+}
+
+/** 방문자에게 보이는 리서치 */
 export function publicResearch(topic: string): LabResearchCard[] {
   const used = usedBy(topic, false);
   return loadResearch(topic)
-    .filter((r) => used.has(r.id))
+    .filter((r) => researchShown(topic, r.id, used))
     .map((r) => researchCard(r, `/lab/${topic}/r/${r.id}`, used.get(r.id)));
 }
 
 export function isPublicResearch(topic: string, id: string): boolean {
-  return usedBy(topic, false).has(id);
+  return loadResearch(topic).some((r) => r.id === id) && researchShown(topic, id, usedBy(topic, false));
+}
+
+/** 공개된 글에 들지 않았지만 관리자가 "공개"를 누른 메모 — 레포 메모 파일에 옮겨진 것 (12/15) */
+export function forcedPublicNotes(topic: string): LabNoteRef[] {
+  const used = usedBy(topic, false);
+  return labNotesFile(topic).filter((n) => n.id && !used.has(n.id) && overrideOf("lnote", `${topic}/${n.id}`) === "public");
 }
 
 /** 검수 중인 랩로그 — Blob에 있는 것. 레포에 reviewUntil이 남은 글(12/13 전 방식)도 같이 센다 */
@@ -169,7 +184,13 @@ export async function pendingSources(
 ): Promise<{ notes: PendingNote[]; research: LabResearchCard[] }> {
   // Blob 소스와 검수 중인 글은 서로 기다리지 않게 같이 읽는다 (12/14)
   const blobP = blobSources(topic);
-  const pub = usedBy(topic, false);
+  const used = usedBy(topic, false);
+  // 방문자에게 이미 보이는 것 — 공개된 글이 쓴 것(숨기지 않은 것)과 "공개"를 눌러 레포로 옮겨진 것
+  const pub = new Set([
+    ...[...used.keys()].filter((id) => overrideOf("research", `${topic}/${id}`) !== "hidden"),
+    ...forcedPublicNotes(topic).map((n) => n.id!),
+    ...loadResearch(topic).filter((r) => researchShown(topic, r.id, used)).map((r) => r.id),
+  ]);
   const review = new Map<string, { href: string; until?: string }>();
   for (const d of (await (reviews ?? reviewLogs())).filter((x) => x.repo === topic)) {
     // 관리자가 그 글을 따로 숨기거나 먼저 공개했으면 예약 시각은 뜻이 없다
@@ -187,6 +208,7 @@ export async function pendingSources(
   const notes: PendingNote[] = [...blob.notes, ...labNotesFile(topic)]
     .filter((n) => first(n.id) && !isHiddenLabNote(topic, n.id))
     .map((n) => ({ ...n, hidden: true as const, ...tag(n.id!) }));
+  // 공개된 글이 쓴 리서치라도 관리자가 숨겼으면 여기(숨김 표시)로 온다
   const research: LabResearchCard[] = [...blob.research, ...loadResearch(topic)]
     .filter((r) => first(r.id))
     .map((r) => ({ ...researchCard(r, `/private/lab/${topic}/r/${r.id}`), hidden: true, ...tag(r.id) }));
