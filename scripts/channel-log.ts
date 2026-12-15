@@ -176,6 +176,13 @@ const kstMd = (iso: string) => {
   const t = new Date(new Date(iso).getTime() + 9 * 3600_000);
   return `${t.getUTCMonth() + 1}/${t.getUTCDate()}`;
 };
+/** 모델에 넘기는 올린 시각 — 한국 시각으로. UTC 그대로 넘기면 KST 0–9시 게시물이 본문에 하루 앞 날짜로 적혔다 (12/15) */
+const kstStamp = (iso: string) => {
+  const t = new Date(new Date(iso).getTime() + 9 * 3600_000);
+  const hh = String(t.getUTCHours()).padStart(2, "0");
+  const mm = String(t.getUTCMinutes()).padStart(2, "0");
+  return `${t.getUTCFullYear()}-${t.getUTCMonth() + 1}-${t.getUTCDate()} ${hh}:${mm} (한국 시각)`;
+};
 
 /** 반응 재료 — 판정은 코드가 이미 내렸다. 모델은 이 숫자와 판정만 글로 옮긴다 */
 export function reactionBlock(items: ReactionItem[]): string {
@@ -204,7 +211,7 @@ export function buildChannelPrompt(name: string, platform: string, records: Stor
   if (shapes.length) parts.push(repeatWriteBlock(shapes, "글"));
   records.forEach((r, i) => {
     const kind = r.mediaType === "reel" ? " (릴스 — 세로 영상)" : r.mediaType === "post" ? (r.images.length > 1 ? ` (사진 ${r.images.length}장)` : " (사진)") : "";
-    const lines = [`## 게시물 ${i + 1} — ${r.postedAt}${kind}`];
+    const lines = [`## 게시물 ${i + 1} — ${kstStamp(r.postedAt)}${kind}`];
     if (r.title) lines.push(`제목: ${r.title}`);
     lines.push("캡션:", quote(r.caption || "(없음)"));
     if (r.intent) lines.push("하려던 것:", quote(r.intent));
