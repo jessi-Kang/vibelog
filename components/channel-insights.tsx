@@ -331,15 +331,18 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
   const title = (p: InsightPostView) => captionTitle(en ? (p.captionEn ?? p.caption) : p.caption);
   const groups = QUAD_ORDER.map((q) => ({ q, items: pts.filter((d) => d.q === q).sort((m, n) => n.p.n - m.p.n) })).filter((g) => g.items.length);
   return (
-    <div className="flex min-w-0 flex-col gap-6">
+    <div className="flex min-w-0 flex-col gap-5">
+      <div className="rounded-md border border-line bg-bg/40 px-2 pb-2 pt-3 sm:px-3">
       <Measured minH={300}>
         {(W) => {
-          const H = W < 400 ? 300 : 350;
-          const L = 40;
+          const H = W < 400 ? 290 : 340;
+          // 축 이름은 그 축에 붙인다 (12/15 시안) — 넓은 칸은 세로축 이름을 세워 축 옆에,
+          // 폰 폭은 세운 글자가 그래프 폭을 먹어 세로축 이름을 그래프 위 왼쪽에 눕혀 둔다
+          const side = W >= 560;
+          const L = side ? 58 : 40;
           const R = 8;
-          // 축 이름(위 세로축·아래 가로축)은 그래프 칸·눈금과 붙어 한 덩어리로 읽혀 위아래에 틈을 둔다 (12/15)
-          const T = 40;
-          const B = 46;
+          const T = side ? 10 : 30;
+          const B = side ? 50 : 44;
           const x = (v: number) => L + ((W - L - R) * (v - x0)) / (x1 - x0);
           const y = (v: number) => T + (H - T - B) * (1 - v / y1);
           const r = W < 400 ? 10 : 11;
@@ -420,15 +423,29 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
                 {`${en ? "median" : "기준"} ${ax}%`}
                 <desc>{en ? `Median 3-second skip rate of this channel's reels: ${ax}%` : `이 채널 릴스 3초 이탈의 중앙값 ${ax}%`}</desc>
               </Txt>
-              <Txt x={L - 34} y={14} fontSize={fs}>
-                {en ? "Average watch (s) · higher is better" : "평균 시청(초) · 높을수록 좋음"}
-              </Txt>
-              <Txt x={(L + W - R) / 2} y={H - 2} textAnchor="middle" fontSize={fs}>
-                {en ? "Skipped within 3 seconds (%) · lower is better" : "3초 안에 넘긴 비율(%) · 낮을수록 좋음"}
-              </Txt>
+              {side ? (
+                <>
+                  <text x={14} y={(T + H - B) / 2} transform={`rotate(-90 14 ${(T + H - B) / 2})`} textAnchor="middle" fontSize={fs} className="fill-ink-soft font-medium">
+                    {en ? "Avg watch (s) · higher is better" : "평균 시청(초) · 높을수록 좋음"}
+                  </text>
+                  <text x={(L + W - R) / 2} y={H - 6} textAnchor="middle" fontSize={fs} className="fill-ink-soft font-medium">
+                    {en ? "Skipped within 3 seconds (%) · lower is better" : "3초 안에 넘긴 비율(%) · 낮을수록 좋음"}
+                  </text>
+                </>
+              ) : (
+                <>
+                  <text x={L} y={T - 10} fontSize={fs} className="fill-ink-soft font-medium">
+                    {en ? "Avg watch (s) · higher is better" : "평균 시청(초) · 높을수록 좋음"}
+                  </text>
+                  <text x={W - R} y={H - 4} textAnchor="end" fontSize={fs} className="fill-ink-soft font-medium">
+                    {en ? "Skipped within 3 seconds (%) · lower is better" : "3초 안에 넘긴 비율(%) · 낮을수록 좋음"}
+                  </text>
+                </>
+              )}
               {pts.map((d, i) => {
                 const q = pos[i];
-                const moved = Math.hypot(q.cx - q.ox, q.cy - q.oy) > 3;
+                // 조금 민 점은 선이 원 사이 티끌처럼 보여 긋지 않는다 — 원래 자리가 원에서 6px 넘게 벗어날 때만 (12/15)
+                const moved = Math.hypot(q.cx - q.ox, q.cy - q.oy) > r + 6;
                 return (
                   <g key={d.p.code}>
                     {moved && (
@@ -450,8 +467,10 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
           );
         }}
       </Measured>
+      </div>
+      <h4 className="-mb-2 m-0 text-sm font-medium text-ink">{en ? "Values by number" : "번호별 값"}</h4>
       {/* 그래프와 목록은 다른 정보다 — 선으로 떼고, 칸별 묶음은 각자 테두리 안에 둔다 (축 이름과 목록 머리가 붙어 한 덩어리로 읽혔다) */}
-      <div className="grid min-w-0 gap-3 border-t border-line pt-5 sm:grid-cols-2">
+      <div className="grid min-w-0 gap-3 sm:grid-cols-2">
         {groups.map((g) => (
           <div key={g.q} className="flex min-w-0 flex-col gap-1 rounded-md border border-line bg-panel2/40 px-3 pt-2.5 pb-1">
             <span data-tip={en ? QUAD[g.q].tipEn : QUAD[g.q].tipKo} className={`self-start text-xs font-medium ${TIP_LABEL}`} style={{ color: QUAD[g.q].color }}>
