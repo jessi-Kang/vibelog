@@ -13,7 +13,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLang } from "./lang";
 import { usePrivate } from "./private-data";
 import { useLiveHidden } from "./live-hidden";
-import { EyeOff, VisibilityToggle } from "./visibility-toggle";
+import { VisibilityToggle } from "./visibility-toggle";
 import { ShareButton, useOpenParam } from "./share";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { Arrow, EmptyState } from "./ui";
@@ -122,14 +122,10 @@ export function WorklogList({ slug, items: published, privateView = false }: { s
                 >
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-2xs tabular-nums text-muted">{timeOf(w.at)}</span>
-                    {w.hidden && (
-                      <span role="img" aria-label={en ? "Hidden entry" : "숨긴 기록"} className="text-muted">
-                        <EyeOff size={14} />
-                      </span>
-                    )}
-                    <span className="ml-auto flex items-center gap-1">
-                      {!w.hidden && !privateView && <ShareButton path={`/s/w/${slug}/${w.key}`} />}
-                      <VisibilityToggle kind="wlog" id={wlogId(slug, w.key)} hidden={Boolean(w.hidden)} name={{ ko: label }} size="sm" />
+                    {/* 공유·숨김은 리서치 줄과 같은 크기·간격으로 — 숨김 상태는 눈 아이콘이 보여 준다 */}
+                    <span className="ml-auto flex flex-none items-center gap-3">
+                      {!w.hidden && <ShareButton path={`/s/w/${slug}/${w.key}`} />}
+                      <VisibilityToggle kind="wlog" id={wlogId(slug, w.key)} hidden={Boolean(w.hidden)} name={{ ko: label }} />
                     </span>
                   </div>
                   <p className="m-0 font-sans text-sm leading-relaxed text-ink">{text}</p>
