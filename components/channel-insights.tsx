@@ -331,14 +331,15 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
   const title = (p: InsightPostView) => captionTitle(en ? (p.captionEn ?? p.caption) : p.caption);
   const groups = QUAD_ORDER.map((q) => ({ q, items: pts.filter((d) => d.q === q).sort((m, n) => n.p.n - m.p.n) })).filter((g) => g.items.length);
   return (
-    <div className="flex min-w-0 flex-col gap-4">
+    <div className="flex min-w-0 flex-col gap-6">
       <Measured minH={300}>
         {(W) => {
-          const H = W < 400 ? 280 : 330;
+          const H = W < 400 ? 300 : 350;
           const L = 40;
           const R = 8;
-          const T = 26;
-          const B = 40;
+          // 축 이름(위 세로축·아래 가로축)은 그래프 칸·눈금과 붙어 한 덩어리로 읽혀 위아래에 틈을 둔다 (12/15)
+          const T = 40;
+          const B = 46;
           const x = (v: number) => L + ((W - L - R) * (v - x0)) / (x1 - x0);
           const y = (v: number) => T + (H - T - B) * (1 - v / y1);
           const r = W < 400 ? 10 : 11;
@@ -375,7 +376,9 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
             body: [L, by, bx - L, H - B - by],
             both: [bx, by, W - R - bx, H - B - by],
           };
-          const xt = [x0, ...[1, 2, 3].map((k) => Math.round(x0 + ((x1 - x0) * k) / 4)), x1];
+          // 눈금은 5·10 단위로 — 범위를 넷으로 나누면 59%·76%처럼 어중간한 값이 나왔다
+          const step = x1 - x0 > 30 ? 10 : 5;
+          const xt = Array.from({ length: Math.floor((x1 - x0) / step) + 1 }, (_, k) => Math.ceil(x0 / step) * step + k * step).filter((v) => v <= x1);
           return (
             <Svg w={W} h={H} label={`${en ? "Reels: 3-second skip rate and average watch time" : "릴스 3초 이탈과 평균 시청"}: ${pts.map((d) => `#${d.p.n} ${d.sx}% ${d.wy}${sec} ${en ? QUAD[d.q].en : QUAD[d.q].ko}`).join(", ")}`}>
               {QUAD_ORDER.map((q) => {
@@ -417,10 +420,10 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
                 {`${en ? "median" : "기준"} ${ax}%`}
                 <desc>{en ? `Median 3-second skip rate of this channel's reels: ${ax}%` : `이 채널 릴스 3초 이탈의 중앙값 ${ax}%`}</desc>
               </Txt>
-              <Txt x={L - 34} y={12} fontSize={fs}>
+              <Txt x={L - 34} y={14} fontSize={fs}>
                 {en ? "Average watch (s) · higher is better" : "평균 시청(초) · 높을수록 좋음"}
               </Txt>
-              <Txt x={(L + W - R) / 2} y={H - 4} textAnchor="middle" fontSize={fs}>
+              <Txt x={(L + W - R) / 2} y={H - 2} textAnchor="middle" fontSize={fs}>
                 {en ? "Skipped within 3 seconds (%) · lower is better" : "3초 안에 넘긴 비율(%) · 낮을수록 좋음"}
               </Txt>
               {pts.map((d, i) => {
@@ -448,7 +451,7 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
         }}
       </Measured>
       {/* 그래프와 목록은 다른 정보다 — 선으로 떼고, 칸별 묶음은 각자 테두리 안에 둔다 (축 이름과 목록 머리가 붙어 한 덩어리로 읽혔다) */}
-      <div className="grid min-w-0 gap-3 border-t border-line pt-4 sm:grid-cols-2">
+      <div className="grid min-w-0 gap-3 border-t border-line pt-5 sm:grid-cols-2">
         {groups.map((g) => (
           <div key={g.q} className="flex min-w-0 flex-col gap-1 rounded-md border border-line bg-panel2/40 px-3 pt-2.5 pb-1">
             <span data-tip={en ? QUAD[g.q].tipEn : QUAD[g.q].tipKo} className={`self-start text-xs font-medium ${TIP_LABEL}`} style={{ color: QUAD[g.q].color }}>
