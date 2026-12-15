@@ -155,7 +155,7 @@ export function FeedClient({
           />
         </aside>
         <div className="min-w-0 lg:order-1">
-      <label className="mb-7 flex h-[44px] items-center gap-2.5 rounded-md border border-line bg-bg px-3 text-muted focus-within:border-accent">
+      <label className="mb-7 flex h-[44px] items-center gap-2.5 rounded-md border border-line bg-bg px-3 text-muted focus-within:border-accent focus-within:shadow-[0_0_0_6px_rgba(94,225,195,0.12)]">
         <SearchIcon />
         <input
           type="search"
@@ -163,7 +163,7 @@ export function FeedClient({
           onChange={(e) => setQ(e.target.value)}
           placeholder={en ? "Search titles and summaries" : "제목·요약에서 찾기"}
           aria-label={en ? "Search posts" : "글 찾기"}
-          className="h-full min-w-0 flex-1 bg-transparent font-sans text-base text-ink outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
+          className="h-full min-w-0 flex-1 bg-transparent font-sans text-base field-input text-ink outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
         />
         {words.length > 0 && (
           <span aria-live="polite" className="flex-none font-sans text-xs tabular-nums">
