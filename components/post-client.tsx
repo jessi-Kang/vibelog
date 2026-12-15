@@ -10,7 +10,7 @@ import Image from "next/image";
 import { projectColor, withAlpha } from "@/lib/project-color";
 import { hasRealFail } from "@/lib/has-fail";
 import { gitLogRows, splitPrTail, splitType, type PostPull } from "@/lib/git-log-rows";
-import { useEffect, useState, type AnchorHTMLAttributes } from "react";
+import { createContext, useContext, useEffect, useState, type AnchorHTMLAttributes } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import { keepBackslashes } from "@/lib/md-backslash";
 import { setPostRepo } from "@/lib/nav-memory";
@@ -20,6 +20,7 @@ import remarkGfm from "remark-gfm";
 import { allowedPostLink } from "@/lib/md-links";
 import { remarkTerms } from "@/lib/remark-terms";
 import { remarkHighlight } from "@/lib/remark-highlight";
+import { remarkPostRefs } from "@/lib/remark-post-refs";
 import { ReactionCards } from "./reaction-cards";
 import type { ChannelReaction } from "@/lib/content";
 import { TermTip } from "./term-tip";
@@ -39,7 +40,7 @@ import { shareCpostPath, shareShortPath, useOpenParam } from "./share";
 import { useShownPosts } from "./channel-posts-grid";
 import { useShownNotes } from "./lab-note-card";
 import { ResearchMark } from "./lab-research-card";
-import { fmtDate } from "@/lib/format";
+import { fmtDate, fmtDuration } from "@/lib/format";
 import { PostFigure as Figure, PostVideoFigure } from "./post-figure";
 import type { PostVideo } from "@/lib/post-video";
 import {
@@ -77,6 +78,8 @@ export interface ChannelPost {
   slides?: { image?: string; video?: string }[];
   caption: string;
   captionEn?: string;
+  /** 채널 번호 — 성과 탭의 #번호와 같다 (lib/content.ts getDevlogs) */
+  n?: number;
 }
 
 export interface PostData {
@@ -150,7 +153,33 @@ const mdComponents = {
   "term-tip": ({ note, children }: { note?: string; children?: React.ReactNode }) => (
     <TermTip note={note ?? ""}>{children}</TermTip>
   ),
+  // 채널로그 본문의 게시물 번호 → 채널 번호 칩, 누르면 그 게시물 팝업 (lib/remark-post-refs.ts)
+  "post-ref": ({ i, children }: { i?: string; children?: React.ReactNode }) => <PostRefChip i={Number(i)}>{children}</PostRefChip>,
 } as Components;
+
+/** 본문 번호 칩이 여는 게시물 — 글의 i번째(0부터) 게시물을 연다 */
+interface PostRefs {
+  nums: number[];
+  open: (i: number) => void;
+  label: (i: number) => string;
+  en: boolean;
+}
+const PostRefsContext = createContext<PostRefs | null>(null);
+
+function PostRefChip({ i, children }: { i: number; children?: React.ReactNode }) {
+  const refs = useContext(PostRefsContext);
+  if (!refs || !(i >= 0 && i < refs.nums.length)) return <>{children}</>;
+  return (
+    <button
+      type="button"
+      onClick={() => refs.open(i)}
+      aria-label={refs.label(i)}
+      className="hit relative mr-px inline-flex cursor-pointer items-center gap-1 rounded-full border border-line bg-panel2 px-1.5 py-0 align-[1px] font-mono text-[.82em] leading-[1.5] text-ink transition-colors duration-150 hover:border-accent hover:text-accent"
+    >
+      {children}
+    </button>
+  );
+}
 
 /**
  * 물결표 하나짜리 취소선을 끈다.
@@ -167,9 +196,12 @@ const REMARK: PluggableList = [[remarkGfm, { singleTilde: false }], remarkTerms]
 const REMARK_HL: PluggableList = [[remarkGfm, { singleTilde: false }], remarkHighlight, remarkTerms];
 
 function Md({ children, highlight = false }: { children: string; highlight?: boolean }) {
+  const refs = useContext(PostRefsContext);
+  const base = highlight ? REMARK_HL : REMARK;
+  const plugins: PluggableList = refs ? [...base, [remarkPostRefs, { nums: refs.nums, en: refs.en }]] : base;
   return (
     <div className="post-body text-md leading-[1.75] text-ink-soft [&_a]:text-accent [&_code]:rounded-sm [&_code]:bg-panel2 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[.9em] [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5">
-      <ReactMarkdown remarkPlugins={highlight ? REMARK_HL : REMARK} components={mdComponents}>
+      <ReactMarkdown remarkPlugins={plugins} components={mdComponents}>
         {keepBackslashes(children)}
       </ReactMarkdown>
     </div>
@@ -357,6 +389,93 @@ export function PostClient({
     : post.lab
       ? (en ? "About this topic" : "주제 소개")
       : (en ? "About this project" : "프로젝트 소개");
+  // 채널로그는 쇼츠 자리에 그 글이 읽은 게시물을 전부 세운다 — 글 한 편이 게시물 여러 개를 모아 쓰므로,
+  // 하나만 세우면 나머지가 어느 것인지 알 수 없다. 번호·형식·날짜로 하나씩 갈라 보이고, 누르면 릴스는 재생,
+  // 사진은 크게 보기. 글이 다룬 순서(올린 순서)대로 둔다
+  // 캡션은 원문이 한국어다 — 영어로 읽는 중이면 번역한 첫 줄을 쓴다 (없으면 원문)
+  const captionOf = (p: ChannelPost) => (en ? (p.captionEn ?? p.caption) : p.caption);
+  const channelPosts = shownChannelPosts;
+  const kindOf = (p: ChannelPost) =>
+    p.type === "reel" ? (en ? "Reel" : "릴스") : p.slides ? multiKind(p.slides.length, p.slides.filter((x) => x.video).length, en) : p.count ? multiKind(p.count, 0, en) : p.type === "post" ? (en ? "Photo" : "사진") : en ? "Post" : "게시물";
+  const openChannelPost = (p: (typeof channelPosts)[number]) => {
+    const visibility = p.vid ? { visibility: { kind: "cpost" as const, id: p.vid, hidden: false }, ...(hidden || p.hidden ? {} : { share: shareCpostPath(p.vid) }) } : {};
+    setMedia(
+      p.video
+        ? { kind: "video", sources: { ko: p.video }, lang: "ko", label: captionOf(p), ...visibility }
+        : { kind: "image", src: p.image!, label: captionOf(p), slides: p.slides ?? (p.images ?? [p.image!]).map((image) => ({ image })), ...visibility },
+    );
+  };
+  // 본문 "게시물 1" 칩의 짝 — 글 모델이 본 순서(올린 순서, 숨긴 것 포함)대로 채널 번호를 둔다
+  const refPosts = post.channel ? [...post.channel.posts].sort((x, y) => x.postedAt.localeCompare(y.postedAt)) : [];
+  const postRefs: PostRefs | null = refPosts.length
+    ? {
+        nums: refPosts.map((p, i) => p.n ?? i + 1),
+        en,
+        open: (i) => {
+          const target = channelPosts.find((p) => p.postedAt === refPosts[i].postedAt && p.permalink === refPosts[i].permalink);
+          if (target && (target.video || target.image)) openChannelPost(target);
+        },
+        label: (i) => {
+          const p = refPosts[i];
+          const n = p.n ?? i + 1;
+          return p.video ? (en ? `Play reel #${n}` : `#${n} 릴스 재생`) : en ? `View post #${n}` : `#${n} 게시물 크게 보기`;
+        },
+      }
+    : null;
+  // 폰에서는 오른쪽 칸이 본문 아래로 내려가 쇼츠·게시물이 글을 다 읽은 뒤에야 나왔다 (12/15).
+  // 머리 바로 아래 한 줄로 먼저 보여 주고, 캡션·인스타그램 링크가 든 목록은 본문 아래에 그대로 둔다
+  const playable = Boolean(short?.media?.ko || short?.media?.en);
+  const mobileStrip = short && playable ? (
+    <button
+      type="button"
+      onClick={() => openShort(lang)}
+      aria-label={en ? "Play this post's short" : "이 글의 쇼츠 재생"}
+      className="group flex w-full cursor-pointer items-center gap-3 rounded-md border border-line bg-panel p-2.5 text-left transition-colors duration-150 hover:border-line-strong lg:hidden"
+    >
+      <span className="relative block w-11 flex-none overflow-hidden rounded-sm bg-bg-deep aspect-[9/16]">
+        {(en ? (short.media?.posterEn ?? short.media?.poster) : short.media?.poster) && (
+          <Image src={(en ? (short.media?.posterEn ?? short.media?.poster) : short.media?.poster)!} alt="" fill sizes="44px" className="object-cover" />
+        )}
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="font-sans text-sm font-bold text-ink">{en ? "Watch the short" : "쇼츠로 보기"}</span>
+        <span className="font-mono text-2xs tabular-nums text-muted">{short.duration ? fmtDuration(short.duration) : ""}</span>
+      </span>
+      <span className="grid size-9 flex-none place-items-center rounded-full bg-accent text-bg">
+        <PlayMark />
+      </span>
+    </button>
+  ) : post.channel && channelPosts.length > 0 ? (
+    <div className="flex flex-col gap-2 lg:hidden">
+      <span className="font-sans text-xs text-muted">
+        {en ? `Posts in this log · ${channelPosts.length}` : `이 글이 모은 게시물 ${channelPosts.length}개`}
+      </span>
+      <ol className="m-0 grid list-none grid-cols-4 gap-2 p-0">
+        {channelPosts.map((p, i) => {
+          const n = p.n ?? i + 1;
+          return (
+            <li key={`${p.postedAt}-${i}`}>
+              <button
+                type="button"
+                disabled={!(p.video || p.image)}
+                onClick={() => openChannelPost(p)}
+                aria-label={p.video ? (en ? `Play reel #${n}` : `#${n} 릴스 재생`) : en ? `View post #${n}` : `#${n} 게시물 크게 보기`}
+                className={`relative block w-full cursor-pointer overflow-hidden rounded-sm bg-panel2 p-0 disabled:cursor-default ${POST_COVER}`}
+              >
+                {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 768px) 160px, 25vw" className="object-cover" />}
+                <span className="absolute bottom-1 left-1 rounded-full bg-black/60 px-1.5 font-mono text-2xs leading-[18px] text-white">#{n}</span>
+                {p.video && (
+                  <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/55 text-white">
+                    <PlayMark />
+                  </span>
+                )}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  ) : null;
   const head = (
     <section className="flex flex-col gap-3">
       {post.intro && (
@@ -442,6 +561,7 @@ export function PostClient({
   const article = (
     <div className="mx-auto flex w-full max-w-[680px] flex-col gap-10 lg:mx-0 lg:max-w-none">
       {head}
+      {mobileStrip && <div className="-mt-4 lg:hidden">{mobileStrip}</div>}
 
       {en && !post.hasEn && (
         <EmptyState
@@ -560,22 +680,6 @@ export function PostClient({
       }}
     />
   );
-  // 채널로그는 쇼츠 자리에 그 글이 읽은 게시물을 전부 세운다 — 글 한 편이 게시물 여러 개를 모아 쓰므로,
-  // 하나만 세우면 나머지가 어느 것인지 알 수 없다. 번호·형식·날짜로 하나씩 갈라 보이고, 누르면 릴스는 재생,
-  // 사진은 크게 보기. 글이 다룬 순서(올린 순서)대로 둔다
-  // 캡션은 원문이 한국어다 — 영어로 읽는 중이면 번역한 첫 줄을 쓴다 (없으면 원문)
-  const captionOf = (p: ChannelPost) => (en ? (p.captionEn ?? p.caption) : p.caption);
-  const channelPosts = shownChannelPosts;
-  const kindOf = (p: ChannelPost) =>
-    p.type === "reel" ? (en ? "Reel" : "릴스") : p.slides ? multiKind(p.slides.length, p.slides.filter((x) => x.video).length, en) : p.count ? multiKind(p.count, 0, en) : p.type === "post" ? (en ? "Photo" : "사진") : en ? "Post" : "게시물";
-  const openChannelPost = (p: (typeof channelPosts)[number]) => {
-    const visibility = p.vid ? { visibility: { kind: "cpost" as const, id: p.vid, hidden: false }, ...(hidden || p.hidden ? {} : { share: shareCpostPath(p.vid) }) } : {};
-    setMedia(
-      p.video
-        ? { kind: "video", sources: { ko: p.video }, lang: "ko", label: captionOf(p), ...visibility }
-        : { kind: "image", src: p.image!, label: captionOf(p), slides: p.slides ?? (p.images ?? [p.image!]).map((image) => ({ image })), ...visibility },
-    );
-  };
   const channelAside = channelPosts.length > 0 && (
     <aside className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
       <h2 className="m-0 text-md font-bold text-ink">
@@ -594,11 +698,11 @@ export function PostClient({
                 aria-label={
                   p.video
                     ? en
-                      ? `Play reel ${i + 1}: ${caption}`
-                      : `${i + 1}번 릴스 재생: ${caption}`
+                      ? `Play reel #${p.n ?? i + 1}: ${caption}`
+                      : `#${p.n ?? i + 1} 릴스 재생: ${caption}`
                     : en
-                      ? `View post ${i + 1} image: ${caption}`
-                      : `${i + 1}번 게시물 그림 크게 보기: ${caption}`
+                      ? `View post #${p.n ?? i + 1} image: ${caption}`
+                      : `#${p.n ?? i + 1} 게시물 그림 크게 보기: ${caption}`
                 }
                 className={`group relative block w-[88px] flex-none cursor-pointer self-start overflow-hidden rounded-sm bg-panel2 p-0 disabled:cursor-default ${POST_COVER}`}
               >
@@ -615,7 +719,7 @@ export function PostClient({
               <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <span className="flex items-center gap-2">
                   <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-panel2 px-1.5 font-mono text-2xs text-ink">
-                    {i + 1}
+                    #{p.n ?? i + 1}
                   </span>
                   <span className="font-sans text-xs font-medium text-ink">{kindOf(p)}</span>
                   <span className="font-mono text-2xs text-muted">{new Date(new Date(p.postedAt).getTime() + 9 * 3600_000).toISOString().slice(0, 10)}</span>
@@ -627,7 +731,7 @@ export function PostClient({
                     href={p.permalink}
                     target="_blank"
                     rel="noopener noreferrer nofollow"
-                    aria-label={en ? `Open post ${i + 1} on Instagram` : `${i + 1}번 게시물 인스타그램에서 보기`}
+                    aria-label={en ? `Open post #${p.n ?? i + 1} on Instagram` : `#${p.n ?? i + 1} 게시물 인스타그램에서 보기`}
                     className="hit relative mt-auto self-start font-sans text-xs text-accent transition-opacity duration-150 hover:opacity-85"
                   >
                     {en ? "Instagram" : "인스타그램"}<Arrow dir="out" />
@@ -898,7 +1002,7 @@ export function PostClient({
   );
 
   return (
-    <>
+    <PostRefsContext.Provider value={postRefs}>
       <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-x-12 lg:gap-y-12">
         {article}
         {aside || channelAside || labAside || tocAside}
@@ -906,7 +1010,7 @@ export function PostClient({
       </div>
 
       {media && <MediaLightbox media={media} onClose={() => setMedia(null)} />}
-    </>
+    </PostRefsContext.Provider>
   );
 }
 

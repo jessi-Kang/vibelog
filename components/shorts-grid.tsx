@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useLang } from "./lang";
 import type { ShortsMeta } from "@/lib/content";
-import { fmtShort } from "@/lib/format";
+import { fmtDuration, fmtShort } from "@/lib/format";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { postPath } from "@/lib/post-id";
 import { HiddenChip, usePrivate } from "./private-data";
@@ -90,7 +90,7 @@ export function Thumb({ s }: { s: ThumbData }) {
       <div className="absolute bottom-3 left-3 right-3 flex justify-between font-mono text-[9px] uppercase tracking-[.06em] text-muted">
         <span>{s.template}</span>
         <span className="flex items-center gap-1">
-          <PlayMark /> {s.duration ? `0:${String(s.duration).padStart(2, "0")}` : "—"}
+          <PlayMark /> {s.duration ? fmtDuration(s.duration) : "—"}
         </span>
       </div>
     </div>
