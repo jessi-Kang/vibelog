@@ -97,14 +97,14 @@ export function AdminHiddenList() {
   if (!shown.length) {
     return (
       <>
-        <SectionHeader title={t("숨긴 것", "Hidden")} />
+        <SectionHeader level={1} title={t("숨긴 것", "Hidden")} />
         <EmptyState title={t("숨긴 것이 없습니다", "Nothing is hidden")} />
       </>
     );
   }
   return (
     <>
-      <SectionHeader title={t("숨긴 것", "Hidden")} />
+      <SectionHeader level={1} title={t("숨긴 것", "Hidden")} />
       <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
         {shown.map(([name, rows]) => (
           <section key={name} className="flex min-w-0 flex-col gap-3">

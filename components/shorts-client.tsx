@@ -52,7 +52,7 @@ export function ShortsClient({
 
   return (
     <section className="flex flex-col gap-3.5">
-      <SectionHeader
+      <SectionHeader level={1}
         title={en ? "Shorts" : "쇼츠"}
         // 개수는 메뉴 옆 숫자가 이미 말하고, 영상 길이 안내는 보는 사람에게 쓸모가 없어 뺐다
       />

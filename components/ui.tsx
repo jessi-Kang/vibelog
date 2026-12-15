@@ -62,15 +62,19 @@ export function SectionHeader({
   title,
   aside,
   href,
+  level = 2,
 }: {
   title: ReactNode;
   aside?: ReactNode;
   href?: string;
+  /** 페이지 자신의 제목이면 1 — 목록·로그·소개 페이지에 h1이 없어 화면 읽기 프로그램이 페이지 제목을 찾지 못했다 (12/15) */
+  level?: 1 | 2;
 }) {
+  const H = level === 1 ? "h1" : "h2";
   return (
     <div className="flex items-baseline justify-between gap-3">
       {/* 섹션 제목은 이름표 — 카드 왼쪽 선과 같은 자리에서 시작한다 (12/12, 1px 안쪽에 떠 있었다) — 내용보다 약하게 (10/11, 시안 2안) */}
-      <h2 className="text-base font-medium text-muted">{title}</h2>
+      <H className="text-base font-medium text-muted">{title}</H>
       {aside &&
         (href ? (
           <Link

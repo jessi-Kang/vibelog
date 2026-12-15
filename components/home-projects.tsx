@@ -26,7 +26,10 @@ export function HomeProjects({
   projects,
   buildDate,
   latest,
+  level = 2,
 }: {
+  /** 목록 페이지(/projects 등)에서는 이 칸 제목이 페이지 제목(h1)이다 */
+  level?: 1 | 2;
   projects: Project[];
   /** 프로젝트 목록 페이지만 — 카드가 한 줄을 다 쓰므로 오른쪽 칸에 최근 글을 둔다. 홈은 반쪽 칸이라 넘기지 않는다 */
   latest?: Record<string, ProjectLatest>;
@@ -48,7 +51,7 @@ export function HomeProjects({
 
   return (
     <section className="flex flex-col gap-3.5">
-      <SectionHeader
+      <SectionHeader level={level}
         title={lang === "ko" ? "프로젝트" : "Projects"}
         aside={recentAside(projects.length, lang === "en")}
       />

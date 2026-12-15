@@ -150,7 +150,7 @@ export function AboutClient() {
         }
       >
         <div id="intro" className="flex scroll-mt-24 flex-col gap-3.5">
-          <SectionHeader title={lang === "ko" ? "소개" : "About"} />
+          <SectionHeader level={1} title={lang === "ko" ? "소개" : "About"} />
           <AnnotatedText
             text={INTRO[lang]}
             className="m-0 text-[15px] leading-relaxed text-ink-soft"

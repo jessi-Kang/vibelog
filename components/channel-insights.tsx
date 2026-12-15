@@ -89,7 +89,7 @@ function Panel({ title, tag, note, children }: { title: ReactNode; tag?: ReactNo
   return (
     <section className="flex min-w-0 flex-col gap-3 rounded-lg border border-line bg-panel p-3 sm:p-[18px]">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h3 className="m-0 text-base font-medium text-ink">{title}</h3>
+        <h2 className="m-0 text-base font-medium text-ink">{title}</h2>
         {tag && <span className="whitespace-nowrap rounded-full border border-line-strong px-2 text-2xs text-muted">{tag}</span>}
       </div>
       {children}
@@ -468,7 +468,7 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
         }}
       </Measured>
       </div>
-      <h4 className="-mb-2 m-0 text-sm font-medium text-ink">{en ? "Values by number" : "번호별 값"}</h4>
+      <h3 className="-mb-2 m-0 text-sm font-medium text-ink">{en ? "Values by number" : "번호별 값"}</h3>
       {/* 그래프와 목록은 다른 정보다 — 선으로 떼고, 칸별 묶음은 각자 테두리 안에 둔다 (축 이름과 목록 머리가 붙어 한 덩어리로 읽혔다) */}
       <div className="grid min-w-0 gap-3 sm:grid-cols-2">
         {groups.map((g) => (
@@ -836,7 +836,7 @@ function PostKey({ posts, en, onOpen }: { posts: InsightPostView[]; en: boolean;
   const caption = (p: InsightPostView) => (en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0];
   return (
     <section className="flex min-h-0 flex-col gap-2 rounded-lg border border-line bg-panel p-4">
-      <h3 className="m-0 text-sm font-medium text-ink">{en ? "Posts by number" : "번호별 게시물"}</h3>
+      <h2 className="m-0 text-sm font-medium text-ink">{en ? "Posts by number" : "번호별 게시물"}</h2>
       <ul className="m-0 flex max-h-[calc(100vh-520px)] min-h-[180px] list-none flex-col overflow-y-auto p-0">
         {posts.map((p) => (
           <li key={p.code} className="flex items-center gap-2.5 border-b border-line py-2 last:border-b-0">

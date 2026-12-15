@@ -26,7 +26,7 @@ export default function ProjectsPage() {
   }
   return (
     <PageContainer>
-      <HomeProjects projects={getProjectCards()} buildDate={todayKST()} latest={latest} />
+      <HomeProjects level={1} projects={getProjectCards()} buildDate={todayKST()} latest={latest} />
     </PageContainer>
   );
 }

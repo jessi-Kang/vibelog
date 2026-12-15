@@ -25,7 +25,10 @@ export function HomeChannels({
   emptyState = false,
   buildDate,
   wide = false,
+  level = 2,
 }: {
+  /** 목록 페이지(/projects 등)에서는 이 칸 제목이 페이지 제목(h1)이다 */
+  level?: 1 | 2;
   /** 빌드한 날(KST) — 첫 화면은 이 날짜로 갈라 서버·브라우저가 같게 그린다 (프로젝트 칸과 같다) */
   buildDate: string;
   /** 채널 목록 페이지 — 카드가 한 줄을 다 쓰므로 오른쪽 칸에 최근 채널로그를 둔다 */
@@ -54,7 +57,7 @@ export function HomeChannels({
   const [today, setToday] = useState(buildDate);
   useEffect(() => setToday(todayKst()), []);
   const header = (
-    <SectionHeader
+    <SectionHeader level={level}
       title={en ? "Channels" : "채널"}
       aside={recentAside(channels.length, en)}
     />
@@ -63,7 +66,7 @@ export function HomeChannels({
     if (!emptyState) return null;
     return (
       <section className="flex flex-col gap-3.5">
-        <SectionHeader title={en ? "Channels" : "채널"} />
+        <SectionHeader level={level} title={en ? "Channels" : "채널"} />
         <EmptyState
           title={en ? "No public channel logs yet" : "공개한 채널로그가 아직 없습니다"}
           body={
