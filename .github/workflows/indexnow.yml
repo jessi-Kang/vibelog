@@ -1,23 +1,41 @@
 # 프로덕션 배포가 끝나면 최근에 바뀐 주소를 IndexNow로 알린다 (scripts/indexnow.mjs).
 # 새 글이 Bing·네이버 검색과 Bing을 읽는 AI 답변에 며칠 늦게 잡히던 것을 줄이려고 둔다. 비용 없음
+# Vercel이 12/12부터 GitHub 배포 기록(deployment_status)을 남기지 않아, main 푸시마다 커밋의 Vercel 상태가 success가 될 때까지 기다린다
 name: indexnow
 
 on:
-  deployment_status:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
+  statuses: read
 
 concurrency:
   group: indexnow
-  cancel-in-progress: true
+  cancel-in-progress: true # 연속 푸시면 마지막 배포만 알리면 된다
 
 jobs:
   ping:
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - name: 이 커밋의 Vercel 배포가 끝나기를 기다린다
+        id: wait
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status" -q '[.statuses[]|select(.context|test("Vercel"))|.state][0] // "none"')
+            echo "Vercel 상태: $state"
+            [ "$state" = "success" ] && { echo "ready=1" >> "$GITHUB_OUTPUT"; exit 0; }
+            [ "$state" = "failure" ] || [ "$state" = "error" ] && { echo "배포 실패 — 알리지 않음"; exit 0; }
+            sleep 15
+          done
+          echo "15분 안에 배포가 끝나지 않아 알리지 않음"; exit 0
+      - if: steps.wait.outputs.ready == '1'
+        uses: actions/checkout@v4
         with:
           sparse-checkout: scripts/indexnow.mjs
-      - run: node scripts/indexnow.mjs
+      - if: steps.wait.outputs.ready == '1'
+        run: node scripts/indexnow.mjs
