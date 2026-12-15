@@ -120,6 +120,8 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
             aboutEn: project?.aboutEn ?? (d.lab ? labTopicOf(d.repo)?.aboutEn : d.channel ? channelOf(d.repo)?.aboutEn : undefined),
             introHref: intro ? href(intro) : undefined,
             icon: project?.icon ?? projectIconOf(d.repo),
+            // 공개 레포의 커밋만 GitHub로 잇는다 — 비공개 레포·숨긴 프로젝트는 글자 그대로
+            ...(!hidden && project && project.private === false && !isHiddenProject(d.repo) ? { commitBase: `${project.repoUrl}/commit/` } : {}),
           },
           short: d.short
             ? {

@@ -931,7 +931,7 @@ export function PostClient({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={en ? `Commit ${sha} on GitHub` : `GitHub에서 커밋 ${sha} 보기`}
-                    className="hit ml-1.5 inline-flex items-center gap-0.5 whitespace-nowrap font-mono text-xs text-muted underline decoration-line-strong underline-offset-[3px] transition-colors duration-150 hover:text-accent hover:decoration-accent"
+                    className="hit ml-1.5 inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs text-muted underline decoration-line-strong underline-offset-[3px] transition-colors duration-150 hover:text-accent hover:decoration-accent"
                   >
                     {text}
                     <Arrow bare dir="out" />

@@ -39,6 +39,8 @@ export interface Project {
   status: ProjectStatus;
   stack: string[];
   repoUrl: string;
+  /** 비공개 레포 — 방문자에게 GitHub 링크를 걸지 않는다. 값이 없으면(수집이 아직 적지 않았으면) 모르는 것으로 보고 걸지 않는다 */
+  private?: boolean;
   /** 읽는 브랜치 — 기본 브랜치가 아닐 때만 적힌다 (lib/work-branch.ts) */
   branch?: string;
   homepage?: string;
