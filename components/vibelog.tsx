@@ -496,7 +496,7 @@ export function DevlogTimelineEntry({
             {thumbs.slice(0, 4).map((t) => (
               <span
                 key={t.src}
-                className={`relative block flex-none overflow-hidden rounded-sm border border-line bg-panel2 ${t.shape === "cover" ? "aspect-[3/4] w-14 md:w-16" : "aspect-[16/10] w-24 md:w-28"}`}
+                className={`relative block min-w-0 shrink overflow-hidden rounded-sm border border-line bg-panel2 ${t.shape === "cover" ? "aspect-[3/4] w-14 md:w-16" : "aspect-[16/10] w-24 md:w-28"}`}
               >
                 <Image src={t.src} alt="" fill sizes={t.shape === "cover" ? "64px" : "112px"} className="object-cover" />
               </span>
