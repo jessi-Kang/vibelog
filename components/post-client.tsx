@@ -31,7 +31,7 @@ import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { multiKind } from "@/lib/channel-insights";
 import { Thumb } from "./shorts-grid";
 import { POST_COVER, PlayMark, StackMark } from "./channel-posts-grid";
-import { Arrow, Card, ChevronRight, EmptyState, FailMark, SectionHeader, ShortMark } from "./ui";
+import { Arrow, Card, ChevronDown, ChevronRight, EmptyState, FailMark, SectionHeader, ShortMark } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
 import { LabNoteCard, type LabNote } from "./lab-note-card";
 import { HiddenChip, usePrivate } from "./private-data";
@@ -115,6 +115,8 @@ export interface PostData {
     introHref?: string;
     /** 프로젝트 아이콘 (lib/project-icon.ts) */
     icon?: import("@/lib/project-icon").ProjectIcon;
+    /** 공개 레포면 커밋 주소 앞부분 — git log의 해시를 그 커밋으로 잇는다 */
+    commitBase?: string;
   };
   hasEn: boolean;
   body: string; // 섹션 파싱 실패 시 폴백
@@ -558,10 +560,47 @@ export function PostClient({
     </section>
   );
 
+  const tocItems = parsed
+    ? ([
+        ["did", s.did],
+        ["why", s.why],
+        ["built", post.intro && s.built],
+        ["fail", !post.intro && !post.channel && !post.lab],
+        ["reaction", post.channel && (s.reaction || post.channel.reactions?.length)],
+        ["next", s.next],
+        ["news", !post.intro && s.news],
+      ] as const)
+        .filter(([, on]) => Boolean(on))
+        .map(([k]) => ({ key: k, label: (headings as Record<string, string>)[k] }))
+    : [];
+
+  // 폰에는 오른쪽 목차 칸이 없어 긴 글에서 섹션으로 건너뛸 길이 없었다 (12/15) — 글 머리 아래 접힌 목차
+  const mobileToc = tocItems.length > 2 && (
+    <details className="group rounded-lg border border-line bg-panel lg:hidden">
+      <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-bold text-ink [&::-webkit-details-marker]:hidden">
+        <span className="-translate-y-px">{en ? `In this post · ${tocItems.length} sections` : `이 글 · ${tocItems.length}개 섹션`}</span>
+        <ChevronDown size={16} className="text-muted transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
+      </summary>
+      <ol className="m-0 list-none border-t border-line px-4 py-1">
+        {tocItems.map((t, i) => (
+          <li key={t.key} className={i > 0 ? "border-t border-line" : ""}>
+            <a
+              href={`#s-${t.key}`}
+              className={`flex min-h-[44px] items-center text-sm transition-colors duration-150 hover:text-ink ${t.key === "fail" ? "text-warn/80" : "text-ink-soft"}`}
+            >
+              <span className="-translate-y-px">{t.label}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  );
+
   const article = (
     <div className="mx-auto flex w-full max-w-[680px] flex-col gap-10 lg:mx-0 lg:max-w-none">
       {head}
       {mobileStrip && <div className="-mt-4 lg:hidden">{mobileStrip}</div>}
+      {mobileToc && <div className="-mt-4">{mobileToc}</div>}
 
       {en && !post.hasEn && (
         <EmptyState
@@ -812,19 +851,6 @@ export function PostClient({
   // 쇼츠도 게시물도 없는 글의 오른쪽 칸 — 1280에서 오른쪽 3분의 1이 끝까지 비어 있었다 (12/12).
   // 이 글의 목차(지금 읽는 곳 표시)와 같은 프로젝트의 가까운 날을 둔다. 폰에서는 본문이 한 줄로
   // 이어지므로 그리지 않는다
-  const tocItems = parsed
-    ? ([
-        ["did", s.did],
-        ["why", s.why],
-        ["built", post.intro && s.built],
-        ["fail", !post.intro && !post.channel && !post.lab],
-        ["reaction", post.channel && (s.reaction || post.channel.reactions?.length)],
-        ["next", s.next],
-        ["news", !post.intro && s.news],
-      ] as const)
-        .filter(([, on]) => Boolean(on))
-        .map(([k]) => ({ key: k, label: (headings as Record<string, string>)[k] }))
-    : [];
   const tocAside = !short && !post.channel && !post.lab && (tocItems.length > 1 || sameProject.length > 0) && (
     <aside className="hidden lg:sticky lg:top-[90px] lg:flex lg:flex-col lg:gap-6">
       {tocItems.length > 1 && (
@@ -894,17 +920,32 @@ export function PostClient({
               // 왼쪽 칸은 커밋 타입 — 쇼츠 커밋 그래프와 같은 색(feat 강조색, fix 경고색, 나머지 회색).
               // 해시와 PR 번호는 글 끝에 작게 붙여 폰에서도 글이 칸 폭을 다 쓴다 (12/13 시안 B안)
               const typeCls = (t: string) => (t === "feat" ? "text-accent" : t === "fix" ? "text-warn" : "text-muted");
-              const tail = (text: string) => (
-                <span className="ml-1.5 whitespace-nowrap font-mono text-xs text-muted">{text}</span>
-              );
-              const line1 = (msg: string, tailText: string, kid = false) => {
+              const tail = (text: string, sha?: string) => {
+                const base = post.project.commitBase;
+                // 공개 레포의 커밋은 해시를 누르면 GitHub의 그 커밋으로 간다 (12/15). PR 줄의 #번호·개수는 글자 그대로
+                if (!sha || !base || !/^[0-9a-f]{7,40}$/.test(sha))
+                  return <span className="ml-1.5 whitespace-nowrap font-mono text-xs text-muted">{text}</span>;
+                return (
+                  <a
+                    href={`${base}${sha}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={en ? `Commit ${sha} on GitHub` : `GitHub에서 커밋 ${sha} 보기`}
+                    className="hit ml-1.5 inline-flex items-center gap-0.5 whitespace-nowrap font-mono text-xs text-muted underline decoration-line-strong underline-offset-[3px] transition-colors duration-150 hover:text-accent hover:decoration-accent"
+                  >
+                    {text}
+                    <Arrow bare dir="out" />
+                  </a>
+                );
+              };
+              const line1 = (msg: string, tailText: string, kid = false, sha?: string) => {
                 const { type, text } = splitType(msg);
                 return (
                   <div className={`flex gap-2.5 text-sm leading-normal ${kid ? "py-1" : ""}`}>
                     <span className={`w-[6ch] flex-none pt-0.5 font-mono text-xs ${typeCls(type)}`}>{type}</span>
                     <span className="min-w-0 text-ink-soft">
                       {text}
-                      {tail(tailText)}
+                      {tail(tailText, sha)}
                     </span>
                   </div>
                 );
@@ -915,6 +956,8 @@ export function PostClient({
                     {line1(
                       en && row.msgEn ? row.msgEn : en ? msgOf(row.sha, row.msg) : row.msg,
                       row.pr ? `${row.sha} · #${row.pr}` : row.sha,
+                      false,
+                      row.sha,
                     )}
                   </div>
                 );
@@ -930,7 +973,7 @@ export function PostClient({
                   </div>
                   <div className="mt-1.5 ml-[3px] flex flex-col border-l-2 border-line-strong pl-3">
                     {row.commits.map(([sha, msg, msgEn]) => (
-                      <div key={sha}>{line1(en && msgEn ? msgEn : msgOf(sha, msg), sha, true)}</div>
+                      <div key={sha}>{line1(en && msgEn ? msgEn : msgOf(sha, msg), sha, true, sha)}</div>
                     ))}
                   </div>
                 </div>
