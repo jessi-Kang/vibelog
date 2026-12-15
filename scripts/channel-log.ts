@@ -189,11 +189,12 @@ export function reactionBlock(items: ReactionItem[]): string {
   if (!items.length) return "";
   const parts = ["## 반응 재료 (올린 뒤 7일 값 — 이 숫자와 판정만 씁니다)"];
   for (const it of items) {
-    const lines = [`### ${kstMd(it.postedAt)} ${it.type === "reel" ? "릴스" : "사진"} — ${it.caption}`];
+    const kind = it.platform === "youtube" ? (it.type === "reel" ? "쇼츠" : "영상") : it.type === "reel" ? "릴스" : "사진";
+    const lines = [`### ${kstMd(it.postedAt)} ${kind} — ${it.caption}`];
     if (it.intent) lines.push("하려던 것:", quote(it.intent));
     for (const m of it.metrics) {
       const n = METRIC_NAME[m.key];
-      const label = metricLabel(m.key, it.type);
+      const label = metricLabel(m.key, it.type, "ko", it.platform);
       lines.push(
         m.base !== undefined && m.verdict
           ? `- ${label} ${m.value}${n.unit} · 같은 형식 앞 게시물 ${Math.min(it.baseCount, 10)}개의 중앙값 ${m.base}${n.unit} → ${VERDICT_KO[m.verdict]}`
@@ -361,6 +362,7 @@ export function channelPostText(slug: string, date: string, name: string, platfo
       ? [
           `reactions: ${JSON.stringify(
             reactions.map((r, i) => ({
+              ...(r.platform ? { platform: r.platform } : {}),
               postedAt: r.postedAt,
               type: r.type,
               caption: r.caption,
