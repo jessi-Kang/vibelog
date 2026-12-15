@@ -124,7 +124,7 @@ export function buildInsightsView(store: ChannelInsights, channelPosts: ChannelP
     const series = days.map((d) => ({ age: dayDiff(posted, d), views: ins.snaps[d].views, reach: ins.snaps[d].reach })).filter((s) => s.age >= 0);
     const at7 = series.find((s) => s.age >= 7 && s.reach !== undefined);
     posts.push({
-      n: i + 1,
+      n: p.n ?? i + 1,
       code,
       type: ins.type,
       postedAt: ins.postedAt,

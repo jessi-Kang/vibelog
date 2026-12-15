@@ -234,6 +234,8 @@ export interface ChannelPostRef {
   caption: string;
   /** 영어 화면용 캡션 첫 줄 번역 — 원료 칸이 영어로 읽힐 때 쓴다 (git log의 shasEn과 같은 자리) */
   captionEn?: string;
+  /** 채널 안 번호 — 그 채널의 모든 채널로그 게시물을 올린 순서로 센 것(숨긴 것 포함, 1부터). 성과 탭의 #번호와 같다 */
+  n?: number;
 }
 
 /** 반응 섹션 아래 판정 카드 한 장 — 코드가 낸 숫자와 판정 그대로 (frontmatter reactions) */
@@ -757,6 +759,26 @@ export function getDevlogs(repo?: string, opts: ContentOpts = {}): DevlogEntry[]
   for (const e of sorted) {
     if (e.continues && !sorted.some((x) => x.repo === e.repo && x.date === e.continues && x.date < e.date))
       delete e.continues;
+  }
+  // 게시물 번호 — 글마다 1부터 세면 성과 탭의 #5와 글의 "게시물 1"이 같은 게시물인지 알 수 없었다 (12/15).
+  // 숨긴 것까지 세어 숨김을 바꿔도 번호가 밀리지 않게 한다
+  const nums = new Map<string, Map<string, number>>();
+  const numsOf = (slug: string) => {
+    let m = nums.get(slug);
+    if (!m) {
+      const all = repoDevlogs(channelDir, slug).flatMap((d) => d.channel?.posts ?? []);
+      const keys = [...new Set(all.map((p) => p.permalink ?? p.postedAt))];
+      const at = new Map(all.map((p) => [p.permalink ?? p.postedAt, p.postedAt]));
+      keys.sort((a, b) => (at.get(a) ?? "").localeCompare(at.get(b) ?? ""));
+      m = new Map(keys.map((k, i) => [k, i + 1]));
+      nums.set(slug, m);
+    }
+    return m;
+  };
+  for (const e of sorted) {
+    if (!e.channel) continue;
+    const m = numsOf(e.repo);
+    e.channel = { ...e.channel, posts: e.channel.posts.map((p) => ({ ...p, n: m.get(p.permalink ?? p.postedAt) })) };
   }
   // 쇼츠 연결
   const shorts = getShorts(opts);
