@@ -66,40 +66,59 @@ export function ViewTabs({ tabs, label, initial, paths }: { tabs: ViewTab[]; lab
     <div className="flex flex-1 flex-col gap-6 lg:self-stretch">
       {/* 넓은 화면에서 탭 글자 윗선을 왼쪽 카드 윗선에 맞춘다 — 탭 버튼이 44px라 글자가 카드 윗선보다
           12px 아래에 앉아 탭 줄이 떨어져 보였다 (12/12). 눌리는 영역은 그대로다 */}
-      <div role="tablist" aria-label={label} className="flex gap-1 border-b border-line lg:-mt-3">
-        {tabs.map((t) => {
-          const on = t.key === cur;
-          const inner = (
-            <>
-              {lang === "ko" ? t.ko : t.en}
-              {t.count != null && <span className="ml-1 text-xs font-medium tabular-nums text-muted">{t.count}</span>}
-              {on && <span className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-accent" />}
-            </>
-          );
-          const cls = `hit relative flex min-h-11 cursor-pointer items-center px-3 text-sm font-bold transition-colors duration-150 ${on ? "text-ink" : "text-muted hover:text-ink-soft"}`;
-          const a11y = { role: "tab", id: `tab-${t.key}`, "aria-selected": on, "aria-controls": `panel-${t.key}` } as const;
-          const href = paths?.[t.key];
-          return href ? (
-            <a
-              key={t.key}
-              href={href}
-              {...a11y}
-              onClick={(e) => {
-                // 새 탭·새 창으로 여는 누르기는 링크 그대로 둔다
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                e.preventDefault();
-                pick(t.key);
-              }}
-              className={cls}
-            >
-              {inner}
-            </a>
-          ) : (
-            <button key={t.key} type="button" {...a11y} onClick={() => pick(t.key)} className={cls}>
-              {inner}
-            </button>
-          );
-        })}
+      {/* 탭 목록(tablist)에는 탭만 둔다 — 정렬 버튼·안내 글자가 같은 상자에 들어 있어 화면 읽기 프로그램이 탭 묶음을 잘못 읽었다 (12/15) */}
+      <div className="flex gap-1 border-b border-line lg:-mt-3">
+        <div
+          role="tablist"
+          aria-label={label}
+          className="flex gap-1"
+          onKeyDown={(e) => {
+            // 화살표·Home·End로 옆 탭으로 옮긴다 (탭 묶음의 키보드 약속)
+            const keys: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
+            let next = -1;
+            if (e.key in keys) next = (curIndex + keys[e.key] + tabs.length) % tabs.length;
+            else if (e.key === "Home") next = 0;
+            else if (e.key === "End") next = tabs.length - 1;
+            if (next < 0) return;
+            e.preventDefault();
+            pick(tabs[next].key);
+            document.getElementById(`tab-${tabs[next].key}`)?.focus();
+          }}
+        >
+          {tabs.map((t) => {
+            const on = t.key === cur;
+            const inner = (
+              <>
+                {lang === "ko" ? t.ko : t.en}
+                {t.count != null && <span className="ml-1 text-xs font-medium tabular-nums text-muted">{t.count}</span>}
+                {on && <span className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-accent" />}
+              </>
+            );
+            const cls = `hit relative flex min-h-11 cursor-pointer items-center px-3 text-sm font-bold transition-colors duration-150 ${on ? "text-ink" : "text-muted hover:text-ink-soft"}`;
+            const a11y = { role: "tab", id: `tab-${t.key}`, "aria-selected": on, "aria-controls": `panel-${t.key}` } as const;
+            const href = paths?.[t.key];
+            return href ? (
+              <a
+                key={t.key}
+                href={href}
+                {...a11y}
+                onClick={(e) => {
+                  // 새 탭·새 창으로 여는 누르기는 링크 그대로 둔다
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  pick(t.key);
+                }}
+                className={cls}
+              >
+                {inner}
+              </a>
+            ) : (
+              <button key={t.key} type="button" {...a11y} onClick={() => pick(t.key)} className={cls}>
+                {inner}
+              </button>
+            );
+          })}
+        </div>
         {/* 원료 탭을 골랐을 때만 — 목록 위에 줄을 더하지 않고 탭 줄의 빈 오른쪽을 쓴다 */}
         {tabs[curIndex]?.source && <SourceMenu {...slots[curIndex]} />}
         {tabs[curIndex]?.aside && <span className="ml-auto self-center pl-3 text-right font-sans text-xs text-muted">{tabs[curIndex].aside}</span>}

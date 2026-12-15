@@ -20,6 +20,7 @@ import { useLang } from "./lang";
 import { byOrder, useSourceView } from "./source-view";
 import { Arrow } from "./ui";
 import { ShareButton, useOpenParam } from "./share";
+import { useFocusTrap } from "@/lib/use-focus-trap";
 import type { LabResearchCard } from "@/lib/lab-sources";
 
 const PAGE = 20;
@@ -64,6 +65,7 @@ function NoteDialog({ note: n, topic, onClose }: { note: Note; topic: string; on
   const [media, setMedia] = useState<LightboxMedia | null>(null);
   const mediaOpen = useRef(false);
   mediaOpen.current = media != null;
+  useFocusTrap(ref, false);
   useEffect(() => {
     const back = document.activeElement as HTMLElement | null;
     ref.current?.focus();
