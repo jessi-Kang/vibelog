@@ -16,6 +16,7 @@ import type { ChannelPostRef, ShortsMeta } from "@/lib/content";
 import { fmtDate } from "@/lib/format";
 import { T } from "./lang";
 import { ViewTabs, type ViewTab } from "./view-tabs";
+import { isYoutubePost } from "@/lib/channel-post-kind";
 import { ChannelPostsGrid, POST_KINDS, postKind, type GridPost } from "./channel-posts-grid";
 import { ShortsGrid } from "./shorts-grid";
 import { HiddenCount, usePrivate, type PrivateDevlog } from "./private-data";
@@ -95,9 +96,20 @@ export function HiddenAwareCount({ repo, on, base, add, unit }: { repo: string; 
 }
 
 /** 채널 게시물 수 — 릴스·사진 갈래까지 숨긴 글의 게시물을 더해 다시 센다 */
-export function ChannelPostsFact({ repo, on, posts }: { repo: string; on: boolean; posts: Pick<ChannelPostRef, "type">[] }) {
+export function ChannelPostsFact({ repo, on, posts }: { repo: string; on: boolean; posts: Pick<ChannelPostRef, "type" | "permalink">[] }) {
   const h = useHidden(repo, on, true);
   const all = [...posts, ...h.posts.flatMap((d) => d.channelPosts ?? []), ...h.fresh, ...h.hiddenPosts];
+  // 유튜브는 쇼츠·영상, 인스타는 릴스·사진으로 센다
+  if (all.some(isYoutubePost)) {
+    const shorts = all.filter((p) => p.type === "reel").length;
+    const videos = all.length - shorts;
+    return (
+      <T
+        ko={`${all.length}개 (쇼츠 ${shorts} · 영상 ${videos})`}
+        en={`${all.length} (${shorts} short${shorts === 1 ? "" : "s"} · ${videos} video${videos === 1 ? "" : "s"})`}
+      />
+    );
+  }
   const reels = all.filter((p) => p.type === "reel").length;
   const photos = all.filter((p) => p.type === "post").length;
   return (

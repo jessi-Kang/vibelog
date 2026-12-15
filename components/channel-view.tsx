@@ -19,7 +19,8 @@ import { PrivateRepoLogs } from "@/components/private-repo-logs";
 import { ChannelInsights, InsightsAsOf } from "@/components/channel-insights";
 import { buildInsightsView } from "@/lib/channel-insights";
 import { readChannelInsights } from "@/lib/channel-insights-file";
-import { CHANNEL_ICONS, PLATFORM_NAME, platformUrl, type ChannelInfo } from "@/lib/channels";
+import { CHANNEL_ICONS, PLATFORM_NAME, allChannels, platformUrl, type ChannelInfo } from "@/lib/channels";
+import { isHiddenChannel } from "@/lib/visibility";
 import type { ChannelPostRef, DevlogEntry } from "@/lib/content";
 
 
@@ -31,7 +32,10 @@ export function ChannelView({ channel, logs, hidden = false, tab }: { channel: C
     .flatMap((d) => (d.channel?.posts ?? []).map((p) => ({ ...p, log: d })))
     .sort((a, b) => b.postedAt.localeCompare(a.postedAt));
   const profile = platformUrl(channel.url);
-  const handle = profile?.match(/instagram\.com\/([^/?#]+)/)?.[1];
+  const handle = profile?.match(/instagram\.com\/([^/?#]+)/)?.[1] ?? profile?.match(/youtube\.com\/@([^/?#]+)/)?.[1];
+  // 같은 이름으로 운영하는 다른 플랫폼의 채널 — 인스타와 유튜브를 따로 두고 소개 카드에서 서로 잇는다.
+  // 채널마다 짝을 적어 두지 않고 이름이 같은지로 찾는다. 숨긴 채널은 잇지 않는다
+  const siblings = allChannels().filter((c) => c.slug !== channel.slug && c.name === channel.name && !c.slug.startsWith("test-") && !isHiddenChannel(c.slug));
   // 성과 값이 있는 채널만 "성과" 탭을 둔다 (밤 실행 scripts/channel-insights.ts가 쌓는다)
   const store = readChannelInsights(channel.slug);
   const insights = store ? buildInsightsView(store, posts) : undefined;
@@ -44,7 +48,7 @@ export function ChannelView({ channel, logs, hidden = false, tab }: { channel: C
       [
         "n",
         <T key="k2" ko="게시물" en="posts" />,
-        <ChannelPostsFact key="v2" repo={channel.slug} on={!hidden} posts={posts.map((p) => ({ type: p.type }))} />,
+        <ChannelPostsFact key="v2" repo={channel.slug} on={!hidden} posts={posts.map((p) => ({ type: p.type, permalink: p.permalink }))} />,
       ],
       ["l", <T key="k3" ko="채널로그" en="channel logs" />, <HiddenAwareCount key="v3" repo={channel.slug} on={!hidden} base={logs.length} add="logs" unit="posts" />],
     ],
@@ -77,8 +81,16 @@ export function ChannelView({ channel, logs, hidden = false, tab }: { channel: C
               <T ko="설명이 아직 없습니다." en="No description yet." />
             )}
           </p>
-          {profile && (
-            <LinkRows links={[{ href: profile, label: <T ko={platform.ko} en={platform.en} />, external: true, color }]} />
+          {(profile || siblings.length > 0) && (
+            <LinkRows
+              links={[
+                ...(profile ? [{ href: profile, label: <T ko={platform.ko} en={platform.en} />, external: true, color }] : []),
+                ...siblings.map((c) => {
+                  const p = PLATFORM_NAME[c.platform] ?? { ko: c.platform, en: c.platform };
+                  return { href: `/channels/${c.slug}`, label: <T ko={`${p.ko} 채널로그`} en={`${p.en} channel log`} />, color };
+                }),
+              ]}
+            />
           )}
 
         </div>

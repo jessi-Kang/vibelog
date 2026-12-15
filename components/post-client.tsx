@@ -30,7 +30,8 @@ import type { PluggableList } from "unified";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { multiKind } from "@/lib/channel-insights";
 import { Thumb } from "./shorts-grid";
-import { POST_COVER, PlayMark, StackMark } from "./channel-posts-grid";
+import { POST_COVER, PlayMark, StackMark, postMedia } from "./channel-posts-grid";
+import { isPlayable, playLabel, postPlatformName, videoKindName } from "@/lib/channel-post-kind";
 import { Arrow, Card, ChevronDown, ChevronRight, EmptyState, FailMark, SectionHeader, ShortMark } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
 import { LabNoteCard, type LabNote } from "./lab-note-card";
@@ -398,14 +399,11 @@ export function PostClient({
   const captionOf = (p: ChannelPost) => (en ? (p.captionEn ?? p.caption) : p.caption);
   const channelPosts = shownChannelPosts;
   const kindOf = (p: ChannelPost) =>
-    p.type === "reel" ? (en ? "Reel" : "릴스") : p.slides ? multiKind(p.slides.length, p.slides.filter((x) => x.video).length, en) : p.count ? multiKind(p.count, 0, en) : p.type === "post" ? (en ? "Photo" : "사진") : en ? "Post" : "게시물";
+    isPlayable(p) ? videoKindName(p, en) : p.type === "reel" ? (en ? "Reel" : "릴스") : p.slides ? multiKind(p.slides.length, p.slides.filter((x) => x.video).length, en) : p.count ? multiKind(p.count, 0, en) : p.type === "post" ? (en ? "Photo" : "사진") : en ? "Post" : "게시물";
   const openChannelPost = (p: (typeof channelPosts)[number]) => {
     const visibility = p.vid ? { visibility: { kind: "cpost" as const, id: p.vid, hidden: false }, ...(hidden || p.hidden ? {} : { share: shareCpostPath(p.vid) }) } : {};
-    setMedia(
-      p.video
-        ? { kind: "video", sources: { ko: p.video }, lang: "ko", label: captionOf(p), ...visibility }
-        : { kind: "image", src: p.image!, label: captionOf(p), slides: p.slides ?? (p.images ?? [p.image!]).map((image) => ({ image })), ...visibility },
-    );
+    const m = postMedia(p, captionOf(p));
+    if (m) setMedia({ ...m, ...visibility });
   };
   // 본문 "게시물 1" 칩의 짝 — 글 모델이 본 순서(올린 순서, 숨긴 것 포함)대로 채널 번호를 둔다
   const refPosts = post.channel ? [...post.channel.posts].sort((x, y) => x.postedAt.localeCompare(y.postedAt)) : [];
@@ -415,12 +413,12 @@ export function PostClient({
         en,
         open: (i) => {
           const target = channelPosts.find((p) => p.postedAt === refPosts[i].postedAt && p.permalink === refPosts[i].permalink);
-          if (target && (target.video || target.image)) openChannelPost(target);
+          if (target && (isPlayable(target) || target.image)) openChannelPost(target);
         },
         label: (i) => {
           const p = refPosts[i];
           const n = p.n ?? i + 1;
-          return p.video ? (en ? `Play reel #${n}` : `#${n} 릴스 재생`) : en ? `View post #${n}` : `#${n} 게시물 크게 보기`;
+          return isPlayable(p) ? playLabel(p, en, n) : en ? `View post #${n}` : `#${n} 게시물 크게 보기`;
         },
       }
     : null;
@@ -459,14 +457,14 @@ export function PostClient({
             <li key={`${p.postedAt}-${i}`}>
               <button
                 type="button"
-                disabled={!(p.video || p.image)}
+                disabled={!(isPlayable(p) || p.image)}
                 onClick={() => openChannelPost(p)}
-                aria-label={p.video ? (en ? `Play reel #${n}` : `#${n} 릴스 재생`) : en ? `View post #${n}` : `#${n} 게시물 크게 보기`}
+                aria-label={isPlayable(p) ? playLabel(p, en, n) : en ? `View post #${n}` : `#${n} 게시물 크게 보기`}
                 className={`relative block w-full cursor-pointer overflow-hidden rounded-sm bg-panel2 p-0 disabled:cursor-default ${POST_COVER}`}
               >
                 {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 768px) 160px, 25vw" className="object-cover" />}
                 <span className="absolute bottom-1 left-1 rounded-full bg-black/60 px-1.5 font-mono text-2xs leading-[18px] text-white">#{n}</span>
-                {p.video && (
+                {isPlayable(p) && (
                   <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/55 text-white">
                     <PlayMark />
                   </span>
@@ -727,7 +725,7 @@ export function PostClient({
       <ol className="m-0 flex list-none flex-col gap-3 p-0">
         {channelPosts.map((p, i) => {
           const caption = captionOf(p);
-          const canOpen = Boolean(p.video || p.image);
+          const canOpen = Boolean(isPlayable(p) || p.image);
           return (
             <li key={`${p.postedAt}-${i}`} className="flex gap-3.5 rounded-md border border-line bg-panel p-3">
               <button
@@ -735,10 +733,8 @@ export function PostClient({
                 disabled={!canOpen}
                 onClick={() => openChannelPost(p)}
                 aria-label={
-                  p.video
-                    ? en
-                      ? `Play reel #${p.n ?? i + 1}: ${caption}`
-                      : `#${p.n ?? i + 1} 릴스 재생: ${caption}`
+                  isPlayable(p)
+                    ? `${playLabel(p, en, p.n ?? i + 1)}: ${caption}`
                     : en
                       ? `View post #${p.n ?? i + 1} image: ${caption}`
                       : `#${p.n ?? i + 1} 게시물 그림 크게 보기: ${caption}`
@@ -749,9 +745,9 @@ export function PostClient({
                   <Image src={p.image} alt="" fill sizes="88px" className="object-cover" />
                 )}
                 {/* 표지 위 표시는 게시물 탭·성과 카드와 같은 오른쪽 위 작은 원 — 가운데 큰 재생 단추가 표지 글자를 가렸다 */}
-                {(p.video || (p.slides?.length ?? p.count ?? 0) > 1) && (
+                {(isPlayable(p) || (p.slides?.length ?? p.count ?? 0) > 1) && (
                   <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/55 text-white">
-                    {p.video ? <PlayMark /> : <StackMark />}
+                    {isPlayable(p) ? <PlayMark /> : <StackMark />}
                   </span>
                 )}
               </button>
@@ -770,10 +766,10 @@ export function PostClient({
                     href={p.permalink}
                     target="_blank"
                     rel="noopener noreferrer nofollow"
-                    aria-label={en ? `Open post #${p.n ?? i + 1} on Instagram` : `#${p.n ?? i + 1} 게시물 인스타그램에서 보기`}
+                    aria-label={en ? `Open post #${p.n ?? i + 1} on ${postPlatformName(p, en)}` : `#${p.n ?? i + 1} 게시물 ${postPlatformName(p, en)}에서 보기`}
                     className="hit relative mt-auto self-start font-sans text-xs text-accent transition-opacity duration-150 hover:opacity-85"
                   >
-                    {en ? "Instagram" : "인스타그램"}<Arrow dir="out" />
+                    {postPlatformName(p, en)}<Arrow dir="out" />
                   </a>
                 )}
               </div>

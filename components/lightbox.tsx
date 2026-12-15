@@ -42,6 +42,13 @@ export type LightboxMedia = (
       slides?: { image?: string; video?: string }[];
     }
   | {
+      /** 유튜브 영상 — 사본을 뜰 수 없어 유튜브 재생기(쿠키를 남기지 않는 주소)를 띄운다. vertical은 쇼츠 */
+      kind: "youtube";
+      id: string;
+      vertical?: boolean;
+      label: string;
+    }
+  | {
       kind: "video";
       /** koSm·enSm: 540×960 작은 사본 — 작게 띄울 때 고른다 */
       sources: { ko?: string; en?: string; koSm?: string; enSm?: string };
@@ -228,7 +235,19 @@ export function MediaLightbox({
           </svg>
         </button>
       </div>
-      {media.kind === "video" ? (
+      {media.kind === "youtube" ? (
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(media.id)}?autoplay=1&playsinline=1&rel=0`}
+          title={media.label}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+          onClick={(e) => e.stopPropagation()}
+          className={`w-full border-0 bg-bg-deep md:rounded-lg md:border md:border-line ${
+            media.vertical ? "h-full md:aspect-[9/16] md:h-[85dvh] md:w-auto" : "my-auto aspect-video md:my-0 md:w-[min(calc(100vw-14rem),calc(85dvh*16/9))]"
+          }`}
+        />
+      ) : media.kind === "video" ? (
         <video
           key={videoSrc}
           src={videoSrc}
