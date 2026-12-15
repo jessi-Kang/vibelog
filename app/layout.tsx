@@ -44,8 +44,8 @@ export const metadata: Metadata = {
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
   },
-  // Google Search Console 소유 확인 — 지우면 확인이 풀린다. 공개되는 값이라 비밀이 아니다
-  verification: { google: "5XX8RxfxWvAD18ItJ59nBQ9DeIkNfCGlOhzGGGb06gI" },
+  // 검색엔진 소유 확인 (Google Search Console·네이버 서치어드바이저) — 지우면 확인이 풀린다. 공개되는 값이라 비밀이 아니다
+  verification: { google: "5XX8RxfxWvAD18ItJ59nBQ9DeIkNfCGlOhzGGGb06gI", other: { "naver-site-verification": "8cab251a4e8fb97048d8b6b47f648189c4a612d7" } },
 };
 
 /** 블로그가 시작한 해 — 푸터는 "시작한 해–올해"로 적는다 (같은 해면 한 번만) */
