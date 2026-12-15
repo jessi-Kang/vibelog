@@ -105,9 +105,11 @@ export function AdminHiddenList() {
   return (
     <>
       <SectionHeader level={1} title={t("숨긴 것", "Hidden")} />
-      <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+      {/* 넓은 화면은 두 단으로 위에서부터 차곡차곡 — 두 칸 격자일 때는 짝이 된 묶음의 긴 쪽 높이에 맞춰
+          다음 줄이 내려가 짧은 쪽 아래가 크게 비었다 (12/15). 묶음은 단 사이에서 쪼개지 않는다 */}
+      <div className="flex flex-col gap-8 lg:block lg:columns-2 lg:gap-x-8">
         {shown.map(([name, rows]) => (
-          <section key={name} className="flex min-w-0 flex-col gap-3">
+          <section key={name} className="flex min-w-0 break-inside-avoid flex-col gap-3 lg:mb-8 lg:last:mb-0">
             <h2 className="m-0 flex items-baseline gap-2 font-sans text-md font-bold text-ink">
               {name}
               <span className="text-sm font-normal tabular-nums text-muted">{rows.length}</span>
