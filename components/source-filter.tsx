@@ -12,7 +12,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { projectColor } from "@/lib/project-color";
 import { useLang } from "./lang";
-import { ChevronDown } from "./ui";
+import { ChevronDown, XMark } from "./ui";
 
 export type SourceGroup = "project" | "channel" | "lab";
 
@@ -136,7 +136,7 @@ export function SourceFilter({
                   onClick={() => onChange("all")}
                   className={`${chip(true)} rounded-l-none border-l-0 pl-1.5 pr-2.5 text-muted`}
                 >
-                  ✕
+                  <XMark />
                 </button>
               </span>
             );
@@ -152,7 +152,7 @@ export function SourceFilter({
             >
               {gName(g)}
               {num(total)}
-              <ChevronDown size={16} className="-mr-1 ml-0.5 text-muted" />
+              <ChevronDown size={16} className="-mr-1 ml-1.5 text-muted" />
             </button>
           );
         })}

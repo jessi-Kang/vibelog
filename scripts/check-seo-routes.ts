@@ -32,6 +32,7 @@ const ROUTES: Record<string, Rule> = {
   "/s/c/[slug]/[code]": { skip: "공유 미리보기 — 채널 게시물 팝업으로 옮긴다" },
   "/s/n/[topic]/[id]": { skip: "공유 미리보기 — 메모 팝업으로 옮긴다" },
   "/s/en/[[...path]]": { skip: "영어 공유 미리보기 — 원래 주소로 옮긴다" },
+  "/private": { skip: "관리자 전용" },
   "/private/p/[id]": { skip: "관리자 전용" },
   "/private/projects/[slug]": { skip: "관리자 전용" },
   "/private/channels/[slug]": { skip: "관리자 전용" },

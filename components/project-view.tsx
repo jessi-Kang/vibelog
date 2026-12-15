@@ -101,11 +101,12 @@ export function ProjectView({
           links={[
             ...(intro ? [{ href: postHref(intro), label: <T ko="소개 글 읽기" en="Read the intro" />, color: project.color ?? projectColor(project.slug) }] : []),
             ...(homepage ? [{ href: homepage, label: homepage.replace(/^https?:\/\//, "").replace(/\/$/, ""), external: true }] : []),
-            { href: project.repoUrl, label: "GitHub", external: true, tone: "muted" as const },
+            // 비공개 레포는 방문자에게 404라 걸지 않는다 — 관리자 화면(hidden)에는 둔다
+            ...(project.private === false || hidden ? [{ href: project.repoUrl, label: "GitHub", external: true, tone: "muted" as const }] : []),
           ]}
         />
       </div>
-      <CardFacts groups={factGroups} />
+      <CardFacts groups={factGroups} summary={["!s", "d", "l"]} />
       {project.stack.length === 0 && project.status === "idea" && (
         <EmptyState
           compact

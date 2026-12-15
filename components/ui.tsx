@@ -316,11 +316,41 @@ export function FactGroups({ groups }: { groups: [string, ReactNode, ReactNode][
  * 바로 위 칸이 링크 목록(`LinkRows`)으로 끝나면 그 목록의 아랫선이 이미 있어 선을 긋지 않는다 —
  * 둘 다 긋던 때는 폰에서 링크 아래에 선 두 줄이 16px 틈을 두고 겹쳐 보였다 (12/13).
  */
-export function CardFacts({ groups }: { groups: [string, ReactNode, ReactNode][][] }) {
+export function CardFacts({ groups, summary }: { groups: [string, ReactNode, ReactNode][][]; summary?: string[] }) {
+  const cls =
+    "w-full border-t border-line pt-4 md:border-t-0 md:pt-0 lg:pt-1 [:has(>[data-link-rows]:last-child)+&]:border-t-0 max-md:[:has(>[data-link-rows]:last-child)+&]:pt-0";
+  if (!summary?.length) return <div className={cls}><FactGroups groups={groups} /></div>;
+  // 폰에서는 정보 표를 한 줄로 접는다 (12/15) — 소개 카드가 첫 화면의 70%를 차지해, 탭 주소로 들어와도
+  // 내용이 첫 화면 아래에 있었다. 접은 줄은 고른 항목만 "이름 값"으로(앞에 !를 붙인 항목은 값만) 덩어리째 잇는다
+  const all = groups.flat();
+  const picked = summary.flatMap((k) => {
+    const bare = k.startsWith("!");
+    const hit = all.find(([key]) => key === (bare ? k.slice(1) : k));
+    return hit ? [{ key: hit[0], bare, label: hit[1], value: hit[2] }] : [];
+  });
   return (
-    <div className="w-full border-t border-line pt-4 md:border-t-0 md:pt-0 lg:pt-1 [:has(>[data-link-rows]:last-child)+&]:border-t-0 max-md:[:has(>[data-link-rows]:last-child)+&]:pt-0">
-      <FactGroups groups={groups} />
-    </div>
+    <>
+      <div className={`hidden md:block ${cls}`}>
+        <FactGroups groups={groups} />
+      </div>
+      <details className="group w-full md:hidden [:has(>[data-link-rows]:last-child)+&]:-mt-4">
+        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 py-2 font-sans text-sm text-ink-soft [&::-webkit-details-marker]:hidden">
+          <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 tabular-nums">
+            {picked.map((p, i) => (
+              <span key={p.key} className="flex items-center gap-2 whitespace-nowrap">
+                {!p.bare && <span className="text-muted">{p.label}</span>}
+                <span className="text-ink">{p.value}</span>
+                {i < picked.length - 1 && <span aria-hidden className="text-line-strong">·</span>}
+              </span>
+            ))}
+          </span>
+          <ChevronDown size={16} className="text-muted transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
+        </summary>
+        <div className="border-t border-line pt-4">
+          <FactGroups groups={groups} />
+        </div>
+      </details>
+    </>
   );
 }
 
@@ -383,6 +413,26 @@ export function CheckMark({ size = 16, className = "" }: { size?: number; classN
       strokeLinejoin="round"
     >
       <path d="M5 12l5 5L20 7" />
+    </svg>
+  );
+}
+
+/** 닫기·풀기 표시 — Tabler x. 글자 ✕는 글꼴마다 굵기·높이가 달라 옆 글자와 어긋난다 */
+export function XMark({ size = 14, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      aria-hidden
+      className={`flex-none ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M18 6L6 18M6 6l12 12" />
     </svg>
   );
 }

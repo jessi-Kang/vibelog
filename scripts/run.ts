@@ -319,6 +319,8 @@ async function updateProjects(
     status: (a.vibelogJson?.status === "paused" ? "resting" : a.vibelogJson?.status) ?? autoStatus(a),
     stack: a.vibelogJson?.stack ?? (a.language ? [a.language] : []),
     repoUrl: a.repoUrl,
+    // 비공개 레포는 사이트가 GitHub 링크(레포·커밋)를 걸지 않는다 — 방문자에게는 404 화면이다
+    private: Boolean(a.private),
     // 읽은 브랜치가 기본 브랜치가 아니면 적는다 — 홈·프로젝트의 실시간 커밋 수가 같은 곳을 센다 (lib/work-branch.ts)
     ...(a.branch ? { branch: a.branch } : {}),
     // 주소는 live일 때만 공개 파일에 쓴다 — 이 레포는 공개라 projects.json도 공개다.

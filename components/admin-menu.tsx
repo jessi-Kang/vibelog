@@ -7,6 +7,7 @@
  * 로그인했는지는 종과 같은 요청(/api/notifications의 admin)으로 안다 — 요청을 하나 더 하지 않는다.
  * 아이콘은 댓글의 관리자 아이콘과 같은 터미널·민트(lib/avatar.ts), 크기는 종과 같은 30px.
  */
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { signOutAndReload } from "@/lib/sign-out";
 import { ADMIN_AVATAR } from "@/lib/avatar";
@@ -72,6 +73,15 @@ export function AdminMenu() {
           className="absolute right-0 top-[calc(100%+8px)] z-40 flex min-w-[160px] flex-col rounded-md border border-line-strong bg-panel2 p-1 shadow-[0_8px_20px_rgba(5,8,12,.5)]"
         >
           <span className="px-3 pb-1.5 pt-2 text-xs text-muted">{en ? "Signed in as admin" : "관리자로 로그인함"}</span>
+          {/* 숨긴 것을 한곳에서 (app/private/page.tsx, 12/15) */}
+          <Link
+            href="/private"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="flex min-h-[44px] cursor-pointer items-center whitespace-nowrap rounded-sm px-3 text-left text-sm text-ink-soft transition-colors duration-150 hover:bg-line hover:text-ink focus-visible:bg-line"
+          >
+            {en ? "Hidden items" : "숨긴 것"}
+          </Link>
           <button
             type="button"
             role="menuitem"

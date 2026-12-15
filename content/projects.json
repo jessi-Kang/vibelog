@@ -28,7 +28,8 @@
     "weekCommits": 460,
     "todayCommits": 55,
     "totalCommits": 1054,
-    "countsDate": "2026-12-15"
+    "countsDate": "2026-12-15",
+    "private": false
   },
   {
     "slug": "portfolio-tmp",
@@ -60,7 +61,8 @@
     "todayCommits": 0,
     "totalCommits": 81,
     "countsDate": "2026-12-15",
-    "theme": "blueprint"
+    "theme": "blueprint",
+    "private": false
   },
   {
     "slug": "apart",
@@ -93,7 +95,8 @@
     "todayCommits": 0,
     "totalCommits": 303,
     "countsDate": "2026-12-15",
-    "theme": "paper"
+    "theme": "paper",
+    "private": false
   },
   {
     "slug": "lie-detective",
@@ -126,7 +129,8 @@
     "todayCommits": 0,
     "totalCommits": 379,
     "countsDate": "2026-12-15",
-    "theme": "highlighter"
+    "theme": "highlighter",
+    "private": true
   },
   {
     "slug": "Anchor",
@@ -165,7 +169,8 @@
     "countsDate": "2026-12-15",
     "theme": "blueprint",
     "hidden": true,
-    "alias": "A"
+    "alias": "A",
+    "private": false
   },
   {
     "slug": "agency",
@@ -183,6 +188,7 @@
     "countsDate": "2026-12-15",
     "theme": "highlighter",
     "hidden": true,
-    "alias": "C"
+    "alias": "C",
+    "private": false
   }
 ]

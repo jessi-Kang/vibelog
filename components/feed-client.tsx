@@ -6,10 +6,20 @@
  * 이미 프로젝트별로 줄여 준다. 버튼 뒤에 숨은 글은 검색·스크롤 어느 쪽에서도
  * 없는 글이었다.
  */
+import { useState } from "react";
 import { useProjectFilter } from "@/lib/use-project-filter";
 import { useLang } from "./lang";
 import { SourceFilter, GROUP_ORDER, groupValue, type SourceGroup } from "./source-filter";
-import { EmptyState, FailMark, SectionHeader, ShortMark } from "./ui";
+import { EmptyState, FailMark, SectionHeader, ShortMark, XMark } from "./ui";
+
+function SearchIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden className="flex-none" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="10" cy="10" r="7" />
+      <path d="M21 21l-6-6" />
+    </svg>
+  );
+}
 import { DevlogTimelineEntry } from "./vibelog";
 import { postPath } from "@/lib/post-id";
 import { fmtDate, humanizeLastActive } from "@/lib/format";
@@ -106,8 +116,19 @@ export function FeedClient({
   const counts: Record<string, number> = { all: items.length };
   for (const d of items) counts[d.repo] = (counts[d.repo] ?? 0) + 1;
   const groupOf = new Map(projects.map((p) => [p.slug, p.group]));
+  // 제목·요약으로 찾기 (12/15) — 67편을 출처로만 거를 수 있어 글을 찾으려면 끝까지 훑어야 했다.
+  // 한국어·영어 둘 다에서 찾는다(화면 언어와 다른 말로 기억할 수 있다). 띄어 쓴 낱말은 모두 들어 있어야 한다
+  const [q, setQ] = useState("");
+  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = (d: FeedItem) => {
+    if (!words.length) return true;
+    const hay = [d.title, d.titleEn, d.summary, d.summaryEn].filter(Boolean).join("\n").toLowerCase();
+    return words.every((w) => hay.includes(w));
+  };
   const list = items.filter(
-    (d) => filter === "all" || d.repo === filter || (filter.startsWith("g:") && groupValue(groupOf.get(d.repo) ?? "project") === filter),
+    (d) =>
+      (filter === "all" || d.repo === filter || (filter.startsWith("g:") && groupValue(groupOf.get(d.repo) ?? "project") === filter)) &&
+      matches(d),
   );
   const proj = projects.find((p) => p.slug === filter);
 
@@ -134,7 +155,46 @@ export function FeedClient({
           />
         </aside>
         <div className="min-w-0 lg:order-1">
-      {list.length === 0 ? (
+      <label className="mb-7 flex h-[44px] items-center gap-2.5 rounded-md border border-line bg-bg px-3 text-muted focus-within:border-accent focus-within:shadow-[0_0_0_6px_rgba(94,225,195,0.12)]">
+        <SearchIcon />
+        <input
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={en ? "Search titles and summaries" : "제목·요약에서 찾기"}
+          aria-label={en ? "Search posts" : "글 찾기"}
+          className="h-full min-w-0 flex-1 bg-transparent font-sans text-base field-input text-ink outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
+        />
+        {words.length > 0 && (
+          <span aria-live="polite" className="flex-none font-sans text-xs tabular-nums">
+            {en ? `${list.length} found` : `${list.length}편`}
+          </span>
+        )}
+        {q && (
+          <button
+            type="button"
+            onClick={() => setQ("")}
+            aria-label={en ? "Clear search" : "찾기 지우기"}
+            className="hit -mr-1 flex size-7 flex-none cursor-pointer items-center justify-center rounded-sm hover:text-ink"
+          >
+            <XMark size={16} />
+          </button>
+        )}
+      </label>
+      {list.length === 0 && words.length > 0 ? (
+        <EmptyState
+          title={en ? `No posts with "${q.trim()}"` : `"${q.trim()}"가 든 글이 없습니다`}
+          action={
+            <button
+              type="button"
+              onClick={() => setQ("")}
+              className="hit h-8 cursor-pointer rounded-sm border border-line bg-panel2 px-3 text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]"
+            >
+              {en ? "Clear search" : "찾기 지우기"}
+            </button>
+          }
+        />
+      ) : list.length === 0 ? (
         <EmptyState
           title={
             proj
@@ -158,7 +218,7 @@ export function FeedClient({
             <button
               type="button"
               onClick={() => pick("all")}
-              className="h-8 cursor-pointer rounded-sm border border-line bg-panel2 px-3 text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]"
+              className="hit h-8 cursor-pointer rounded-sm border border-line bg-panel2 px-3 text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]"
             >
               {en ? "Show all" : "전체 보기"}
             </button>
