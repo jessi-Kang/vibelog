@@ -13,7 +13,7 @@ import { sharedFetch } from "@/lib/shared-fetch";
 
 type Sets = Record<ItemKind, Set<string>>;
 
-const empty = (): Sets => ({ short: new Set(), cpost: new Set(), lnote: new Set() });
+const empty = (): Sets => ({ short: new Set(), cpost: new Set(), lnote: new Set(), wlog: new Set() });
 let loaded: Sets | null = null;
 /** 서버 목록이 CDN에 10초 머무니, 그보다 조금 길게 두고 페이지를 옮길 때 다시 받는다 */
 const share = sharedFetch<Sets>(20_000);
@@ -26,7 +26,7 @@ function load(): Promise<Sets> {
     .then((r): Promise<Partial<Record<ItemKind, unknown>>> | Partial<Record<ItemKind, unknown>> => (r.ok ? r.json() : {}))
     .then((d) => {
       const s = empty();
-      for (const k of ["short", "cpost", "lnote"] as const) {
+      for (const k of ["short", "cpost", "lnote", "wlog"] as const) {
         const ids = d[k];
         if (Array.isArray(ids)) for (const id of ids) if (typeof id === "string") s[k].add(id);
       }
@@ -38,7 +38,7 @@ function load(): Promise<Sets> {
 
 function current(): Sets {
   const s = empty();
-  for (const k of ["short", "cpost", "lnote"] as const) for (const id of loaded?.[k] ?? []) s[k].add(id);
+  for (const k of ["short", "cpost", "lnote", "wlog"] as const) for (const id of loaded?.[k] ?? []) s[k].add(id);
   for (const [key, hidden] of local) {
     const [k, ...rest] = key.split(":");
     const id = rest.join(":");

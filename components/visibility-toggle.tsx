@@ -44,9 +44,10 @@ const LABEL: Record<VisibilityKind, { ko: string; en: string }> = {
   cpost: { ko: "이 게시물", en: "This post" },
   lnote: { ko: "이 메모", en: "This note" },
   research: { ko: "이 리서치", en: "This research" },
+  wlog: { ko: "이 작업 기록", en: "This work log entry" },
 };
 
-const FAST = new Set<VisibilityKind>(["short", "cpost", "lnote"]);
+const FAST = new Set<VisibilityKind>(["short", "cpost", "lnote", "wlog"]);
 
 /** 숨기면 방문자 화면에서 무엇이 달라지나 — 확인 창의 한 줄 */
 const HIDE_EFFECT: Record<VisibilityKind, { ko: string; en: string }> = {
@@ -58,6 +59,7 @@ const HIDE_EFFECT: Record<VisibilityKind, { ko: string; en: string }> = {
   cpost: { ko: "방문자 화면에서 바로 빠집니다.", en: "Visitors stop seeing it right away." },
   lnote: { ko: "방문자 화면에서 바로 빠집니다.", en: "Visitors stop seeing it right away." },
   research: { ko: "배포가 끝나면(몇 분) 방문자 화면에서 빠집니다.", en: "Visitors stop seeing it once the deploy finishes (a few minutes)." },
+  wlog: { ko: "방문자 화면에서 바로 빠집니다.", en: "Visitors stop seeing it right away." },
 };
 const SHOW_EFFECT = { ko: "배포가 끝나면(몇 분) 방문자에게 보입니다.", en: "Visitors will see it once the deploy finishes (a few minutes)." };
 
@@ -121,7 +123,7 @@ export function VisibilityToggle({
       if (!r.ok) throw new Error(String(r.status));
       const res = (await r.json().catch(() => ({}))) as { fast?: boolean };
       // 바로 반영된 숨기기는 기다릴 것이 없다 — 이 페이지도 바로 숨긴 상태로 그린다
-      if (res.fast && FAST.has(kind)) setLiveHidden(kind as "short" | "cpost" | "lnote", id, target);
+      if (res.fast && FAST.has(kind)) setLiveHidden(kind as "short" | "cpost" | "lnote" | "wlog", id, target);
       if (!(res.fast && target)) {
         localStorage.setItem(keyOf(kind, id), JSON.stringify({ hidden: target, at: Date.now() }));
         setPending(target);

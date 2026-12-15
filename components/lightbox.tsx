@@ -41,6 +41,8 @@ export type LightboxMedia = (
       height?: number;
       /** 여러 장 게시물 — 있으면 src 대신 이 목록을 넘겨 본다 (화면 안에 맞춘다). 낱장 영상은 video */
       slides?: { image?: string; video?: string }[];
+      /** 여러 장일 때 처음 띄울 장 (0부터) — 작업 기록 줄의 캡처를 누른 그 장부터 연다 */
+      start?: number;
     }
   | {
       /** 유튜브 영상 — 사본을 뜰 수 없어 유튜브 재생기(쿠키를 남기지 않는 주소)를 띄운다. vertical은 쇼츠 */
@@ -92,7 +94,7 @@ export function MediaLightbox({
   }, []);
 
   const pages = media.kind === "image" && media.slides?.length ? media.slides : null;
-  const [page, setPage] = useState(0);
+  const [page, setPage] = useState(() => (media.kind === "image" && pages ? Math.min(Math.max(0, media.start ?? 0), pages.length - 1) : 0));
   const total = pages?.length ?? 0;
   const go = useCallback(
     (d: number) => {

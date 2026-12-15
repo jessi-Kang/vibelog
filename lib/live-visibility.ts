@@ -48,5 +48,5 @@ export async function writeLive(kind: ItemKind, id: string, state: Visibility): 
 /** 숨긴 것만 — 종류별 주소 목록 */
 export function hiddenIds(file: LiveFile): Record<ItemKind, string[]> {
   const pick = (k: ItemKind) => Object.entries(file[k] ?? {}).filter(([, v]) => v === "hidden").map(([id]) => id);
-  return { short: pick("short"), cpost: pick("cpost"), lnote: pick("lnote") };
+  return { short: pick("short"), cpost: pick("cpost"), lnote: pick("lnote"), wlog: pick("wlog") };
 }

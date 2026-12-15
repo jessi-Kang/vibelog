@@ -15,7 +15,7 @@ import { hasBlob } from "@/lib/channel-store";
 import { writeLive } from "@/lib/live-visibility";
 import type { ItemKind } from "@/lib/item-id";
 
-const FAST: ReadonlySet<string> = new Set<ItemKind>(["short", "cpost", "lnote"]);
+const FAST: ReadonlySet<string> = new Set<ItemKind>(["short", "cpost", "lnote", "wlog"]);
 
 export const dynamic = "force-dynamic";
 

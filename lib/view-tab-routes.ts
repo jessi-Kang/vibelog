@@ -19,6 +19,7 @@ export const PROJECT_TAB: Record<string, TabRoute> = {
   shorts: { key: "shorts", ko: "쇼츠", en: "Shorts" },
 };
 export const CHANNEL_TAB: Record<string, TabRoute> = {
+  worklog: { key: "worklog", ko: "작업 기록", en: "Work log" },
   posts: { key: "posts", ko: "게시물", en: "Posts" },
   insights: { key: "insights", ko: "성과", en: "Insights" },
 };
@@ -34,6 +35,8 @@ export function projectTabs(slug: string): TabRoute[] {
 export function channelTabs(slug: string): TabRoute[] {
   const logs = getDevlogs(slug).filter((d) => d.channel);
   const out: TabRoute[] = [];
+  // 작업 기록 탭은 글에 들어간 기록이 있을 때만 주소를 둔다 — 아직 받기만 한 기록은 탭에서만 보인다 (빈 화면 주소를 검색에 걸지 않는다)
+  if (logs.some((d) => (d.channel?.worklog ?? []).length > 0)) out.push(CHANNEL_TAB.worklog);
   if (logs.some((d) => (d.channel?.posts ?? []).length > 0)) out.push(CHANNEL_TAB.posts);
   if (readChannelInsights(slug)) out.push(CHANNEL_TAB.insights);
   return out;

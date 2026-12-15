@@ -32,6 +32,7 @@ const ROUTES: Record<string, Rule> = {
   "/offline": { skip: "연결이 끊겼을 때 앱이 띄우는 화면" },
   "/s/c/[slug]/[code]": { skip: "공유 미리보기 — 채널 게시물 팝업으로 옮긴다" },
   "/s/n/[topic]/[id]": { skip: "공유 미리보기 — 메모 팝업으로 옮긴다" },
+  "/s/w/[slug]/[key]": { skip: "공유 미리보기 — 작업 기록 탭의 그 줄로 옮긴다" },
   "/s/en/[[...path]]": { skip: "영어 공유 미리보기 — 원래 주소로 옮긴다" },
   "/private": { skip: "관리자 전용" },
   "/private/p/[id]": { skip: "관리자 전용" },

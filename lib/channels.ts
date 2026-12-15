@@ -3,6 +3,7 @@
  * content/channels.json을 쓰고(scripts/channel-log.ts), 화면은 여기서 이름·아이콘·주소를 읽는다.
  * 이 파일은 브라우저로 내려간다 — 채널 목록에는 공개 정보(이름·플랫폼·계정 주소)만 있다.
  */
+import { isWorklogChannel } from "./worklog";
 import channels from "../content/channels.json";
 import type { ProjectIcon } from "./project-icon";
 
@@ -67,6 +68,7 @@ export function channelOf(slug: string): ChannelInfo | undefined {
   return BY_SLUG.get(slug);
 }
 
+/** 채널 목록 — 작업 기록 채널(`-worklog`)은 뺀다. 그 기록은 짝 채널 페이지의 작업 기록 탭에 모인다 (lib/worklog.ts) */
 export function allChannels(): ChannelInfo[] {
-  return [...BY_SLUG.values()];
+  return [...BY_SLUG.values()].filter((c) => !isWorklogChannel(c.slug));
 }
