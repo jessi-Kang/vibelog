@@ -12,7 +12,7 @@ import { loadResearch } from "./lab-research";
 import { aliasesFor, hiddenAliasName } from "./hidden-aliases";
 import { isHiddenChannel, isHiddenChannelPost, isHiddenLabNote, isHiddenLabTopic, isHiddenPost, isHiddenResearch, isHiddenShort, isHiddenWorklog } from "./visibility";
 import { shortcode } from "./channel-insights";
-import { WORKLOG_KEY, type WorklogItem } from "./worklog";
+import { isWorklogType, WORKLOG_KEY, type WorklogItem } from "./worklog";
 import type { RunLog } from "./run-log";
 import { postPath } from "./post-id";
 import { fmtShort as fmtShortDate } from "./format";
@@ -278,6 +278,7 @@ function parseWorklog(v: unknown): WorklogItem[] {
       return {
         key: String(r.key),
         at: String(r.at),
+        ...(isWorklogType(r.type) ? { type: r.type } : {}),
         text: String(r.text).slice(0, 1500),
         ...(textEn ? { textEn } : {}),
         ...(why ? { why } : {}),

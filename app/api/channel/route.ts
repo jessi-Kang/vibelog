@@ -15,7 +15,7 @@ import { hasBlob, storeChannelRecord } from "@/lib/channel-store";
 import { fillYoutubeRecord } from "@/lib/channel-youtube";
 import { checkSafety, fmtSafety } from "@/scripts/safety";
 import { worklogProblems } from "@/lib/worklog-check";
-import { isWorklogChannel } from "@/lib/worklog";
+import { isWorklogChannel, isWorklogType, WORKLOG_TYPES } from "@/lib/worklog";
 
 export const dynamic = "force-dynamic";
 /** 릴스 영상을 Blob으로 복사하는 데 시간이 걸린다 (lib/channel-store.ts MAX_VIDEO_BYTES) */
@@ -65,6 +65,8 @@ export async function POST(req: Request) {
   // 작업 기록은 보낸 문장이 그대로 채널 페이지에 실린다 — 대화를 옮겨 적었거나 문체 검사에 걸리면 받지 않고
   // 걸린 문장과 고칠 방향을 돌려준다. 보낸 쪽이 고쳐 다시 보내면 된다 (lib/worklog-check.ts)
   if (isWorklogChannel(record.channel)) {
+    // 종류는 시간 옆 뱃지가 된다 — 빠지면 그 기록만 뱃지 없이 섞이므로 받지 않는다
+    if (!isWorklogType(record.type)) return json({ error: `type은 ${WORKLOG_TYPES.join("·")} 가운데 하나여야 합니다` }, 422);
     const problems = worklogProblems([record.caption, record.intent]);
     if (problems.length) return json({ error: "작업 기록 문장을 고쳐 다시 보내 주세요", problems }, 422);
   }

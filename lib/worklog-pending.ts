@@ -10,7 +10,7 @@ import type { StoredChannelRecord } from "./channel-record";
 import { blobImage, getDevlogs } from "./content";
 import { isHiddenWorklog } from "./visibility";
 import { worklogProblems } from "./worklog-check";
-import { worklogSlug, type WorklogItem } from "./worklog";
+import { isWorklogType, worklogSlug, type WorklogItem } from "./worklog";
 
 export function recordToWorklog(r: StoredChannelRecord): WorklogItem {
   const images = (Array.isArray(r.images) ? r.images : []).map(blobImage).filter((u): u is string => Boolean(u)).slice(0, 10);
@@ -18,6 +18,7 @@ export function recordToWorklog(r: StoredChannelRecord): WorklogItem {
   return {
     key: r.key,
     at: String(r.postedAt),
+    ...(isWorklogType(r.type) ? { type: r.type } : {}),
     text: String(r.caption ?? "").trim().slice(0, 1500),
     ...(why ? { why: why.slice(0, 1500) } : {}),
     ...(images.length ? { images } : {}),
