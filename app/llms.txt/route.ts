@@ -5,6 +5,7 @@
  */
 import { getChannelCards, getDevlogs, getLabCards, getProjects } from "@/lib/content";
 import { labTopicOf } from "@/lib/lab";
+import { publicResearch } from "@/lib/lab-sources";
 import { postPath } from "@/lib/post-id";
 import { projectName } from "@/lib/project-name";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -61,6 +62,13 @@ export function GET() {
     "",
     ...getLabCards().map((t) => link(t.name, `${SITE_URL}/lab/${t.slug}`, t.about)),
     "",
+    // 리서치 — 메모에서 출발해 웹에서 찾아본 글. 방문자에게 보이는 것만(publicResearch), 주제째 숨긴 것은 getLabCards가 이미 뺀다
+    ...(() => {
+      const rs = getLabCards().flatMap((t) => publicResearch(t.slug).map((r) => ({ t, r })));
+      if (!rs.length) return [];
+      rs.sort((a, b) => b.r.at.localeCompare(a.r.at));
+      return ["## 리서치", "", ...rs.map(({ t, r }) => link(`${r.at.slice(0, 10)} ${t.name} — ${r.title}`, `${SITE_URL}${r.href}`, r.summary)), ""];
+    })(),
     "## 최근 글",
     "",
     ...posts.slice(0, RECENT).map((d) => link(`${d.date} ${sourceName(d)} — ${d.title}`, `${SITE_URL}${postPath(d)}`, d.summary)),
