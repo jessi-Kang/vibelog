@@ -106,7 +106,7 @@ function NoteDialog({ note: n, topic, onClose }: { note: Note; topic: string; on
               type="button"
               onClick={onClose}
               aria-label={en ? "Close" : "닫기"}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-muted transition-colors duration-150 hover:text-ink"
+              className="flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-md text-muted transition-colors duration-150 hover:text-ink"
             >
               <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M18 6 6 18M6 6l12 12" />

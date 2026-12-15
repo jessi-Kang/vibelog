@@ -75,7 +75,7 @@ export function SectionHeader({
         (href ? (
           <Link
             href={href}
-            className="font-sans text-xs text-accent transition-opacity duration-150 hover:opacity-85"
+            className="hit font-sans text-xs text-accent transition-opacity duration-150 hover:opacity-85"
           >
             {aside}
           </Link>
@@ -257,7 +257,7 @@ export function LinkRows({
   return (
     <ul data-link-rows className="m-0 flex list-none flex-col self-stretch border-y border-line p-0">
       {links.map((l, i) => {
-        const cls = `group flex min-h-11 items-center justify-between gap-3 font-sans text-sm transition-colors duration-150 ${
+        const cls = `group flex min-h-[44px] items-center justify-between gap-3 font-sans text-sm transition-colors duration-150 ${
           l.tone === "muted" ? "text-muted hover:text-ink" : l.color ? "hover:opacity-85" : "text-accent hover:opacity-85"
         }`;
         const inner = (

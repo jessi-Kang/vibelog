@@ -187,7 +187,7 @@ export function LabResearchView({
         <ol className="m-0 flex list-none flex-col p-0">
           {r.sources.map((s, i) => (
             <li key={s.url} className="border-b border-line last:border-b-0">
-              <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="group flex min-h-11 items-center gap-3 py-2">
+              <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="group flex min-h-[44px] items-center gap-3 py-2">
                 <span className="w-5 flex-none font-mono text-xs tabular-nums text-muted">{i + 1}</span>
                 <span className="flex min-w-0 flex-col">
                   <span className="font-sans text-sm text-ink transition-colors duration-150 group-hover:text-accent">{en ? (s.nameEn ?? s.name) : s.name}</span>

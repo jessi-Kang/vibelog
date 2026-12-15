@@ -279,7 +279,7 @@ function SourceSheet({
         aria-selected={on}
         {...(first ? { "data-first": "" } : {})}
         onClick={() => onPick(v)}
-        className={`flex min-h-11 w-full cursor-pointer items-center border-b border-line text-left font-sans text-sm ${
+        className={`flex min-h-[44px] w-full cursor-pointer items-center border-b border-line text-left font-sans text-sm ${
           on ? "font-bold text-accent" : "text-ink"
         }`}
       >
@@ -324,7 +324,7 @@ function SourceSheet({
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={en ? `Find in ${title}` : `${title} 찾기`}
-              className="h-11 w-full rounded-md border border-line bg-bg px-3 font-sans text-base text-ink placeholder:text-muted focus:border-accent"
+              className="h-[44px] w-full rounded-md border border-line bg-bg px-3 font-sans text-base text-ink placeholder:text-muted focus:border-accent"
             />
           </label>
         )}

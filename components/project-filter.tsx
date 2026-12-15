@@ -57,7 +57,7 @@ export function ProjectFilter({
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="h-11 w-full cursor-pointer appearance-none rounded-md border border-line bg-bg px-3.5 pr-10 font-sans text-base text-ink focus:border-accent"
+          className="h-[44px] w-full cursor-pointer appearance-none rounded-md border border-line bg-bg px-3.5 pr-10 font-sans text-base text-ink focus:border-accent"
         >
           {options.map((p) => (
             <option key={p.slug} value={p.slug}>
@@ -92,7 +92,7 @@ export function ProjectFilter({
             onClick={() => onChange(p.slug)}
             className={`hit min-h-8 flex-none cursor-pointer whitespace-nowrap rounded-sm border px-3 font-sans text-xs transition-colors duration-150 ${
               stack
-                ? "lg:flex lg:min-h-11 lg:items-center lg:rounded-none lg:border-0 lg:border-b lg:border-line lg:bg-transparent lg:px-0 lg:text-sm lg:last:border-b-0"
+                ? "lg:flex lg:min-h-[44px] lg:items-center lg:rounded-none lg:border-0 lg:border-b lg:border-line lg:bg-transparent lg:px-0 lg:text-sm lg:last:border-b-0"
                 : ""
             } ${
               on

@@ -482,7 +482,7 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
                   <button
                     type="button"
                     onClick={() => onOpen(d.p)}
-                    className="flex min-h-11 w-full min-w-0 cursor-pointer items-start gap-2.5 border-0 bg-transparent px-0 py-2 text-left font-sans transition-colors duration-150 hover:bg-panel2"
+                    className="flex min-h-[44px] w-full min-w-0 cursor-pointer items-start gap-2.5 border-0 bg-transparent px-0 py-2 text-left font-sans transition-colors duration-150 hover:bg-panel2"
                   >
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full font-mono text-2xs font-bold text-accent-ink" style={{ background: QUAD[g.q].color }}>
                       {d.p.n}
