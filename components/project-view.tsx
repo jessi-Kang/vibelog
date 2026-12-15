@@ -2,6 +2,7 @@
  * 프로젝트 페이지 본문 — 공개 주소(/projects/<slug>)와 관리자 전용 주소(/private/projects/<slug>)가
  * 같이 쓴다. 숨긴 프로젝트(hidden)는 글 주소가 /private/p/…이고 이름 옆에 "숨김" 칩이 붙는다.
  */
+import { projectTabs, tabPaths } from "@/lib/view-tab-routes";
 import Link from "next/link";
 import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
@@ -24,12 +25,15 @@ export function ProjectView({
   logs,
   shorts = [],
   hidden = false,
+  tab,
 }: {
   project: Project;
   logs: DevlogEntry[];
   /** 이 프로젝트의 쇼츠 — 쇼츠 탭 (글 제목을 붙여서 넘긴다) */
   shorts?: ShortsMeta[];
   hidden?: boolean;
+  /** 처음 열 탭 — 탭 페이지(/projects/<slug>/shorts)가 넘긴다 */
+  tab?: string;
 }) {
   const postHref = (d: DevlogEntry) => (hidden ? `/private${postPath(d)}` : postPath(d));
   // 소개 글은 그날 한 일이 아니라 숫자에 넣지 않는다 — 나중에 넣은 소개 글은 날짜도 첫 글 하루 전으로 지어 붙인 것이다
@@ -191,6 +195,8 @@ export function ProjectView({
           repo={project.slug}
           on={!hidden}
           label={`${project.name} 보기`}
+          initial={tab}
+          paths={hidden ? undefined : tabPaths(`/projects/${project.slug}`, "devlog", projectTabs(project.slug))}
           tabs={[
             { key: "devlog", ko: "데브로그", en: "Devlog", count: dayLogs.length, add: "dayLogs", body: timeline },
             {

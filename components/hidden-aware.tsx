@@ -31,7 +31,9 @@ function useHidden(repo: string, on: boolean, live = false) {
   const posts: PrivateDevlog[] = on ? (priv?.devlogs ?? []).filter((d) => d.repo === repo && d.hiddenBy === "post") : [];
   const shorts: ShortsMeta[] = on ? (priv?.shorts ?? []).filter((s) => s.repo === repo && (s.hiddenBy === "post" || s.hiddenBy === "short")) : [];
   // 하나씩 숨긴 게시물 — 글째 숨긴 것은 posts가 이미 담는다
-  const hiddenPosts: GridPost[] = on ? (priv?.hiddenChannelPosts ?? []).filter((p) => p.repo === repo).map(({ repo: _r, ...p }) => ({ ...p, hidden: true })) : [];
+  const hiddenPosts: GridPost[] = on
+    ? (priv?.hiddenChannelPosts ?? []).filter((p) => p.repo === repo).map(({ repo: _r, ...p }) => ({ ...p, hidden: true }))
+    : [];
   // 실험실 소스 — 아직 공개된 글에 들어가지 않은 메모·리서치와 하나씩 숨긴 메모 (lib/lab-sources.ts)
   const pend = on ? priv?.labPending?.[repo] : undefined;
   const labNotes = (pend?.notes.length ?? 0) + (on ? (priv?.hiddenLabNotes ?? []).filter((n) => n.repo === repo).length : 0);
@@ -41,25 +43,43 @@ function useHidden(repo: string, on: boolean, live = false) {
       : kind === "labResearch"
         ? (pend?.research.length ?? 0)
         : kind === "logs"
-      ? posts.length
-      : kind === "dayLogs"
-        ? posts.filter((d) => !d.intro).length
-        : kind === "channelPosts"
-          ? posts.reduce((n, d) => n + (d.channelPosts?.length ?? 0), 0) + fresh.length + hiddenPosts.length
-          : shorts.length;
+          ? posts.length
+          : kind === "dayLogs"
+            ? posts.filter((d) => !d.intro).length
+            : kind === "channelPosts"
+              ? posts.reduce((n, d) => n + (d.channelPosts?.length ?? 0), 0) + fresh.length + hiddenPosts.length
+              : shorts.length;
   return { posts, shorts, fresh, hiddenPosts, count };
 }
 
 /** 탭 — add가 붙은 탭은 숨긴 것까지 센다 */
 /** `optional` 탭은 (관리자에게 보이는 숨긴 것까지 더해) 0개면 두지 않는다 — 성과 탭처럼 값이 없으면 탭이 없다.
  *  "리서치 0" 탭을 눌러도 빈 화면만 나왔다 (12/15) */
-export function HiddenAwareTabs({ repo, on, label, tabs, live }: { repo: string; on: boolean; label: string; tabs: (ViewTab & { add?: HiddenKind; optional?: boolean })[]; live?: boolean }) {
+export function HiddenAwareTabs({
+  repo,
+  on,
+  label,
+  tabs,
+  live,
+  initial,
+  paths,
+}: {
+  repo: string;
+  on: boolean;
+  label: string;
+  tabs: (ViewTab & { add?: HiddenKind; optional?: boolean })[];
+  live?: boolean;
+  /** 처음 열 탭 — 탭 페이지(/projects/<slug>/shorts 등)가 넘긴다 */
+  initial?: string;
+  /** 탭마다의 페이지 주소 (lib/view-tab-routes.ts) */
+  paths?: Record<string, string>;
+}) {
   const h = useHidden(repo, on, live);
   const shown = tabs
     .map(({ add, ...t }) => (add && t.count != null ? { ...t, count: t.count + h.count(add) } : t))
     .filter(({ optional, count }, i) => i === 0 || !optional || (count ?? 0) > 0)
     .map(({ optional: _o, ...t }) => t);
-  return <ViewTabs label={label} tabs={shown} />;
+  return <ViewTabs label={label} tabs={shown} initial={initial} paths={paths} />;
 }
 
 /** "N편" — 숨긴 것이 있으면 옆에 눈 아이콘과 숨긴 글 수 */
@@ -89,7 +109,19 @@ export function ChannelPostsFact({ repo, on, posts }: { repo: string; on: boolea
 }
 
 /** 첫·마지막 날짜 — 프로젝트는 글 날짜(dayLogs), 채널은 게시물 시각(channelPosts) */
-export function HiddenAwareDate({ repo, on, dates, source, pick }: { repo: string; on: boolean; dates: string[]; source: "dayLogs" | "channelPosts"; pick: "first" | "last" }) {
+export function HiddenAwareDate({
+  repo,
+  on,
+  dates,
+  source,
+  pick,
+}: {
+  repo: string;
+  on: boolean;
+  dates: string[];
+  source: "dayLogs" | "channelPosts";
+  pick: "first" | "last";
+}) {
   const h = useHidden(repo, on, source === "channelPosts");
   const extra =
     source === "dayLogs"

@@ -3,6 +3,7 @@
  * 오른쪽에 랩로그·메모·리서치 탭. 메모·리서치 탭은 글이 읽은 소스를 한 줄씩 접어 최근 것부터 모은다
  * (components/lab-sources-list.tsx). 관리자에게는 검수 중인 글과 아직 공개되지 않은 소스도 숨김 칩과 함께 섞는다 (12/13).
  */
+import { labTabs, tabPaths } from "@/lib/view-tab-routes";
 import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
@@ -22,7 +23,7 @@ import { forcedPublicNotes, labNotesFile, type LabResearchCard } from "@/lib/lab
 
 const kstDay = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 
-export function LabView({ topic, logs, research, hidden = false }: { topic: LabTopic; logs: DevlogEntry[]; research: LabResearchCard[]; hidden?: boolean }) {
+export function LabView({ topic, logs, research, hidden = false, tab }: { topic: LabTopic; logs: DevlogEntry[]; research: LabResearchCard[]; hidden?: boolean; tab?: string }) {
   const color = projectColor(topic.slug);
   // 글 frontmatter의 메모에는 그림 크기·가리킬 자리가 없다 — 메모 파일에서 같은 id의 값을 붙여 상세 보기가 원래 비율과 테두리로 그린다
   const file = new Map(labNotesFile(topic.slug).map((n) => [n.id, n]));
@@ -140,6 +141,8 @@ export function LabView({ topic, logs, research, hidden = false }: { topic: LabT
           repo={topic.slug}
           on={!hidden}
           label={`${topic.name} 보기`}
+          initial={tab}
+          paths={hidden ? undefined : tabPaths(`/lab/${topic.slug}`, "logs", labTabs(topic.slug))}
           tabs={[
             { key: "logs", ko: "랩로그", en: "Lab log", count: logs.length, body: timeline, add: "logs" },
             // 메모와 리서치는 탭을 나눈다 — 한 목록에 섞으니 짧은 메모 사이에 긴 리서치가 묻혔다 (12/13)

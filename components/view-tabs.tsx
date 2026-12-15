@@ -5,7 +5,10 @@
  * 글이 아래로 밀려서, 한 번에 하나만 보이게 탭으로 나눴다 (12/12).
  *
  * 두 칸은 서버에서 다 그려 두고 하나만 보인다 — 페이지는 미리 만든 그대로 두고, 고른 탭은
- * 주소의 ?tab=으로 남겨 새로고침·공유해도 같은 탭이 열린다. 첫 탭이 기본이라 ?tab=이 없다.
+ * 주소에 남겨 새로고침·공유해도 같은 탭이 열린다. 첫 탭이 기본이라 원래 주소 그대로다.
+ * 탭마다 페이지가 있으면(`paths`, lib/view-tab-routes.ts) 탭은 그 주소로 가는 링크다 — 검색엔진이 링크를 따라
+ * 탭 페이지를 찾는다 (12/15). 누르면 페이지를 다시 받지 않고 그 자리에서 바꾸고 주소만 고친다.
+ * 페이지가 없는 탭과 지난 주소는 ?tab=을 쓴다.
  */
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useLang } from "./lang";
@@ -34,9 +37,9 @@ function SourcePanel({ slot, children }: { slot: ReturnType<typeof useSourceSlot
   return <SourceViewContext.Provider value={slot}>{children}</SourceViewContext.Provider>;
 }
 
-export function ViewTabs({ tabs, label }: { tabs: ViewTab[]; label: string }) {
+export function ViewTabs({ tabs, label, initial, paths }: { tabs: ViewTab[]; label: string; initial?: string; paths?: Record<string, string> }) {
   const { lang } = useLang();
-  const [cur, setCur] = useState(tabs[0].key);
+  const [cur, setCur] = useState(initial && tabs.some((t) => t.key === initial) ? initial : tabs[0].key);
   // 탭마다 정렬·거르기 값을 따로 둔다 — 탭 수는 페이지마다 정해져 있어(2–3개) 훅 순서가 바뀌지 않는다
   const slots = [useSourceSlot(), useSourceSlot(), useSourceSlot(), useSourceSlot()];
   const curIndex = tabs.findIndex((t) => t.key === cur);
@@ -47,8 +50,15 @@ export function ViewTabs({ tabs, label }: { tabs: ViewTab[]; label: string }) {
   const pick = (key: string) => {
     setCur(key);
     const u = new URL(window.location.href);
-    if (key === tabs[0].key) u.searchParams.delete("tab");
-    else u.searchParams.set("tab", key);
+    const path = paths?.[key];
+    if (path) {
+      u.pathname = path;
+      u.searchParams.delete("tab");
+    } else {
+      if (paths?.[tabs[0].key]) u.pathname = paths[tabs[0].key];
+      if (key === tabs[0].key) u.searchParams.delete("tab");
+      else u.searchParams.set("tab", key);
+    }
     window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
   };
   return (
@@ -59,20 +69,34 @@ export function ViewTabs({ tabs, label }: { tabs: ViewTab[]; label: string }) {
       <div role="tablist" aria-label={label} className="flex gap-1 border-b border-line lg:-mt-3">
         {tabs.map((t) => {
           const on = t.key === cur;
-          return (
-            <button
-              key={t.key}
-              type="button"
-              role="tab"
-              id={`tab-${t.key}`}
-              aria-selected={on}
-              aria-controls={`panel-${t.key}`}
-              onClick={() => pick(t.key)}
-              className={`hit relative flex min-h-11 cursor-pointer items-center px-3 text-sm font-bold transition-colors duration-150 ${on ? "text-ink" : "text-muted hover:text-ink-soft"}`}
-            >
+          const inner = (
+            <>
               {lang === "ko" ? t.ko : t.en}
               {t.count != null && <span className="ml-1 text-xs font-medium tabular-nums text-muted">{t.count}</span>}
               {on && <span className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-accent" />}
+            </>
+          );
+          const cls = `hit relative flex min-h-11 cursor-pointer items-center px-3 text-sm font-bold transition-colors duration-150 ${on ? "text-ink" : "text-muted hover:text-ink-soft"}`;
+          const a11y = { role: "tab", id: `tab-${t.key}`, "aria-selected": on, "aria-controls": `panel-${t.key}` } as const;
+          const href = paths?.[t.key];
+          return href ? (
+            <a
+              key={t.key}
+              href={href}
+              {...a11y}
+              onClick={(e) => {
+                // 새 탭·새 창으로 여는 누르기는 링크 그대로 둔다
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                pick(t.key);
+              }}
+              className={cls}
+            >
+              {inner}
+            </a>
+          ) : (
+            <button key={t.key} type="button" {...a11y} onClick={() => pick(t.key)} className={cls}>
+              {inner}
             </button>
           );
         })}

@@ -3,6 +3,7 @@
  * 오른쪽에 채널로그·게시물 탭(프로젝트 페이지의 데브로그·쇼츠 탭과 같은 짜임). 채널에는 커밋·상태·스택이 없어서 사실 목록은
  * 게시물 수와 날짜로 채운다. 성과 값이 쌓인 채널은 세 번째 탭 "성과"가 생긴다 (components/channel-insights.tsx). 게시물을 누르면 그 자리에서 릴스는 재생, 사진은 크게 보기 (components/channel-posts-grid.tsx).
  */
+import { channelTabs, tabPaths } from "@/lib/view-tab-routes";
 import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
@@ -22,7 +23,7 @@ import { CHANNEL_ICONS, PLATFORM_NAME, platformUrl, type ChannelInfo } from "@/l
 import type { ChannelPostRef, DevlogEntry } from "@/lib/content";
 
 
-export function ChannelView({ channel, logs, hidden = false }: { channel: ChannelInfo; logs: DevlogEntry[]; hidden?: boolean }) {
+export function ChannelView({ channel, logs, hidden = false, tab }: { channel: ChannelInfo; logs: DevlogEntry[]; hidden?: boolean; tab?: string }) {
   // 숨긴 채널은 관리자 전용 주소(/private/channels/<slug>)에서 열리고, 글도 /private/p/…로 간다
   const href = (d: DevlogEntry) => (hidden ? `/private${postPath(d)}` : postPath(d));
   const color = projectColor(channel.slug);
@@ -162,6 +163,8 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
           on={!hidden}
           label={`${channel.name} 보기`}
           live
+          initial={tab}
+          paths={hidden ? undefined : tabPaths(`/channels/${channel.slug}`, "logs", channelTabs(channel.slug))}
           tabs={[
             { key: "logs", ko: "채널로그", en: "Channel log", count: logs.length, add: "logs", body: timeline },
             { key: "posts", ko: "게시물", en: "Posts", count: posts.length, add: "channelPosts", body: grid, source: true },
