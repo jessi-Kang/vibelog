@@ -1,7 +1,7 @@
 "use client";
 /** 쇼츠 그리드 — 영상이 있으면 카드가 레이어 팝업으로 재생, 없으면 글로 이동 */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/intent-link";
 import { useState } from "react";
 import { useLang } from "./lang";
 import type { ShortsMeta } from "@/lib/content";

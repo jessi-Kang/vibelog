@@ -7,7 +7,7 @@
  * 방문자에게는 공개된 랩로그가 쓴 소스만, 관리자에게는 아직 공개되지 않은 소스와 하나씩 숨긴 메모도 숨김 칩과
  * 함께 섞는다. 공개 예약이 걸린 것(검수 중인 글이 쓴 소스)은 칩 옆에 공개 시각이 붙는다 (app/api/private).
  */
-import Link from "next/link";
+import Link from "@/components/intent-link";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useShownNotes, type LabNote } from "./lab-note-card";

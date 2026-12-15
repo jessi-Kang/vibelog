@@ -7,7 +7,7 @@
  * 로그인했는지는 종과 같은 요청(/api/notifications의 admin)으로 안다 — 요청을 하나 더 하지 않는다.
  * 아이콘은 댓글의 관리자 아이콘과 같은 터미널·민트(lib/avatar.ts), 크기는 종과 같은 30px.
  */
-import Link from "next/link";
+import Link from "@/components/intent-link";
 import { useEffect, useId, useRef, useState } from "react";
 import { signOutAndReload } from "@/lib/sign-out";
 import { ADMIN_AVATAR } from "@/lib/avatar";

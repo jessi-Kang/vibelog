@@ -6,7 +6,7 @@
  * 위계·숨김 표시는 프로젝트·채널 칸과 같다 (12/12): 마지막 메모 순, 최근 7일 메모가 있으면 카드, 없으면
  * 쉬는 주제를 접는다. 숨긴 주제는 관리자에게만 "숨긴 주제" 칩과 함께 끼워 넣는다.
  */
-import Link from "next/link";
+import Link from "@/components/intent-link";
 import { useEffect, useState } from "react";
 import { splitResting, todayKst } from "@/lib/commit-hours";
 import type { LabCard } from "@/lib/content";

@@ -5,7 +5,7 @@
  * 고정 레일 — 남는 좌우 여백을 미디어에 쓴다. 모바일·태블릿: 기존 세로 순서.
  */
 import { captionTitle } from "@/lib/caption-title";
-import Link from "next/link";
+import Link from "@/components/intent-link";
 import Image from "next/image";
 import { projectColor, withAlpha } from "@/lib/project-color";
 import { hasRealFail } from "@/lib/has-fail";

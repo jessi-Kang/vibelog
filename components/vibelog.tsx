@@ -2,7 +2,7 @@
 /** vibelog 도메인 컴포넌트 — 핸드오프 components/vibelog/ 재구현.
  * 라벨은 전역 언어 설정을 따르고, 데이터 텍스트(제목 등)는 호출부가
  * <T>로 언어별 값을 넘긴다 (props가 ReactNode인 이유). */
-import Link from "next/link";
+import Link from "@/components/intent-link";
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { Project } from "@/lib/content";

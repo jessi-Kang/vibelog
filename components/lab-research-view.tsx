@@ -3,7 +3,7 @@
  * 본문은 왼쪽 선에서 시작하고 넓은 화면 오른쪽에 차례와 이 리서치가 들어간 글을 둔다 (12/13 시안).
  * 메모보다 길어서 소스 탭 카드만으로는 다 읽을 수 없다.
  */
-import Link from "next/link";
+import Link from "@/components/intent-link";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { AnchorHTMLAttributes } from "react";

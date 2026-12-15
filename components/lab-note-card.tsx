@@ -1,7 +1,7 @@
 "use client";
 /** 랩로그의 메모 카드 — 글의 오른쪽 칸과 주제 페이지 "메모" 탭이 같이 쓴다 */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/intent-link";
 import { lnoteId } from "@/lib/item-id";
 import type { PostMark } from "@/lib/post-video";
 import { useLiveHidden } from "./live-hidden";

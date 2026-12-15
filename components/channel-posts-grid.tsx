@@ -6,7 +6,7 @@
  * 영상도 그림도 사본이 없는 게시물만 예전처럼 채널로그로 가고, 아직 글이 안 된 게시물이면 그 게시물 주소로 간다.
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/intent-link";
 import { useState } from "react";
 import { useLang } from "./lang";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";

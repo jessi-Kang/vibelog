@@ -3,7 +3,7 @@
  * 관리자의 숨긴 것 목록 (app/private/page.tsx) — 종류마다 한 칸, 줄마다 이름·날짜와 숨김 표시(공개 예약이 있으면 그 시각).
  * 줄을 누르면 그것을 숨기고 푸는 페이지(눈 아이콘이 있는 곳)로 간다. 비어 있는 종류는 칸을 두지 않는다.
  */
-import Link from "next/link";
+import Link from "@/components/intent-link";
 import type { ReactNode } from "react";
 import { useLang } from "./lang";
 import { HiddenChip, usePrivate, type HiddenBy } from "./private-data";

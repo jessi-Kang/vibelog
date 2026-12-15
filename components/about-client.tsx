@@ -1,6 +1,6 @@
 "use client";
 /** 소개 — 이 사이트에서 유일하게 사람이 쓴 글. 언어는 헤더의 전역 설정을 따른다 */
-import Link from "next/link";
+import Link from "@/components/intent-link";
 import { DocLayout } from "./doc-layout";
 import { useLang } from "@/components/lang";
 import { AnnotatedText } from "@/components/glossary";

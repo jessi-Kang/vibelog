@@ -3,7 +3,7 @@
  * 같이 쓴다. 숨긴 프로젝트(hidden)는 글 주소가 /private/p/…이고 이름 옆에 "숨김" 칩이 붙는다.
  */
 import { projectTabs, tabPaths } from "@/lib/view-tab-routes";
-import Link from "next/link";
+import Link from "@/components/intent-link";
 import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
