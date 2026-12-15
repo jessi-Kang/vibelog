@@ -659,9 +659,6 @@ export function PostClient({
                     <ResearchMark />
                   </span>
                   <span className="min-w-0 flex-1 font-sans text-sm text-ink-soft transition-colors duration-150 group-hover:text-ink">{en ? (r.titleEn ?? r.title) : r.title}</span>
-                  <span className="flex-none text-muted">
-                    <Arrow bare />
-                  </span>
                 </Link>
               </li>
             ))}

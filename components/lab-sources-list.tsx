@@ -13,7 +13,7 @@ import Image from "next/image";
 import { useShownNotes, type LabNote } from "./lab-note-card";
 import { MarkBoxes } from "./mark-boxes";
 import { ResearchMark } from "./lab-research-card";
-import { HiddenChip, PublishAt, usePrivate } from "./private-data";
+import { PublishAt, usePrivate } from "./private-data";
 import { EyeOff, VisibilityToggle } from "./visibility-toggle";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { useLang } from "./lang";
@@ -98,7 +98,7 @@ function NoteDialog({ note: n, topic, onClose }: { note: Note; topic: string; on
               {n.tool && <span className="whitespace-nowrap font-sans text-sm font-bold text-ink">{n.tool}</span>}
               <span className="whitespace-nowrap font-mono text-2xs tabular-nums text-muted">{fullTime(n.at)}</span>
             </span>
-            {n.hidden && <HiddenChip by="lnote" until={n.until} />}
+            {n.hidden && n.until && <PublishAt at={n.until} />}
           </span>
           <span className="flex flex-none items-center">
             {n.id && !n.pending && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} name={{ ko: n.text, en: n.textEn }} />}
@@ -241,23 +241,24 @@ export function LabResearchList({ topic, research: publicResearch }: { topic: st
       <ul className="m-0 list-none border-t border-line p-0">
         {shown.slice(0, limit).map((r) => (
           <li key={r.id} className="border-b border-line">
-            <Link href={r.href} className="group flex min-h-14 items-center gap-3 py-2.5">
-              <span className="flex-none text-accent">
+            <Link href={r.href} className="group flex min-h-14 items-start gap-3 py-3">
+              <span className="flex-none pt-[3px] text-accent">
                 <ResearchMark />
               </span>
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="flex min-w-0 items-center gap-2">
-                  <span className="min-w-0 truncate font-sans text-sm font-bold text-ink transition-colors duration-150 group-hover:text-accent">{en ? (r.titleEn ?? r.title) : r.title}</span>
-                  {r.hidden && <HiddenChip by="research" until={r.until} />}
+              <span className="flex min-w-0 flex-1 flex-col gap-1">
+                <span className="line-clamp-2 font-sans text-sm font-bold leading-snug text-ink transition-colors duration-150 group-hover:text-accent">{en ? (r.titleEn ?? r.title) : r.title}</span>
+                <span className="line-clamp-2 font-sans text-xs leading-relaxed text-muted">{en ? (r.summaryEn ?? r.summary) : r.summary}</span>
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-2xs text-muted">
+                  <span className="font-mono tabular-nums">{day(r.at)}</span>
+                  <span aria-hidden>·</span>
+                  <span>{en ? `${r.sources} source${r.sources === 1 ? "" : "s"} · ${r.minutes} min` : `출처 ${r.sources}곳 · ${r.minutes}분`}</span>
+                  {r.hidden && (
+                    <span role="img" aria-label={en ? "Hidden research" : "숨긴 리서치"}>
+                      <EyeOff size={14} />
+                    </span>
+                  )}
+                  {r.hidden && r.until && <PublishAt at={r.until} />}
                 </span>
-                <span className="min-w-0 truncate font-sans text-xs text-muted">{en ? (r.summaryEn ?? r.summary) : r.summary}</span>
-              </span>
-              <span className="hidden flex-none font-sans text-2xs text-muted md:inline">
-                {en ? `${r.sources} source${r.sources === 1 ? "" : "s"} · ${r.minutes} min` : `출처 ${r.sources}곳 · ${r.minutes}분`}
-              </span>
-              <span className="flex-none font-mono text-2xs tabular-nums text-muted">{day(r.at)}</span>
-              <span className="flex-none text-muted">
-                <Arrow bare />
               </span>
             </Link>
           </li>

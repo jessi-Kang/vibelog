@@ -5,7 +5,7 @@ import Link from "next/link";
 import { lnoteId } from "@/lib/item-id";
 import type { PostMark } from "@/lib/post-video";
 import { useLiveHidden } from "./live-hidden";
-import { HiddenChip, usePrivate } from "./private-data";
+import { PublishAt, usePrivate } from "./private-data";
 import { VisibilityToggle } from "./visibility-toggle";
 import { ShareButton, shareNotePath } from "./share";
 import { Arrow } from "./ui";
@@ -72,7 +72,7 @@ export function LabNoteCard({
           <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-panel2 px-1.5 font-mono text-2xs text-ink">{index}</span>
         )}
         {n.tool && <span className="font-sans text-xs font-bold text-ink">{n.tool}</span>}
-        {n.hidden && <HiddenChip by="lnote" until={n.until} />}
+        {n.hidden && n.until && <PublishAt at={n.until} />}
         <span className="ml-auto font-mono text-2xs tabular-nums text-muted">{new Date(new Date(n.at).getTime() + 9 * 3600_000).toISOString().slice(0, 10)}</span>
         {share && topic && n.id && !n.pending && !n.hidden && <ShareButton path={shareNotePath(`${topic}/${n.id}`)} />}
         {topic && n.id && !n.pending && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} name={{ ko: n.text, en: n.textEn }} />}
