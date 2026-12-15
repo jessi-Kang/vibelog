@@ -11,7 +11,20 @@ import { ServiceWorker } from "@/components/service-worker";
 import { MediaGuard } from "@/components/media-guard";
 import { getChannelList, getLabList, getProjectCards } from "@/lib/content";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
+
+// 글꼴은 빌드 때 받아 이 사이트에서 직접 내보낸다 (12/15) — Google Fonts 스타일시트를 링크로 걸던 때는
+// 페이지가 다른 서버 두 곳에 먼저 묻고 그 답을 기다린 뒤에야 글자를 그렸고, JetBrains Mono는 사이트에 둔
+// 파일(globals.css)과 Google 파일을 둘 다 받았다. JetBrains Mono는 사이트에 둔 그 파일 하나만 쓴다.
+// 한글 조각(unicode-range)은 그대로라 그 페이지에 쓰인 글자의 조각만 받는다
+const notoSansKr = Noto_Sans_KR({
+  weight: ["300", "400", "500", "600", "700", "900"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-noto-kr",
+});
+
 
 // 설치된 앱 창·모바일 상태바 색을 사이트 배경과 맞춘다.
 // viewportFit cover — 하단 탭바가 iPhone 홈 인디케이터 영역(safe-area)을 읽으려면 필요
@@ -59,13 +72,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="ko">
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@500;700&display=swap"
-        />
-      </head>
+    <html lang="ko" className={notoSansKr.variable}>
+
       {/* 모바일 하단 여백 = 고정 탭바 높이 + safe-area — 푸터가 탭바에 안 가리게 */}
       <body className="flex min-h-dvh flex-col bg-bg pb-[calc(60px+env(safe-area-inset-bottom))] font-sans text-ink md:pb-0">
         <LangProvider>

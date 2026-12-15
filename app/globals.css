@@ -13,6 +13,16 @@
   unicode-range: U+0030-0039, U+0041-005A, U+0061-007A;
 }
 
+/* 코드·해시·로그 줄의 고정폭 글꼴 — 위와 같은 파일을 라틴 전체에 쓴다. 같은 주소라 한 번만 받는다 (12/15).
+   Google Fonts에서 같은 글꼴을 또 받던 것을 걷어냈다 */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 /*
  * 디자인 토큰 — .claude/skills/vibelog-design/tokens/*.css 1:1 매핑.
  * 값을 새로 만들지 않는다 (핸드오프 하드 룰).
@@ -46,11 +56,11 @@
   --color-post-4: #2fb393;
 
   /* type — web scale */
-  --font-sans: "Noto Sans KR", "Noto Sans CJK KR", ui-sans-serif, system-ui,
+  --font-sans: var(--font-noto-kr), "Noto Sans KR", "Noto Sans CJK KR", ui-sans-serif, system-ui,
     sans-serif;
-  --font-alnum: "VL Mono Alnum", "Noto Sans KR", "Noto Sans CJK KR",
+  --font-alnum: "VL Mono Alnum", var(--font-noto-kr), "Noto Sans KR", "Noto Sans CJK KR",
     ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Noto Sans KR", ui-monospace, Menlo, monospace;
+  --font-mono: "JetBrains Mono", var(--font-noto-kr), "Noto Sans KR", ui-monospace, Menlo, monospace;
   --text-2xs: 11px;
   --text-xs: 12px;
   --text-sm: 13px;
