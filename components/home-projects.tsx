@@ -71,7 +71,7 @@ export function HomeProjects({
         // 스택 여덟 개가 들어오자 320px 화면에서 카드가 616px로 벌어져 홈이
         // 가로로 300px 넘쳤다 (9/20 실측). minmax(0,1fr)이 폭을 화면에 묶는다.
         <div
-          className={`grid grid-cols-1 gap-3 md:grid-cols-2 ${
+          className={`grid grid-cols-1 gap-3 md:grid-cols-2 md:[&>*:only-child]:col-span-2 ${
             projects.length > 6 ? "lg:grid-cols-2" : "lg:grid-cols-1"
           }`}
         >
