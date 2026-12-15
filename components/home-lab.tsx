@@ -74,7 +74,7 @@ export function HomeLab({
   return (
     <section className="flex flex-col gap-3.5">
       <SectionHeader level={level} title={en ? "Lab" : "실험실"} aside={recentAside(topics.length, en)} />
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-1">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:[&>*:only-child]:col-span-2 lg:grid-cols-1">
         {shown.map((t) => t.anon ? (
           <AnonCard
             key={t.slug}
