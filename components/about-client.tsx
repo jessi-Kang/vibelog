@@ -144,9 +144,14 @@ export function AboutClient() {
           ...SECTIONS.map((s) => ({ id: s.label, label: s.title[lang] })),
         ]}
         aside={
-          <Link href="/about/rules" className="hit self-start px-1 font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85">
-            {lang === "ko" ? "커밋 규칙과 쇼츠 테마" : "Commit rules and Shorts themes"}<Arrow />
-          </Link>
+          <div className="flex flex-col gap-3">
+            <Link href="/about/rules" className="hit self-start px-1 font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85">
+              {lang === "ko" ? "커밋 규칙과 쇼츠 테마" : "Commit rules and Shorts themes"}<Arrow />
+            </Link>
+            <Link href="/about/privacy" className="hit self-start px-1 font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85">
+              {lang === "ko" ? "개인정보처리방침" : "Privacy policy"}<Arrow />
+            </Link>
+          </div>
         }
       >
         <div id="intro" className="flex scroll-mt-24 flex-col gap-3.5">
