@@ -14,6 +14,7 @@ const ROUTES: Record<string, Rule> = {
   "/": { sitemap: "{ url: SITE_URL," },
   "/about": { sitemap: "/about`" },
   "/about/rules": { sitemap: "/about/rules`" },
+  "/about/privacy": { sitemap: "/about/privacy`" },
   "/projects": { sitemap: "/projects`" },
   "/projects/[slug]": { sitemap: "/projects/${" },
   "/projects/[slug]/[tab]": { sitemap: "projectTabs(" },

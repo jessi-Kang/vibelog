@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/lab`, lastModified: latest, priority: 0.6 },
     { url: `${SITE_URL}/about`, priority: 0.4 },
     { url: `${SITE_URL}/about/rules`, priority: 0.3 },
+    { url: `${SITE_URL}/about/privacy`, priority: 0.2 },
     // 탭 주소(쇼츠·게시물·성과·메모·리서치)는 내용이 있는 탭만 — lib/view-tab-routes.ts
     ...getProjects().flatMap((p) =>
       ["", ...projectTabs(p.slug).map((t) => `/${t.key}`)].map((tab) => ({
