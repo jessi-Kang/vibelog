@@ -1,22 +1,33 @@
 import Link from "next/link";
 import { PageContainer } from "@/components/page-container";
 import { Arrow, EmptyState } from "@/components/ui";
+import { T } from "@/components/lang";
 
-/** 잘못된 주소도 이 사이트의 세계관(다크·존댓말·EmptyState 문법) 안에서 받는다 */
+const BTN =
+  "hit flex h-8 items-center rounded-sm border border-line bg-panel2 px-3 text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]";
+
+/**
+ * 잘못된 주소도 이 사이트의 세계관(다크·존댓말·EmptyState 문법) 안에서 받는다.
+ * 영어로 보던 사람도 같은 언어로 받는다 — 한국어로만 적혀 있었다 (12/15).
+ * 글이 아니라 프로젝트·채널 주소가 틀린 경우도 있어 "글"이라고 단정하지 않는다
+ */
 export default function NotFound() {
   return (
     <PageContainer reading>
       <EmptyState
         titleAs="h1"
-        title="이 주소에는 글이 없습니다"
-        body="주소가 바뀌었을 수 있습니다. 전체 로그에서 찾아보세요."
+        title={<T ko="이 주소에는 페이지가 없습니다" en="Nothing lives at this address" />}
+        body={<T ko="주소가 바뀌었을 수 있습니다. 전체 로그에서 찾아보세요." en="The address may have changed. Try the full log." />}
         action={
-          <Link
-            href="/log"
-            className="hit flex h-8 items-center rounded-sm border border-line bg-panel2 px-3 text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]"
-          >
-            전체 로그<Arrow />
-          </Link>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Link href="/log" className={BTN}>
+              <T ko="전체 로그" en="Full log" />
+              <Arrow />
+            </Link>
+            <Link href="/" className={BTN}>
+              <T ko="홈" en="Home" />
+            </Link>
+          </div>
         }
       />
     </PageContainer>
