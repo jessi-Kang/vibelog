@@ -51,9 +51,16 @@ export interface ChannelInsights {
   posts: Record<string, InsightPost>;
 }
 
+/** 게시물 주소의 짧은 코드 — 인스타는 /p·/reel 뒤, 유튜브는 영상 id(11자). 숨김·공유·지운 게시물 목록이 이것으로 가리킨다 */
 export function shortcode(permalink: unknown): string | undefined {
   if (typeof permalink !== "string") return undefined;
-  return permalink.match(/instagram\.com\/(?:[^/]+\/)?(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/)?.[1];
+  return permalink.match(/instagram\.com\/(?:[^/]+\/)?(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/)?.[1] ?? youtubeId(permalink);
+}
+
+/** 유튜브 영상 주소(watch?v=·shorts/·youtu.be/)의 영상 id. 유튜브 주소가 아니면 undefined */
+export function youtubeId(permalink: unknown): string | undefined {
+  if (typeof permalink !== "string") return undefined;
+  return permalink.match(/^https:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:shorts\/|watch\?(?:[^#]*&)?v=)|youtu\.be\/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/)?.[1];
 }
 
 

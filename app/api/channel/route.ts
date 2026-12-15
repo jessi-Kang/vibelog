@@ -12,6 +12,7 @@ import { pendingChannelPosts } from "@/lib/channel-pending";
 import { dispatch } from "@/lib/dispatch";
 import { ChannelRecordError, parseChannelRecord } from "@/lib/channel-record";
 import { hasBlob, storeChannelRecord } from "@/lib/channel-store";
+import { fillYoutubeRecord } from "@/lib/channel-youtube";
 import { checkSafety, fmtSafety } from "@/scripts/safety";
 
 export const dynamic = "force-dynamic";
@@ -65,7 +66,7 @@ export async function POST(req: Request) {
     return json({ error: `받을 수 없는 내용이 있습니다 (${fmtSafety(["secret"])})` }, 422);
   }
 
-  const r = await storeChannelRecord(record);
+  const r = await storeChannelRecord(await fillYoutubeRecord(record));
   // 글이 되지 않은 게시물이 3개 모였으면 채널로그를 바로 쓰는 실행을 띄운다 (12/14) — 하루치 실행을
   // 기다리지 않는다. 답은 먼저 보내고 뒤에서 센다. 못 띄우면 1시간마다 도는 인식 배치가 다시 본다
   if (!r.duplicate && !record.channel.startsWith("test-")) {
