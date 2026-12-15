@@ -17,7 +17,7 @@ import { publishedAt } from "./published-at";
 import fs from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
-import type { StoredChannelRecord } from "../lib/channel-record";
+import { skipsChannelLog, type StoredChannelRecord } from "../lib/channel-record";
 import { plainTerms } from "../lib/term-marker";
 import { judgeReactions, METRIC_NAME, metricLabel, shortcode, type ReactionItem } from "../lib/channel-insights";
 import { readChannelInsights } from "../lib/channel-insights-file";
@@ -60,9 +60,9 @@ interface RunLine {
 
 const PLATFORM_KO: Record<string, string> = { instagram: "인스타그램", youtube: "유튜브" };
 
-/** 시험 기록 — 글을 쓰지 않는다 */
+/** 글을 쓰지 않는 채널 — 시험 기록, 그리고 화면을 정하는 중인 작업 기록 채널 (lib/channel-record.ts) */
 export function isTestChannel(slug: string): boolean {
-  return slug.startsWith("test-");
+  return skipsChannelLog(slug);
 }
 
 /**

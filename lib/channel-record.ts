@@ -35,6 +35,15 @@ export interface ChannelRecord {
   video?: string;
 }
 
+/**
+ * 받기만 하고 채널로그를 쓰지 않는 채널. `test-`는 시험 기록이다. `-worklog`는 게시물이 아니라 콘텐츠를 만들며 한 일을
+ * 적은 작업 기록이라, 어느 채널 페이지에 어떤 꼴로 보일지 정하기 전에는 게시물처럼 3개마다 글을 쓰지 않는다 (12/16 —
+ * 첫 기록 4개가 들어오자 게시물로 세어 글 한 편이 나갔다)
+ */
+export function skipsChannelLog(slug: string): boolean {
+  return slug.startsWith("test-") || slug.endsWith("-worklog");
+}
+
 export type ChannelMediaType = "reel" | "post";
 
 /**
