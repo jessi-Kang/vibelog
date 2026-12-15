@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: "대상 종류 (project / channel / lab / post / short / cpost / lnote / research)"
+        description: "대상 종류 (project / channel / lab / post / short / cpost / lnote / research / wlog)"
         required: true
       id:
         description: "대상 — 프로젝트·채널 id, 글·쇼츠는 repo/YYYY-MM-DD, 게시물은 채널/코드, 메모·리서치는 주제/id"

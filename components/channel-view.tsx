@@ -19,8 +19,10 @@ import { PrivateRepoLogs } from "@/components/private-repo-logs";
 import { ChannelInsights, InsightsAsOf } from "@/components/channel-insights";
 import { buildInsightsView } from "@/lib/channel-insights";
 import { readChannelInsights } from "@/lib/channel-insights-file";
-import { CHANNEL_ICONS, PLATFORM_NAME, allChannels, platformUrl, type ChannelInfo } from "@/lib/channels";
+import { CHANNEL_ICONS, PLATFORM_NAME, allChannels, channelOf, platformUrl, type ChannelInfo } from "@/lib/channels";
 import { isHiddenChannel } from "@/lib/visibility";
+import { WorklogList } from "@/components/worklog-list";
+import { worklogSlug, type WorklogItem } from "@/lib/worklog";
 import type { ChannelPostRef, DevlogEntry } from "@/lib/content";
 
 
@@ -31,6 +33,11 @@ export function ChannelView({ channel, logs, hidden = false, tab }: { channel: C
   const posts: (ChannelPostRef & { log: DevlogEntry })[] = logs
     .flatMap((d) => (d.channel?.posts ?? []).map((p) => ({ ...p, log: d })))
     .sort((a, b) => b.postedAt.localeCompare(a.postedAt));
+  // 작업 기록 — 이 채널의 콘텐츠를 만들며 한 일. 작업 기록 채널(<slug>-worklog)로 기록을 받은 채널만 탭을 둔다 (lib/worklog.ts)
+  const hasWorklog = Boolean(channelOf(worklogSlug(channel.slug)));
+  const worklog: WorklogItem[] = logs
+    .flatMap((d) => (d.channel?.worklog ?? []).map((w) => ({ ...w, logDate: d.date })))
+    .sort((a, b) => b.at.localeCompare(a.at));
   const profile = platformUrl(channel.url);
   const handle = profile?.match(/instagram\.com\/([^/?#]+)/)?.[1] ?? profile?.match(/youtube\.com\/@([^/?#]+)/)?.[1];
   // 같은 이름으로 운영하는 다른 플랫폼의 채널 — 인스타와 유튜브를 따로 두고 소개 카드에서 서로 잇는다.
@@ -179,6 +186,9 @@ export function ChannelView({ channel, logs, hidden = false, tab }: { channel: C
           paths={hidden ? undefined : tabPaths(`/channels/${channel.slug}`, "logs", channelTabs(channel.slug))}
           tabs={[
             { key: "logs", ko: "채널로그", en: "Channel log", count: logs.length, add: "logs", body: timeline },
+            ...(hasWorklog
+              ? [{ key: "worklog", ko: "작업 기록", en: "Work log", count: worklog.length, add: "worklog" as const, body: <WorklogList slug={channel.slug} items={worklog} privateView={hidden} /> }]
+              : []),
             { key: "posts", ko: "게시물", en: "Posts", count: posts.length, add: "channelPosts", body: grid, source: true },
             ...(insights ? [{ key: "insights", ko: "성과", en: "Insights", body: <ChannelInsights channel={channel.slug} data={insights} />, aside: <InsightsAsOf updatedAt={insights.updatedAt} platform={insights.platform} /> }] : []),
           ]}

@@ -10,8 +10,9 @@ import { allChannels, platformUrl } from "./channels";
 import { allLabTopics } from "./lab";
 import { loadResearch } from "./lab-research";
 import { aliasesFor, hiddenAliasName } from "./hidden-aliases";
-import { isHiddenChannel, isHiddenChannelPost, isHiddenLabNote, isHiddenLabTopic, isHiddenPost, isHiddenResearch, isHiddenShort } from "./visibility";
+import { isHiddenChannel, isHiddenChannelPost, isHiddenLabNote, isHiddenLabTopic, isHiddenPost, isHiddenResearch, isHiddenShort, isHiddenWorklog } from "./visibility";
 import { shortcode } from "./channel-insights";
+import { WORKLOG_KEY, type WorklogItem } from "./worklog";
 import type { RunLog } from "./run-log";
 import { postPath } from "./post-id";
 import { fmtShort as fmtShortDate } from "./format";
@@ -257,6 +258,33 @@ export interface ChannelPostInfo {
   platform: string;
   posts: ChannelPostRef[];
   reactions?: ChannelReaction[];
+  /** 이 글이 재료로 쓴 작업 기록 (lib/worklog.ts) */
+  worklog?: WorklogItem[];
+}
+
+/** 글 파일의 작업 기록 — 보낸 쪽이 쓴 문장과 우리 Blob 사본 그림만 */
+function parseWorklog(v: unknown): WorklogItem[] {
+  if (!Array.isArray(v)) return [];
+  return v
+    .filter((r): r is Record<string, unknown> => Boolean(r) && typeof r === "object")
+    .filter((r) => typeof r.key === "string" && WORKLOG_KEY.test(r.key) && typeof r.text === "string" && !Number.isNaN(Date.parse(String(r.at))))
+    .slice(0, 100)
+    .map((r) => {
+      const str = (x: unknown, n: number) => (typeof x === "string" && x.trim() ? x.slice(0, n) : undefined);
+      const images = (Array.isArray(r.images) ? r.images : []).map(blobImage).filter((u): u is string => Boolean(u)).slice(0, 10);
+      const textEn = str(r.textEn, 1500);
+      const why = str(r.why, 1500);
+      const whyEn = str(r.whyEn, 1500);
+      return {
+        key: String(r.key),
+        at: String(r.at),
+        text: String(r.text).slice(0, 1500),
+        ...(textEn ? { textEn } : {}),
+        ...(why ? { why } : {}),
+        ...(whyEn ? { whyEn } : {}),
+        ...(images.length ? { images } : {}),
+      };
+    });
 }
 
 const METRIC_KEYS = new Set(["skipRate", "avgWatch", "saves1k", "reach", "profileVisits", "subs1k", "views", "avgPct"]);
@@ -356,7 +384,8 @@ function parseChannel(data: Record<string, unknown>): ChannelPostInfo | undefine
       };
     });
   const reactions = parseReactions(data.reactions);
-  return { platform: data.platform, posts, ...(reactions.length ? { reactions } : {}) };
+  const worklog = parseWorklog(data.worklog);
+  return { platform: data.platform, posts, ...(reactions.length ? { reactions } : {}), ...(worklog.length ? { worklog } : {}) };
 }
 
 export interface ShortsMeta {
@@ -723,7 +752,12 @@ export function parseDevlogRaw(raw: string, r: string, f: string, opts: { dir?: 
 /** 글은 두고 그 글이 모은 게시물·메모 가운데 하나씩 숨긴 것만 뺀다 (lib/visibility.ts cpost·lnote) */
 function withoutHiddenItems(e: DevlogEntry): DevlogEntry {
   const out = { ...e };
-  if (e.channel) out.channel = { ...e.channel, posts: e.channel.posts.filter((p) => !isHiddenChannelPost(e.repo, shortcode(p.permalink))) };
+  if (e.channel)
+    out.channel = {
+      ...e.channel,
+      posts: e.channel.posts.filter((p) => !isHiddenChannelPost(e.repo, shortcode(p.permalink))),
+      ...(e.channel.worklog ? { worklog: e.channel.worklog.filter((w) => !isHiddenWorklog(e.repo, w.key)) } : {}),
+    };
   if (e.lab) {
     const gone = e.lab.notes.filter((n) => isHiddenLabNote(e.repo, n.id));
     if (gone.length) {
@@ -1214,4 +1248,11 @@ export function getLabList(): LabCard[] {
       };
     });
   return [...shown, ...anon].sort((a, b) => b.lastNote.localeCompare(a.lastNote) || a.name.localeCompare(b.name));
+}
+
+/** 채널의 작업 기록 가운데 공개된 채널로그가 재료로 쓴 것 — 최근 것부터 (lib/worklog.ts). 아직 글에 들어가지 않은 기록은 브라우저가 따로 받는다 */
+export function getWorklog(parent: string, opts: ContentOpts = {}): WorklogItem[] {
+  return getDevlogs(parent, opts)
+    .flatMap((d) => (d.channel?.worklog ?? []).map((w) => ({ ...w, logDate: d.date })))
+    .sort((a, b) => b.at.localeCompare(a.at));
 }

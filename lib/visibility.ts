@@ -46,6 +46,8 @@ export const VISIBILITY_KINDS = {
   lnote: /^[a-z0-9-]{1,100}\/[A-Za-z0-9._-]{1,100}$/,
   /** 실험실 리서치 하나 — `주제/리서치 id` (12/15). 공개 예약과 상관없이 관리자가 공개·숨김을 정한다 */
   research: /^[a-z0-9-]{1,100}\/r-[a-z0-9-]{1,80}$/,
+  /** 작업 기록 하나 — `채널/기록 열쇠` (12/16, lib/worklog.ts). 채널 게시물처럼 바로 반영 목록에도 적는다 */
+  wlog: /^[a-z0-9-]{1,100}\/[a-z0-9]{6,40}$/,
 } as const;
 export type VisibilityKind = keyof typeof VISIBILITY_KINDS;
 
@@ -70,6 +72,11 @@ export function overrideOf(kind: VisibilityKind, id: string, file: VisibilityFil
 export function isHiddenChannel(slug: string): boolean {
   const o = overrideOf("channel", slug);
   return o ? o === "hidden" : !PUBLIC_CHANNELS.has(slug);
+}
+
+/** 작업 기록 하나만 숨겼나 — 채널째 숨김은 따로 본다 */
+export function isHiddenWorklog(parent: string, key: string): boolean {
+  return overrideOf("wlog", `${parent}/${key}`) === "hidden";
 }
 
 export function isHiddenLabTopic(slug: string): boolean {

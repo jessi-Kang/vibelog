@@ -21,14 +21,17 @@ import { ChannelPostsGrid, POST_KINDS, postKind, type GridPost } from "./channel
 import { ShortsGrid } from "./shorts-grid";
 import { HiddenCount, usePrivate, type PrivateDevlog } from "./private-data";
 import { livePostId, useLiveChannelPosts } from "./live-channel-posts";
+import { useLiveWorklog } from "./worklog-list";
 
-export type HiddenKind = "logs" | "dayLogs" | "channelPosts" | "shorts" | "labNotes" | "labResearch";
+export type HiddenKind = "logs" | "dayLogs" | "channelPosts" | "shorts" | "labNotes" | "labResearch" | "worklog";
 
 const kstDay = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 
 function useHidden(repo: string, on: boolean, live = false) {
   const priv = usePrivate();
   const fresh = useLiveChannelPosts(live ? repo : undefined);
+  // 작업 기록 — 아직 글에 들어가지 않은 것. 페이지에 이미 그린 기록은 받은 목록에 없다 (lib/worklog-pending.ts)
+  const worklog = useLiveWorklog(live ? repo : undefined);
   const posts: PrivateDevlog[] = on ? (priv?.devlogs ?? []).filter((d) => d.repo === repo && d.hiddenBy === "post") : [];
   const shorts: ShortsMeta[] = on ? (priv?.shorts ?? []).filter((s) => s.repo === repo && (s.hiddenBy === "post" || s.hiddenBy === "short")) : [];
   // 하나씩 숨긴 게시물 — 글째 숨긴 것은 posts가 이미 담는다
@@ -39,7 +42,9 @@ function useHidden(repo: string, on: boolean, live = false) {
   const pend = on ? priv?.labPending?.[repo] : undefined;
   const labNotes = (pend?.notes.length ?? 0) + (on ? (priv?.hiddenLabNotes ?? []).filter((n) => n.repo === repo).length : 0);
   const count = (kind: HiddenKind) =>
-    kind === "labNotes"
+    kind === "worklog"
+      ? worklog.length
+      : kind === "labNotes"
       ? labNotes
       : kind === "labResearch"
         ? (pend?.research.length ?? 0)

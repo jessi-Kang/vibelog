@@ -13,7 +13,7 @@ import { isHiddenChannel, isHiddenLabTopic } from "@/lib/visibility";
 export const dynamic = "force-dynamic";
 
 const CACHE = "public, s-maxage=10, stale-while-revalidate=10";
-const EMPTY = { short: [], cpost: [], lnote: [] };
+const EMPTY = { short: [], cpost: [], lnote: [], wlog: [] };
 
 export async function GET() {
   if (!hasBlob()) return Response.json(EMPTY, { headers: { "cache-control": CACHE } });
@@ -25,6 +25,7 @@ export async function GET() {
         short: ids.short.filter((id) => !isHiddenProject(owner(id))),
         cpost: ids.cpost.filter((id) => !isHiddenChannel(owner(id))),
         lnote: ids.lnote.filter((id) => !isHiddenLabTopic(owner(id))),
+        wlog: ids.wlog.filter((id) => !isHiddenChannel(owner(id))),
       },
       { headers: { "cache-control": CACHE } },
     );

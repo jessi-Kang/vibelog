@@ -4,7 +4,7 @@
  */
 import { shortcode } from "./channel-insights";
 
-export type ItemKind = "short" | "cpost" | "lnote";
+export type ItemKind = "short" | "cpost" | "lnote" | "wlog";
 
 export const shortId = (s: { repo: string; date: string }) => `${s.repo}/${s.date}`;
 
