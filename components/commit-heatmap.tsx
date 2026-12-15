@@ -17,7 +17,8 @@
 import { postCells, type HourCell, type PostMark } from "@/lib/commit-hours";
 import { fmtNum } from "@/lib/format";
 import { useLang } from "./lang";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useDismiss } from "@/components/use-dismiss";
 
 /** 한 시간 커밋 수 → 0~4단계. 경계는 실제 분포(한 시간 최대 22)에 맞췄다 */
 function level(count: number): 0 | 1 | 2 | 3 | 4 {
@@ -71,6 +72,10 @@ export function CommitHeatmap({
   const tipRef = useRef<HTMLDivElement>(null);
   const pointer = useRef("");
   const [tipPos, setTipPos] = useState<{ left: number; top: number } | null>(null);
+  // 다른 곳을 누르거나 스크롤하거나 Esc면 닫는다 — 잔디 칸 누르기는 칸의 onClick이 맡는다
+  const unpick = useCallback(() => setPicked(null), []);
+  const inGrid = useCallback((t: Element) => !!gridRef.current?.contains(t), []);
+  useDismiss(!!picked, unpick, inGrid);
   const marks = useMemo(() => postCells(posts), [posts]);
   const marksOf = (c: HourCell) => marks.get(`${c.date}|${c.hour}`) ?? [];
   const noteCells = useMemo(() => postCells(notes), [notes]);

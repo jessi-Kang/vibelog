@@ -10,6 +10,7 @@
  */
 import { captionTitle } from "@/lib/caption-title";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { useDismiss } from "@/components/use-dismiss";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useLang } from "./lang";
@@ -993,11 +994,9 @@ function useHoverTip() {
     cur.current = null;
     setTip(null);
   }, []);
-  useEffect(() => {
-    if (!tip) return;
-    window.addEventListener("scroll", hide, { passive: true });
-    return () => window.removeEventListener("scroll", hide);
-  }, [tip, hide]);
+  // 설명이 달린 곳 밖을 누르거나 스크롤하거나 Esc면 닫는다 (12/15) — 그래프 칸 밖을 눌러도 말풍선이 남아 있었다
+  const onTip = useCallback((t: Element) => !!tipOf(t, document.body), []);
+  useDismiss(!!tip, hide, onTip);
   // 손가락은 떼는 순간 pointerleave가 와서 말풍선이 바로 닫힌다 — 터치는 다음 누르기·스크롤로 닫는다
   const leave = useCallback((e: React.PointerEvent<HTMLElement>) => e.pointerType === "mouse" && hide(), [hide]);
   return { tip, handlers: { onPointerOver: show, onPointerDown: show, onPointerLeave: leave } };
