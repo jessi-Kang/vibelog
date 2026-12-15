@@ -173,6 +173,13 @@ export function VisibilityToggle({
       >
         {shownHidden ? <EyeOff size={size === "lg" ? 20 : size === "sm" ? 13 : 16} /> : <Eye size={size === "lg" ? 20 : size === "sm" ? 13 : 16} />}
       </button>
+      {/* 바꾸는 중에는 옅은 아이콘만으로는 무슨 일인지 알 수 없었다 (12/15) — 반영을 기다린다는 것을 글자로도.
+          팝업 안(lg)은 바로 반영되는 것들이라 두지 않는다 */}
+      {pending !== null && size !== "lg" && (
+        <span aria-hidden className="ml-2 self-center whitespace-nowrap font-sans text-xs text-muted">
+          {en ? "updates in a few min" : "몇 분 뒤 반영"}
+        </span>
+      )}
       {/* 확인 창 — 팝업 안에서 열려도 Esc·바탕 클릭이 팝업 닫기로 번지지 않게 여기서 멈춘다 */}
       <dialog
         ref={dialog}
