@@ -22,47 +22,14 @@
       "TypeScript"
     ],
     "repoUrl": "https://github.com/jessi-Kang/vibelog",
+    "private": false,
     "homepage": "https://vibelog.space",
     "language": "TypeScript",
     "lastActivity": "2026-12-15",
-    "weekCommits": 460,
-    "todayCommits": 55,
-    "totalCommits": 1054,
-    "countsDate": "2026-12-15",
-    "private": false
-  },
-  {
-    "slug": "portfolio-tmp",
-    "color": "#FF9EC7",
-    "name": "portfolio-tmp",
-    "about": "링크를 받은 사람만 볼 수 있고, 보는 사람마다 다른 테마를 보여 줄 수 있는 포트폴리오 템플릿입니다.",
-    "aboutEn": "A portfolio template that only people with your link can see, with a different theme for each viewer.",
-    "icon": {
-      "name": "tabler:briefcase",
-      "paths": [
-        {
-          "d": "M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm5-2V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-4 5v.01"
-        },
-        {
-          "d": "M3 13a20 20 0 0 0 18 0"
-        }
-      ]
-    },
-    "description": "포트폴리오 템플릿 페이지",
-    "descriptionEn": "Portfolio Template Page",
-    "status": "building",
-    "stack": [
-      "JavaScript"
-    ],
-    "repoUrl": "https://github.com/jessi-Kang/portfolio-tmp",
-    "language": "JavaScript",
-    "lastActivity": "2026-12-14",
-    "weekCommits": 77,
-    "todayCommits": 0,
-    "totalCommits": 81,
-    "countsDate": "2026-12-15",
-    "theme": "blueprint",
-    "private": false
+    "weekCommits": 472,
+    "todayCommits": 67,
+    "totalCommits": 1066,
+    "countsDate": "2026-12-15"
   },
   {
     "slug": "apart",
@@ -88,15 +55,49 @@
       "TypeScript"
     ],
     "repoUrl": "https://github.com/jessi-Kang/apart",
+    "private": true,
+    "branch": "claude/project-thread-kov2gx",
     "homepage": "https://apt-game.app",
     "language": "TypeScript",
-    "lastActivity": "2026-12-14",
-    "weekCommits": 17,
-    "todayCommits": 0,
-    "totalCommits": 303,
+    "lastActivity": "2026-12-15",
+    "weekCommits": 18,
+    "todayCommits": 1,
+    "totalCommits": 304,
     "countsDate": "2026-12-15",
-    "theme": "paper",
-    "private": false
+    "theme": "paper"
+  },
+  {
+    "slug": "portfolio-tmp",
+    "color": "#FF9EC7",
+    "name": "portfolio-tmp",
+    "about": "링크를 받은 사람만 볼 수 있고, 보는 사람마다 다른 테마를 보여 줄 수 있는 포트폴리오 템플릿입니다.",
+    "aboutEn": "A portfolio template that only people with your link can see, with a different theme for each viewer.",
+    "icon": {
+      "name": "tabler:briefcase",
+      "paths": [
+        {
+          "d": "M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm5-2V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-4 5v.01"
+        },
+        {
+          "d": "M3 13a20 20 0 0 0 18 0"
+        }
+      ]
+    },
+    "description": "포트폴리오 템플릿 페이지",
+    "descriptionEn": "Portfolio Template Page",
+    "status": "building",
+    "stack": [
+      "JavaScript"
+    ],
+    "repoUrl": "https://github.com/jessi-Kang/portfolio-tmp",
+    "private": true,
+    "language": "JavaScript",
+    "lastActivity": "2026-12-14",
+    "weekCommits": 77,
+    "todayCommits": 0,
+    "totalCommits": 81,
+    "countsDate": "2026-12-15",
+    "theme": "blueprint"
   },
   {
     "slug": "lie-detective",
@@ -122,6 +123,7 @@
       "JavaScript"
     ],
     "repoUrl": "https://github.com/jessi-Kang/lie-detective",
+    "private": true,
     "branch": "preview",
     "language": "JavaScript",
     "lastActivity": "2026-11-06",
@@ -129,8 +131,7 @@
     "todayCommits": 0,
     "totalCommits": 379,
     "countsDate": "2026-12-15",
-    "theme": "highlighter",
-    "private": true
+    "theme": "highlighter"
   },
   {
     "slug": "Anchor",
@@ -161,6 +162,7 @@
       "ElevenLabs"
     ],
     "repoUrl": "https://github.com/jessi-Kang/Anchor",
+    "private": true,
     "language": "TypeScript",
     "lastActivity": "2026-10-24",
     "weekCommits": 0,
@@ -169,8 +171,7 @@
     "countsDate": "2026-12-15",
     "theme": "blueprint",
     "hidden": true,
-    "alias": "A",
-    "private": false
+    "alias": "A"
   },
   {
     "slug": "agency",
@@ -181,6 +182,7 @@
     "status": "resting",
     "stack": [],
     "repoUrl": "https://github.com/jessi-Kang/agency",
+    "private": true,
     "lastActivity": "2026-10-24",
     "weekCommits": 0,
     "todayCommits": 0,
@@ -188,7 +190,6 @@
     "countsDate": "2026-12-15",
     "theme": "highlighter",
     "hidden": true,
-    "alias": "C",
-    "private": false
+    "alias": "C"
   }
 ]
