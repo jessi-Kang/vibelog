@@ -387,6 +387,26 @@ export function CheckMark({ size = 16, className = "" }: { size?: number; classN
   );
 }
 
+/** 닫기·풀기 표시 — Tabler x. 글자 ✕는 글꼴마다 굵기·높이가 달라 옆 글자와 어긋난다 */
+export function XMark({ size = 14, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      aria-hidden
+      className={`flex-none ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M18 6L6 18M6 6l12 12" />
+    </svg>
+  );
+}
+
 /**
  * 링크 화살표 (Tabler arrow-right·arrow-left·arrow-up-right) — 사이트에는 글자 화살표(→ ← ↗)를 쓰지 않는다.
  * 글자 화살표는 글꼴마다 굵기·높이가 달라 옆 글자와 어긋나 보였다 (12/13). 크기는 옆 글자에 맞춰 1em,
