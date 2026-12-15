@@ -5,6 +5,7 @@
  * 모델이 짐작해 얹지 않는다. 엉뚱한 곳을 가리키면 그 잘못이 그림 한가운데에 강조되어 나가기 때문이다
  * (쇼츠 녹화에 표시를 얹지 않기로 한 것과 같은 이유). 영상은 from–to초 사이에만 보인다.
  */
+import Image from "next/image";
 import { useState } from "react";
 import type { PostVideo } from "@/lib/post-video";
 import { MediaLightbox } from "./lightbox";
@@ -31,8 +32,8 @@ export function MarkedMedia({ video, label }: { video: PostVideo; label: string 
           aria-label={lang === "en" ? `View larger: ${label}` : `크게 보기: ${label}`}
           className="block max-w-full cursor-zoom-in rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={video.src} width={video.width} height={video.height} alt="" loading="lazy" className={cls} style={style} />
+          {/* 캡처 원본(가로 2천 px 안팎)을 폰에도 그대로 보내던 것을 칸 폭에 맞춰 줄여 받는다 (12/15). 크게 보기는 원본 */}
+          <Image src={video.src} width={video.width} height={video.height} alt="" sizes="(min-width: 768px) 680px, 100vw" className={cls} style={style} />
         </button>
       ) : (
         <video

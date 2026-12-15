@@ -36,7 +36,7 @@ export interface ThumbData {
  */
 function PlayOverlay() {
   return (
-    <div className="absolute inset-0 grid place-items-center opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+    <div className="absolute inset-0 grid place-items-center opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
       <span className="grid h-12 w-12 place-items-center rounded-full border border-line-strong bg-bg-deep/80 text-accent">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
           <path
