@@ -78,7 +78,7 @@ export function LabView({ topic, logs, research, hidden = false, tab }: { topic:
             {topic.about ? <T ko={topic.about} en={topic.aboutEn ?? topic.about} /> : <T ko="설명이 아직 없습니다." en="No description yet." />}
           </p>
         </div>
-        <CardFacts groups={factGroups} />
+        <CardFacts groups={factGroups} summary={["n", "l", "e"]} />
       </section>
     </Card>
   );

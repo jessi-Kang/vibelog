@@ -82,7 +82,7 @@ export function ChannelView({ channel, logs, hidden = false, tab }: { channel: C
           )}
 
         </div>
-        <CardFacts groups={factGroups} />
+        <CardFacts groups={factGroups} summary={["l", "e"]} />
       </section>
     </Card>
   );
