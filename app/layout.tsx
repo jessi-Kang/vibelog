@@ -19,7 +19,8 @@ import "./globals.css";
 // 파일(globals.css)과 Google 파일을 둘 다 받았다. JetBrains Mono는 사이트에 둔 그 파일 하나만 쓴다.
 // 한글 조각(unicode-range)은 그대로라 그 페이지에 쓰인 글자의 조각만 받는다
 const notoSansKr = Noto_Sans_KR({
-  weight: ["300", "400", "500", "600", "700", "900"],
+  // 굵기를 하나씩 받지 않고 가변 글꼴 하나로 — 굵기 6개 × 한글 조각 124개로 @font-face가 745개,
+  // 렌더 전에 받는 스타일시트가 압축해서 145KB였다 (12/15)
   subsets: ["latin"],
   display: "swap",
   variable: "--font-noto-kr",
