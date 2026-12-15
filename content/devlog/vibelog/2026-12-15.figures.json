@@ -1,0 +1,1106 @@
+[
+ {
+  "section": "did",
+  "after": 0,
+  "alt": "게시물 탭에서 누른 영상이 쇼츠면 세로로 긴 틀에, 일반 영상이면 가로로 넓은 틀에 재생되는 모습입니다.",
+  "altEn": "A video tapped in the posts tab plays in a tall vertical frame if it is a Short, and in a wide horizontal frame if it is a regular video.",
+  "caption": "게시물 탭에서 영상을 누르면 팝업이 뜨는데, 쇼츠는 세로 틀에, 일반 영상은 가로 틀에 재생됩니다.",
+  "captionEn": "Tapping a video in the posts tab opens a popup, where Shorts play in a vertical frame and regular videos in a horizontal one.",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 240",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "쇼츠는 세로 틀, 일반 영상은 가로 틀에서 재생됩니다"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "40",
+      "y": "20",
+      "width": "96",
+      "height": "170",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "80,93 80,117 100,105",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "170",
+      "y": "49",
+      "width": "200",
+      "height": "112",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "262,93 262,117 282,105",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "88",
+      "y": "220",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "쇼츠 · 세로"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "270",
+      "y": "220",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "일반 영상 · 가로"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 240",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Shorts play in a vertical frame, regular videos in a horizontal one"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "40",
+      "y": "20",
+      "width": "96",
+      "height": "170",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "80,93 80,117 100,105",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "170",
+      "y": "49",
+      "width": "200",
+      "height": "112",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "262,93 262,117 282,105",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "88",
+      "y": "220",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Shorts · vertical"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "270",
+      "y": "220",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Video · horizontal"
+    }
+   ]
+  }
+ },
+ {
+  "section": "why",
+  "after": 0,
+  "alt": "한 채널에 두 플랫폼을 섞으면 게시물 탭, 성과 탭, 채널로그가 각각 인스타그램과 유튜브로 나뉘고, 채널을 따로 두면 플랫폼마다 채널 하나에 다음 플랫폼 칸이 하나 더 붙습니다.",
+  "altEn": "Mixing two platforms in one channel splits the posts tab, performance tab, and channel logs into Instagram and YouTube halves, while separate channels give each platform its own channel with room for one more.",
+  "caption": "한 채널에 두 플랫폼을 섞으면 탭과 채널로그를 플랫폼마다 나눠야 해서, 채널을 따로 두고 다음 플랫폼은 채널 하나로 더합니다.",
+  "captionEn": "Mixing platforms in one channel would split every tab and the channel logs by platform, so each platform gets its own channel and a new one adds just one more.",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 320",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "한 채널에 섞을 때와 채널을 따로 둘 때의 비교"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "30",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "한 채널에 섞으면"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "10",
+      "y": "44",
+      "width": "370",
+      "height": "126",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "24",
+      "y": "75",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "게시물 탭"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "150",
+      "y": "56",
+      "width": "105",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "265",
+      "y": "56",
+      "width": "105",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "202",
+      "y": "75",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "인스타그램"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "317",
+      "y": "75",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "유튜브"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "24",
+      "y": "115",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "성과 탭"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "150",
+      "y": "96",
+      "width": "105",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "265",
+      "y": "96",
+      "width": "105",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "202",
+      "y": "115",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "인스타그램"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "317",
+      "y": "115",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "유튜브"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "24",
+      "y": "155",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "채널로그"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "150",
+      "y": "136",
+      "width": "105",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "265",
+      "y": "136",
+      "width": "105",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "202",
+      "y": "155",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "인스타그램"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "317",
+      "y": "155",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "유튜브"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "210",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "채널을 따로 두면"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "10",
+      "y": "224",
+      "width": "114",
+      "height": "80",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "67",
+      "y": "269",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "인스타그램"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "138",
+      "y": "224",
+      "width": "114",
+      "height": "80",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "269",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "유튜브"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "266",
+      "y": "224",
+      "width": "114",
+      "height": "80",
+      "rx": "8",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-dasharray": "6 4"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "323",
+      "y": "269",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "+ 다음 플랫폼"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 320",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Mixing platforms in one channel versus keeping separate channels"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "30",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Mixed in one channel"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "10",
+      "y": "44",
+      "width": "370",
+      "height": "126",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "75",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Posts tab"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "150",
+      "y": "56",
+      "width": "105",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "265",
+      "y": "56",
+      "width": "105",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "202",
+      "y": "75",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Instagram"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "317",
+      "y": "75",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "YouTube"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "115",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Performance"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "150",
+      "y": "96",
+      "width": "105",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "265",
+      "y": "96",
+      "width": "105",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "202",
+      "y": "115",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Instagram"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "317",
+      "y": "115",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "YouTube"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "155",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Channel logs"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "150",
+      "y": "136",
+      "width": "105",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "265",
+      "y": "136",
+      "width": "105",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "202",
+      "y": "155",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Instagram"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "317",
+      "y": "155",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "YouTube"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "210",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Separate channels"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "10",
+      "y": "224",
+      "width": "114",
+      "height": "80",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "67",
+      "y": "269",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Instagram"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "138",
+      "y": "224",
+      "width": "114",
+      "height": "80",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "269",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "YouTube"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "266",
+      "y": "224",
+      "width": "114",
+      "height": "80",
+      "rx": "8",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-dasharray": "6 4"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "323",
+      "y": "269",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "+ Next one"
+    }
+   ]
+  }
+ },
+ {
+  "section": "fail",
+  "after": 0,
+  "alt": "시험용 OAuth 앱을 게시하려 했는데 버튼이 눌리지 않았고, 동의 화면에 개인정보처리방침 주소가 필요해서 그 페이지를 만든 순서입니다.",
+  "altEn": "The steps: the testing OAuth app's publish button wouldn't work, the consent screen needed a privacy policy URL, and so a privacy policy page was made.",
+  "caption": "앱을 정식으로 게시하려면 동의 화면에 개인정보처리방침 주소가 있어야 해서, 사이트에 그 페이지를 만들었습니다.",
+  "captionEn": "Publishing the app required a privacy policy URL on the consent screen, so I made that page on the site.",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 300",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "게시 버튼이 막힌 뒤 개인정보처리방침 페이지를 만든 순서"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "45",
+      "y": "20",
+      "width": "300",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "48",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "시험용 OAuth 앱"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "66",
+      "x2": "195",
+      "y2": "82",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "188,82 202,82 195,90",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "45",
+      "y": "92",
+      "width": "300",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "120",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "게시 버튼이 안 눌림"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "138",
+      "x2": "195",
+      "y2": "154",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "188,154 202,154 195,162",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "45",
+      "y": "164",
+      "width": "300",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "192",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "동의 화면에 방침 주소 필요"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "210",
+      "x2": "195",
+      "y2": "226",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "188,226 202,226 195,234",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "45",
+      "y": "236",
+      "width": "300",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-accent-soft)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "264",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink)"
+     },
+     "text": "개인정보처리방침 페이지"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 300",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Steps from the blocked publish button to the new privacy policy page"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "45",
+      "y": "20",
+      "width": "300",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "48",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "OAuth app in testing"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "66",
+      "x2": "195",
+      "y2": "82",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "188,82 202,82 195,90",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "45",
+      "y": "92",
+      "width": "300",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "120",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "Publish button won't work"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "138",
+      "x2": "195",
+      "y2": "154",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "188,154 202,154 195,162",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "45",
+      "y": "164",
+      "width": "300",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "192",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Consent screen needs policy URL"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "210",
+      "x2": "195",
+      "y2": "226",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "188,226 202,226 195,234",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "45",
+      "y": "236",
+      "width": "300",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-accent-soft)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "264",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink)"
+     },
+     "text": "Privacy policy page"
+    }
+   ]
+  }
+ }
+]
