@@ -18,6 +18,7 @@ import type { ItemKind } from "@/lib/item-id";
 import { VisibilityToggle } from "./visibility-toggle";
 import { useLiveHidden } from "./live-hidden";
 import { ShareButton } from "./share";
+import { useFocusTrap } from "@/lib/use-focus-trap";
 
 /** 관리자가 팝업 안에서 숨기고 보이게 할 것 — hidden은 미리 만든 페이지·관리자 자료가 아는 상태.
  * 방금 숨긴 것(바로 반영 목록)은 팝업이 더해 본다. 방문자에게는 버튼이 그려지지 않는다 */
@@ -110,6 +111,7 @@ export function MediaLightbox({
   // 마우스로 밀어 넘긴 뒤 떨어지는 클릭이 바탕 클릭(닫기)으로 읽히지 않게 한 번 삼킨다
   const swiped = useRef(false);
 
+  useFocusTrap(dialogRef);
   useEffect(() => {
     dialogRef.current?.focus();
     pokeUi();

@@ -24,7 +24,10 @@ export function HomeLab({
   emptyState = false,
   wide = false,
   buildDate,
+  level = 2,
 }: {
+  /** 목록 페이지(/projects 등)에서는 이 칸 제목이 페이지 제목(h1)이다 */
+  level?: 1 | 2;
   topics: LabCard[];
   emptyState?: boolean;
   wide?: boolean;
@@ -52,7 +55,7 @@ export function HomeLab({
     if (!emptyState) return null;
     return (
       <section className="flex flex-col gap-3.5">
-        <SectionHeader title={en ? "Lab" : "실험실"} />
+        <SectionHeader level={level} title={en ? "Lab" : "실험실"} />
         <EmptyState
           title={en ? "No lab topics yet" : "아직 실험실 주제가 없습니다"}
           body={en ? "Records that are neither a project nor a channel gather here by topic." : "프로젝트도 채널도 아닌 기록이 주제별로 여기 모입니다."}
@@ -70,7 +73,7 @@ export function HomeLab({
   const { shown, rest, collapse } = splitResting(topics, (t) => t.lastNote, today);
   return (
     <section className="flex flex-col gap-3.5">
-      <SectionHeader title={en ? "Lab" : "실험실"} aside={recentAside(topics.length, en)} />
+      <SectionHeader level={level} title={en ? "Lab" : "실험실"} aside={recentAside(topics.length, en)} />
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-1">
         {shown.map((t) => t.anon ? (
           <AnonCard

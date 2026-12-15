@@ -13,6 +13,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { projectColor } from "@/lib/project-color";
 import { useLang } from "./lang";
 import { ChevronDown, XMark } from "./ui";
+import { useFocusTrap } from "@/lib/use-focus-trap";
 
 export type SourceGroup = "project" | "channel" | "lab";
 
@@ -245,6 +246,7 @@ function SourceSheet({
   const [q, setQ] = useState("");
   const box = useRef<HTMLDivElement>(null);
   const opener = useRef<Element | null>(null);
+  useFocusTrap(box, false);
 
   useEffect(() => {
     opener.current = document.activeElement;

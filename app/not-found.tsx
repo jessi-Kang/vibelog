@@ -7,6 +7,7 @@ export default function NotFound() {
   return (
     <PageContainer reading>
       <EmptyState
+        titleAs="h1"
         title="이 주소에는 글이 없습니다"
         body="주소가 바뀌었을 수 있습니다. 전체 로그에서 찾아보세요."
         action={

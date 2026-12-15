@@ -18,7 +18,7 @@ function todayKST(): string {
 export default function LabPage() {
   return (
     <PageContainer>
-      <HomeLab topics={getLabList()} buildDate={todayKST()} wide emptyState />
+      <HomeLab level={1} topics={getLabList()} buildDate={todayKST()} wide emptyState />
     </PageContainer>
   );
 }

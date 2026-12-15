@@ -174,7 +174,7 @@ export function RulesClient({
         }
       >
         <div className="flex flex-col gap-3.5">
-          <SectionHeader title={lang === "ko" ? "커밋 규칙과 쇼츠 테마" : "Commit rules and Shorts themes"} />
+          <SectionHeader level={1} title={lang === "ko" ? "커밋 규칙과 쇼츠 테마" : "Commit rules and Shorts themes"} />
           <p className="m-0 text-[15px] leading-relaxed text-ink-soft">
             {lang === "ko"
               ? "새 프로젝트를 vibelog에 올릴 때 그 레포에 붙이는 두 가지입니다. 커밋 규칙은 레포의 CLAUDE.md에, 쇼츠 테마는 레포 topic에 넣습니다. 프로젝트의 데브로그와 쇼츠는 이 규칙을 따른 커밋에서 나옵니다."
@@ -201,6 +201,8 @@ export function RulesClient({
             </div>
             <pre
               ref={ruleRef}
+              // 넘치는 블록은 키보드로도 스크롤할 수 있게 초점을 받는다
+              tabIndex={0}
               className="m-0 max-h-[420px] overflow-auto whitespace-pre-wrap p-4 font-sans text-sm leading-[1.75] text-ink-soft"
             >
               {display}
