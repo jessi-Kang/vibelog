@@ -11,7 +11,8 @@ import { DocLayout } from "@/components/doc-layout";
 import { PageContainer } from "@/components/page-container";
 import { T } from "@/components/lang";
 import { Arrow } from "@/components/ui";
-import { HiddenChip } from "@/components/private-data";
+import { PublishAt } from "@/components/private-data";
+import { EyeOff } from "@/components/visibility-toggle";
 import { ShareButton } from "@/components/share";
 import { ResearchMark } from "@/components/lab-research-card";
 import { PostVideoFigure } from "@/components/post-figure";
@@ -160,7 +161,12 @@ export function LabResearchView({
           <ResearchMark size={13} />
           {en ? "Research" : "리서치"}
         </span>
-        {hidden && <HiddenChip by="research" until={until} />}
+        {hidden && (
+          <span role="img" aria-label={en ? "Hidden research" : "숨긴 리서치"} className="inline-flex">
+            <EyeOff size={14} />
+          </span>
+        )}
+        {hidden && until && <PublishAt at={until} />}
         {/* 앱으로 설치하면 주소창이 없다 — 공개 전 리서치(관리자 화면)에는 두지 않는다 */}
         {!hidden && <ShareButton path={`/lab/${topic.slug}/r/${r.id}`} className="ml-auto" />}
       </span>
