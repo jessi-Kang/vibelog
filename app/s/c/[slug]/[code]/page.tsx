@@ -7,6 +7,7 @@
  * 숨긴 채널·숨긴 게시물·플랫폼에서 지운 게시물은 없는 주소다.
  */
 import type { Metadata } from "next";
+import { isPlayable, videoKindName } from "@/lib/channel-post-kind";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { channelOf } from "@/lib/channels";
@@ -51,7 +52,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const c = channelOf(slug);
   if (!p || !c) return { title: slug, robots: { index: false } };
   const name = en ? c.nameEn || c.name : c.name;
-  const title = `${name} · ${p.type === "reel" ? (en ? "Reel" : "릴스") : en ? "Post" : "게시물"}`;
+  const title = `${name} · ${isPlayable(p) ? videoKindName(p, en) : en ? "Post" : "게시물"}`;
   const description = (en ? firstLine(p.captionEn ?? "") : "") || firstLine(p.caption) || (en ? c.aboutEn : undefined) || c.about || name;
   const url = `/s/c/${slug}/${code}${en ? "?lang=en" : ""}`;
   const images = p.image ? [{ url: p.image }] : undefined;

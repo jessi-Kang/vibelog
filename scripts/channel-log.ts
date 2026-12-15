@@ -121,7 +121,7 @@ AI로 콘텐츠를 만들고 올리는 일을 기록합니다.
 - 프롬프트 원문을 글에 옮겨 적지 않습니다. 무엇을 어떻게 시켰는지 뜻만 풀어 씁니다.
 - 글 옆에는 게시물들이 올린 순서대로 1, 2, 3 번호를 달고 놓입니다. 특정 게시물을 말할 때는 그 번호나
   날짜로 짚어("게시물 2", "12/10에 올린 릴스"), 읽는 사람이 옆 목록에서 어느 것인지 찾을 수 있게 합니다.
-  형식(릴스·사진)이 다르면 그것도 함께 말합니다.
+  형식(릴스·사진, 유튜브는 쇼츠·영상)이 다르면 그것도 함께 말합니다. 형식 이름은 재료에 적힌 대로 씁니다.
 - 게시물이 여러 개면 하나씩 나열하지 않고, 그 사이에서 달라진 것·되풀이된 것 하나를 이야기의
   줄기로 잡습니다 (주제가 바뀌었다, 같은 형식을 시험했다, 지시문을 이렇게 고쳤다).
 - 재료에 없는 사실(반응 수, 팔로워, 조회 수)은 지어내지 않습니다. 숫자는 "반응 재료"에 적힌 것만 씁니다.
@@ -210,7 +210,11 @@ export function buildChannelPrompt(name: string, platform: string, records: Stor
   if (recent.length) parts.push("## 이 채널의 지난 글 (최근 것부터)", ...recent.map((r) => `- ${r.date} ${r.title}`));
   if (shapes.length) parts.push(repeatWriteBlock(shapes, "글"));
   records.forEach((r, i) => {
-    const kind = r.mediaType === "reel" ? " (릴스 — 세로 영상)" : r.mediaType === "post" ? (r.images.length > 1 ? ` (사진 ${r.images.length}장)` : " (사진)") : "";
+    // 유튜브는 쇼츠·영상, 인스타는 릴스·사진 — 글이 그 플랫폼에서 부르는 이름을 쓰게 한다
+    const kind =
+      r.platform === "youtube"
+        ? r.mediaType === "reel" ? " (쇼츠 — 세로 영상)" : " (영상)"
+        : r.mediaType === "reel" ? " (릴스 — 세로 영상)" : r.mediaType === "post" ? (r.images.length > 1 ? ` (사진 ${r.images.length}장)` : " (사진)") : "";
     const lines = [`## 게시물 ${i + 1} — ${kstStamp(r.postedAt)}${kind}`];
     if (r.title) lines.push(`제목: ${r.title}`);
     lines.push("캡션:", quote(r.caption || "(없음)"));

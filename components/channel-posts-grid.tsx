@@ -16,13 +16,16 @@ import { cpostId } from "@/lib/item-id";
 import { useLiveHidden } from "./live-hidden";
 import { HiddenChip, usePrivate } from "./private-data";
 import { shareCpostPath, useOpenParam } from "./share";
-import { shortcode } from "@/lib/channel-insights";
+import { shortcode, youtubeId } from "@/lib/channel-insights";
+import { isPlayable, playLabel } from "@/lib/channel-post-kind";
 
-/** 게시물을 팝업으로 열 값 — 릴스는 영상, 사진은 낱장 전부. 사본이 없으면 null (게시물 탭·성과 탭이 같이 쓴다) */
+/** 게시물을 팝업으로 열 값 — 릴스는 영상, 사진은 낱장 전부, 유튜브는 유튜브 재생기. 사본이 없으면 null (게시물 탭·성과 탭·글의 원료 칸이 같이 쓴다) */
 export function postMedia(
-  p: Pick<ChannelPostRef, "video" | "image" | "images" | "slides">,
+  p: Pick<ChannelPostRef, "video" | "image" | "images" | "slides" | "permalink" | "type">,
   label: string,
 ): LightboxMedia | null {
+  const yt = youtubeId(p.permalink);
+  if (yt) return { kind: "youtube", id: yt, vertical: p.type === "reel", label };
   const slides = p.slides ?? (p.image ? (p.images ?? [p.image]).map((image) => ({ image })) : undefined);
   return p.video
     ? { kind: "video", sources: { ko: p.video }, lang: "ko", label }
@@ -31,9 +34,9 @@ export function postMedia(
       : null;
 }
 
-export function postMediaLabel(p: Pick<ChannelPostRef, "video" | "image" | "images" | "slides">, label: string, en: boolean): string {
+export function postMediaLabel(p: Pick<ChannelPostRef, "video" | "image" | "images" | "slides" | "permalink" | "type">, label: string, en: boolean): string {
   const n = (p.slides ?? (p.image ? (p.images ?? [p.image]) : [])).length;
-  return p.video ? (en ? `Play reel: ${label}` : `릴스 재생: ${label}`) : n > 1 ? (en ? `View ${n} slides: ${label}` : `${n}장 넘겨 보기: ${label}`) : en ? `View photo: ${label}` : `사진 크게 보기: ${label}`;
+  return isPlayable(p) ? `${playLabel(p, en)}: ${label}` : n > 1 ? (en ? `View ${n} slides: ${label}` : `${n}장 넘겨 보기: ${label}`) : en ? `View photo: ${label}` : `사진 크게 보기: ${label}`;
 }
 
 /** 게시물 표지 비율 — 게시물 탭·글의 원료 칸·성과 카드가 같이 쓴다. 릴스(9:16)와 여러 장(1:1·4:5)을 각자
@@ -62,11 +65,14 @@ export function StackMark() {
 /** 게시물 형식 — 정렬·거르기 메뉴의 갈래 (components/source-view.tsx) */
 export const POST_KINDS = [
   { key: "reel", ko: "릴스", en: "Reels" },
+  { key: "short", ko: "쇼츠", en: "Shorts" },
+  { key: "video", ko: "영상", en: "Videos" },
   { key: "photo", ko: "사진", en: "Photos" },
   { key: "carousel", ko: "여러 장", en: "Carousels" },
 ] as const;
 
-export function postKind(p: Pick<ChannelPostRef, "type" | "count" | "images" | "slides">): string {
+export function postKind(p: Pick<ChannelPostRef, "type" | "count" | "images" | "slides" | "permalink">): string {
+  if (youtubeId(p.permalink)) return p.type === "reel" ? "short" : "video";
   if (p.type === "reel") return "reel";
   const n = p.slides?.length ?? p.images?.length ?? p.count ?? 1;
   return n > 1 ? "carousel" : "photo";
@@ -118,9 +124,9 @@ export function ChannelPostsGrid({ channel, posts: all }: { channel: string; pos
       {!p.image && !p.video && captionOf(p) && (
         <span className="absolute inset-x-0 top-0 bottom-7 overflow-hidden px-3 pt-9 text-left text-xs leading-relaxed text-ink-soft [overflow-wrap:anywhere] [word-break:normal]">{captionOf(p)}</span>
       )}
-      {(p.type === "reel" || (p.count ?? 0) > 1) && (
+      {(p.type === "reel" || isPlayable(p) || (p.count ?? 0) > 1) && (
         <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-black/55 text-white">
-          {p.type === "reel" ? <PlayMark /> : <StackMark />}
+          {p.type === "reel" || isPlayable(p) ? <PlayMark /> : <StackMark />}
         </span>
       )}
       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-1.5 pt-5 text-left font-mono text-2xs text-white">
