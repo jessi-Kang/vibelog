@@ -212,6 +212,40 @@ function useScrollingDown() {
 }
 
 /**
+ * 폰의 맨 위로 버튼 (12/15) — 화면 한 장 반쯤 내려간 뒤에만 오른쪽 아래에 뜬다. 아래 탭바가 보일 때는 그 위에,
+ * 숨으면 그 자리로 내려온다(탭바 높이 61px). 팝업(aria-modal)이 열려 있으면 숨긴다. 움직임 줄이기 설정이면 바로 맨 위로 간다
+ */
+function TopButton({ navShown }: { navShown: boolean }) {
+  const { lang } = useLang();
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > window.innerHeight * 1.5);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const toTop = () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  };
+  return (
+    <button
+      type="button"
+      onClick={toTop}
+      aria-label={lang === "en" ? "Back to top" : "맨 위로"}
+      tabIndex={show ? 0 : -1}
+      aria-hidden={!show}
+      className={`fixed right-4 z-30 flex h-[44px] w-[44px] items-center justify-center rounded-full border border-line-strong bg-panel/90 text-ink-soft shadow-[0_6px_18px_rgba(5,8,12,0.55)] backdrop-blur-md transition-[opacity,bottom] duration-200 ease-out hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent motion-reduce:transition-none md:hidden [body:has([aria-modal=true])_&]:hidden ${
+        show ? "opacity-100" : "pointer-events-none opacity-0"
+      }`}
+      style={{ bottom: `calc(${navShown ? "61px + 12px" : "16px"} + env(safe-area-inset-bottom))` }}
+    >
+      <Arrow bare dir="up" className="text-lg" />
+    </button>
+  );
+}
+
+/**
  * 층 순서 (z-index). 본문과 크롬이 같은 값을 쓰면 DOM 순서로 승부가 나서,
  * 아래쪽에 있는 카드가 고정 탭바 위로 올라온다 — 실제로 홈 카드의 "열기 ↗"가
  * 탭바의 "소개" 자리에 겹쳐 찍혔다. 그래서 값을 여기서 한 줄로 정한다.
@@ -279,6 +313,7 @@ export function SiteHeader({ counts }: { counts?: TabCounts }) {
           <Tabs active={tab} counts={counts} bottom />
         </div>
       </div>
+      <TopButton navShown={!scrollingDown} />
       {detail && (
         // 돌아가기 줄도 랜드마크 안에 둔다 — 머리글·본문 어디에도 속하지 않아 화면 읽기 프로그램의 영역 이동에서 빠졌다 (12/15)
         <nav aria-label={lang === "en" ? "Back" : "돌아가기"} className="mx-auto hidden w-full max-w-[1120px] px-6 pt-[18px] md:block lg:px-8">

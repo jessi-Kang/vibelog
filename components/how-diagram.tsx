@@ -141,7 +141,7 @@ export function HowDiagram({ flows, lang }: { flows: HowFlow[]; lang: "ko" | "en
         ))}
       </div>
 
-      {/* 모바일 — 데스크톱 그림을 세로로 돌린 꼴: 재료들 ↓ 자동 실행 ↓ 글들 (같은 순서라 줄이 짝이다) */}
+      {/* 모바일 — 데스크톱 그림을 세로로 돌린 꼴: 재료들 ↓ 자동 실행 ↓ 글들 (같은 순서라 줄이 짝이다). 글도 재료처럼 한 줄에 하나씩 — 2단이던 때는 위아래 짝이 안 맞고 셋째 칸 옆이 비었다 (12/15) */}
       <div className="flex flex-col sm:hidden">
         <div className="flex flex-col gap-2">
           {flows.map((f) => (
@@ -157,7 +157,7 @@ export function HowDiagram({ flows, lang }: { flows: HowFlow[]; lang: "ko" | "en
           </div>
         </div>
         <ArrowDown />
-        <div className="grid grid-cols-2 gap-2">
+        <div className="flex flex-col gap-2">
           {flows.map((f) => (
             <Box key={f.key} icon={f.outIcon} title={f.output[lang]} sub={f.extra?.[lang]} accent={!f.pending} pending={f.pending} />
           ))}
