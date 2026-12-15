@@ -8,8 +8,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { getDevlogs, inReview, parseDevlogRaw, type DevlogEntry, type LabNoteRef } from "./content";
 import { hasBlob } from "./channel-store";
-import { readPending, readReviewLogs } from "./lab-blob";
-import { loadResearch, parseResearch, readMinutes, type LabResearch } from "./lab-research";
+import { LAB_PENDING, listLab, parsePendingPath, readBlobText, readPending, readReviewLogs } from "./lab-blob";
+import { loadResearch, parseResearch, readMinutes, RESEARCH_ID_RE, type LabResearch } from "./lab-research";
 import { postPath } from "./post-id";
 import { cleanCredit, cleanMarks, isBlobMedia } from "./post-video";
 import { isHiddenLabNote, overrideOf } from "./visibility";
@@ -142,7 +142,20 @@ async function blobSources(topic: string): Promise<{ notes: LabNoteRef[]; resear
 
 /** 공개 전 리서치 한 편 — 관리자 리서치 페이지 (app/private/lab/[slug]/r/[id]) */
 export async function pendingResearch(topic: string, id: string): Promise<LabResearch | undefined> {
-  return (await blobSources(topic)).research.find((r) => r.id === id);
+  // 그 리서치 파일 하나만 읽는다 — 주제의 공개 전 소스를 전부 받던 때는 메모가 쌓일수록 리서치 페이지가 늦게 열렸다 (12/15)
+  if (!hasBlob() || !RESEARCH_ID_RE.test(id)) return undefined;
+  const blobs = await listLab(`${LAB_PENDING}${topic}/research-${id}`).catch(() => []);
+  for (const b of blobs.reverse()) {
+    const p = parsePendingPath(b.pathname);
+    if (p?.kind !== "research" || p.id !== id) continue;
+    try {
+      const r = parseResearch(topic, await readBlobText(b.url), { blob: true });
+      if (r) return r;
+    } catch {
+      // 깨진 파일은 건너뛴다
+    }
+  }
+  return undefined;
 }
 
 /**

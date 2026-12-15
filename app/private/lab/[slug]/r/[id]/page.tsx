@@ -18,16 +18,17 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "공개 전 리서치", robots: { index: false, follow: false } };
 
 export default async function PrivateResearchPage({ params }: { params: Promise<{ slug: string; id: string }> }) {
-  const v = hasDb() ? await viewer() : null;
-  if (!v?.isAdmin) notFound();
   const { slug, id } = await params;
   const topic = labTopicOf(slug);
-  if (!topic) notFound();
+  // 로그인 확인과 Blob 읽기를 차례로 기다리지 않게 같이 시작한다 — 관리자가 아니면 읽은 것을 내보내지 않는다 (12/15)
+  const repoR = topic ? loadResearch(slug).find((x) => x.id === id) : undefined;
+  const pendingP = topic && !repoR ? pendingResearch(slug, id) : Promise.resolve(undefined);
+  const reviewsP = topic ? reviewLogs() : Promise.resolve([]);
+  const v = hasDb() ? await viewer() : null;
+  if (!v?.isAdmin || !topic) notFound();
   const hiddenTopic = isHiddenLabTopic(slug);
   if (!hiddenTopic && isPublicResearch(slug, id)) redirect(`/lab/${slug}/r/${id}`);
-  // 공개 전 리서치와 검수 중인 글은 둘 다 Blob이라 같이 읽는다 (12/14)
-  const reviewsP = reviewLogs();
-  const r = loadResearch(slug).find((x) => x.id === id) ?? (await pendingResearch(slug, id));
+  const r = repoR ?? (await pendingP);
   if (!r) notFound();
   const logs = [...(await reviewsP), ...getDevlogs(slug, { all: true })];
   const log = logs.find((d) => d.repo === slug && d.lab?.research?.some((x) => x.id === id));
