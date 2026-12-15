@@ -10,7 +10,7 @@ import { allChannels, platformUrl } from "./channels";
 import { allLabTopics } from "./lab";
 import { loadResearch } from "./lab-research";
 import { aliasesFor, hiddenAliasName } from "./hidden-aliases";
-import { isHiddenChannel, isHiddenChannelPost, isHiddenLabNote, isHiddenLabTopic, isHiddenPost, isHiddenShort } from "./visibility";
+import { isHiddenChannel, isHiddenChannelPost, isHiddenLabNote, isHiddenLabTopic, isHiddenPost, isHiddenResearch, isHiddenShort } from "./visibility";
 import { shortcode } from "./channel-insights";
 import type { RunLog } from "./run-log";
 import { postPath } from "./post-id";
@@ -1089,7 +1089,7 @@ export function getRecordTimes(): RecordTimes {
   const notes: string[] = [];
   for (const t of allLabTopics()) {
     if (!labVisible(t.slug)) continue;
-    notes.push(...labNoteTimes(t.slug), ...loadResearch(t.slug).map((r) => r.at));
+    notes.push(...labNoteTimes(t.slug), ...loadResearch(t.slug).filter((r) => !isHiddenResearch(t.slug, r.id)).map((r) => r.at));
   }
   const recent = (iso: string) => kstDate(iso) >= since;
   return {

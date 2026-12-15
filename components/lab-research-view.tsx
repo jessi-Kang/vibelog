@@ -12,7 +12,7 @@ import { PageContainer } from "@/components/page-container";
 import { T } from "@/components/lang";
 import { Arrow } from "@/components/ui";
 import { PublishAt } from "@/components/private-data";
-import { EyeOff } from "@/components/visibility-toggle";
+import { VisibilityToggle } from "@/components/visibility-toggle";
 import { ShareButton } from "@/components/share";
 import { ResearchMark } from "@/components/lab-research-card";
 import { PostVideoFigure } from "@/components/post-figure";
@@ -161,14 +161,12 @@ export function LabResearchView({
           <ResearchMark size={13} />
           {en ? "Research" : "리서치"}
         </span>
-        {hidden && (
-          <span role="img" aria-label={en ? "Hidden research" : "숨긴 리서치"} className="inline-flex">
-            <EyeOff size={14} />
-          </span>
-        )}
         {hidden && until && <PublishAt at={until} />}
-        {/* 앱으로 설치하면 주소창이 없다 — 공개 전 리서치(관리자 화면)에는 두지 않는다 */}
-        {!hidden && <ShareButton path={`/lab/${topic.slug}/r/${r.id}`} className="ml-auto" />}
+        {/* 앱으로 설치하면 주소창이 없다 — 공개 전 리서치(관리자 화면)에는 두지 않는다. 숨김 상태는 눈 아이콘이 보여 주고, 누르면 공개·숨김을 바꾼다 */}
+        <span className="ml-auto flex items-center gap-3">
+          {!hidden && <ShareButton path={`/lab/${topic.slug}/r/${r.id}`} />}
+          <VisibilityToggle kind="research" id={`${topic.slug}/${r.id}`} hidden={hidden} name={{ ko: r.title, en: r.titleEn }} />
+        </span>
       </span>
       <h1 className="m-0 text-xl font-bold leading-snug tracking-[-.01em] lg:text-[28px]">{en ? (r.titleEn ?? r.title) : r.title}</h1>
       <span className="font-mono text-xs tabular-nums text-muted">

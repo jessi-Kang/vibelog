@@ -18,7 +18,7 @@ import { projectColor } from "@/lib/project-color";
 import { useLang } from "./lang";
 import { Card, EmptyState, SectionHeader, recentAside } from "./ui";
 import { ProjectIcon } from "./project-icon";
-import { HiddenChip, usePrivate } from "./private-data";
+import { HiddenChip, HiddenCount, usePrivate } from "./private-data";
 
 export function HomeChannels({
   channels: publicChannels,
@@ -81,8 +81,7 @@ export function HomeChannels({
   const icon = (c: ChannelCard, size: number) => (
     <ProjectIcon icon={CHANNEL_ICONS[c.platform]} size={size} className="flex-none self-center" style={{ color: projectColor(c.slug) }} />
   );
-  const hiddenNote = (c: ChannelCard) =>
-    hiddenLogs.has(c.slug) ? (en ? ` (${hiddenLogs.get(c.slug)} hidden)` : ` (숨긴 글 ${hiddenLogs.get(c.slug)})`) : "";
+  const hiddenNote = (c: ChannelCard) => <HiddenCount n={hiddenLogs.get(c.slug) ?? 0} />;
   // 게시물이 하나도 없는 채널은 날짜 대신 "게시물 없음" — 빈 날짜를 날짜 셈에 넣으면 "NaN주 전"이 나온다
   const lastActive = (c: ChannelCard) => (c.lastPost ? humanizeLastActive(c.lastPost, lang) : en ? "no posts yet" : "게시물 없음");
   const weekLine = (c: ChannelCard) =>

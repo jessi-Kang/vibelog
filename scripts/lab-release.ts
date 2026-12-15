@@ -7,6 +7,7 @@
  * - 글 → content/lab/<주제>/<날짜>.md (reviewUntil 줄을 지운다)
  * - 글이 쓴 메모 → content/lab-notes/<주제>.json, 리서치 → content/lab-research/<주제>/<id>.md
  * - 그 안의 Blob 그림 → public/media/lab/<주제>/ 로 내려받고 주소를 바꾼다
+ * 글이 되기 전 메모·리서치도 관리자가 "공개"를 누르면 같은 길로 옮긴다 — 그때는 visibility.yml이 바로 이 스크립트를 부른다.
  * 관리자가 검수 중에 "숨기기"를 눌렀으면 시각이 지나도 옮기기만 하고 숨긴 채 둔다(content/visibility.json이 앞선다).
  *
  * Blob 원본은 커밋이 올라간 뒤에 지운다 — 옮긴 파일을 올리지 못했는데 원본을 먼저 지우면 글이 사라진다.
@@ -18,6 +19,7 @@ import path from "node:path";
 import { hasBlob } from "../lib/channel-store";
 import { deleteLab, readPending, readReviewLogs } from "../lib/lab-blob";
 import { overrideOf } from "../lib/visibility";
+import { allLabTopics } from "../lib/lab";
 
 const ROOT = process.cwd();
 const LIST = path.join(ROOT, ".lab-release.json");
@@ -96,8 +98,42 @@ async function write(): Promise<void> {
     toDelete.push(log.url, ...moved.keys());
     released.push(`${log.topic}/${log.date}`);
   }
+  await releaseForced(toDelete, released);
   fs.writeFileSync(LIST, JSON.stringify({ released, toDelete }));
   console.log(released.length ? `공개: ${released.join(", ")}` : "공개할 랩로그 없음");
+}
+
+/**
+ * 글이 되기 전에 관리자가 "공개"를 누른 메모·리서치 (12/15) — 공개 예약과 상관없이 바로 레포로 옮긴다.
+ * 그림은 받아 오되 Blob의 그림 원본은 지우지 않는다 — 같은 소스를 쓴 검수 중 글이 아직 그 주소를 가리킬 수 있다
+ */
+async function releaseForced(toDelete: string[], released: string[]): Promise<void> {
+  for (const { slug: topic } of allLabTopics()) {
+    const pending = (await readPending(topic)).filter(
+      (p) => !toDelete.includes(p.url) && overrideOf(p.kind === "note" ? "lnote" : "research", `${topic}/${p.id}`) === "public",
+    );
+    if (!pending.length) continue;
+    const moved = new Map<string, string>();
+    const notesFile = path.join(ROOT, "content", "lab-notes", `${topic}.json`);
+    const notes = fs.existsSync(notesFile) ? (JSON.parse(fs.readFileSync(notesFile, "utf8")) as { id: string; at: string }[]) : [];
+    for (const p of pending) {
+      if (p.kind === "note") {
+        const n = JSON.parse(await localizeMedia(p.text, moved)) as { id: string; at: string };
+        if (!notes.some((x) => x.id === n.id)) notes.push(n);
+      } else {
+        const file = path.join(ROOT, "content", "lab-research", topic, `${p.id}.md`);
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, await localizeMedia(p.text, moved));
+      }
+      toDelete.push(p.url);
+      released.push(`${topic}/${p.id}`);
+    }
+    if (pending.some((p) => p.kind === "note")) {
+      notes.sort((a, b) => a.at.localeCompare(b.at));
+      fs.mkdirSync(path.dirname(notesFile), { recursive: true });
+      fs.writeFileSync(notesFile, `${JSON.stringify(notes, null, 2)}\n`);
+    }
+  }
 }
 
 async function cleanup(): Promise<void> {

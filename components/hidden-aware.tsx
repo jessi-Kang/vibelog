@@ -18,7 +18,7 @@ import { T } from "./lang";
 import { ViewTabs, type ViewTab } from "./view-tabs";
 import { ChannelPostsGrid, POST_KINDS, postKind, type GridPost } from "./channel-posts-grid";
 import { ShortsGrid } from "./shorts-grid";
-import { usePrivate, type PrivateDevlog } from "./private-data";
+import { HiddenCount, usePrivate, type PrivateDevlog } from "./private-data";
 import { livePostId, useLiveChannelPosts } from "./live-channel-posts";
 
 export type HiddenKind = "logs" | "dayLogs" | "channelPosts" | "shorts" | "labNotes" | "labResearch";
@@ -56,13 +56,16 @@ export function HiddenAwareTabs({ repo, on, label, tabs, live }: { repo: string;
   return <ViewTabs label={label} tabs={tabs.map(({ add, ...t }) => (add && t.count != null ? { ...t, count: t.count + h.count(add) } : t))} />;
 }
 
-/** "N편" — 숨긴 것이 있으면 몇 편이 숨긴 글인지 옆에 적는다 */
+/** "N편" — 숨긴 것이 있으면 옆에 눈 아이콘과 숨긴 글 수 */
 export function HiddenAwareCount({ repo, on, base, add, unit }: { repo: string; on: boolean; base: number; add: HiddenKind; unit: "posts" | "items" }) {
   const n = useHidden(repo, on).count(add);
   const total = base + n;
-  const ko = `${total}${unit === "posts" ? "편" : "개"}${n ? ` (숨긴 글 ${n})` : ""}`;
-  const en = `${total}${n ? ` (${n} hidden)` : ""}`;
-  return <T ko={ko} en={en} />;
+  return (
+    <>
+      <T ko={`${total}${unit === "posts" ? "편" : "개"}`} en={`${total}`} />
+      <HiddenCount n={n} />
+    </>
+  );
 }
 
 /** 채널 게시물 수 — 릴스·사진 갈래까지 숨긴 글의 게시물을 더해 다시 센다 */

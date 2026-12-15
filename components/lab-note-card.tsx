@@ -75,7 +75,7 @@ export function LabNoteCard({
         {n.hidden && n.until && <PublishAt at={n.until} />}
         <span className="ml-auto font-mono text-2xs tabular-nums text-muted">{new Date(new Date(n.at).getTime() + 9 * 3600_000).toISOString().slice(0, 10)}</span>
         {share && topic && n.id && !n.pending && !n.hidden && <ShareButton path={shareNotePath(`${topic}/${n.id}`)} />}
-        {topic && n.id && !n.pending && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} name={{ ko: n.text, en: n.textEn }} />}
+        {topic && n.id && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} name={{ ko: n.text, en: n.textEn }} />}
       </span>
       <p className="m-0 font-sans text-sm leading-relaxed text-ink-soft">{text}</p>
       {n.image && (

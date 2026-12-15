@@ -17,7 +17,7 @@ import { useLang } from "./lang";
 import { Card, EmptyState, SectionHeader, recentAside } from "./ui";
 import { ProjectIcon } from "./project-icon";
 import { AnonCard, LatestPanel, LOCK } from "./vibelog";
-import { HiddenChip, usePrivate } from "./private-data";
+import { HiddenChip, HiddenCount, usePrivate } from "./private-data";
 
 export function HomeLab({
   topics: publicTopics,
@@ -65,8 +65,7 @@ export function HomeLab({
   const icon = (t: LabCard, size: number) => (
     <ProjectIcon icon={labIcon(t)} size={size} className="flex-none self-center" style={{ color: projectColor(t.slug) }} />
   );
-  const hiddenNote = (t: LabCard) =>
-    hiddenLogs.has(t.slug) ? (en ? ` (${hiddenLogs.get(t.slug)} hidden)` : ` (숨긴 글 ${hiddenLogs.get(t.slug)})`) : "";
+  const hiddenNote = (t: LabCard) => <HiddenCount n={hiddenLogs.get(t.slug) ?? 0} />;
   // 프로젝트·채널 칸과 같은 갈래: 최근 7일 메모가 있는 주제는 카드, 나머지는 접힌 목록 (lib/commit-hours.ts splitResting)
   const { shown, rest, collapse } = splitResting(topics, (t) => t.lastNote, today);
   return (
