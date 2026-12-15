@@ -162,7 +162,7 @@ export function ShortsGrid({
               {/* 제목은 썸네일(훅 문장)과 중복이라 뺀다 — 메타 줄이 글로 가는 링크 */}
               <Link
                 href={href}
-                className="font-sans text-2xs tabular-nums text-muted transition-colors duration-150 hover:text-ink-soft"
+                className="hit self-start font-sans text-2xs tabular-nums text-muted transition-colors duration-150 hover:text-ink-soft"
               >
                 {/* 레포명은 썸네일 상단(vibelog · day NN)이 이미 말한다 */}
                 {fmtShort(s.date)} · {en ? "read the post" : "글 보기"}<Arrow />

@@ -80,7 +80,7 @@ export function AdminMenu() {
               setLeaving(true);
               void signOutAndReload();
             }}
-            className="flex min-h-11 cursor-pointer items-center whitespace-nowrap rounded-sm px-3 text-left text-sm text-ink-soft transition-colors duration-150 hover:bg-line hover:text-ink focus-visible:bg-line disabled:cursor-default disabled:text-muted"
+            className="flex min-h-[44px] cursor-pointer items-center whitespace-nowrap rounded-sm px-3 text-left text-sm text-ink-soft transition-colors duration-150 hover:bg-line hover:text-ink focus-visible:bg-line disabled:cursor-default disabled:text-muted"
           >
             {leaving ? (en ? "Signing out" : "로그아웃하는 중") : en ? "Sign out" : "로그아웃"}
           </button>

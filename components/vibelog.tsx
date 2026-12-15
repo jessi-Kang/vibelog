@@ -415,7 +415,7 @@ export function RunLog({
           type="button"
           onClick={() => setShown(rest > 0 ? Math.min(rows.length, shown + RUN_STEP) : RUN_FIRST)}
           aria-expanded={rest <= 0}
-          className="flex min-h-11 flex-none cursor-pointer items-center justify-center gap-1.5 border-t border-line font-sans text-xs text-muted transition-colors duration-150 hover:text-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent lg:hidden"
+          className="flex min-h-[44px] flex-none cursor-pointer items-center justify-center gap-1.5 border-t border-line font-sans text-xs text-muted transition-colors duration-150 hover:text-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent lg:hidden"
         >
           {rest > 0
             ? lang === "en"

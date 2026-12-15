@@ -139,7 +139,7 @@ function NameMenu({ name, items, label }: { name: ReactNode; items: MenuItem[]; 
         aria-controls={id}
         aria-label={label}
         onClick={() => setOpen(!open)}
-        className={`relative -mx-1.5 cursor-pointer rounded-md px-1.5 py-0.5 text-sm font-bold text-ink transition-colors duration-150 after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 hover:bg-panel2 ${open ? "bg-panel2" : ""}`}
+        className={`relative -mx-1.5 cursor-pointer rounded-md px-1.5 py-0.5 text-sm font-bold text-ink transition-colors duration-150 after:absolute after:inset-x-0 after:top-1/2 after:h-[44px] after:-translate-y-1/2 hover:bg-panel2 ${open ? "bg-panel2" : ""}`}
       >
         {name}
       </button>
@@ -207,7 +207,7 @@ function SubmitButton({ busy, disabled, children }: { busy: boolean; disabled: b
     <button
       type="submit"
       disabled={disabled || busy}
-      className="relative inline-flex min-h-[30px] cursor-pointer items-center rounded-lg bg-accent px-3 text-sm font-bold text-accent-ink transition-opacity duration-150 after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 hover:opacity-90 disabled:cursor-default disabled:opacity-50"
+      className="relative inline-flex min-h-[30px] cursor-pointer items-center rounded-lg bg-accent px-3 text-sm font-bold text-accent-ink transition-opacity duration-150 after:absolute after:inset-x-0 after:top-1/2 after:h-[44px] after:-translate-y-1/2 hover:opacity-90 disabled:cursor-default disabled:opacity-50"
     >
       {/* 2배·3배 화면에서 글자 잉크의 위아래 여백을 재서 맞췄다 — 1px은 위로 떴다 (10/11) */}
       <Lift by={-0.5}>{children}</Lift>
@@ -462,7 +462,7 @@ function Gate() {
       <button
         type="submit"
         aria-label={en ? "Sign in with Google to comment" : "Google로 로그인하고 댓글 쓰기"}
-        className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl border border-line pl-3.5 pr-3 text-left transition-colors duration-150 hover:border-line-strong"
+        className="flex min-h-[44px] w-full cursor-pointer items-center gap-2.5 rounded-xl border border-line pl-3.5 pr-3 text-left transition-colors duration-150 hover:border-line-strong"
       >
         <span className="flex-1 text-base text-muted">{en ? "Write a comment" : "댓글 쓰기"}</span>
         <span className="inline-flex items-center gap-1.5 text-xs leading-[14px] text-ink-soft">

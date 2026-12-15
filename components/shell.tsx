@@ -237,12 +237,12 @@ export function SiteHeader({ counts }: { counts?: TabCounts }) {
                 <span className="min-w-0 md:hidden">
                   <BackRow />
                 </span>
-                <Link href="/" className="hidden md:block">
+                <Link href="/" className="hit hidden md:block">
                   <Wordmark />
                 </Link>
               </>
             ) : (
-              <Link href="/">
+              <Link href="/" className="hit">
                 <Wordmark />
               </Link>
             )}

@@ -167,7 +167,9 @@ export function HomeStats({
   // 잔디도 같은 원료로 칠한다 — 같은 게시물이 빌드 기록과 새 게시물 양쪽에 있을 수 있어 시각으로 한 번만
   const uniq = (list: string[]) => [...new Set(list.filter((t) => !Number.isNaN(new Date(t).getTime())).map((t) => new Date(t).toISOString()))];
   const heatPosts = uniq([...posts.map((p) => p.at), ...postTimes]).map((at) => ({ at }));
-  const heatNotes = uniq(noteTimes).map((at) => ({ at }));
+  // 메모는 겹쳐 오는 길이 없다(공개 메모·숨긴 메모·공개 전 메모가 서로 다른 곳에서 온다) — 한꺼번에 올린 메모는
+  // 시각이 같아서, 시각으로 한 번만 세던 때는 8개가 5개로 나왔다 (12/15)
+  const heatNotes = noteTimes.filter((t) => !Number.isNaN(new Date(t).getTime())).map((at) => ({ at }));
   // 글이 나온 시간 — 칸을 흰 계열로 칠한다 (12/14). 관리자 화면은 숨긴 글·검수 중 랩로그도
   const heatLogs = uniq([...records.published, ...hiddenLogs.flatMap((d) => (d.publishedAt ? [d.publishedAt] : []))]).map((at) => ({ at }));
 
@@ -177,7 +179,7 @@ export function HomeStats({
       : [
           ["k", fresh?.week ?? storedWeek, <T key="k" ko="커밋" en="commits" />],
           ["p", weekTimes(postTimes), <T key="p" ko="게시물" en="posts" />],
-          ["n", weekTimes(noteTimes), <T key="n" ko="메모" en="notes" />],
+          ["n", noteTimes.filter((t) => !Number.isNaN(new Date(t).getTime()) && inWeek(kst(t))).length, <T key="n" ko="메모" en="notes" />],
           ["d", records.devlogs.filter(inWeek).length + hiddenOf("devlog"), <T key="d" ko="데브로그" en="devlogs" />],
           ["c", records.channelLogs.filter(inWeek).length + hiddenOf("channel"), <T key="c" ko="채널로그" en="channel logs" />],
           ["l", records.labLogs.filter(inWeek).length + hiddenOf("lab"), <T key="l" ko="랩로그" en="lab logs" />],

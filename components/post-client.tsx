@@ -994,7 +994,7 @@ export function PostClient({
         // utm_source로 글 맨 아래에 있는 이 링크를 눌렀는지 센다 — 무료 요금제의 방문 통계는 클릭
         // 이벤트를 못 받지만 들어온 주소의 utm 값은 나눠서 보여 준다
         href={hidden ? projectHref : `${projectHref}?utm_source=post-end`}
-        className="self-start font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85"
+        className="hit self-start font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85"
       >
         {en ? `More days of ${projectName}` : `${projectName}의 다른 날`}<Arrow />
       </Link>
