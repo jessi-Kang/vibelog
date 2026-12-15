@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T14:58:35.228Z",
+  "updatedAt": "2026-12-15T16:25:41.524Z",
   "account": {
     "days": {
       "2026-12-07": {
@@ -34,16 +34,16 @@
         "followers": 59
       },
       "2026-12-16": {
-        "reach": 169
+        "reach": 196
       }
     },
     "followers": 59,
     "week": {
-      "views": 6192,
-      "reach": 4734,
-      "interactions": 194,
+      "views": 6222,
+      "reach": 4754,
+      "interactions": 195,
       "engaged": 148,
-      "likes": 83,
+      "likes": 84,
       "shares": 3,
       "saves": 98
     },
@@ -58,11 +58,11 @@
         "saves": 96
       },
       "2026-12-15": {
-        "views": 6192,
-        "reach": 4734,
-        "interactions": 194,
+        "views": 6222,
+        "reach": 4754,
+        "interactions": 195,
         "engaged": 148,
-        "likes": 83,
+        "likes": 84,
         "shares": 3,
         "saves": 98
       }
@@ -150,14 +150,14 @@
           "skipRate": 65
         },
         "2026-12-15": {
-          "views": 1559,
+          "views": 1560,
           "reach": 1374,
           "saved": 28,
           "shares": 0,
           "likes": 15,
           "comments": 0,
           "avgWatch": 31.4,
-          "skipRate": 65
+          "skipRate": 64.9
         }
       }
     },
@@ -242,13 +242,13 @@
           "skipRate": 59.6
         },
         "2026-12-15": {
-          "views": 2879,
-          "reach": 2348,
+          "views": 2880,
+          "reach": 2350,
           "saved": 64,
           "shares": 2,
           "likes": 38,
           "comments": 0,
-          "avgWatch": 27.3,
+          "avgWatch": 27.2,
           "skipRate": 59.6
         }
       }
@@ -295,7 +295,7 @@
           "likes": 8,
           "comments": 0,
           "avgWatch": 11.2,
-          "skipRate": 70
+          "skipRate": 70.2
         }
       }
     },
@@ -366,14 +366,14 @@
       "postedAt": "2026-12-15T08:36:36.000Z",
       "snaps": {
         "2026-12-15": {
-          "views": 184,
-          "reach": 168,
+          "views": 212,
+          "reach": 191,
           "saved": 2,
           "shares": 0,
-          "likes": 2,
+          "likes": 3,
           "comments": 0,
-          "avgWatch": 13,
-          "skipRate": 75.9
+          "avgWatch": 12.4,
+          "skipRate": 76.9
         }
       }
     }
