@@ -130,5 +130,30 @@
       }
     ],
     "imageNote": "Claude Projects 대화의 내 메시지 말풍선(글자는 모자이크로 가림) 아래에 Claude가 남긴 👀 1 반응과 반응 추가 버튼이 있다."
+  },
+  {
+    "at": "2026-12-13T21:05:40Z",
+    "tool": "Muse",
+    "task": "스터디노트(한국어 공부 계정) 인스타그램 게시물 표지 편집",
+    "text": "Muse로 인스타그램 게시물 편집을 해 봤는데 생각보다 훨씬 쉬웠다. 쓰는 사람이 아직 많지 않아서인지 답도 빨랐고, 작업할 인스타그램 게시물을 콕 집어서 맡길 수 있네. 한국어 공부 계정 표지로 해 봤는데 인스타그램 작업엔 꽤 쓸모 있을 것 같은데?",
+    "textEn": "I tried editing an Instagram post with Muse, and it was much easier than I expected. Maybe because not many people use it yet, replies came back fast, and I could point it at a specific Instagram post to work on. I tried it on a cover for my Korean-study account, and it looks genuinely useful for Instagram work.",
+    "width": 1460,
+    "height": 1560,
+    "marks": [
+      {
+        "x": 0.021,
+        "y": 0.397,
+        "w": 0.23,
+        "h": 0.264
+      },
+      {
+        "x": 0.528,
+        "y": 0.491,
+        "w": 0.23,
+        "h": 0.264
+      }
+    ],
+    "id": "n-20261214-0605-3b2aab",
+    "image": "/media/lab/ai-tools/muse-instagram-edit.jpg"
   }
 ]
