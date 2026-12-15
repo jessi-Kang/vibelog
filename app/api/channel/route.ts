@@ -14,6 +14,8 @@ import { ChannelRecordError, parseChannelRecord, skipsChannelLog } from "@/lib/c
 import { hasBlob, storeChannelRecord } from "@/lib/channel-store";
 import { fillYoutubeRecord } from "@/lib/channel-youtube";
 import { checkSafety, fmtSafety } from "@/scripts/safety";
+import { worklogProblems } from "@/lib/worklog-check";
+import { isWorklogChannel } from "@/lib/worklog";
 
 export const dynamic = "force-dynamic";
 /** 릴스 영상을 Blob으로 복사하는 데 시간이 걸린다 (lib/channel-store.ts MAX_VIDEO_BYTES) */
@@ -58,6 +60,13 @@ export async function POST(req: Request) {
   } catch (e) {
     if (e instanceof ChannelRecordError) return json({ error: e.message }, 400);
     throw e;
+  }
+
+  // 작업 기록은 보낸 문장이 그대로 채널 페이지에 실린다 — 대화를 옮겨 적었거나 문체 검사에 걸리면 받지 않고
+  // 걸린 문장과 고칠 방향을 돌려준다. 보낸 쪽이 고쳐 다시 보내면 된다 (lib/worklog-check.ts)
+  if (isWorklogChannel(record.channel)) {
+    const problems = worklogProblems([record.caption, record.intent]);
+    if (problems.length) return json({ error: "작업 기록 문장을 고쳐 다시 보내 주세요", problems }, 422);
   }
 
   const safety = await checkSafety([record.title, record.caption, record.prompt, record.intent].filter(Boolean).join("\n\n"));
