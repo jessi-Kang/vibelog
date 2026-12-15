@@ -1,0 +1,23 @@
+# 프로덕션 배포가 끝나면 최근에 바뀐 주소를 IndexNow로 알린다 (scripts/indexnow.mjs).
+# 새 글이 Bing·네이버 검색과 Bing을 읽는 AI 답변에 며칠 늦게 잡히던 것을 줄이려고 둔다. 비용 없음
+name: indexnow
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/indexnow.mjs
+      - run: node scripts/indexnow.mjs
