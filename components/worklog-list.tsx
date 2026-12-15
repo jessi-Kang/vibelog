@@ -19,7 +19,7 @@ import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { Arrow, EmptyState } from "./ui";
 import { sharedFetch } from "@/lib/shared-fetch";
 import { postPath } from "@/lib/post-id";
-import { wlogId, type WorklogItem } from "@/lib/worklog";
+import { wlogId, WORKLOG_TYPE_LABEL, type WorklogItem, type WorklogType } from "@/lib/worklog";
 
 const PAGE = 20;
 /** 서버가 CDN에 1분 두므로 그만큼 지나면 다시 받는다 */
@@ -52,6 +52,14 @@ export function useLiveWorklog(slug: string | undefined, known: Pick<WorklogItem
   const seen = new Set(known.map((k) => k.key));
   return items.filter((w) => !seen.has(w.key));
 }
+
+/** 종류 뱃지 색 — git log 커밋 타입과 같다: 고침 주황(fix), 새로 만듦 민트(feat), 나머지 회색 */
+const TYPE_TONE: Record<WorklogType, string> = {
+  fix: "bg-warn-soft text-warn",
+  feat: "bg-accent-soft text-accent",
+  check: "bg-panel2 text-ink-soft",
+  flow: "bg-panel2 text-ink-soft",
+};
 
 const kst = (at: string) => new Date(new Date(at).getTime() + 9 * 3600_000);
 const dayKey = (at: string) => kst(at).toISOString().slice(0, 10);
@@ -122,6 +130,11 @@ export function WorklogList({ slug, items: published, privateView = false }: { s
                 >
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-2xs tabular-nums text-muted">{timeOf(w.at)}</span>
+                    {w.type && (
+                      <span className={`inline-flex h-6 items-center rounded-sm px-2 font-sans text-2xs font-bold ${TYPE_TONE[w.type]}`}>
+                        {WORKLOG_TYPE_LABEL[w.type][en ? "en" : "ko"]}
+                      </span>
+                    )}
                     {/* 공유·숨김은 리서치 줄과 같은 크기·간격으로 — 숨김 상태는 눈 아이콘이 보여 준다 */}
                     <span className="ml-auto flex flex-none items-center gap-3">
                       {!w.hidden && <ShareButton path={`/s/w/${slug}/${w.key}`} />}

@@ -14,11 +14,27 @@ export const worklogSlug = (parent: string) => `${parent}${WORKLOG_SUFFIX}`;
 /** 작업 기록 채널이 기록을 모으는 채널 — 작업 기록 채널이 아니면 undefined */
 export const worklogParent = (slug: string) => (isWorklogChannel(slug) ? slug.slice(0, -WORKLOG_SUFFIX.length) : undefined);
 
+/**
+ * 작업 기록 종류 — 시간 옆 뱃지 (12/16, 시안 /channel-log/worklog-type-mock B안 옅은 판). 색은 글 아래 git log의 커밋 타입과 같다:
+ * 고침은 fix처럼 주황, 새로 만듦은 feat처럼 민트, 검사·절차는 회색. 보내는 쪽이 `type`으로 고르고, 받는 주소가 없거나 모르는 값이면 거절한다.
+ */
+export const WORKLOG_TYPES = ["fix", "check", "flow", "feat"] as const;
+export type WorklogType = (typeof WORKLOG_TYPES)[number];
+export const isWorklogType = (v: unknown): v is WorklogType => typeof v === "string" && (WORKLOG_TYPES as readonly string[]).includes(v);
+export const WORKLOG_TYPE_LABEL: Record<WorklogType, { ko: string; en: string }> = {
+  fix: { ko: "고침", en: "Fix" },
+  check: { ko: "검사", en: "Check" },
+  flow: { ko: "절차", en: "Process" },
+  feat: { ko: "새로 만듦", en: "New" },
+};
+
 export interface WorklogItem {
   /** 받은 기록의 열쇠 (lib/channel-record.ts recordKey) — 숨김·공유 주소에 쓴다 */
   key: string;
   /** 일을 한 시각 (ISO) */
   at: string;
+  /** 기록 종류 — 시간 옆 뱃지. 종류를 받기 전에 들어온 기록은 없을 수 있다 */
+  type?: WorklogType;
   /** 무슨 일이 있었나 — 보낸 기록의 caption */
   text: string;
   textEn?: string;

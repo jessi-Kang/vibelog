@@ -33,6 +33,8 @@ export interface ChannelRecord {
   mediaType?: ChannelMediaType;
   /** 릴스 영상 주소 — 라우트가 Blob으로 복사한 뒤 그 주소로 바꾼다 */
   video?: string;
+  /** 작업 기록 종류 (lib/worklog.ts WORKLOG_TYPES) — 작업 기록 채널만 보낸다. 모르는 값은 그대로 두고 라우트가 거절한다 */
+  type?: string;
 }
 
 /**
@@ -173,6 +175,7 @@ export function parseChannelRecord(body: unknown, now = new Date()): ChannelReco
     // 형식을 안 보냈어도 영상 주소가 있으면 릴스다
     mediaType: mediaType(b.mediaType) ?? (video ? "reel" : undefined),
     ...(video ? { video } : {}),
+    ...(typeof b.type === "string" && b.type.trim() ? { type: b.type.trim().toLowerCase().slice(0, 20) } : {}),
   };
 }
 
