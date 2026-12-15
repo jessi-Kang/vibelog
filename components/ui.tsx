@@ -2,7 +2,7 @@
  * 코어 UI — .claude/skills/vibelog-design/components/{core,navigation,feedback} 재구현.
  * 값(색·크기·간격·라운드)은 핸드오프 그대로, 표현만 Tailwind로.
  */
-import Link from "next/link";
+import Link from "@/components/intent-link";
 import type { ReactNode, CSSProperties } from "react";
 
 export function Wordmark({ size = 18 }: { size?: number }) {

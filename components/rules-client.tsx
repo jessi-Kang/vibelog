@@ -8,7 +8,7 @@ import { useLang } from "@/components/lang";
 import { PageContainer } from "@/components/page-container";
 import { Arrow, SectionHeader } from "@/components/ui";
 import { DocLayout } from "@/components/doc-layout";
-import Link from "next/link";
+import Link from "@/components/intent-link";
 
 type L = { ko: string; en: string };
 

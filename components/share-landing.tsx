@@ -6,7 +6,7 @@
  * 옮기기 전 잠깐 보이는 판에도 그 콘텐츠와 링크를 둔다.
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/intent-link";
 import { useEffect } from "react";
 import { T } from "./lang";
 import { Arrow } from "./ui";

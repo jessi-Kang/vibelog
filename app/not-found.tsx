@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/intent-link";
 import { PageContainer } from "@/components/page-container";
 import { Arrow, EmptyState } from "@/components/ui";
 import { T } from "@/components/lang";

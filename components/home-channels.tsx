@@ -7,7 +7,7 @@
  * 채널로그 수만 적힌 목록 한 줄로 두던 것을, 채널이 늘어도 활발한 채널이 먼저 보이게 미리 바꿨다.
  * 공개 전 채널(lib/channels.ts PUBLIC_CHANNELS 밖)은 관리자에게만 "숨김" 칩과 함께 끼워 넣는다.
  */
-import Link from "next/link";
+import Link from "@/components/intent-link";
 import { useEffect, useState } from "react";
 import { splitResting, todayKst } from "@/lib/commit-hours";
 import { AnonCard, LatestPanel, LOCK } from "./vibelog";
