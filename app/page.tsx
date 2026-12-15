@@ -100,8 +100,10 @@ export default function Home() {
     </section>
   );
 
+  // 폰에서는 최근 로그가 통계 바로 아래에 온다 — 프로젝트·채널·실험실 칸과 실행 기록을 다 지나야
+  // 글이 나왔다 (12/15). 오른쪽 열이 폰에서는 contents라 이 칸만 맨 앞으로 끌어올리고 실행 기록은 맨 끝에 남는다
   const recentSection = (
-    <section className="flex flex-col gap-3.5">
+    <section className="order-first flex flex-col gap-3.5 md:order-none">
       <SectionHeader
         title={<T ko="최근 로그" en="Recent logs" />}
         aside={devlogs.length ? <><T ko="전체" en="all" /><Arrow /></> : undefined}
@@ -193,9 +195,10 @@ export default function Home() {
           <HomeLab topics={getLabList()} buildDate={todayKST()} />
         </div>
         {/* md:items-start는 md 2열 그리드용 — lg 세로 flex에서는 stretch로 되돌려야 카드 폭이 열에 맞는다 */}
-        <div className="flex flex-col gap-10 md:grid md:grid-cols-2 md:items-start md:gap-6 lg:flex lg:flex-col lg:items-stretch lg:gap-12">
-          {runSection}
+        {/* 최근 로그가 실행 기록보다 먼저다 — 데스크톱에서 실행 기록 판이 위에 있어 글이 첫 화면 밖으로 밀렸다 (12/15) */}
+        <div className="contents md:grid md:grid-cols-2 md:items-start md:gap-6 lg:flex lg:flex-col lg:items-stretch lg:gap-12">
           {recentSection}
+          {runSection}
         </div>
       </div>
     </PageContainer>
