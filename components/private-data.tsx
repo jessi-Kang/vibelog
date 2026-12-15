@@ -12,6 +12,7 @@ import type { LabResearchCard, PendingNote } from "@/lib/lab-sources";
 import { sharedFetch } from "@/lib/shared-fetch";
 import { fetchNotes } from "./notify-bell";
 import { useLang } from "./lang";
+import { EyeOff } from "./visibility-toggle";
 
 export interface PrivateDevlog {
   repo: string;
@@ -92,9 +93,8 @@ export function usePrivate(): PrivateData | null {
   return data;
 }
 
-/** "숨김" 칩 — 지금 방문자에게는 안 보인다는 것과, 무엇을 숨겨서 그런지를 알린다.
- * "숨김" 한 낱말만 쓰던 때는 글 목록에서 채널 이름 옆에 붙어 채널이 숨겨진 것처럼 읽혔다 (12/12).
- * 대상 페이지 자신(글·채널·프로젝트 페이지)에서는 눈 아이콘이 상태를 보여 주므로 칩을 두지 않는다 */
+/** 숨김 표시 — 지금 방문자에게는 안 보인다는 것을 눈 아이콘 하나로 알린다. 글자 칩("숨긴 글" 등)은 12/15에 모두 아이콘으로 바꿨다 —
+ * 숨김·공개 버튼과 같은 눈 모양이라 따로 읽을 말이 없다. 무엇을 숨겨서 그런지는 읽기 도구 이름(aria-label)과 마우스를 올린 설명에 남긴다 */
 const HIDDEN_LABEL: Record<HiddenBy, { ko: string; en: string }> = {
   post: { ko: "숨긴 글", en: "hidden post" },
   channel: { ko: "숨긴 채널", en: "hidden channel" },
@@ -121,16 +121,30 @@ export function PublishAt({ at }: { at: string }) {
 export function HiddenChip({ by, until }: { by: HiddenBy; until?: string }) {
   const { lang } = useLang();
   const l = HIDDEN_LABEL[by];
-  const chip = (
-    <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-xs border border-line-strong px-1.5 py-px font-sans text-2xs font-medium leading-normal text-muted">
-      {lang === "en" ? l.en : l.ko}
+  const label = lang === "en" ? l.en : l.ko;
+  const icon = (
+    <span role="img" aria-label={label} title={label} className="inline-flex shrink-0 items-center self-center text-muted">
+      <EyeOff size={14} />
     </span>
   );
-  if (!until) return chip;
+  if (!until) return icon;
   return (
     <span className="inline-flex shrink-0 items-center gap-1.5">
-      {chip}
+      {icon}
       <PublishAt at={until} />
+    </span>
+  );
+}
+
+/** 숨긴 글 수 — "랩로그 3편" 옆에 눈 아이콘과 숫자만 붙인다 (글자 "(숨긴 글 N)"을 대신한다) */
+export function HiddenCount({ n }: { n: number }) {
+  const { lang } = useLang();
+  if (!n) return null;
+  const label = lang === "en" ? `${n} hidden` : `숨긴 글 ${n}`;
+  return (
+    <span role="img" aria-label={label} title={label} className="ml-1.5 inline-flex items-center gap-0.5 align-[-2px] text-muted">
+      <EyeOff size={13} />
+      <span aria-hidden="true">{n}</span>
     </span>
   );
 }
