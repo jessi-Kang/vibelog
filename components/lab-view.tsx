@@ -103,6 +103,7 @@ export function LabView({ topic, logs, research, hidden = false }: { topic: LabT
             title={<T ko={d.title} en={d.titleEn ?? d.title} />}
             summary={d.summary ? <T ko={d.summary} en={d.summaryEn ?? d.summary} /> : undefined}
             last={i === logs.length - 1}
+            thumbs={[...new Set((d.lab?.notes ?? []).map((n) => n.image).filter((x): x is string => Boolean(x)))].map((src) => ({ src, shape: "capture" as const }))}
             meta={[{ text: <SourceCount notes={d.lab?.notes.length ?? 0} research={d.lab?.research?.length ?? 0} /> }]}
           />
         ))}
@@ -143,7 +144,7 @@ export function LabView({ topic, logs, research, hidden = false }: { topic: LabT
             { key: "logs", ko: "랩로그", en: "Lab log", count: logs.length, body: timeline, add: "logs" },
             // 메모와 리서치는 탭을 나눈다 — 한 목록에 섞으니 짧은 메모 사이에 긴 리서치가 묻혔다 (12/13)
             { key: "notes", ko: "메모", en: "Notes", count: notes.length, body: notesTab, source: true, add: "labNotes" },
-            { key: "research", ko: "리서치", en: "Research", count: research.length, body: researchTab, source: true, add: "labResearch" },
+            { key: "research", ko: "리서치", en: "Research", count: research.length, body: researchTab, source: true, add: "labResearch", optional: true },
           ]}
         />
       </div>
