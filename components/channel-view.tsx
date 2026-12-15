@@ -129,6 +129,10 @@ export function ChannelView({ channel, logs, hidden = false }: { channel: Channe
             title={<T ko={d.title} en={d.titleEn ?? d.title} />}
             summary={d.summary ? <T ko={d.summary} en={d.summaryEn ?? d.summary} /> : undefined}
             last={i === logs.length - 1}
+            thumbs={(d.channel?.posts ?? [])
+              .filter((p) => p.image)
+              .sort((a, b) => a.postedAt.localeCompare(b.postedAt))
+              .map((p) => ({ src: p.image!, shape: "cover" as const }))}
             meta={[
               {
                 text: (

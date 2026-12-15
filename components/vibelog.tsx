@@ -3,6 +3,7 @@
  * 라벨은 전역 언어 설정을 따르고, 데이터 텍스트(제목 등)는 호출부가
  * <T>로 언어별 값을 넘긴다 (props가 ReactNode인 이유). */
 import Link from "next/link";
+import Image from "next/image";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { Project } from "@/lib/content";
 import { RUN_LOGS, runLogGroups, type RunLog as RunLogData, type RunLogId, type RunLogLine } from "@/lib/run-log";
@@ -439,6 +440,7 @@ export function DevlogTimelineEntry({
   meta,
   last,
   hollow,
+  thumbs,
 }: {
   href: string;
   date: ReactNode;
@@ -447,6 +449,9 @@ export function DevlogTimelineEntry({
   summary?: ReactNode;
   meta: (string | { text: ReactNode; tone?: "warn" | "accent" | "soft" })[];
   last?: boolean;
+  /** 글의 원료 그림 — 채널로그는 게시물 표지(3:4), 랩로그는 메모 캡처(16:10). 목록에서 "게시물 3개"만으로는
+      무엇을 모아 쓴 글인지 보이지 않았다 (12/15). 꾸밈 그림이라 alt는 비우고 넷까지만 */
+  thumbs?: { src: string; shape: "cover" | "capture" }[];
   /** 빈 점 — 그날 한 일이 아닌 글(프로젝트 소개 글)을 하루 글과 구분한다 */
   hollow?: boolean;
 }) {
@@ -486,6 +491,18 @@ export function DevlogTimelineEntry({
           </p>
         )}
         <MonoMeta items={meta} />
+        {thumbs && thumbs.length > 0 && (
+          <div className="mt-1.5 flex gap-2" aria-hidden>
+            {thumbs.slice(0, 4).map((t) => (
+              <span
+                key={t.src}
+                className={`relative block flex-none overflow-hidden rounded-sm border border-line bg-panel2 ${t.shape === "cover" ? "aspect-[3/4] w-14 md:w-16" : "aspect-[16/10] w-24 md:w-28"}`}
+              >
+                <Image src={t.src} alt="" fill sizes={t.shape === "cover" ? "64px" : "112px"} className="object-cover" />
+              </span>
+            ))}
+          </div>
+        )}
       </div>
     </Link>
   );

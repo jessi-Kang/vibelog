@@ -51,9 +51,15 @@ function useHidden(repo: string, on: boolean, live = false) {
 }
 
 /** 탭 — add가 붙은 탭은 숨긴 것까지 센다 */
-export function HiddenAwareTabs({ repo, on, label, tabs, live }: { repo: string; on: boolean; label: string; tabs: (ViewTab & { add?: HiddenKind })[]; live?: boolean }) {
+/** `optional` 탭은 (관리자에게 보이는 숨긴 것까지 더해) 0개면 두지 않는다 — 성과 탭처럼 값이 없으면 탭이 없다.
+ *  "리서치 0" 탭을 눌러도 빈 화면만 나왔다 (12/15) */
+export function HiddenAwareTabs({ repo, on, label, tabs, live }: { repo: string; on: boolean; label: string; tabs: (ViewTab & { add?: HiddenKind; optional?: boolean })[]; live?: boolean }) {
   const h = useHidden(repo, on, live);
-  return <ViewTabs label={label} tabs={tabs.map(({ add, ...t }) => (add && t.count != null ? { ...t, count: t.count + h.count(add) } : t))} />;
+  const shown = tabs
+    .map(({ add, ...t }) => (add && t.count != null ? { ...t, count: t.count + h.count(add) } : t))
+    .filter(({ optional, count }, i) => i === 0 || !optional || (count ?? 0) > 0)
+    .map(({ optional: _o, ...t }) => t);
+  return <ViewTabs label={label} tabs={shown} />;
 }
 
 /** "N편" — 숨긴 것이 있으면 옆에 눈 아이콘과 숨긴 글 수 */

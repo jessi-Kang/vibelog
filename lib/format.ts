@@ -46,3 +46,9 @@ export function fmtKstStamp(iso: string): string {
   const p = (n: number) => String(n).padStart(2, "0");
   return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
 }
+
+/** 영상 길이(초) → "1:05". "0:초"로만 찍던 때는 60초를 넘는 쇼츠가 "0:65"로 나왔다 (12/15) */
+export function fmtDuration(sec: number): string {
+  const s = Math.round(sec);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
