@@ -7,7 +7,7 @@
 import { youtubeId } from "./channel-insights";
 import type { ChannelRecord } from "./channel-record";
 
-async function isShort(id: string): Promise<boolean> {
+export async function isShort(id: string): Promise<boolean> {
   try {
     const res = await fetch(`https://www.youtube.com/shorts/${id}`, { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(6_000) });
     if (res.status === 200) return true;

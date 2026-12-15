@@ -242,6 +242,7 @@ export interface ChannelPostRef {
 
 /** 반응 섹션 아래 판정 카드 한 장 — 코드가 낸 숫자와 판정 그대로 (frontmatter reactions) */
 export interface ChannelReaction {
+  platform?: "youtube";
   postedAt: string;
   type: "reel" | "post";
   caption: string;
@@ -258,7 +259,7 @@ export interface ChannelPostInfo {
   reactions?: ChannelReaction[];
 }
 
-const METRIC_KEYS = new Set(["skipRate", "avgWatch", "saves1k", "reach", "profileVisits"]);
+const METRIC_KEYS = new Set(["skipRate", "avgWatch", "saves1k", "reach", "profileVisits", "subs1k", "views", "avgPct"]);
 const VERDICTS = new Set(["good", "same", "bad"]);
 
 function parseReactions(v: unknown): ChannelReaction[] {
@@ -268,6 +269,7 @@ function parseReactions(v: unknown): ChannelReaction[] {
     .filter((r) => r.type === "reel" || r.type === "post")
     .slice(0, 20)
     .map((r) => ({
+      ...(r.platform === "youtube" ? { platform: "youtube" as const } : {}),
       postedAt: String(r.postedAt ?? ""),
       type: r.type as "reel" | "post",
       caption: String(r.caption ?? "").slice(0, 200),

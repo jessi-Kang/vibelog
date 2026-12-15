@@ -9,12 +9,12 @@
  * 식별색은 최근 게시물 4개에만 주고(--color-post-1..4), 그보다 오래된 게시물은 회색이다 — 색을 돌려 쓰지 않는다.
  */
 import { captionTitle } from "@/lib/caption-title";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useLang } from "./lang";
 import { fmtNum } from "@/lib/format";
-import { multiKind, type InsightPostView, type InsightsView } from "@/lib/channel-insights";
+import { multiKind, type InsightPlatform, type InsightPostView, type InsightsView, type PostSnap } from "@/lib/channel-insights";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { shareCpostPath } from "./share";
 import { POST_COVER, PlayMark, StackMark, postMedia, postMediaLabel } from "./channel-posts-grid";
@@ -35,6 +35,68 @@ const per1k = (v: number | undefined, views: number | undefined) =>
   v === undefined || !views || views < 100 ? undefined : Math.round((v / views) * 10000) / 10;
 const mean = (xs: number[]) => Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 10) / 10;
 const compact = (n: number) => (n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${Math.round(n / 100) / 10}k` : String(n));
+
+// ---- 플랫폼마다 다른 값 이름 (12/15 유튜브) ----
+//
+// 인스타와 유튜브는 같은 화면 짜임에 값 이름만 다르다 — 유튜브에는 도달·저장이 없어 조회·참여 조회·구독으로 바꿔 부르고,
+// 쇼츠의 "넘긴 비율"은 3초 기준이 아니라 조회 중 참여 조회가 되지 못한 몫이다(scripts/channel-insights-youtube.ts).
+type Pair = readonly [string, string];
+interface Terms {
+  yt: boolean;
+  reel: Pair;
+  post: Pair;
+  plays: Pair;
+  reach: Pair;
+  /** 날짜별 막대의 값 이름 */
+  dayValue: Pair;
+  dayTitle: Pair;
+  skip: Pair;
+  skipAxis: Pair;
+  /** 저장 칸 — 유튜브는 구독 */
+  keep: Pair;
+  keepOf: (s: PostSnap) => number | undefined;
+  followers: Pair;
+  reach7: Pair;
+  less: Pair;
+  more: Pair;
+}
+const IG: Terms = {
+  yt: false,
+  reel: ["릴스", "Reel"],
+  post: ["사진", "Photo"],
+  plays: ["재생", "Plays"],
+  reach: ["도달", "Reach"],
+  dayValue: ["도달한 계정", "accounts reached"],
+  dayTitle: ["날짜별 도달한 계정과 게시", "Accounts reached by day, and posts"],
+  skip: ["3초 이탈", "3s skip"],
+  skipAxis: ["3초 안에 넘긴 비율(%) · 낮을수록 좋음", "Skipped within 3 seconds (%) · lower is better"],
+  keep: ["저장", "Saves"],
+  keepOf: (s) => s.saved,
+  followers: ["팔로워", "Followers"],
+  reach7: ["7일 도달", "7-day reach"],
+  less: ["적게 감", "less reach"],
+  more: ["멀리 감", "more reach"],
+};
+const YT: Terms = {
+  yt: true,
+  reel: ["쇼츠", "Short"],
+  post: ["영상", "Video"],
+  plays: ["조회", "Views"],
+  reach: ["참여 조회", "Engaged"],
+  dayValue: ["조회", "views"],
+  dayTitle: ["날짜별 조회와 게시", "Views by day, and posts"],
+  skip: ["넘긴 비율", "Swiped"],
+  skipAxis: ["보지 않고 넘긴 비율(%) · 낮을수록 좋음", "Swiped away (%) · lower is better"],
+  keep: ["구독", "Subs"],
+  keepOf: (s) => s.follows,
+  followers: ["구독자", "Subscribers"],
+  reach7: ["7일 조회", "7-day views"],
+  less: ["적게 봄", "fewer views"],
+  more: ["많이 봄", "more views"],
+};
+const TermsCtx = createContext<Terms>(IG);
+const useTerms = () => useContext(TermsCtx);
+const tw = (pair: Pair, en: boolean) => pair[en ? 1 : 0];
 
 /** 축 끝값 — 1·1.5·2·2.5·3·4·5·6·8·10 단위로 올린다 */
 function niceMax(v: number): number {
@@ -108,6 +170,7 @@ const Grid2 = ({ children }: { children: ReactNode }) => (
 const REACH_DAYS = 30;
 
 function ReachColumns({ days, posts, en }: { days: InsightsView["days"]; posts: InsightPostView[]; en: boolean }) {
+  const t = useTerms();
   const last = days.filter((d) => d.reach !== undefined).slice(-REACH_DAYS);
   const byDay = new Map<string, InsightPostView[]>();
   for (const p of [...posts].reverse()) byDay.set(kstDay(p.postedAt), [...(byDay.get(kstDay(p.postedAt)) ?? []), p]);
@@ -126,7 +189,7 @@ function ReachColumns({ days, posts, en }: { days: InsightsView["days"]; posts: 
         const y = (n: number) => T + (H - T - B) * (1 - n / max);
         const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(max * f));
         return (
-          <Svg w={W} h={H} label={`${en ? "Accounts reached by day" : "날짜별 도달한 계정"}: ${last.map((d) => `${md(d.date)} ${d.reach}`).join(", ")}`}>
+          <Svg w={W} h={H} label={`${tw(t.dayTitle, en)}: ${last.map((d) => `${md(d.date)} ${d.reach}`).join(", ")}`}>
             {ticks.map((n) => (
               <g key={n}>
                 <line x1={L} x2={W - R} y1={y(n)} y2={y(n)} stroke={GRID} />
@@ -144,7 +207,7 @@ function ReachColumns({ days, posts, en }: { days: InsightsView["days"]; posts: 
                 <g key={d.date}>
                   {n > 0 && (
                     <path d={colPath(cx - w / 2, y(0), w, y(n))} fill={AXIS}>
-                      <desc>{`${md(d.date)} ${en ? "accounts reached" : "도달한 계정"} ${fmtNum(n)}${ps.length ? ` · ${en ? "posted" : "게시"} ${ps.map((q) => `#${q.n}`).join(" ")}` : ""}`}</desc>
+                      <desc>{`${md(d.date)} ${tw(t.dayValue, en)} ${fmtNum(n)}${ps.length ? ` · ${en ? "posted" : "게시"} ${ps.map((q) => `#${q.n}`).join(" ")}` : ""}`}</desc>
                     </path>
                   )}
                   {n >= max * 0.05 && bw >= 30 && (
@@ -173,20 +236,25 @@ function ReachColumns({ days, posts, en }: { days: InsightsView["days"]; posts: 
 }
 
 const REACTIONS = [
-  ["saved", "저장", "Saves"],
+  ["keep", "저장", "Saves"],
   ["shares", "공유", "Shares"],
   ["comments", "댓글", "Comments"],
   ["likes", "좋아요", "Likes"],
 ] as const;
 
 function ReactionMultiples({ posts, en }: { posts: InsightPostView[]; en: boolean }) {
-  const vals = REACTIONS.map(([k]) => posts.map((p) => per1k(p.latest[k], p.latest.views)));
+  const t = useTerms();
+  const vals = REACTIONS.map(([k]) => posts.map((p) => per1k(k === "keep" ? t.keepOf(p.latest) : p.latest[k], p.latest.views)));
+  const plays = tw(t.plays, false);
   const known = vals.flat().filter((v): v is number => v !== undefined);
   // 네 칸이 같은 높이 자를 쓴다 — 칸끼리도 비교되게
   const gmax = Math.max(1, ...known) * 1.15;
   return (
     <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 sm:[grid-template-columns:repeat(auto-fit,minmax(130px,1fr))]">
-      {REACTIONS.map(([k, ko, enName], mi) => (
+      {REACTIONS.map(([k, ko0, enName0], mi) => {
+        const ko = k === "keep" ? tw(t.keep, false) : ko0;
+        const enName = k === "keep" ? tw(t.keep, true) : enName0;
+        return (
         <div key={k} className="min-w-0 rounded-md border border-line bg-panel2 px-2.5 pb-1.5 pt-2.5 sm:px-3.5">
           <div className="mb-1.5 text-sm text-ink-soft">{en ? enName : ko}</div>
           <Measured minH={130}>
@@ -200,7 +268,7 @@ function ReactionMultiples({ posts, en }: { posts: InsightPostView[]; en: boolea
               // 막대 사이가 좁으면 소수점 값이 옆 값과 겹쳤다("14.614.5") — 좁을 때는 정수로 줄인다 (12/14)
               const tight = bw + gap < 36;
               return (
-                <Svg w={W} h={H} label={`${en ? `${enName} per 1,000 plays` : `1,000 재생당 ${ko}`}: ${posts.map((p, i) => `#${p.n} ${vals[mi][i] ?? "—"}`).join(", ")}`}>
+                <Svg w={W} h={H} label={`${en ? `${enName} per 1,000 ${t.yt ? "views" : "plays"}` : `1,000 ${plays}당 ${ko}`}: ${posts.map((p, i) => `#${p.n} ${vals[mi][i] ?? "—"}`).join(", ")}`}>
                   <line x1={0} x2={W} y1={H - B} y2={H - B} stroke={AXIS} />
                   {posts.map((p, i) => {
                     const v = vals[mi][i];
@@ -210,7 +278,7 @@ function ReactionMultiples({ posts, en }: { posts: InsightPostView[]; en: boolea
                       <g key={p.code}>
                         {v !== undefined && v > 0 && (
                           <path d={colPath(x0, H - B, bw, top)} fill={colorOf(p)}>
-                            <desc>{`#${p.n} · ${en ? `${enName} per 1,000 plays` : `1,000 재생당 ${ko}`} ${v}`}</desc>
+                            <desc>{`#${p.n} · ${en ? `${enName} per 1,000 ${t.yt ? "views" : "plays"}` : `1,000 ${plays}당 ${ko}`} ${v}`}</desc>
                           </path>
                         )}
                         <Txt num x={x0 + bw / 2} y={top - 5} textAnchor="middle" fontSize={tight ? 11 : 12}>
@@ -226,7 +294,8 @@ function ReactionMultiples({ posts, en }: { posts: InsightPostView[]; en: boolea
             }}
           </Measured>
         </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -234,6 +303,7 @@ function ReactionMultiples({ posts, en }: { posts: InsightPostView[]; en: boolea
 // ---- 값이 쌓이면 나오는 그래프 ----
 
 function CumulativeViews({ posts, en }: { posts: InsightPostView[]; en: boolean }) {
+  const t = useTerms();
   const lines = posts.filter((p) => p.series.filter((s) => s.views !== undefined).length >= 2);
   const maxAge = Math.max(7, ...lines.flatMap((p) => p.series.map((s) => s.age)));
   const max = niceMax(Math.max(...lines.flatMap((p) => p.series.map((s) => s.views ?? 0))));
@@ -259,7 +329,7 @@ function CumulativeViews({ posts, en }: { posts: InsightPostView[]; en: boolean 
           .sort((a, b) => a.y - b.y);
         for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
         return (
-          <Svg w={W} h={H} label={`${en ? "Cumulative plays by days since posting" : "올린 뒤 며칠째 누적 재생"}: ${lines.map((p) => `#${p.n} ${p.series.map((s) => `${s.age}${en ? "d" : "일째"} ${s.views ?? "—"}`).join(" ")}`).join(", ")}`}>
+          <Svg w={W} h={H} label={`${en ? `Cumulative ${t.yt ? "views" : "plays"} by days since posting` : `올린 뒤 며칠째 누적 ${tw(t.plays, false)}`}: ${lines.map((p) => `#${p.n} ${p.series.map((s) => `${s.age}${en ? "d" : "일째"} ${s.views ?? "—"}`).join(" ")}`).join(", ")}`}>
             {ticks.map((n) => (
               <g key={n}>
                 <line x1={L} x2={W - R} y1={y(n)} y2={y(n)} stroke={GRID} />
@@ -280,7 +350,7 @@ function CumulativeViews({ posts, en }: { posts: InsightPostView[]; en: boolean 
                   <polyline points={pts.map((s) => `${x(s.age)},${y(s.views ?? 0)}`).join(" ")} fill="none" stroke={colorOf(p)} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
                   {pts.map((s) => (
                     <circle key={s.age} cx={x(s.age)} cy={y(s.views ?? 0)} r={8} fill="transparent">
-                      <desc>{`#${p.n} · ${en ? `day ${s.age}, ${fmtNum(s.views ?? 0)} plays so far` : `올린 뒤 ${s.age}일째 누적 재생 ${fmtNum(s.views ?? 0)}`}`}</desc>
+                      <desc>{`#${p.n} · ${en ? `day ${s.age}, ${fmtNum(s.views ?? 0)} ${t.yt ? "views" : "plays"} so far` : `올린 뒤 ${s.age}일째 누적 ${tw(t.plays, false)} ${fmtNum(s.views ?? 0)}`}`}</desc>
                     </circle>
                   ))}
                 </g>
@@ -303,10 +373,10 @@ function CumulativeViews({ posts, en }: { posts: InsightPostView[]; en: boolean 
 // (탭 칸이 680px 안팎이라 옆에 두면 그래프가 좁아졌다).
 type Quad = "good" | "hook" | "body" | "both";
 const QUAD: Record<Quad, { ko: string; en: string; tipKo: string; tipEn: string; color: string; soft: string }> = {
-  good: { ko: "좋음", en: "Strong", tipKo: "3초 안에 덜 넘기고 오래 본 릴스", tipEn: "Fewer early skips and longer watch", color: "var(--color-accent)", soft: "rgba(94, 225, 195, 0.12)" },
-  hook: { ko: "훅 약함", en: "Weak hook", tipKo: "초반에 많이 넘겼지만 남은 사람은 오래 본 릴스", tipEn: "Many skipped early, but those who stayed watched long", color: "var(--color-preview)", soft: "rgba(127, 176, 255, 0.10)" },
-  body: { ko: "전개 약함", en: "Weak middle", tipKo: "초반은 버텼지만 중간에 나간 릴스", tipEn: "Held the first seconds, then people left", color: "var(--color-rest)", soft: "rgba(184, 166, 232, 0.10)" },
-  both: { ko: "둘 다 약함", en: "Both weak", tipKo: "바로 넘기고 짧게 본 릴스", tipEn: "Skipped early and watched briefly", color: "var(--color-warn)", soft: "rgba(255, 180, 84, 0.10)" },
+  good: { ko: "좋음", en: "Strong", tipKo: "초반에 덜 넘기고 오래 본 게시물", tipEn: "Fewer early skips and longer watch", color: "var(--color-accent)", soft: "rgba(94, 225, 195, 0.12)" },
+  hook: { ko: "훅 약함", en: "Weak hook", tipKo: "초반에 많이 넘겼지만 남은 사람은 오래 본 게시물", tipEn: "Many skipped early, but those who stayed watched long", color: "var(--color-preview)", soft: "rgba(127, 176, 255, 0.10)" },
+  body: { ko: "전개 약함", en: "Weak middle", tipKo: "초반은 버텼지만 중간에 나간 게시물", tipEn: "Held the first seconds, then people left", color: "var(--color-rest)", soft: "rgba(184, 166, 232, 0.10)" },
+  both: { ko: "둘 다 약함", en: "Both weak", tipKo: "바로 넘기고 짧게 본 게시물", tipEn: "Skipped early and watched briefly", color: "var(--color-warn)", soft: "rgba(255, 180, 84, 0.10)" },
 };
 const QUAD_ORDER: Quad[] = ["good", "hook", "body", "both"];
 const median = (xs: number[]) => {
@@ -316,6 +386,8 @@ const median = (xs: number[]) => {
 };
 
 function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void }) {
+  const t = useTerms();
+  const reelKo = tw(t.reel, false);
   const ax = median(reels.map((p) => p.latest.skipRate ?? 0));
   const ay = median(reels.map((p) => p.latest.avgWatch ?? 0));
   const pts = reels.map((p) => {
@@ -383,7 +455,7 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
           const step = x1 - x0 > 30 ? 10 : 5;
           const xt = Array.from({ length: Math.floor((x1 - x0) / step) + 1 }, (_, k) => Math.ceil(x0 / step) * step + k * step).filter((v) => v <= x1);
           return (
-            <Svg w={W} h={H} label={`${en ? "Reels: 3-second skip rate and average watch time" : "릴스 3초 이탈과 평균 시청"}: ${pts.map((d) => `#${d.p.n} ${d.sx}% ${d.wy}${sec} ${en ? QUAD[d.q].en : QUAD[d.q].ko}`).join(", ")}`}>
+            <Svg w={W} h={H} label={`${en ? `${tw(t.reel, true)}s: ${t.yt ? "swiped away" : "3-second skip rate"} and average watch time` : `${reelKo} ${tw(t.skip, false)}과 평균 시청`}: ${pts.map((d) => `#${d.p.n} ${d.sx}% ${d.wy}${sec} ${en ? QUAD[d.q].en : QUAD[d.q].ko}`).join(", ")}`}>
               {QUAD_ORDER.map((q) => {
                 const [qx, qy, qw, qh] = quadRect[q];
                 const top = q === "good" || q === "hook";
@@ -417,11 +489,11 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
               <line x1={L} x2={W - R} y1={by} y2={by} stroke="var(--color-line-strong)" strokeDasharray="4 4" />
               <Txt num x={W - R - 4} y={by - 5} textAnchor="end" className="fill-ink-soft" fontSize={11}>
                 {`${en ? "median" : "기준"} ${ay}${sec}`}
-                <desc>{en ? `Median average watch time of this channel's reels: ${ay}s` : `이 채널 릴스 평균 시청의 중앙값 ${ay}초`}</desc>
+                <desc>{en ? `Median average watch time of this channel's ${tw(t.reel, true).toLowerCase()}s: ${ay}s` : `이 채널 ${reelKo} 평균 시청의 중앙값 ${ay}초`}</desc>
               </Txt>
               <Txt num x={bx + 5} y={T + 14} className="fill-ink-soft" fontSize={11}>
                 {`${en ? "median" : "기준"} ${ax}%`}
-                <desc>{en ? `Median 3-second skip rate of this channel's reels: ${ax}%` : `이 채널 릴스 3초 이탈의 중앙값 ${ax}%`}</desc>
+                <desc>{en ? `Median ${tw(t.skip, true).toLowerCase()} of this channel's ${tw(t.reel, true).toLowerCase()}s: ${ax}%` : `이 채널 ${reelKo} ${tw(t.skip, false)}의 중앙값 ${ax}%`}</desc>
               </Txt>
               {side ? (
                 <>
@@ -429,7 +501,7 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
                     {en ? "Avg watch (s) · higher is better" : "평균 시청(초) · 높을수록 좋음"}
                   </text>
                   <text x={(L + W - R) / 2} y={H - 6} textAnchor="middle" fontSize={fs} className="fill-ink-soft font-medium">
-                    {en ? "Skipped within 3 seconds (%) · lower is better" : "3초 안에 넘긴 비율(%) · 낮을수록 좋음"}
+                    {tw(t.skipAxis, en)}
                   </text>
                 </>
               ) : (
@@ -438,7 +510,7 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
                     {en ? "Avg watch (s) · higher is better" : "평균 시청(초) · 높을수록 좋음"}
                   </text>
                   <text x={W - R} y={H - 4} textAnchor="end" fontSize={fs} className="fill-ink-soft font-medium">
-                    {en ? "Skipped within 3 seconds (%) · lower is better" : "3초 안에 넘긴 비율(%) · 낮을수록 좋음"}
+                    {tw(t.skipAxis, en)}
                   </text>
                 </>
               )}
@@ -455,7 +527,7 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
                       </>
                     )}
                     <circle cx={q.cx} cy={q.cy} r={r} fill={QUAD[d.q].color} stroke="var(--color-panel)" strokeWidth={2}>
-                      <desc>{`#${d.p.n} · ${en ? QUAD[d.q].en : QUAD[d.q].ko} · ${en ? "3s skip" : "3초 이탈"} ${d.sx}% · ${en ? "avg watch" : "평균 시청"} ${d.wy}${sec}`}</desc>
+                      <desc>{`#${d.p.n} · ${en ? QUAD[d.q].en : QUAD[d.q].ko} · ${tw(t.skip, en)} ${d.sx}% · ${en ? "avg watch" : "평균 시청"} ${d.wy}${sec}`}</desc>
                     </circle>
                     <text x={q.cx} y={q.cy + 4} textAnchor="middle" fontSize={11.5} className="pointer-events-none fill-accent-ink font-mono font-bold">
                       {d.p.n}
@@ -491,10 +563,10 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
                       <span className="truncate text-sm text-ink">{title(d.p)}</span>
                       <span className="flex flex-wrap gap-x-3 font-mono text-xs tabular-nums text-muted">
                         {[
-                          `${en ? "skip" : "이탈"} ${d.sx}%`,
+                          `${en ? "skip" : t.yt ? "넘김" : "이탈"} ${d.sx}%`,
                           `${en ? "watch" : "시청"} ${d.wy}${sec}`,
-                          `${en ? "reach" : "도달"} ${fmtNum(d.p.latest.reach ?? 0)}`,
-                          `${en ? "saves" : "저장"} ${fmtNum(d.p.latest.saved ?? 0)}`,
+                          `${tw(t.yt ? t.plays : t.reach, en).toLowerCase()} ${fmtNum((t.yt ? d.p.latest.views : d.p.latest.reach) ?? 0)}`,
+                          `${tw(t.keep, en).toLowerCase()} ${fmtNum(t.keepOf(d.p.latest) ?? 0)}`,
                         ].map((t) => (
                           <span key={t} className="whitespace-nowrap">{t}</span>
                         ))}
@@ -516,6 +588,7 @@ const DOW_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const SLOTS = [0, 4, 8, 12, 16, 20];
 
 function PostTimeMatrix({ posts, en }: { posts: InsightPostView[]; en: boolean }) {
+  const t = useTerms();
   const cells = new Map<string, number[]>();
   for (const p of posts) {
     const t = kst(p.postedAt);
@@ -535,7 +608,7 @@ function PostTimeMatrix({ posts, en }: { posts: InsightPostView[]; en: boolean }
         const gw = Math.min(160, W - L - 110);
         const gx = W - gw - 50;
         return (
-          <Svg w={W} h={H} label={`${en ? "Average 7-day reach by weekday and time posted" : "올린 요일·시간대별 7일 평균 도달"}: ${[...avg].map(([k, v]) => { const [d, s] = k.split("-").map(Number); return `${en ? DOW_EN[d] : DOW_KO[d]} ${SLOTS[s]}${en ? "h" : "시"} ${v}`; }).join(", ")}`}>
+          <Svg w={W} h={H} label={`${en ? `Average ${tw(t.reach7, true).toLowerCase()} by weekday and time posted` : `올린 요일·시간대별 ${tw(t.reach7, false)} 평균`}: ${[...avg].map(([k, v]) => { const [d, s] = k.split("-").map(Number); return `${en ? DOW_EN[d] : DOW_KO[d]} ${SLOTS[s]}${en ? "h" : "시"} ${v}`; }).join(", ")}`}>
             {(en ? DOW_EN : DOW_KO).map((d, i) => (
               <Txt key={d} x={L + cw * i + cw / 2} y={14} textAnchor="middle">
                 {d}
@@ -569,11 +642,11 @@ function PostTimeMatrix({ posts, en }: { posts: InsightPostView[]; en: boolean }
               </linearGradient>
             </defs>
             <Txt x={gx - 8} y={H - 12} textAnchor="end">
-              {en ? "less reach" : "적게 감"}
+              {tw(t.less, en)}
             </Txt>
             <rect x={gx} y={H - 22} width={gw} height={12} fill="url(#ramp)" />
             <Txt x={gx + gw + 8} y={H - 12}>
-              {en ? "more reach" : "멀리 감"}
+              {tw(t.more, en)}
             </Txt>
           </Svg>
         );
@@ -583,6 +656,7 @@ function PostTimeMatrix({ posts, en }: { posts: InsightPostView[]; en: boolean }
 }
 
 function FollowerLine({ days, posts, en }: { days: InsightsView["days"]; posts: InsightPostView[]; en: boolean }) {
+  const t = useTerms();
   const pts = days.filter((d) => d.followers !== undefined) as { date: string; followers: number }[];
   const fmax = Math.max(...pts.map((d) => d.followers));
   const max = fmax < 100 ? 120 : niceMax(fmax * 1.1);
@@ -602,7 +676,7 @@ function FollowerLine({ days, posts, en }: { days: InsightsView["days"]; posts: 
         const lastPt = pts[pts.length - 1];
         const tickDays = [pts[0], pts[Math.floor(pts.length / 2)], lastPt];
         return (
-          <Svg w={W} h={H} label={`${en ? "Followers by day" : "날짜별 팔로워"}: ${pts.map((d) => `${md(d.date)} ${d.followers}`).join(", ")}`}>
+          <Svg w={W} h={H} label={`${en ? `${tw(t.followers, true)} by day` : `날짜별 ${tw(t.followers, false)}`}: ${pts.map((d) => `${md(d.date)} ${d.followers}`).join(", ")}`}>
             {[0, max / 2, max].map((v) => (
               <g key={v}>
                 <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={GRID} />
@@ -611,7 +685,8 @@ function FollowerLine({ days, posts, en }: { days: InsightsView["days"]; posts: 
                 </Txt>
               </g>
             ))}
-            {fmax < 100 && (
+            {/* 팔로워 100명부터 Meta가 나이·나라 값을 준다 — 유튜브에는 이런 문턱이 없다 */}
+            {fmax < 100 && !t.yt && (
               <g>
                 <line x1={L} x2={W - R} y1={y(100)} y2={y(100)} stroke="var(--color-ink-soft)" strokeDasharray="4 4" />
                 <Txt x={W - R} y={y(100) - 6} textAnchor="end">
@@ -627,7 +702,7 @@ function FollowerLine({ days, posts, en }: { days: InsightsView["days"]; posts: 
             <polyline points={pts.map((d) => `${x(d.date)},${y(d.followers)}`).join(" ")} fill="none" stroke="var(--color-accent)" strokeWidth={2} strokeLinejoin="round" />
             {pts.map((d) => (
               <circle key={d.date} cx={x(d.date)} cy={y(d.followers)} r={8} fill="transparent">
-                <desc>{`${md(d.date)} ${en ? "followers" : "팔로워"} ${d.followers}`}</desc>
+                <desc>{`${md(d.date)} ${tw(t.followers, en).toLowerCase()} ${d.followers}`}</desc>
               </circle>
             ))}
             <Txt num x={x(lastPt.date)} y={y(lastPt.followers) - 10} textAnchor="end">
@@ -659,6 +734,7 @@ function FollowerLine({ days, posts, en }: { days: InsightsView["days"]; posts: 
 const TABLE_ROWS = 5;
 
 function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[]; tone: Record<string, "good" | "bad" | undefined>; en: boolean; onOpen: (p: InsightPostView) => void }) {
+  const t = useTerms();
   const [more, setMore] = useState(false);
   const posts = more ? all : all.slice(0, TABLE_ROWS);
   const left = all.length - posts.length;
@@ -667,7 +743,7 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
   const toneCls = (t?: "good" | "bad") => (t === "good" ? "text-accent" : t === "bad" ? "text-warn" : "text-ink");
   const maxViews = Math.max(1, ...all.map((p) => p.latest.views ?? 0));
   const caption = (p: InsightPostView) => (en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0];
-  const kind = (p: InsightPostView) => (p.type === "reel" ? (en ? "Reel" : "릴스") : p.count ? multiKind(p.count, p.videos, en) : en ? "Photo" : "사진");
+  const kind = (p: InsightPostView) => (p.type === "reel" ? tw(t.reel, en) : p.count ? multiKind(p.count, p.videos, en) : tw(t.post, en));
   const when = (p: InsightPostView) => {
     const t = kst(p.postedAt);
     return `${kstDay(p.postedAt)} ${String(t.getUTCHours()).padStart(2, "0")}:${String(t.getUTCMinutes()).padStart(2, "0")}`;
@@ -681,9 +757,9 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
         className={`group relative block ${POST_COVER} ${cls} flex-none cursor-pointer overflow-hidden rounded-sm border-0 bg-panel2 p-0`}
       >
         {p.image && <Image src={p.image} alt="" fill sizes="56px" className="object-cover object-center transition-opacity duration-150 group-hover:opacity-85" />}
-        {(p.type === "reel" || (p.count ?? 0) > 1) && (
+        {(p.type === "reel" || t.yt || (p.count ?? 0) > 1) && (
           <span className="absolute right-0.5 top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-black/55 text-white [&_svg]:h-2.5 [&_svg]:w-2.5">
-            {p.type === "reel" ? <PlayMark /> : <StackMark />}
+            {p.type === "reel" || t.yt ? <PlayMark /> : <StackMark />}
           </span>
         )}
       </button>
@@ -703,11 +779,16 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
       <p className="m-0 line-clamp-2 text-sm leading-[1.45] text-ink [overflow-wrap:anywhere] [word-break:normal]">{captionTitle(caption(p))}</p>
     </div>
   );
-  // 릴스와 사진이 다른 값 둘 — 릴스는 3초 이탈·평균 시청, 사진은 팔로우·프로필 방문
+  // 릴스와 사진이 다른 값 둘 — 릴스는 3초 이탈·평균 시청, 사진은 팔로우·프로필 방문. 유튜브 영상은 평균 시청·시청 비율
   const special = (p: InsightPostView): [string, string, string?][] =>
-    p.type === "reel"
+    t.yt && p.type !== "reel"
       ? [
-          [en ? "3s skip" : "3초 이탈", v(p.latest.skipRate, "%"), tone[`skip-${p.code}`]],
+          [en ? "Avg watch" : "평균 시청", v(p.latest.avgWatch, sec)],
+          [en ? "Avg viewed" : "시청 비율", v(p.latest.avgPct, "%")],
+        ]
+      : p.type === "reel"
+      ? [
+          [tw(t.skip, en), v(p.latest.skipRate, "%"), tone[`skip-${p.code}`]],
           [en ? "Avg watch" : "평균 시청", v(p.latest.avgWatch, sec), tone[`watch-${p.code}`]],
         ]
       : [
@@ -725,18 +806,19 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
             <th className="px-2.5 py-2 text-center text-xs font-normal text-muted">{en ? "Post" : "게시물"}</th>
             {(
               [
-                ["plays", "Plays", "재생"],
-                ["reach", "Reach", "도달"],
-                ["skip", "3s skip", "3초 이탈"],
+                ["plays", tw(t.plays, true), tw(t.plays, false)],
+                ["reach", tw(t.reach, true), tw(t.reach, false)],
+                ["skip", tw(t.skip, true), tw(t.skip, false)],
                 ["watch", "Avg watch", "평균 시청"],
-                ["saved", "Saves", "저장"],
+                ...(t.yt ? ([["pct", "Avg viewed", "시청 비율"]] as const) : []),
+                ["saved", tw(t.keep, true), tw(t.keep, false)],
                 ["shares", "Shares", "공유"],
                 ["likes", "Likes", "좋아요"],
                 ["comments", "Comments", "댓글"],
               ] as const
             ).map(([k, e, ko]) => (
               <th key={k} className={TH}>
-                <span data-tip={note(k, en)} className={TIP_LABEL}>
+                <span data-tip={note(k, en, t.yt)} className={TIP_LABEL}>
                   {en ? e : ko}
                 </span>
               </th>
@@ -753,7 +835,7 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
                     {cover(p, "w-10")}
                     <div className="min-w-0 flex-1">
                       {head(p)}
-                      {!reel && (
+                      {!reel && !t.yt && (
                         <p className="m-0 mt-1 font-mono text-xs text-muted">{special(p).map(([k, val]) => `${k} ${val}`).join(" · ")}</p>
                       )}
                     </div>
@@ -766,10 +848,12 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
                     <span className="block h-1 rounded-full" style={{ width: `${Math.max(4, ((p.latest.views ?? 0) / maxViews) * 100)}%`, background: colorOf(p) }} />
                   </span>
                 </td>
-                <td className={`${TD} text-ink`}>{v(p.latest.reach)}</td>
+                <td className={`${TD} text-ink`}>{v(t.yt ? p.latest.engaged : p.latest.reach)}</td>
                 <td className={`${TD} ${reel ? toneCls(tone[`skip-${p.code}`]) : "text-muted"}`}>{reel ? v(p.latest.skipRate, "%") : "—"}</td>
-                <td className={`${TD} ${reel ? toneCls(tone[`watch-${p.code}`]) : "text-muted"}`}>{reel ? v(p.latest.avgWatch, sec) : "—"}</td>
-                <td className={`${TD} text-ink`}>{v(p.latest.saved)}</td>
+                {/* 유튜브 영상은 평균 시청이 있다 — 인스타 사진에만 없다 */}
+                <td className={`${TD} ${reel ? toneCls(tone[`watch-${p.code}`]) : t.yt ? "text-ink" : "text-muted"}`}>{reel || t.yt ? v(p.latest.avgWatch, sec) : "—"}</td>
+                {t.yt && <td className={`${TD} text-ink`}>{v(p.latest.avgPct, "%")}</td>}
+                <td className={`${TD} text-ink`}>{v(t.keepOf(p.latest))}</td>
                 <td className={`${TD} text-ink`}>{v(p.latest.shares)}</td>
                 <td className={`${TD} text-ink`}>{v(p.latest.likes)}</td>
                 <td className={`${TD} text-ink`}>{v(p.latest.comments)}</td>
@@ -783,13 +867,14 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
       <ul className="m-0 flex list-none flex-col p-0 md:hidden">
         {posts.map((p) => {
           const cells: [string, string, string?][] = [
-            [p.type === "reel" ? (en ? "Plays" : "재생") : en ? "Views" : "조회", v(p.latest.views)],
-            [en ? "Reach" : "도달", v(p.latest.reach)],
+            [t.yt || p.type === "reel" ? tw(t.plays, en) : en ? "Views" : "조회", v(p.latest.views)],
+            [tw(t.reach, en), v(t.yt ? p.latest.engaged : p.latest.reach)],
             ...special(p),
           ];
-          const cellTip = (["plays", "reach", ...(p.type === "reel" ? ["skip", "watch"] : ["follows", "profile"])] as (keyof typeof NOTES)[]).map((k) => note(k, en));
+          const cellTip = (["plays", "reach", ...(p.type === "reel" ? ["skip", "watch"] : t.yt ? ["watch", "pct"] : ["follows", "profile"])] as (keyof typeof NOTES)[]).map((k) => note(k, en, t.yt));
           const rest = [
-            [en ? "Saves" : "저장", p.latest.saved],
+            ...(t.yt && p.type === "reel" ? ([[en ? "Avg viewed" : "시청 비율", p.latest.avgPct, "%"]] as const) : []),
+            [tw(t.keep, en), t.keepOf(p.latest)],
             [en ? "Shares" : "공유", p.latest.shares],
             [en ? "Likes" : "좋아요", p.latest.likes],
             [en ? "Comments" : "댓글", p.latest.comments],
@@ -808,7 +893,7 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
                   </div>
                 ))}
               </dl>
-              <p className="m-0 font-mono text-xs text-muted">{rest.map(([k, n]) => `${k} ${v(n)}`).join(" · ")}</p>
+              <p className="m-0 font-mono text-xs text-muted">{rest.map(([k, n, u]) => `${k} ${v(n, u)}`).join(" · ")}</p>
             </li>
           );
         })}
@@ -960,23 +1045,39 @@ const NOTES: Record<string, [string, string]> = {
   follows: ["이 게시물을 보고 팔로우한 계정 수", "Accounts that followed from this post"],
   profile: ["이 게시물에서 프로필로 들어간 횟수", "Profile visits from this post"],
 };
-const note = (k: keyof typeof NOTES, en: boolean) => NOTES[k][en ? 1 : 0];
+/** 유튜브에서 뜻이 다른 값 (scripts/channel-insights-youtube.ts) */
+const NOTES_YT: Record<string, [string, string]> = {
+  views7: ["최근 7일 동안 영상·쇼츠가 조회된 횟수. 쇼츠는 재생이 시작될 때마다 셉니다", "Views of your videos and Shorts in the last 7 days. A Short counts each time it starts playing"],
+  minutes7: ["최근 7일 동안 본 시간의 합", "Total watch time in the last 7 days"],
+  subs7: ["최근 7일 동안 구독한 수와 구독을 취소한 수", "Subscribers gained and lost in the last 7 days"],
+  engaged7: ["최근 7일 동안 좋아요·댓글·공유를 받은 수", "Likes, comments and shares in the last 7 days"],
+  followers: ["지금 구독자 수", "Current subscribers"],
+  plays: ["조회수. 쇼츠는 재생이 시작되거나 다시 시작될 때마다 셉니다", "Views. A Short counts each time it starts or restarts"],
+  reach: ["첫 장면을 넘겨 실제로 본 조회", "Views that went past the first moments"],
+  skip: ["조회 중 참여 조회가 되지 못한 비율 — 보지 않고 넘긴 몫으로 봅니다. 낮을수록 좋습니다", "Share of views that never became engaged views, read as swiped away. Lower is better"],
+  watch: ["한 번 볼 때 평균으로 본 시간", "Average time watched per view"],
+  pct: ["영상 길이 중 평균으로 본 비율", "Average share of the video watched"],
+  saved: ["이 영상을 보고 구독한 수", "Subscribers gained from this video"],
+};
+const note = (k: keyof typeof NOTES, en: boolean, yt = false) => ((yt && NOTES_YT[k]) || NOTES[k])[en ? 1 : 0];
 
 // ---- 탭 ----
 
 /** 기준일 — 탭 줄 오른쪽에 둔다 (components/view-tabs.tsx `aside`). 좁은 화면은 날짜만 */
-export function InsightsAsOf({ updatedAt }: { updatedAt: string }) {
+export function InsightsAsOf({ updatedAt, platform }: { updatedAt: string; platform?: InsightPlatform }) {
   const { lang } = useLang();
   const d = md(kstDay(updatedAt));
+  // 유튜브는 값이 굳은 사흘 전 날까지만 적는다 (scripts/channel-insights-youtube.ts)
+  const yt = platform === "youtube";
   return lang === "en" ? (
     <>
       As of {d}
-      <span className="hidden sm:inline"> · last 2 days still counting</span>
+      <span className="hidden sm:inline">{yt ? " · values up to 3 days ago" : " · last 2 days still counting"}</span>
     </>
   ) : (
     <>
       {d} 기준
-      <span className="hidden sm:inline"> · 최근 2일은 집계 중</span>
+      <span className="hidden sm:inline">{yt ? " · 사흘 전까지의 값" : " · 최근 2일은 집계 중"}</span>
     </>
   );
 }
@@ -988,6 +1089,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
   const admin = usePrivate() != null;
   const data = admin ? raw : { ...raw, posts: raw.posts.filter((p) => !live.cpost.has(`${channel}/${p.code}`)) };
   const en = lang === "en";
+  const t = data.platform === "youtube" ? YT : IG;
   const w = data.week;
   const colored = data.posts.filter((p) => p.color).sort((a, b) => a.n - b.n);
   const latestDay = data.posts.map((p) => p.latestDay).sort().at(-1) ?? kstDay(data.updatedAt);
@@ -1019,8 +1121,31 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
   const fFirst = followerDays[0]?.followers;
   const fLast = followerDays[followerDays.length - 1]?.followers;
   const pw = data.prevWeek;
-  const kpiTip = ["views7", "reach7", "saves7", "engaged7", "followers"] as const;
-  const kpis: [string, string, number | undefined, ReactNode, number | undefined][] = [
+  const kpiTip = t.yt ? (["views7", "minutes7", "subs7", "engaged7", "followers"] as const) : (["views7", "reach7", "saves7", "engaged7", "followers"] as const);
+  const net = w.subsGained !== undefined ? w.subsGained - (w.subsLost ?? 0) : undefined;
+  const reacted = t.yt ? (w.likes ?? 0) + (w.comments ?? 0) + (w.shares ?? 0) : undefined;
+  const pReacted = t.yt && pw ? (pw.likes ?? 0) + (pw.comments ?? 0) + (pw.shares ?? 0) : undefined;
+  const followerKpi: [string, string, number | undefined, ReactNode, number | undefined] = [
+    tw(t.followers, false),
+    tw(t.followers, true),
+    data.followers,
+    followerDays.length >= 2 && fFirst !== undefined && fLast !== undefined
+      ? en
+        ? `${fLast - fFirst >= 0 ? "+" : ""}${fLast - fFirst} · since ${md(followerDays[0].date)}`
+        : `${fLast - fFirst >= 0 ? "+" : ""}${fLast - fFirst} · ${md(followerDays[0].date)}부터`
+      : en
+        ? `tracking since ${md(kstDay(data.updatedAt))}`
+        : `${md(kstDay(data.updatedAt))}부터 기록`,
+    undefined,
+  ];
+  const ytKpis: [string, string, number | undefined, ReactNode, number | undefined][] = [
+    ["7일 조회", "7-day views", w.views, w.engagedViews !== undefined ? (en ? `engaged ${fmtNum(w.engagedViews)}` : `참여 조회 ${fmtNum(w.engagedViews)}`) : undefined, pw?.views],
+    ["시청 시간", "Watch time", w.minutes !== undefined ? Math.round(w.minutes) : undefined, en ? "minutes" : "분", pw?.minutes],
+    ["구독 증감", "Subscribers", net, en ? `+${w.subsGained ?? 0} · −${w.subsLost ?? 0}` : `+${w.subsGained ?? 0} · −${w.subsLost ?? 0}`, undefined],
+    ["반응", "Reactions", reacted, en ? `likes ${w.likes ?? "—"} · comments ${w.comments ?? "—"} · shares ${w.shares ?? "—"}` : `좋아요 ${w.likes ?? "—"} · 댓글 ${w.comments ?? "—"} · 공유 ${w.shares ?? "—"}`, pReacted],
+    followerKpi,
+  ];
+  const kpis: [string, string, number | undefined, ReactNode, number | undefined][] = t.yt ? ytKpis : [
     ["7일 조회", "7-day views", w.views, en ? "reels, posts and stories" : "릴스·게시물·스토리 합", pw?.views],
     ["도달한 계정", "Accounts reached", w.reach, en ? "unique accounts" : "중복 없이", pw?.reach],
     [
@@ -1041,19 +1166,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
       pw?.saves,
     ],
     ["반응한 계정", "Accounts engaged", w.engaged, en ? `likes ${w.likes ?? "—"} · shares ${w.shares ?? "—"}` : `좋아요 ${w.likes ?? "—"} · 공유 ${w.shares ?? "—"}`, pw?.engaged],
-    [
-      "팔로워",
-      "Followers",
-      data.followers,
-      followerDays.length >= 2 && fFirst !== undefined && fLast !== undefined
-        ? en
-          ? `${fLast - fFirst >= 0 ? "+" : ""}${fLast - fFirst} · since ${md(followerDays[0].date)}`
-          : `${fLast - fFirst >= 0 ? "+" : ""}${fLast - fFirst} · ${md(followerDays[0].date)}부터`
-        : en
-          ? `tracking since ${md(kstDay(data.updatedAt))}`
-          : `${md(kstDay(data.updatedAt))}부터 기록`,
-      undefined,
-    ],
+    followerKpi,
   ];
 
   const hover = useHoverTip();
@@ -1062,6 +1175,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   useEffect(() => setSlot(document.getElementById("channel-aside")), []);
   return (
+    <TermsCtx.Provider value={t}>
     <div ref={rootRef} className="flex flex-col gap-3.5" {...hover.handlers}>
       <HoverBubble tip={hover.tip} />
       {slot && rootW > 0 && data.posts.length > 0 && createPortal(<PostKey posts={data.posts} en={en} onOpen={open} />, slot)}
@@ -1073,7 +1187,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
           return (
             <div key={ko} className={`flex min-w-0 flex-col gap-1 rounded-lg border border-line bg-panel px-3 py-3 sm:px-4 sm:py-3.5 md:col-span-1 ${i < 2 ? "col-span-3" : "col-span-2"}`}>
               <span className="text-sm text-muted">
-                <span data-tip={note(kpiTip[i], en)} className={TIP_LABEL}>
+                <span data-tip={note(kpiTip[i], en, t.yt)} className={TIP_LABEL}>
                   {en ? enL : ko}
                 </span>
               </span>
@@ -1105,30 +1219,30 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
       )}
 
       {data.days.some((d) => d.reach !== undefined) && (
-        <Panel title={en ? "Accounts reached by day, and posts" : "날짜별 도달한 계정과 게시"} note={en ? "Dots: days with a post" : "점: 게시한 날"}>
+        <Panel title={tw(t.dayTitle, en)} note={en ? "Dots: days with a post" : "점: 게시한 날"}>
           <ReachColumns days={data.days} posts={data.posts} en={en} />
         </Panel>
       )}
 
       {hasLines && (
-        <Panel title={en ? "Cumulative plays by days since posting" : "올린 뒤 며칠째 누적 재생"}>
+        <Panel title={en ? `Cumulative ${t.yt ? "views" : "plays"} by days since posting` : `올린 뒤 며칠째 누적 ${tw(t.plays, false)}`}>
           <CumulativeViews posts={colored} en={en} />
         </Panel>
       )}
 
       {reelsBoth.length >= 5 && (
-        <Panel title={en ? "Reels: skip rate and watch time" : "릴스 3초 이탈과 평균 시청"}>
+        <Panel title={en ? `${tw(t.reel, true)}s: ${t.yt ? "swiped away" : "skip rate"} and watch time` : `${tw(t.reel, false)} ${tw(t.skip, false)}과 평균 시청`}>
           <SkipWatchScatter reels={reelsBoth} en={en} onOpen={open} />
         </Panel>
       )}
 
       {colored.length > 0 && (
         <Panel
-          title={en ? "Reactions per 1,000 plays" : "1,000 재생당 반응"}
+          title={en ? `Reactions per 1,000 ${t.yt ? "views" : "plays"}` : `1,000 ${tw(t.plays, false)}당 반응`}
           note={
             en
-              ? "Under 100 plays: — · shared scale"
-              : "재생 100 미만은 — · 네 칸 같은 눈금"
+              ? `Under 100 ${t.yt ? "views" : "plays"}: — · shared scale`
+              : `${tw(t.plays, false)} 100 미만은 — · 네 칸 같은 눈금`
           }
         >
           <ReactionMultiples posts={colored} en={en} />
@@ -1138,12 +1252,12 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
       {(with7.length >= 20 || followerDays.length >= 7) && (
         <Grid2>
           {with7.length >= 20 && (
-            <Panel title={en ? "7-day reach by weekday and time posted" : "올린 요일·시간대별 7일 도달"}>
+            <Panel title={en ? `${tw(t.reach7, true)} by weekday and time posted` : `올린 요일·시간대별 ${tw(t.reach7, false)}`}>
               <PostTimeMatrix posts={with7} en={en} />
             </Panel>
           )}
           {followerDays.length >= 7 && (
-            <Panel title={en ? "Followers by day" : "날짜별 팔로워"}>
+            <Panel title={en ? `${tw(t.followers, true)} by day` : `날짜별 ${tw(t.followers, false)}`}>
               <FollowerLine days={data.days} posts={data.posts} en={en} />
             </Panel>
           )}
@@ -1152,5 +1266,6 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
 
       {media && <MediaLightbox media={media} onClose={() => setMedia(null)} />}
     </div>
+    </TermsCtx.Provider>
   );
 }

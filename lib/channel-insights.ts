@@ -17,6 +17,9 @@ export interface PostSnap {
   skipRate?: number;
   follows?: number;
   profileVisits?: number;
+  /** 유튜브만 — 참여 조회(첫 장면을 넘겨 본 조회), 평균 시청 비율(%) */
+  engaged?: number;
+  avgPct?: number;
 }
 
 export interface InsightPost {
@@ -34,14 +37,25 @@ export interface WeekSums {
   likes?: number;
   shares?: number;
   saves?: number;
+  /** 유튜브만 — 참여 조회, 시청 시간(분), 구독 늘고 준 수, 댓글 */
+  engagedViews?: number;
+  minutes?: number;
+  subsGained?: number;
+  subsLost?: number;
+  comments?: number;
 }
+
+/** 성과를 읽는 곳 — 없으면 인스타그램(처음 만든 꼴). 유튜브는 값 이름·판정 지표·7일 값을 고르는 날이 다르다 */
+export type InsightPlatform = "instagram" | "youtube";
 
 export interface ChannelInsights {
   updatedAt: string;
+  platform?: InsightPlatform;
   account: {
+    /** 인스타는 팔로워, 유튜브는 구독자 */
     followers?: number;
-    /** 날짜별 도달한 계정 수, 팔로워 수(팔로워 100명부터 Meta가 준다) */
-    days: Record<string, { reach?: number; followers?: number }>;
+    /** 날짜별 도달한 계정 수, 팔로워 수(팔로워 100명부터 Meta가 준다). 유튜브는 도달 대신 조회(views) */
+    days: Record<string, { reach?: number; views?: number; followers?: number }>;
     /** 최근 7일 합 — 읽은 날의 값 */
     week?: WeekSums;
     /** 읽은 날(KST)별 7일 합 — week는 밤마다 덮이므로 지난 주와 견주려고 날짜째 쌓는다 (12/14부터) */
@@ -101,16 +115,18 @@ export interface InsightPostView {
   latestDay: string;
   /** 올린 날을 0일째로 친 날짜별 누적값 */
   series: { age: number; views?: number; reach?: number }[];
-  /** 올린 뒤 7일째(없으면 그 뒤 가장 가까운 날) 도달 — 7일이 안 됐으면 없음 */
+  /** 올린 뒤 7일째(없으면 그 뒤 가장 가까운 날) 도달(유튜브는 조회) — 7일이 안 됐으면 없음 */
   reach7?: number;
 }
 
 export interface InsightsView {
   updatedAt: string;
+  platform: InsightPlatform;
   followers?: number;
   week: WeekSums;
   /** 7일 전에 읽은 7일 합 — 있으면 숫자 칸이 지난 주와 견준다 */
   prevWeek?: WeekSums;
+  /** reach는 그 채널의 날짜별 대표 값 — 인스타는 도달한 계정, 유튜브는 조회 */
   days: { date: string; reach?: number; followers?: number }[];
   /** 새 게시물부터 */
   posts: InsightPostView[];
@@ -118,6 +134,7 @@ export interface InsightsView {
 
 /** 채널 기록(캡션·표지)이 있는 게시물만 성과와 잇는다 — 기록 없는 지난 게시물은 이름도 표지도 없어서 그리지 않는다 */
 export function buildInsightsView(store: ChannelInsights, channelPosts: ChannelPostRef[]): InsightsView | undefined {
+  const yt = store.platform === "youtube";
   const known = [...channelPosts].sort((a, b) => a.postedAt.localeCompare(b.postedAt));
   const posts: InsightPostView[] = [];
   known.forEach((p, i) => {
@@ -129,7 +146,9 @@ export function buildInsightsView(store: ChannelInsights, channelPosts: ChannelP
     if (!latestDay) return;
     const posted = kstDay(ins.postedAt);
     const series = days.map((d) => ({ age: dayDiff(posted, d), views: ins.snaps[d].views, reach: ins.snaps[d].reach })).filter((s) => s.age >= 0);
-    const at7 = series.find((s) => s.age >= 7 && s.reach !== undefined);
+    // 유튜브는 날짜별 값을 지난 날까지 받아 그날까지 쌓은 값이라 0–6일째가 7일이다. 인스타는 읽은 날의 누적이라 7일째에 읽은 값
+    const at7 = yt ? series.find((s) => s.age >= 6 && s.views !== undefined) : series.find((s) => s.age >= 7 && s.reach !== undefined);
+    const main7 = yt ? at7?.views : at7?.reach;
     posts.push({
       n: p.n ?? i + 1,
       code,
@@ -145,7 +164,7 @@ export function buildInsightsView(store: ChannelInsights, channelPosts: ChannelP
       latest: ins.snaps[latestDay],
       latestDay,
       series,
-      ...(at7?.reach !== undefined ? { reach7: at7.reach } : {}),
+      ...(main7 !== undefined ? { reach7: main7 } : {}),
     });
   });
   if (!posts.length && !store.account.week) return undefined;
@@ -153,9 +172,10 @@ export function buildInsightsView(store: ChannelInsights, channelPosts: ChannelP
   posts.slice(-COLORED_POSTS).forEach((p, i) => (p.color = i + 1));
   const days = Object.entries(store.account.days)
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([date, v]) => ({ date, ...v }));
+    .map(([date, v]) => ({ date, ...(yt ? { reach: v.views } : v.reach !== undefined ? { reach: v.reach } : {}), ...(v.followers !== undefined ? { followers: v.followers } : {}) }));
   return {
     updatedAt: store.updatedAt,
+    platform: yt ? "youtube" : "instagram",
     ...(store.account.followers !== undefined ? { followers: store.account.followers } : {}),
     week: store.account.week ?? {},
     ...prevWeekOf(store),
@@ -182,9 +202,13 @@ function prevWeekOf(store: ChannelInsights): { prevWeek?: WeekSums } {
 // 9일째 밤에 읽은 값을 7일 값으로 친다. 비교는 같은 형식(릴스끼리·사진끼리) 앞 게시물 10개의 중앙값 —
 // 재생이 2,784와 165처럼 벌어져 평균은 한 개에 끌려간다. 같은 형식이 5개 모이기 전에는 값만 적는다.
 // 기준값보다 10% 넘게 좋으면 잘됨, 10% 넘게 나쁘면 빗나감, 그 사이는 비슷함.
+// 유튜브(12/15)는 지난 날의 날짜별 값을 받을 수 있어 올린 날부터 6일째까지 쌓은 값이 7일 값이다 — 값이 굳은 뒤에만 적으므로
+// (scripts/channel-insights-youtube.ts, 사흘 전까지) 실제로는 9–10일째 밤에 판정된다. 저장 수는 유튜브가 주지 않아 구독으로 견준다.
 
 /** 7일 값으로 치는 읽은 날 — 올린 날이 0일째 */
 export const DAY7_READ_AGE = 9;
+/** 유튜브 7일 값 — 0–6일째 합 */
+export const YT_DAY7_AGE = 6;
 export const BASE_COUNT = 10;
 export const MIN_BASE = 5;
 export const VERDICT_BAND = 0.1;
@@ -192,13 +216,15 @@ export const VERDICT_BAND = 0.1;
 export type Verdict = "good" | "same" | "bad";
 
 export interface ReactionMetric {
-  key: "skipRate" | "avgWatch" | "saves1k" | "reach" | "profileVisits";
+  key: "skipRate" | "avgWatch" | "saves1k" | "reach" | "profileVisits" | "subs1k" | "views" | "avgPct";
   value: number;
   base?: number;
   verdict?: Verdict;
 }
 
 export interface ReactionItem {
+  /** 유튜브면 형식 이름(쇼츠·영상)과 지표 이름이 달라진다 */
+  platform?: InsightPlatform;
   code: string;
   type: "reel" | "post";
   postedAt: string;
@@ -217,17 +243,22 @@ export interface ReactionRef {
 }
 
 /** 올린 뒤 9일째 이후 처음 읽은 값 — 없으면 아직 7일 값이 없다 */
-export function day7Snap(post: InsightPost): PostSnap | undefined {
+export function day7Snap(post: InsightPost, platform?: InsightPlatform): PostSnap | undefined {
   const posted = kstDay(post.postedAt);
+  const age = platform === "youtube" ? YT_DAY7_AGE : DAY7_READ_AGE;
   const day = Object.keys(post.snaps)
     .sort()
-    .find((d) => dayDiff(posted, d) >= DAY7_READ_AGE);
+    .find((d) => dayDiff(posted, d) >= age);
   return day ? post.snaps[day] : undefined;
 }
 
 const LOWER_IS_BETTER = new Set<ReactionMetric["key"]>(["skipRate"]);
 
-function metricsOf(type: "reel" | "post", s: PostSnap): Partial<Record<ReactionMetric["key"], number>> {
+function metricsOf(type: "reel" | "post", s: PostSnap, platform?: InsightPlatform): Partial<Record<ReactionMetric["key"], number>> {
+  if (platform === "youtube") {
+    const subs1k = s.follows !== undefined && s.views ? Math.round((s.follows / s.views) * 10000) / 10 : undefined;
+    return type === "reel" ? { skipRate: s.skipRate, avgWatch: s.avgWatch, subs1k } : { views: s.views, avgPct: s.avgPct, subs1k };
+  }
   const saves1k = s.saved !== undefined && s.views ? Math.round((s.saved / s.views) * 10000) / 10 : undefined;
   return type === "reel" ? { skipRate: s.skipRate, avgWatch: s.avgWatch, saves1k } : { reach: s.reach, saves1k, profileVisits: s.profileVisits };
 }
@@ -257,24 +288,25 @@ export function judgeReactions(store: ChannelInsights, refs: ReactionRef[], judg
   for (const r of known) {
     if (judged.has(r.code)) continue;
     const post = store.posts[r.code];
-    const snap = day7Snap(post);
+    const pf = store.platform;
+    const snap = day7Snap(post, pf);
     if (!snap) continue;
     const prior = known
       .filter((p) => p.postedAt < r.postedAt && store.posts[p.code].type === post.type)
-      .map((p) => day7Snap(store.posts[p.code]))
+      .map((p) => day7Snap(store.posts[p.code], pf))
       .filter((s): s is PostSnap => !!s)
       .slice(-BASE_COUNT);
-    const mine = metricsOf(post.type, snap);
+    const mine = metricsOf(post.type, snap, pf);
     const metrics: ReactionMetric[] = [];
     for (const [key, value] of Object.entries(mine) as [ReactionMetric["key"], number | undefined][]) {
       if (value === undefined) continue;
-      const xs = prior.map((s) => metricsOf(post.type, s)[key]).filter((v): v is number => v !== undefined);
+      const xs = prior.map((s) => metricsOf(post.type, s, pf)[key]).filter((v): v is number => v !== undefined);
       if (xs.length >= MIN_BASE) {
         const base = median(xs);
         metrics.push({ key, value, base, verdict: verdictOf(key, value, base) });
       } else metrics.push({ key, value });
     }
-    out.push({ code: r.code, type: post.type, postedAt: r.postedAt, caption: r.caption, ...(r.intent ? { intent: r.intent } : {}), metrics, baseCount: prior.length });
+    out.push({ ...(pf === "youtube" ? { platform: pf } : {}), code: r.code, type: post.type, postedAt: r.postedAt, caption: r.caption, ...(r.intent ? { intent: r.intent } : {}), metrics, baseCount: prior.length });
   }
   return out;
 }
@@ -285,10 +317,15 @@ export const METRIC_NAME: Record<ReactionMetric["key"], { ko: string; en: string
   saves1k: { ko: "1,000 재생당 저장", en: "saves per 1,000 plays", unit: "", unitEn: "" },
   reach: { ko: "도달한 계정", en: "accounts reached", unit: "", unitEn: "" },
   profileVisits: { ko: "프로필 방문", en: "profile visits", unit: "", unitEn: "" },
+  subs1k: { ko: "1,000 조회당 구독", en: "subscribers per 1,000 views", unit: "", unitEn: "" },
+  views: { ko: "조회", en: "views", unit: "", unitEn: "" },
+  avgPct: { ko: "평균 시청 비율", en: "average percentage viewed", unit: "%", unitEn: "%" },
 };
 
 /** 지표 이름 — 저장 비율은 릴스면 재생, 사진이면 조회로 나눈다 */
-export function metricLabel(key: ReactionMetric["key"], type: "reel" | "post", lang: "ko" | "en" = "ko"): string {
+export function metricLabel(key: ReactionMetric["key"], type: "reel" | "post", lang: "ko" | "en" = "ko", platform?: InsightPlatform): string {
+  // 유튜브 쇼츠의 넘긴 비율은 3초가 아니라 조회 중 참여 조회가 되지 못한 몫이다
+  if (key === "skipRate" && platform === "youtube") return lang === "ko" ? "보지 않고 넘긴 비율" : "swiped away";
   if (key === "saves1k" && type === "post") return lang === "ko" ? "1,000 조회당 저장" : "saves per 1,000 views";
   return METRIC_NAME[key][lang];
 }

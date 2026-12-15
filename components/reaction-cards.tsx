@@ -38,7 +38,7 @@ export function ReactionCards({ items, en }: { items: ChannelReaction[]; en: boo
         <li key={i} className="rounded-lg border border-line bg-panel p-3 md:p-5">
           <p className="m-0 flex flex-wrap items-baseline gap-x-2 text-sm">
             <span className="font-mono tabular-nums text-muted">{kstMd(r.postedAt)}</span>
-            <span className="text-muted">{r.type === "reel" ? (en ? "Reel" : "릴스") : en ? "Photo" : "사진"}</span>
+            <span className="text-muted">{r.platform === "youtube" ? (r.type === "reel" ? (en ? "Short" : "쇼츠") : en ? "Video" : "영상") : r.type === "reel" ? (en ? "Reel" : "릴스") : en ? "Photo" : "사진"}</span>
             <span className="min-w-0 font-bold text-ink [overflow-wrap:anywhere] [word-break:normal]">
               {captionTitle((en && r.captionEn) || r.caption)}
             </span>
@@ -55,7 +55,7 @@ export function ReactionCards({ items, en }: { items: ChannelReaction[]; en: boo
               const v = m.verdict ? VERDICT[m.verdict] : undefined;
               return (
                 <div key={m.key} className="flex flex-col gap-1 bg-panel px-3 py-2.5">
-                  <dt className="text-xs text-muted">{cap(metricLabel(m.key, r.type, en ? "en" : "ko"))}</dt>
+                  <dt className="text-xs text-muted">{cap(metricLabel(m.key, r.type, en ? "en" : "ko", r.platform))}</dt>
                   <dd className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className="font-mono text-lg font-bold tabular-nums text-ink">{fmtVal(m, m.value, en)}</span>
                     {v && <span className={`rounded-sm px-1.5 py-0.5 text-xs font-bold ${v.cls}`}>{en ? v.en : v.ko}</span>}
