@@ -165,7 +165,7 @@ export function SearchField({
     if (autoFocus) ref.current?.focus();
   }, [autoFocus]);
   return (
-    <label className="flex h-[48px] items-center gap-2.5 rounded-md border border-line-strong bg-bg px-3.5 text-muted focus-within:border-accent focus-within:shadow-[0_0_0_6px_rgba(94,225,195,0.12)]">
+    <label className="flex h-[48px] items-center gap-2.5 rounded-md border border-line-strong bg-bg px-3.5 text-muted focus-within:border-accent">
       <SearchIcon size={20} />
       <input
         ref={ref}

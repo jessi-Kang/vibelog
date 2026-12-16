@@ -155,7 +155,7 @@ export function FeedClient({
           />
         </aside>
         <div className="min-w-0 lg:order-1">
-      <label className="mb-7 flex h-[44px] items-center gap-2.5 rounded-md border border-line bg-bg px-3 text-muted focus-within:border-accent focus-within:shadow-[0_0_0_6px_rgba(94,225,195,0.12)]">
+      <label className="mb-7 flex h-[44px] items-center gap-2.5 rounded-md border border-line bg-bg px-3 text-muted focus-within:border-accent">
         <SearchIcon />
         <input
           type="search"
