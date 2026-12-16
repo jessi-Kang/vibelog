@@ -1,7 +1,8 @@
 /**
  * 사이트 전체 검색의 찾기 — 브라우저에서 돈다 (색인은 lib/search-index.ts).
  * 한국어·일본어는 띄어쓰기로 낱말을 가를 수 없어 글자 그대로 찾는다: 검색어를 띄어쓰기로 나눠, 나눈 말이 모두 한 콘텐츠의
- * 제목·요약·본문·출처 어딘가에 들어 있으면 걸린다. 한·영 두 판을 같이 본다 — 영어 화면에서 한국어로 찾아도 걸린다.
+ * 제목·요약·본문·출처 어딘가에 들어 있으면 걸린다. 화면 언어의 판만 본다 — 두 판을 같이 보던 때는 한국어 화면에서 "muse"가
+ * 영어 본문의 museum에 걸려 결과 줄에 영어 조각이 섞였다 (12/16). 그 언어 판이 없는 칸만 다른 판을 쓴다.
  */
 import type { SearchDoc, SearchKind } from "./search-docs";
 
@@ -27,7 +28,10 @@ interface Field {
 }
 
 const fieldsOf = (d: SearchDoc, en: boolean): { title: Field[]; rest: Field[]; body: Field[] } => {
-  const pick = <T,>(ko: T | undefined, e: T | undefined) => (en ? [e, ko] : [ko, e]).filter((x): x is T => Boolean(x));
+  const pick = (ko: string | undefined, e: string | undefined) => {
+    const v = en ? e || ko : ko || e;
+    return v ? [v] : [];
+  };
   return {
     title: pick(d.t, d.te).map((text) => ({ text, weight: 10 })),
     rest: [...pick(d.s, d.se).map((text) => ({ text, weight: 4 })), ...pick(d.src, d.srcE).map((text) => ({ text, weight: 3 }))],
