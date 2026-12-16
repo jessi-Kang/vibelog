@@ -45,6 +45,7 @@ import matter from "gray-matter";
 import { deleteLab, listLab, LAB_PENDING, LAB_REVIEW, putPendingMedia, putPendingNote, putPendingResearch, putReviewLog } from "../lib/lab-blob";
 import { labPostText, LAB_STATE_FILE, loadSources, MIN_LAB_NOTES, pickLabWindow, type GeneratedLab, type LabState } from "./lab-log";
 import { checkSafety } from "./safety";
+import { findStyleHits } from "./korean-style";
 import { writeRunSection } from "./run-log";
 import { parseResearch, RESEARCH_ID_RE } from "../lib/lab-research";
 import { allLabTopics } from "../lib/lab";
@@ -60,6 +61,14 @@ function needTopic(t: string | undefined): string {
   return t;
 }
 
+/** 한국어 문체 목록의 "강" 규칙에 걸리면 올리지 않는다 — 세션이 쓴 메모·리서치·랩로그도 밤 실행 글과 같은 검사를 거친다.
+ * 12/16 랩로그 소제목 "게시물 하나를 집어 맡겼습니다"가 검사 없이 올라가 공개됐다. */
+function styleGate(what: string, ...texts: (string | undefined)[]) {
+  const hits = texts.flatMap((t) => (t ? findStyleHits(t) : [])).filter((h) => h.rule.level === "strong");
+  if (hits.length)
+    throw new Error(`${what} 문장이 한국어 표현 검사에 걸렸습니다 — 고쳐서 다시 올린다\n${hits.map((h) => `「${h.match}」 ${h.sentence}\n  → ${h.rule.why}`).join("\n")}`);
+}
+
 function mediaName(file: string): string {
   const ext = path.extname(file).toLowerCase().replace(".jpeg", ".jpg");
   const base = path.basename(file, path.extname(file)).replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 60) || "image";
@@ -69,6 +78,7 @@ function mediaName(file: string): string {
 async function note(topic: string, file: string, image?: string) {
   const n = JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, unknown>;
   if (typeof n.text !== "string" || !n.text.trim()) throw new Error("text(다듬은 문장)가 없습니다");
+  styleGate("메모", n.text, typeof n.imageNote === "string" ? n.imageNote : undefined);
   n.at = typeof n.at === "string" ? n.at : new Date().toISOString();
   n.id = typeof n.id === "string" ? n.id : `n-${stamp(new Date(String(n.at)))}-${rand()}`;
   if (image) n.image = await putPendingMedia(topic, mediaName(image), fs.readFileSync(image));
@@ -79,6 +89,7 @@ async function note(topic: string, file: string, image?: string) {
 async function research(topic: string, file: string) {
   const raw = fs.readFileSync(file, "utf8");
   const { data, content } = matter(raw);
+  styleGate("리서치", String(data.title ?? ""), String(data.summary ?? ""), String(data.question ?? ""), content.split("<!-- en -->")[0], ...(Array.isArray(data.images) ? data.images.map((x: { caption?: string }) => x?.caption) : []));
   data.at = typeof data.at === "string" ? data.at : new Date().toISOString();
   data.id = typeof data.id === "string" && RESEARCH_ID_RE.test(data.id) ? data.id : `r-${stamp(new Date(String(data.at)))}-${rand()}`;
   const images = Array.isArray(data.images) ? (data.images as Record<string, unknown>[]) : [];
@@ -132,6 +143,7 @@ async function post(topic: string, file: string) {
   const notes = ids.map((i) => byId.get(i)!);
   const images = (Array.isArray(draft.images) ? draft.images : []).filter((x) => x && Number.isInteger(x.note) && x.note >= 1 && x.note <= notes.length);
   const d = { ...(draft as GeneratedLab), held: [], images };
+  styleGate("랩로그", d.title, d.summary, d.ko, ...images.map((x) => x.caption));
   const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...images.map((x) => `${x.caption}\n${x.captionEn ?? ""}`)].join("\n\n"));
   if (out.flags.length) throw new Error(`안전 검사에 걸렸습니다: ${out.flags.join(", ")} — 고쳐서 다시 올린다`);
   const url = await putReviewLog(topic, date, labPostText(topic, date, d, notes));
