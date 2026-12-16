@@ -23,12 +23,13 @@
     ],
     "repoUrl": "https://github.com/jessi-Kang/vibelog",
     "private": false,
+    "branch": "claude/project-thread-phzjam",
     "homepage": "https://vibelog.space",
     "language": "TypeScript",
     "lastActivity": "2026-12-16",
-    "weekCommits": 542,
-    "todayCommits": 43,
-    "totalCommits": 1136,
+    "weekCommits": 543,
+    "todayCommits": 44,
+    "totalCommits": 1137,
     "countsDate": "2026-12-16"
   },
   {

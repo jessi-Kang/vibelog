@@ -1,0 +1,49 @@
+name: search-insights
+
+# 채널 프로필의 구글 검색 성과(Search Console)를 읽어 content/channel-search/에 적는다 (scripts/channel-search.ts).
+# 새벽 4시 하루치 실행(devlog.yml)도 같은 단계를 돌린다 — 이 워크플로는 설정을 넣은 직후 밤을 기다리지 않고
+# 확인할 때 손으로 돌린다. Google API 무료 할당량 안이라 비용이 없다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: devlog
+  cancel-in-progress: false
+
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Read Search Console
+        run: npx tsx scripts/channel-search.ts
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
+
+      - name: Commit
+        run: |
+          git config user.name "vibelog-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "chore: 구글 검색 성과 값"
+          ok=0
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}" && git push; then ok=1; break; fi
+            sleep $((i * 5))
+          done
+          [ "$ok" = 1 ]
