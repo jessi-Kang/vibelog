@@ -376,6 +376,7 @@ function ReachColumns({ days, posts, en, onOpen }: { days: InsightsView["days"];
                       <button
                         key={p.n}
                         type="button"
+                        data-post={p.code}
                         onClick={() => onOpen(p)}
                         aria-label={`#${p.n} ${captionTitle(p.caption.split("\n")[0])}`}
                         className="hit inline-flex h-6 min-w-8 cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-line-strong bg-panel2 px-1.5 font-mono text-xs text-ink transition-colors duration-150 hover:border-ink-soft"
@@ -436,7 +437,7 @@ function ReactionMultiples({ posts, en }: { posts: InsightPostView[]; en: boolea
                     const x0 = gap + i * (bw + gap);
                     const top = H - B - ((H - B - T) * (v ?? 0)) / gmax;
                     return (
-                      <g key={p.code}>
+                      <g key={p.code} data-post={p.code}>
                         {v !== undefined && v > 0 && (
                           <path d={colPath(x0, H - B, bw, top)} fill={colorOf(p)}>
                             <desc>{`#${p.n} · ${en ? `${enName} per 1,000 ${t.yt ? "views" : "plays"}` : `1,000 ${plays}당 ${ko}`} ${v}`}</desc>
@@ -522,10 +523,10 @@ function CohortTable({ cohorts, en, onOpen }: { cohorts: Cohort[]; en: boolean; 
               ))}
             </tr>
             {c.rows.map((r) => (
-              <tr key={r.post.code} className="border-t border-line">
+              <tr key={r.post.code} data-post={r.post.code} className="border-t border-line">
                 <th scope="row" className="px-2 py-1.5 text-center font-normal">
                   <span className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
-                    <button type="button" onClick={() => onOpen(r.post)} className="hit relative rounded-sm border border-line-strong px-1.5 font-mono text-xs text-ink-soft hover:border-accent hover:text-ink">
+                    <button type="button" data-post={r.post.code} onClick={() => onOpen(r.post)} className="hit relative rounded-sm border border-line-strong px-1.5 font-mono text-xs text-ink-soft hover:border-accent hover:text-ink">
                       {`#${r.post.n}`}
                     </button>
                     <span className="text-2xs text-muted">
@@ -602,7 +603,7 @@ function CumulativeViews({ posts, en }: { posts: InsightPostView[]; en: boolean 
             {lines.map((p) => {
               const pts = p.series.filter((s) => s.views !== undefined);
               return (
-                <g key={p.code}>
+                <g key={p.code} data-post={p.code}>
                   <polyline points={pts.map((s) => `${x(s.age)},${y(s.views ?? 0)}`).join(" ")} fill="none" stroke={colorOf(p)} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
                   {pts.map((s) => (
                     <circle key={`d${s.age}`} cx={x(s.age)} cy={y(s.views ?? 0)} r={3.5} fill={colorOf(p)} stroke="var(--color-panel)" strokeWidth={1.5} aria-hidden />
@@ -616,7 +617,7 @@ function CumulativeViews({ posts, en }: { posts: InsightPostView[]; en: boolean 
               );
             })}
             {ends.map((e) => (
-              <Txt key={e.p.code} x={e.x + 6} y={e.y + 4} className="fill-ink-soft" fontSize={12.5}>{`#${e.p.n}`}</Txt>
+              <Txt key={e.p.code} data-post={e.p.code} x={e.x + 6} y={e.y + 4} className="fill-ink-soft" fontSize={12.5}>{`#${e.p.n}`}</Txt>
             ))}
           </Svg>
         );
@@ -787,7 +788,7 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
                 // 조금 민 점은 선이 원 사이 티끌처럼 보여 긋지 않는다 — 원래 자리가 원에서 6px 넘게 벗어날 때만 (12/15)
                 const moved = Math.hypot(q.cx - q.ox, q.cy - q.oy) > r + 6;
                 return (
-                  <g key={d.p.code}>
+                  <g key={d.p.code} data-post={d.p.code}>
                     {moved && (
                       <>
                         <line x1={q.ox} y1={q.oy} x2={q.cx} y2={q.cy} stroke={QUAD[d.q].color} strokeOpacity={0.7} />
@@ -836,6 +837,7 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
                 <li key={d.p.code} className="border-b border-line last:border-b-0">
                   <button
                     type="button"
+                    data-post={d.p.code}
                     onClick={() => onOpen(d.p)}
                     className="flex min-h-[44px] w-full min-w-0 cursor-pointer items-start gap-2.5 border-0 bg-transparent px-0 py-2 text-left font-sans transition-colors duration-150 hover:bg-panel2"
                   >
@@ -948,7 +950,7 @@ function PostTimeMatrix({ posts, en }: { posts: InsightPostView[]; en: boolean }
 /** 표에 처음 펴 두는 게시물 수 — 나머지는 "N개 더 보기" (게시물이 30일 치까지 쌓이면 표만 화면 여러 장이 된다) */
 const TABLE_ROWS = 5;
 
-function PostTable({ posts: all, tone, en, onOpen, setHot }: { posts: InsightPostView[]; tone: Record<string, "good" | "bad" | undefined>; en: boolean; onOpen: (p: InsightPostView) => void; setHot?: (c: string | null) => void }) {
+function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[]; tone: Record<string, "good" | "bad" | undefined>; en: boolean; onOpen: (p: InsightPostView) => void }) {
   const t = useTerms();
   const [more, setMore] = useState(false);
   const posts = more ? all : all.slice(0, TABLE_ROWS);
@@ -967,6 +969,7 @@ function PostTable({ posts: all, tone, en, onOpen, setHot }: { posts: InsightPos
     postMedia(p, caption(p)) ? (
       <button
         type="button"
+        data-post={p.code}
         onClick={() => onOpen(p)}
         aria-label={postMediaLabel(p, caption(p), en)}
         className={`group relative block ${POST_COVER} ${cls} flex-none cursor-pointer overflow-hidden rounded-sm border-0 bg-panel2 p-0`}
@@ -1044,12 +1047,12 @@ function PostTable({ posts: all, tone, en, onOpen, setHot }: { posts: InsightPos
           {posts.map((p) => {
             const reel = p.type === "reel";
             return (
-              <tr key={p.code} onMouseEnter={() => setHot?.(p.code)} onMouseLeave={() => setHot?.(null)} className="border-b border-line last:border-b-0 hover:bg-panel2/60">
+              <tr key={p.code} data-post={p.code} className="border-b border-line last:border-b-0 hover:bg-panel2/60">
                 <td className="py-2.5 pl-0 pr-2.5 align-middle">
                   <div className="flex min-w-0 items-center gap-3">
                     <span className="contents lg:hidden">{cover(p, "w-10")}</span>
                     {(
-                      <button type="button" onClick={() => onOpen(p)} className="hit relative hidden flex-none cursor-pointer items-center gap-1.5 whitespace-nowrap border-0 bg-transparent p-0 font-mono text-xs text-ink-soft lg:inline-flex">
+                      <button type="button" data-post={p.code} onClick={() => onOpen(p)} className="hit relative hidden flex-none cursor-pointer items-center gap-1.5 whitespace-nowrap border-0 bg-transparent p-0 font-mono text-xs text-ink-soft lg:inline-flex">
                         <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />
                         {`#${p.n} ${kind(p)}`}
                       </button>
@@ -1149,6 +1152,7 @@ function PostKey({ posts, en, onOpen, hot }: { posts: InsightPostView[]; en: boo
             {postMedia(p, caption(p)) ? (
               <button
                 type="button"
+                data-post={p.code}
                 onClick={() => onOpen(p)}
                 aria-label={postMediaLabel(p, caption(p), en)}
                 className={`group relative block ${POST_COVER} w-8 flex-none cursor-pointer overflow-hidden rounded-xs border-0 bg-panel2 p-0`}
@@ -1322,6 +1326,7 @@ function NoteText({ text, posts, onOpen }: { text: string; posts: InsightPostVie
               <button
                 key={p.n}
                 type="button"
+                data-post={p.code}
                 onClick={() => onOpen(p)}
                 aria-label={`#${p.n} ${captionTitle(p.caption.split("\n")[0])}`}
                 className="hit inline-flex h-6 min-w-8 cursor-pointer items-center justify-center rounded-sm border border-line-strong bg-panel2 px-1.5 font-mono text-xs text-ink transition-colors duration-150 hover:border-ink-soft"
@@ -1491,7 +1496,7 @@ function SearchPanel({ search, posts, en, onOpen }: { search: ChannelSearch; pos
   const pageRows = search.pages.map((pg) => {
     const p = pg.code ? byCode.get(pg.code) : undefined;
     const name = p ? (
-      <button type="button" onClick={() => onOpen(p)} className="hit relative flex min-w-0 items-baseline gap-1.5 text-left text-ink hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">
+      <button type="button" data-post={p.code} onClick={() => onOpen(p)} className="hit relative flex min-w-0 items-baseline gap-1.5 text-left text-ink hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">
         <span className="flex-none font-mono text-xs text-muted">#{p.n}</span>
         <span className="line-clamp-2 min-w-0">{captionTitle(en ? (p.captionEn ?? p.caption) : p.caption)}</span>
       </button>
@@ -1662,7 +1667,15 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
   useEffect(() => setSlot(document.getElementById("channel-aside")), []);
   return (
     <TermsCtx.Provider value={t}>
-    <div ref={rootRef} className="flex flex-col gap-6" {...hover.handlers}>
+    {/* 게시물을 가리키는 자리(번호 칩·점·막대·표 줄, data-post)에 마우스를 올리면 왼쪽 번호별 게시물 목록의 같은 줄 바탕을 바꾼다 —
+        넓은 화면에서 표·그래프의 번호가 어느 게시물인지 목록과 맞춰 보게 (12/16, 처음엔 게시물별 값 표에만 있었다) */}
+    <div
+      ref={rootRef}
+      className="flex flex-col gap-6"
+      {...hover.handlers}
+      onMouseOver={(e) => setHot((e.target as Element).closest?.("[data-post]")?.getAttribute("data-post") ?? null)}
+      onMouseLeave={() => setHot(null)}
+    >
       <HoverBubble tip={hover.tip} />
       {slot && rootW > 0 && data.posts.length > 0 && createPortal(<PostKey posts={data.posts} en={en} onOpen={open} hot={hot} />, slot)}
       {/* 좁은 화면은 5칸을 2+3으로 — 마지막 칸 하나만 다음 줄에 남지 않게. 넓은 화면은 한 줄 */}
@@ -1718,7 +1731,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
       <Group label={en ? "Posts" : "게시물"}>
       {data.posts.length > 0 && (
         <Panel title={en ? "Each post" : "게시물별 값"} note={[en ? `Values as of ${md(latestDay)}` : `${md(latestDay)} 기준 값`, youngNote(young, en)].filter(Boolean).join(" · ")}>
-<PostTable posts={data.posts} tone={tone} en={en} onOpen={open} setHot={setHot} />
+<PostTable posts={data.posts} tone={tone} en={en} onOpen={open} />
           <NoteBlock notes={tableNotes} posts={data.posts} en={en} onOpen={open} basis={scatterNotes.length ? undefined : basis} />
         </Panel>
       )}
