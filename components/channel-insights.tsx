@@ -1143,34 +1143,64 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
 
 function PostKey({ posts, en, onOpen, hot }: { posts: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void; hot?: string | null }) {
   const caption = (p: InsightPostView) => (en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0];
+  const listRef = useRef<HTMLUListElement>(null);
+  // 그래프에서 가리킨 게시물이 목록 칸 밖(위·아래)에 있으면 그 줄을 가까운 가장자리에 겹쳐 띄운다 (12/16 시안 A안) —
+  // 목록이 #최신부터라 #1처럼 오래된 줄은 스크롤 밑에 숨어 강조가 보이지 않았다. 목록을 움직이면 마우스를 옮길 때마다 흔들려 띄우기만 한다
+  const [edge, setEdge] = useState<"top" | "bottom" | null>(null);
+  useEffect(() => {
+    const ul = listRef.current;
+    const li = hot ? ul?.querySelector<HTMLElement>(`[data-key="${hot}"]`) : null;
+    if (!ul || !li) return setEdge(null);
+    const u = ul.getBoundingClientRect();
+    const r = li.getBoundingClientRect();
+    setEdge(r.top < u.top + 4 ? "top" : r.bottom > u.bottom - 4 ? "bottom" : null);
+  }, [hot]);
+  const cover = (p: InsightPostView, button: boolean) =>
+    button && postMedia(p, caption(p)) ? (
+      <button
+        type="button"
+        data-post={p.code}
+        onClick={() => onOpen(p)}
+        aria-label={postMediaLabel(p, caption(p), en)}
+        className={`group relative block ${POST_COVER} w-8 flex-none cursor-pointer overflow-hidden rounded-xs border-0 bg-panel2 p-0`}
+      >
+        {p.image && <Image src={p.image} alt="" fill sizes="32px" className="object-cover object-center transition-opacity duration-150 group-hover:opacity-85" />}
+      </button>
+    ) : (
+      <div className={`relative ${POST_COVER} w-8 flex-none overflow-hidden rounded-xs bg-panel2`}>
+        {p.image && <Image src={p.image} alt="" fill sizes="32px" className="object-cover object-center" />}
+      </div>
+    );
+  const row = (p: InsightPostView, button: boolean) => (
+    <>
+      {cover(p, button)}
+      <span className="flex w-9 flex-none items-center gap-1.5 font-mono text-xs tabular-nums text-ink-soft">
+        <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />#{p.n}
+      </span>
+      <span className="line-clamp-2 min-w-0 flex-1 text-xs leading-[1.5] text-ink-soft [overflow-wrap:anywhere] [word-break:keep-all]"><PhraseText text={captionTitle(caption(p))} /></span>
+    </>
+  );
+  const pinned = edge ? posts.find((p) => p.code === hot) : undefined;
   return (
     <section className="flex min-h-0 flex-col gap-2 rounded-lg border border-line bg-panel p-4">
       <h2 className="m-0 text-sm font-medium text-ink">{en ? "Posts by number" : "번호별 게시물"}</h2>
-      <ul className="m-0 flex max-h-[calc(100vh-520px)] min-h-[180px] list-none flex-col overflow-y-auto overflow-x-hidden p-0">
-        {posts.map((p) => (
-          <li key={p.code} className={`flex items-center gap-2.5 rounded-sm border-b border-line px-1.5 py-2 transition-colors last:border-b-0 ${hot === p.code ? "bg-panel2" : ""}`}>
-            {postMedia(p, caption(p)) ? (
-              <button
-                type="button"
-                data-post={p.code}
-                onClick={() => onOpen(p)}
-                aria-label={postMediaLabel(p, caption(p), en)}
-                className={`group relative block ${POST_COVER} w-8 flex-none cursor-pointer overflow-hidden rounded-xs border-0 bg-panel2 p-0`}
-              >
-                {p.image && <Image src={p.image} alt="" fill sizes="32px" className="object-cover object-center transition-opacity duration-150 group-hover:opacity-85" />}
-              </button>
-            ) : (
-              <div className={`relative ${POST_COVER} w-8 flex-none overflow-hidden rounded-xs bg-panel2`}>
-                {p.image && <Image src={p.image} alt="" fill sizes="32px" className="object-cover object-center" />}
-              </div>
-            )}
-            <span className="flex w-9 flex-none items-center gap-1.5 font-mono text-xs tabular-nums text-ink-soft">
-              <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />#{p.n}
-            </span>
-            <span className="line-clamp-2 min-w-0 flex-1 text-xs leading-[1.5] text-ink-soft [overflow-wrap:anywhere] [word-break:keep-all]"><PhraseText text={captionTitle(caption(p))} /></span>
-          </li>
-        ))}
-      </ul>
+      <div className="relative">
+        <ul ref={listRef} className="m-0 flex max-h-[calc(100vh-520px)] min-h-[180px] list-none flex-col overflow-y-auto overflow-x-hidden p-0">
+          {posts.map((p) => (
+            <li key={p.code} data-key={p.code} className={`flex items-center gap-2.5 rounded-sm border-b border-line px-1.5 py-2 transition-colors last:border-b-0 ${hot === p.code ? "bg-panel2" : ""}`}>
+              {row(p, true)}
+            </li>
+          ))}
+        </ul>
+        {pinned && (
+          <div
+            aria-hidden
+            className={`pointer-events-none absolute inset-x-0 flex items-center gap-2.5 rounded-sm border border-line-strong bg-panel2 px-1.5 py-2 ${edge === "top" ? "top-0" : "bottom-0"}`}
+          >
+            {row(pinned, false)}
+          </div>
+        )}
+      </div>
     </section>
   );
 }
