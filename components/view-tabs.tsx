@@ -97,12 +97,13 @@ export function ViewTabs({ tabs, label, initial, paths }: { tabs: ViewTab[]; lab
       {/* 탭 목록(tablist)에는 탭만 둔다 — 정렬 버튼·안내 글자가 같은 상자에 들어 있어 화면 읽기 프로그램이 탭 묶음을 잘못 읽었다 (12/15) */}
       <div className="flex gap-1 border-b border-line lg:-mt-3">
         {/* 탭 이름은 줄을 바꾸지 않는다 — 폰에서 "작업 기록"이 두 줄로 쪼개졌다 (12/16). 넘치면 탭 줄을 옆으로 민다.
-            위아래 4px은 눌리는 영역(.hit)이 스크롤 상자에 잘리지 않게 둔 여유다 */}
+            위아래 4px·양옆 6px은 눌리는 영역(.hit)을 담는 여유다 — 양옆이 없던 때는 마지막 탭의 눌리는 영역이 상자를 6px 넘겨
+            넘친 것으로 읽혀, 넘치지 않는 탭 줄에서도 마지막 탭이 흐려졌다 (12/16) */}
         <div
           ref={listRef}
           role="tablist"
           aria-label={label}
-          className="-my-1 flex min-w-0 gap-1 overflow-x-auto overflow-y-hidden py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="-mx-[6px] -my-1 flex min-w-0 gap-1 overflow-x-auto overflow-y-hidden px-[6px] py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           style={mask ? { maskImage: mask, WebkitMaskImage: mask } : undefined}
           onKeyDown={(e) => {
             // 화살표·Home·End로 옆 탭으로 옮긴다 (탭 묶음의 키보드 약속)
@@ -122,7 +123,8 @@ export function ViewTabs({ tabs, label, initial, paths }: { tabs: ViewTab[]; lab
             const inner = (
               <>
                 {lang === "ko" ? t.ko : t.en}
-                {t.count != null && <span className="ml-1 text-xs font-medium tabular-nums text-muted">{t.count}</span>}
+                {/* 숫자는 한글보다 잉크가 아래에 앉아(390에서 1.5–2px) 그만큼 올려 이름과 가운데를 맞춘다 (12/16) */}
+                {t.count != null && <span className="ml-1 inline-block -translate-y-[1.5px] text-xs font-medium tabular-nums text-muted">{t.count}</span>}
                 {on && <span className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-accent" />}
               </>
             );
