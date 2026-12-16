@@ -3,6 +3,11 @@
  * 모델을 부르지 않고 규칙으로 쓴다(밤 실행 비용이 들지 않는다). 판정 기준은 채널로그 반응 판정과 같다 —
  * 이 채널 릴스의 중앙값과 견주고, 10% 넘게 차이 날 때만 다르다고 말한다 (lib/channel-insights.ts `VERDICT_BAND`).
  * 문장 속 "#번호"는 화면이 게시물을 여는 단추로 바꾼다.
+ *
+ * 짧은 기간·적은 편수로 단정하지 않는다 (12/16). 게시물 반응은 몇 편이 크게 튀는 꼬리가 긴 분포라 한 편의 값이
+ * 다음 편에서 평균 쪽으로 돌아오기 쉽고, 3편 대 3편은 순위 검정(Mann-Whitney)으로 완전히 갈려도 양쪽 p가 0.10이라
+ * 차이라고 말할 수 없다. 그래서 묶음끼리 견주는 문장(달라진 것)은 묶음마다 4편 이상일 때만 쓰고, 릴스가 10편이 안 되면
+ * 몇 편·언제 올린 값인지와 달라질 수 있다는 말을 같이 둔다(`basis`). 기준과 출처는 .claude/skills/channel-plan/SKILL.md "기준".
  */
 import { VERDICT_BAND, type InsightPostView, type InsightsView } from "./channel-insights";
 import { fixJosa } from "./remark-post-refs";
@@ -19,6 +24,8 @@ export interface InsightNotes {
   notes: InsightNote[];
   /** 올린 지 사흘이 안 돼 값이 아직 바뀌는 게시물 번호 */
   young: number[];
+  /** 릴스가 TENTATIVE_UNDER편이 안 될 때 — 문장 아래 "몇 편·언제 올린 값인지" 줄 */
+  basis?: { ko: string; en: string };
 }
 
 /** 비율 값이 흔들리지 않을 만큼 재생된 릴스만 본다 — 1,000 재생당 칸이 100 미만을 비우는 것과 같은 기준 */
@@ -26,6 +33,14 @@ const MIN_PLAYS = 100;
 /** 이만큼 길면 "다른 릴스보다 길다"고 따로 말한다 */
 const STANDOUT = 1.5;
 const YOUNG_DAYS = 3;
+/** 묶음끼리 견줄 때 묶음마다 이만큼 — 4편 대 4편부터 순위 검정의 양쪽 p가 0.05 아래로 내려갈 수 있다 */
+const MIN_GROUP = 4;
+/** 이보다 적으면 문장이 몇 편의 값인지 밝힌다 — 채널로그 반응 판정이 견주는 최근 같은 형식 편수와 같다 */
+const TENTATIVE_UNDER = 10;
+const mdKST = (iso: string) => {
+  const d = new Date(Date.parse(iso) + 9 * 3600_000);
+  return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`;
+};
 
 const median = (xs: number[]) => {
   const a = [...xs].sort((m, n) => m - n);
@@ -100,25 +115,26 @@ export function insightNotes(view: InsightsView, now = Date.now()): InsightNotes
       en: `${joinEn(both)} had high skip rates (${span(both.map(skip))}% ${skipEn}) and short watch times (${span(both.map(watch))}s).`,
     });
 
-  // 달라진 것 — 최근 3편과 그 전 릴스의 평균 시청 중앙값을 견준다 (앞쪽이 3편 이상일 때)
+  // 달라진 것 — 최근 4편과 그 전 4편의 평균 시청 중앙값을 견준다 (묶음마다 MIN_GROUP편)
   const byTime = [...reels].sort((a, b) => a.postedAt.localeCompare(b.postedAt));
-  const recent = byTime.slice(-3);
-  const before = byTime.slice(0, -3).slice(-3);
-  if (before.length >= 3) {
+  const recent = byTime.slice(-MIN_GROUP);
+  const before = byTime.slice(0, -MIN_GROUP).slice(-MIN_GROUP);
+  if (before.length >= MIN_GROUP) {
     const rw = median(recent.map(watch));
     const bw = median(before.map(watch));
     const diff = (rw - bw) / bw;
     if (Math.abs(diff) > VERDICT_BAND)
       notes.push({
         kind: "trend",
-        ko: `최근 ${reel[0]} 3편(${join(recent)})의 평균 시청은 ${rw}초로, 그 전 3편(${bw}초)보다 ${diff < 0 ? "짧아졌습니다" : "길어졌습니다"}.`,
-        en: `The latest 3 ${reel[1]} (${joinEn(recent)}) averaged ${rw}s of watch time, ${diff < 0 ? "down" : "up"} from ${bw}s for the 3 before.`,
+        ko: `최근 ${reel[0]} ${MIN_GROUP}편(${join(recent)})의 평균 시청은 ${rw}초로, 그 전 ${MIN_GROUP}편(${bw}초)보다 ${diff < 0 ? "짧아졌습니다" : "길어졌습니다"}.`,
+        en: `The latest ${MIN_GROUP} ${reel[1]} (${joinEn(recent)}) averaged ${rw}s of watch time, ${diff < 0 ? "down" : "up"} from ${bw}s for the ${MIN_GROUP} before.`,
       });
   }
 
   // 해 볼 것 — 최근 3편 중 둘 넘게 약한 칸이면, 그 칸에서 가장 잘된 릴스와 견줘 볼 곳을 짚는다
-  const recentBoth = recent.filter((p) => both.includes(p));
-  const recentBody = recent.filter((p) => skip(p) <= ms && watch(p) < mw);
+  const last3 = byTime.slice(-3);
+  const recentBoth = last3.filter((p) => both.includes(p));
+  const recentBody = last3.filter((p) => skip(p) <= ms && watch(p) < mw);
   if (recentBoth.length >= 2) {
     const ref = [...reels].sort((a, b) => skip(a) - skip(b))[0];
     notes.push({
@@ -144,5 +160,12 @@ export function insightNotes(view: InsightsView, now = Date.now()): InsightNotes
     .filter((p) => named.has(p.n) && now - Date.parse(p.postedAt) < YOUNG_DAYS * 86400_000)
     .map((p) => p.n)
     .sort((a, b) => a - b);
-  return { notes, young };
+  const basis =
+    notes.length && reels.length < TENTATIVE_UNDER
+      ? {
+          ko: `${reel[0]} ${reels.length}편(${mdKST(byTime[0].postedAt)}–${mdKST(byTime.at(-1)!.postedAt)} 올림)의 값입니다. 편수가 적어 다음 게시물이 올라오면 달라질 수 있습니다.`,
+          en: `Based on ${reels.length} ${reel[1]} posted ${mdKST(byTime[0].postedAt)}–${mdKST(byTime.at(-1)!.postedAt)}. With this few, the picture may change as new posts come in.`,
+        }
+      : undefined;
+  return { notes, young, basis };
 }

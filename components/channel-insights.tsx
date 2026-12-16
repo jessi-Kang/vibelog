@@ -1263,12 +1263,14 @@ function NoteRows({ notes, posts, en, onOpen }: { notes: InsightNote[]; posts: I
 }
 
 /** 값에서 읽은 문장은 그 값을 그린 그래프·표 바로 아래에 둔다 — 한 판에 모으면 문장과 그래프를 오가며 맞춰 봐야 했다 (12/16) */
-function NoteBlock({ notes, posts, en, onOpen }: { notes: InsightNote[]; posts: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void }) {
+/** basis — 릴스가 적을 때 몇 편·언제 올린 값인지 (lib/channel-insight-notes.ts, 짧은 기간으로 단정하지 않으려고) */
+function NoteBlock({ notes, posts, en, onOpen, basis }: { notes: InsightNote[]; posts: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void; basis?: { ko: string; en: string } }) {
   if (!notes.length) return null;
   return (
     <div className="flex flex-col gap-2.5 border-t border-line pt-3.5">
       <h3 className="m-0 text-sm font-medium text-ink">{en ? "What the numbers say" : "값에서 읽은 것"}</h3>
       <NoteRows notes={notes} posts={posts} en={en} onOpen={onOpen} />
+      {basis && <InfoNote>{en ? basis.en : basis.ko}</InfoNote>}
     </div>
   );
 }
@@ -1555,7 +1557,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
     followerKpi,
   ];
 
-  const { notes: allNotes, young } = insightNotes(data);
+  const { notes: allNotes, young, basis } = insightNotes(data);
   // 다음에 할 것이 있으면 규칙의 "해 볼 것"은 그 판이 대신한다
   const notes = data.plan ? allNotes.filter((x) => x.kind !== "try") : allNotes;
   // 넘긴 비율·평균 시청을 읽은 문장은 산점도 아래, 산점도가 아직 없으면(릴스 5편 미만) 게시물별 표 아래에. 시기별 변화는 게시물별 표 아래
@@ -1626,7 +1628,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
       {data.posts.length > 0 && (
         <Panel title={en ? "Each post" : "게시물별 값"} note={[en ? `Values as of ${md(latestDay)}` : `${md(latestDay)} 기준 값`, youngNote(young, en)].filter(Boolean).join(" · ")}>
 <PostTable posts={data.posts} tone={tone} en={en} onOpen={open} />
-          <NoteBlock notes={tableNotes} posts={data.posts} en={en} onOpen={open} />
+          <NoteBlock notes={tableNotes} posts={data.posts} en={en} onOpen={open} basis={scatterNotes.length ? undefined : basis} />
         </Panel>
       )}
 
@@ -1652,7 +1654,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
 
       {showScatter && (
         <Panel title={en ? `${tw(t.reel, true)}s: ${t.yt ? "swiped away" : "skip rate"} and watch time` : `${tw(t.reel, false)} ${tw(t.skip, false)}과 평균 시청`}>
-<SkipWatchScatter reels={reelsBoth} en={en} onOpen={open} notes={<NoteBlock notes={scatterNotes} posts={data.posts} en={en} onOpen={open} />} />
+<SkipWatchScatter reels={reelsBoth} en={en} onOpen={open} notes={<NoteBlock notes={scatterNotes} posts={data.posts} en={en} onOpen={open} basis={basis} />} />
         </Panel>
       )}
 
