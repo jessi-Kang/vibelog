@@ -1117,9 +1117,9 @@ function PostKey({ posts, en, onOpen, hot }: { posts: InsightPostView[]; en: boo
   return (
     <section className="flex min-h-0 flex-col gap-2 rounded-lg border border-line bg-panel p-4">
       <h2 className="m-0 text-sm font-medium text-ink">{en ? "Posts by number" : "번호별 게시물"}</h2>
-      <ul className="m-0 flex max-h-[calc(100vh-520px)] min-h-[180px] list-none flex-col overflow-y-auto p-0">
+      <ul className="m-0 flex max-h-[calc(100vh-520px)] min-h-[180px] list-none flex-col overflow-y-auto overflow-x-hidden p-0">
         {posts.map((p) => (
-          <li key={p.code} className={`-mx-2 flex items-center gap-2.5 rounded-sm border-b border-line px-2 py-2 transition-colors last:border-b-0 ${hot === p.code ? "bg-panel2" : ""}`}>
+          <li key={p.code} className={`flex items-center gap-2.5 rounded-sm border-b border-line px-1.5 py-2 transition-colors last:border-b-0 ${hot === p.code ? "bg-panel2" : ""}`}>
             {postMedia(p, caption(p)) ? (
               <button
                 type="button"
