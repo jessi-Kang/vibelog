@@ -42,6 +42,14 @@ import { fmtTally, noteUsage, takeUsage } from "./usage";
 
 /** 한 글에 들어갈 소스의 최소 — 쓸지 말지는 개수가 아니라 맥락으로 정한다 (12/14, scripts/lab-source.ts post) */
 export const MIN_LAB_NOTES = 2;
+
+/**
+ * 글을 쓸 만큼 모였나 셀 때는 겪은 일을 적은 메모만 센다 — 리서치는 메모를 확인하는 재료라 겪은 일을 늘리지 않는다.
+ * 리서치도 개수에 넣던 때(12/15) 메모 하나와 그 메모로 찾은 리서치만으로 Muse 랩로그가 나가 메모를 되풀이한 글이 됐다
+ */
+export function countNotes(sources: LabNote[]): number {
+  return sources.filter((n) => !n.research).length;
+}
 /** 랩로그 검수 기간 — 발행 뒤 이만큼 관리자에게만 보인다 (12/13) */
 export const REVIEW_MS = 24 * 3600_000;
 const ROOT = process.cwd();
@@ -137,7 +145,7 @@ async function blobSources(slug: string): Promise<LabNote[]> {
 }
 
 /**
- * 이번 밤 재료 전부 — 메모와 리서치를 남긴 순서로. 리서치는 메모처럼 하나로 센다 (소스 3개면 글).
+ * 이번 밤 재료 전부 — 메모와 리서치를 남긴 순서로. 리서치는 재료로 함께 넘기지만 글을 쓸 개수에는 넣지 않는다 (countNotes).
  * 레포에 있는 것(이미 공개된 소스와 12/13 전에 적은 미룬 메모)과 Blob의 공개 전 소스를 합친다
  */
 export async function loadSources(slug: string): Promise<LabNote[]> {
@@ -508,11 +516,12 @@ export async function runLabLogs(date: string, runLines: RunLine[]): Promise<num
     const notes = await loadSources(topic.slug);
     const { since, heldBefore, picked } = pickLabWindow(notes, state[topic.slug], date);
     fresh += picked.length;
-    if (picked.length < MIN_LAB_NOTES) {
+    const noteCount = countNotes(picked);
+    if (noteCount < MIN_LAB_NOTES) {
       if (picked.length)
         runLines.push({
-          text: `skip     · ${topic.slug} 소스가 아직 ${picked.length}개 — ${MIN_LAB_NOTES}개가 모이면 랩로그를 씁니다`,
-          textEn: `skip     · ${topic.slug} ${picked.length} source${picked.length === 1 ? "" : "s"} so far — a lab log comes at ${MIN_LAB_NOTES}`,
+          text: `skip     · ${topic.slug} 메모가 아직 ${noteCount}개 — ${MIN_LAB_NOTES}개가 모이면 랩로그를 씁니다`,
+          textEn: `skip     · ${topic.slug} ${noteCount} note${noteCount === 1 ? "" : "s"} so far — a lab log comes at ${MIN_LAB_NOTES}`,
         });
       continue;
     }
@@ -523,12 +532,12 @@ export async function runLabLogs(date: string, runLines: RunLine[]): Promise<num
       const usedCount = picked.length - d.held.length;
       const lastAt = picked.reduce((m, n) => (n.at > m ? n.at : m), "");
       const held = d.held.map((i) => picked[i - 1].id);
-      if (usedCount < MIN_LAB_NOTES) {
+      if (countNotes(picked.filter((_, i) => !d.held.includes(i + 1))) < MIN_LAB_NOTES) {
         // 줄기에 들어간 메모가 모자라면 이번엔 쓰지 않는다 — 처리 위치를 옮기지 않아 다음 밤에 다시 본다
         takeUsage("lab");
         runLines.push({
-          text: `skip     · ${topic.slug} 이어지는 소스가 ${usedCount}개뿐이라 랩로그를 미룹니다`,
-          textEn: `skip     · ${topic.slug} only ${usedCount} sources fit one story — lab log postponed`,
+          text: `skip     · ${topic.slug} 한 이야기로 이어지는 메모가 ${MIN_LAB_NOTES}개가 안 되어 랩로그를 미룹니다`,
+          textEn: `skip     · ${topic.slug} fewer than ${MIN_LAB_NOTES} notes fit one story — lab log postponed`,
         });
         continue;
       }

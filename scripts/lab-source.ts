@@ -13,13 +13,13 @@
  *   npx tsx scripts/lab-source.ts post <주제> <글.json>
  *     랩로그는 메모를 받은 세션이 직접 쓴다 (12/14 — API로 쓰면 멤버십과 따로 비용이 든다). 메모를 올린 뒤 pending을 읽고,
  *     이번 메모와 앞 메모가 한 글로 묶일 맥락이 맞으면(같은 도구·같은 일을 두고 겪은 것이 이어지거나, 하나의 발견·아쉬움을
- *     여러 메모가 함께 말할 때) 그 자리에서 글을 써 올린다. 맞지 않으면 쓰지 않고 다음 메모를 기다린다. 개수는 따지지 않는다(2개 이상).
+ *     여러 메모가 함께 말할 때) 그 자리에서 글을 써 올린다. 맞지 않으면 쓰지 않고 다음 메모를 기다린다. 겪은 일을 적은 메모가 2개 이상이어야 한다 — 리서치는 개수에 넣지 않는다(12/16).
  *     메모를 올릴 때 리서치할 것이 있는지도 본다 (12/14, 기준 12/15) — 셋 중 하나면 세션이 웹에서 그 메모와 관련된 사실
  *     (공식 문서·발표·보도)을 찾아 research로 올린다: ① 메모에 질문·짐작이 있다("~같은데?", "왜 이러지") — 만든 사람이 채팅에서
  *     따로 궁금해할 때도 같다 ② 메모가 겪은 기능·제한의 까닭·범위(나라·요금제·버전)·바뀐 시점을 공식 자료가 더 알려 준다
  *     ③ 메모가 짐작한 원인이 사실과 다를 수 있다. 감상만 있고 확인할 사실이 없는 메모, 공개 자료가 없는 것, 이미 올린 리서치와
  *     같은 내용, 찾아도 메모를 되풀이할 뿐인 것은 돌리지 않는다 — 리서치마다 글 재료가 되므로 형식으로 매번 돌리면 글이 얇아진다.
- *     리서치도 소스 하나로 세므로 메모 하나와 그 리서치로 글이 묶일 수 있다. 사실만 쓰고 https 출처를 둘 이상 달며,
+ *     리서치는 글 재료로 함께 묶지만 메모 개수에는 넣지 않는다 — 메모 하나와 그 리서치만으로는 쓰지 않는다. 사실만 쓰고 https 출처를 둘 이상 달며,
  *     공식 문서·발표·논문의 그림을 받아 images에 출처(credit)와 가리킬 자리(marks)를 붙여 넣는다(남의 주소를 걸지 않는다).
  *     문장은 메모·글과 같은 검수 기준(korean-writing·plain-meaning, check-korean)으로 쓰고, 겪은 일은 메모에 있는 만큼만 쓴다.
  *     랩로그는 주제마다 하루 한 편이라(주소가 주제/날짜) 같은 날 글이 이미 있으면 post가 거절한다 — 글.json을 두고 다음 날 올린다.
@@ -43,7 +43,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import matter from "gray-matter";
 import { deleteLab, listLab, LAB_PENDING, LAB_REVIEW, putPendingMedia, putPendingNote, putPendingResearch, putReviewLog } from "../lib/lab-blob";
-import { labPostText, LAB_STATE_FILE, loadSources, MIN_LAB_NOTES, pickLabWindow, type GeneratedLab, type LabState } from "./lab-log";
+import { countNotes, labPostText, LAB_STATE_FILE, loadSources, MIN_LAB_NOTES, pickLabWindow, type GeneratedLab, type LabState } from "./lab-log";
 import { checkSafety } from "./safety";
 import { writeRunSection } from "./run-log";
 import { parseResearch, RESEARCH_ID_RE } from "../lib/lab-research";
@@ -120,7 +120,6 @@ async function post(topic: string, file: string) {
   const ids = Array.isArray(draft.notes) ? draft.notes.filter((x): x is string => typeof x === "string") : [];
   for (const k of ["title", "titleEn", "summary", "summaryEn", "ko", "en"] as const)
     if (typeof draft[k] !== "string" || !String(draft[k]).trim()) throw new Error(`${k}가 비었습니다`);
-  if (ids.length < MIN_LAB_NOTES) throw new Error(`한 글로 묶을 메모를 ${MIN_LAB_NOTES}개 이상 적는다`);
   const date = todayKST();
   // 랩로그는 주제마다 하루 한 편이다(주소가 주제/날짜) — 같은 날 두 번째 글은 앞 글을 덮으므로 다음 날 올린다
   const taken = fs.existsSync(path.join("content", "lab", topic, `${date}.md`)) || (await listLab(`${LAB_REVIEW}${topic}/${date}`)).length > 0;
@@ -130,6 +129,8 @@ async function post(topic: string, file: string) {
   const bad = ids.filter((i) => !byId.has(i));
   if (bad.length) throw new Error(`글이 안 된 메모가 아닙니다: ${bad.join(", ")} — pending으로 확인한다`);
   const notes = ids.map((i) => byId.get(i)!);
+  // 리서치는 메모를 확인하는 재료라 개수에 넣지 않는다 — 메모 하나와 그 리서치로 쓴 Muse 글이 메모를 되풀이했다 (12/16)
+  if (countNotes(notes) < MIN_LAB_NOTES) throw new Error(`겪은 일을 적은 메모가 ${MIN_LAB_NOTES}개 이상 있어야 한다 (리서치는 세지 않는다) — 다음 메모를 기다린다`);
   const images = (Array.isArray(draft.images) ? draft.images : []).filter((x) => x && Number.isInteger(x.note) && x.note >= 1 && x.note <= notes.length);
   const d = { ...(draft as GeneratedLab), held: [], images };
   const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...images.map((x) => `${x.caption}\n${x.captionEn ?? ""}`)].join("\n\n"));
