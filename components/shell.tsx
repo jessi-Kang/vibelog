@@ -115,7 +115,7 @@ function Tabs({
                 window.location.assign(t.href);
               }
             }}
-            className={`hit flex ${bottom ? "min-h-[60px] text-sm min-[360px]:text-base min-[400px]:text-md transition-[color,transform] active:scale-95" : "min-h-9 text-sm transition-colors"} flex-auto items-center justify-center font-bold duration-150 md:flex-none ${
+            className={`hit flex ${bottom ? "focus-inset rounded-xl min-h-[60px] text-sm min-[360px]:text-base min-[400px]:text-md transition-[color,transform] active:scale-95" : "min-h-9 rounded-md px-2.5 md:-mx-2.5 text-sm transition-colors"} flex-auto items-center justify-center font-bold duration-150 md:flex-none ${
               on
                 ? bottom
                   ? "text-accent" // 하단 탭바의 현재 위치는 민트로 — 한눈에
@@ -274,12 +274,12 @@ export function SiteHeader({ counts }: { counts?: TabCounts }) {
                 <span className="min-w-0 md:hidden">
                   <BackRow />
                 </span>
-                <Link href="/" className="hit hidden md:block">
+                <Link href="/" className="hit -mx-1.5 hidden rounded-md px-1.5 md:block">
                   <Wordmark />
                 </Link>
               </>
             ) : (
-              <Link href="/" className="hit">
+              <Link href="/" className="hit -mx-1.5 rounded-md px-1.5">
                 <Wordmark />
               </Link>
             )}
