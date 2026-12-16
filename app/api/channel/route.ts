@@ -14,7 +14,7 @@ import { ChannelRecordError, parseChannelRecord, skipsChannelLog } from "@/lib/c
 import { hasBlob, storeChannelRecord } from "@/lib/channel-store";
 import { fillYoutubeRecord } from "@/lib/channel-youtube";
 import { checkSafety, fmtSafety } from "@/scripts/safety";
-import { worklogProblems } from "@/lib/worklog-check";
+import { englishProblems, worklogProblems } from "@/lib/worklog-check";
 import { isWorklogChannel, isWorklogType, WORKLOG_TYPES } from "@/lib/worklog";
 
 export const dynamic = "force-dynamic";
@@ -67,7 +67,8 @@ export async function POST(req: Request) {
   if (isWorklogChannel(record.channel)) {
     // 종류는 시간 옆 뱃지가 된다 — 빠지면 그 기록만 뱃지 없이 섞이므로 받지 않는다
     if (!isWorklogType(record.type)) return json({ error: `type은 ${WORKLOG_TYPES.join("·")} 가운데 하나여야 합니다` }, 422);
-    const problems = worklogProblems([record.caption, record.intent]);
+    // 영어 화면은 보낸 영어판을 그대로 쓴다 — 빠지면 영어 화면에 한국어가 섞인다
+    const problems = [...worklogProblems([record.caption, record.intent]), ...englishProblems(record)];
     if (problems.length) return json({ error: "작업 기록 문장을 고쳐 다시 보내 주세요", problems }, 422);
   }
 

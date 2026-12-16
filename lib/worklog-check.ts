@@ -62,3 +62,21 @@ export function worklogProblems(texts: (string | undefined)[]): WorklogProblem[]
   }
   return out.slice(0, 10);
 }
+
+/**
+ * 영어판 검사 (12/16) — 영어 화면이 captionEn·intentEn을 그대로 그린다. 빠졌거나 번역이 덜 된 것(「」 밖의 한글)과 화살표를 본다.
+ * 「」 안은 화면에 실제로 나간 한국어·일본어 문구라 그대로 둔다.
+ */
+export function englishProblems(r: { caption?: string; intent?: string; captionEn?: string; intentEn?: string }): WorklogProblem[] {
+  const out: WorklogProblem[] = [];
+  if (!r.captionEn?.trim()) out.push({ sentence: "captionEn", why: "caption의 영어판을 captionEn으로 같이 보내 주세요" });
+  if (r.intent?.trim() && !r.intentEn?.trim()) out.push({ sentence: "intentEn", why: "intent의 영어판을 intentEn으로 같이 보내 주세요" });
+  for (const t of [r.captionEn, r.intentEn]) {
+    for (const s of sentences(t ?? "")) {
+      const bare = s.replace(/「[^」]*」/g, "");
+      if (/[가-힣]/.test(bare)) out.push({ sentence: s, why: "「」 밖의 한국어를 영어로 옮겨 주세요 (화면에 나간 문구는 「」로 묶습니다)" });
+      else if (ARROW.test(bare)) out.push({ sentence: s, why: "화살표 대신 문장으로 이어 주세요" });
+    }
+  }
+  return out;
+}

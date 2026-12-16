@@ -539,7 +539,13 @@ export async function runChannelLogs(date: string, runLines: RunLine[]): Promise
         .filter((r) => r.channel === worklogSlug(slug) && (!wSince || r.receivedAt > wSince) && usableWorklog(r) && !isHiddenWorklog(slug, r.key))
         .sort((a, b) => a.postedAt.localeCompare(b.postedAt));
       const d = await writeChannelPost(name, platform, picked, date, recentChannelPosts(slug, date), reactions, worklog);
-      const worklogEn = worklog.length ? await translateChannelLines(worklog.flatMap((r) => [r.caption, r.intent ?? ""]), "worklog") : [];
+      // 영어판은 보낸 쪽이 같이 보낸다(captionEn·intentEn, 12/16) — 빠진 기록만 번역한다
+      const needEn = worklog.filter((r) => !r.captionEn?.trim() || (r.intent?.trim() && !r.intentEn?.trim()));
+      const translated = needEn.length ? await translateChannelLines(needEn.flatMap((r) => [r.caption, r.intent ?? ""]), "worklog") : [];
+      const worklogEn = worklog.flatMap((r) => {
+        const i = needEn.indexOf(r);
+        return i < 0 ? [r.captionEn ?? "", r.intentEn ?? ""] : [translated[i * 2] ?? "", translated[i * 2 + 1] ?? ""];
+      });
       const captionsEn = await translateChannelLines(picked.map(captionLine), "caption");
       const reactionCaptionsEn = reactions.length ? await translateChannelLines(reactions.map((r) => r.caption), "caption") : [];
       const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...captionsEn, ...reactions.map((r) => r.intent ?? ""), ...reactionCaptionsEn].join("\n\n"));

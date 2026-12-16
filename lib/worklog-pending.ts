@@ -15,12 +15,16 @@ import { isWorklogType, worklogSlug, type WorklogItem } from "./worklog";
 export function recordToWorklog(r: StoredChannelRecord): WorklogItem {
   const images = (Array.isArray(r.images) ? r.images : []).map(blobImage).filter((u): u is string => Boolean(u)).slice(0, 10);
   const why = r.intent?.trim();
+  const textEn = r.captionEn?.trim();
+  const whyEn = why ? r.intentEn?.trim() : undefined;
   return {
     key: r.key,
     at: String(r.postedAt),
     ...(isWorklogType(r.type) ? { type: r.type } : {}),
     text: String(r.caption ?? "").trim().slice(0, 1500),
     ...(why ? { why: why.slice(0, 1500) } : {}),
+    ...(textEn ? { textEn: textEn.slice(0, 1500) } : {}),
+    ...(whyEn ? { whyEn: whyEn.slice(0, 1500) } : {}),
     ...(images.length ? { images } : {}),
   };
 }
