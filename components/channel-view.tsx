@@ -190,7 +190,7 @@ export function ChannelView({ channel, logs, hidden = false, tab }: { channel: C
           tabs={[
             { key: "logs", ko: "채널로그", en: "Channel log", count: logs.length, add: "logs", body: timeline },
             ...(hasWorklog
-              ? [{ key: "worklog", ko: "작업 기록", en: "Work log", count: worklog.length, add: "worklog" as const, body: <WorklogList slug={channel.slug} items={worklog} privateView={hidden} /> }]
+              ? [{ key: "worklog", ko: "작업 기록", en: "Work log", count: worklog.length, add: "worklog" as const, source: true, body: <WorklogList slug={channel.slug} items={worklog} privateView={hidden} /> }]
               : []),
             { key: "posts", ko: "게시물", en: "Posts", count: posts.length, add: "channelPosts", body: grid, source: true },
             ...(insights ? [{ key: "insights", ko: "성과", en: "Insights", body: <ChannelInsights channel={channel.slug} data={insights} />, aside: <InsightsAsOf updatedAt={insights.updatedAt} platform={insights.platform} /> }] : []),
