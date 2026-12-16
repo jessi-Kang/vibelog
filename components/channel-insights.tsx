@@ -57,6 +57,7 @@ interface Terms {
   /** 날짜별 막대의 값 이름 */
   dayValue: Pair;
   dayTitle: Pair;
+  dayFollowTitle: Pair;
   skip: Pair;
   skipAxis: Pair;
   /** 저장 칸 — 유튜브는 구독 */
@@ -75,6 +76,7 @@ const IG: Terms = {
   reach: ["도달", "Reach"],
   dayValue: ["도달한 계정", "accounts reached"],
   dayTitle: ["날짜별 도달한 계정과 게시", "Accounts reached by day, and posts"],
+  dayFollowTitle: ["날짜별 도달한 계정과 팔로워", "Accounts reached and followers by day"],
   skip: ["3초 이탈", "3s skip"],
   skipAxis: ["3초 안에 넘긴 비율(%) · 낮을수록 좋음", "Skipped within 3 seconds (%) · lower is better"],
   keep: ["저장", "Saves"],
@@ -92,6 +94,7 @@ const YT: Terms = {
   reach: ["참여 조회", "Engaged"],
   dayValue: ["조회", "views"],
   dayTitle: ["날짜별 조회와 게시", "Views by day, and posts"],
+  dayFollowTitle: ["날짜별 조회와 구독자", "Views and subscribers by day"],
   skip: ["넘긴 비율", "Swiped"],
   skipAxis: ["보지 않고 넘긴 비율(%) · 낮을수록 좋음", "Swiped away (%) · lower is better"],
   keep: ["구독", "Subs"],
@@ -167,101 +170,152 @@ function Panel({ title, tag, note, children }: { title: ReactNode; tag?: ReactNo
   );
 }
 
-const Grid2 = ({ children }: { children: ReactNode }) => (
-  <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))]">{children}</div>
-);
 
 // ---- 막대 ----
-
-/** 게시한 날 표시 — 그날 칸 위에 번호를 넣은 점을 올린 순서대로 위로 쌓는다. 가로로 늘어놓던 때는 폰에서 칸 폭보다 넓어져
- *  옆 날짜 위로 번져, 어느 게시물이 언제 올라갔는지 알 수 없었다 (12/16). 번호 없는 점은 두지 않는다 */
-const markR = (slot: number) => Math.max(6.5, Math.min(9, slot / 2 - 1.5));
-const markStep = (r: number) => r * 2 + 2;
-function PostMarks({ ps, cx, y0, r, en }: { ps: InsightPostView[]; cx: number; y0: number; r: number; en: boolean }) {
-  return (
-    <>
-      {ps.map((p, j) => {
-        const cy = y0 - j * markStep(r);
-        return (
-          <g key={p.code}>
-            <circle cx={cx} cy={cy} r={r} fill={colorOf(p)}>
-              <desc>{`#${p.n} ${en ? "posted" : "게시"} ${md(kstDay(p.postedAt))}`}</desc>
-            </circle>
-            <text x={cx} y={cy + r * 0.42} textAnchor="middle" fontSize={r * 1.3} className={`pointer-events-none font-mono font-bold ${p.color ? "fill-accent-ink" : "fill-ink"}`}>
-              {p.n}
-            </text>
-          </g>
-        );
-      })}
-    </>
-  );
-}
 
 /** 날짜별 도달은 쌓인 날을 30일까지 그린다 — 7일만 그리던 때는 그 전 날이 쌓여 있어도 화면에서 볼 길이 없었다 (12/14) */
 const REACH_DAYS = 30;
 
-function ReachColumns({ days, posts, en }: { days: InsightsView["days"]; posts: InsightPostView[]; en: boolean }) {
+/**
+ * 날짜별 도달(막대, 왼쪽 축)과 팔로워(선, 오른쪽 축)를 한 그래프에 그린다 (12/16 시안 C1). 팔로워를 따로 그리던 때는
+ * 같은 날짜 축이 두 번 나왔다. 팔로워 축은 0부터 — 좁히면 몇 명 늘어난 것이 도달 막대만큼 커 보인다.
+ * 게시한 날은 가로축의 민트 눈금과 날짜 아래 "N편"으로, 어떤 게시물인지는 그래프 아래 날짜별 번호 칩으로 읽는다.
+ * 번호 점을 그래프 위에 쌓던 때는 게시물이 늘수록 탑이 자라 위쪽을 먹었고, 점이 막대·날짜와 떨어져 있었다 (12/16).
+ */
+function ReachColumns({ days, posts, en, onOpen }: { days: InsightsView["days"]; posts: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void }) {
   const t = useTerms();
   const all = days.filter((d) => d.reach !== undefined);
-  // 올린 순서대로(번호가 작은 것이 아래)
+  // 올린 순서대로
   const byDay = new Map<string, InsightPostView[]>();
   for (const p of [...posts].sort((a, b) => a.n - b.n)) byDay.set(kstDay(p.postedAt), [...(byDay.get(kstDay(p.postedAt)) ?? []), p]);
   return (
     <Measured minH={250}>
       {(W) => {
-        // 폰은 14일까지 — 30칸이면 칸이 번호 점보다 좁아진다
-        const last = all.slice(W < 400 ? -14 : -REACH_DAYS);
-        const max = niceMax(Math.max(...last.map((d) => d.reach ?? 0)));
+        // 폰은 14일까지 — 30칸이면 날짜 아래 "N편"이 옆 칸과 붙는다
+        const shown = all.slice(W < 400 ? -14 : -REACH_DAYS);
+        const groups = shown.filter((d) => byDay.has(d.date)).map((d) => [d.date, byDay.get(d.date) ?? []] as const);
+        const fIdx = shown.map((d, i) => [d, i] as const).filter(([d]) => d.followers !== undefined);
+        const hasF = fIdx.length >= 2;
+        const fmax = hasF ? Math.max(...fIdx.map(([d]) => d.followers ?? 0)) : 0;
+        // 팔로워 100명부터 Meta가 나이·나라 값을 준다 — 그 선까지 보이게 120에서 자른다. 유튜브에는 이 문턱이 없다
+        const threshold = hasF && fmax < 100 && !t.yt;
+        const fTop = threshold ? 120 : niceMax(fmax * 1.1);
+        const max = niceMax(Math.max(...shown.map((d) => d.reach ?? 0)));
         const L = 44;
-        const R = 10;
-        const B = 30;
-        const bw = (W - L - R) / last.length;
-        const r = markR(bw);
-        const stack = Math.max(0, ...last.map((d) => byDay.get(d.date)?.length ?? 0));
-        // 점 줄은 그래프 위에 따로 둔다 — 막대 위 숫자와 겹치지 않게
-        const T = 18 + stack * markStep(r);
-        const H = (W < 400 ? 200 : 250) + stack * markStep(r);
-        // 칸이 좁으면 날짜는 몇 칸 걸러 적고, 막대 위 숫자는 빼고 툴팁으로만 둔다
+        const R = hasF ? 34 : 10;
+        const T = 14;
+        const B = 46;
+        const H = W < 400 ? 230 : 280;
+        const bw = (W - L - R) / shown.length;
+        const base = H - B;
+        const y = (n: number) => T + (base - T) * (1 - n / max);
+        const yF = (n: number) => T + (base - T) * (1 - n / fTop);
+        const cxOf = (i: number) => L + bw * i + bw / 2;
+        // 날짜는 칸이 좁으면 몇 칸 걸러 적되, 게시한 날은 늘 적고 그 옆 칸은 비운다
         const every = bw < 26 ? Math.ceil(26 / bw) : 1;
-        const y = (n: number) => T + (H - T - B) * (1 - n / max);
-        const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(max * f));
+        const posted = shown.map((d) => byDay.has(d.date));
+        const label = shown.map((_, i) => posted[i] || ((shown.length - 1 - i) % every === 0 && !posted.slice(Math.max(0, i - every + 1), i + every).some(Boolean)));
+        const end = fIdx[fIdx.length - 1];
         return (
-          <Svg w={W} h={H} label={`${tw(t.dayTitle, en)}: ${last.map((d) => `${md(d.date)} ${d.reach}`).join(", ")}`}>
-            {ticks.map((n) => (
-              <g key={n}>
-                <line x1={L} x2={W - R} y1={y(n)} y2={y(n)} stroke={GRID} />
-                <Txt num x={L - 8} y={y(n) + 4} textAnchor="end" className="fill-muted">
-                  {fmtNum(n)}
-                </Txt>
-              </g>
-            ))}
-            {last.map((d, i) => {
-              const cx = L + bw * i + bw / 2;
-              const w = Math.max(3, Math.min(36, bw - (bw < 20 ? 3 : 10)));
-              const n = d.reach ?? 0;
-              const ps = byDay.get(d.date) ?? [];
-              return (
-                <g key={d.date}>
-                  {n > 0 && (
-                    <path d={colPath(cx - w / 2, y(0), w, y(n))} fill={AXIS}>
-                      <desc>{`${md(d.date)} ${tw(t.dayValue, en)} ${fmtNum(n)}${ps.length ? ` · ${en ? "posted" : "게시"} ${ps.map((q) => `#${q.n}`).join(" ")}` : ""}`}</desc>
-                    </path>
-                  )}
-                  {n >= max * 0.05 && bw >= 30 && (
-                    <Txt num x={cx} y={y(n) - 6} textAnchor="middle">
-                      {W < 400 ? compact(n) : fmtNum(n)}
+          <div className="flex flex-col gap-3">
+            <Svg
+              w={W}
+              h={H}
+              label={`${tw(hasF ? t.dayFollowTitle : t.dayTitle, en)}: ${shown.map((d) => `${md(d.date)} ${d.reach}${d.followers !== undefined ? ` · ${tw(t.followers, en).toLowerCase()} ${d.followers}` : ""}`).join(", ")}`}
+            >
+              {[0, 0.25, 0.5, 0.75, 1].map((f) => (
+                <g key={f}>
+                  <line x1={L} x2={W - R} y1={y(max * f)} y2={y(max * f)} stroke={GRID} />
+                  <Txt num x={L - 8} y={y(max * f) + 4} textAnchor="end" className="fill-muted">
+                    {fmtNum(Math.round(max * f))}
+                  </Txt>
+                  {hasF && f % 0.5 === 0 && (
+                    <Txt num x={W - R + 6} y={yF(fTop * f) + 4} className="fill-accent">
+                      {Math.round(fTop * f)}
                     </Txt>
                   )}
-                  {(last.length - 1 - i) % every === 0 && (
-                    <Txt x={cx} y={H - 8} textAnchor="middle">
-                      {W < 400 || bw < 44 ? String(Number(d.date.slice(8))) : tick(d.date)}
-                    </Txt>
-                  )}
-                  <PostMarks ps={ps} cx={cx} y0={T - 12 - r} r={r} en={en} />
                 </g>
-              );
-            })}
-          </Svg>
+              ))}
+              {shown.map((d, i) => {
+                const cx = cxOf(i);
+                const w = Math.max(3, Math.min(36, bw - (bw < 20 ? 3 : 10)));
+                const n = d.reach ?? 0;
+                const ps = byDay.get(d.date) ?? [];
+                return (
+                  <g key={d.date}>
+                    {/* 날짜마다 세로 가이드선 — 선 위 점이 어느 날 값인지 날짜까지 따라 내려가 읽는다 */}
+                    {hasF && <line x1={cx} x2={cx} y1={T} y2={base} stroke={GRID} strokeOpacity={0.6} />}
+                    {n > 0 && (
+                      <path d={colPath(cx - w / 2, y(0), w, y(n))} fill={AXIS}>
+                        <desc>{`${md(d.date)} ${tw(t.dayValue, en)} ${fmtNum(n)}${ps.length ? ` · ${en ? "posted" : "게시"} ${ps.map((q) => `#${q.n}`).join(" ")}` : ""}`}</desc>
+                      </path>
+                    )}
+                    {!hasF && n >= max * 0.05 && bw >= 30 && (
+                      <Txt num x={cx} y={y(n) - 6} textAnchor="middle">
+                        {W < 400 ? compact(n) : fmtNum(n)}
+                      </Txt>
+                    )}
+                    {ps.length > 0 && <line x1={cx} x2={cx} y1={base} y2={base + 5} stroke="var(--color-accent)" strokeWidth={2} />}
+                    {label[i] && (
+                      <Txt num x={cx} y={base + 18} textAnchor="middle" className={ps.length ? "fill-ink font-semibold" : "fill-muted"}>
+                        {W < 400 || bw < 44 ? String(Number(d.date.slice(8))) : tick(d.date)}
+                      </Txt>
+                    )}
+                    {ps.length > 0 && (
+                      <Txt x={cx} y={base + 33} textAnchor="middle" className="fill-accent" fontSize={bw < 24 ? 10 : 11}>
+                        {en ? String(ps.length) : `${ps.length}편`}
+                      </Txt>
+                    )}
+                  </g>
+                );
+              })}
+              {threshold && (
+                <g>
+                  <line x1={L} x2={W - R} y1={yF(100)} y2={yF(100)} stroke="var(--color-ink-soft)" strokeDasharray="4 4" />
+                  <Txt x={W - R - 4} y={yF(100) - 6} textAnchor="end">
+                    {en ? "100 · age & country data" : "100명 · 나이·나라 값 제공"}
+                  </Txt>
+                </g>
+              )}
+              {hasF && (
+                <g>
+                  <polyline points={fIdx.map(([d, i]) => `${cxOf(i)},${yF(d.followers ?? 0)}`).join(" ")} fill="none" stroke="var(--color-accent)" strokeWidth={2} strokeLinejoin="round" />
+                  {fIdx.map(([d, i]) => (
+                    <g key={d.date}>
+                      <circle cx={cxOf(i)} cy={yF(d.followers ?? 0)} r={3.5} fill="var(--color-accent)" stroke="var(--color-panel)" strokeWidth={1.5} />
+                      <circle cx={cxOf(i)} cy={yF(d.followers ?? 0)} r={8} fill="transparent">
+                        <desc>{`${md(d.date)} ${tw(t.followers, en).toLowerCase()} ${d.followers}`}</desc>
+                      </circle>
+                    </g>
+                  ))}
+                  <Txt num x={cxOf(end[1])} y={yF(end[0].followers ?? 0) - 10} textAnchor="middle" className="fill-accent">
+                    {end[0].followers}
+                  </Txt>
+                </g>
+              )}
+            </Svg>
+            {groups.length > 0 && (
+              // 칩 사이 가로 12px·세로 20px — 칩마다 누르는 자리 44px가 서로 겹치지 않는다
+              <ul className="m-0 flex list-none flex-wrap gap-5 p-0">
+                {groups.map(([day, ps]) => (
+                  <li key={day} className="flex items-center gap-3">
+                    <span className="font-mono text-xs text-ink-soft">{tick(day)}</span>
+                    {ps.map((p) => (
+                      <button
+                        key={p.n}
+                        type="button"
+                        onClick={() => onOpen(p)}
+                        aria-label={`#${p.n} ${captionTitle(p.caption.split("\n")[0])}`}
+                        className="hit inline-flex h-6 min-w-8 cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-line-strong bg-panel2 px-1.5 font-mono text-xs text-ink transition-colors duration-150 hover:border-ink-soft"
+                      >
+                        <span aria-hidden className="size-[7px] rounded-full" style={{ background: colorOf(p) }} />#{p.n}
+                      </button>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         );
       }}
     </Measured>
@@ -786,75 +840,6 @@ function PostTimeMatrix({ posts, en }: { posts: InsightPostView[]; en: boolean }
             <Txt x={gx + gw + 8} y={H - 12}>
               {tw(t.more, en)}
             </Txt>
-          </Svg>
-        );
-      }}
-    </Measured>
-  );
-}
-
-function FollowerLine({ days, posts, en }: { days: InsightsView["days"]; posts: InsightPostView[]; en: boolean }) {
-  const t = useTerms();
-  const pts = days.filter((d) => d.followers !== undefined) as { date: string; followers: number }[];
-  const fmax = Math.max(...pts.map((d) => d.followers));
-  const max = fmax < 100 ? 120 : niceMax(fmax * 1.1);
-  const first = pts[0].date;
-  const span = Math.max(1, (Date.parse(pts[pts.length - 1].date) - Date.parse(first)) / 86400_000);
-  const age = (day: string) => (Date.parse(day) - Date.parse(first)) / 86400_000;
-  return (
-    <Measured minH={240}>
-      {(W) => {
-        const L = 40;
-        const R = 12;
-        const B = 30;
-        const x = (d: string) => L + ((W - L - R) * age(d)) / span;
-        const shown = [...posts].filter((p) => kstDay(p.postedAt) >= first).sort((a, b) => a.n - b.n);
-        const byDay = new Map<string, InsightPostView[]>();
-        for (const p of shown) byDay.set(kstDay(p.postedAt), [...(byDay.get(kstDay(p.postedAt)) ?? []), p]);
-        const r = markR((W - L - R) / span);
-        const stack = Math.max(0, ...[...byDay.values()].map((v) => v.length));
-        // 게시한 날 점은 그래프 위 줄에 그날 자리로 쌓는다 (ReachColumns와 같다)
-        const T = 20 + stack * markStep(r);
-        const H = (W < 400 ? 210 : 240) + stack * markStep(r);
-        const y = (v: number) => T + (H - T - B) * (1 - v / max);
-        const lastPt = pts[pts.length - 1];
-        const tickDays = [pts[0], pts[Math.floor(pts.length / 2)], lastPt];
-        return (
-          <Svg w={W} h={H} label={`${en ? `${tw(t.followers, true)} by day` : `날짜별 ${tw(t.followers, false)}`}: ${pts.map((d) => `${md(d.date)} ${d.followers}`).join(", ")}`}>
-            {[0, max / 2, max].map((v) => (
-              <g key={v}>
-                <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={GRID} />
-                <Txt num x={L - 8} y={y(v) + 4} textAnchor="end" className="fill-muted">
-                  {Math.round(v)}
-                </Txt>
-              </g>
-            ))}
-            {/* 팔로워 100명부터 Meta가 나이·나라 값을 준다 — 유튜브에는 이런 문턱이 없다 */}
-            {fmax < 100 && !t.yt && (
-              <g>
-                <line x1={L} x2={W - R} y1={y(100)} y2={y(100)} stroke="var(--color-ink-soft)" strokeDasharray="4 4" />
-                <Txt x={W - R} y={y(100) - 6} textAnchor="end">
-                  {en ? "100 · age & country data" : "100명 · 나이·나라 값 제공"}
-                </Txt>
-              </g>
-            )}
-            {tickDays.map((d) => (
-              <Txt key={d.date} x={x(d.date)} y={H - 8} textAnchor="middle">
-                {tick(d.date)}
-              </Txt>
-            ))}
-            <polyline points={pts.map((d) => `${x(d.date)},${y(d.followers)}`).join(" ")} fill="none" stroke="var(--color-accent)" strokeWidth={2} strokeLinejoin="round" />
-            {pts.map((d) => (
-              <circle key={d.date} cx={x(d.date)} cy={y(d.followers)} r={8} fill="transparent">
-                <desc>{`${md(d.date)} ${tw(t.followers, en).toLowerCase()} ${d.followers}`}</desc>
-              </circle>
-            ))}
-            <Txt num x={x(lastPt.date)} y={y(lastPt.followers) - 10} textAnchor="end">
-              {lastPt.followers}
-            </Txt>
-            {[...byDay].map(([day, ps]) => (
-              <PostMarks key={day} ps={ps} cx={x(day)} y0={T - 12 - r} r={r} en={en} />
-            ))}
           </Svg>
         );
       }}
@@ -1648,8 +1633,23 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
         </Panel>
       )}
       {data.days.some((d) => d.reach !== undefined) && (
-        <Panel title={tw(t.dayTitle, en)} note={en ? "Numbered dots: posts made that day" : "번호 점: 그날 올린 게시물"}>
-          <ReachColumns days={data.days} posts={data.posts} en={en} />
+        <Panel title={tw(followerDays.length >= 2 ? t.dayFollowTitle : t.dayTitle, en)} note={en ? "Mint tick: posting day" : "민트 눈금: 게시한 날"}>
+          {followerDays.length >= 2 && (
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft">
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden className="size-2.5 rounded-[2px]" style={{ background: AXIS }} />
+                {`${tw(t.dayValue, en)} · ${en ? "left axis" : "왼쪽 축"}`}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <svg aria-hidden width="16" height="8" viewBox="0 0 16 8">
+                  <line x1="0" x2="16" y1="4" y2="4" stroke="var(--color-accent)" strokeWidth="2" />
+                  <circle cx="8" cy="4" r="3" fill="var(--color-accent)" />
+                </svg>
+                {`${tw(t.followers, en)} · ${en ? "right axis" : "오른쪽 축"}`}
+              </span>
+            </div>
+          )}
+          <ReachColumns days={data.days} posts={data.posts} en={en} onOpen={open} />
         </Panel>
       )}
 
@@ -1680,19 +1680,10 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
 
       {data.search && <SearchPanel search={data.search} posts={data.posts} en={en} onOpen={open} />}
 
-      {(with7.length >= 20 || followerDays.length >= 7) && (
-        <Grid2>
-          {with7.length >= 20 && (
-            <Panel title={en ? `${tw(t.reach7, true)} by weekday and time posted` : `올린 요일·시간대별 ${tw(t.reach7, false)}`}>
-              <PostTimeMatrix posts={with7} en={en} />
-            </Panel>
-          )}
-          {followerDays.length >= 7 && (
-            <Panel title={en ? `${tw(t.followers, true)} by day` : `날짜별 ${tw(t.followers, false)}`}>
-              <FollowerLine days={data.days} posts={data.posts} en={en} />
-            </Panel>
-          )}
-        </Grid2>
+      {with7.length >= 20 && (
+        <Panel title={en ? `${tw(t.reach7, true)} by weekday and time posted` : `올린 요일·시간대별 ${tw(t.reach7, false)}`}>
+          <PostTimeMatrix posts={with7} en={en} />
+        </Panel>
       )}
 
       {media && <MediaLightbox media={media} onClose={() => setMedia(null)} />}
