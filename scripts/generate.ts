@@ -470,13 +470,15 @@ export async function generateDevlog(
   });
   // 커밋 메시지보다 구체적인 문장을 앞에 둔다 — 합칠 때 8개에서 잘리므로
   const unclear = mergeUnclear(grounded ?? [], mergeUnclear(reviewed, styleUnclear(`${draft.title}\n${draft.summary ?? ""}\n${plainTerms(draft.ko)}`)));
-  if (unclear.length === 0) {
+  // 표현 목록에만 걸린 글은 모델로 다시 쓰지 않는다 — 다시 쓰기는 Opus 비용이 든다. 걸린 채로 두면
+  // run.ts가 글을 숨긴 채 쓰고 세션이 고쳐 공개한다(scripts/style-hold.ts). 다른 까닭으로 다시 쓸 때는 같이 고친다
+  if (unclear.length === 0 || mergeUnclear(grounded ?? [], reviewed).length === 0) {
     return {
       ...draft,
       grounding: { before: grounded ? 0 : null, after: null },
       readability: reviewError
         ? { before: null, after: null, rewritten: false, unclear, error: reviewError }
-        : { before: 0, after: null, rewritten: false, unclear },
+        : { before: unclear.length, after: null, rewritten: false, unclear },
     };
   }
   // 문장은 로그에 적지 않는다 — 이 레포는 공개라 Actions 로그도 공개고, 이 원고는
