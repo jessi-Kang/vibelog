@@ -149,11 +149,10 @@ html {
   caret-color: var(--color-accent);
 }
 
-/* 키보드 포커스 — 핸드오프 --shadow-focus(0 0 0 6px accent-glow) + 식별용 민트 외곽선 */
+/* 키보드 포커스 — 민트 외곽선 1px만. 둘레에 6px 옅은 민트 빛을 두르던 때는 테두리가 번져 보였다 (12/16) */
 :focus-visible {
   outline: 1px solid var(--color-accent);
   outline-offset: 1px;
-  box-shadow: 0 0 0 6px rgba(94, 225, 195, 0.12);
 }
 
 /* 테두리 칸 안의 입력칸 — 칸(label)이 focus-within으로 테두리와 빛을 그리므로 입력칸 자체에는 두 번 그리지 않는다.
