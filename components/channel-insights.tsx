@@ -491,7 +491,15 @@ function CohortTable({ cohorts, en, onOpen }: { cohorts: Cohort[]; en: boolean; 
               {c.medians.map((m, i) => (
                 <td key={i} className={`${cell} font-bold text-ink`} style={m !== undefined ? { background: tint(m) } : undefined}>
                   {m === undefined ? "" : fmtNum(m)}
-                  {m !== undefined && c.counts[i] < c.rows.length && <span className="block text-2xs font-normal text-muted">{en ? `${c.counts[i]} only` : `${c.counts[i]}편만`}</span>}
+                  {/* 그 주 릴스 중 그날째 값이 있는 것만 중앙값에 든다 — 그 편수를 적는다 ("N편만"은 무엇의 중앙값인지 읽히지 않았다, 12/16) */}
+                  {m !== undefined && c.counts[i] < c.rows.length && (
+                    <span
+                      data-tip={en ? `Only ${c.counts[i]} of this week's ${c.rows.length} have this day's value, so this is the median of those ${c.counts[i]}` : `이 주 ${c.rows.length}편 중 ${c.counts[i]}편만 이날째 값이 있어 그 ${c.counts[i]}편의 중앙값입니다`}
+                      className="block font-sans text-2xs font-normal text-muted"
+                    >
+                      <span className={TIP_LABEL}>{en ? `median of ${c.counts[i]}` : `${c.counts[i]}편 중앙값`}</span>
+                    </span>
+                  )}
                 </td>
               ))}
             </tr>
@@ -1117,9 +1125,9 @@ function PostKey({ posts, en, onOpen, hot }: { posts: InsightPostView[]; en: boo
   return (
     <section className="flex min-h-0 flex-col gap-2 rounded-lg border border-line bg-panel p-4">
       <h2 className="m-0 text-sm font-medium text-ink">{en ? "Posts by number" : "번호별 게시물"}</h2>
-      <ul className="m-0 flex max-h-[calc(100vh-520px)] min-h-[180px] list-none flex-col overflow-y-auto p-0">
+      <ul className="m-0 flex max-h-[calc(100vh-520px)] min-h-[180px] list-none flex-col overflow-y-auto overflow-x-hidden p-0">
         {posts.map((p) => (
-          <li key={p.code} className={`-mx-2 flex items-center gap-2.5 rounded-sm border-b border-line px-2 py-2 transition-colors last:border-b-0 ${hot === p.code ? "bg-panel2" : ""}`}>
+          <li key={p.code} className={`flex items-center gap-2.5 rounded-sm border-b border-line px-1.5 py-2 transition-colors last:border-b-0 ${hot === p.code ? "bg-panel2" : ""}`}>
             {postMedia(p, caption(p)) ? (
               <button
                 type="button"
