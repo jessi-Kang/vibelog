@@ -390,7 +390,7 @@ const median = (xs: number[]) => {
   return Math.round((a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2) * 10) / 10;
 };
 
-function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void }) {
+function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void; notes?: ReactNode }) {
   const t = useTerms();
   const reelKo = tw(t.reel, false);
   const ax = median(reels.map((p) => p.latest.skipRate ?? 0));
@@ -554,6 +554,7 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
         }}
       </Measured>
       </div>
+      {notes}
       <div className="-mb-2 flex flex-col gap-1.5">
         <h3 className="m-0 text-sm font-medium text-ink">{en ? "Values by number" : "번호별 값"}</h3>
         <InfoNote>{en ? "Strong posts are listed strongest first, weak ones weakest first." : "좋음은 좋은 것부터, 약한 칸은 약한 것부터 놓았습니다."}</InfoNote>
@@ -1143,6 +1144,17 @@ function NoteRows({ notes, posts, en, onOpen }: { notes: InsightNote[]; posts: I
   );
 }
 
+/** 값에서 읽은 문장은 그 값을 그린 그래프·표 바로 아래에 둔다 — 한 판에 모으면 문장과 그래프를 오가며 맞춰 봐야 했다 (12/16) */
+function NoteBlock({ notes, posts, en, onOpen }: { notes: InsightNote[]; posts: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void }) {
+  if (!notes.length) return null;
+  return (
+    <div className="flex flex-col gap-2.5 border-t border-line pt-3.5">
+      <h3 className="m-0 text-sm font-medium text-ink">{en ? "What the numbers say" : "값에서 읽은 것"}</h3>
+      <NoteRows notes={notes} posts={posts} en={en} onOpen={onOpen} />
+    </div>
+  );
+}
+
 const youngNote = (young: number[], en: boolean) =>
   young.length
     ? en
@@ -1260,7 +1272,13 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
     followerKpi,
   ];
 
-  const { notes, young } = insightNotes(data);
+  const { notes: allNotes, young } = insightNotes(data);
+  // 다음에 할 것이 있으면 규칙의 "해 볼 것"은 그 판이 대신한다
+  const notes = data.plan ? allNotes.filter((x) => x.kind !== "try") : allNotes;
+  // 넘긴 비율·평균 시청을 읽은 문장은 산점도 아래, 산점도가 아직 없으면(릴스 5편 미만) 게시물별 표 아래에. 시기별 변화는 게시물별 표 아래
+  const showScatter = reelsBoth.length >= 5;
+  const scatterNotes = showScatter ? notes.filter((x) => x.kind !== "trend") : [];
+  const tableNotes = showScatter ? notes.filter((x) => x.kind === "trend") : notes;
 
   const hover = useHoverTip();
   // 이 탭이 보일 때만(숨은 탭은 폭 0) 왼쪽 칸에 번호 목록을 띄운다
@@ -1305,11 +1323,8 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
         })}
       </div>
 
-      {data.plan ? (
-        <Panel
-          title={en ? "What to do next" : "다음에 할 것"}
-          note={[en ? `Suggested on ${data.plan.at}` : `${data.plan.at}에 쓴 제안`, youngNote(young, en)].filter(Boolean).join(" · ")}
-        >
+      {data.plan && (
+        <Panel title={en ? "What to do next" : "다음에 할 것"} note={en ? `Suggested on ${data.plan.at}` : `${data.plan.at}에 쓴 제안`}>
           <ol className="m-0 flex list-none flex-col gap-3 p-0">
             {data.plan.items.map((x, i) => (
               <li key={i} className="flex gap-3">
@@ -1322,24 +1337,13 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
               </li>
             ))}
           </ol>
-          {notes.some((x) => x.kind !== "try") && (
-            <div className="mt-1 flex flex-col gap-2.5 border-t border-line pt-3.5">
-              <h3 className="m-0 text-sm font-medium text-muted">{en ? "What the numbers say" : "값에서 읽은 것"}</h3>
-              <NoteRows notes={notes.filter((x) => x.kind !== "try")} posts={data.posts} en={en} onOpen={open} />
-            </div>
-          )}
         </Panel>
-      ) : (
-        notes.length > 0 && (
-          <Panel title={en ? "What the numbers say" : "읽을거리"} note={youngNote(young, en)}>
-            <NoteRows notes={notes} posts={data.posts} en={en} onOpen={open} />
-          </Panel>
-        )
       )}
 
       {data.posts.length > 0 && (
-        <Panel title={en ? "Each post" : "게시물별 값"} note={en ? `Values as of ${md(latestDay)}` : `${md(latestDay)} 기준 값`}>
+        <Panel title={en ? "Each post" : "게시물별 값"} note={[en ? `Values as of ${md(latestDay)}` : `${md(latestDay)} 기준 값`, youngNote(young, en)].filter(Boolean).join(" · ")}>
 <PostTable posts={data.posts} tone={tone} en={en} onOpen={open} />
+          <NoteBlock notes={tableNotes} posts={data.posts} en={en} onOpen={open} />
         </Panel>
       )}
 
@@ -1355,9 +1359,9 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
         </Panel>
       )}
 
-      {reelsBoth.length >= 5 && (
+      {showScatter && (
         <Panel title={en ? `${tw(t.reel, true)}s: ${t.yt ? "swiped away" : "skip rate"} and watch time` : `${tw(t.reel, false)} ${tw(t.skip, false)}과 평균 시청`}>
-<SkipWatchScatter reels={reelsBoth} en={en} onOpen={open} />
+<SkipWatchScatter reels={reelsBoth} en={en} onOpen={open} notes={<NoteBlock notes={scatterNotes} posts={data.posts} en={en} onOpen={open} />} />
         </Panel>
       )}
 
