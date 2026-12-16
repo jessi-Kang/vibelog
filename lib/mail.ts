@@ -74,7 +74,8 @@ export interface MailPost {
  * 고정폭은 vibelog 이름과 시각(숫자)에만 쓴다.
  */
 const FONT = `font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif`;
-const MONO = `font-family:'JetBrains Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace`;
+// 시각 칸에 한글("분 전" 등)이 들어가므로 한글 글꼴을 generic monospace보다 앞에 둔다
+const MONO = `font-family:'JetBrains Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',monospace`;
 const FONT_LINK = "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap";
 
 function iconImg(src: string, size: number, radius: string): string {

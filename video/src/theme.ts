@@ -159,7 +159,9 @@ export const COLORS = THEMES.terminal;
 
 // 렌더 환경에 웹폰트가 없을 수 있으니 Noto Sans CJK KR 로컬 폴백 (스펙 문서)
 export const FONT_SANS = `${noto.fontFamily}, 'Noto Sans CJK KR', 'Noto Sans KR', sans-serif`;
-export const FONT_MONO = `${mono.fontFamily}, ui-monospace, Menlo, monospace`;
+// 고정폭 글꼴에는 한글이 없다 — 한글 글꼴을 generic monospace보다 앞에 두어야 다이어그램의 "전"·"후" 같은 한글이
+// 렌더 환경의 기본 글꼴로 바뀌지 않는다 (12/16, 터미널 장면만 따로 붙여 두었다)
+export const FONT_MONO = `${mono.fontFamily}, ${noto.fontFamily}, 'Noto Sans CJK KR', 'Noto Sans KR', ui-monospace, Menlo, monospace`;
 
 /** 내레이션은 영상 시작 0.5초 뒤부터 (스펙) — 화면 시간 = 오디오 시간 + DELAY */
 export const NARRATION_DELAY = 0.5;
