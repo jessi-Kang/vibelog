@@ -8,6 +8,7 @@
 import Image from "next/image";
 import Link from "@/components/intent-link";
 import { useState } from "react";
+import { PhraseText } from "./phrase-text";
 import { useLang } from "./lang";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { NO_DOWNLOAD } from "./media-guard";
@@ -122,7 +123,7 @@ export function ChannelPostsGrid({ channel, posts: all }: { channel: string; pos
       {/* 표지 사본이 없는 게시물 — 영상이 있으면 첫 장면을, 그것도 없으면 캡션 첫 줄을 둔다 (빈 칸은 깨진 것처럼 보였다) */}
       {!p.image && p.video && <video src={`${p.video}#t=0.1`} preload="metadata" muted playsInline aria-hidden="true" tabIndex={-1} {...NO_DOWNLOAD} className="pointer-events-none absolute inset-0 h-full w-full object-cover" />}
       {!p.image && !p.video && captionOf(p) && (
-        <span className="absolute inset-x-0 top-0 bottom-7 overflow-hidden px-3 pt-9 text-left text-xs leading-relaxed text-ink-soft [overflow-wrap:anywhere] [word-break:normal]">{captionOf(p)}</span>
+        <span className="absolute inset-x-0 top-0 bottom-7 overflow-hidden px-3 pt-9 text-left text-xs leading-relaxed text-ink-soft [overflow-wrap:anywhere] [word-break:keep-all]"><PhraseText text={captionOf(p)} /></span>
       )}
       {(p.type === "reel" || isPlayable(p) || (p.count ?? 0) > 1) && (
         <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-black/55 text-white">

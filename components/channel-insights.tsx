@@ -9,6 +9,7 @@
  * 식별색은 최근 게시물 4개에만 주고(--color-post-1..4), 그보다 오래된 게시물은 회색이다 — 색을 돌려 쓰지 않는다.
  */
 import { captionTitle } from "@/lib/caption-title";
+import { PhraseText } from "./phrase-text";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useDismiss } from "@/components/use-dismiss";
 import { createPortal } from "react-dom";
@@ -973,7 +974,7 @@ function PostTable({ posts: all, tone, en, onOpen, setHot }: { posts: InsightPos
         <span>{when(p)}</span>
       </div>
       {/* 캡션은 일본어가 많다 — 띄어쓰기 없는 글이 keep-all에 묶여 칸 밖으로 나가지 않게 글자 단위로 끊는다 */}
-      <p className="m-0 line-clamp-2 text-sm leading-[1.45] text-ink [overflow-wrap:anywhere] [word-break:normal]">{captionTitle(caption(p))}</p>
+      <p className="m-0 line-clamp-2 text-sm leading-[1.45] text-ink [overflow-wrap:anywhere] [word-break:keep-all]"><PhraseText text={captionTitle(caption(p))} /></p>
     </div>
   );
   // 릴스와 사진이 다른 값 둘 — 릴스는 3초 이탈·평균 시청, 사진은 팔로우·프로필 방문. 유튜브 영상은 평균 시청·시청 비율
@@ -1145,7 +1146,7 @@ function PostKey({ posts, en, onOpen, hot }: { posts: InsightPostView[]; en: boo
             <span className="flex w-9 flex-none items-center gap-1.5 font-mono text-xs tabular-nums text-ink-soft">
               <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />#{p.n}
             </span>
-            <span className="line-clamp-2 min-w-0 flex-1 text-xs leading-[1.5] text-ink-soft [overflow-wrap:anywhere] [word-break:normal]">{captionTitle(caption(p))}</span>
+            <span className="line-clamp-2 min-w-0 flex-1 text-xs leading-[1.5] text-ink-soft [overflow-wrap:anywhere] [word-break:keep-all]"><PhraseText text={captionTitle(caption(p))} /></span>
           </li>
         ))}
       </ul>
