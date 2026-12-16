@@ -10,9 +10,10 @@
  * 탭 페이지를 찾는다 (12/15). 누르면 페이지를 다시 받지 않고 그 자리에서 바꾸고 주소만 고친다.
  * 페이지가 없는 탭과 지난 주소는 ?tab=을 쓴다.
  */
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLang } from "./lang";
 import { INITIAL_SOURCE, SourceMenu, SourceViewContext, type SourceState } from "./source-view";
+import { InfoIcon } from "./ui";
 
 export interface ViewTab {
   key: string;
@@ -47,6 +48,33 @@ export function ViewTabs({ tabs, label, initial, paths }: { tabs: ViewTab[]; lab
     const t = new URLSearchParams(window.location.search).get("tab");
     if (t && tabs.some((x) => x.key === t)) setCur(t);
   }, [tabs]);
+  // 좁은 화면에서 탭 줄이 넘치면 옆으로 민다 — 고른 탭이 가려져 있으면 그 탭이 보이게 탭 줄만 민다(페이지는 그대로).
+  // 넘치는 쪽 끝은 흐리게 해 더 있다는 것을 보인다
+  const listRef = useRef<HTMLDivElement>(null);
+  const [fade, setFade] = useState({ l: false, r: false });
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    const sync = () => setFade({ l: el.scrollLeft > 1, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 1 });
+    sync();
+    el.addEventListener("scroll", sync, { passive: true });
+    const ro = new ResizeObserver(sync);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", sync);
+      ro.disconnect();
+    };
+  }, []);
+  useEffect(() => {
+    const el = listRef.current;
+    const tab = document.getElementById(`tab-${cur}`);
+    if (!el || !tab) return;
+    const l = tab.offsetLeft - el.offsetLeft;
+    if (l < el.scrollLeft) el.scrollLeft = l - 8;
+    else if (l + tab.offsetWidth > el.scrollLeft + el.clientWidth) el.scrollLeft = l + tab.offsetWidth - el.clientWidth + 8;
+  }, [cur]);
+  const mask = fade.l || fade.r ? `linear-gradient(to right, ${fade.l ? "transparent, #000 24px" : "#000"}, ${fade.r ? "#000 calc(100% - 24px), transparent" : "#000"})` : undefined;
+  const aside = tabs[curIndex]?.aside;
   const pick = (key: string) => {
     setCur(key);
     const u = new URL(window.location.href);
@@ -68,10 +96,15 @@ export function ViewTabs({ tabs, label, initial, paths }: { tabs: ViewTab[]; lab
           12px 아래에 앉아 탭 줄이 떨어져 보였다 (12/12). 눌리는 영역은 그대로다 */}
       {/* 탭 목록(tablist)에는 탭만 둔다 — 정렬 버튼·안내 글자가 같은 상자에 들어 있어 화면 읽기 프로그램이 탭 묶음을 잘못 읽었다 (12/15) */}
       <div className="flex gap-1 border-b border-line lg:-mt-3">
+        {/* 탭 이름은 줄을 바꾸지 않는다 — 폰에서 "작업 기록"이 두 줄로 쪼개졌다 (12/16). 넘치면 탭 줄을 옆으로 민다.
+            위아래 4px·양옆 6px은 눌리는 영역(.hit)을 담는 여유다 — 양옆이 없던 때는 마지막 탭의 눌리는 영역이 상자를 6px 넘겨
+            넘친 것으로 읽혀, 넘치지 않는 탭 줄에서도 마지막 탭이 흐려졌다 (12/16) */}
         <div
+          ref={listRef}
           role="tablist"
           aria-label={label}
-          className="flex gap-1"
+          className="-mx-[6px] -my-1 flex min-w-0 gap-1 overflow-x-auto overflow-y-hidden px-[6px] py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={mask ? { maskImage: mask, WebkitMaskImage: mask } : undefined}
           onKeyDown={(e) => {
             // 화살표·Home·End로 옆 탭으로 옮긴다 (탭 묶음의 키보드 약속)
             const keys: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
@@ -90,11 +123,12 @@ export function ViewTabs({ tabs, label, initial, paths }: { tabs: ViewTab[]; lab
             const inner = (
               <>
                 {lang === "ko" ? t.ko : t.en}
-                {t.count != null && <span className="ml-1 text-xs font-medium tabular-nums text-muted">{t.count}</span>}
+                {/* 숫자는 한글보다 잉크가 아래에 앉아(390에서 1.5–2px) 그만큼 올려 이름과 가운데를 맞춘다 (12/16) */}
+                {t.count != null && <span className="ml-1 inline-block -translate-y-[1.5px] text-xs font-medium tabular-nums text-muted">{t.count}</span>}
                 {on && <span className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-accent" />}
               </>
             );
-            const cls = `hit relative flex min-h-11 cursor-pointer items-center px-3 text-sm font-bold transition-colors duration-150 ${on ? "text-ink" : "text-muted hover:text-ink-soft"}`;
+            const cls = `hit relative flex min-h-11 flex-none cursor-pointer items-center whitespace-nowrap px-3 text-sm font-bold transition-colors duration-150 ${on ? "text-ink" : "text-muted hover:text-ink-soft"}`;
             const a11y = { role: "tab", id: `tab-${t.key}`, "aria-selected": on, "aria-controls": `panel-${t.key}` } as const;
             const href = paths?.[t.key];
             return href ? (
@@ -121,8 +155,20 @@ export function ViewTabs({ tabs, label, initial, paths }: { tabs: ViewTab[]; lab
         </div>
         {/* 원료 탭을 골랐을 때만 — 목록 위에 줄을 더하지 않고 탭 줄의 빈 오른쪽을 쓴다 */}
         {tabs[curIndex]?.source && <SourceMenu {...slots[curIndex]} />}
-        {tabs[curIndex]?.aside && <span className="ml-auto self-center pl-3 text-right font-sans text-xs text-muted">{tabs[curIndex].aside}</span>}
+        {/* 안내 글(기준일)은 넓은 화면에서만 탭 줄 오른쪽에 둔다 — 폰에서는 탭과 다투다 두 줄로 꺾여(12/16) 탭 줄 아래로 내린다 */}
+        {aside && (
+          <span className="ml-auto hidden flex-none items-center gap-1.5 self-center whitespace-nowrap pl-3 font-sans text-xs text-muted sm:flex">
+            <InfoIcon size={13} />
+            {aside}
+          </span>
+        )}
       </div>
+      {aside && (
+        <p className="-mt-3 mb-0 flex items-center gap-1.5 font-sans text-xs text-muted sm:hidden">
+          <InfoIcon size={13} />
+          <span className="min-w-0">{aside}</span>
+        </p>
+      )}
       {tabs.map((t, i) => (
         <div key={t.key} role="tabpanel" id={`panel-${t.key}`} aria-labelledby={`tab-${t.key}`} hidden={t.key !== cur} className="flex flex-1 flex-col">
           {/* 탭 이름이 이 칸의 제목이다 — 글 목록의 h3 앞에 h2를 둬야 제목 단계가 건너뛰지 않는다 */}

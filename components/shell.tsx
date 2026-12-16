@@ -125,8 +125,9 @@ function Tabs({
           >
             <span className="relative py-1">
               {lang === "ko" ? t.ko : t.en}
+              {/* 숫자는 한글보다 잉크가 아래에 앉아 0.5–1px 올려 이름과 가운데를 맞춘다 (12/16) */}
               {countOf(t.href) != null && (
-                <span className="ml-1 font-sans text-xs font-medium tabular-nums text-muted">
+                <span className="ml-1 inline-block -translate-y-[0.75px] font-sans text-xs font-medium tabular-nums text-muted">
                   {countOf(t.href)}
                 </span>
               )}

@@ -4,6 +4,7 @@
  * 줄을 누르면 그것을 숨기고 푸는 페이지(눈 아이콘이 있는 곳)로 간다. 비어 있는 종류는 칸을 두지 않는다.
  */
 import Link from "@/components/intent-link";
+import { stripHighlights } from "@/lib/term-marker";
 import type { ReactNode } from "react";
 import { useLang } from "./lang";
 import { HiddenChip, usePrivate, type HiddenBy } from "./private-data";
@@ -66,7 +67,7 @@ export function AdminHiddenList() {
       (priv.hiddenLabNotes ?? []).map((n, i) => ({
         key: n.id ?? `${n.repo}-${i}`,
         href: n.logHref,
-        title: t(n.text, n.textEn).slice(0, 80),
+        title: stripHighlights(t(n.text, n.textEn)).slice(0, 80),
         meta: `${topicName(n.repo)} · ${day(n.at)}`,
         by: "lnote" as const,
       })),
@@ -77,7 +78,7 @@ export function AdminHiddenList() {
         ...p.notes.map((n, i) => ({
           key: n.id ?? `${slug}-n${i}`,
           href: n.logHref ?? `/lab/${slug}/notes`,
-          title: t(n.text, n.textEn).slice(0, 80),
+          title: stripHighlights(t(n.text, n.textEn)).slice(0, 80),
           meta: `${topicName(slug)} · ${day(n.at)}`,
           by: "lnote" as const,
           until: n.until,

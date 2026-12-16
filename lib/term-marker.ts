@@ -15,14 +15,24 @@
 export const TERM_RE = /\[\[([^\[\]|\n]{1,40})\|([^\[\]|\n]{1,120})\]\]/g;
 
 /**
- * 채널로그 "반응" 섹션의 형광펜 — `==잘된 문장==`(민트), `!!빗나간 문장!!`(주황).
+ * 형광펜 — 채널로그 "반응" 섹션의 판정 칠 `==잘된 문장==`(민트)·`!!빗나간 문장!!`(주황)과,
+ * 글·리서치·메모·성과 탭 "다음에 할 것"의 읽을 곳 칠 `==…==`(민트 한 색, 12/16).
  * 안쪽 처음과 끝이 띄어쓰기가 아니어야 표시로 친다 — "대박!! 진짜!!" 같은 문장을 표시로 잘못 읽지 않게.
- * 글 화면의 반응 섹션만 칠하고(lib/remark-highlight.ts), 나머지 자리는 표시만 지운다.
+ * 그리는 자리(lib/remark-highlight.ts·components/highlight-text.tsx) 말고는 표시만 지운다.
  */
 export const HIGHLIGHT_RE = /(==|!!)(\S(?:[^\n]{0,240}?\S)?)\1/g;
 
 export function stripHighlights(s: string): string {
   return s.replace(HIGHLIGHT_RE, (_, _m: string, text: string) => text);
+}
+
+/**
+ * 읽을 곳 칠(`==…==`)을 앞에서부터 `max`개만 남기고 나머지는 표시만 지운다 — 한 덩어리(섹션·메모·제안 한 줄)에
+ * 칠이 여럿이면 어디를 읽을지 다시 흐려진다 (12/16). 반응 섹션의 판정 칠에는 쓰지 않는다.
+ */
+export function limitHighlights(s: string, max = 1): string {
+  let n = 0;
+  return s.replace(HIGHLIGHT_RE, (all, m: string, text: string) => (m !== "==" ? all : ++n <= max ? all : text));
 }
 
 /** 표시를 괄호 표기로 — 한국어 "빌드(배포 전…)", 영어 "build (the step…)" */

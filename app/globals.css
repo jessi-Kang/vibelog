@@ -41,6 +41,7 @@
   --color-accent: #5ee1c3;
   --color-accent-ink: #06261f;
   --color-accent-soft: rgba(94, 225, 195, 0.15);
+  --color-accent-mark: #10372d;
   --color-warn: #ffb454;
   --color-warn-soft: rgba(255, 180, 84, 0.15);
   --color-preview: #7fb0ff;
@@ -225,6 +226,16 @@ html {
 .post-body mark.hl-bad {
   background: var(--color-warn-soft);
   box-shadow: inset 0 -2px 0 rgba(255, 180, 84, 0.6);
+}
+/* 읽을 곳 칠 — 글·리서치·메모·"다음에 할 것"에서 섹션마다 많아야 하나 (12/16, 기준은 plain-meaning 스킬 "형광펜").
+   밝은 칠은 흰 글자가 묻혀서, 사이트 강조색을 어둡게 내린 판을 글자 높이 전체에 깐다(글자 대비 11:1 안팎) */
+mark.hl-key {
+  color: var(--color-ink);
+  background: var(--color-accent-mark);
+  border-radius: 3px;
+  padding: 1px 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .post-body :where(p, li) {

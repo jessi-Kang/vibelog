@@ -3,6 +3,7 @@
  * 채널 페이지의 "성과" 탭(components/channel-insights.tsx)이 그린다. 이 파일은 둘이 같이 쓰는 꼴과
  * 화면에 넘길 값을 만드는 순수 함수만 둔다 (브라우저로 가도 되는 것만 — 파일 읽기는 lib/channel-insights-file.ts).
  */
+import type { ChannelSearch } from "./channel-search";
 import type { CarouselSlide, ChannelPostRef } from "./content";
 
 /** 게시물 하루치 값 — 값이 거절되면 그 칸만 빠진다. 평균 시청은 초, 3초 이탈은 % */
@@ -20,6 +21,8 @@ export interface PostSnap {
   /** 유튜브만 — 참여 조회(첫 장면을 넘겨 본 조회), 평균 시청 비율(%) */
   engaged?: number;
   avgPct?: number;
+  /** 읽은 시각(ISO) — 12/16부터. 날짜만으로는 0일째가 올린 뒤 몇 시간째에 읽은 값인지 알 수 없었다 */
+  at?: string;
 }
 
 export interface InsightPost {
@@ -114,7 +117,7 @@ export interface InsightPostView {
   latest: PostSnap;
   latestDay: string;
   /** 올린 날을 0일째로 친 날짜별 누적값 */
-  series: { age: number; views?: number; reach?: number }[];
+  series: { age: number; views?: number; reach?: number; hours?: number }[];
   /** 올린 뒤 7일째(없으면 그 뒤 가장 가까운 날) 도달(유튜브는 조회) — 7일이 안 됐으면 없음 */
   reach7?: number;
 }
@@ -130,6 +133,29 @@ export interface InsightsView {
   days: { date: string; reach?: number; followers?: number }[];
   /** 새 게시물부터 */
   posts: InsightPostView[];
+  /** 다음에 할 것 — 주 1회 Claude 세션이 캡션·값을 읽고 쓴다 (content/channel-plan/<채널>.json) */
+  plan?: ChannelPlan;
+  /** 채널 프로필의 구글 검색 성과 (content/channel-search/<채널>.json) */
+  search?: ChannelSearch;
+}
+
+/** 다음에 할 것 (12/16) — 규칙으로는 캡션 주제를 읽지 못해, 앞으로 무엇을 할지는 세션이 쓰고 화면은 그대로 그린다 */
+export interface ChannelPlan {
+  /** 쓴 날 (YYYY-MM-DD) */
+  at: string;
+  items: { ko: string; en: string }[];
+}
+
+/** 파일에서 읽은 값이 꼴에 맞을 때만 받는다 — 글자만 그리므로 칸 수와 길이만 막는다 */
+export function parsePlan(raw: unknown): ChannelPlan | undefined {
+  if (!raw || typeof raw !== "object") return undefined;
+  const r = raw as { at?: unknown; items?: unknown };
+  if (typeof r.at !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(r.at) || !Array.isArray(r.items)) return undefined;
+  const items = r.items
+    .filter((x): x is { ko: string; en: string } => !!x && typeof x.ko === "string" && typeof x.en === "string" && x.ko.length > 0 && x.ko.length <= 300 && x.en.length <= 500)
+    .slice(0, 5)
+    .map(({ ko, en }) => ({ ko, en }));
+  return items.length ? { at: r.at, items } : undefined;
 }
 
 /** 채널 기록(캡션·표지)이 있는 게시물만 성과와 잇는다 — 기록 없는 지난 게시물은 이름도 표지도 없어서 그리지 않는다 */
@@ -145,7 +171,13 @@ export function buildInsightsView(store: ChannelInsights, channelPosts: ChannelP
     const latestDay = days.at(-1);
     if (!latestDay) return;
     const posted = kstDay(ins.postedAt);
-    const series = days.map((d) => ({ age: dayDiff(posted, d), views: ins.snaps[d].views, reach: ins.snaps[d].reach })).filter((s) => s.age >= 0);
+    const hoursOf = (at?: string) => (at ? Math.max(0, Math.round((Date.parse(at) - Date.parse(ins.postedAt)) / 3600_000)) : undefined);
+    const series = days
+      .map((d) => {
+        const h = hoursOf(ins.snaps[d].at);
+        return { age: dayDiff(posted, d), views: ins.snaps[d].views, reach: ins.snaps[d].reach, ...(h !== undefined ? { hours: h } : {}) };
+      })
+      .filter((s) => s.age >= 0);
     // 유튜브는 날짜별 값을 지난 날까지 받아 그날까지 쌓은 값이라 0–6일째가 7일이다. 인스타는 읽은 날의 누적이라 7일째에 읽은 값
     const at7 = yt ? series.find((s) => s.age >= 6 && s.views !== undefined) : series.find((s) => s.age >= 7 && s.reach !== undefined);
     const main7 = yt ? at7?.views : at7?.reach;
@@ -314,10 +346,10 @@ export function judgeReactions(store: ChannelInsights, refs: ReactionRef[], judg
 export const METRIC_NAME: Record<ReactionMetric["key"], { ko: string; en: string; unit: string; unitEn: string }> = {
   skipRate: { ko: "3초 안에 넘긴 비율", en: "skipped within 3 seconds", unit: "%", unitEn: "%" },
   avgWatch: { ko: "평균 시청", en: "average watch", unit: "초", unitEn: "s" },
-  saves1k: { ko: "1,000 재생당 저장", en: "saves per 1,000 plays", unit: "", unitEn: "" },
+  saves1k: { ko: "1,000 재생당 저장", en: "saves per 1,000 plays", unit: "개", unitEn: "" },
   reach: { ko: "도달한 계정", en: "accounts reached", unit: "", unitEn: "" },
   profileVisits: { ko: "프로필 방문", en: "profile visits", unit: "", unitEn: "" },
-  subs1k: { ko: "1,000 조회당 구독", en: "subscribers per 1,000 views", unit: "", unitEn: "" },
+  subs1k: { ko: "1,000 조회당 구독", en: "subscribers per 1,000 views", unit: "명", unitEn: "" },
   views: { ko: "조회", en: "views", unit: "", unitEn: "" },
   avgPct: { ko: "평균 시청 비율", en: "average percentage viewed", unit: "%", unitEn: "%" },
 };

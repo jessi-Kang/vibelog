@@ -2,7 +2,7 @@
 /**
  * 개인정보처리방침 (12/15) — 유튜브 성과를 읽는 Google OAuth 앱을 프로덕션으로 게시하려면 동의 화면에 이 주소가 있어야 한다.
  * 실제로 받는 것만 적는다: 댓글 로그인(lib/comments.ts·auth.ts), 방문 통계(components/analytics.tsx),
- * 채널 성과(scripts/channel-insights*.ts), 유튜브 재생기(youtube-nocookie). 받는 것이 바뀌면 여기도 고친다
+ * 채널 성과(scripts/channel-insights*.ts)·구글 검색 성과(scripts/channel-search.ts), 유튜브 재생기(youtube-nocookie). 받는 것이 바뀌면 여기도 고친다
  */
 import { useLang } from "@/components/lang";
 import { PageContainer } from "@/components/page-container";
@@ -46,8 +46,8 @@ const SECTIONS: { id: string; title: L; body: L[]; links?: { href: string; label
     title: { ko: "연결한 채널 계정", en: "Connected channel accounts" },
     body: [
       {
-        ko: "채널 페이지의 성과 탭은 제가 운영하는 인스타그램·유튜브 채널의 숫자를 보여 줍니다. 그 채널에 제가 직접 권한을 준 토큰으로 Instagram Graph API, YouTube Data API, YouTube Analytics API에서 조회·재생·시청 시간·구독처럼 채널과 게시물 단위로 합친 숫자만 읽습니다. 시청자 한 사람 한 사람의 정보는 받지 않습니다.",
-        en: "The Performance tab on a channel page shows numbers from the Instagram and YouTube channels I run. Using tokens I granted for my own channels, it reads only totals per channel and per post, such as views, plays, watch time and subscribers, from the Instagram Graph API, YouTube Data API and YouTube Analytics API. No data about individual viewers is collected.",
+        ko: "채널 페이지의 성과 탭은 제가 운영하는 인스타그램·유튜브 채널의 숫자를 보여 줍니다. 그 채널에 제가 직접 권한을 준 토큰으로 Instagram Graph API, YouTube Data API, YouTube Analytics API에서 조회·재생·시청 시간·구독처럼 채널과 게시물 단위로 합친 숫자만 읽습니다. 시청자 한 사람 한 사람의 정보는 받지 않습니다. 채널 프로필이 구글 검색에 나온 횟수·눌린 횟수·검색어는 Search Console API에서 같은 방식으로 합친 숫자만 읽습니다.",
+        en: "The Performance tab on a channel page shows numbers from the Instagram and YouTube channels I run. Using tokens I granted for my own channels, it reads only totals per channel and per post, such as views, plays, watch time and subscribers, from the Instagram Graph API, YouTube Data API and YouTube Analytics API. No data about individual viewers is collected. How often a channel profile appeared and was clicked in Google Search, and the search terms, are read the same way as totals from the Search Console API.",
       },
       {
         ko: "읽은 숫자는 그 채널의 성과 화면과 채널로그 글을 쓰는 데만 쓰고, 팔거나 다른 곳에 넘기지 않습니다. 토큰은 공개되지 않는 곳에 비밀값으로 두고, 권한은 Google 계정의 보안 설정에서 언제든 거둘 수 있습니다.",
