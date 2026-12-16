@@ -1,6 +1,8 @@
 "use client";
 /** 랩로그의 메모 카드 — 글의 오른쪽 칸과 주제 페이지 "메모" 탭이 같이 쓴다 */
 import Image from "next/image";
+import { stripHighlights } from "@/lib/term-marker";
+import { HighlightText } from "@/components/highlight-text";
 import Link from "@/components/intent-link";
 import { lnoteId } from "@/lib/item-id";
 import type { PostMark } from "@/lib/post-video";
@@ -75,9 +77,9 @@ export function LabNoteCard({
         {n.hidden && n.until && <PublishAt at={n.until} />}
         <span className="ml-auto font-mono text-2xs tabular-nums text-muted">{new Date(new Date(n.at).getTime() + 9 * 3600_000).toISOString().slice(0, 10)}</span>
         {share && topic && n.id && !n.pending && !n.hidden && <ShareButton path={shareNotePath(`${topic}/${n.id}`)} />}
-        {topic && n.id && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} name={{ ko: n.text, en: n.textEn }} />}
+        {topic && n.id && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} name={{ ko: stripHighlights(n.text), en: n.textEn && stripHighlights(n.textEn) }} />}
       </span>
-      <p className="m-0 font-sans text-sm leading-relaxed text-ink-soft">{text}</p>
+      <p className="m-0 font-sans text-sm leading-relaxed text-ink-soft"><HighlightText text={text} /></p>
       {n.image && (
         <button
           type="button"
