@@ -7,10 +7,10 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { FONT_MONO, FONT_SANS } from "../theme";
+import { FONT_MONO } from "../theme";
 
-// 커밋 메시지가 한글이라 고정폭 글꼴 다음에 한글 글꼴을 둔다 (뒤의 generic monospace는 떼야 한글 글꼴까지 내려간다)
-const TERM_FONT = `${FONT_MONO.split(", ui-monospace")[0]}, ${FONT_SANS}`;
+// 커밋 메시지가 한글이라 고정폭 글꼴 다음에 한글 글꼴이 와야 한다 — FONT_MONO가 이제 한글 글꼴을 품는다
+const TERM_FONT = FONT_MONO;
 
 export type TerminalLineType = "command" | "log" | "success" | "error";
 
