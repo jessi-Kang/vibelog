@@ -130,6 +130,27 @@ export interface InsightsView {
   days: { date: string; reach?: number; followers?: number }[];
   /** 새 게시물부터 */
   posts: InsightPostView[];
+  /** 다음에 할 것 — 주 1회 Claude 세션이 캡션·값을 읽고 쓴다 (content/channel-plan/<채널>.json) */
+  plan?: ChannelPlan;
+}
+
+/** 다음에 할 것 (12/16) — 규칙으로는 캡션 주제를 읽지 못해, 앞으로 무엇을 할지는 세션이 쓰고 화면은 그대로 그린다 */
+export interface ChannelPlan {
+  /** 쓴 날 (YYYY-MM-DD) */
+  at: string;
+  items: { ko: string; en: string }[];
+}
+
+/** 파일에서 읽은 값이 꼴에 맞을 때만 받는다 — 글자만 그리므로 칸 수와 길이만 막는다 */
+export function parsePlan(raw: unknown): ChannelPlan | undefined {
+  if (!raw || typeof raw !== "object") return undefined;
+  const r = raw as { at?: unknown; items?: unknown };
+  if (typeof r.at !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(r.at) || !Array.isArray(r.items)) return undefined;
+  const items = r.items
+    .filter((x): x is { ko: string; en: string } => !!x && typeof x.ko === "string" && typeof x.en === "string" && x.ko.length > 0 && x.ko.length <= 300 && x.en.length <= 500)
+    .slice(0, 5)
+    .map(({ ko, en }) => ({ ko, en }));
+  return items.length ? { at: r.at, items } : undefined;
 }
 
 /** 채널 기록(캡션·표지)이 있는 게시물만 성과와 잇는다 — 기록 없는 지난 게시물은 이름도 표지도 없어서 그리지 않는다 */

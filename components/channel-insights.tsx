@@ -1106,7 +1106,8 @@ function NoteText({ text, posts, onOpen }: { text: string; posts: InsightPostVie
       {runs.map((run, i) =>
         typeof run === "string" ? (
           // "11.2–15.2"가 줄 끝에서 갈리지 않게 범위 기호 앞뒤를 붙인다
-          <span key={i}>{run.replace(/–/g, "\u2060–\u2060")}</span>
+          // 칩 바로 뒤 ")을"·"은"이 다음 줄로 떨어지지 않게 칩에 붙인다
+          <span key={i}>{(typeof runs[i - 1] === "object" ? "\u2060" : "") + run.replace(/–/g, "\u2060–\u2060")}</span>
         ) : (
           <span key={i} className="mx-0.5 inline-flex gap-3 whitespace-nowrap align-[1px]">
             {run.map((p) => (
@@ -1304,10 +1305,36 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
         })}
       </div>
 
-      {notes.length > 0 && (
-        <Panel title={en ? "What the numbers say" : "읽을거리"} note={youngNote(young, en)}>
-          <NoteRows notes={notes} posts={data.posts} en={en} onOpen={open} />
+      {data.plan ? (
+        <Panel
+          title={en ? "What to do next" : "다음에 할 것"}
+          note={[en ? `Suggested on ${data.plan.at}` : `${data.plan.at}에 쓴 제안`, youngNote(young, en)].filter(Boolean).join(" · ")}
+        >
+          <ol className="m-0 flex list-none flex-col gap-3 p-0">
+            {data.plan.items.map((x, i) => (
+              <li key={i} className="flex gap-3">
+                <span className="mt-[3px] flex h-5 w-5 flex-none items-center justify-center rounded-full bg-accent font-mono text-2xs font-bold text-bg" aria-hidden>
+                  {i + 1}
+                </span>
+                <span className="min-w-0 text-sm leading-[1.7] text-ink">
+                  <NoteText text={en ? x.en : x.ko} posts={data.posts} onOpen={open} />
+                </span>
+              </li>
+            ))}
+          </ol>
+          {notes.some((x) => x.kind !== "try") && (
+            <div className="mt-1 flex flex-col gap-2.5 border-t border-line pt-3.5">
+              <h3 className="m-0 text-sm font-medium text-muted">{en ? "What the numbers say" : "값에서 읽은 것"}</h3>
+              <NoteRows notes={notes.filter((x) => x.kind !== "try")} posts={data.posts} en={en} onOpen={open} />
+            </div>
+          )}
         </Panel>
+      ) : (
+        notes.length > 0 && (
+          <Panel title={en ? "What the numbers say" : "읽을거리"} note={youngNote(young, en)}>
+            <NoteRows notes={notes} posts={data.posts} en={en} onOpen={open} />
+          </Panel>
+        )
       )}
 
       {data.posts.length > 0 && (
