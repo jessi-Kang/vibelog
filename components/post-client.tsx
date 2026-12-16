@@ -20,6 +20,7 @@ import remarkGfm from "remark-gfm";
 import { allowedPostLink } from "@/lib/md-links";
 import { remarkTerms } from "@/lib/remark-terms";
 import { remarkHighlight } from "@/lib/remark-highlight";
+import { limitHighlights } from "@/lib/term-marker";
 import { remarkPostRefs } from "@/lib/remark-post-refs";
 import { ReactionCards } from "./reaction-cards";
 import type { ChannelReaction } from "@/lib/content";
@@ -229,6 +230,8 @@ function Body({
   en: boolean;
   highlight?: boolean;
 }) {
+  // 읽을 곳 칠은 섹션마다 하나만 — 반응 섹션의 판정 칠은 게시물마다 하나라 줄이지 않는다
+  if (!highlight) md = limitHighlights(md);
   if (!figures.length && !videos.length) return <Md highlight={highlight}>{md}</Md>;
   const paras = splitParas(md);
   return (
@@ -691,7 +694,7 @@ export function PostClient({
           ) : (
             <div lang={en ? "en" : "ko"} className="prose-devlog post-body">
               <ReactMarkdown remarkPlugins={REMARK} components={mdComponents}>
-                {keepBackslashes(post.body)}
+                {keepBackslashes(limitHighlights(post.body, 3))}
               </ReactMarkdown>
             </div>
           )}

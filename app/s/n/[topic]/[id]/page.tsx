@@ -5,6 +5,7 @@
  * 공개된 랩로그가 쓴 메모만 있다 — 숨긴 주제·숨긴 메모·공개 전 메모는 없는 주소다.
  */
 import { forcedPublicNotes } from "@/lib/lab-sources";
+import { stripHighlights } from "@/lib/term-marker";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
@@ -41,7 +42,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const t = labTopicOf(topic);
   if (!n || !t) return { title: topic, robots: { index: false } };
   const title = en ? `${t.nameEn || t.name} · Note` : `${t.name} · 메모`;
-  const description = short(en ? n.textEn || n.text : n.text);
+  const description = short(stripHighlights(en ? n.textEn || n.text : n.text));
   const url = `/s/n/${topic}/${id}${en ? "?lang=en" : ""}`;
   const images = n.image ? [{ url: n.image }] : undefined;
   return {
@@ -64,7 +65,7 @@ export default async function SharedLabNote({ params, searchParams }: Props) {
       to={`/lab/${topic}?tab=notes&open=${encodeURIComponent(id)}${en ? "&lang=en" : ""}`}
       image={n.image}
       title={en ? t.nameEn || t.name : t.name}
-      text={en ? n.textEn || n.text : n.text}
+      text={stripHighlights(en ? n.textEn || n.text : n.text)}
       label={{ ko: "메모 보기", en: "View note" }}
     />
   );

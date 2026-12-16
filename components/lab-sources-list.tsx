@@ -8,6 +8,7 @@
  * 함께 섞는다. 공개 예약이 걸린 것(검수 중인 글이 쓴 소스)은 칩 옆에 공개 시각이 붙는다 (app/api/private).
  */
 import Link from "@/components/intent-link";
+import { stripHighlights } from "@/lib/term-marker";
 import { HighlightText } from "@/components/highlight-text";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -104,7 +105,7 @@ function NoteDialog({ note: n, topic, onClose }: { note: Note; topic: string; on
             {n.hidden && n.until && <PublishAt at={n.until} />}
           </span>
           <span className="flex flex-none items-center">
-            {n.id && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} name={{ ko: n.text, en: n.textEn }} />}
+            {n.id && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} name={{ ko: stripHighlights(n.text), en: n.textEn && stripHighlights(n.textEn) }} />}
             <button
               type="button"
               onClick={onClose}

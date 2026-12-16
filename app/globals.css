@@ -41,6 +41,7 @@
   --color-accent: #5ee1c3;
   --color-accent-ink: #06261f;
   --color-accent-soft: rgba(94, 225, 195, 0.15);
+  --color-accent-mark: #10372d;
   --color-warn: #ffb454;
   --color-warn-soft: rgba(255, 180, 84, 0.15);
   --color-preview: #7fb0ff;
@@ -226,44 +227,15 @@ html {
   background: var(--color-warn-soft);
   box-shadow: inset 0 -2px 0 rgba(255, 180, 84, 0.6);
 }
-/* 읽을 곳 칠 — 글·메모·리서치·성과 문장에서 그 문단의 결론(==)과 막힌 것(!!) (12/16, 기준은 plain-meaning 스킬 "형광펜").
-   형광펜처럼 글자 아래쪽 절반만 칠한다. 칠한 글자는 제목색으로 한 단계 올린다 */
-mark.hl-key,
-mark.hl-warn {
+/* 읽을 곳 칠 — 글·리서치·메모·"다음에 할 것"에서 섹션마다 많아야 하나 (12/16, 기준은 plain-meaning 스킬 "형광펜").
+   밝은 칠은 흰 글자가 묻혀서, 사이트 강조색을 어둡게 내린 판을 글자 높이 전체에 깐다(글자 대비 11:1 안팎) */
+mark.hl-key {
   color: var(--color-ink);
-  background: linear-gradient(transparent 52%, var(--hl-key) 52%, var(--hl-key) 94%, transparent 94%);
-  padding: 0 1px;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-:root {
-  --hl-key: rgba(255, 216, 77, 0.42);
-  --hl-warn: rgba(255, 216, 77, 0.42);
-}
-html[data-hl="b"] {
-  --hl-key: rgba(94, 225, 195, 0.38);
-  --hl-warn: rgba(255, 150, 84, 0.42);
-}
-/* 어두운 칠 시안 — 글자 높이 전체를 어두운 색 판으로 */
-html[data-hl^="d"] mark.hl-key,
-html[data-hl^="d"] mark.hl-warn {
-  background: var(--hl-key) !important;
+  background: var(--color-accent-mark);
   border-radius: 3px;
   padding: 1px 3px;
-}
-html[data-hl^="d"] mark.hl-warn {
-  background: var(--hl-warn) !important;
-}
-html[data-hl="da"] {
-  --hl-key: #3b3214;
-  --hl-warn: #3b3214;
-}
-html[data-hl="db"] {
-  --hl-key: #10372d;
-  --hl-warn: #42290f;
-}
-mark.hl-warn {
-  background: linear-gradient(transparent 52%, var(--hl-warn) 52%, var(--hl-warn) 94%, transparent 94%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .post-body :where(p, li) {

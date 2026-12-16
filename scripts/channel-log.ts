@@ -25,7 +25,7 @@ import { judgeReactions, METRIC_NAME, metricLabel, shortcode, type ReactionItem 
 import { readChannelInsights } from "../lib/channel-insights-file";
 import { isRemovedPost } from "../lib/channel-removed";
 import { isHiddenChannelPost, isHiddenWorklog } from "../lib/visibility";
-import { HEADING_RULE, parseJson, reviewReadability, rewriteAsk, type GeneratedDevlog } from "./generate";
+import { HEADING_RULE, HIGHLIGHT_RULE, parseJson, reviewReadability, rewriteAsk, type GeneratedDevlog } from "./generate";
 import { CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
 import { createInOrder, createMessage, HAIKU_MODELS } from "./models";
 import { plainExamples, plainWriteRules } from "./plain-meaning";
@@ -165,6 +165,9 @@ ${plainExamples()}
 - 분량은 전체 250–500자.
 
 ${HEADING_RULE}
+
+${HIGHLIGHT_RULE}
+- "## 반응" 섹션은 이 형광펜 대신 위 판정 표시(==잘됨==·!!빗나감!!)만 씁니다.
 
 ## summary
 글 목록에서 제목 바로 아래 붙는 한 문장(25–45자, …습니다 체). 제목을 다시 말하지 않고,

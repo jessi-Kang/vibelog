@@ -7,6 +7,7 @@ import Link from "@/components/intent-link";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { remarkHighlight } from "@/lib/remark-highlight";
+import { limitHighlights } from "@/lib/term-marker";
 import type { AnchorHTMLAttributes } from "react";
 import { DocLayout } from "@/components/doc-layout";
 import { PageContainer } from "@/components/page-container";
@@ -97,7 +98,7 @@ function Body({ body, images, en }: { body: string; images: ResearchImage[]; en:
       {sections.map((s) => (
         <section key={s.id} id={s.id} className="flex scroll-mt-24 flex-col gap-3">
           <h2 className="m-0 text-lg font-bold">{s.label}</h2>
-          <Paragraphs text={s.text} images={images.filter((v) => v.section === s.id)} en={en} />
+          <Paragraphs text={limitHighlights(s.text)} images={images.filter((v) => v.section === s.id)} en={en} />
         </section>
       ))}
     </>

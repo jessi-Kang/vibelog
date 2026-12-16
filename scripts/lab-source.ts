@@ -24,6 +24,7 @@
  *     문장은 메모·글과 같은 검수 기준(korean-writing·plain-meaning, check-korean)으로 쓰고, 겪은 일은 메모에 있는 만큼만 쓴다.
  *     랩로그는 주제마다 하루 한 편이라(주소가 주제/날짜) 같은 날 글이 이미 있으면 post가 거절한다 — 글.json을 두고 다음 날 올린다.
  *     글.json: {notes: [메모 id…], title, titleEn, summary, summaryEn, ko, en, images?: [{note, pic?, section, after, caption, captionEn}]}
+ *     본문·리서치·메모에 형광펜(==구절==)을 칠할 때는 scripts/generate.ts HIGHLIGHT_RULE을 따른다 — 섹션·메모마다 많아야 하나, 없어도 된다.
  *       ko·en은 content/lab/<주제>/*.md 본문과 같은 꼴(`## 뭘 했나 | 소제목`·`## 왜 | …`, 메모에 계획이 있을 때만 `## 다음 할 것`,
  *       영어는 `## What I did | …`). 존댓말, 말하는 사람은 "저". 메모에 없는 것은 쓰지 않는다. images.note는 notes 순번(1부터),
  *       section은 did·why·next, after는 그 섹션의 문단 순번 — 크기·표시 자리는 메모에 적힌 값을 그대로 쓴다.
