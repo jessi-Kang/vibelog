@@ -266,9 +266,10 @@ export function LinkRows({
         }`;
         const inner = (
           <>
-            <span className="-translate-y-px truncate">{l.label}</span>
-            {/* 화살표 잉크가 한글 글자 가운데보다 1.5px 아래에 앉아 올리고, 크기는 접힌 정보 줄의 펼침 표시와 맞춘다 (12/16) */}
-            <span aria-hidden className="flex-none -translate-y-[1.5px] text-base opacity-70">
+            {/* 기준은 위아래 선 사이의 가운데다 — 글자와 화살표의 잉크 가운데를 각각 그 줄에 맞춘다. 글자를 1px 올려 두고
+                화살표를 글자에 맞추던 때는 둘 다 가운데보다 위에 떴다 (12/16). 화살표 크기는 접힌 정보 줄의 펼침 표시와 같다 */}
+            <span className="translate-y-[0.5px] truncate">{l.label}</span>
+            <span aria-hidden className="flex-none -translate-y-[0.5px] text-base opacity-70">
               <Arrow bare dir={l.external ? "out" : "right"} />
             </span>
           </>
