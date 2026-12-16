@@ -1245,13 +1245,14 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
       w.saves,
       saves1k !== undefined ? (
         en ? (
-          <>
+          <span>
             <b className="font-medium text-accent">{saves1k}</b> per 1,000 views
-          </>
+          </span>
         ) : (
-          <>
-            1,000 조회당 <b className="font-medium text-accent">{saves1k}</b>
-          </>
+          // 숫자에 단위를 붙인다 — 줄이 꺾여 "15.8"만 따로 남으면 비율(%)로 읽혔다 (12/16)
+          <span>
+            1,000 조회당 <b className="whitespace-nowrap font-medium text-accent">{saves1k}개</b>
+          </span>
         )
       ) : undefined,
       pw?.saves,
