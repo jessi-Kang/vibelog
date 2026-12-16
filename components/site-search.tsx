@@ -245,6 +245,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState("");
   const box = useRef<HTMLDivElement>(null);
   const { hits } = useSearch(q);
+  const typed = terms(q).length > 0;
   useFocusTrap(box);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -257,7 +258,8 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
     };
   }, [onClose]);
   return (
-    <div className="fixed inset-0 z-50 flex justify-center bg-bg-deep/80 md:items-start md:pt-[10vh]" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    // 찾기 전에는 칸만 화면 가운데에 두고, 결과가 나오면 위로 올려 아래로 펼친다 — 빈 결과 칸을 미리 두던 때는 칸 아래가 까닭 없이 비어 있었다
+    <div className={`fixed inset-0 z-50 flex justify-center bg-bg-deep/80 ${typed ? "md:items-start md:pt-[10vh]" : "md:items-center"}`} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={box}
         role="dialog"
@@ -265,7 +267,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
         aria-label={en ? "Search" : "찾기"}
         className="flex h-full w-full flex-col bg-bg md:h-auto md:max-h-[78vh] md:max-w-[760px] md:rounded-lg md:border md:border-line-strong md:bg-panel"
       >
-        <div className="flex items-center gap-2 border-b border-line p-3 md:p-4">
+        <div className={`flex items-center gap-2 p-3 md:p-4 ${typed ? "border-b border-line" : ""}`}>
           <div className="min-w-0 flex-1">
             <SearchField q={q} setQ={setQ} en={en} count={terms(q).length ? hits.length : undefined} autoFocus />
           </div>
@@ -273,9 +275,11 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
             <XMark size={18} />
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-1 py-3 md:px-2">
-          <GroupedResults q={q} onGo={onClose} />
-        </div>
+        {typed && (
+          <div className="min-h-0 flex-1 overflow-y-auto px-1 py-3 md:px-2">
+            <GroupedResults q={q} onGo={onClose} />
+          </div>
+        )}
       </div>
     </div>
   );
