@@ -149,10 +149,21 @@ html {
   caret-color: var(--color-accent);
 }
 
-/* 키보드 포커스 — 민트 외곽선 1px만. 둘레에 6px 옅은 민트 빛을 두르던 때는 테두리가 번져 보였다 (12/16) */
+/* 키보드 포커스 — 민트 선 1px 하나. 둘레에 6px 옅은 민트 빛을 두르던 때는 테두리가 번져 보였다 (12/16).
+   선은 그 요소의 테두리 자리에 겹쳐 그린다(-1px) — 1px 바깥에 그리던 때는 테두리가 있는 단추에서 회색 선과 민트 선이 두 겹으로 보였다 */
 :focus-visible {
   outline: 1px solid var(--color-accent);
-  outline-offset: 1px;
+  outline-offset: -1px;
+}
+
+/* 선 색을 평소에도 민트로 둔다 — transition-colors가 outline-color도 옮겨, 초점이 들어올 때 글자색 선에서 민트로 번지듯 바뀌었다 */
+:where(*) {
+  outline-color: var(--color-accent);
+}
+
+/* 칸을 꽉 채우는 단추(폰 아래 메뉴 칸) — 바깥선은 옆 칸과 화면 끝에 잘려 안쪽으로 들인다 */
+.focus-inset:focus-visible {
+  outline-offset: -6px;
 }
 
 /* 테두리 칸 안의 입력칸 — 칸(label)이 focus-within으로 테두리와 빛을 그리므로 입력칸 자체에는 두 번 그리지 않는다.
