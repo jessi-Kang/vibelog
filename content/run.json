@@ -71,8 +71,18 @@
       "log": "devlog"
     },
     {
-      "text": "collect  · 채널 1개, 글이 안 된 게시물 2개",
-      "textEn": "collect  · 1 channel, 2 posts not yet in a log",
+      "text": "npx tsx scripts/run.ts --logs-only",
+      "kind": "cmd",
+      "log": "channel"
+    },
+    {
+      "text": "collect  · 채널 2개, 글이 안 된 게시물 5개",
+      "textEn": "collect  · 2 channels, 5 posts not yet in a log",
+      "log": "channel"
+    },
+    {
+      "text": "channel  · jessi-studynote-yt/2026-12-16 게시물 3개로 채널로그 (ko, en) · 막힌 문장 3개 고침 · 토큰 in 10,998 · out 5,510 · cache 17,469",
+      "textEn": "channel  · jessi-studynote-yt/2026-12-16 channel log from 3 posts (ko, en) · tokens in 10,998 · out 5,510 · cache 17,469",
       "log": "channel"
     },
     {
@@ -88,7 +98,7 @@
   ],
   "sections": {
     "devlog": "2026-12-16T09:05:02.429Z",
-    "channel": "2026-12-16T09:05:02.429Z",
+    "channel": "2026-12-16T10:38:48.118Z",
     "lab": "2026-12-14T15:11:20.560Z"
   }
 }
