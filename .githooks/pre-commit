@@ -6,6 +6,11 @@ npx --no-install tsx scripts/check-quotes.ts --staged || exit 1
 if git diff --cached --name-only --diff-filter=AD | grep -qE '^app/.*page\.tsx$'; then
   npx --no-install tsx scripts/check-seo-routes.ts || exit 1
 fi
+# 사이트에 나가는 글·메모·리서치·다음에 할 것을 손으로 고쳐 올리면 한국어 표현 검사("강")를 거친다 (scripts/check-korean.ts --content)
+content_files=$(git diff --cached --name-only --diff-filter=AM | grep -E '^content/(devlog|channel|lab|lab-research)/.*\.md$|^content/(lab-notes|channel-plan)/.*\.json$')
+if [ -n "$content_files" ]; then
+  npx --no-install tsx scripts/check-korean.ts --content --strict $content_files || exit 1
+fi
 # 스킬 쓰기 규칙·AI 문장 패턴 사전이나 커밋 규칙 블록을 올리면 둘이 같이 바뀌었는지 본다 (scripts/check-rule-sync.ts)
 if git diff --cached --name-only | grep -qE '^(\.claude/skills/plain-meaning/(SKILL|patterns)\.md|docs/02-pipeline-and-setup\.md)$'; then
   exec npx --no-install tsx scripts/check-rule-sync.ts
