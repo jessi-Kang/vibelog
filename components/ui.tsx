@@ -267,7 +267,8 @@ export function LinkRows({
         const inner = (
           <>
             <span className="-translate-y-px truncate">{l.label}</span>
-            <span aria-hidden className="flex-none opacity-70">
+            {/* 화살표 잉크가 한글 글자 가운데보다 1.5px 아래에 앉아 올리고, 크기는 접힌 정보 줄의 펼침 표시와 맞춘다 (12/16) */}
+            <span aria-hidden className="flex-none -translate-y-[1.5px] text-base opacity-70">
               <Arrow bare dir={l.external ? "out" : "right"} />
             </span>
           </>
@@ -327,7 +328,9 @@ export function CardFacts({ groups, summary }: { groups: [string, ReactNode, Rea
   // 폰에서는 정보 표를 한 줄로 접는다 (12/15) — 소개 카드가 첫 화면의 70%를 차지해, 탭 주소로 들어와도
   // 내용이 첫 화면 아래에 있었다. 접은 줄은 고른 항목만 "이름 값"으로(앞에 !를 붙인 항목은 값만) 덩어리째 잇는다.
   // 접은 줄은 링크 목록의 한 줄과 같은 44px 줄로 둔다 — 바로 앞 형제는 숨긴 넓은 화면 표라 `+`로는 링크 목록을
-  // 못 찾아 위에 16px 틈이 남았고, 아래는 카드 여백까지 더해져 접힌 카드가 길어 보였다 (12/15). 링크 목록이 없으면 위에 선을 긋는다
+  // 못 찾아 위에 16px 틈이 남았고, 아래는 카드 여백까지 더해져 접힌 카드가 길어 보였다 (12/15). 링크 목록이 없으면 위에 선을 긋는다.
+  // 접혔을 때 글자 아래 빈 곳은 카드 위 여백(제목 위)보다 넓으면 안 된다 — 8px만 당긴 12/15에도 아래가 더 비어 보여 12px 당긴다 (12/16).
+  // 펼침 표시는 링크 줄 화살표와 오른쪽 끝선을 맞춘다(아이콘 안 여백만큼 밀어 낸다)
   const all = groups.flat();
   const picked = summary.flatMap((k) => {
     const bare = k.startsWith("!");
@@ -339,7 +342,7 @@ export function CardFacts({ groups, summary }: { groups: [string, ReactNode, Rea
       <div className={`hidden md:block ${cls}`}>
         <FactGroups groups={groups} />
       </div>
-      <details className="group w-full border-t border-line md:hidden [&:not([open])]:-mb-2 [:has(>[data-link-rows]:last-child)~&]:-mt-4 [:has(>[data-link-rows]:last-child)~&]:border-t-0">
+      <details className="group w-full border-t border-line md:hidden [&:not([open])]:-mb-3 [:has(>[data-link-rows]:last-child)~&]:-mt-4 [:has(>[data-link-rows]:last-child)~&]:border-t-0">
         <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 py-2 font-sans text-sm text-ink-soft [&::-webkit-details-marker]:hidden">
           {/* 가운뎃점은 덩어리 앞에 두고 줄 첫머리의 점은 왼쪽 밖으로 밀어 가린다 — 뒤에 붙이던 때는 줄이 꺾이면
               윗줄 끝에 점이 혼자 남았다 (12/15) */}
@@ -354,7 +357,7 @@ export function CardFacts({ groups, summary }: { groups: [string, ReactNode, Rea
               ))}
             </span>
           </span>
-          <ChevronDown size={16} className="text-muted transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
+          <ChevronDown size={16} className="-mr-[3px] text-muted transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
         </summary>
         <div className="border-t border-line pt-4">
           <FactGroups groups={groups} />
