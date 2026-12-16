@@ -456,16 +456,23 @@ function CumulativeViews({ posts, en }: { posts: InsightPostView[]; en: boolean 
                 </Txt>
               </g>
             ))}
+            {/* 날짜 눈금마다 세로 가이드선 — 점이 며칠째 값인지 눈금까지 따라 내려가 읽는다 */}
             {Array.from({ length: Math.floor(maxAge / step) + 1 }, (_, i) => i * step).map((a) => (
-              <Txt key={a} x={x(a)} y={H - 8} textAnchor="middle">
-                {a === 0 ? (en ? "day 0" : "0일") : String(a)}
-              </Txt>
+              <g key={a}>
+                <line x1={x(a)} x2={x(a)} y1={T} y2={y(0)} stroke={GRID} />
+                <Txt x={x(a)} y={H - 8} textAnchor="middle">
+                  {a === 0 ? (en ? "day 0" : "0일") : String(a)}
+                </Txt>
+              </g>
             ))}
             {lines.map((p) => {
               const pts = p.series.filter((s) => s.views !== undefined);
               return (
                 <g key={p.code}>
                   <polyline points={pts.map((s) => `${x(s.age)},${y(s.views ?? 0)}`).join(" ")} fill="none" stroke={colorOf(p)} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+                  {pts.map((s) => (
+                    <circle key={`d${s.age}`} cx={x(s.age)} cy={y(s.views ?? 0)} r={3.5} fill={colorOf(p)} stroke="var(--color-panel)" strokeWidth={1.5} aria-hidden />
+                  ))}
                   {pts.map((s) => (
                     <circle key={s.age} cx={x(s.age)} cy={y(s.views ?? 0)} r={8} fill="transparent">
                       <desc>{`#${p.n} · ${en ? `day ${s.age}, ${fmtNum(s.views ?? 0)} ${t.yt ? "views" : "plays"} so far` : `올린 뒤 ${s.age}일째 누적 ${tw(t.plays, false)} ${fmtNum(s.views ?? 0)}`}`}</desc>
