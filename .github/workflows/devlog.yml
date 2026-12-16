@@ -187,6 +187,8 @@ jobs:
             npx tsx scripts/channel-insights.ts || echo "insights 단계 실패 — 건너뜀"
             # 유튜브 성과 값 — 지난 날짜별 값을 받아 다시 쓴다 (scripts/channel-insights-youtube.ts, 비용 없음)
             npx tsx scripts/channel-insights-youtube.ts || echo "youtube insights 단계 실패 — 건너뜀"
+            # 채널 프로필의 구글 검색 성과 — Search Console (scripts/channel-search.ts, 비용 없음)
+            npx tsx scripts/channel-search.ts || echo "search 단계 실패 — 건너뜀"
             # 여러 장 게시물의 낱장 영상·사진 사본 (scripts/channel-carousel.ts, 비용 없음)
             npx tsx scripts/channel-carousel.ts || echo "carousel 단계 실패 — 건너뜀"
           fi
@@ -217,6 +219,8 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          # 구글 검색 성과 — Search Console에 들어가는 구글 계정의 refresh token(webmasters.readonly). 클라이언트는 위 YT_ 둘
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
           # 발행 전 안전 검사(scripts/safety.ts) — 없으면 모양 규칙만으로 검사한다
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
           # 배포 주소 자동 감지 — projects.yml과 같은 세트
