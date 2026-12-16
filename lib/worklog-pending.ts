@@ -15,12 +15,16 @@ import { isWorklogType, worklogSlug, type WorklogItem } from "./worklog";
 export function recordToWorklog(r: StoredChannelRecord): WorklogItem {
   const images = (Array.isArray(r.images) ? r.images : []).map(blobImage).filter((u): u is string => Boolean(u)).slice(0, 10);
   const why = r.intent?.trim();
+  const textEn = r.captionEn?.trim();
+  const whyEn = why ? r.intentEn?.trim() : undefined;
   return {
     key: r.key,
     at: String(r.postedAt),
     ...(isWorklogType(r.type) ? { type: r.type } : {}),
     text: String(r.caption ?? "").trim().slice(0, 1500),
     ...(why ? { why: why.slice(0, 1500) } : {}),
+    ...(textEn ? { textEn: textEn.slice(0, 1500) } : {}),
+    ...(whyEn ? { whyEn: whyEn.slice(0, 1500) } : {}),
     ...(images.length ? { images } : {}),
   };
 }
@@ -34,14 +38,22 @@ const keyOf = (pathname: string) => pathname.split("/").pop()?.replace(/-[^-]+\.
 /** hidden: "skip"(방문자)은 하나씩 숨긴 기록을 빼고, "mark"(관리자)는 hidden을 붙여 같이 준다 */
 export async function pendingWorklog(parent: string, hidden: "skip" | "mark" = "skip"): Promise<WorklogItem[]> {
   const used = new Set(getDevlogs(parent, { all: true }).flatMap((d) => (d.channel?.worklog ?? []).map((w) => w.key)));
-  const blobs: { pathname: string; url: string }[] = [];
+  const blobs: { pathname: string; url: string; uploadedAt: Date }[] = [];
   let cursor: string | undefined;
   do {
     const page = await list({ prefix: `channels/${worklogSlug(parent)}/posts/`, cursor, limit: 1000 });
     blobs.push(...page.blobs);
     cursor = page.hasMore ? page.cursor : undefined;
   } while (cursor);
-  const todo = blobs.filter((b) => b.pathname.endsWith(".json") && !used.has(keyOf(b.pathname))).slice(-100);
+  // 같은 열쇠의 파일이 둘 이상이면 가장 늦게 올린 것만 읽는다 — 고쳐 다시 올린 기록(사본 다시 뜨기·영어판 넣기)이 새 이름으로 남는다
+  const latest = new Map<string, (typeof blobs)[number]>();
+  for (const b of blobs) {
+    if (!b.pathname.endsWith(".json")) continue;
+    const k = keyOf(b.pathname);
+    const had = latest.get(k);
+    if (!had || new Date(b.uploadedAt) > new Date(had.uploadedAt)) latest.set(k, b);
+  }
+  const todo = [...latest.entries()].filter(([k]) => !used.has(k)).map(([, b]) => b).slice(-100);
   const records = await Promise.all(
     todo.map(async (b) => {
       try {

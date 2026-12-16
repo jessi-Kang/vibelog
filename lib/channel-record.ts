@@ -29,6 +29,9 @@ export interface ChannelRecord {
   prompt?: string;
   /** 이 게시물로 하려던 것 */
   intent?: string;
+  /** caption·intent의 영어판 — 작업 기록 채널은 보낸 쪽이 같이 보낸다(영어 화면이 그대로 쓰고 밤 실행이 번역하지 않는다) */
+  captionEn?: string;
+  intentEn?: string;
   /** 게시물 형식 — 릴스(세로 영상)인지 일반 게시물(사진·여러 장)인지. 글 페이지 오른쪽 칸이 이것으로 고른다 */
   mediaType?: ChannelMediaType;
   /** 릴스 영상 주소 — 라우트가 Blob으로 복사한 뒤 그 주소로 바꾼다 */
@@ -172,6 +175,8 @@ export function parseChannelRecord(body: unknown, now = new Date()): ChannelReco
     images: imgs,
     prompt: text(b.prompt, LIMITS.prompt),
     intent: text(b.intent, LIMITS.intent),
+    ...(text(b.captionEn, LIMITS.caption) ? { captionEn: text(b.captionEn, LIMITS.caption) } : {}),
+    ...(text(b.intentEn, LIMITS.intent) ? { intentEn: text(b.intentEn, LIMITS.intent) } : {}),
     // 형식을 안 보냈어도 영상 주소가 있으면 릴스다
     mediaType: mediaType(b.mediaType) ?? (video ? "reel" : undefined),
     ...(video ? { video } : {}),

@@ -85,24 +85,32 @@ export function pickWindow(records: StoredChannelRecord[], st: ChannelState | un
 export async function loadRecords(): Promise<StoredChannelRecord[]> {
   const { list } = await import("@vercel/blob");
   const out: StoredChannelRecord[] = [];
+  const blobs: { pathname: string; url: string; uploadedAt: Date }[] = [];
   let cursor: string | undefined;
   do {
     const page = await list({ prefix: "channels/", cursor, limit: 1000 });
-    for (const b of page.blobs) {
-      if (!/^channels\/[a-z0-9-]+\/posts\/.+\.json$/.test(b.pathname)) continue;
-      try {
-        const res = await fetch(b.url, { signal: AbortSignal.timeout(15_000) });
-        if (!res.ok) continue;
-        const r = (await res.json()) as StoredChannelRecord;
-        // 플랫폼에서 지운 게시물과 관리자가 숨긴 게시물은 글 재료·잔디에 넣지 않는다
-        // (content/channel-removed.json, content/visibility.json의 cpost)
-        if (typeof r?.channel === "string" && typeof r.receivedAt === "string" && !isRemovedPost(r.channel, r.permalink) && !isHiddenChannelPost(r.channel, shortcode(r.permalink))) out.push(r);
-      } catch {
-        // 못 읽은 기록은 다음 밤에 다시 본다 — 처리 위치는 읽은 기록으로만 옮긴다
-      }
-    }
+    blobs.push(...page.blobs.filter((b) => /^channels\/[a-z0-9-]+\/posts\/.+\.json$/.test(b.pathname)));
     cursor = page.hasMore ? page.cursor : undefined;
   } while (cursor);
+  // 같은 기록(채널·열쇠)의 파일이 둘 이상이면 가장 늦게 올린 것만 읽는다 — 고쳐 다시 올린 기록이 새 이름으로 남는다
+  const latest = new Map<string, (typeof blobs)[number]>();
+  for (const b of blobs) {
+    const id = b.pathname.replace(/-[^-/]+\.json$/, "");
+    const had = latest.get(id);
+    if (!had || new Date(b.uploadedAt) > new Date(had.uploadedAt)) latest.set(id, b);
+  }
+  for (const b of latest.values()) {
+    try {
+      const res = await fetch(b.url, { signal: AbortSignal.timeout(15_000) });
+      if (!res.ok) continue;
+      const r = (await res.json()) as StoredChannelRecord;
+      // 플랫폼에서 지운 게시물과 관리자가 숨긴 게시물은 글 재료·잔디에 넣지 않는다
+      // (content/channel-removed.json, content/visibility.json의 cpost)
+      if (typeof r?.channel === "string" && typeof r.receivedAt === "string" && !isRemovedPost(r.channel, r.permalink) && !isHiddenChannelPost(r.channel, shortcode(r.permalink))) out.push(r);
+    } catch {
+      // 못 읽은 기록은 다음 밤에 다시 본다 — 처리 위치는 읽은 기록으로만 옮긴다
+    }
+  }
   return out;
 }
 
@@ -539,7 +547,13 @@ export async function runChannelLogs(date: string, runLines: RunLine[]): Promise
         .filter((r) => r.channel === worklogSlug(slug) && (!wSince || r.receivedAt > wSince) && usableWorklog(r) && !isHiddenWorklog(slug, r.key))
         .sort((a, b) => a.postedAt.localeCompare(b.postedAt));
       const d = await writeChannelPost(name, platform, picked, date, recentChannelPosts(slug, date), reactions, worklog);
-      const worklogEn = worklog.length ? await translateChannelLines(worklog.flatMap((r) => [r.caption, r.intent ?? ""]), "worklog") : [];
+      // 영어판은 보낸 쪽이 같이 보낸다(captionEn·intentEn, 12/16) — 빠진 기록만 번역한다
+      const needEn = worklog.filter((r) => !r.captionEn?.trim() || (r.intent?.trim() && !r.intentEn?.trim()));
+      const translated = needEn.length ? await translateChannelLines(needEn.flatMap((r) => [r.caption, r.intent ?? ""]), "worklog") : [];
+      const worklogEn = worklog.flatMap((r) => {
+        const i = needEn.indexOf(r);
+        return i < 0 ? [r.captionEn ?? "", r.intentEn ?? ""] : [translated[i * 2] ?? "", translated[i * 2 + 1] ?? ""];
+      });
       const captionsEn = await translateChannelLines(picked.map(captionLine), "caption");
       const reactionCaptionsEn = reactions.length ? await translateChannelLines(reactions.map((r) => r.caption), "caption") : [];
       const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...captionsEn, ...reactions.map((r) => r.intent ?? ""), ...reactionCaptionsEn].join("\n\n"));
