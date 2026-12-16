@@ -129,6 +129,8 @@ html {
   /* 다크 전용 사이트 — 스크롤바·셀렉트 팝업 등 브라우저 기본 부품도 다크로 */
   color-scheme: dark;
   scrollbar-color: var(--color-line-strong) transparent;
+  /* 스크롤바 자리를 늘 비워 둔다 — 팝업이 뒤 화면 스크롤을 막으면 스크롤바가 사라지며 화면이 그 폭만큼 오른쪽으로 밀렸다 (12/16) */
+  scrollbar-gutter: stable;
   background: var(--color-bg);
   color: var(--color-ink);
   word-break: keep-all;
