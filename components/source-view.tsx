@@ -127,8 +127,11 @@ export function SourceMenu({ state, set }: Ctx) {
     >
       {/* 고른 줄은 바탕·굵기·강조색으로 보인다 — 체크 칸을 이름 앞에 두던 때는 고르지 않은 줄에도
           빈 칸이 남아 제목과 이름 앞이 어색하게 비었다 (12/13) */}
-      <span className="flex-1">{label}</span>
-      {count != null && <span className="font-mono text-xs font-normal tabular-nums text-muted">{count}</span>}
+      {/* 이름과 숫자는 같은 기준선에 (12/16) — 각자 가운데 맞춤이면 기기마다 숫자 높이가 달라진다 */}
+      <span className="flex flex-1 items-baseline gap-4">
+        <span className="flex-1">{label}</span>
+        {count != null && <span className="font-mono text-xs font-normal tabular-nums text-muted">{count}</span>}
+      </span>
     </button>
   );
 
