@@ -24,6 +24,7 @@ import { usePrivate } from "./private-data";
 import { InfoNote } from "./ui";
 import { insightNotes, type InsightNote, type InsightNoteKind } from "@/lib/channel-insight-notes";
 import { fixJosa } from "@/lib/remark-post-refs";
+import { COHORT_AGES, buildCohorts, type Cohort } from "@/lib/channel-cohort";
 
 const POST_COLOR = ["var(--color-line-strong)", "var(--color-post-1)", "var(--color-post-2)", "var(--color-post-3)", "var(--color-post-4)"];
 const colorOf = (p: InsightPostView) => POST_COLOR[p.color ?? 0];
@@ -327,6 +328,89 @@ function ReactionMultiples({ posts, en }: { posts: InsightPostView[]; en: boolea
         </div>
         );
       })}
+    </div>
+  );
+}
+
+// ---- 올린 주별로 보기 (12/16) ----
+// 올린 때가 다른 릴스를 같은 날째끼리 견준다 (lib/channel-cohort.ts). 값이 없는 칸은 비운다 — 짐작해 채우지 않는다.
+const shortDay = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
+const ageLabel = (a: number, en: boolean) => (en ? `Day ${a}` : `${a}일째`);
+
+function CohortTable({ cohorts, en, onOpen }: { cohorts: Cohort[]; en: boolean; onOpen: (p: InsightPostView) => void }) {
+  const t = useTerms();
+  const all = cohorts.flatMap((c) => c.rows.flatMap((r) => r.cells.flatMap((x) => (x.kind === "value" ? [x.v] : []))));
+  const max = Math.max(1, ...all);
+  // 칸 색은 이 표에서 가장 큰 값에 견준 진하기 — 큰 값이 한눈에 보이게. 값이 0이면 칠하지 않는다
+  const tint = (v: number) => `rgba(94, 225, 195, ${(0.06 + 0.34 * Math.sqrt(v / max)).toFixed(3)})`;
+  const cell = "border-l border-line px-1.5 py-2 text-center font-mono text-xs sm:px-2.5 sm:text-sm";
+  return (
+    <div className="min-w-0 overflow-hidden rounded-md border border-line">
+      <table className="w-full table-fixed border-collapse">
+        <colgroup>
+          <col className="w-[30%] sm:w-[28%]" />
+          {COHORT_AGES.map((a) => (
+            <col key={a} />
+          ))}
+        </colgroup>
+        <thead>
+          <tr className="bg-panel2 text-2xs text-muted sm:text-xs">
+            <th className="px-2 py-2 text-center font-normal">{en ? "Posted" : "올린 주"}</th>
+            {COHORT_AGES.map((a) => (
+              <th key={a} className="border-l border-line px-1 py-2 text-center font-normal">{ageLabel(a, en)}</th>
+            ))}
+          </tr>
+        </thead>
+        {cohorts.map((c) => (
+          <tbody key={c.week} className="border-t border-line-strong">
+            <tr>
+              <th scope="row" className="px-2 py-2 text-center align-middle font-normal">
+                <span className="flex flex-col items-center gap-0.5">
+                  {/* 숫자만 고정폭 — 한글 "주"는 한글 글꼴로 */}
+                  <span className="whitespace-nowrap text-xs text-ink sm:text-sm">
+                    {en && "Wk "}
+                    <span className="font-mono">{shortDay(c.week)}</span>
+                    {!en && " 주"}
+                  </span>
+                  <span className="text-2xs text-muted">
+                    {en ? `median of ${c.rows.length}` : `${c.rows.length}편 중앙값`}
+                  </span>
+                </span>
+              </th>
+              {c.medians.map((m, i) => (
+                <td key={i} className={`${cell} font-bold text-ink`} style={m !== undefined ? { background: tint(m) } : undefined}>
+                  {m === undefined ? "" : fmtNum(m)}
+                  {m !== undefined && c.counts[i] < c.rows.length && <span className="block text-2xs font-normal text-muted">{en ? `${c.counts[i]} only` : `${c.counts[i]}편만`}</span>}
+                </td>
+              ))}
+            </tr>
+            {c.rows.map((r) => (
+              <tr key={r.post.code} className="border-t border-line">
+                <th scope="row" className="px-2 py-1.5 text-center font-normal">
+                  <span className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
+                    <button type="button" onClick={() => onOpen(r.post)} className="hit relative rounded-sm border border-line-strong px-1.5 font-mono text-xs text-ink-soft hover:border-accent hover:text-ink">
+                      {`#${r.post.n}`}
+                    </button>
+                    <span className="text-2xs text-muted">
+                      {r.followersAt === undefined ? (en ? "followers —" : "팔로워 —") : en ? `${r.followersAt} followers` : `팔로워 ${r.followersAt}`}
+                    </span>
+                  </span>
+                </th>
+                {r.cells.map((x, i) => (
+                  <td
+                    key={i}
+                    className={`${cell} text-ink-soft`}
+                    style={x.kind === "value" && x.v > 0 ? { background: tint(x.v) } : undefined}
+                    data-tip={x.kind === "value" && x.hours !== undefined ? (en ? `Read ${x.hours}h after posting` : `올린 뒤 ${x.hours}시간째에 읽은 값`) : undefined}
+                  >
+                    {x.kind === "value" ? fmtNum(x.v) : ""}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
     </div>
   );
 }
@@ -1228,6 +1312,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
   const followerDays = data.days.filter((d) => d.followers !== undefined);
   const hasLines = colored.some((p) => p.series.filter((s) => s.views !== undefined).length >= 2);
   const [media, setMedia] = useState<LightboxMedia | null>(null);
+  const cohorts = buildCohorts(data);
   const captionOf = (p: InsightPostView) => (en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0];
   const open = (p: InsightPostView) => {
     const m = postMedia(p, captionOf(p));
@@ -1284,13 +1369,14 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
       w.saves,
       saves1k !== undefined ? (
         en ? (
-          <>
+          <span>
             <b className="font-medium text-accent">{saves1k}</b> per 1,000 views
-          </>
+          </span>
         ) : (
-          <>
-            1,000 조회당 <b className="font-medium text-accent">{saves1k}</b>
-          </>
+          // 숫자에 단위를 붙인다 — 줄이 꺾여 "15.8"만 따로 남으면 비율(%)로 읽혔다 (12/16)
+          <span>
+            1,000 조회당 <b className="whitespace-nowrap font-medium text-accent">{saves1k}개</b>
+          </span>
         )
       ) : undefined,
       pw?.saves,
@@ -1374,6 +1460,14 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
         </Panel>
       )}
 
+      {cohorts.length > 0 && (
+        <Panel
+          title={en ? `${tw(t.reel, true)}s by week posted: cumulative ${t.yt ? "views" : "plays"}` : `올린 주별 ${tw(t.reel, false)} 누적 ${tw(t.plays, false)}`}
+          note={en ? "Empty: that day hasn't come yet, or it was before tracking began" : "빈 칸: 아직 그날째가 안 됐거나 기록을 시작하기 전"}
+        >
+          <CohortTable cohorts={cohorts} en={en} onOpen={open} />
+        </Panel>
+      )}
       {data.days.some((d) => d.reach !== undefined) && (
         <Panel title={tw(t.dayTitle, en)} note={en ? "Numbered dots: posts made that day" : "번호 점: 그날 올린 게시물"}>
           <ReachColumns days={data.days} posts={data.posts} en={en} />

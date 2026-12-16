@@ -154,7 +154,10 @@ async function collectAccount(ig: Json, store: ChannelInsights, day: string, now
     const snap = toSnap(await insights(String(m.id), reel ? REEL_METRICS : FEED_METRICS));
     if (!Object.keys(snap).length) continue;
     const post = store.posts[code] ?? { type: reel ? "reel" : "post", postedAt, snaps: {} };
-    post.snaps[day] = snap;
+    // 읽은 시각을 같이 적는다 — 같은 밤 백업 회차가 같은 값을 읽었으면 처음 시각을 지켜 파일이 바뀌지 않게 한다
+    const prev = post.snaps[day];
+    const same = prev && JSON.stringify({ ...prev, at: undefined }) === JSON.stringify({ ...snap, at: undefined });
+    post.snaps[day] = { ...snap, at: same && prev.at ? prev.at : now.toISOString() };
     store.posts[code] = post;
   }
 }
