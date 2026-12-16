@@ -1,0 +1,1058 @@
+[
+ {
+  "section": "did",
+  "after": 0,
+  "alt": "빌드할 때 공개된 것만 색인 파일로 모으고 숨긴 글은 넣지 않으며, 방문자의 브라우저가 그 파일 안에서 검색하는 흐름 그림.",
+  "altEn": "A flow showing that only public content is collected into an index file at build time, hidden posts are left out, and the visitor's browser searches inside that file.",
+  "caption": "빌드할 때 공개된 것만 모아 색인 파일을 만들고, 방문자의 브라우저는 그 파일 안에서 찾습니다. 숨긴 글은 이 파일에 들어가지 않습니다.",
+  "captionEn": "At build time only public content goes into the index file, and the visitor's browser searches inside it. Hidden posts are not in this file.",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 300",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "빌드할 때 공개된 것만 색인 파일로 모으고 숨긴 글은 빼며, 브라우저가 그 파일 안에서 찾는 흐름"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "30",
+      "y": "20",
+      "width": "140",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "45",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "공개된 것"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "220",
+      "y": "20",
+      "width": "140",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)",
+      "stroke-dasharray": "4 3"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "290",
+      "y": "45",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "숨긴 글"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "100",
+      "y1": "60",
+      "x2": "100",
+      "y2": "112",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "94,110 106,110 100,120",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "290",
+      "y1": "60",
+      "x2": "290",
+      "y2": "88",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2",
+      "stroke-dasharray": "4 3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "283",
+      "y1": "93",
+      "x2": "297",
+      "y2": "107",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "297",
+      "y1": "93",
+      "x2": "283",
+      "y2": "107",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2.5"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "274",
+      "y": "106",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "안 들어감"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "60",
+      "y": "120",
+      "width": "270",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "150",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink)"
+     },
+     "text": "빌드 때 만든 색인 파일"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "170",
+      "x2": "195",
+      "y2": "220",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "189,218 201,218 195,228",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "60",
+      "y": "230",
+      "width": "270",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "260",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "방문자 브라우저에서 검색"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 300",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Only public content is collected into an index file at build time, hidden posts are left out, and the browser searches inside that file"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "30",
+      "y": "20",
+      "width": "140",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "45",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Public content"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "220",
+      "y": "20",
+      "width": "140",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)",
+      "stroke-dasharray": "4 3"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "290",
+      "y": "45",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "Hidden posts"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "100",
+      "y1": "60",
+      "x2": "100",
+      "y2": "112",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "94,110 106,110 100,120",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "290",
+      "y1": "60",
+      "x2": "290",
+      "y2": "88",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2",
+      "stroke-dasharray": "4 3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "283",
+      "y1": "93",
+      "x2": "297",
+      "y2": "107",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "297",
+      "y1": "93",
+      "x2": "283",
+      "y2": "107",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2.5"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "274",
+      "y": "106",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "not included"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "60",
+      "y": "120",
+      "width": "270",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "150",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink)"
+     },
+     "text": "Index file made at build"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "170",
+      "x2": "195",
+      "y2": "220",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "189,218 201,218 195,228",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "60",
+      "y": "230",
+      "width": "270",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "260",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Search in the visitor's browser"
+    }
+   ]
+  }
+ },
+ {
+  "section": "fail",
+  "after": 0,
+  "alt": "폰 화면을 나란히 놓은 그림입니다. 팝업이 화면을 다 덮으면 누를 바깥이 없고, 위쪽 칸으로 줄이면 그 아래로 뒤 페이지가 보입니다. 마지막 화면에는 입력칸 왼쪽에 뒤로 가기 화살표가 있습니다.",
+  "altEn": "Phone screens side by side: a popup covering the whole screen leaves nothing outside to tap, a shrunken top panel shows the page behind below it, and the last screen has a back arrow left of the input box.",
+  "caption": "폰에서 팝업이 화면을 다 덮으면 누를 바깥이 없었고, 위쪽 칸으로 줄이면 그 아래로 뒤 페이지가 보였습니다. 그래서 검색어가 있을 때 입력칸 왼쪽에 뒤로 가기 화살표를 둡니다.",
+  "captionEn": "On phones a full-screen popup left nothing outside to tap, and a smaller top panel showed the page behind below it. So a back arrow sits left of the input box while there is a search term.",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 270",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "폰에서 팝업을 닫는 방법을 바꿔 온 화면: 바깥 없음, 뒤 페이지 보임, 뒤로 가기 화살표"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "20",
+      "width": "100",
+      "height": "200",
+      "rx": "12",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "28",
+      "y": "32",
+      "width": "84",
+      "height": "20",
+      "rx": "4",
+      "fill": "var(--color-bg)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "30",
+      "y1": "72",
+      "x2": "108",
+      "y2": "72",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "30",
+      "y1": "92",
+      "x2": "100",
+      "y2": "92",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "30",
+      "y1": "112",
+      "x2": "104",
+      "y2": "112",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "30",
+      "y1": "132",
+      "x2": "96",
+      "y2": "132",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "polyline",
+     "attrs": {
+      "points": "124,104 140,110 124,116",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "145",
+      "y": "20",
+      "width": "100",
+      "height": "200",
+      "rx": "12",
+      "fill": "var(--color-bg)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "155",
+      "y1": "150",
+      "x2": "235",
+      "y2": "150",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "6"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "155",
+      "y1": "170",
+      "x2": "220",
+      "y2": "170",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "6"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "155",
+      "y1": "190",
+      "x2": "230",
+      "y2": "190",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "6"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "145",
+      "y": "20",
+      "width": "100",
+      "height": "112",
+      "rx": "12",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "153",
+      "y": "32",
+      "width": "84",
+      "height": "20",
+      "rx": "4",
+      "fill": "var(--color-bg)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "155",
+      "y1": "72",
+      "x2": "233",
+      "y2": "72",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "155",
+      "y1": "92",
+      "x2": "225",
+      "y2": "92",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "155",
+      "y1": "112",
+      "x2": "229",
+      "y2": "112",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "polyline",
+     "attrs": {
+      "points": "249,104 265,110 249,116",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "270",
+      "y": "20",
+      "width": "100",
+      "height": "200",
+      "rx": "12",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "polyline",
+     "attrs": {
+      "points": "287,35 279,42 287,49",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "279",
+      "y1": "42",
+      "x2": "292",
+      "y2": "42",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2.5"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "296",
+      "y": "32",
+      "width": "66",
+      "height": "20",
+      "rx": "4",
+      "fill": "var(--color-bg)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "280",
+      "y1": "72",
+      "x2": "358",
+      "y2": "72",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "280",
+      "y1": "92",
+      "x2": "350",
+      "y2": "92",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "280",
+      "y1": "112",
+      "x2": "354",
+      "y2": "112",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "280",
+      "y1": "132",
+      "x2": "346",
+      "y2": "132",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "70",
+      "y": "250",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "바깥 없음"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "250",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "뒤 페이지 보임"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "320",
+      "y": "250",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "뒤로 가기"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 270",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Phone screens for closing the popup: nothing outside to tap, page behind shows, back arrow"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "20",
+      "width": "100",
+      "height": "200",
+      "rx": "12",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "28",
+      "y": "32",
+      "width": "84",
+      "height": "20",
+      "rx": "4",
+      "fill": "var(--color-bg)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "30",
+      "y1": "72",
+      "x2": "108",
+      "y2": "72",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "30",
+      "y1": "92",
+      "x2": "100",
+      "y2": "92",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "30",
+      "y1": "112",
+      "x2": "104",
+      "y2": "112",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "30",
+      "y1": "132",
+      "x2": "96",
+      "y2": "132",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "polyline",
+     "attrs": {
+      "points": "124,104 140,110 124,116",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "145",
+      "y": "20",
+      "width": "100",
+      "height": "200",
+      "rx": "12",
+      "fill": "var(--color-bg)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "155",
+      "y1": "150",
+      "x2": "235",
+      "y2": "150",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "6"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "155",
+      "y1": "170",
+      "x2": "220",
+      "y2": "170",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "6"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "155",
+      "y1": "190",
+      "x2": "230",
+      "y2": "190",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "6"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "145",
+      "y": "20",
+      "width": "100",
+      "height": "112",
+      "rx": "12",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "153",
+      "y": "32",
+      "width": "84",
+      "height": "20",
+      "rx": "4",
+      "fill": "var(--color-bg)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "155",
+      "y1": "72",
+      "x2": "233",
+      "y2": "72",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "155",
+      "y1": "92",
+      "x2": "225",
+      "y2": "92",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "155",
+      "y1": "112",
+      "x2": "229",
+      "y2": "112",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "polyline",
+     "attrs": {
+      "points": "249,104 265,110 249,116",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "270",
+      "y": "20",
+      "width": "100",
+      "height": "200",
+      "rx": "12",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "polyline",
+     "attrs": {
+      "points": "287,35 279,42 287,49",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "279",
+      "y1": "42",
+      "x2": "292",
+      "y2": "42",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2.5"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "296",
+      "y": "32",
+      "width": "66",
+      "height": "20",
+      "rx": "4",
+      "fill": "var(--color-bg)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "280",
+      "y1": "72",
+      "x2": "358",
+      "y2": "72",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "280",
+      "y1": "92",
+      "x2": "350",
+      "y2": "92",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "280",
+      "y1": "112",
+      "x2": "354",
+      "y2": "112",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "280",
+      "y1": "132",
+      "x2": "346",
+      "y2": "132",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "70",
+      "y": "250",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Nothing to tap"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "250",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Page behind"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "320",
+      "y": "250",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Back arrow"
+    }
+   ]
+  }
+ }
+]
