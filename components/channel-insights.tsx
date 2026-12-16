@@ -158,11 +158,28 @@ const Txt = ({ num, className = "", ...p }: React.SVGProps<SVGTextElement> & { n
   <text {...p} className={`${num ? "font-mono" : ""} ${className.includes("fill-") ? "" : num ? "fill-ink-soft" : "fill-muted"} ${className}`} fontSize={p.fontSize ?? 12} />
 );
 
-function Panel({ title, tag, note, children }: { title: ReactNode; tag?: ReactNode; note?: ReactNode; children?: ReactNode }) {
+/**
+ * 성과 탭의 묶음(게시물·릴스 시청·계정·구글 검색) — 묶음 하나를 테두리 판 하나에 담고 안의 그래프·표는 구분선으로 나눈다 (12/16 시안 B안).
+ * 판 9개를 같은 간격으로 늘어놓던 때는 어느 판끼리 같은 이야기인지 읽히지 않고 다닥다닥 붙어 보였다.
+ */
+const GroupCtx = createContext(false);
+function Group({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <section className="flex min-w-0 flex-col gap-3 rounded-lg border border-line bg-panel p-3 sm:p-[18px]">
+    <GroupCtx.Provider value={true}>
+      <section className="flex min-w-0 flex-col rounded-lg border border-line bg-panel">
+        <h2 className="m-0 border-b border-line px-3 py-3 text-base font-medium text-ink sm:px-[18px]">{label}</h2>
+        <div className="flex flex-col divide-y divide-line">{children}</div>
+      </section>
+    </GroupCtx.Provider>
+  );
+}
+
+function Panel({ title, tag, note, children }: { title: ReactNode; tag?: ReactNode; note?: ReactNode; children?: ReactNode }) {
+  const inGroup = useContext(GroupCtx);
+  return (
+    <section className={inGroup ? "flex min-w-0 flex-col gap-3 px-3 py-5 sm:px-[18px] sm:py-6" : "flex min-w-0 flex-col gap-3 rounded-lg border border-line bg-panel p-3 sm:p-[18px]"}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h2 className="m-0 text-base font-medium text-ink">{title}</h2>
+        <h2 className={`m-0 font-medium text-ink ${inGroup ? "text-sm" : "text-base"}`}>{title}</h2>
         {tag && <span className="whitespace-nowrap rounded-full border border-line-strong px-2 text-2xs text-muted">{tag}</span>}
       </div>
       {children}
@@ -792,7 +809,7 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
       </Measured>
       </div>
       {notes}
-      <div className="-mb-2 flex flex-col gap-1.5">
+      <div className="mt-2 flex flex-col gap-1.5 border-t border-line pt-5">
         <h3 className="m-0 text-sm font-medium text-ink">{en ? "Values by number" : "번호별 값"}</h3>
         <InfoNote>{en ? "Strong posts are listed strongest first, weak ones weakest first." : "좋음은 좋은 것부터, 약한 칸은 약한 것부터 놓았습니다."}</InfoNote>
       </div>
@@ -1339,7 +1356,7 @@ function NoteRows({ notes, posts, en, onOpen }: { notes: InsightNote[]; posts: I
 function NoteBlock({ notes, posts, en, onOpen, basis }: { notes: InsightNote[]; posts: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void; basis?: { ko: string; en: string } }) {
   if (!notes.length) return null;
   return (
-    <div className="flex flex-col gap-2.5 border-t border-line pt-3.5">
+    <div className="mt-2 flex flex-col gap-3 border-t border-line pt-5">
       <h3 className="m-0 text-sm font-medium text-ink">{en ? "What the numbers say" : "값에서 읽은 것"}</h3>
       <NoteRows notes={notes} posts={posts} en={en} onOpen={onOpen} />
       {basis && <InfoNote>{en ? basis.en : basis.ko}</InfoNote>}
@@ -1645,7 +1662,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
   useEffect(() => setSlot(document.getElementById("channel-aside")), []);
   return (
     <TermsCtx.Provider value={t}>
-    <div ref={rootRef} className="flex flex-col gap-3.5" {...hover.handlers}>
+    <div ref={rootRef} className="flex flex-col gap-6" {...hover.handlers}>
       <HoverBubble tip={hover.tip} />
       {slot && rootW > 0 && data.posts.length > 0 && createPortal(<PostKey posts={data.posts} en={en} onOpen={open} hot={hot} />, slot)}
       {/* 좁은 화면은 5칸을 2+3으로 — 마지막 칸 하나만 다음 줄에 남지 않게. 넓은 화면은 한 줄 */}
@@ -1697,14 +1714,14 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
           </ol>
         </Panel>
       )}
-
+      {(data.posts.length > 0 || cohorts.length > 0 || hasLines) && (
+      <Group label={en ? "Posts" : "게시물"}>
       {data.posts.length > 0 && (
         <Panel title={en ? "Each post" : "게시물별 값"} note={[en ? `Values as of ${md(latestDay)}` : `${md(latestDay)} 기준 값`, youngNote(young, en)].filter(Boolean).join(" · ")}>
 <PostTable posts={data.posts} tone={tone} en={en} onOpen={open} setHot={setHot} />
           <NoteBlock notes={tableNotes} posts={data.posts} en={en} onOpen={open} basis={scatterNotes.length ? undefined : basis} />
         </Panel>
       )}
-
       {cohorts.length > 0 && (
         <Panel
           title={en ? `${tw(t.reel, true)}s by week posted: cumulative ${t.yt ? "views" : "plays"}` : `올린 주별 ${tw(t.reel, false)} 누적 ${tw(t.plays, false)}`}
@@ -1713,6 +1730,36 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
           <CohortTable cohorts={cohorts} en={en} onOpen={open} />
         </Panel>
       )}
+      {hasLines && (
+        <Panel title={en ? `Cumulative ${t.yt ? "views" : "plays"} by days since posting` : `올린 뒤 며칠째 누적 ${tw(t.plays, false)}`}>
+          <CumulativeViews posts={colored} en={en} />
+        </Panel>
+      )}
+      </Group>
+      )}
+      {(showScatter || allByN.length > 0) && (
+      <Group label={en ? `${tw(t.reel, true)}s: watching` : `${tw(t.reel, false)} 시청`}>
+      {showScatter && (
+        <Panel title={en ? `${tw(t.reel, true)}s: ${t.yt ? "swiped away" : "skip rate"} and watch time` : `${tw(t.reel, false)} ${tw(t.skip, false)}과 평균 시청`}>
+<SkipWatchScatter reels={reelsBoth} en={en} onOpen={open} notes={<NoteBlock notes={scatterNotes} posts={data.posts} en={en} onOpen={open} basis={basis} />} />
+        </Panel>
+      )}
+      {allByN.length > 0 && (
+        <Panel
+          title={en ? `Reactions per 1,000 ${t.yt ? "views" : "plays"}` : `1,000 ${tw(t.plays, false)}당 반응`}
+          note={
+            en
+              ? `Under 100 ${t.yt ? "views" : "plays"}: — · shared scale`
+              : `${tw(t.plays, false)} 100 미만은 — · 네 칸 같은 눈금`
+          }
+        >
+          <ReactionMultiples posts={allByN} en={en} />
+        </Panel>
+      )}
+      </Group>
+      )}
+      {(data.days.some((d) => d.reach !== undefined) || with7.length >= 20) && (
+      <Group label={en ? "Account" : "계정"}>
       {data.days.some((d) => d.reach !== undefined) && (
         <Panel title={tw(followerDays.length >= 2 ? t.dayFollowTitle : t.dayTitle, en)} note={en ? "Mint tick: posting day" : "민트 눈금: 게시한 날"}>
           {followerDays.length >= 2 && (
@@ -1733,40 +1780,14 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
           <ReachColumns days={data.days} posts={data.posts} en={en} onOpen={open} />
         </Panel>
       )}
-
-      {hasLines && (
-        <Panel title={en ? `Cumulative ${t.yt ? "views" : "plays"} by days since posting` : `올린 뒤 며칠째 누적 ${tw(t.plays, false)}`}>
-          <CumulativeViews posts={colored} en={en} />
-        </Panel>
-      )}
-
-      {showScatter && (
-        <Panel title={en ? `${tw(t.reel, true)}s: ${t.yt ? "swiped away" : "skip rate"} and watch time` : `${tw(t.reel, false)} ${tw(t.skip, false)}과 평균 시청`}>
-<SkipWatchScatter reels={reelsBoth} en={en} onOpen={open} notes={<NoteBlock notes={scatterNotes} posts={data.posts} en={en} onOpen={open} basis={basis} />} />
-        </Panel>
-      )}
-
-      {allByN.length > 0 && (
-        <Panel
-          title={en ? `Reactions per 1,000 ${t.yt ? "views" : "plays"}` : `1,000 ${tw(t.plays, false)}당 반응`}
-          note={
-            en
-              ? `Under 100 ${t.yt ? "views" : "plays"}: — · shared scale`
-              : `${tw(t.plays, false)} 100 미만은 — · 네 칸 같은 눈금`
-          }
-        >
-          <ReactionMultiples posts={allByN} en={en} />
-        </Panel>
-      )}
-
-      {data.search && <SearchPanel search={data.search} posts={data.posts} en={en} onOpen={open} />}
-
       {with7.length >= 20 && (
         <Panel title={en ? `${tw(t.reach7, true)} by weekday and time posted` : `올린 요일·시간대별 ${tw(t.reach7, false)}`}>
           <PostTimeMatrix posts={with7} en={en} />
         </Panel>
       )}
-
+      </Group>
+      )}
+      {data.search && <SearchPanel search={data.search} posts={data.posts} en={en} onOpen={open} />}
       {media && <MediaLightbox media={media} onClose={() => setMedia(null)} />}
     </div>
     </TermsCtx.Provider>
