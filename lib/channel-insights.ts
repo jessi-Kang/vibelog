@@ -20,6 +20,8 @@ export interface PostSnap {
   /** 유튜브만 — 참여 조회(첫 장면을 넘겨 본 조회), 평균 시청 비율(%) */
   engaged?: number;
   avgPct?: number;
+  /** 읽은 시각(ISO) — 12/16부터. 날짜만으로는 0일째가 올린 뒤 몇 시간째에 읽은 값인지 알 수 없었다 */
+  at?: string;
 }
 
 export interface InsightPost {
@@ -114,7 +116,7 @@ export interface InsightPostView {
   latest: PostSnap;
   latestDay: string;
   /** 올린 날을 0일째로 친 날짜별 누적값 */
-  series: { age: number; views?: number; reach?: number }[];
+  series: { age: number; views?: number; reach?: number; hours?: number }[];
   /** 올린 뒤 7일째(없으면 그 뒤 가장 가까운 날) 도달(유튜브는 조회) — 7일이 안 됐으면 없음 */
   reach7?: number;
 }
@@ -166,7 +168,13 @@ export function buildInsightsView(store: ChannelInsights, channelPosts: ChannelP
     const latestDay = days.at(-1);
     if (!latestDay) return;
     const posted = kstDay(ins.postedAt);
-    const series = days.map((d) => ({ age: dayDiff(posted, d), views: ins.snaps[d].views, reach: ins.snaps[d].reach })).filter((s) => s.age >= 0);
+    const hoursOf = (at?: string) => (at ? Math.max(0, Math.round((Date.parse(at) - Date.parse(ins.postedAt)) / 3600_000)) : undefined);
+    const series = days
+      .map((d) => {
+        const h = hoursOf(ins.snaps[d].at);
+        return { age: dayDiff(posted, d), views: ins.snaps[d].views, reach: ins.snaps[d].reach, ...(h !== undefined ? { hours: h } : {}) };
+      })
+      .filter((s) => s.age >= 0);
     // 유튜브는 날짜별 값을 지난 날까지 받아 그날까지 쌓은 값이라 0–6일째가 7일이다. 인스타는 읽은 날의 누적이라 7일째에 읽은 값
     const at7 = yt ? series.find((s) => s.age >= 6 && s.views !== undefined) : series.find((s) => s.age >= 7 && s.reach !== undefined);
     const main7 = yt ? at7?.views : at7?.reach;
