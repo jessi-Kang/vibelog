@@ -194,9 +194,9 @@ function PostRefChip({ i, children }: { i: number; children?: React.ReactNode })
  * 잘못된 것도 아니다. 그래서 문장을 escape하는 대신 파서에서 끈다.
  * `~~두 개~~`는 그대로 취소선이라, 정말 그을 일이 생기면 그때 쓴다.
  */
-const REMARK: PluggableList = [[remarkGfm, { singleTilde: false }], remarkTerms];
-/** 반응 섹션만 — 판정 문장의 형광펜(==…==, !!…!!)을 칠한다. 다른 섹션의 "!!"는 느낌표로 둔다 */
-const REMARK_HL: PluggableList = [[remarkGfm, { singleTilde: false }], remarkHighlight, remarkTerms];
+const REMARK: PluggableList = [[remarkGfm, { singleTilde: false }], remarkHighlight, remarkTerms];
+/** 반응 섹션 — 형광펜이 판정 색(잘됨 민트·빗나감 주황)이 된다. 다른 섹션은 읽을 곳 칠 (lib/remark-highlight.ts) */
+const REMARK_HL: PluggableList = [[remarkGfm, { singleTilde: false }], [remarkHighlight, { reaction: true }], remarkTerms];
 
 function Md({ children, highlight = false }: { children: string; highlight?: boolean }) {
   const refs = useContext(PostRefsContext);

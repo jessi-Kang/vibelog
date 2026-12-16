@@ -8,6 +8,7 @@
  * 함께 섞는다. 공개 예약이 걸린 것(검수 중인 글이 쓴 소스)은 칩 옆에 공개 시각이 붙는다 (app/api/private).
  */
 import Link from "@/components/intent-link";
+import { HighlightText } from "@/components/highlight-text";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useShownNotes, type LabNote } from "./lab-note-card";
@@ -117,7 +118,7 @@ function NoteDialog({ note: n, topic, onClose }: { note: Note; topic: string; on
           </span>
         </div>
         <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-4 md:p-6">
-          <p className="m-0 font-sans text-base leading-relaxed text-ink">{text}</p>
+          <p className="m-0 font-sans text-base leading-relaxed text-ink"><HighlightText text={text} /></p>
           {n.image && (
             <figure className="m-0 flex flex-col gap-2">
               <button
@@ -211,7 +212,7 @@ export function LabNotesList({ topic, notes: publicNotes }: { topic: string; not
                 {n.hidden && n.until && <PublishAt at={n.until} />}
               </span>
               <span className="line-clamp-4 font-sans text-sm leading-relaxed text-ink-soft transition-colors duration-150 group-hover:text-ink">
-                {en ? (n.textEn ?? n.text) : n.text}
+                <HighlightText text={en ? (n.textEn ?? n.text) : n.text} />
               </span>
               {n.image && (
                 <span className="relative mt-auto block aspect-[16/9] w-full overflow-hidden rounded-sm bg-panel2">

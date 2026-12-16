@@ -22,6 +22,8 @@ import { POST_COVER, PlayMark, StackMark, postMedia, postMediaLabel } from "./ch
 import { useLiveHidden } from "./live-hidden";
 import { usePrivate } from "./private-data";
 import { InfoNote } from "./ui";
+import { HighlightText } from "@/components/highlight-text";
+import { HIGHLIGHT_RE } from "@/lib/term-marker";
 import { insightNotes, type InsightNote, type InsightNoteKind } from "@/lib/channel-insight-notes";
 import { fixJosa } from "@/lib/remark-post-refs";
 
@@ -1087,7 +1089,11 @@ const NOTE_KIND: Record<InsightNoteKind, { ko: string; en: string; color: string
   try: { ko: "해 볼 것", en: "Try next", color: "text-ink-soft" },
 };
 
+const HIGHLIGHT_TEST = new RegExp(HIGHLIGHT_RE.source);
+
 function NoteText({ text, posts, onOpen }: { text: string; posts: InsightPostView[]; onOpen: (p: InsightPostView) => void }) {
+  // 형광펜(==…==)이 있으면 칠한 조각마다 칩을 그린다 — 번호 칩이 칠 안에 있어도 된다
+  if (HIGHLIGHT_TEST.test(text)) return <HighlightText text={text} render={(s) => <NoteText text={s} posts={posts} onOpen={onOpen} />} />;
   // 잇따른 번호("#4·#5·#7")는 "·" 대신 칩 사이 간격으로 가르고, 한 덩어리로 묶어 줄 끝에서 갈리지 않게 한다.
   // 칩 사이 12px에 칩 폭 32px로 칩마다 누르는 자리 44px가 서로 겹치지 않는다
   const runs: (string | InsightPostView[])[] = [];
