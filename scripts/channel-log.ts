@@ -32,6 +32,7 @@ import { plainExamples, plainWriteRules } from "./plain-meaning";
 import { mergeUnclear, styleUnclear } from "./readability";
 import { recentDevlogShapes, repeatWriteBlock } from "./recent-shapes";
 import { checkSafety, SafetyBlockError } from "./safety";
+import { holdLine, holdPost, strongStyleHits } from "./style-hold";
 import { fmtTally, noteUsage, takeUsage } from "./usage";
 
 export const MIN_CHANNEL_POSTS = 3;
@@ -282,7 +283,9 @@ export async function writeChannelPost(name: string, platform: string, records: 
   const draft = parseJson(firstText);
   const reviewed = await reviewReadability(draft, shapes).catch(() => []);
   const unclear = mergeUnclear(reviewed, styleUnclear(`${draft.title}\n${draft.summary ?? ""}\n${plainTerms(draft.ko)}`));
-  if (!unclear.length) return { ...draft, reviewed: 0, rewritten: false };
+  // 표현 목록에만 걸린 글은 모델로 다시 쓰지 않는다 — 다시 쓰기는 Opus 비용이 든다. 걸린 채로 두면
+  // run.ts가 글을 숨긴 채 쓰고 세션이 고쳐 공개한다(scripts/style-hold.ts). 다른 까닭으로 다시 쓸 때는 같이 고친다
+  if (!reviewed.length) return { ...draft, reviewed: 0, rewritten: false };
   try {
     const second = await createMessage(client, {
       model: MODEL,
@@ -559,6 +562,12 @@ export async function runChannelLogs(date: string, runLines: RunLine[]): Promise
       const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...captionsEn, ...reactions.map((r) => r.intent ?? ""), ...reactionCaptionsEn].join("\n\n"));
       if (out.flags.length > 0) throw new SafetyBlockError("채널로그", out.flags);
       saveFile(slug, date, name, platform, d, picked, captionsEn, reactions, reactionCaptionsEn, worklog, worklogEn);
+      // 표현 검사("강")에 걸린 채널로그는 숨긴 채 두고 세션이 고쳐 공개한다 (scripts/style-hold.ts)
+      const styleLeft = strongStyleHits(d.title, d.summary, d.ko);
+      if (styleLeft.length) {
+        holdPost(`${slug}/${date}`, path.relative(process.cwd(), postFile(slug, date)), styleLeft);
+        runLines.push(holdLine(`${slug}/${date}`, styleLeft.length));
+      }
       for (const r of reactions) judged[r.code] = date;
       state[slug] = {
         lastReceivedAt: picked.reduce((m, r) => (r.receivedAt > m ? r.receivedAt : m), ""),
