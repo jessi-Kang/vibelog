@@ -33,6 +33,7 @@ import { hasRealFail } from "../lib/has-fail";
 import { runShorts } from "./shorts";
 import { shortsGate } from "./shorts-gate";
 import { NoScreensError, takeListenCheck } from "./script";
+import { holdLine, holdPost, strongStyleHits } from "./style-hold";
 import { checkSafety, checkSafetyMany, fmtSafety, inputFlags, SafetyBlockError, withoutTrailers, type SafetyKind } from "./safety";
 import { followsCommitRule } from "./commit-rule";
 import { planNameIfChanged, type PlanName } from "./plan-name";
@@ -703,6 +704,11 @@ async function rewritePosts(arg: string): Promise<void> {
       }
       await writeDevlog(repo, date, devlog, input.material);
       console.log(`- ${id} 다시 씀: ${devlog.title} · ${fmtTally(takeUsage("generate"))}`);
+      const styleLeft = strongStyleHits(devlog.title, devlog.summary, devlog.ko);
+      if (styleLeft.length) {
+        holdPost(id, devlogPath(repo, date), styleLeft);
+        console.warn(holdLine(id, styleLeft.length).text);
+      }
       await writeFigures(repo, date, devlog, []);
     } catch (err) {
       failed++;
@@ -1016,6 +1022,12 @@ async function main(): Promise<void> {
         }
         await writeDevlog(a.repo, date, devlog, input.material);
         console.log(`- ${a.repo}/${date}.md 생성: ${devlog.title}`);
+        // 표현 검사("강")를 통과하지 못한 글은 숨긴 채 두고 세션이 고쳐 공개한다 — 다시 쓰기에 비용을 들이지 않는다
+        const styleLeft = strongStyleHits(devlog.title, devlog.summary, devlog.ko);
+        if (styleLeft.length) {
+          holdPost(`${a.repo}/${date}`, devlogPath(a.repo, date), styleLeft);
+          runLines.push(holdLine(`${a.repo}/${date}`, styleLeft.length));
+        }
         const genUsed = takeUsage("generate");
         runLines.push({
           text: `generate · ${a.repo}/${date}.md (ko, en) · ${fmtTally(genUsed)}`,
@@ -1023,7 +1035,8 @@ async function main(): Promise<void> {
         });
         runLines.push(checkLine("review ", `${a.repo}/${date}`, devlog.readability, "review"));
         runLines.push(groundLine(`${a.repo}/${date}`, devlog.grounding));
-        published.push(a.repo);
+        // 숨겨 둔 글은 쇼츠를 만들지 않는다 — 대본이 걸린 문장을 그대로 옮긴다
+        if (!styleLeft.length) published.push(a.repo);
         await writeFigures(a.repo, date, devlog, runLines);
       } catch (err) {
         if (err instanceof SafetyBlockError) {

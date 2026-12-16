@@ -14,6 +14,7 @@ import { noteUsage } from "./usage";
 import { streamMessage } from "./models";
 import { askReader, mergeUnclear, styleUnclear, type Readability, type Unclear } from "./readability";
 import { checkSafety, SafetyBlockError } from "./safety";
+import { strongStyleHits, StyleBlockError } from "./style-hold";
 import { CORE_TERMS_REVIEW, CORE_TERMS_RULE_SPOKEN, styleRulesForPrompt } from "./korean-style";
 import { plainExamples, plainReviewItems, plainWriteRules } from "./plain-meaning";
 import { recentShortsShapes, REPEAT_TAG, repeatReviewBlock, repeatWriteBlock } from "./recent-shapes";
@@ -1407,6 +1408,8 @@ export async function generateScript(
     ].join("\n"),
   );
   if (safety.flags.length > 0) throw new SafetyBlockError("쇼츠", safety.flags);
+  const styleLeft = strongStyleHits(...script.lines.map((l) => l.ko), script.captions.ko);
+  if (styleLeft.length) throw new StyleBlockError("쇼츠", styleLeft.length);
 
   const out = path.join(process.cwd(), shortsJsonPath(repo, date));
   fs.mkdirSync(path.dirname(out), { recursive: true });
