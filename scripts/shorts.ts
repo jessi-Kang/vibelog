@@ -136,7 +136,7 @@ async function loadScriptRaw(repo: string, date: string): Promise<ShortsScript> 
   const draft = await blobGet(draftPath(repo, date));
   const { draftAt, ...fromDraft } = draft ? (JSON.parse(draft.toString("utf8")) as ShortsScript & { draftAt?: string }) : { draftAt: undefined };
   // 오래된 초안은 버린 것으로 본다 (12/10). 대본만 써 보고 그만둔 초안이 Blob에 남아 있으면, 몇 주 뒤
-  // 디자인만 고치려고 돌린 다시 만들기가 발행된 대본 대신 그 초안을 집어 목소리까지 만들었다
+  // 디자인만 고치려고 돌린 다시 만들기가 발행된 대본 대신 그 초안을 읽어 목소리까지 만들었다
   const stale = draft !== null && (!draftAt || Date.now() - Date.parse(draftAt) > DRAFT_TTL_MS);
   if (stale) {
     console.log(`[shorts] ${DRAFT_TTL_MS / 86_400_000}일이 지난 대본 초안은 버립니다 — 발행된 대본을 씁니다`);
