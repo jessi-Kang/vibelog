@@ -17,9 +17,10 @@ import { VisibilityToggle } from "./visibility-toggle";
 import { ShareButton, useOpenParam } from "./share";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { Arrow, EmptyState } from "./ui";
+import { byOrder, useSourceView } from "./source-view";
 import { sharedFetch } from "@/lib/shared-fetch";
 import { postPath } from "@/lib/post-id";
-import { wlogId, WORKLOG_TYPE_LABEL, type WorklogItem, type WorklogType } from "@/lib/worklog";
+import { wlogId, WORKLOG_TYPE_LABEL, WORKLOG_TYPES, type WorklogItem, type WorklogType } from "@/lib/worklog";
 
 const PAGE = 20;
 /** 서버가 CDN에 1분 두므로 그만큼 지나면 다시 받는다 */
@@ -88,12 +89,16 @@ export function WorklogList({ slug, items: published, privateView = false }: { s
       .filter((w) => admin || !w.hidden)
       .sort((a, b) => b.at.localeCompare(a.at));
   }, [published, fresh, live, slug, admin]);
+  // 정렬·거르기는 게시물·메모 탭과 같은 메뉴(탭 줄 오른쪽) — 거르기 갈래는 종류 뱃지, 하나도 없는 종류는 두지 않는다
+  const kinds = WORKLOG_TYPES.map((t) => ({ key: t, ...WORKLOG_TYPE_LABEL[t], count: all.filter((w) => w.type === t).length })).filter((k) => k.count > 0);
+  const { order, filter } = useSourceView(kinds, { ko: "종류", en: "Type" });
+  const shown = byOrder(filter === "all" ? all : all.filter((w) => w.type === filter), (w) => w.at, order);
   const [limit, setLimit] = useState(PAGE);
   const [media, setMedia] = useState<LightboxMedia | null>(null);
   const [mark, setMark] = useState<string | null>(null);
   // 공유 주소(app/s/w)로 들어오면 그 기록으로 내려가 잠깐 테두리를 둔다 — 값은 기록 열쇠
   useOpenParam(all, (w, v) => w.key === v && !w.hidden, (w) => {
-    const i = all.indexOf(w);
+    const i = shown.indexOf(w);
     if (i >= limit) setLimit(i + 1);
     setMark(w.key);
     requestAnimationFrame(() => document.getElementById(`w-${w.key}`)?.scrollIntoView({ block: "center" }));
@@ -103,7 +108,10 @@ export function WorklogList({ slug, items: published, privateView = false }: { s
   if (all.length === 0) {
     return <EmptyState fill title={en ? "No work log yet" : "아직 작업 기록이 없습니다"} />;
   }
-  const page = all.slice(0, limit);
+  const page = shown.slice(0, limit);
+  // 날짜 머리의 수는 더 보기로 접힌 것까지 그날 기록 전부 (거르기를 고르면 그 종류만)
+  const perDay = new Map<string, number>();
+  for (const w of shown) perDay.set(dayKey(w.at), (perDay.get(dayKey(w.at)) ?? 0) + 1);
   const days: [string, WorklogItem[]][] = [];
   for (const w of page) {
     const d = dayKey(w.at);
@@ -115,7 +123,10 @@ export function WorklogList({ slug, items: published, privateView = false }: { s
     <section className="flex flex-col gap-8">
       {days.map(([d, rows]) => (
         <div key={d} className="flex flex-col gap-3">
-          <h3 className="m-0 font-sans text-sm font-bold text-ink">{dayLabel(d, en)}</h3>
+          <h3 className="m-0 font-sans text-sm font-bold text-ink">
+            {dayLabel(d, en)}
+            <span className="ml-1.5 font-mono text-xs font-medium tabular-nums text-muted">{perDay.get(d)}</span>
+          </h3>
           <ul className="m-0 flex list-none flex-col divide-y divide-line overflow-hidden rounded-md border border-line bg-panel p-0">
             {rows.map((w) => {
               const text = (en && w.textEn) || w.text;
@@ -181,13 +192,13 @@ export function WorklogList({ slug, items: published, privateView = false }: { s
           </ul>
         </div>
       ))}
-      {all.length > limit && (
+      {shown.length > limit && (
         <button
           type="button"
           onClick={() => setLimit((l) => l + PAGE)}
           className="hit relative min-h-11 cursor-pointer self-center rounded-md border border-line px-4 font-sans text-sm text-ink-soft transition-colors duration-150 hover:border-line-strong hover:text-ink"
         >
-          {en ? `Show ${all.length - limit} more` : `${all.length - limit}개 더 보기`}
+          {en ? `Show ${shown.length - limit} more` : `${shown.length - limit}개 더 보기`}
         </button>
       )}
       {media && <MediaLightbox media={media} onClose={() => setMedia(null)} />}
