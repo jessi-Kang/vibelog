@@ -244,6 +244,24 @@ html[data-hl="b"] {
   --hl-key: rgba(94, 225, 195, 0.38);
   --hl-warn: rgba(255, 150, 84, 0.42);
 }
+/* 어두운 칠 시안 — 글자 높이 전체를 어두운 색 판으로 */
+html[data-hl^="d"] mark.hl-key,
+html[data-hl^="d"] mark.hl-warn {
+  background: var(--hl-key) !important;
+  border-radius: 3px;
+  padding: 1px 3px;
+}
+html[data-hl^="d"] mark.hl-warn {
+  background: var(--hl-warn) !important;
+}
+html[data-hl="da"] {
+  --hl-key: #3b3214;
+  --hl-warn: #3b3214;
+}
+html[data-hl="db"] {
+  --hl-key: #10372d;
+  --hl-warn: #42290f;
+}
 mark.hl-warn {
   background: linear-gradient(transparent 52%, var(--hl-warn) 52%, var(--hl-warn) 94%, transparent 94%);
 }
