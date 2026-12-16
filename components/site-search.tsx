@@ -205,7 +205,7 @@ export function GroupedResults({ q, onGo }: { q: string; onGo?: () => void }) {
   const ts = terms(q);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   if (!ts.length || !ready) return null;
-  if (!hits.length) return <p className="px-3 py-8 text-center text-sm text-muted">{en ? `Nothing matches "${q.trim()}"` : `"${q.trim()}"가 든 것이 없습니다`}</p>;
+  if (!hits.length) return <p className="px-3 py-8 text-center text-sm text-muted">{en ? `No results for "${q.trim()}"` : `"${q.trim()}" 검색 결과가 없습니다`}</p>;
   return (
     <div className="flex flex-col gap-5">
       {GROUPS.map((g) => {
