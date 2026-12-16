@@ -137,11 +137,17 @@ async function main(): Promise<void> {
   const sites = ((await call(token, `${API}/sites`))?.siteEntry as Json[] | undefined) ?? [];
   const profiles = sites.map((s) => ({ site: String(s.siteUrl ?? ""), p: profileOf(s) })).filter((x) => x.p);
   let written = 0;
+  let matched = 0;
+  let empty = 0;
   for (const { site, p } of profiles) {
     const ch = targets.find((c) => c.platform === p!.platform && channelHandle(c.url) === p!.handle);
     if (!ch) continue;
+    matched++;
     const data = await collect(token, site);
-    if (!data) continue;
+    if (!data) {
+      empty++;
+      continue;
+    }
     const file = path.join(OUT_DIR, `${ch.slug}.json`);
     let before = "";
     try {
@@ -152,7 +158,7 @@ async function main(): Promise<void> {
     fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
     written++;
   }
-  console.log(`search · 리소스 ${sites.length}개 · 크리에이터 프로필 ${profiles.length}개 · 저장 ${written}개 · 요청 성공 ${ok} · 실패 ${failed}`);
+  console.log(`search · 리소스 ${sites.length}개 · 크리에이터 프로필 ${profiles.length}개 · 채널과 맞춘 것 ${matched}개(노출 없음 ${empty}개) · 저장 ${written}개 · 요청 성공 ${ok} · 실패 ${failed}`);
 }
 
 if (process.argv[1]?.endsWith("channel-search.ts")) {

@@ -15,6 +15,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useLang } from "./lang";
 import { fmtNum } from "@/lib/format";
+import { ctrOf, type ChannelSearch, type SearchDay, type SearchSums } from "@/lib/channel-search";
 import { multiKind, type InsightPlatform, type InsightPostView, type InsightsView, type PostSnap } from "@/lib/channel-insights";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { shareCpostPath } from "./share";
@@ -1282,6 +1283,169 @@ const youngNote = (young: number[], en: boolean) =>
 // ---- 탭 ----
 
 /** 기준일 — 탭 줄 오른쪽에 둔다 (components/view-tabs.tsx `aside`). 좁은 화면은 날짜만 */
+// ---- 구글 검색 ----
+
+/** 날짜별 검색 노출 — 7일 치가 쌓인 뒤부터. 클릭은 막대 위 민트 점 */
+function SearchDays({ days, en }: { days: SearchDay[]; en: boolean }) {
+  return (
+    <Measured minH={180}>
+      {(W) => {
+        const last = days.slice(W < 400 ? -14 : -28);
+        const max = niceMax(Math.max(1, ...last.map((d) => d.impressions)));
+        const L = 36;
+        const R = 10;
+        const T = 14;
+        const B = 26;
+        const H = W < 400 ? 170 : 200;
+        const bw = (W - L - R) / last.length;
+        const every = bw < 26 ? Math.ceil(26 / bw) : 1;
+        const y = (n: number) => T + (H - T - B) * (1 - n / max);
+        const ticks = [0, 0.5, 1].map((f) => Math.round(max * f));
+        return (
+          <Svg w={W} h={H} label={`${en ? "Search impressions by day" : "날짜별 검색 노출"}: ${last.map((d) => `${d.date} ${d.impressions}`).join(", ")}`}>
+            {ticks.map((n) => (
+              <g key={n}>
+                <line x1={L} x2={W - R} y1={y(n)} y2={y(n)} stroke={GRID} />
+                <Txt num x={L - 8} y={y(n) + 4} textAnchor="end" className="fill-muted">
+                  {fmtNum(n)}
+                </Txt>
+              </g>
+            ))}
+            {last.map((d, i) => {
+              const cx = L + bw * i + bw / 2;
+              const w = Math.max(3, Math.min(28, bw - (bw < 20 ? 3 : 8)));
+              return (
+                <g key={d.date}>
+                  {d.impressions > 0 && (
+                    <path d={colPath(cx - w / 2, y(0), w, y(d.impressions))} fill={AXIS}>
+                      <desc>{`${d.date} ${en ? "impressions" : "노출"} ${fmtNum(d.impressions)} · ${en ? "clicks" : "클릭"} ${fmtNum(d.clicks)}`}</desc>
+                    </path>
+                  )}
+                  {d.clicks > 0 && <circle cx={cx} cy={y(d.impressions) - 7} r={3.5} fill="var(--color-accent)" />}
+                  {(last.length - 1 - i) % every === 0 && (
+                    <Txt x={cx} y={H - 8} textAnchor="middle">
+                      {W < 400 || bw < 44 ? String(Number(d.date.slice(8))) : tick(d.date)}
+                    </Txt>
+                  )}
+                </g>
+              );
+            })}
+          </Svg>
+        );
+      }}
+    </Measured>
+  );
+}
+
+/** 검색어·게시물 목록 — 이름 칸 하나와 숫자 칸 셋. 칸은 세로선으로 나눈다 */
+function SearchTable({ title, head, rows, en }: { title: string; head: string; rows: { key: string; name: ReactNode; s: SearchSums }[]; en: boolean }) {
+  const TH = "border-l border-line px-2 py-2 text-center text-xs font-normal text-muted whitespace-nowrap";
+  const TD = "border-l border-line px-2 py-2.5 text-center font-mono text-sm tabular-nums whitespace-nowrap align-middle";
+  return (
+    <section className="min-w-0">
+    <h3 className="mb-2 text-sm font-medium text-ink">{title}</h3>
+    <table className="w-full table-fixed border-collapse border-y border-line-strong">
+      <colgroup>
+        <col />
+        <col className="w-[52px] sm:w-[72px]" />
+        <col className="w-[52px] sm:w-[72px]" />
+        <col className="w-[52px] sm:w-[72px]" />
+      </colgroup>
+      <thead>
+        <tr className="border-b border-line bg-panel2">
+          <th className="px-2 py-2 text-center text-xs font-normal text-muted">{head}</th>
+          {(["impressions", "clicks", "position"] as const).map((k) => (
+            <th key={k} className={TH}>
+              <span data-tip={SEARCH_TIP[k][en ? 1 : 0]} className={TIP_LABEL}>
+                {SEARCH_NAME[k][en ? 1 : 0]}
+              </span>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.key} className="border-b border-line">
+            <td className="min-w-0 px-2 py-2.5 text-sm text-ink [overflow-wrap:anywhere]">{r.name}</td>
+            <td className={TD}>{fmtNum(r.s.impressions)}</td>
+            <td className={TD}>{fmtNum(r.s.clicks)}</td>
+            <td className={TD}>{r.s.position !== undefined ? r.s.position.toFixed(1) : "—"}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    </section>
+  );
+}
+
+const SEARCH_NAME = {
+  impressions: ["노출", "Impr."],
+  clicks: ["클릭", "Clicks"],
+  position: ["순위", "Rank"],
+} as const;
+const SEARCH_TIP = {
+  impressions: ["구글 검색 결과에 나온 횟수", "Times shown in Google Search results"],
+  clicks: ["검색 결과에서 눌린 횟수", "Times clicked from Google Search results"],
+  position: ["검색 결과에서 평균 몇 번째에 나왔나 (작을수록 위)", "Average position in results (lower is higher up)"],
+} as const;
+
+function SearchPanel({ search, posts, en, onOpen }: { search: ChannelSearch; posts: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void }) {
+  const w = search.window;
+  const ctr = ctrOf(w);
+  // 값이 28일보다 짧게 쌓였으면 쌓인 첫날부터라고 적는다 — 28일이라고만 적으면 비어 있는 날까지 센 것처럼 읽힌다
+  const first = search.days[0]?.date;
+  const from = first && first > w.from ? first : w.from;
+  const sinceNote = en ? `${tick(from)}–${tick(w.to)}${from === w.from ? " · 28 days" : ""}` : `${tick(from)}–${tick(w.to)}${from === w.from ? " 28일" : " 값"}`;
+  const byCode = new Map(posts.map((p) => [p.code, p]));
+  const pageRows = search.pages.map((pg) => {
+    const p = pg.code ? byCode.get(pg.code) : undefined;
+    const name = p ? (
+      <button type="button" onClick={() => onOpen(p)} className="hit relative flex min-w-0 items-baseline gap-1.5 text-left text-ink hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">
+        <span className="flex-none font-mono text-xs text-muted">#{p.n}</span>
+        <span className="line-clamp-2 min-w-0">{captionTitle(en ? (p.captionEn ?? p.caption) : p.caption)}</span>
+      </button>
+    ) : pg.code ? (
+      <span className="text-muted">{en ? "Other post" : "다른 게시물"}</span>
+    ) : (
+      <span>{en ? "Profile" : "프로필"}</span>
+    );
+    return { key: pg.url, name, s: pg };
+  });
+  const kpi: [string, string, string, ReactNode?][] = [
+    [en ? "Impressions" : "노출", SEARCH_TIP.impressions[en ? 1 : 0], fmtNum(w.impressions)],
+    [en ? "Clicks" : "클릭", SEARCH_TIP.clicks[en ? 1 : 0], fmtNum(w.clicks), ctr !== undefined ? (en ? `CTR ${ctr}%` : `클릭률 ${ctr}%`) : undefined],
+    [en ? "Avg. rank" : "평균 순위", SEARCH_TIP.position[en ? 1 : 0], w.position !== undefined ? w.position.toFixed(1) : "—"],
+  ];
+  return (
+    <Panel title={en ? "Google Search" : "구글 검색"} note={sinceNote}>
+      <div className="grid grid-cols-3 border-y border-line">
+        {kpi.map(([name, tip, v, sub], i) => (
+          <div key={name} className={`flex min-w-0 flex-col gap-1 py-2.5 ${i ? "border-l border-line px-3 sm:px-4" : "pr-3"}`}>
+            <span className="text-xs text-muted">
+              <span data-tip={tip} className={TIP_LABEL}>
+                {name}
+              </span>
+            </span>
+            <span className="font-mono text-lg font-bold text-ink">{v}</span>
+            {sub && <span className="text-xs text-muted">{sub}</span>}
+          </div>
+        ))}
+      </div>
+      {search.days.length >= 7 && <SearchDays days={search.days} en={en} />}
+      {(search.queries.length > 0 || pageRows.length > 0) && (
+        <div className="grid gap-x-8 gap-y-8 [grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))]">
+          {search.queries.length > 0 && (
+            <SearchTable title={en ? "Top search terms" : "많이 나온 검색어"} head={en ? "Search term" : "검색어"} rows={search.queries.slice(0, 10).map((q) => ({ key: q.query, name: q.query, s: q }))} en={en} />
+          )}
+          {pageRows.length > 0 && (
+            <SearchTable title={en ? "Shown in search" : "검색에 나온 곳"} head={en ? "Post" : "게시물"} rows={pageRows.slice(0, 10)} en={en} />
+          )}
+        </div>
+      )}
+    </Panel>
+  );
+}
+
 export function InsightsAsOf({ updatedAt, platform }: { updatedAt: string; platform?: InsightPlatform }) {
   const { lang } = useLang();
   const d = md(kstDay(updatedAt));
@@ -1504,6 +1668,8 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
           <ReactionMultiples posts={allByN} en={en} />
         </Panel>
       )}
+
+      {data.search && <SearchPanel search={data.search} posts={data.posts} en={en} onOpen={open} />}
 
       {(with7.length >= 20 || followerDays.length >= 7) && (
         <Grid2>

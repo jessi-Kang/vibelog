@@ -3,6 +3,7 @@
  * 채널 페이지의 "성과" 탭(components/channel-insights.tsx)이 그린다. 이 파일은 둘이 같이 쓰는 꼴과
  * 화면에 넘길 값을 만드는 순수 함수만 둔다 (브라우저로 가도 되는 것만 — 파일 읽기는 lib/channel-insights-file.ts).
  */
+import type { ChannelSearch } from "./channel-search";
 import type { CarouselSlide, ChannelPostRef } from "./content";
 
 /** 게시물 하루치 값 — 값이 거절되면 그 칸만 빠진다. 평균 시청은 초, 3초 이탈은 % */
@@ -134,6 +135,8 @@ export interface InsightsView {
   posts: InsightPostView[];
   /** 다음에 할 것 — 주 1회 Claude 세션이 캡션·값을 읽고 쓴다 (content/channel-plan/<채널>.json) */
   plan?: ChannelPlan;
+  /** 채널 프로필의 구글 검색 성과 (content/channel-search/<채널>.json) */
+  search?: ChannelSearch;
 }
 
 /** 다음에 할 것 (12/16) — 규칙으로는 캡션 주제를 읽지 못해, 앞으로 무엇을 할지는 세션이 쓰고 화면은 그대로 그린다 */

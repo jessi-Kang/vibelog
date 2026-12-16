@@ -18,7 +18,7 @@ import { ShareButton } from "@/components/share";
 import { PrivateRepoLogs } from "@/components/private-repo-logs";
 import { ChannelInsights, InsightsAsOf } from "@/components/channel-insights";
 import { buildInsightsView } from "@/lib/channel-insights";
-import { readChannelInsights, readChannelPlan } from "@/lib/channel-insights-file";
+import { readChannelInsights, readChannelPlan, readChannelSearch } from "@/lib/channel-insights-file";
 import { CHANNEL_ICONS, PLATFORM_NAME, allChannels, channelOf, platformUrl, type ChannelInfo } from "@/lib/channels";
 import { isHiddenChannel } from "@/lib/visibility";
 import { WorklogList } from "@/components/worklog-list";
@@ -47,7 +47,8 @@ export function ChannelView({ channel, logs, hidden = false, tab }: { channel: C
   const store = readChannelInsights(channel.slug);
   const view = store ? buildInsightsView(store, posts) : undefined;
   const plan = readChannelPlan(channel.slug);
-  const insights = view && plan ? { ...view, plan } : view;
+  const search = readChannelSearch(channel.slug);
+  const insights = view && (plan || search) ? { ...view, ...(plan ? { plan } : {}), ...(search ? { search } : {}) } : view;
   const platform = PLATFORM_NAME[channel.platform] ?? { ko: channel.platform, en: channel.platform };
 
   // 뜻이 같은 것끼리 묶는다 — 어디서 하나 / 얼마나 쌓였나 / 언제
