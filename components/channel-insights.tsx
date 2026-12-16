@@ -173,6 +173,17 @@ function Panel({ title, tag, note, children }: { title: ReactNode; tag?: ReactNo
 
 // ---- 막대 ----
 
+/** 그래프 글자 폭 — 막대와 겹치지 않는 자리를 고를 때 쓴다 (Txt 기본 12px). 캔버스가 없으면 글자 수로 어림한다 */
+let measureCtx: CanvasRenderingContext2D | null | undefined;
+function textW(text: string, size = 12): number {
+  if (measureCtx === undefined) measureCtx = typeof document === "undefined" ? null : document.createElement("canvas").getContext("2d");
+  if (measureCtx) {
+    measureCtx.font = `${size}px ${getComputedStyle(document.body).fontFamily}`;
+    return measureCtx.measureText(text).width;
+  }
+  return [...text].reduce((a, ch) => a + (/[가-힣]/.test(ch) ? size : size * 0.55), 0);
+}
+
 /** 날짜별 도달은 쌓인 날을 30일까지 그린다 — 7일만 그리던 때는 그 전 날이 쌓여 있어도 화면에서 볼 길이 없었다 (12/14) */
 const REACH_DAYS = 30;
 
@@ -203,7 +214,7 @@ function ReachColumns({ days, posts, en, onOpen }: { days: InsightsView["days"];
         const max = niceMax(Math.max(...shown.map((d) => d.reach ?? 0)));
         const L = 44;
         const R = hasF ? 34 : 10;
-        const T = 14;
+        let T = 14;
         const B = 46;
         const H = W < 400 ? 230 : 280;
         const bw = (W - L - R) / shown.length;
@@ -216,6 +227,47 @@ function ReachColumns({ days, posts, en, onOpen }: { days: InsightsView["days"];
         const posted = shown.map((d) => byDay.has(d.date));
         const label = shown.map((_, i) => posted[i] || ((shown.length - 1 - i) % every === 0 && !posted.slice(Math.max(0, i - every + 1), i + every).some(Boolean)));
         const end = fIdx[fIdx.length - 1];
+        // 100명 점선 이름표는 막대와 겹치지 않는 자리에 — 한 줄로 점선 위·아래를 오른쪽 끝부터 왼쪽으로 옮겨 가며 보고,
+        // 폰처럼 막대 사이에 한 줄이 들 틈이 없으면 두 줄, 세 줄로 나눠 다시 본다
+        const barW = Math.max(3, Math.min(36, bw - (bw < 20 ? 3 : 10)));
+        const thLines = threshold ? (en ? [["100 · age & country data"], ["100", "age & country data"], ["100", "age & country", "data"]] : [["100명 · 나이·나라 값 제공"], ["100명", "나이·나라 값 제공"], ["100명", "나이·나라", "값 제공"]]) : [];
+        let thY = threshold ? yF(100) : 0;
+        const clear = (x0: number, w: number, top: number, bottom: number) =>
+          x0 >= L &&
+          shown.every((d, i) => {
+            const bx = cxOf(i) - barW / 2;
+            return bx + barW < x0 - 4 || bx > x0 + w + 4 || (d.reach ?? 0) <= 0 || y(d.reach ?? 0) > bottom + 6;
+          }) &&
+          // 팔로워 점과 마지막 값 글자도 피한다
+          fIdx.every(([d, i]) => {
+            const px = cxOf(i);
+            const py = yF(d.followers ?? 0);
+            // 점 둘레와 그 위 값 글자 자리
+            return px + 8 < x0 || px - 8 > x0 + w || py + 6 < top || py - 24 > bottom;
+          });
+        const thPos = (() => {
+          for (const lines of thLines) {
+            const w = Math.max(...lines.map((ln) => textW(ln)));
+            const h = lines.length * 15;
+            for (const above of [true, false]) {
+              const top = above ? thY - 6 - h : thY + 6;
+              if (top < 0 || top + h > base) continue;
+              // 오른쪽 끝에서 왼쪽으로 옮겨 가며 빈 자리를 찾는다
+              for (let x0 = W - R - 4 - w; x0 >= L + 4; x0 -= 4) if (clear(x0, w, top, top + h)) return { x: x0, top, lines };
+            }
+          }
+          return undefined;
+        })();
+        // 그래프 안에 빈 자리가 없으면(좁은 폰) 그래프 위에 한 줄을 더 두고 거기에 적는다
+        const thAt =
+          thPos ??
+          (threshold
+            ? (() => {
+                T = 32;
+                thY = yF(100);
+                return { x: W - R - textW(thLines[0][0]), top: 2, lines: thLines[0] };
+              })()
+            : undefined);
         return (
           <div className="flex flex-col gap-3">
             <Svg
@@ -272,9 +324,11 @@ function ReachColumns({ days, posts, en, onOpen }: { days: InsightsView["days"];
               {threshold && (
                 <g>
                   <line x1={L} x2={W - R} y1={yF(100)} y2={yF(100)} stroke="var(--color-ink-soft)" strokeDasharray="4 4" />
-                  <Txt x={W - R - 4} y={yF(100) - 6} textAnchor="end">
-                    {en ? "100 · age & country data" : "100명 · 나이·나라 값 제공"}
-                  </Txt>
+                  {thAt?.lines.map((ln, k) => (
+                    <Txt key={ln} x={thAt.x} y={thAt.top + 12 + k * 15}>
+                      {ln}
+                    </Txt>
+                  ))}
                 </g>
               )}
               {hasF && (
