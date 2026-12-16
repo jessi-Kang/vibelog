@@ -22,6 +22,8 @@ import { POST_COVER, PlayMark, StackMark, postMedia, postMediaLabel } from "./ch
 import { useLiveHidden } from "./live-hidden";
 import { usePrivate } from "./private-data";
 import { InfoNote } from "./ui";
+import { insightNotes, type InsightNote, type InsightNoteKind } from "@/lib/channel-insight-notes";
+import { fixJosa } from "@/lib/remark-post-refs";
 
 const POST_COLOR = ["var(--color-line-strong)", "var(--color-post-1)", "var(--color-post-2)", "var(--color-post-3)", "var(--color-post-4)"];
 const colorOf = (p: InsightPostView) => POST_COLOR[p.color ?? 0];
@@ -1074,6 +1076,79 @@ const NOTES_YT: Record<string, [string, string]> = {
 };
 const note = (k: keyof typeof NOTES, en: boolean, yt = false) => ((yt && NOTES_YT[k]) || NOTES[k])[en ? 1 : 0];
 
+// ---- 읽을거리 (12/16) ----
+//
+// 그래프만 두면 무엇이 잘됐고 무엇이 약한지 읽는 몫이 보는 사람에게 간다. 그래프에 그린 값에서 규칙으로 문장을 만들어
+// (lib/channel-insight-notes.ts) 줄마다 갈래 이름을 앞에 둔다. 문장 속 "#번호"는 그 게시물을 여는 단추다.
+const NOTE_KIND: Record<InsightNoteKind, { ko: string; en: string; color: string }> = {
+  good: { ko: "잘된 것", en: "Worked", color: "text-accent" },
+  weak: { ko: "약한 것", en: "Weak", color: "text-warn" },
+  trend: { ko: "달라진 것", en: "Changed", color: "text-ink-soft" },
+  try: { ko: "해 볼 것", en: "Try next", color: "text-ink-soft" },
+};
+
+function NoteText({ text, posts, onOpen }: { text: string; posts: InsightPostView[]; onOpen: (p: InsightPostView) => void }) {
+  // 잇따른 번호("#4·#5·#7")는 "·" 대신 칩 사이 간격으로 가르고, 한 덩어리로 묶어 줄 끝에서 갈리지 않게 한다.
+  // 칩 사이 12px에 칩 폭 32px로 칩마다 누르는 자리 44px가 서로 겹치지 않는다
+  const runs: (string | InsightPostView[])[] = [];
+  for (const part of text.split(/(#\d+)/)) {
+    const m = part.match(/^#(\d+)$/);
+    const p = m ? posts.find((x) => x.n === Number(m[1])) : undefined;
+    const last = runs[runs.length - 1];
+    if (p) {
+      if (Array.isArray(last)) last.push(p);
+      else runs.push([p]);
+    } else if (part === "·" && Array.isArray(last)) continue; // 번호 사이 "·" — 문장은 "#4·#5"처럼만 쓴다
+    else if (part) runs.push(part);
+  }
+  return (
+    <>
+      {runs.map((run, i) =>
+        typeof run === "string" ? (
+          // "11.2–15.2"가 줄 끝에서 갈리지 않게 범위 기호 앞뒤를 붙인다
+          <span key={i}>{run.replace(/–/g, "\u2060–\u2060")}</span>
+        ) : (
+          <span key={i} className="mx-0.5 inline-flex gap-3 whitespace-nowrap align-[1px]">
+            {run.map((p) => (
+              <button
+                key={p.n}
+                type="button"
+                onClick={() => onOpen(p)}
+                aria-label={`#${p.n} ${captionTitle(p.caption.split("\n")[0])}`}
+                className="hit inline-flex h-6 min-w-8 cursor-pointer items-center justify-center rounded-sm border border-line-strong bg-panel2 px-1.5 font-mono text-xs text-ink transition-colors duration-150 hover:border-ink-soft"
+              >
+                #{p.n}
+              </button>
+            ))}
+          </span>
+        ),
+      )}
+    </>
+  );
+}
+
+function NoteRows({ notes, posts, en, onOpen }: { notes: InsightNote[]; posts: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void }) {
+  return (
+    <ul className="m-0 flex list-none flex-col p-0">
+      {notes.map((x) => (
+        <li key={x.kind} className="flex flex-col gap-1 border-b border-line py-2.5 first:pt-0 last:border-b-0 last:pb-0 sm:flex-row sm:gap-4">
+          <span className={`flex-none text-sm font-medium sm:w-20 ${NOTE_KIND[x.kind].color}`}>{en ? NOTE_KIND[x.kind].en : NOTE_KIND[x.kind].ko}</span>
+          <span className="min-w-0 text-sm leading-[1.7] text-ink-soft">
+            <NoteText text={en ? x.en : x.ko} posts={posts} onOpen={onOpen} />
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const youngNote = (young: number[], en: boolean) =>
+  young.length
+    ? en
+      ? `${young.map((n) => `#${n}`).join(", ")} ${young.length > 1 ? "were" : "was"} posted under 3 days ago, so ${young.length > 1 ? "their" : "its"} values are still changing`
+      : `${young.map((n) => `#${n}`).join("·")}${fixJosa("은", young[young.length - 1])} 올린 지 3일이 안 돼 값이 아직 바뀝니다`
+    : undefined;
+
 // ---- 탭 ----
 
 /** 기준일 — 탭 줄 오른쪽에 둔다 (components/view-tabs.tsx `aside`). 좁은 화면은 날짜만 */
@@ -1184,6 +1259,8 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
     followerKpi,
   ];
 
+  const { notes, young } = insightNotes(data);
+
   const hover = useHoverTip();
   // 이 탭이 보일 때만(숨은 탭은 폭 0) 왼쪽 칸에 번호 목록을 띄운다
   const [rootRef, rootW] = useWidth<HTMLDivElement>();
@@ -1227,9 +1304,15 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
         })}
       </div>
 
+      {notes.length > 0 && (
+        <Panel title={en ? "What the numbers say" : "읽을거리"} note={youngNote(young, en)}>
+          <NoteRows notes={notes} posts={data.posts} en={en} onOpen={open} />
+        </Panel>
+      )}
+
       {data.posts.length > 0 && (
         <Panel title={en ? "Each post" : "게시물별 값"} note={en ? `Values as of ${md(latestDay)}` : `${md(latestDay)} 기준 값`}>
-          <PostTable posts={data.posts} tone={tone} en={en} onOpen={open} />
+<PostTable posts={data.posts} tone={tone} en={en} onOpen={open} />
         </Panel>
       )}
 
@@ -1247,7 +1330,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
 
       {reelsBoth.length >= 5 && (
         <Panel title={en ? `${tw(t.reel, true)}s: ${t.yt ? "swiped away" : "skip rate"} and watch time` : `${tw(t.reel, false)} ${tw(t.skip, false)}과 평균 시청`}>
-          <SkipWatchScatter reels={reelsBoth} en={en} onOpen={open} />
+<SkipWatchScatter reels={reelsBoth} en={en} onOpen={open} />
         </Panel>
       )}
 
