@@ -281,7 +281,7 @@ export async function writeChannelPost(name: string, platform: string, records: 
   const firstText = textOf(first.content);
   const draft = parseJson(firstText);
   const reviewed = await reviewReadability(draft, shapes).catch(() => []);
-  const unclear = mergeUnclear(reviewed, styleUnclear(`${draft.title}\n${plainTerms(draft.ko)}`));
+  const unclear = mergeUnclear(reviewed, styleUnclear(`${draft.title}\n${draft.summary ?? ""}\n${plainTerms(draft.ko)}`));
   if (!unclear.length) return { ...draft, reviewed: 0, rewritten: false };
   try {
     const second = await createMessage(client, {

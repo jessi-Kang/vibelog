@@ -469,7 +469,7 @@ export async function generateDevlog(
     return null;
   });
   // 커밋 메시지보다 구체적인 문장을 앞에 둔다 — 합칠 때 8개에서 잘리므로
-  const unclear = mergeUnclear(grounded ?? [], mergeUnclear(reviewed, styleUnclear(`${draft.title}\n${plainTerms(draft.ko)}`)));
+  const unclear = mergeUnclear(grounded ?? [], mergeUnclear(reviewed, styleUnclear(`${draft.title}\n${draft.summary ?? ""}\n${plainTerms(draft.ko)}`)));
   if (unclear.length === 0) {
     return {
       ...draft,
@@ -509,7 +509,7 @@ export async function generateDevlog(
     };
   }
   const left = await reviewReadability(fixed, ctx?.shapes).catch(() => null);
-  const leftStyle = styleUnclear(`${fixed.title}\n${plainTerms(fixed.ko)}`);
+  const leftStyle = styleUnclear(`${fixed.title}\n${fixed.summary ?? ""}\n${plainTerms(fixed.ko)}`);
   const groundLeft = grounded?.length ? await reviewGrounding(activity, fixed).catch(() => null) : grounded ? [] : null;
   return {
     ...fixed,
