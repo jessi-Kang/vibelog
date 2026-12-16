@@ -794,6 +794,17 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
             <span data-tip={en ? QUAD[g.q].tipEn : QUAD[g.q].tipKo} className={`self-start text-xs font-medium ${TIP_LABEL}`} style={{ color: QUAD[g.q].color }}>
               {en ? QUAD[g.q].en : QUAD[g.q].ko}
             </span>
+            {/* 값 이름은 칸 머리에 한 번만, 줄에는 숫자만 같은 열에 둔다 — 줄마다 "이탈 59.6%"처럼 이어 쓰던 때는 칸 폭에 따라 저장만 다음 줄로 꺾여 줄 높이와 값 자리가 제각각이었다 (12/16) */}
+            {(
+              <div className="mt-1 flex gap-2.5 border-b border-line pb-1.5 text-2xs text-muted">
+                <span className="size-5 shrink-0" aria-hidden />
+                <span className="grid flex-1 grid-cols-4">
+                  {[en ? "skip" : t.yt ? "넘김" : "이탈", en ? "watch" : "시청", tw(t.yt ? t.plays : t.reach, en), tw(t.keep, en)].map((k) => (
+                    <span key={k}>{k}</span>
+                  ))}
+                </span>
+              </div>
+            )}
             <ul className="m-0 flex list-none flex-col p-0">
               {g.items.map((d) => (
                 <li key={d.p.code} className="border-b border-line last:border-b-0">
@@ -805,16 +816,16 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full font-mono text-2xs font-bold text-accent-ink" style={{ background: QUAD[g.q].color }}>
                       {d.p.n}
                     </span>
-                    <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span className="truncate text-sm text-ink">{title(d.p)}</span>
-                      <span className="flex flex-wrap gap-x-3 font-mono text-xs tabular-nums text-muted">
+                      <span className="grid grid-cols-4 font-mono text-xs tabular-nums text-ink-soft">
                         {[
-                          `${en ? "skip" : t.yt ? "넘김" : "이탈"} ${d.sx}%`,
-                          `${en ? "watch" : "시청"} ${d.wy}${sec}`,
-                          `${tw(t.yt ? t.plays : t.reach, en).toLowerCase()} ${fmtNum((t.yt ? d.p.latest.views : d.p.latest.reach) ?? 0)}`,
-                          `${tw(t.keep, en).toLowerCase()} ${fmtNum(t.keepOf(d.p.latest) ?? 0)}`,
-                        ].map((t) => (
-                          <span key={t} className="whitespace-nowrap">{t}</span>
+                          `${d.sx}%`,
+                          `${d.wy}${sec}`,
+                          fmtNum((t.yt ? d.p.latest.views : d.p.latest.reach) ?? 0),
+                          fmtNum(t.keepOf(d.p.latest) ?? 0),
+                        ].map((v, i) => (
+                          <span key={i} className="whitespace-nowrap">{v}</span>
                         ))}
                       </span>
                     </span>
@@ -911,7 +922,7 @@ function PostTimeMatrix({ posts, en }: { posts: InsightPostView[]; en: boolean }
 /** 표에 처음 펴 두는 게시물 수 — 나머지는 "N개 더 보기" (게시물이 30일 치까지 쌓이면 표만 화면 여러 장이 된다) */
 const TABLE_ROWS = 5;
 
-function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[]; tone: Record<string, "good" | "bad" | undefined>; en: boolean; onOpen: (p: InsightPostView) => void }) {
+function PostTable({ posts: all, tone, en, onOpen, setHot }: { posts: InsightPostView[]; tone: Record<string, "good" | "bad" | undefined>; en: boolean; onOpen: (p: InsightPostView) => void; setHot?: (c: string | null) => void }) {
   const t = useTerms();
   const [more, setMore] = useState(false);
   const posts = more ? all : all.slice(0, TABLE_ROWS);
@@ -1007,11 +1018,17 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
           {posts.map((p) => {
             const reel = p.type === "reel";
             return (
-              <tr key={p.code} className="border-b border-line last:border-b-0">
+              <tr key={p.code} onMouseEnter={() => setHot?.(p.code)} onMouseLeave={() => setHot?.(null)} className="border-b border-line last:border-b-0 hover:bg-panel2/60">
                 <td className="py-2.5 pl-0 pr-2.5 align-middle">
-                  <div className="flex min-w-0 gap-3">
-                    {cover(p, "w-10")}
-                    <div className="min-w-0 flex-1">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="contents lg:hidden">{cover(p, "w-10")}</span>
+                    {(
+                      <button type="button" onClick={() => onOpen(p)} className="hit relative hidden flex-none cursor-pointer items-center gap-1.5 whitespace-nowrap border-0 bg-transparent p-0 font-mono text-xs text-ink-soft lg:inline-flex">
+                        <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />
+                        {`#${p.n} ${kind(p)}`}
+                      </button>
+                    )}
+                    <div className="min-w-0 flex-1 lg:hidden">
                       {head(p)}
                       {!reel && !t.yt && (
                         <p className="m-0 mt-1 font-mono text-xs text-muted">{special(p).map(([k, val]) => `${k} ${val}`).join(" · ")}</p>
@@ -1095,14 +1112,14 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
 // 그래프는 게시물을 #번호로만 부른다. 넓은 화면에서는 채널 카드 아래 빈 칸에 번호별 표지·캡션을 붙여 두어
 // 그래프를 읽으면서 어느 게시물인지 옆에서 견준다 (12/14). 좁은 화면은 왼쪽 칸이 없어 표가 그 일을 한다.
 
-function PostKey({ posts, en, onOpen }: { posts: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void }) {
+function PostKey({ posts, en, onOpen, hot }: { posts: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void; hot?: string | null }) {
   const caption = (p: InsightPostView) => (en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0];
   return (
     <section className="flex min-h-0 flex-col gap-2 rounded-lg border border-line bg-panel p-4">
       <h2 className="m-0 text-sm font-medium text-ink">{en ? "Posts by number" : "번호별 게시물"}</h2>
       <ul className="m-0 flex max-h-[calc(100vh-520px)] min-h-[180px] list-none flex-col overflow-y-auto p-0">
         {posts.map((p) => (
-          <li key={p.code} className="flex items-center gap-2.5 border-b border-line py-2 last:border-b-0">
+          <li key={p.code} className={`-mx-2 flex items-center gap-2.5 rounded-sm border-b border-line px-2 py-2 transition-colors last:border-b-0 ${hot === p.code ? "bg-panel2" : ""}`}>
             {postMedia(p, caption(p)) ? (
               <button
                 type="button"
@@ -1612,6 +1629,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
   const tableNotes = showScatter ? notes.filter((x) => x.kind === "trend") : notes;
 
   const hover = useHoverTip();
+  const [hot, setHot] = useState<string | null>(null);
   // 이 탭이 보일 때만(숨은 탭은 폭 0) 왼쪽 칸에 번호 목록을 띄운다
   const [rootRef, rootW] = useWidth<HTMLDivElement>();
   const [slot, setSlot] = useState<HTMLElement | null>(null);
@@ -1620,7 +1638,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
     <TermsCtx.Provider value={t}>
     <div ref={rootRef} className="flex flex-col gap-3.5" {...hover.handlers}>
       <HoverBubble tip={hover.tip} />
-      {slot && rootW > 0 && data.posts.length > 0 && createPortal(<PostKey posts={data.posts} en={en} onOpen={open} />, slot)}
+      {slot && rootW > 0 && data.posts.length > 0 && createPortal(<PostKey posts={data.posts} en={en} onOpen={open} hot={hot} />, slot)}
       {/* 좁은 화면은 5칸을 2+3으로 — 마지막 칸 하나만 다음 줄에 남지 않게. 넓은 화면은 한 줄 */}
       <div className="grid grid-cols-6 gap-2 sm:gap-3 md:grid-cols-5">
         {kpis.map(([ko, enL, n, d, prev], i) => {
@@ -1673,7 +1691,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
 
       {data.posts.length > 0 && (
         <Panel title={en ? "Each post" : "게시물별 값"} note={[en ? `Values as of ${md(latestDay)}` : `${md(latestDay)} 기준 값`, youngNote(young, en)].filter(Boolean).join(" · ")}>
-<PostTable posts={data.posts} tone={tone} en={en} onOpen={open} />
+<PostTable posts={data.posts} tone={tone} en={en} onOpen={open} setHot={setHot} />
           <NoteBlock notes={tableNotes} posts={data.posts} en={en} onOpen={open} basis={scatterNotes.length ? undefined : basis} />
         </Panel>
       )}
