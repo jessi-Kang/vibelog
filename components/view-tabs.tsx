@@ -122,9 +122,13 @@ export function ViewTabs({ tabs, label, initial, paths }: { tabs: ViewTab[]; lab
             const on = t.key === cur;
             const inner = (
               <>
-                {lang === "ko" ? t.ko : t.en}
-                {/* 숫자는 한글보다 잉크가 아래에 앉아(390에서 1.5–2px) 그만큼 올려 이름과 가운데를 맞춘다 (12/16) */}
-                {t.count != null && <span className="ml-1 inline-block -translate-y-[1.5px] text-xs font-medium tabular-nums text-muted">{t.count}</span>}
+                {/* 이름과 숫자를 한 줄 상자에 넣어 같은 기준선에 앉힌다 (12/16) — 탭이 flex라 따로 두면 둘이 각자의
+                    줄 상자로 가운데 맞춤이 되어, 글꼴 높이값을 기기마다 달리 읽는 만큼 숫자 높이가 기기마다 달랐다.
+                    기준선을 같이 쓰면 숫자 잉크가 0.5px 아래에 앉아 그만큼만 올린다(하단 메뉴와 같은 방식) */}
+                <span>
+                  {lang === "ko" ? t.ko : t.en}
+                  {t.count != null && <span className="ml-1 inline-block -translate-y-[0.5px] text-xs font-medium tabular-nums text-muted">{t.count}</span>}
+                </span>
                 {on && <span className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-accent" />}
               </>
             );
