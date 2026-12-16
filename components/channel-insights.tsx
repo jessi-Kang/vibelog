@@ -251,7 +251,9 @@ function ReactionMultiples({ posts, en }: { posts: InsightPostView[]; en: boolea
   // 네 칸이 같은 높이 자를 쓴다 — 칸끼리도 비교되게
   const gmax = Math.max(1, ...known) * 1.15;
   return (
-    <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 sm:[grid-template-columns:repeat(auto-fit,minmax(130px,1fr))]">
+    // 막대가 다섯 개를 넘으면 폰은 칸을 한 줄에 하나씩, 넓은 화면은 두 칸씩 둔다 — 폰에서 두 칸씩 두면 막대 위 숫자가 겹치고,
+    // 넓은 화면에서 칸 폭으로 맞추면 3+1로 놓여 오른쪽이 비었다
+    <div className={`grid gap-2.5 sm:gap-3.5 ${posts.length > 5 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2 sm:[grid-template-columns:repeat(auto-fit,minmax(130px,1fr))]"}`}>
       {REACTIONS.map(([k, ko0, enName0], mi) => {
         const ko = k === "keep" ? tw(t.keep, false) : ko0;
         const enName = k === "keep" ? tw(t.keep, true) : enName0;
@@ -402,7 +404,16 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
   const y1 = niceMax(Math.max(...pts.map((d) => d.wy)) * 1.15);
   const sec = en ? "s" : "초";
   const title = (p: InsightPostView) => captionTitle(en ? (p.captionEn ?? p.caption) : p.caption);
-  const groups = QUAD_ORDER.map((q) => ({ q, items: pts.filter((d) => d.q === q).sort((m, n) => n.p.n - m.p.n) })).filter((g) => g.items.length);
+  // 칸 안의 순서 — 좋음은 좋은 것부터, 약한 칸은 약한 것부터 (12/16, 번호 역순이라 기준이 읽히지 않았다).
+  // 훅 약함은 초반에 많이 넘긴 순, 전개 약함은 짧게 본 순, 좋음·둘 다 약함은 두 축을 그래프 폭에 견줘 더한 값으로
+  const score = (d: { sx: number; wy: number }) => (ax - d.sx) / Math.max(1, x1 - x0) + (d.wy - ay) / Math.max(1, y1);
+  const rank: Record<Quad, (a: (typeof pts)[number], b: (typeof pts)[number]) => number> = {
+    good: (a, b) => score(b) - score(a),
+    hook: (a, b) => b.sx - a.sx,
+    body: (a, b) => a.wy - b.wy,
+    both: (a, b) => score(a) - score(b),
+  };
+  const groups = QUAD_ORDER.map((q) => ({ q, items: pts.filter((d) => d.q === q).sort((a, b) => rank[q](a, b) || b.p.n - a.p.n) })).filter((g) => g.items.length);
   return (
     <div className="flex min-w-0 flex-col gap-5">
       <div className="rounded-md border border-line bg-bg/40 px-2 pb-2 pt-3 sm:px-3">
@@ -541,7 +552,10 @@ function SkipWatchScatter({ reels, en, onOpen }: { reels: InsightPostView[]; en:
         }}
       </Measured>
       </div>
-      <h3 className="-mb-2 m-0 text-sm font-medium text-ink">{en ? "Values by number" : "번호별 값"}</h3>
+      <div className="-mb-2 flex flex-col gap-1.5">
+        <h3 className="m-0 text-sm font-medium text-ink">{en ? "Values by number" : "번호별 값"}</h3>
+        <InfoNote>{en ? "Strong posts are listed strongest first, weak ones weakest first." : "좋음은 좋은 것부터, 약한 칸은 약한 것부터 놓았습니다."}</InfoNote>
+      </div>
       {/* 그래프와 목록은 다른 정보다 — 선으로 떼고, 칸별 묶음은 각자 테두리 안에 둔다 (축 이름과 목록 머리가 붙어 한 덩어리로 읽혔다) */}
       <div className="grid min-w-0 gap-3 sm:grid-cols-2">
         {groups.map((g) => (
@@ -1091,6 +1105,8 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
   const t = data.platform === "youtube" ? YT : IG;
   const w = data.week;
   const colored = data.posts.filter((p) => p.color).sort((a, b) => a.n - b.n);
+  // 1,000 재생당 반응은 30일 안 게시물을 모두 세운다 — 색이 있는 최근 4개만 세우던 때는 앞 게시물을 볼 수 없었다 (12/16). 앞 것은 회색
+  const allByN = [...data.posts].sort((a, b) => a.n - b.n);
   const latestDay = data.posts.map((p) => p.latestDay).sort().at(-1) ?? kstDay(data.updatedAt);
   const reelsBoth = data.posts.filter((p) => p.type === "reel" && p.latest.skipRate !== undefined && p.latest.avgWatch !== undefined);
   const with7 = data.posts.filter((p) => p.reach7 !== undefined);
@@ -1235,7 +1251,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
         </Panel>
       )}
 
-      {colored.length > 0 && (
+      {allByN.length > 0 && (
         <Panel
           title={en ? `Reactions per 1,000 ${t.yt ? "views" : "plays"}` : `1,000 ${tw(t.plays, false)}당 반응`}
           note={
@@ -1244,7 +1260,7 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
               : `${tw(t.plays, false)} 100 미만은 — · 네 칸 같은 눈금`
           }
         >
-          <ReactionMultiples posts={colored} en={en} />
+          <ReactionMultiples posts={allByN} en={en} />
         </Panel>
       )}
 
