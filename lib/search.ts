@@ -11,8 +11,11 @@ export type { SearchDoc, SearchKind };
 /** 대소문자·전각·호환 글자를 하나로 — "ＡＩ"와 "ai", 가타카나 반각도 같이 */
 export const norm = (s: string) => s.normalize("NFKC").toLowerCase();
 
+// 한글을 치는 중에는 "ㄹ"·"인스ㅌ"처럼 낱자가 먼저 들어온다 — 그대로 찾으면 결과가 0개로 떴다가 바뀌어서 낱자는 빼고 찾는다 (12/16)
+const JAMO = /[\u1100-\u11ff\u3131-\u318e]/g;
+
 export function terms(q: string): string[] {
-  return [...new Set(norm(q).split(/\s+/).filter(Boolean))].slice(0, 8);
+  return [...new Set(norm(q).replace(JAMO, "").split(/\s+/).filter(Boolean))].slice(0, 8);
 }
 
 export interface Hit {
