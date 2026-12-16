@@ -16,7 +16,7 @@ import { fetchNotes } from "./notify-bell";
 import { EyeOff } from "./visibility-toggle";
 import { useFocusTrap } from "@/lib/use-focus-trap";
 import { fmtShort } from "@/lib/format";
-import { Arrow, XMark } from "./ui";
+import { XMark } from "./ui";
 
 export function SearchIcon({ size = 18 }: { size?: number }) {
   return (
@@ -259,22 +259,17 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
   }, [onClose]);
   return (
     // 찾기 전에는 칸만 화면 가운데에 두고, 결과가 나오면 위로 올려 아래로 펼친다 — 빈 결과 칸을 미리 두던 때는 칸 아래가 까닭 없이 비어 있었다
-    <div className={`fixed inset-0 z-50 flex justify-center bg-bg-deep/80 ${typed ? "md:items-start md:pt-[10vh]" : "md:items-center"}`} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    // 폰은 찾기 전엔 위쪽 칸만 두어 아래 어두운 자리를 누르면 닫히고, 결과가 나오면 화면을 다 덮는다(결과를 누르거나 검색어를 지우면 다시 닫을 수 있다)
+    <div className={`fixed inset-0 z-50 flex items-start justify-center bg-bg-deep/80 ${typed ? "md:pt-[10vh]" : "md:items-center"}`} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={box}
         role="dialog"
         aria-modal="true"
         aria-label={en ? "Search" : "찾기"}
-        className="flex h-full w-full flex-col bg-bg md:h-auto md:max-h-[78vh] md:max-w-[760px] md:rounded-lg md:border md:border-line-strong md:bg-panel"
+        className={`flex w-full flex-col bg-bg md:h-auto md:max-h-[78vh] ${typed ? "h-full" : "border-b border-line-strong"} md:max-w-[760px] md:rounded-lg md:border md:border-line-strong md:bg-panel`}
       >
-        <div className={`flex items-center gap-1 p-3 md:p-4 ${typed ? "border-b border-line" : ""}`}>
-          {/* 폰은 팝업이 화면을 다 덮어 누를 바깥이 없다 — 뒤로 가기 화살표로 닫는다. 넓은 화면은 바깥·결과·Esc로 닫는다 */}
-          <button type="button" onClick={onClose} aria-label={en ? "Back" : "뒤로"} className="hit flex size-9 flex-none cursor-pointer items-center justify-center rounded-md text-lg text-muted hover:bg-panel2 hover:text-ink md:hidden">
-            <Arrow dir="left" bare />
-          </button>
-          <div className="min-w-0 flex-1">
-            <SearchField q={q} setQ={setQ} en={en} count={terms(q).length ? hits.length : undefined} autoFocus />
-          </div>
+        <div className={`p-3 md:p-4 ${typed ? "border-b border-line" : ""}`}>
+          <SearchField q={q} setQ={setQ} en={en} count={terms(q).length ? hits.length : undefined} autoFocus />
         </div>
         {typed && (
           <div className="min-h-0 flex-1 overflow-y-auto px-1 py-3 md:px-2">
