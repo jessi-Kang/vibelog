@@ -16,6 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { shortcode, type ChannelInsights, type PostSnap } from "../lib/channel-insights";
 import { isRemovedCode } from "../lib/channel-removed";
+import { isWorklogChannel } from "../lib/worklog";
 
 const GRAPH = "https://graph.facebook.com/v27.0";
 const OUT_DIR = path.join(process.cwd(), "content", "channel-insights");
@@ -35,6 +36,15 @@ export function insightDay(now = new Date()): string {
 export function handleOf(url: unknown): string | undefined {
   if (typeof url !== "string") return undefined;
   return url.match(/instagram\.com\/([A-Za-z0-9._]+)/)?.[1]?.toLowerCase();
+}
+
+/**
+ * 인스타 계정 이름 → 채널 slug. 작업 기록 채널(`<채널>-worklog`)은 짝 채널과 주소가 같아서 빼야 한다 —
+ * 넣어 두면 Map에서 뒤에 온 작업 기록이 짝 채널을 덮어, 12/16부터 스터디노트 성과·낱장 사본이
+ * 작업 기록 이름의 파일에 쌓이고 스터디노트 성과 탭은 그날 값에서 멈췄다. 인스타를 읽는 밤 단계가 모두 이것을 쓴다.
+ */
+export function instagramSlugs(channels: { slug: string; platform: string; url?: string }[]): Map<string | undefined, string> {
+  return new Map(channels.filter((c) => c.platform === "instagram" && !isWorklogChannel(c.slug)).map((c) => [handleOf(c.url), c.slug]));
 }
 
 const num = (v: unknown): number | undefined => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
@@ -168,7 +178,7 @@ async function main(): Promise<void> {
     return;
   }
   const channels = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content", "channels.json"), "utf8")) as { slug: string; platform: string; url?: string }[];
-  const bySlug = new Map(channels.filter((c) => c.platform === "instagram").map((c) => [handleOf(c.url), c.slug]));
+  const bySlug = instagramSlugs(channels);
   const pages = await get("me/accounts", { fields: "instagram_business_account{id,username,followers_count}" });
   const igs = ((pages?.data as Json[]) ?? []).map((p) => p.instagram_business_account as Json | undefined).filter((x): x is Json => !!x);
   const now = new Date();

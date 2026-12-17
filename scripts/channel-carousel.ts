@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { shortcode } from "../lib/channel-insights";
 import { copyMedia, hasBlob, IMAGE_TYPES, MAX_IMAGE_BYTES, MAX_VIDEO_BYTES, VIDEO_TYPES } from "../lib/channel-store";
-import { handleOf } from "./channel-insights";
+import { instagramSlugs } from "./channel-insights";
 import type { CarouselSlide } from "../lib/content";
 
 const GRAPH = "https://graph.facebook.com/v27.0";
@@ -63,7 +63,7 @@ async function main(): Promise<void> {
     return;
   }
   const channels = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content", "channels.json"), "utf8")) as { slug: string; platform: string; url?: string }[];
-  const bySlug = new Map(channels.filter((c) => c.platform === "instagram").map((c) => [handleOf(c.url), c.slug]));
+  const bySlug = instagramSlugs(channels);
   const pages = await get("me/accounts", { fields: "instagram_business_account{id,username}" });
   const igs = ((pages?.data as Json[]) ?? []).map((p) => p.instagram_business_account as Json | undefined).filter((x): x is Json => !!x);
   const now = Date.now();

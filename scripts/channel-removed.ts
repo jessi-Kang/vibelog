@@ -14,7 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { shortcode } from "../lib/channel-insights";
 import type { StoredChannelRecord } from "../lib/channel-record";
-import { handleOf } from "./channel-insights";
+import { instagramSlugs } from "./channel-insights";
 import { loadRecords } from "./channel-log";
 
 const GRAPH = "https://graph.facebook.com/v27.0";
@@ -73,7 +73,7 @@ async function main(): Promise<void> {
     return;
   }
   const channels = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content", "channels.json"), "utf8")) as { slug: string; platform: string; url?: string }[];
-  const bySlug = new Map(channels.filter((c) => c.platform === "instagram").map((c) => [handleOf(c.url), c.slug]));
+  const bySlug = instagramSlugs(channels);
   const pages = await get(token, "me/accounts", { fields: "instagram_business_account{id,username}" });
   const igs = ((pages?.data as Json[]) ?? []).map((p) => p.instagram_business_account as Json | undefined).filter((x): x is Json => !!x);
   if (igs.length === 0) {
