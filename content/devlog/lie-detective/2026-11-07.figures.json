@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "둘러보기 화면과 대화 화면, 두 휴대폰 화면 뒤에 같은 방이 그려져 있고 대화 화면에는 인물이 서 있습니다.",
   "altEn": "Two phone screens, one for looking around and one for talking, both show the same room behind them, with a character standing in the talk screen.",
-  "caption": "두 화면 뒤에는 같은 방이 보여야 합니다",
-  "captionEn": "Both screens need to show the same room",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {

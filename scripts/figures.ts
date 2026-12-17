@@ -28,6 +28,7 @@ import {
   toFigure,
   type FigSection,
   type PostFigure,
+  captionEchoesBody,
 } from "./figure-types";
 
 // 글·대본과 같은 모델로 맞춘다 (10/5).
@@ -110,8 +111,12 @@ const SYSTEM = `당신은 "vibelog" 데브로그의 삽화가입니다. 다 써�
 
 ## alt·caption 문장
 
-caption은 그림 아래 한 줄이고, 글 본문과 같은 사람이 쓰는 문장입니다. 그림이 보여 주는
-일을 그대로 말합니다. 빗대거나("입력창은 앞문", "서버가 지킵니다") "~일 뿐이었습니다"로
+caption은 그림 아래 한 줄이고, 글 본문과 같은 사람이 쓰는 문장입니다. 그림 라벨과 바로 위
+문단이 이미 말한 것을 다시 쓰지 않습니다 — 본문 문장을 줄여 옮기면 그 문단을 한 번 더 읽히고,
+두 일을 쉼표로 맞세운 꼴("~을 만들고, ~는 ~에서 찾습니다")만 남아 어색해집니다 (12/16, 지난
+그림 설명 163개 중 22개가 본문 한 문장을 거의 그대로 옮겼습니다). 그림과 본문 어디에도 없지만
+그림을 읽는 데 필요한 것(무엇을 견줘 보라는지 등)이 있을 때만 쓰고, 없으면 caption과 captionEn을
+빈 문자열 ""로 둡니다. 쓸 때는 그림이 보여 주는 일을 그대로 말합니다. 빗대거나("입력창은 앞문", "서버가 지킵니다") "~일 뿐이었습니다"로
 깎아내렸다가 "이제 ~"로 뒤집는 한 줄 요약을 쓰지 않습니다 — 12/10 그림 설명이 그렇게
 나갔고, 지난 그림 설명 140개 중 12개가 "이제 ~", "~가 남습니다" 같은 꼴이었습니다.
 아래 규칙을 alt·caption에도 그대로 지킵니다.
@@ -123,7 +128,7 @@ ${plainExamples()}
 
 JSON 배열 하나만, 코드펜스 없이:
 [{"section": "why", "after": 1, "alt": "한 문장", "altEn": "one sentence",
-  "caption": "그림 아래 한 줄", "captionEn": "one line",
+  "caption": "그림 아래 한 줄 (없으면 빈 문자열)", "captionEn": "one line (or empty)",
   "svg": "<svg viewBox=\\"0 0 ${FIG_W} 200\\" role=\\"img\\"><title>…</title>…</svg>",
   "svgEn": "<svg …>…</svg>"}]
 
@@ -216,9 +221,11 @@ export function parseFigureReply(
       return drop(`after ${String(it.after)}가 ${section}의 문단 수(${nKo}) 밖입니다`);
     const alt = str(it.alt);
     const altEn = str(it.altEn);
-    const caption = str(it.caption);
-    const captionEn = str(it.captionEn);
-    if (!alt || !caption) return drop("alt·caption이 비었습니다");
+    // 본문 한 문장을 거의 그대로 옮긴 설명은 다시 그리게 하지 않고 지운다 — 그림은 그대로 쓴다
+    const echoes = captionEchoesBody(str(it.caption), ko);
+    const caption = echoes ? "" : str(it.caption);
+    const captionEn = echoes ? "" : str(it.captionEn);
+    if (!alt) return drop("alt가 비었습니다");
     const koNums = koreanNumerals([alt, caption]);
     if (koNums.length)
       return drop(`alt·caption의 수는 아라비아 숫자로 ("4회차"): ${koNums[0].slice(0, 30)}`);
@@ -231,7 +238,7 @@ export function parseFigureReply(
         alt,
         altEn: altEn || alt,
         caption,
-        captionEn: captionEn || caption,
+        captionEn: caption ? captionEn || caption : "",
         node,
         nodeEn,
       });

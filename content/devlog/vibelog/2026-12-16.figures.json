@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "빌드할 때 공개된 글만 담은 색인 파일을 만들고, 브라우저가 그 파일에서 찾아 갈래마다 4개씩 보여 주는 흐름도.",
   "altEn": "Flow diagram: at build time an index file of published content only is made, and the browser searches that file and shows 4 results per group.",
-  "caption": "빌드할 때 공개된 글만 담은 색인 파일을 만들고, 검색칸에 친 낱말은 브라우저가 그 파일에서 찾습니다.",
-  "captionEn": "At build time an index file of published content only is made, and the browser searches that file for what you type.",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {

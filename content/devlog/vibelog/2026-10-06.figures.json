@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "내가 쓴 커밋이 5개 이상이면 글을 올리고, 모자라면 다음 날로 넘기는 갈림길 그림",
   "altEn": "A fork: with 5 or more of my commits a post goes up, otherwise the commits carry over to the next day",
-  "caption": "커밋이 5개 이상 쌓여야 글이 나옵니다",
-  "captionEn": "A post appears only once 5 or more commits pile up",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {

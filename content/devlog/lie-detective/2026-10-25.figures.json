@@ -448,8 +448,8 @@
   "after": 0,
   "alt": "누르기가 그 자리에서 손가락을 뗀 경우와 끌어서 빠져나간 경우로 갈라지고, 앞쪽은 누름으로 인정되고 뒤쪽은 취소되는 그림. 고치기 전에는 앞쪽도 취소로 처리됐다.",
   "altEn": "A diagram where a press splits into lifting in place, which counts as a tap, and sliding off, which cancels; before the fix, lifting in place was also canceled.",
-  "caption": "끝까지 누르고 뗀 것과 끌어서 빠져나간 것을 따로 알아보게 고쳤습니다.",
-  "captionEn": "The fix tells a full tap apart from a press where the finger slides off.",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {

@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "Editorial, Swiss, Terminal 세 테마가 같은 화면을 서로 다른 배치로 보여 주는 그림입니다.",
   "altEn": "The Editorial, Swiss, and Terminal themes show the same screen in different layouts.",
-  "caption": "Editorial은 왼쪽 아래에 큰 제목을 두고, Swiss는 굵은 숫자 격자를 쓰고, Terminal은 격자 배경에 커서를 띄웁니다.",
-  "captionEn": "Editorial puts a large title in the lower left, Swiss uses a grid of bold numbers, and Terminal shows a cursor over a grid background.",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {

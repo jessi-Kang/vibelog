@@ -592,8 +592,8 @@
   "after": 0,
   "alt": "공개 레포든 비공개 레포든 커밋 메시지는 똑같이 매일 밤 공개 글로 나간다는 것을 보여 주는 두 갈래가 하나로 모이는 그림.",
   "altEn": "Two branches, public repo and private repo, both lead to commit messages that become a public post every night.",
-  "caption": "레포가 공개든 비공개든, 커밋 메시지는 매일 밤 공개됩니다",
-  "captionEn": "Public repo or private, commit messages go public every night",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {

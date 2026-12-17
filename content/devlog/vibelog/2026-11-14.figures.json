@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "AI가 쓴 글이 검사를 거치고, 비유가 든 문장이 나오면 다시 쓰는 쪽으로 돌아가는 흐름",
   "altEn": "A post written by AI goes through a check, and a sentence with a metaphor sends it back to be rewritten",
-  "caption": "검사에서 비유가 나오면 그 문장을 다시 씁니다",
-  "captionEn": "When the check finds a metaphor, that sentence is rewritten",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {

@@ -506,8 +506,8 @@
   "after": 0,
   "alt": "파일의 버전 번호가 그대로면 브라우저가 저장본을 써서 옛 화면이 뜨고, 번호가 바뀌면 새 파일을 받아 새 화면이 뜨는 두 갈래.",
   "altEn": "Two paths: if the file's version number stays the same, the browser uses its saved copy and shows the old screen; if the number changes, it fetches the new file and shows the new screen.",
-  "caption": "번호가 바뀌어야 브라우저가 새 파일을 받아 옵니다",
-  "captionEn": "The browser fetches the new file only when the number changes",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {

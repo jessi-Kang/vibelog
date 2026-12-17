@@ -25,6 +25,7 @@ import {
   type FigNode,
   type PostFigure,
   FIG_SECTIONS,
+  captionEchoesBody,
 } from "./figure-types";
 import { parseFigureReply } from "./figures";
 
@@ -103,8 +104,9 @@ if (fs.existsSync(DEVLOG)) {
             say(false, `${at} (${lang}) — ${(e as Error).message}`);
           }
         }
-        if (!fig.caption || !fig.alt)
-          say(false, `${at} — caption·alt가 비었다`);
+        if (!fig.alt) say(false, `${at} — alt가 비었다`);
+        if (fig.caption && captionEchoesBody(fig.caption, koSec))
+          say(false, `${at} — caption이 본문 문장을 되풀이한다: ${fig.caption.slice(0, 40)}`);
         checked++;
       }
     }
