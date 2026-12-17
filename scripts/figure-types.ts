@@ -442,3 +442,30 @@ export function splitParas(md: string): string[] {
     .map((p) => p.trim())
     .filter(Boolean);
 }
+
+const CAPTION_WORD = /[가-힣A-Za-z0-9]{2,}/g;
+// 낱말 앞 두 글자만 본다 — 조사·어미가 달라도("파일을"·"파일에서", "만들고"·"만들어") 같은 낱말로 센다
+const words = (t: string): Set<string> =>
+  new Set((t.match(CAPTION_WORD) ?? []).map((w) => w.slice(0, 2)));
+
+/**
+ * 그림 설명이 본문 한 문장을 거의 그대로 옮겼나 — 그림 바로 위 문단을 다시 읽히고,
+ * 두 일을 쉼표로 맞세운 본문 문장을 줄여 옮기면 꼴만 남아 어색해졌다 (12/16 검색 글
+ * "색인 파일을 만들고, 검색칸에 친 낱말은 브라우저가 그 파일에서 찾습니다").
+ * 설명의 낱말 80% 이상이 본문 한 문장에 있으면 되풀이로 본다 (낱말은 앞 두 글자로 견준다).
+ */
+export function captionEchoesBody(caption: string, sectionText: string): boolean {
+  const cw = words(caption);
+  if (cw.size < 3) return false;
+  const body = sectionText
+    .replace(/\[\[([^|\]]+)\|[^\]]*\]\]/g, "$1")
+    .replace(/==|!!/g, "");
+  return body
+    .split(/(?<=[.!?다요])\s+|\n+/)
+    .some((s) => {
+      const sw = words(s);
+      let hit = 0;
+      for (const w of cw) if (sw.has(w)) hit++;
+      return hit / cw.size >= 0.8;
+    });
+}
