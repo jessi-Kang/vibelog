@@ -13,6 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { findStyleHits, type StyleHit } from "./korean-style";
+import { findEnglishHits } from "./english-style";
 import { plainTerms } from "../lib/term-marker";
 import { SafetyBlockError } from "./safety";
 import { fileShapeHits, headingsOf, postShapeHits, titlesBefore } from "./post-shape";
@@ -40,11 +41,21 @@ function writeJson(file: string, data: unknown) {
   fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
 }
 
-/** 발행할 한국어 문장에서 "강"만 — 따옴표 안도 본문이다 */
+/** 발행할 문장에서 "강"만 — 한국어 목록과 영어 목록(scripts/english-style.ts, 12/17)을 같이 본다. 따옴표 안도 본문이다 */
 export function strongStyleHits(...texts: (string | undefined)[]): StyleHit[] {
   return texts
-    .flatMap((t) => (t ? findStyleHits(plainTerms(t), { quoted: true }) : []))
+    .flatMap((t) => (t ? [...findStyleHits(plainTerms(t), { quoted: true }), ...findEnglishHits(plainTerms(t), { quoted: true })] : []))
     .filter((h) => h.rule.level === "strong");
+}
+
+/** 발행 전 검사에 넘기는 글 — 영어판도 같이 본다 */
+export interface PublishPost {
+  title: string;
+  titleEn?: string;
+  summary?: string;
+  summaryEn?: string;
+  ko: string;
+  en?: string;
 }
 
 /**
@@ -52,11 +63,15 @@ export function strongStyleHits(...texts: (string | undefined)[]): StyleHit[] {
  * 꼴 검사는 앞선 글의 제목과 견주므로 날짜와 이 글의 파일(자기 자신은 빼고 견준다)을 받는다.
  * intro 글은 꼴 검사에서 TITLE_RULE 꼴만 본다(소개 글 제목은 형식이 달라 최근 제목과 견주지 않는다).
  */
-export function publishHits(date: string, file: string, title: string, summary: string | undefined, ko: string, ...more: (string | undefined)[]): StyleHit[] {
+export function publishHits(date: string, file: string, p: PublishPost, ...more: (string | undefined)[]): StyleHit[] {
   const intro = file.includes("/devlog/") && /^intro:\s*true/m.test(safeRead(file));
   return [
-    ...strongStyleHits(title, summary, ko, ...more),
-    ...postShapeHits({ title, headings: headingsOf(ko) }, intro ? [] : titlesBefore(date, { file })),
+    ...strongStyleHits(p.title, p.summary, p.ko, p.titleEn, p.summaryEn, p.en, ...more),
+    ...postShapeHits(
+      { title: p.title, titleEn: p.titleEn, headings: headingsOf(p.ko) },
+      intro ? [] : titlesBefore(date, { file }),
+      intro ? [] : titlesBefore(date, { file, en: true }),
+    ),
   ];
 }
 
@@ -102,9 +117,9 @@ export function holdLine(id: string, n: number) {
 function fileHits(file: string): StyleHit[] {
   // 한국어 부분만 본다 — 영어판(<!-- en --> 뒤)과 머리말의 커밋 목록은 빼고
   const raw = fs.readFileSync(file, "utf8");
-  const ko = raw.split("<!-- en -->")[0];
-  const lines = ko.split("\n").filter((l) => !/^(shas|shasEn|pulls|titleEn|summaryEn|aboutEn)\s*:/.test(l));
-  return [...strongStyleHits(lines.join("\n")), ...fileShapeHits(file)];
+  const [ko, en = ""] = raw.split("<!-- en -->");
+  const lines = ko.split("\n").filter((l) => !/^(shas|shasEn|pulls|pullsEn)\s*:/.test(l));
+  return [...strongStyleHits(lines.join("\n"), en), ...fileShapeHits(file)];
 }
 
 if (process.argv[1]?.endsWith("style-hold.ts")) {

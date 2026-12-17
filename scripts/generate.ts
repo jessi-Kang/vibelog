@@ -10,6 +10,7 @@ import { createInOrder, createMessage, HAIKU_MODELS } from "./models";
 import { askReader, mergeUnclear, styleUnclear, type Readability, type Unclear } from "./readability";
 import { plainTerms } from "../lib/term-marker";
 import { CORE_TERMS_REVIEW, CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
+import { englishRulesForPrompt } from "./english-style";
 import { plainExamples, plainReviewItems, plainWriteRules } from "./plain-meaning";
 import { recentDevlogShapes, REPEAT_TAG, repeatReviewBlock, repeatWriteBlock } from "./recent-shapes";
 import { titleWriteBlock } from "./post-shape";
@@ -195,6 +196,9 @@ ${CORE_TERMS_RULE}
   말합니다. 역할을 설명할 수 없는 세부 값이면 숫자를 빼고 현상만 씁니다.
 - 영어를 옮긴 말투를 쓰지 않습니다. 한국어로 말할 때 안 쓰는 꼴입니다.
 ${styleRulesForPrompt()}
+
+영어판(en·titleEn·summaryEn)에서 쓰지 않는 말 — 한국어와 같은 이유로 AI 티가 납니다:
+${englishRulesForPrompt()}
 ${plainWriteRules()}
 ${plainExamples()}
 - 무언가를 끄거나 미루거나 뺐다고 쓰면 이유를 붙입니다. 이유가 재료에 없으면 그

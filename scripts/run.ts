@@ -704,7 +704,7 @@ async function rewritePosts(arg: string): Promise<void> {
       }
       await writeDevlog(repo, date, devlog, input.material);
       console.log(`- ${id} 다시 씀: ${devlog.title} · ${fmtTally(takeUsage("generate"))}`);
-      const styleLeft = publishHits(date, devlogPath(repo, date), devlog.title, devlog.summary, devlog.ko);
+      const styleLeft = publishHits(date, devlogPath(repo, date), devlog);
       if (styleLeft.length) {
         holdPost(id, devlogPath(repo, date), styleLeft);
         console.warn(holdLine(id, styleLeft.length).text);
@@ -1023,7 +1023,7 @@ async function main(): Promise<void> {
         await writeDevlog(a.repo, date, devlog, input.material);
         console.log(`- ${a.repo}/${date}.md 생성: ${devlog.title}`);
         // 표현 검사("강")를 통과하지 못한 글은 숨긴 채 두고 세션이 고쳐 공개한다 — 다시 쓰기에 비용을 들이지 않는다
-        const styleLeft = publishHits(date, devlogPath(a.repo, date), devlog.title, devlog.summary, devlog.ko);
+        const styleLeft = publishHits(date, devlogPath(a.repo, date), devlog);
         if (styleLeft.length) {
           holdPost(`${a.repo}/${date}`, devlogPath(a.repo, date), styleLeft);
           runLines.push(holdLine(`${a.repo}/${date}`, styleLeft.length));
