@@ -361,3 +361,17 @@ export function metricLabel(key: ReactionMetric["key"], type: "reel" | "post", l
   if (key === "saves1k" && type === "post") return lang === "ko" ? "1,000 조회당 저장" : "saves per 1,000 views";
   return METRIC_NAME[key][lang];
 }
+
+/**
+ * 성과 값이 아직 하나도 집계되지 않았나 (12/17) — 게시물 값이 없고, 첫 게시물을 올린 날부터의 날짜별 값도 없을 때.
+ * 그 전 날짜의 0은 실제로 집계된 0이지만 올린 것이 없던 날의 값이라, 그것만으로 0 칸과 빈 그래프를 그리면
+ * 성과가 0인 채널처럼 보였다 (유튜브 채널을 연 날). 첫 게시물 뒤 날짜에 값이 하나라도 있으면 0이어도 그린다
+ */
+export function insightsPending(view: Pick<InsightsView, "posts" | "days">, firstPostAt?: string): boolean {
+  if (view.posts.length > 0) return false;
+  if (!firstPostAt) return true;
+  const t = new Date(firstPostAt).getTime();
+  if (!Number.isFinite(t)) return true;
+  const first = new Date(t + 9 * 3600_000).toISOString().slice(0, 10);
+  return !view.days.some((d) => d.date >= first && d.reach !== undefined);
+}

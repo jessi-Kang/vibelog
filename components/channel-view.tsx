@@ -52,6 +52,7 @@ export function ChannelView({ channel, logs, hidden = false, tab }: { channel: C
   const platform = PLATFORM_NAME[channel.platform] ?? { ko: channel.platform, en: channel.platform };
 
   // 뜻이 같은 것끼리 묶는다 — 어디서 하나 / 얼마나 쌓였나 / 언제
+  const firstPostAt = posts.map((p) => p.postedAt).sort()[0];
   const factGroups: [string, React.ReactNode, React.ReactNode][][] = [
     [["p", <T key="k1" ko="플랫폼" en="platform" />, <T key="v1" ko={platform.ko} en={platform.en} />]],
     [
@@ -74,7 +75,7 @@ export function ChannelView({ channel, logs, hidden = false, tab }: { channel: C
       <section className="flex flex-col items-start gap-4 md:grid md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-x-10 md:gap-y-4 lg:flex lg:flex-col">
         <div className="flex flex-col gap-3 self-stretch">
           <div className="flex items-start justify-between gap-3">
-            <h1 className="m-0 text-xl font-bold tracking-[-.01em] lg:text-[26px]" style={{ color }}>
+            <h1 className="m-0 min-w-0 text-xl font-bold tracking-[-.01em] [overflow-wrap:anywhere] lg:text-[26px]" style={{ color }}>
               <T ko={channel.name} en={channel.nameEn ?? channel.name} />
             </h1>
             <div className="flex flex-none items-center gap-3">
@@ -193,7 +194,14 @@ export function ChannelView({ channel, logs, hidden = false, tab }: { channel: C
               ? [{ key: "worklog", ko: "작업 기록", en: "Work log", count: worklog.length, add: "worklog" as const, source: true, body: <WorklogList slug={channel.slug} items={worklog} privateView={hidden} /> }]
               : []),
             { key: "posts", ko: "게시물", en: "Posts", count: posts.length, add: "channelPosts", body: grid, source: true },
-            ...(insights ? [{ key: "insights", ko: "성과", en: "Insights", body: <ChannelInsights channel={channel.slug} data={insights} />, aside: <InsightsAsOf updatedAt={insights.updatedAt} platform={insights.platform} /> }] : []),
+            ...(insights
+              ? [
+                  insightsPending(insights, firstPostAt) && !insights.search
+                    ? // 집계된 값이 없을 때 0 칸과 눈금만 있는 그래프를 그리면 성과가 0인 채널처럼 보였다 (12/17)
+                      { key: "insights", ko: "성과", en: "Insights", body: <EmptyState fill title={<T ko="집계 중" en="Counting" />} /> }
+                    : { key: "insights", ko: "성과", en: "Insights", body: <ChannelInsights channel={channel.slug} data={insights} />, aside: <InsightsAsOf updatedAt={insights.updatedAt} platform={insights.platform} /> },
+                ]
+              : []),
           ]}
         />
       </div>
