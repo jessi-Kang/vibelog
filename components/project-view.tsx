@@ -69,7 +69,7 @@ export function ProjectView({
       <div className="flex flex-col gap-3 self-stretch">
         {/* 아이콘은 오른쪽 위, 이름 첫 줄과 높이를 맞춘다 (시안 docs/project-icons.html B안) */}
         <div className="flex items-start justify-between gap-3">
-          <h1 className="m-0 text-xl font-bold tracking-[-.01em] text-accent lg:text-[26px]">
+          <h1 className="m-0 min-w-0 text-xl font-bold tracking-[-.01em] [overflow-wrap:anywhere] text-accent lg:text-[26px]">
             <T ko={project.name} en={project.nameEn ?? project.name} />
           </h1>
           <div className="flex flex-none items-center gap-3">

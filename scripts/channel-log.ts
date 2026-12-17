@@ -462,12 +462,14 @@ function readJson<T>(file: string, fallback: T): T {
  * 채널 설명(about·aboutEn)은 기록에 없는 값이라 channels.json에 손으로 적고, 여기서는 그대로 이어 쓴다
  */
 export async function updateChannels(records: StoredChannelRecord[]): Promise<void> {
-  const prev = readJson<{ slug: string; platform: string; name: string; nameEn?: string; url?: string; about?: string; aboutEn?: string }[]>(CHANNELS_FILE, []);
+  const prev = readJson<{ slug: string; platform: string; name: string; nameEn?: string; nameManual?: boolean; url?: string; about?: string; aboutEn?: string }[]>(CHANNELS_FILE, []);
   const by = new Map(prev.map((c) => [c.slug, c]));
   for (const r of [...records].sort((a, b) => a.receivedAt.localeCompare(b.receivedAt))) {
     if (isTestChannel(r.channel)) continue;
     const old = by.get(r.channel);
-    const name = r.name ?? old?.name ?? r.channel;
+    // nameManual이면 손으로 적은 이름을 지킨다 — 같은 채널을 플랫폼마다 둘 때 플랫폼의 채널 이름(일본어 등) 대신
+    // 사이트 이름 하나로 부르고, 이름이 같아야 소개 카드가 서로 잇는다 (components/channel-view.tsx siblings)
+    const name = old?.nameManual ? old.name : (r.name ?? old?.name ?? r.channel);
     // 영어 이름은 한국어 이름이 그대로일 때만 이어 쓴다 — 이름을 바꾸면 다시 번역한다
     const nameEn = old?.nameEn && old.name === name ? old.nameEn : undefined;
     by.set(r.channel, {
@@ -475,6 +477,7 @@ export async function updateChannels(records: StoredChannelRecord[]): Promise<vo
       platform: r.platform,
       name,
       ...(nameEn ? { nameEn } : {}),
+      ...(old?.nameManual ? { nameManual: true } : {}),
       ...((r.url ?? old?.url) ? { url: r.url ?? old?.url } : {}),
       ...(old?.about ? { about: old.about } : {}),
       ...(old?.aboutEn ? { aboutEn: old.aboutEn } : {}),
@@ -509,6 +512,8 @@ export async function runChannelLogs(date: string, runLines: RunLine[]): Promise
     return 0;
   }
   await updateChannels(records);
+  // 글에 적는 채널 이름은 채널 목록의 이름 — 기록의 이름은 플랫폼 이름이라 손으로 정한 이름(nameManual)과 다를 수 있다
+  const listedName = new Map(readJson<{ slug: string; name: string }[]>(CHANNELS_FILE, []).map((c) => [c.slug, c.name]));
 
   const state = readJson<Record<string, ChannelState>>(STATE_FILE, {});
   const groups = new Map<string, StoredChannelRecord[]>();
@@ -533,7 +538,7 @@ export async function runChannelLogs(date: string, runLines: RunLine[]): Promise
   for (const [slug, all] of groups) {
     const { since, picked } = pickWindow(all, state[slug], date);
     fresh += picked.length;
-    const name = picked.at(-1)?.name ?? all.at(-1)?.name ?? slug;
+    const name = listedName.get(slug) ?? picked.at(-1)?.name ?? all.at(-1)?.name ?? slug;
     const platform = all.at(-1)!.platform;
     if (picked.length < MIN_CHANNEL_POSTS) {
       runLines.push({

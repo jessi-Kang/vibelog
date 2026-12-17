@@ -13,6 +13,8 @@ export interface ChannelInfo {
   name: string;
   /** 영어 화면의 채널 이름 — 밤 실행이 처음 한 번 번역해 적는다 (scripts/channel-log.ts) */
   nameEn?: string;
+  /** true면 밤 실행이 받은 기록의 이름으로 바꾸지 않는다 — 플랫폼마다 둔 같은 채널을 한 이름으로 부를 때 */
+  nameManual?: boolean;
   url?: string;
   /** 채널 페이지의 설명 한두 문장 */
   about?: string;
