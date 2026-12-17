@@ -31,7 +31,7 @@ import { loadResearch, parseResearch, type LabResearch } from "../lib/lab-resear
 import { putReviewLog, readPending } from "../lib/lab-blob";
 import { hasBlob } from "../lib/channel-store";
 import { isBlobMedia } from "../lib/post-video";
-import { HEADING_RULE, HIGHLIGHT_RULE, parseJson, reviewReadability, rewriteAsk, type GeneratedDevlog } from "./generate";
+import { HEADING_RULE, HIGHLIGHT_RULE, TITLE_RULE, parseJson, reviewReadability, rewriteAsk, type GeneratedDevlog } from "./generate";
 import { CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
 import { createMessage } from "./models";
 import { plainExamples, plainWriteRules } from "./plain-meaning";
@@ -268,6 +268,8 @@ ${styleRulesForPrompt()}
 ${plainWriteRules()}
 ${plainExamples()}
 - 분량은 전체 250–500자.
+
+${TITLE_RULE}
 
 ${HEADING_RULE}
 
