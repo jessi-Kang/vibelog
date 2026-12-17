@@ -9,14 +9,21 @@ import { publishedTime } from "@/lib/structured-data";
 import { isHiddenLabTopic } from "@/lib/visibility";
 import { channelTabs, labTabs, projectTabs } from "@/lib/view-tab-routes";
 
-// 날짜만 있는 값(채널·실험실 마지막 글)은 새벽 4시 KST 실행 근사
-const atDate = (date: string) => new Date(`${date}T19:00:00Z`);
 
 // 방문자에게 보이는 것만 싣는다 — getProjects·getDevlogs·getChannelCards·getLabCards가 숨긴 것을 뺀다.
 // 익명 카드를 섞는 *List 함수는 쓰지 않는다 (private- 주소가 들어간다)
 export default function sitemap(): MetadataRoute.Sitemap {
   const devlogs = getDevlogs();
   const latest = devlogs[0] ? new Date(publishedTime(devlogs[0])) : new Date();
+  // 채널·주제 페이지는 그곳의 마지막 글이 나온 시각. 날짜에 새벽 4시를 붙이던 때는 채널로그·랩로그가
+  // 쓴 날짜를 쓰는 글이라 다음 날 새벽으로 찍혀, 12/17 사이트맵에 아직 오지 않은 시각이 나갔다
+  const lastAt = new Map<string, Date>();
+  for (const d of devlogs) {
+    if (!d.channel && !d.lab) continue;
+    const key = `${d.channel ? "c" : "l"}:${d.repo}`;
+    const at = new Date(publishedTime(d));
+    if (!(lastAt.get(key) && lastAt.get(key)! >= at)) lastAt.set(key, at);
+  }
   const research = allLabTopics()
     .filter((t) => !isHiddenLabTopic(t.slug))
     .flatMap((t) =>
@@ -46,14 +53,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getChannelCards().flatMap((c) =>
       ["", ...channelTabs(c.slug).map((t) => `/${t.key}`)].map((tab) => ({
         url: `${SITE_URL}/channels/${c.slug}${tab}`,
-        ...(c.lastDate ? { lastModified: atDate(c.lastDate) } : {}),
+        ...(lastAt.has(`c:${c.slug}`) ? { lastModified: lastAt.get(`c:${c.slug}`) } : {}),
         priority: tab ? 0.5 : 0.7,
       })),
     ),
     ...getLabCards().flatMap((t) =>
       ["", ...labTabs(t.slug).map((x) => `/${x.key}`)].map((tab) => ({
         url: `${SITE_URL}/lab/${t.slug}${tab}`,
-        ...(t.lastDate ? { lastModified: atDate(t.lastDate) } : {}),
+        ...(lastAt.has(`l:${t.slug}`) ? { lastModified: lastAt.get(`l:${t.slug}`) } : {}),
         priority: tab ? 0.5 : 0.7,
       })),
     ),
