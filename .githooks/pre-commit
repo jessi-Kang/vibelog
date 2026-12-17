@@ -10,11 +10,17 @@ fi
 content_files=$(git diff --cached --name-only --diff-filter=AM | grep -E '^content/(devlog|channel|lab|lab-research)/.*\.md$|^content/(lab-notes|channel-plan)/.*\.json$')
 if [ -n "$content_files" ]; then
   npx --no-install tsx scripts/check-korean.ts --content --strict $content_files || exit 1
+  # 영어판도 같은 자리에서 본다 (scripts/check-english.ts, 12/17)
+  npx --no-install tsx scripts/check-english.ts --content --strict $content_files || exit 1
+fi
+# 글 삽화(그림 글자·설명)를 손으로 고쳐 올리면 같은 표현 검사를 포함한 삽화 검사를 거친다 (scripts/check-figures.ts, 12/17)
+if git diff --cached --name-only --diff-filter=AM | grep -qE '^content/.*\.figures\.json$'; then
+  npx --no-install tsx scripts/check-figures.ts || exit 1
 fi
 # 새로 올리는 글과 제목을 고친 글은 제목·소제목 꼴 검사를 거친다 — 최근 제목과 같은 끝맺음·틀, TITLE_RULE 꼴 (scripts/post-shape.ts)
 shape_files=""
 for f in $(git diff --cached --name-only --diff-filter=AM | grep -E '^content/(devlog|channel|lab)/.*\.md$'); do
-  if [ -z "$(git ls-tree HEAD -- "$f")" ] || git diff --cached -U0 -- "$f" | grep -qE '^\+(title:|## )'; then
+  if [ -z "$(git ls-tree HEAD -- "$f")" ] || git diff --cached -U0 -- "$f" | grep -qE '^\+(title:|titleEn:|## )'; then
     shape_files="$shape_files $f"
   fi
 done

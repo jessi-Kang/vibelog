@@ -27,7 +27,7 @@ import {
   FIG_SECTIONS,
   captionEchoesBody,
 } from "./figure-types";
-import { parseFigureReply } from "./figures";
+import { figureStyleHits, nodeTexts, parseFigureReply } from "./figures";
 
 const ROOT = process.cwd();
 const DEVLOG = path.join(ROOT, "content", "devlog");
@@ -107,6 +107,11 @@ if (fs.existsSync(DEVLOG)) {
         if (!fig.alt) say(false, `${at} — alt가 비었다`);
         if (fig.caption && captionEchoesBody(fig.caption, koSec))
           say(false, `${at} — caption이 본문 문장을 되풀이한다: ${fig.caption.slice(0, 40)}`);
+        for (const h of figureStyleHits(
+          [fig.alt, fig.caption, ...nodeTexts(fig.node)],
+          [fig.altEn, fig.captionEn, ...nodeTexts(fig.nodeEn)],
+        ))
+          say(false, `${at} — 그림 글자·설명에 쓰지 않는 말: ${h.match}`);
         checked++;
       }
     }
