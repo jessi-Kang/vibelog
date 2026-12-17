@@ -1,0 +1,1000 @@
+[
+ {
+  "section": "why",
+  "after": 0,
+  "alt": "성과 값이 없는 채널의 성과 탭이 0이 적힌 숫자 칸 5개와 빈 그래프에서 '집계 중' 한 줄로 바뀐 모습입니다.",
+  "altEn": "The performance tab of a channel with no numbers changes from boxes reading 0 and an empty graph to a single 'collecting' line.",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 220",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "성과 탭이 0이 적힌 칸과 빈 그래프에서 '집계 중'으로 바뀐 모습"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "97",
+      "y": "28",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "그전"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "292",
+      "y": "28",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "바꾼 뒤"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "10",
+      "y": "40",
+      "width": "175",
+      "height": "160",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "56",
+      "width": "28",
+      "height": "34",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "49",
+      "y": "56",
+      "width": "28",
+      "height": "34",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "82",
+      "y": "56",
+      "width": "28",
+      "height": "34",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "115",
+      "y": "56",
+      "width": "28",
+      "height": "34",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "148",
+      "y": "56",
+      "width": "28",
+      "height": "34",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "30",
+      "y": "79",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "0"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "63",
+      "y": "79",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "0"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "96",
+      "y": "79",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "0"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "129",
+      "y": "79",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "0"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "162",
+      "y": "79",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "0"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "20",
+      "y1": "120",
+      "x2": "175",
+      "y2": "120",
+      "stroke": "var(--color-line-strong)",
+      "stroke-dasharray": "4 4"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "20",
+      "y1": "145",
+      "x2": "175",
+      "y2": "145",
+      "stroke": "var(--color-line-strong)",
+      "stroke-dasharray": "4 4"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "20",
+      "y1": "170",
+      "x2": "175",
+      "y2": "170",
+      "stroke": "var(--color-line-strong)",
+      "stroke-dasharray": "4 4"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "205",
+      "y": "40",
+      "width": "175",
+      "height": "160",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "292",
+      "y": "126",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "17",
+      "fill": "var(--color-accent)"
+     },
+     "text": "집계 중"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 220",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "The performance tab changes from boxes reading 0 and an empty graph to 'collecting'"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "97",
+      "y": "28",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Before"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "292",
+      "y": "28",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "After"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "10",
+      "y": "40",
+      "width": "175",
+      "height": "160",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "56",
+      "width": "28",
+      "height": "34",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "49",
+      "y": "56",
+      "width": "28",
+      "height": "34",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "82",
+      "y": "56",
+      "width": "28",
+      "height": "34",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "115",
+      "y": "56",
+      "width": "28",
+      "height": "34",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "148",
+      "y": "56",
+      "width": "28",
+      "height": "34",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "30",
+      "y": "79",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "0"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "63",
+      "y": "79",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "0"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "96",
+      "y": "79",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "0"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "129",
+      "y": "79",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "0"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "162",
+      "y": "79",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "0"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "20",
+      "y1": "120",
+      "x2": "175",
+      "y2": "120",
+      "stroke": "var(--color-line-strong)",
+      "stroke-dasharray": "4 4"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "20",
+      "y1": "145",
+      "x2": "175",
+      "y2": "145",
+      "stroke": "var(--color-line-strong)",
+      "stroke-dasharray": "4 4"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "20",
+      "y1": "170",
+      "x2": "175",
+      "y2": "170",
+      "stroke": "var(--color-line-strong)",
+      "stroke-dasharray": "4 4"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "205",
+      "y": "40",
+      "width": "175",
+      "height": "160",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "292",
+      "y": "126",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "17",
+      "fill": "var(--color-accent)"
+     },
+     "text": "collecting"
+    }
+   ]
+  }
+ },
+ {
+  "section": "fail",
+  "after": 0,
+  "alt": "처음에는 쇼츠를 올리고 15초 뒤 표지를 한 번 요청해 표지가 비었고, 바꾼 뒤에는 매시간 작업이 표지를 다시 받아 채웁니다.",
+  "altEn": "At first the site asked for the cover once, 15 seconds after the Short came in, and got none; now the hourly job fetches the cover again and fills it in.",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 240",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "표지를 한 번만 받으려다 비었던 흐름과, 매시간 작업이 다시 받아 채우는 흐름"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "10",
+      "y": "28",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "처음"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "10",
+      "y": "42",
+      "width": "110",
+      "height": "46",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "65",
+      "y": "71",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "쇼츠 올림"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "121",
+      "y1": "65",
+      "x2": "134",
+      "y2": "65",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "134,60 140,65 134,70",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "140",
+      "y": "42",
+      "width": "110",
+      "height": "46",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "71",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "15초 뒤"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "251",
+      "y1": "65",
+      "x2": "264",
+      "y2": "65",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "264,60 270,65 264,70",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "270",
+      "y": "42",
+      "width": "110",
+      "height": "46",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "325",
+      "y": "71",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "표지 없음"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "325",
+      "y": "114",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "다시 받지 않음"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "10",
+      "y": "160",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "바꾼 뒤"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "10",
+      "y": "174",
+      "width": "110",
+      "height": "46",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "65",
+      "y": "203",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "매시간 작업"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "121",
+      "y1": "197",
+      "x2": "134",
+      "y2": "197",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "134,192 140,197 134,202",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "140",
+      "y": "174",
+      "width": "110",
+      "height": "46",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "203",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "다시 받기"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "251",
+      "y1": "197",
+      "x2": "264",
+      "y2": "197",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "264,192 270,197 264,202",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "270",
+      "y": "174",
+      "width": "110",
+      "height": "46",
+      "rx": "6",
+      "fill": "var(--color-accent-soft)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "325",
+      "y": "203",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "표지 채움"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 240",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "The cover fetched only once came back empty; the hourly job now fetches it again and fills it in"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "10",
+      "y": "28",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Before"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "10",
+      "y": "42",
+      "width": "110",
+      "height": "46",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "65",
+      "y": "71",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Short in"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "121",
+      "y1": "65",
+      "x2": "134",
+      "y2": "65",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "134,60 140,65 134,70",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "140",
+      "y": "42",
+      "width": "110",
+      "height": "46",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "71",
+      "text-anchor": "middle",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "15s later"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "251",
+      "y1": "65",
+      "x2": "264",
+      "y2": "65",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "264,60 270,65 264,70",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "270",
+      "y": "42",
+      "width": "110",
+      "height": "46",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "325",
+      "y": "71",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "No cover"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "325",
+      "y": "114",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Never retried"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "10",
+      "y": "160",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "After"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "10",
+      "y": "174",
+      "width": "110",
+      "height": "46",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "65",
+      "y": "203",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Hourly job"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "121",
+      "y1": "197",
+      "x2": "134",
+      "y2": "197",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "134,192 140,197 134,202",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "140",
+      "y": "174",
+      "width": "110",
+      "height": "46",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "203",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Fetch again"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "251",
+      "y1": "197",
+      "x2": "264",
+      "y2": "197",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "264,192 270,197 264,202",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "270",
+      "y": "174",
+      "width": "110",
+      "height": "46",
+      "rx": "6",
+      "fill": "var(--color-accent-soft)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "325",
+      "y": "203",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "Cover in"
+    }
+   ]
+  }
+ }
+]

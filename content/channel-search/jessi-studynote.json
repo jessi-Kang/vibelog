@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-16T05:26:32.974Z",
+  "updatedAt": "2026-12-17T19:09:30.399Z",
   "property": "sc-creator-profile:instagram.com/jessi_studynote",
   "window": {
-    "from": "2026-11-17",
-    "to": "2026-12-14",
+    "from": "2026-11-18",
+    "to": "2026-12-15",
     "clicks": 0,
-    "impressions": 7,
-    "position": 9.1
+    "impressions": 13,
+    "position": 9.2
   },
   "types": {
     "web": {
       "clicks": 0,
-      "impressions": 7,
-      "position": 9.1
+      "impressions": 13,
+      "position": 9.2
     }
   },
   "days": [
@@ -27,6 +27,12 @@
       "clicks": 0,
       "impressions": 4,
       "position": 7.8
+    },
+    {
+      "date": "2026-12-15",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 9.3
     }
   ],
   "queries": [
@@ -55,8 +61,22 @@
       "url": "https://www.instagram.com/reel/Dg21JmAT0rI/",
       "code": "Dg21JmAT0rI",
       "clicks": 0,
+      "impressions": 5,
+      "position": 9.8
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dg2hiQiBs2A/",
+      "code": "Dg2hiQiBs2A",
+      "clicks": 0,
       "impressions": 1,
-      "position": 11
+      "position": 9
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgzI96TKg9w/",
+      "code": "DgzI96TKg9w",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 9
     }
   ]
 }
