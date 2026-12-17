@@ -50,7 +50,8 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
 
-      # 받을 때 인스타 CDN이 거절해 사본이 빠진 채널 게시물을 매시간 다시 뜬다 — Blob만 고치고 커밋할 것은 없다
+      # 받을 때 인스타 CDN이 거절해 사본이 빠진 채널 게시물을 매시간 다시 뜬다. 유튜브 게시물은 표지가 늦게 생기거나
+      # 바뀐 것을 다시 뜨고 채널로그 글의 게시물 칸(content/channel)도 고친다 — 아래 커밋이 담는다
       # (scripts/channel-media-repair.ts, 비용 없음). 실패해도 인식 배치는 계속한다
       - name: Repair channel media copies
         run: npx tsx scripts/channel-media-repair.ts || echo "media-repair 단계 실패 — 건너뜀"

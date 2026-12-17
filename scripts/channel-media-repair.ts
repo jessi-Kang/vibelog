@@ -6,7 +6,8 @@
  * 성과 단계와 같은 시스템 사용자 토큰(IG_ACCESS_TOKEN)으로 게시물의 media_url·thumbnail_url을 새로 받아
  * 사본을 뜨고, 기록을 새 파일로 저장한 뒤 옛 파일을 지운다 (같은 주소에 덮어쓰면 CDN에 옛 기록이 남는다).
  * 매시간 인식 실행(projects.yml)과 밤 실행(채널로그 단계 전)에서 돈다. 받은 지 7일 안의 기록만 본다.
- * Meta Graph API와 Blob만 쓰므로 비용이 없다. 로그에는 개수만 찍는다 (공개 로그).
+ * 유튜브 게시물은 토큰 없이 공개 표지 주소로 다시 뜬다(scripts/youtube-cover.ts).
+ * Meta Graph API·유튜브 공개 그림·Blob만 쓰므로 비용이 없다. 로그에는 개수만 찍는다 (공개 로그).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -16,6 +17,7 @@ import type { StoredChannelRecord } from "../lib/channel-record";
 import { isRemovedPost } from "../lib/channel-removed";
 import { copyMedia, IMAGE_TYPES, MAX_IMAGE_BYTES, MAX_VIDEO_BYTES, VIDEO_TYPES } from "../lib/channel-store";
 import { instagramSlugs } from "./channel-insights";
+import { patchChannelPosts, refreshCover, saveRecord, type YoutubeRecord } from "./youtube-cover";
 
 const GRAPH = "https://graph.facebook.com/v27.0";
 const LOOK_MS = 7 * 86400_000;
@@ -34,7 +36,42 @@ async function get(token: string, p: string, params: Record<string, string>): Pr
   return res?.ok && body && !body.error ? body : undefined;
 }
 
+/**
+ * 유튜브 게시물 — 토큰 없이 공개 표지 주소로 다시 뜬다 (scripts/youtube-cover.ts). 받을 때 표지가 아직 없었거나,
+ * 올린 뒤 표지를 바꾼 게시물을 고치고, 그 표지를 채널로그 글의 게시물 칸에도 적는다(글 파일은 이 실행의 커밋에 담긴다)
+ */
+async function repairYoutube(): Promise<void> {
+  const now = Date.now();
+  const all: YoutubeRecord[] = [];
+  let fixed = 0;
+  let cursor: string | undefined;
+  do {
+    const page = await list({ prefix: "channels/", cursor, limit: 1000 });
+    for (const b of page.blobs) {
+      if (!/^channels\/[a-z0-9-]+\/posts\/.+\.json$/.test(b.pathname)) continue;
+      const r = (await fetch(b.url, { signal: AbortSignal.timeout(15_000) })
+        .then((res) => (res.ok ? res.json() : undefined))
+        .catch(() => undefined)) as YoutubeRecord | undefined;
+      if (r?.platform !== "youtube" || !r.key || !r.channel) continue;
+      let cur = r;
+      if (now - new Date(b.uploadedAt).getTime() <= LOOK_MS) {
+        const next = await refreshCover(r).catch(() => undefined);
+        if (next) {
+          await saveRecord(b.url, next);
+          cur = next;
+          fixed++;
+        }
+      }
+      all.push(cur);
+    }
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+  const posts = patchChannelPosts(all);
+  console.log(`media-repair · 유튜브 기록 ${all.length}개 중 ${fixed}개 표지 다시 뜸, 글 ${posts}편 고침`);
+}
+
 async function main(): Promise<void> {
+  if (process.env.BLOB_READ_WRITE_TOKEN) await repairYoutube().catch((e) => console.log(`media-repair · 유튜브 실패: ${e instanceof Error ? e.message.slice(0, 120) : "알 수 없음"}`));
   const token = process.env.IG_ACCESS_TOKEN ?? "";
   if (!token || !process.env.BLOB_READ_WRITE_TOKEN) {
     console.log("media-repair · 토큰이 없어 건너뜁니다");
