@@ -15,7 +15,7 @@ import { shortcode } from "../lib/channel-insights";
 import type { StoredChannelRecord } from "../lib/channel-record";
 import { isRemovedPost } from "../lib/channel-removed";
 import { copyMedia, IMAGE_TYPES, MAX_IMAGE_BYTES, MAX_VIDEO_BYTES, VIDEO_TYPES } from "../lib/channel-store";
-import { handleOf } from "./channel-insights";
+import { instagramSlugs } from "./channel-insights";
 
 const GRAPH = "https://graph.facebook.com/v27.0";
 const LOOK_MS = 7 * 86400_000;
@@ -63,7 +63,7 @@ async function main(): Promise<void> {
   }
 
   const channels = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content", "channels.json"), "utf8")) as { slug: string; platform: string; url?: string }[];
-  const bySlug = new Map(channels.filter((c) => c.platform === "instagram").map((c) => [handleOf(c.url), c.slug]));
+  const bySlug = instagramSlugs(channels);
   const pages = await get(token, "me/accounts", { fields: "instagram_business_account{id,username}" });
   const igs = ((pages?.data as Json[]) ?? []).map((p) => p.instagram_business_account as Json | undefined).filter((x): x is Json => !!x);
   // 채널 → 게시물 코드 → 인스타 미디어
