@@ -2,7 +2,7 @@
  {
   "section": "why",
   "after": 1,
-  "alt": "새벽 6시를 하루의 경계로 삼아 6시 6분 실행이 새 날의 첫 발행으로 세어졌고, 12시간 기준으로 바꾸자 같은 밤으로 보고 멈추는 그림.",
+  "alt": "새벽 6시를 하루의 경계로 삼아 6시 6분 실행이 새 날의 첫 발행으로 계산됐고, 12시간 기준으로 바꾸자 같은 밤으로 보고 멈추는 그림.",
   "altEn": "Because 6 in the morning is the day boundary, a 6:06 run counted as a new day's first post; measuring hours since the last publish makes it the same night, so it stops.",
   "caption": "날짜로 세면 새 날, 시간으로 세면 같은 밤.",
   "captionEn": "By date it's a new day; by hours it's the same night.",
@@ -16,7 +16,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "새벽 6시 경계 탓에 6시 6분 실행이 새 날로 세어졌고, 12시간 기준으로 바꿔 멈추게 한 그림"
+     "text": "새벽 6시 경계 탓에 6시 6분 실행이 새 날로 잡혔고, 12시간 기준으로 바꿔 멈추게 한 그림"
     },
     {
      "tag": "text",

@@ -520,7 +520,7 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "프로그램이 남긴 커밋은 세지 않고, 내가 쓴 커밋만 센다는 것을 보여 주는 두 갈래 그림",
+  "alt": "프로그램이 남긴 커밋은 빼고, 내가 쓴 커밋만 커밋 수에 넣는 것을 보여 주는 두 갈래 그림",
   "altEn": "Two lanes: commits left by a program are not counted, only commits I wrote are counted",
   "caption": "커밋 수에는 제가 쓴 커밋만 들어가고 프로그램이 만든 커밋은 빠집니다",
   "captionEn": "Only commits I wrote are counted; commits made by a program are left out",
@@ -534,7 +534,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "프로그램이 남긴 커밋은 세지 않고, 내가 쓴 커밋만 셉니다"
+     "text": "프로그램이 남긴 커밋은 빼고, 내가 쓴 커밋만 수에 넣습니다"
     },
     {
      "tag": "rect",

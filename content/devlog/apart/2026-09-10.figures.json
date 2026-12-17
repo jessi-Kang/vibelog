@@ -4,7 +4,7 @@
   "after": 0,
   "alt": "임시 점수 3이 비슷함 판정 범위 안에 있었고, 범위 밖 큰 수로 옮기자 경고가 사라진 그림",
   "altEn": "The placeholder score of 3 sat inside the too-similar range; moving it outside cleared the warnings",
-  "caption": "임시 점수 3이 하필 비슷함 범위 안. 범위 밖으로 옮기니 경고 222건이 0건.",
+  "caption": "임시 점수 3이 하필 비슷함 범위 안. 범위에 들지 않는 큰 수로 바꾸니 경고 222건이 0건.",
   "captionEn": "The placeholder 3 landed inside the too-similar range. Moved outside, 222 warnings became 0.",
   "node": {
    "tag": "svg",
@@ -16,7 +16,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "차이 점수 눈금 위에서 임시 점수를 비슷함 범위 밖으로 옮긴 그림"
+     "text": "차이 점수 눈금 위에서 임시 점수를 비슷함 범위에 들지 않는 큰 수로 옮긴 그림"
     },
     {
      "tag": "text",
