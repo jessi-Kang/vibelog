@@ -26,10 +26,10 @@
     "homepage": "https://vibelog.space",
     "language": "TypeScript",
     "lastActivity": "2026-12-17",
-    "weekCommits": 656,
-    "todayCommits": 18,
-    "totalCommits": 1256,
-    "countsDate": "2026-12-17"
+    "weekCommits": 665,
+    "todayCommits": 0,
+    "totalCommits": 1265,
+    "countsDate": "2026-12-18"
   },
   {
     "slug": "apart",
@@ -56,14 +56,13 @@
     ],
     "repoUrl": "https://github.com/jessi-Kang/apart",
     "private": true,
-    "branch": "claude/project-thread-7xh3qu",
     "homepage": "https://apt-game.app",
     "language": "TypeScript",
     "lastActivity": "2026-12-17",
-    "weekCommits": 20,
-    "todayCommits": 5,
-    "totalCommits": 311,
-    "countsDate": "2026-12-17",
+    "weekCommits": 29,
+    "todayCommits": 0,
+    "totalCommits": 320,
+    "countsDate": "2026-12-18",
     "theme": "paper"
   },
   {
@@ -96,7 +95,7 @@
     "weekCommits": 65,
     "todayCommits": 0,
     "totalCommits": 81,
-    "countsDate": "2026-12-17",
+    "countsDate": "2026-12-18",
     "theme": "blueprint"
   },
   {
@@ -130,7 +129,7 @@
     "weekCommits": 0,
     "todayCommits": 0,
     "totalCommits": 379,
-    "countsDate": "2026-12-17",
+    "countsDate": "2026-12-18",
     "theme": "highlighter"
   },
   {
@@ -168,7 +167,7 @@
     "weekCommits": 0,
     "todayCommits": 0,
     "totalCommits": 1080,
-    "countsDate": "2026-12-17",
+    "countsDate": "2026-12-18",
     "theme": "blueprint",
     "hidden": true,
     "alias": "A"
@@ -187,7 +186,7 @@
     "weekCommits": 0,
     "todayCommits": 0,
     "totalCommits": 3,
-    "countsDate": "2026-12-17",
+    "countsDate": "2026-12-18",
     "theme": "highlighter",
     "hidden": true,
     "alias": "C"
