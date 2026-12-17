@@ -62,10 +62,10 @@ export function LabView({ topic, logs, research, hidden = false, tab }: { topic:
       <section className="flex flex-col items-start gap-4 md:grid md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-x-10 md:gap-y-4 lg:flex lg:flex-col">
         <div className="flex flex-col gap-3 self-stretch">
           <div className="flex items-start justify-between gap-3">
-            <h1 className="m-0 min-w-0 text-xl font-bold tracking-[-.01em] [overflow-wrap:anywhere] lg:text-[26px]" style={{ color }}>
+            <h1 className="relative -top-0.5 max-[359px]:-top-px m-0 min-w-0 text-xl font-bold tracking-[-.01em] [overflow-wrap:anywhere] lg:-top-px lg:text-[26px]" style={{ color }}>
               <T ko={topic.name} en={topic.nameEn ?? topic.name} />
             </h1>
-            <div className="flex flex-none items-center gap-3">
+            <div className="flex h-[1lh] flex-none items-center gap-3 text-xl lg:text-[26px]">
               {!hidden && <ShareButton path={`/lab/${topic.slug}`} />}
               <VisibilityToggle kind="lab" id={topic.slug} hidden={hidden} name={{ ko: topic.name, en: topic.nameEn }} />
               <ProjectIcon icon={labIcon(topic)} style={{ color }} />
