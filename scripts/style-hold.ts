@@ -89,7 +89,7 @@ export function holdPost(id: string, file: string, hits: StyleHit[]) {
   vis.post = { ...(vis.post ?? {}), [id]: "hidden" };
   writeJson(VIS, vis);
   const held = readJson<Record<string, HeldPost>>(HELD, {});
-  held[id] = { file, at: new Date().toISOString(), rules: [...new Set(hits.map((h) => h.rule.id))] };
+  held[id] = { file: repoPath(file), at: new Date().toISOString(), rules: [...new Set(hits.map((h) => h.rule.id))] };
   writeJson(HELD, held);
 }
 
@@ -114,7 +114,20 @@ export function holdLine(id: string, n: number) {
   };
 }
 
+/**
+ * 레포 기준 경로 — 밤 실행이 Actions 러너의 절대 경로(/home/runner/…)를 적어 세션에서 파일을 못 찾았다 (12/17).
+ * 적을 때 레포 기준으로 바꾸고, 이미 절대 경로로 적힌 것은 content/부터 잘라 읽는다
+ */
+function repoPath(file: string): string {
+  if (!path.isAbsolute(file)) return file;
+  const rel = path.relative(process.cwd(), file);
+  if (!rel.startsWith("..") && !path.isAbsolute(rel)) return rel;
+  const i = file.lastIndexOf(`${path.sep}content${path.sep}`);
+  return i >= 0 ? file.slice(i + 1) : file;
+}
+
 function fileHits(file: string): StyleHit[] {
+  file = repoPath(file);
   // 한국어 부분만 본다 — 영어판(<!-- en --> 뒤)과 머리말의 커밋 목록은 빼고
   const raw = fs.readFileSync(file, "utf8");
   const [ko, en = ""] = raw.split("<!-- en -->");
