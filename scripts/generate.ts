@@ -12,6 +12,7 @@ import { plainTerms } from "../lib/term-marker";
 import { CORE_TERMS_REVIEW, CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
 import { plainExamples, plainReviewItems, plainWriteRules } from "./plain-meaning";
 import { recentDevlogShapes, REPEAT_TAG, repeatReviewBlock, repeatWriteBlock } from "./recent-shapes";
+import { titleWriteBlock } from "./post-shape";
 
 export type { Readability, Unclear };
 import { MAX_PRS, type RepoActivity } from "./collect";
@@ -259,11 +260,13 @@ export interface PostContext {
   recent: { date: string; title: string; next?: string }[];
   /** 모든 프로젝트의 최근 글이 어떻게 시작하고 끝났는지 — 같은 틀을 되풀이하지 않게 (scripts/recent-shapes.ts) */
   shapes?: string[];
+  /** 모든 갈래의 최근 제목과 많이 쓴 끝맺음 — 발행 전 제목 꼴 검사(scripts/post-shape.ts)에 걸리지 않게 미리 알려 준다 */
+  titles?: string;
 }
 
 /** 글을 쓸 때 넘기는 재료 — 같은 레포의 지난 글 + 모든 프로젝트의 최근 글 첫·끝 문장 */
 export function postContext(recent: PostContext["recent"], date: string): PostContext {
-  return { recent, shapes: recentDevlogShapes(date) };
+  return { recent, shapes: recentDevlogShapes(date), titles: titleWriteBlock(date) };
 }
 
 function buildUserPrompt(
@@ -289,6 +292,7 @@ function buildUserPrompt(
     );
   }
   if (ctx?.shapes?.length) parts.push(repeatWriteBlock(ctx.shapes, "글"));
+  if (ctx?.titles) parts.push(ctx.titles);
   if (a.devlogFiles.length > 0) {
     parts.push(
       "## 세션 요약 (devlog/*.md — 가장 신뢰할 만한 재료)",

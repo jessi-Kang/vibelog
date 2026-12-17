@@ -31,8 +31,9 @@ import { createInOrder, createMessage, HAIKU_MODELS } from "./models";
 import { plainExamples, plainWriteRules } from "./plain-meaning";
 import { mergeUnclear, styleUnclear } from "./readability";
 import { recentDevlogShapes, repeatWriteBlock } from "./recent-shapes";
+import { titleWriteBlock } from "./post-shape";
 import { checkSafety, SafetyBlockError } from "./safety";
-import { holdLine, holdPost, strongStyleHits } from "./style-hold";
+import { holdLine, holdPost, publishHits } from "./style-hold";
 import { fmtTally, noteUsage, takeUsage } from "./usage";
 
 export const MIN_CHANNEL_POSTS = 3;
@@ -247,6 +248,8 @@ export function buildChannelPrompt(name: string, platform: string, records: Stor
   const parts = [`채널: ${name} (${PLATFORM_KO[platform] ?? platform})`, `날짜: ${date}`, `게시물 ${records.length}개`];
   if (recent.length) parts.push("## 이 채널의 지난 글 (최근 것부터)", ...recent.map((r) => `- ${r.date} ${r.title}`));
   if (shapes.length) parts.push(repeatWriteBlock(shapes, "글"));
+  const titles = titleWriteBlock(date);
+  if (titles) parts.push(titles);
   records.forEach((r, i) => {
     // 유튜브는 쇼츠·영상, 인스타는 릴스·사진 — 글이 그 플랫폼에서 부르는 이름을 쓰게 한다
     const kind =
@@ -565,7 +568,7 @@ export async function runChannelLogs(date: string, runLines: RunLine[]): Promise
       if (out.flags.length > 0) throw new SafetyBlockError("채널로그", out.flags);
       saveFile(slug, date, name, platform, d, picked, captionsEn, reactions, reactionCaptionsEn, worklog, worklogEn);
       // 표현 검사("강")에 걸린 채널로그는 숨긴 채 두고 세션이 고쳐 공개한다 (scripts/style-hold.ts)
-      const styleLeft = strongStyleHits(d.title, d.summary, d.ko);
+      const styleLeft = publishHits(date, path.relative(process.cwd(), postFile(slug, date)), d.title, d.summary, d.ko);
       if (styleLeft.length) {
         holdPost(`${slug}/${date}`, path.relative(process.cwd(), postFile(slug, date)), styleLeft);
         runLines.push(holdLine(`${slug}/${date}`, styleLeft.length));

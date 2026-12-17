@@ -15,6 +15,7 @@ import path from "node:path";
 import { findStyleHits, type StyleHit } from "./korean-style";
 import { plainTerms } from "../lib/term-marker";
 import { SafetyBlockError } from "./safety";
+import { fileShapeHits, headingsOf, postShapeHits, titlesBefore } from "./post-shape";
 
 const HELD = path.join("content", "style-held.json");
 const VIS = path.join("content", "visibility.json");
@@ -44,6 +45,27 @@ export function strongStyleHits(...texts: (string | undefined)[]): StyleHit[] {
   return texts
     .flatMap((t) => (t ? findStyleHits(plainTerms(t), { quoted: true }) : []))
     .filter((h) => h.rule.level === "strong");
+}
+
+/**
+ * 발행 전 검사 전부 — 표현 검사("강")와 제목·소제목 꼴 검사(scripts/post-shape.ts, 12/17).
+ * 꼴 검사는 앞선 글의 제목과 견주므로 날짜와 이 글의 파일(자기 자신은 빼고 견준다)을 받는다.
+ * intro 글은 꼴 검사에서 TITLE_RULE 꼴만 본다(소개 글 제목은 형식이 달라 최근 제목과 견주지 않는다).
+ */
+export function publishHits(date: string, file: string, title: string, summary: string | undefined, ko: string, ...more: (string | undefined)[]): StyleHit[] {
+  const intro = file.includes("/devlog/") && /^intro:\s*true/m.test(safeRead(file));
+  return [
+    ...strongStyleHits(title, summary, ko, ...more),
+    ...postShapeHits({ title, headings: headingsOf(ko) }, intro ? [] : titlesBefore(date, { file })),
+  ];
+}
+
+function safeRead(file: string): string {
+  try {
+    return fs.readFileSync(file, "utf8");
+  } catch {
+    return "";
+  }
 }
 
 /** 글 하나를 숨김으로 적고 고칠 목록에 넣는다. id는 visibility의 post 모양(`레포/날짜`) */
@@ -82,7 +104,7 @@ function fileHits(file: string): StyleHit[] {
   const raw = fs.readFileSync(file, "utf8");
   const ko = raw.split("<!-- en -->")[0];
   const lines = ko.split("\n").filter((l) => !/^(shas|shasEn|pulls|titleEn|summaryEn|aboutEn)\s*:/.test(l));
-  return strongStyleHits(lines.join("\n"));
+  return [...strongStyleHits(lines.join("\n")), ...fileShapeHits(file)];
 }
 
 if (process.argv[1]?.endsWith("style-hold.ts")) {
