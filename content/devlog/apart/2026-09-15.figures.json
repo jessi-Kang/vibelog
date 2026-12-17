@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "실제 아파트 이름이 12,121개에서 15,837개로 늘어난 것을 두 막대로 비교한 그림",
   "altEn": "Two bars comparing the pool of real apartment names growing from 12,121 to 15,837",
-  "caption": "실제 아파트 이름 12,121개 → 15,837개",
-  "captionEn": "Real apartment names: 12,121 → 15,837",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {

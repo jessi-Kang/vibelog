@@ -326,8 +326,8 @@
   "after": 0,
   "alt": "가짜 이름은 49.6%가 띄어 쓴 이름인데 실제 단지는 15.9%뿐이어서, 빈칸만 봐도 76%를 맞힐 수 있었다.",
   "altEn": "49.6% of fake names had a space against 15.9% of real ones, so checking only for a blank was right 76% of the time.",
-  "caption": "이름을 읽지 않고 빈칸만 봐도 정답을 맞힐 수 있었습니다.",
-  "captionEn": "You could get the answer from the blank alone, without reading the name.",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {

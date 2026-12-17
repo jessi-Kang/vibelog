@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "모인 사람이 10명이 되기 전에는 명부가 닫혀 있고 인원만 알리며, 10명부터 명부가 열린다.",
   "altEn": "Before 10 people have played, the roster stays closed and only shows the count; from 10 people on, it opens.",
-  "caption": "10명이 모이기 전에는 몇 명이 기록을 남겼는지만 보입니다",
-  "captionEn": "Until 10 people have played, you only see how many have left a record",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {

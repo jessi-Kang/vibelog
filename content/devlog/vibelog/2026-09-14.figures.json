@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "확인 목록에 기존 그림만 있고 새 그림은 빠져 있어, 영상 화면에서 숫자가 그림 위에 겹쳐 찍힌 모습.",
   "altEn": "The checklist has the existing drawings ticked but the new type missing, so the counter prints on top of the drawing.",
-  "caption": "규칙은 있었지만, 새 그림이 그 목록에 없었습니다.",
-  "captionEn": "The rule existed; the new drawing was not on its list.",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -328,8 +328,8 @@
   "after": 2,
   "alt": "버튼의 보이는 크기는 같지만 누르는 범위가 40픽셀에서 44픽셀로 커진 비교.",
   "altEn": "The button looks the same size, but its tap area grows from 40 pixels to 44.",
-  "caption": "보이는 크기는 그대로, 누르는 범위만 키웠습니다.",
-  "captionEn": "Visual size unchanged; only the tappable area grew.",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {

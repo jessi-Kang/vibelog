@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "게시물 탭에서 누른 영상이 쇼츠면 세로로 긴 틀에, 일반 영상이면 가로로 넓은 틀에 재생되는 모습입니다.",
   "altEn": "A video tapped in the posts tab plays in a tall vertical frame if it is a Short, and in a wide horizontal frame if it is a regular video.",
-  "caption": "게시물 탭에서 영상을 누르면 팝업이 뜨는데, 쇼츠는 세로 틀에, 일반 영상은 가로 틀에 재생됩니다.",
-  "captionEn": "Tapping a video in the posts tab opens a popup, where Shorts play in a vertical frame and regular videos in a horizontal one.",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {

@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "메뉴 속 화면에서 닫기는 메인 화면으로, 뒤로는 직전 메뉴로 가는 두 갈래 그림",
   "altEn": "From a screen inside the menu, Close goes to the main screen and Back goes to the previous menu",
-  "caption": "닫기는 메인 화면으로 바로, 뒤로는 한 칸만",
-  "captionEn": "Close jumps straight home, Back goes one step",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {

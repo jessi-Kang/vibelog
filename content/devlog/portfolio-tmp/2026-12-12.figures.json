@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "경력 섹션 길이를 비교한 막대 그림으로, 프로젝트를 접기 전에는 약 4,300px, 접은 뒤에는 3,100px입니다.",
   "altEn": "Bar chart comparing the Work Experience section height: about 4,300px before folding and 3,100px after.",
-  "caption": "회사마다 프로젝트를 접어 두니 데스크톱에서 경력 섹션이 약 4,300px에서 3,100px로 줄었습니다.",
-  "captionEn": "With projects folded under each company, the Work Experience section went from about 4,300px to 3,100px on desktop.",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {

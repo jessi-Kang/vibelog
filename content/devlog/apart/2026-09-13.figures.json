@@ -448,8 +448,8 @@
   "after": 0,
   "alt": "금칙어 목록을 지나며 실제 아파트 이름 26개가 걸렸고, 12,121건 전부 통과를 조건으로 다시 손봤다는 그림",
   "altEn": "The banned-word list caught 26 real apartment names, so all 12,121 must pass became the rule",
-  "caption": "실제 단지 12,121건이 전부 통과하는 것을 조건으로 걸었습니다.",
-  "captionEn": "All 12,121 real complexes passing became the condition.",
+  "caption": "",
+  "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {
