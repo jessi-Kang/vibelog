@@ -3,6 +3,7 @@
  * 같이 쓴다. 숨긴 프로젝트(hidden)는 글 주소가 /private/p/…이고 이름 옆에 "숨김" 칩이 붙는다.
  */
 import { projectTabs, tabPaths } from "@/lib/view-tab-routes";
+import { NameRow } from "@/components/name-row";
 import Link from "@/components/intent-link";
 import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
@@ -68,11 +69,11 @@ export function ProjectView({
       {/* 칸 폭을 다 쓴다 — 바깥이 items-start라, 설명이 짧으면 이 칸이 글자만큼 좁아져 아이콘이 오른쪽 끝에 못 갔다 */}
       <div className="flex flex-col gap-3 self-stretch">
         {/* 아이콘은 오른쪽 위, 이름 첫 줄과 높이를 맞춘다 (시안 docs/project-icons.html B안) */}
-        <div className="relative flex flex-wrap items-start justify-between gap-x-3 gap-y-2 pr-[40px]">
+        <NameRow className="relative flex flex-wrap items-start justify-between gap-x-3 gap-y-2 pr-[40px]">
           <h1 className="relative -top-0.5 max-[359px]:-top-px m-0 min-w-0 flex-[1_1_auto] text-xl font-bold tracking-[-.01em] [overflow-wrap:anywhere] text-accent lg:-top-px lg:text-[26px]">
             <T ko={project.name} en={project.nameEn ?? project.name} />
           </h1>
-          <div className="ml-auto flex h-[1lh] flex-none items-center gap-3 text-xl lg:text-[26px]">
+          <div data-name-buttons className="ml-auto flex h-[1lh] flex-none items-center gap-3 text-xl group-data-[wrapped]:translate-x-[40px] lg:text-[26px]">
             {!hidden && <ShareButton path={`/projects/${project.slug}`} />}
             <VisibilityToggle kind="project" id={project.slug} hidden={hidden} name={{ ko: project.name, en: project.nameEn }} />
           </div>
@@ -82,7 +83,7 @@ export function ProjectView({
               style={{ color: project.color ?? projectColor(project.slug) }}
             />
           </span>
-        </div>
+        </NameRow>
         {project.name !== project.slug && (
           <span className="-mt-2 font-mono text-xs text-muted">{project.slug}</span>
         )}
