@@ -4,6 +4,7 @@
  * (components/lab-sources-list.tsx). 관리자에게는 검수 중인 글과 아직 공개되지 않은 소스도 숨김 칩과 함께 섞는다 (12/13).
  */
 import { labTabs, tabPaths } from "@/lib/view-tab-routes";
+import { NameRow } from "@/components/name-row";
 import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
@@ -61,18 +62,18 @@ export function LabView({ topic, logs, research, hidden = false, tab }: { topic:
     <Card className="p-5 lg:p-6">
       <section className="flex flex-col items-start gap-4 md:grid md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-x-10 md:gap-y-4 lg:flex lg:flex-col">
         <div className="flex flex-col gap-3 self-stretch">
-          <div className="relative flex flex-wrap items-start justify-between gap-x-3 gap-y-2 pr-[40px]">
+          <NameRow className="relative flex flex-wrap items-start justify-between gap-x-3 gap-y-2 pr-[40px]">
             <h1 className="relative -top-0.5 max-[359px]:-top-px m-0 min-w-0 flex-[1_1_auto] text-xl font-bold tracking-[-.01em] [overflow-wrap:anywhere] lg:-top-px lg:text-[26px]" style={{ color }}>
               <T ko={topic.name} en={topic.nameEn ?? topic.name} />
             </h1>
-            <div className="ml-auto flex h-[1lh] flex-none items-center gap-3 text-xl lg:text-[26px]">
+            <div data-name-buttons className="ml-auto flex h-[1lh] flex-none items-center gap-3 text-xl group-data-[wrapped]:translate-x-[40px] lg:text-[26px]">
               {!hidden && <ShareButton path={`/lab/${topic.slug}`} />}
               <VisibilityToggle kind="lab" id={topic.slug} hidden={hidden} name={{ ko: topic.name, en: topic.nameEn }} />
             </div>
             <span className="absolute right-0 top-0 flex h-[1lh] items-center text-xl lg:text-[26px]">
               <ProjectIcon icon={labIcon(topic)} style={{ color }} />
             </span>
-          </div>
+          </NameRow>
           <span className="-mt-2 font-sans text-xs text-muted">
             <T ko="실험실 주제" en="Lab topic" />
           </span>
