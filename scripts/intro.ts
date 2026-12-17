@@ -35,7 +35,7 @@ import { noteUsage, takeUsage, fmtTally } from "./usage";
 import { askReader, mergeUnclear, styleUnclear, type Unclear } from "./readability";
 import { CORE_TERMS_RULE, CORE_TERMS_REVIEW, styleRulesForPrompt } from "./korean-style";
 import { checkSafety, maskSecrets, SafetyBlockError } from "./safety";
-import { holdLine, holdPost, strongStyleHits } from "./style-hold";
+import { holdLine, holdPost, publishHits } from "./style-hold";
 import { generateFigures } from "./figures";
 import { getOwner, githubClient } from "./collect";
 import { parseSections, includeHiddenProjects } from "../lib/content";
@@ -514,7 +514,7 @@ export function writeIntroPost(repo: string, date: string, it: Intro): string {
   ].join("\n");
   fs.writeFileSync(file, `${fm}\n\n${it.ko}\n\n<!-- en -->\n\n${it.en}\n`);
   // 표현 검사("강")에 걸린 소개 글은 숨긴 채 두고 세션이 고쳐 공개한다 (scripts/style-hold.ts)
-  const styleLeft = strongStyleHits(it.title, it.about, it.ko);
+  const styleLeft = publishHits(date, path.relative(process.cwd(), file), it.title, it.about, it.ko);
   if (styleLeft.length) {
     holdPost(`${repo}/${date}`, path.relative(process.cwd(), file), styleLeft);
     console.warn(holdLine(`${repo}/${date}`, styleLeft.length).text);

@@ -37,8 +37,9 @@ import { createMessage } from "./models";
 import { plainExamples, plainWriteRules } from "./plain-meaning";
 import { mergeUnclear, styleUnclear } from "./readability";
 import { recentDevlogShapes, repeatWriteBlock } from "./recent-shapes";
+import { titleWriteBlock } from "./post-shape";
 import { checkSafety, SafetyBlockError } from "./safety";
-import { strongStyleHits } from "./style-hold";
+import { publishHits } from "./style-hold";
 import { fmtTally, noteUsage, takeUsage } from "./usage";
 
 /** 한 글에 들어갈 소스의 최소 — 쓸지 말지는 개수가 아니라 맥락으로 정한다 (12/14, scripts/lab-source.ts post) */
@@ -356,6 +357,8 @@ export function buildLabPrompt(topic: Topic, notes: LabNote[], date: string, rec
   if (recent.length) parts.push("## 이 주제의 지난 글 (최근 것부터)", ...recent.map((r) => `- ${r.date} ${r.title}`));
   if (devlogs.length) parts.push("## 그 무렵의 데브로그 (배경)", ...devlogs);
   if (shapes.length) parts.push(repeatWriteBlock(shapes, "글"));
+  const titles = titleWriteBlock(date);
+  if (titles) parts.push(titles);
   notes.forEach((n, i) => {
     if (n.research) {
       const lines = [`## 메모 ${i + 1} (리서치) — ${n.at}`, `제목: ${n.research.title}`];
@@ -549,10 +552,10 @@ export async function runLabLogs(date: string, runLines: RunLine[]): Promise<num
       const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...d.images.map((x) => `${x.caption}\n${x.captionEn ?? ""}`)].join("\n\n"));
       if (out.flags.length > 0) throw new SafetyBlockError("랩로그", out.flags);
       // 표현 검사("강")에 걸린 랩로그는 올리지 않는다 — 다시 쓰기에 비용을 들이지 않고, 메모는 다음 글에 그대로 남는다
-      const styleLeft = strongStyleHits(d.title, d.summary, d.ko, ...d.images.map((x) => x.caption));
+      const styleLeft = publishHits(date, path.join("content", "lab", topic.slug, `${date}.md`), d.title, d.summary, d.ko, ...d.images.map((x) => x.caption));
       if (styleLeft.length) {
         runLines.push({
-          text: `block    · ${topic.slug}/${date} 표현 검사에 걸린 문장 ${styleLeft.length}개 — 랩로그를 내지 않았습니다`,
+          text: `block    · ${topic.slug}/${date} 표현·제목 꼴 검사에 걸린 문장 ${styleLeft.length}개 — 랩로그를 내지 않았습니다`,
           textEn: `block    · ${topic.slug}/${date} withheld — ${styleLeft.length} sentence(s) failed the Korean style check`,
           kind: "fail",
         });
