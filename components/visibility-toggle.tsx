@@ -156,7 +156,7 @@ export function VisibilityToggle({
         : `${what}${kind === "project" || kind === "short" ? "는" : "은"} ${hidden ? "숨김 상태입니다. 공개하기" : "공개 상태입니다. 숨기기"}`;
 
   return (
-    <span className={`inline-flex flex-none ${className}`}>
+    <span className={`relative inline-flex flex-none ${className}`}>
       <button
         type="button"
         onClick={(e) => {
@@ -178,7 +178,9 @@ export function VisibilityToggle({
       {/* 바꾸는 중에는 옅은 아이콘만으로는 무슨 일인지 알 수 없었다 (12/15) — 반영을 기다린다는 것을 글자로도.
           팝업 안(lg)은 바로 반영되는 것들이라 두지 않는다 */}
       {pending !== null && size !== "lg" && (
-        <span aria-hidden className="ml-2 self-center whitespace-nowrap font-sans text-xs text-muted">
+        // 버튼 아래 말풍선으로 띄운다 — 줄 안에 글자로 두던 때는 320 화면 소개 카드에서 제목 칸이 좁아져 이름이 글자마다 꺾였다 (12/18).
+        // 공유 버튼의 "링크를 복사했습니다"와 같은 자리·모양
+        <span aria-hidden className="pointer-events-none absolute right-0 top-full z-20 mt-1.5 whitespace-nowrap rounded-md border border-line-strong bg-panel2 px-2 py-1 font-sans text-xs font-medium text-ink">
           {en ? "updates in a few min" : "몇 분 뒤 반영"}
         </span>
       )}
