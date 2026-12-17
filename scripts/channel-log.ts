@@ -25,7 +25,7 @@ import { judgeReactions, METRIC_NAME, metricLabel, shortcode, type ReactionItem 
 import { readChannelInsights } from "../lib/channel-insights-file";
 import { isRemovedPost } from "../lib/channel-removed";
 import { isHiddenChannelPost, isHiddenWorklog } from "../lib/visibility";
-import { HEADING_RULE, HIGHLIGHT_RULE, parseJson, reviewReadability, rewriteAsk, type GeneratedDevlog } from "./generate";
+import { HEADING_RULE, HIGHLIGHT_RULE, TITLE_RULE, parseJson, reviewReadability, rewriteAsk, type GeneratedDevlog } from "./generate";
 import { CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
 import { createInOrder, createMessage, HAIKU_MODELS } from "./models";
 import { plainExamples, plainWriteRules } from "./plain-meaning";
@@ -172,6 +172,8 @@ ${styleRulesForPrompt()}
 ${plainWriteRules()}
 ${plainExamples()}
 - 분량은 전체 250–500자.
+
+${TITLE_RULE}
 
 ${HEADING_RULE}
 
