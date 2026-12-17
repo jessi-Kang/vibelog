@@ -17,7 +17,7 @@ import { VisibilityToggle } from "@/components/visibility-toggle";
 import { ShareButton } from "@/components/share";
 import { PrivateRepoLogs } from "@/components/private-repo-logs";
 import { ChannelInsights, InsightsAsOf } from "@/components/channel-insights";
-import { buildInsightsView } from "@/lib/channel-insights";
+import { buildInsightsView, insightsPending } from "@/lib/channel-insights";
 import { readChannelInsights, readChannelPlan, readChannelSearch } from "@/lib/channel-insights-file";
 import { CHANNEL_ICONS, PLATFORM_NAME, allChannels, channelOf, platformUrl, type ChannelInfo } from "@/lib/channels";
 import { isHiddenChannel } from "@/lib/visibility";
