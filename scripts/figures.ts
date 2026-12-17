@@ -15,6 +15,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { plainTerms } from "../lib/term-marker";
 import { noteUsage } from "./usage";
+import { findStyleHits } from "./korean-style";
+import { findEnglishHits } from "./english-style";
 import { streamMessage } from "./models";
 import { plainExamples, plainWriteRules } from "./plain-meaning";
 import {
@@ -232,6 +234,10 @@ export function parseFigureReply(
     try {
       const node = toFigure(str(it.svg), ko);
       const nodeEn = toFigure(str(it.svgEn) || str(it.svg), en || ko);
+      // 그림 글자·설명도 화면에 나가는 문장이다 — 본문과 같은 표현 검사("강")를 거친다 (12/17,
+      // 그림만 검사 밖이라 '센다' 같은 말이 그림 13곳에 남아 있었다)
+      const styleHit = figureStyleHits([alt, caption, ...nodeTexts(node)], [altEn, captionEn, ...nodeTexts(nodeEn)])[0];
+      if (styleHit) return drop(`그림 글자·설명에 쓰지 않는 말 「${styleHit.match}」: ${styleHit.why}`);
       figures.push({
         section,
         after,
@@ -247,6 +253,24 @@ export function parseFigureReply(
     }
   });
   return { figures, dropped };
+}
+
+/** 그림 트리의 글자 전부 — 표현 검사에 넘긴다 */
+export function nodeTexts(n: unknown): string[] {
+  if (!n || typeof n !== "object") return [];
+  const o = n as { text?: unknown; children?: unknown };
+  const own = typeof o.text === "string" ? [o.text] : [];
+  return [...own, ...(Array.isArray(o.children) ? o.children.flatMap(nodeTexts) : [])];
+}
+
+/** 그림 글자·설명의 "강" 표현 — 한국어는 한국어 목록, 영어판은 영어 목록 */
+export function figureStyleHits(ko: string[], en: string[]): { match: string; why: string }[] {
+  const strong = <T extends { rule: { level: string; why: string }; match: string }>(hs: T[]) =>
+    hs.filter((h) => h.rule.level === "strong").map((h) => ({ match: h.match, why: h.rule.why }));
+  return [
+    ...ko.flatMap((t) => strong(findStyleHits(t, { quoted: true }))),
+    ...en.flatMap((t) => strong(findEnglishHits(t, { quoted: true }))),
+  ];
 }
 
 export async function generateFigures(

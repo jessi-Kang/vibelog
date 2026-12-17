@@ -32,6 +32,8 @@ export interface PostEntry {
   /** 같은 날짜 안의 순서 — publishedAt, 없으면 빈 문자열 */
   at: string;
   title: string;
+  /** 영어 제목 — 영어 화면 목록에서 같은 꼴이 이어지는지 본다 (12/17) */
+  titleEn?: string;
   headings: string[];
 }
 
@@ -42,6 +44,20 @@ const FRAMES: { id: string; re: RegExp; name: string }[] = [
   { id: "기-시작", re: /기\s+시작했습니다$/, name: "~기 시작했습니다" },
   { id: "수-있게", re: /수\s+있게\s+\S+습니다$/, name: "~할 수 있게 ~했습니다" },
 ];
+
+/**
+ * 영어 제목 틀 (12/17) — 영어판은 한국어 제목을 옮기면서 "~ now ~"(한국어 "이제"), "I started/stopped ~"가
+ * 81편 중 20편 넘게 되풀이됐다. 첫머리 낱말(I는 둘째 낱말까지)도 같이 본다.
+ */
+const EN_FRAMES: { id: string; re: RegExp; name: string }[] = [
+  { id: "en-now", re: /\bnow\b/i, name: "~ now ~" },
+  { id: "en-no-longer", re: /\bno longer\b/i, name: "~ no longer ~" },
+];
+
+export function enOpener(t: string): string {
+  const w = clean(t).toLowerCase().split(/\s+/);
+  return w[0] === "i" ? w.slice(0, 2).join(" ") : (w[0] ?? "");
+}
 
 /** TITLE_RULE에서 막은 꼴 — 한 편만 봐도 걸린다 */
 const TITLE_BANNED: { id: string; re: RegExp; why: string }[] = [
@@ -97,7 +113,8 @@ export function readPost(file: string): PostEntry | undefined {
     if (data.intro === true) return undefined;
     const title = String(data.title ?? "").trim();
     if (!title) return undefined;
-    return { file, date: m[1], at: String(data.publishedAt ?? ""), title, headings: headingsOf(content) };
+    const titleEn = String(data.titleEn ?? "").trim() || undefined;
+    return { file, date: m[1], at: String(data.publishedAt ?? ""), title, titleEn, headings: headingsOf(content) };
   } catch {
     return undefined;
   }
@@ -121,18 +138,36 @@ export function allPosts(): PostEntry[] {
 }
 
 /** 이 글보다 앞선 제목 n편 (같은 파일은 뺀다). 같은 날짜는 publishedAt이 앞선 것만, 없으면 같은 날짜 글도 넣는다 */
-export function titlesBefore(date: string, opts: { file?: string; at?: string; n?: number } = {}): string[] {
+export function titlesBefore(date: string, opts: { file?: string; at?: string; n?: number; en?: boolean } = {}): string[] {
   const self = opts.file ? path.resolve(opts.file) : "";
   return allPosts()
     .filter((p) => path.resolve(p.file) !== self)
     .filter((p) => p.date < date || (p.date === date && (!opts.at || !p.at || p.at < opts.at)))
+    .filter((p) => !opts.en || p.titleEn)
     .slice(0, opts.n ?? RECENT_TITLES)
-    .map((p) => p.title);
+    .map((p) => (opts.en ? p.titleEn! : p.title));
+}
+
+/** 영어 제목 검사 — 최근 영어 제목 8편 중 2편 이상과 같은 틀·첫머리면 걸린다 */
+export function enTitleHits(titleEn: string | undefined, recentEn: string[]): StyleHit[] {
+  if (!titleEn) return [];
+  const out: StyleHit[] = [];
+  for (const f of EN_FRAMES) {
+    if (!f.re.test(titleEn)) continue;
+    const same = recentEn.filter((t) => f.re.test(t));
+    if (same.length >= SAME_LIMIT)
+      out.push(hit("영어제목-같은-틀", f.name, titleEn, `최근 영어 제목 ${recentEn.length}편 중 ${same.length}편이 같은 틀 「${f.name}」입니다(${same.map((t) => `「${t}」`).join(", ")}) — 다른 문장 모양으로 씁니다`));
+  }
+  const op = enOpener(titleEn);
+  const sameOp = recentEn.filter((t) => enOpener(t) === op);
+  if (op && sameOp.length >= SAME_LIMIT)
+    out.push(hit("영어제목-같은-첫머리", op, titleEn, `최근 영어 제목 ${recentEn.length}편 중 ${sameOp.length}편이 「${op}」로 시작했습니다(${sameOp.map((t) => `「${t}」`).join(", ")}) — 다른 낱말로 시작합니다`));
+  return out;
 }
 
 /** 제목·소제목 검사. recent는 앞선 제목들(늦은 것부터) */
-export function postShapeHits(post: { title: string; headings?: string[] }, recent: string[]): StyleHit[] {
-  const out: StyleHit[] = [];
+export function postShapeHits(post: { title: string; titleEn?: string; headings?: string[] }, recent: string[], recentEn: string[] = []): StyleHit[] {
+  const out: StyleHit[] = [...enTitleHits(post.titleEn, recentEn)];
   const title = clean(post.title);
   for (const b of TITLE_BANNED) if (b.re.test(title)) out.push(hit(b.id, lastWord(title), post.title, b.why));
 
@@ -178,7 +213,7 @@ export function postShapeHits(post: { title: string; headings?: string[] }, rece
 export function fileShapeHits(file: string): StyleHit[] {
   const p = readPost(file);
   if (!p) return [];
-  return postShapeHits(p, titlesBefore(p.date, { file, at: p.at }));
+  return postShapeHits(p, titlesBefore(p.date, { file, at: p.at }), titlesBefore(p.date, { file, at: p.at, en: true }));
 }
 
 /** 글 지시문에 넣는 줄 — 최근 제목에서 많이 쓴 끝맺음·틀을 미리 알려 준다 */
@@ -209,10 +244,11 @@ if (process.argv[1]?.endsWith("post-shape.ts")) {
     let n = 0;
     for (let i = 0; i < posts.length; i++) {
       const recent = posts.slice(Math.max(0, i - RECENT_TITLES), i).reverse().map((p) => p.title);
-      const hits = postShapeHits(posts[i], recent);
+      const recentEn = posts.slice(0, i).filter((p) => p.titleEn).slice(-RECENT_TITLES).reverse().map((p) => p.titleEn!);
+      const hits = postShapeHits(posts[i], recent, recentEn);
       if (hits.length) {
         n++;
-        console.log(`${posts[i].date} ${posts[i].title}`);
+        console.log(`${posts[i].date} ${posts[i].title} / ${posts[i].titleEn ?? ""}`);
         for (const h of hits) console.log(`  [${h.rule.id}] ${h.rule.why}`);
       }
     }

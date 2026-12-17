@@ -34,6 +34,7 @@ import { streamMessage } from "./models";
 import { noteUsage, takeUsage, fmtTally } from "./usage";
 import { askReader, mergeUnclear, styleUnclear, type Unclear } from "./readability";
 import { CORE_TERMS_RULE, CORE_TERMS_REVIEW, styleRulesForPrompt } from "./korean-style";
+import { englishRulesForPrompt } from "./english-style";
 import { checkSafety, maskSecrets, SafetyBlockError } from "./safety";
 import { holdLine, holdPost, publishHits } from "./style-hold";
 import { generateFigures } from "./figures";
@@ -271,6 +272,9 @@ ${CORE_TERMS_RULE}
   관계를 밝힙니다 ("글 맨 아래에 있는 링크" ○ / "글 끝 링크" ✗).
 - 어색한 표현 목록 — 아래 말투는 쓰지 않습니다:
 ${styleRulesForPrompt()}
+
+영어판(en·titleEn·summaryEn)에서 쓰지 않는 말 — 한국어와 같은 이유로 AI 티가 납니다:
+${englishRulesForPrompt()}
 
 ## 서비스 이름
 레포 이름과 실제 서비스 이름은 다를 수 있습니다. **기획서가 정한 서비스 이름**(제목이나 "서비스명"
@@ -514,7 +518,7 @@ export function writeIntroPost(repo: string, date: string, it: Intro): string {
   ].join("\n");
   fs.writeFileSync(file, `${fm}\n\n${it.ko}\n\n<!-- en -->\n\n${it.en}\n`);
   // 표현 검사("강")에 걸린 소개 글은 숨긴 채 두고 세션이 고쳐 공개한다 (scripts/style-hold.ts)
-  const styleLeft = publishHits(date, path.relative(process.cwd(), file), it.title, it.about, it.ko);
+  const styleLeft = publishHits(date, path.relative(process.cwd(), file), { title: it.title, titleEn: it.titleEn, summary: it.about, summaryEn: it.aboutEn, ko: it.ko, en: it.en });
   if (styleLeft.length) {
     holdPost(`${repo}/${date}`, path.relative(process.cwd(), file), styleLeft);
     console.warn(holdLine(`${repo}/${date}`, styleLeft.length).text);

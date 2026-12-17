@@ -394,6 +394,11 @@ function sentenceAround(line: string, index: number): string {
  * opts.quoted가 true면 따옴표 안도 본다 (모델이 쓴 글은 인용이 아니라 본문이다).
  */
 export function findStyleHits(text: string, opts: { quoted?: boolean } = {}): StyleHit[] {
+  return findRuleHits(text, STYLE_RULES, opts);
+}
+
+/** 규칙 목록 하나로 찾는다 — 영어 목록(scripts/english-style.ts)도 같은 방식으로 찾는다 */
+export function findRuleHits(text: string, rules: StyleRule[], opts: { quoted?: boolean } = {}): StyleHit[] {
   const hits: StyleHit[] = [];
   let inFence = false;
   const rawLines = text.split("\n");
@@ -405,7 +410,7 @@ export function findStyleHits(text: string, opts: { quoted?: boolean } = {}): St
     }
     if (inFence) return;
     const line = masked[i] ?? raw;
-    for (const rule of STYLE_RULES) {
+    for (const rule of rules) {
       rule.re.lastIndex = 0;
       let m: RegExpExecArray | null;
       while ((m = rule.re.exec(line))) {

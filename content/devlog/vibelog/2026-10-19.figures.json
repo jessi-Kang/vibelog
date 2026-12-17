@@ -410,7 +410,7 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "기본 브랜치만 읽어서 새 커밋이 0개로 세어지고, 실제 작업이 쌓인 preview 브랜치는 읽지 않았습니다.",
+  "alt": "기본 브랜치만 읽어서 새 커밋이 0개로 나왔고, 실제 작업이 쌓인 preview 브랜치는 읽지 않았습니다.",
   "altEn": "Only the default branch was read, so no new commits were counted, while the work piled up on the unread preview branch.",
   "caption": "작업은 preview에 쌓였는데, 기본 브랜치만 보고 있었습니다",
   "captionEn": "The work was on preview, but only the default branch was being read",
@@ -424,7 +424,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "기본 브랜치만 읽고 작업이 쌓인 preview 브랜치는 읽지 않아 새 커밋이 0개로 세어진 모습"
+     "text": "기본 브랜치만 읽고 작업이 쌓인 preview 브랜치는 읽지 않아 새 커밋이 0개로 나온 모습"
     },
     {
      "tag": "text",

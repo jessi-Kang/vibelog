@@ -8,6 +8,7 @@
  * 걸린 기록은 받지 않고, 이미 받은 것은 보여 주지도 글에 넣지도 않는다.
  */
 import { findStyleHits } from "../scripts/korean-style";
+import { findEnglishHits } from "../scripts/english-style";
 import { findUserQuotes } from "../scripts/quote-rule";
 
 export interface WorklogProblem {
@@ -72,6 +73,9 @@ export function englishProblems(r: { caption?: string; intent?: string; captionE
   if (!r.captionEn?.trim()) out.push({ sentence: "captionEn", why: "caption의 영어판을 captionEn으로 같이 보내 주세요" });
   if (r.intent?.trim() && !r.intentEn?.trim()) out.push({ sentence: "intentEn", why: "intent의 영어판을 intentEn으로 같이 보내 주세요" });
   for (const t of [r.captionEn, r.intentEn]) {
+    for (const h of findEnglishHits(t ?? "", { quoted: true })) {
+      if (h.rule.level === "strong") out.push({ sentence: h.sentence.slice(0, 200), why: `${h.rule.id} — ${h.rule.why}` });
+    }
     for (const s of sentences(t ?? "")) {
       const bare = s.replace(/「[^」]*」/g, "");
       if (/[가-힣]/.test(bare)) out.push({ sentence: s, why: "「」 밖의 한국어를 영어로 옮겨 주세요 (화면에 나간 문구는 「」로 묶습니다)" });

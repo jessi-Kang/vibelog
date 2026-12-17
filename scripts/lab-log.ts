@@ -33,6 +33,7 @@ import { hasBlob } from "../lib/channel-store";
 import { isBlobMedia } from "../lib/post-video";
 import { HEADING_RULE, HIGHLIGHT_RULE, TITLE_RULE, parseJson, reviewReadability, rewriteAsk, type GeneratedDevlog } from "./generate";
 import { CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
+import { englishRulesForPrompt } from "./english-style";
 import { createMessage } from "./models";
 import { plainExamples, plainWriteRules } from "./plain-meaning";
 import { mergeUnclear, styleUnclear } from "./readability";
@@ -266,6 +267,9 @@ ${CORE_TERMS_RULE}
 - 비유를 쓰지 않습니다. "결국"으로 묶어 정리하지 않습니다.
 - 숫자는 아라비아 숫자와 단위로("9곳").
 ${styleRulesForPrompt()}
+
+영어판(en·titleEn·summaryEn)에서 쓰지 않는 말 — 한국어와 같은 이유로 AI 티가 납니다:
+${englishRulesForPrompt()}
 ${plainWriteRules()}
 ${plainExamples()}
 - 분량은 전체 250–500자.
@@ -552,7 +556,7 @@ export async function runLabLogs(date: string, runLines: RunLine[]): Promise<num
       const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...d.images.map((x) => `${x.caption}\n${x.captionEn ?? ""}`)].join("\n\n"));
       if (out.flags.length > 0) throw new SafetyBlockError("랩로그", out.flags);
       // 표현 검사("강")에 걸린 랩로그는 올리지 않는다 — 다시 쓰기에 비용을 들이지 않고, 메모는 다음 글에 그대로 남는다
-      const styleLeft = publishHits(date, path.join("content", "lab", topic.slug, `${date}.md`), d.title, d.summary, d.ko, ...d.images.map((x) => x.caption));
+      const styleLeft = publishHits(date, path.join("content", "lab", topic.slug, `${date}.md`), d, ...d.images.map((x) => x.caption));
       if (styleLeft.length) {
         runLines.push({
           text: `block    · ${topic.slug}/${date} 표현·제목 꼴 검사에 걸린 문장 ${styleLeft.length}개 — 랩로그를 내지 않았습니다`,

@@ -16,6 +16,7 @@ import { askReader, mergeUnclear, styleUnclear, type Readability, type Unclear }
 import { checkSafety, SafetyBlockError } from "./safety";
 import { strongStyleHits, StyleBlockError } from "./style-hold";
 import { CORE_TERMS_REVIEW, CORE_TERMS_RULE_SPOKEN, styleRulesForPrompt } from "./korean-style";
+import { englishRulesForPrompt } from "./english-style";
 import { plainExamples, plainReviewItems, plainWriteRules } from "./plain-meaning";
 import { recentShortsShapes, REPEAT_TAG, repeatReviewBlock, repeatWriteBlock } from "./recent-shapes";
 import matter from "gray-matter";
@@ -165,6 +166,9 @@ ${plainExamples()}
   "다음 할 것"이 배포 확인뿐이면 next 장면을 빼고 end로 간다.
 - **영어를 옮긴 말투를 쓰지 않는다.** 귀로 들으면 더 어색하다.
 ${styleRulesForPrompt()}
+
+영어판(en·titleEn·summaryEn)에서 쓰지 않는 말 — 한국어와 같은 이유로 AI 티가 납니다:
+${englishRulesForPrompt()}
 - **정체불명 숫자 금지.** 코드 속 값을 언급하면 역할을 같이 말한다 —
   "3을 주고 멈추게 했습니다"는 듣는 사람이 3이 뭔지 모른다. "임시 점수
   3점을 주고 멈추게 했습니다"처럼 쓰거나, 역할을 설명할 자리가 없으면
@@ -1408,7 +1412,7 @@ export async function generateScript(
     ].join("\n"),
   );
   if (safety.flags.length > 0) throw new SafetyBlockError("쇼츠", safety.flags);
-  const styleLeft = strongStyleHits(...script.lines.map((l) => l.ko), script.captions.ko);
+  const styleLeft = strongStyleHits(...script.lines.flatMap((l) => [l.ko, l.en]), script.captions.ko, script.captions.en);
   if (styleLeft.length) throw new StyleBlockError("쇼츠", styleLeft.length);
 
   const out = path.join(process.cwd(), shortsJsonPath(repo, date));

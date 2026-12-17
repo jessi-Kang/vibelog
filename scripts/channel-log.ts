@@ -27,6 +27,7 @@ import { isRemovedPost } from "../lib/channel-removed";
 import { isHiddenChannelPost, isHiddenWorklog } from "../lib/visibility";
 import { HEADING_RULE, HIGHLIGHT_RULE, TITLE_RULE, parseJson, reviewReadability, rewriteAsk, type GeneratedDevlog } from "./generate";
 import { CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
+import { englishRulesForPrompt } from "./english-style";
 import { createInOrder, createMessage, HAIKU_MODELS } from "./models";
 import { plainExamples, plainWriteRules } from "./plain-meaning";
 import { mergeUnclear, styleUnclear } from "./readability";
@@ -170,6 +171,9 @@ ${CORE_TERMS_RULE}
 - 비유를 쓰지 않습니다. "결국"으로 묶어 정리하지 않습니다.
 - 숫자는 아라비아 숫자와 단위로("게시물 3개").
 ${styleRulesForPrompt()}
+
+영어판(en·titleEn·summaryEn)에서 쓰지 않는 말 — 한국어와 같은 이유로 AI 티가 납니다:
+${englishRulesForPrompt()}
 ${plainWriteRules()}
 ${plainExamples()}
 - 분량은 전체 250–500자.
@@ -568,7 +572,7 @@ export async function runChannelLogs(date: string, runLines: RunLine[]): Promise
       if (out.flags.length > 0) throw new SafetyBlockError("채널로그", out.flags);
       saveFile(slug, date, name, platform, d, picked, captionsEn, reactions, reactionCaptionsEn, worklog, worklogEn);
       // 표현 검사("강")에 걸린 채널로그는 숨긴 채 두고 세션이 고쳐 공개한다 (scripts/style-hold.ts)
-      const styleLeft = publishHits(date, path.relative(process.cwd(), postFile(slug, date)), d.title, d.summary, d.ko);
+      const styleLeft = publishHits(date, path.relative(process.cwd(), postFile(slug, date)), d);
       if (styleLeft.length) {
         holdPost(`${slug}/${date}`, path.relative(process.cwd(), postFile(slug, date)), styleLeft);
         runLines.push(holdLine(`${slug}/${date}`, styleLeft.length));

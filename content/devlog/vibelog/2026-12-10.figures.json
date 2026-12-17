@@ -2,7 +2,7 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "전에는 내용 검사를 먼저 해서 막힌 댓글이 개수 세기까지 가지 못했고, 지금은 개수를 먼저 세서 막힌 댓글도 셉니다.",
+  "alt": "전에는 내용 검사를 먼저 해서 막힌 댓글이 개수 제한에 들어가지 않았고, 지금은 개수를 먼저 봐서 막힌 댓글도 제한에 들어갑니다.",
   "altEn": "Before, the content check ran first so blocked comments never reached the count; now the count comes first so blocked comments are counted too.",
   "caption": "순서를 바꿔 개수를 먼저 세니, 막힌 댓글도 제한에 잡힙니다.",
   "captionEn": "Flipping the order so the count comes first means blocked comments hit the limit too.",

@@ -46,6 +46,7 @@ import { deleteLab, listLab, LAB_PENDING, LAB_REVIEW, putPendingMedia, putPendin
 import { countNotes, labPostText, LAB_STATE_FILE, loadSources, MIN_LAB_NOTES, pickLabWindow, type GeneratedLab, type LabState } from "./lab-log";
 import { checkSafety } from "./safety";
 import { findStyleHits } from "./korean-style";
+import { findEnglishHits } from "./english-style";
 import { headingsOf, postShapeHits, titlesBefore } from "./post-shape";
 import { writeRunSection } from "./run-log";
 import { parseResearch, RESEARCH_ID_RE } from "../lib/lab-research";
@@ -65,9 +66,9 @@ function needTopic(t: string | undefined): string {
 /** 한국어 문체 목록의 "강" 규칙에 걸리면 올리지 않는다 — 세션이 쓴 메모·리서치·랩로그도 밤 실행 글과 같은 검사를 거친다.
  * 12/16 랩로그 소제목 "게시물 하나를 집어 맡겼습니다"가 검사 없이 올라가 공개됐다. */
 function styleGate(what: string, ...texts: (string | undefined)[]) {
-  const hits = texts.flatMap((t) => (t ? findStyleHits(t) : [])).filter((h) => h.rule.level === "strong");
+  const hits = texts.flatMap((t) => (t ? [...findStyleHits(t), ...findEnglishHits(t, { quoted: true })] : [])).filter((h) => h.rule.level === "strong");
   if (hits.length)
-    throw new Error(`${what} 문장이 한국어 표현 검사에 걸렸습니다 — 고쳐서 다시 올린다\n${hits.map((h) => `「${h.match}」 ${h.sentence}\n  → ${h.rule.why}`).join("\n")}`);
+    throw new Error(`${what} 문장이 표현 검사(한국어·영어)에 걸렸습니다 — 고쳐서 다시 올린다\n${hits.map((h) => `「${h.match}」 ${h.sentence}\n  → ${h.rule.why}`).join("\n")}`);
 }
 
 /** 제목·소제목 꼴 검사(scripts/post-shape.ts) — 랩로그는 앞선 글 제목과 견주고, 리서치는 TITLE_RULE 꼴만 본다 (12/17) */
@@ -84,7 +85,7 @@ function mediaName(file: string): string {
 async function note(topic: string, file: string, image?: string) {
   const n = JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, unknown>;
   if (typeof n.text !== "string" || !n.text.trim()) throw new Error("text(다듬은 문장)가 없습니다");
-  styleGate("메모", n.text, typeof n.imageNote === "string" ? n.imageNote : undefined);
+  styleGate("메모", n.text, typeof n.textEn === "string" ? n.textEn : undefined, typeof n.imageNote === "string" ? n.imageNote : undefined);
   n.at = typeof n.at === "string" ? n.at : new Date().toISOString();
   n.id = typeof n.id === "string" ? n.id : `n-${stamp(new Date(String(n.at)))}-${rand()}`;
   if (image) n.image = await putPendingMedia(topic, mediaName(image), fs.readFileSync(image));
@@ -95,7 +96,7 @@ async function note(topic: string, file: string, image?: string) {
 async function research(topic: string, file: string) {
   const raw = fs.readFileSync(file, "utf8");
   const { data, content } = matter(raw);
-  styleGate("리서치", String(data.title ?? ""), String(data.summary ?? ""), String(data.question ?? ""), content.split("<!-- en -->")[0], ...(Array.isArray(data.images) ? data.images.map((x: { caption?: string }) => x?.caption) : []));
+  styleGate("리서치", String(data.title ?? ""), String(data.summary ?? ""), String(data.question ?? ""), content, typeof data.titleEn === "string" ? data.titleEn : undefined, ...(Array.isArray(data.images) ? data.images.map((x: { caption?: string }) => x?.caption) : []));
   shapeGate("리서치", postShapeHits({ title: String(data.title ?? ""), headings: headingsOf(content) }, []));
   data.at = typeof data.at === "string" ? data.at : new Date().toISOString();
   data.id = typeof data.id === "string" && RESEARCH_ID_RE.test(data.id) ? data.id : `r-${stamp(new Date(String(data.at)))}-${rand()}`;
@@ -151,8 +152,8 @@ async function post(topic: string, file: string) {
   if (countNotes(notes) < MIN_LAB_NOTES) throw new Error(`겪은 일을 적은 메모가 ${MIN_LAB_NOTES}개 이상 있어야 한다 (리서치는 세지 않는다) — 다음 메모를 기다린다`);
   const images = (Array.isArray(draft.images) ? draft.images : []).filter((x) => x && Number.isInteger(x.note) && x.note >= 1 && x.note <= notes.length);
   const d = { ...(draft as GeneratedLab), held: [], images };
-  styleGate("랩로그", d.title, d.summary, d.ko, ...images.map((x) => x.caption));
-  shapeGate("랩로그", postShapeHits({ title: d.title, headings: headingsOf(d.ko) }, titlesBefore(date)));
+  styleGate("랩로그", d.title, d.summary, d.ko, d.titleEn, d.summaryEn, d.en, ...images.map((x) => x.caption));
+  shapeGate("랩로그", postShapeHits({ title: d.title, titleEn: d.titleEn, headings: headingsOf(d.ko) }, titlesBefore(date), titlesBefore(date, { en: true })));
   const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...images.map((x) => `${x.caption}\n${x.captionEn ?? ""}`)].join("\n\n"));
   if (out.flags.length) throw new Error(`안전 검사에 걸렸습니다: ${out.flags.join(", ")} — 고쳐서 다시 올린다`);
   const url = await putReviewLog(topic, date, labPostText(topic, date, d, notes));
