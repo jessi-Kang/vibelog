@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T17:01:40.580Z",
+  "updatedAt": "2026-12-18T19:01:48.596Z",
   "account": {
     "days": {
       "2026-12-15": {
@@ -107,10 +107,10 @@
         "followers": 10
       },
       "2026-12-18": {
-        "followers": 13
+        "followers": 14
       }
     },
-    "followers": 13,
+    "followers": 14,
     "week": {
       "views": 0,
       "engagedViews": 0,
