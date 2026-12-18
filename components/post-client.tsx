@@ -426,7 +426,8 @@ export function PostClient({
       }
     : null;
   // 폰에서는 오른쪽 칸이 본문 아래로 내려가 쇼츠·게시물이 글을 다 읽은 뒤에야 나왔다 (12/15).
-  // 머리 바로 아래 한 줄로 먼저 보여 주고, 캡션·인스타그램 링크가 든 목록은 본문 아래에 그대로 둔다
+  // 머리 바로 아래 한 줄로 먼저 보여 준다. 채널로그의 캡션 목록(channelAside)은 데스크톱 오른쪽 칸에만 둔다 —
+  // 폰에서 본문 아래에도 두던 때는 같은 게시물이 같은 제목으로 위아래 두 번 나왔다 (12/18)
   const playable = Boolean(short?.media?.ko || short?.media?.en);
   const mobileStrip = short && playable ? (
     <button
@@ -721,7 +722,7 @@ export function PostClient({
     />
   );
   const channelAside = channelPosts.length > 0 && (
-    <aside className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
+    <aside className="hidden w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:flex lg:top-[90px] lg:mx-0 lg:max-w-none">
       <h2 className="m-0 text-md font-bold text-ink">
         {en ? `Posts in this log · ${channelPosts.length}` : `이 글이 모은 게시물 ${channelPosts.length}개`}
       </h2>
