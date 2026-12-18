@@ -66,7 +66,7 @@ export async function POST(req: Request) {
   // 걸린 문장과 고칠 방향을 돌려준다. 보낸 쪽이 고쳐 다시 보내면 된다 (lib/worklog-check.ts)
   if (isWorklogChannel(record.channel)) {
     // 종류는 시간 옆 뱃지가 된다 — 빠지면 그 기록만 뱃지 없이 섞이므로 받지 않는다
-    if (!isWorklogType(record.type)) return json({ error: `type은 ${WORKLOG_TYPES.join("·")} 가운데 하나여야 합니다` }, 422);
+    if (!isWorklogType(record.type)) return json({ error: `type은 ${WORKLOG_TYPES.join(", ")} 가운데 하나여야 합니다` }, 422);
     // 영어 화면은 보낸 영어판을 그대로 쓴다 — 빠지면 영어 화면에 한국어가 섞인다
     const problems = [...worklogProblems([record.caption, record.intent]), ...englishProblems(record)];
     if (problems.length) return json({ error: "작업 기록 문장을 고쳐 다시 보내 주세요", problems }, 422);

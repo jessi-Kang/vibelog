@@ -9,7 +9,7 @@
     "image": "/media/lab/ai-tools/claude-projects-threads.png",
     "width": 1800,
     "height": 750,
-    "imageNote": "Claude Code 문서의 Projects 구조 그림 — 사용자가 프로젝트 대화에 말하면 Claude가 답하거나 스레드를 열고, 스레드마다 클라우드 세션·브랜치·PR이 따로 있으며, 개요 창이 스레드 상태(검토 준비, 사용자 대기, 작업 중, 쉬는 중)를 모아 보여 준다.",
+    "imageNote": "Claude Code 문서의 Projects 구조 그림 — 사용자가 프로젝트 대화에 말하면 Claude가 답하거나 스레드를 열고, 스레드마다 클라우드 세션과 브랜치, PR이 따로 있으며, 개요 창이 스레드 상태(검토 준비, 사용자 대기, 작업 중, 쉬는 중)를 모아 보여 준다.",
     "imageCredit": {
       "name": "Claude Code 문서",
       "url": "https://code.claude.com/docs/ko/claude-projects"
@@ -96,7 +96,7 @@
     "at": "2026-12-12T14:54:51Z",
     "tool": "Claude Projects",
     "task": "vibelog 운영",
-    "text": "스레드 탭은 스레드를 진행 중·유휴·해결됨으로 나눠 보여 준다. 스레드마다 지금 하는 일 한 줄, 연 PR 번호, 병합된 PR 수, 만든 시안이 붙어 있어서 ==일이 어디까지 됐는지 한눈에 보인다==.",
+    "text": "스레드 탭은 스레드를 진행 중, 유휴, 해결됨으로 나눠 보여 준다. 스레드마다 지금 하는 일 한 줄, 연 PR 번호, 병합된 PR 수, 만든 시안이 붙어 있어서 ==일이 어디까지 됐는지 한눈에 보인다==.",
     "textEn": "The Threads tab in Claude Projects groups threads into in progress, idle, and resolved. Each thread shows one line about what it's doing now, the PRs it opened, how many were merged, and the mockups it made, so ==I could see at a glance how far each piece of work had come==.",
     "image": "/media/lab/ai-tools/claude-projects-thread-status-v2.png",
     "width": 922,
@@ -109,7 +109,7 @@
         "h": 0.16
       }
     ],
-    "imageNote": "Claude Projects의 스레드 탭 — 위에 아티팩트 카드 줄, 아래에 진행 중 1(이 메모를 저장하는 스레드, PR #112·#113), 유휴 2(병합된 PR 5개·34개, 시안 썸네일), 해결됨 21로 스레드가 상태별로 묶여 있다."
+    "imageNote": "Claude Projects의 스레드 탭 — 위에 아티팩트 카드 줄, 아래에 진행 중 1(이 메모를 저장하는 스레드, PR #112와 #113), 유휴 2(병합된 PR 5개와 34개, 시안 썸네일), 해결됨 21로 스레드가 상태별로 묶여 있다."
   },
   {
     "id": "2026-12-12-projects-reaction",

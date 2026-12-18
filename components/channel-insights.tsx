@@ -1307,10 +1307,10 @@ function HoverBubble({ tip }: { tip: Tip | null }) {
 const TIP_LABEL = "cursor-help underline decoration-line-strong decoration-dotted decoration-1 underline-offset-[3px]";
 
 const NOTES: Record<string, [string, string]> = {
-  views7: ["최근 7일 동안 릴스·게시물·스토리가 화면에 나온 횟수", "Times your reels, posts and stories were shown in the last 7 days"],
+  views7: ["최근 7일 동안 릴스, 게시물, 스토리가 화면에 나온 횟수", "Times your reels, posts and stories were shown in the last 7 days"],
   reach7: ["최근 7일 동안 한 번이라도 본 계정 수", "Accounts that saw anything in the last 7 days"],
   saves7: ["최근 7일 동안 저장된 횟수", "Saves in the last 7 days"],
-  engaged7: ["최근 7일 동안 좋아요·댓글·저장·공유를 한 계정 수", "Accounts that liked, commented, saved or shared in the last 7 days"],
+  engaged7: ["최근 7일 동안 좋아요, 댓글, 저장, 공유를 한 계정 수", "Accounts that liked, commented, saved or shared in the last 7 days"],
   followers: ["지금 팔로워 수", "Current followers"],
   plays: ["재생된 횟수, 사진은 화면에 나온 횟수", "Plays, or times shown for photos"],
   reach: ["이 게시물을 본 계정 수", "Accounts that saw this post"],
@@ -1325,10 +1325,10 @@ const NOTES: Record<string, [string, string]> = {
 };
 /** 유튜브에서 뜻이 다른 값 (scripts/channel-insights-youtube.ts) */
 const NOTES_YT: Record<string, [string, string]> = {
-  views7: ["최근 7일 동안 영상·쇼츠가 조회된 횟수. 쇼츠는 재생이 시작될 때마다 셉니다", "Views of your videos and Shorts in the last 7 days. A Short counts each time it starts playing"],
+  views7: ["최근 7일 동안 영상과 쇼츠가 조회된 횟수. 쇼츠는 재생이 시작될 때마다 셉니다", "Views of your videos and Shorts in the last 7 days. A Short counts each time it starts playing"],
   minutes7: ["최근 7일 동안 본 시간의 합", "Total watch time in the last 7 days"],
   subs7: ["최근 7일 동안 구독한 수와 구독을 취소한 수", "Subscribers gained and lost in the last 7 days"],
-  engaged7: ["최근 7일 동안 좋아요·댓글·공유를 받은 수", "Likes, comments and shares in the last 7 days"],
+  engaged7: ["최근 7일 동안 좋아요, 댓글, 공유를 받은 수", "Likes, comments and shares in the last 7 days"],
   followers: ["지금 구독자 수", "Current subscribers"],
   plays: ["조회수. 쇼츠는 재생이 시작되거나 다시 시작될 때마다 셉니다", "Views. A Short counts each time it starts or restarts"],
   reach: ["첫 장면을 넘겨 실제로 본 조회", "Views that went past the first moments"],

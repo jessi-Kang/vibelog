@@ -118,7 +118,7 @@ export function CommitHeatmap({
       // 합계는 안 읽는다 — 바로 옆 통계 줄이 같은 숫자를 이미 말한다
       aria-label={
         lang === "ko"
-          ? `최근 ${days}일 기록 격자 — 커밋·게시물·메모, 글이 나온 칸은 흰색, 가로 24시간, 세로 하루`
+          ? `최근 ${days}일 기록 격자 — 커밋과 게시물, 메모를 칠하고 글이 나온 칸은 흰색, 가로 24시간, 세로 하루`
           : `activity grid, last ${days} days — commits, posts and notes, white where a log went up, 24 hours across, one day per row`
       }
     >

@@ -70,7 +70,7 @@ const MEDIA_TYPES: Record<string, string> = { png: "image/png", jpg: "image/jpeg
 export async function putPendingMedia(topic: string, name: string, bytes: Buffer): Promise<string> {
   checkTopic(topic);
   const m = /^([A-Za-z0-9_-]{1,80})\.(png|jpe?g|webp)$/.exec(name);
-  if (!m) throw new Error("그림 파일 이름은 영문·숫자와 png·jpg·webp만 받습니다");
+  if (!m) throw new Error("그림 파일 이름은 영문과 숫자, 확장자 png, jpg, webp만 받습니다");
   const b = await put(`${LAB_PENDING}${topic}/media/${name}`, bytes, { access: "public", addRandomSuffix: true, contentType: MEDIA_TYPES[m[2]] });
   return b.url;
 }

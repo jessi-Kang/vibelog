@@ -5,7 +5,7 @@ import { getDevlogs, getProjects, getShorts } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "쇼츠",
-  description: "화면이 바뀐 날의 데브로그를 세로 영상으로 — 대본·음성·화면까지 자동 생성한 쇼츠 모음.",
+  description: "화면이 바뀐 날의 데브로그를 세로 영상으로 — 대본과 음성, 화면까지 자동 생성한 쇼츠 모음.",
   alternates: { canonical: "/shorts" },
 };
 
