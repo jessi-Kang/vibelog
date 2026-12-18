@@ -22,6 +22,7 @@ import path from "node:path";
 import type { ChannelInsights, PostSnap, WeekSums } from "../lib/channel-insights";
 import { writeLiveStats, type LiveVideo } from "../lib/channel-live";
 import { isShort } from "../lib/channel-youtube";
+import { isWorklogChannel } from "../lib/worklog";
 import { insightDay, loadInsights, saveInsights } from "./channel-insights";
 
 const DATA = "https://www.googleapis.com/youtube/v3";
@@ -230,7 +231,7 @@ async function main(): Promise<void> {
     return;
   }
   const channels = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content", "channels.json"), "utf8")) as { slug: string; platform: string; url?: string }[];
-  const bySlug = new Map(channels.filter((c) => c.platform === "youtube" && !c.slug.startsWith("test-")).map((c) => [handleOf(c.url), c.slug]));
+  const bySlug = new Map(channels.filter((c) => c.platform === "youtube" && !c.slug.startsWith("test-") && !isWorklogChannel(c.slug)).map((c) => [handleOf(c.url), c.slug]));
   const now = new Date();
   const day = insightDay(now);
   let found = 0;
