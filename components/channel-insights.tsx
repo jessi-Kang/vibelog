@@ -176,7 +176,11 @@ function Group({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function Panel({ title, tag, note, children }: { title: ReactNode; tag?: ReactNode; note?: ReactNode; children?: ReactNode }) {
+/**
+ * edged — 안의 마지막 덩어리(표 밑줄·테두리 상자·숫자 칸 줄)가 이미 선으로 끝나는 판. 데이터와 안내 문구 사이에는 선을 하나만 둔다:
+ * 데이터가 선으로 끝나면 안내 문구는 선 없이 간격으로만 떼고, 아니면 안내 문구 위에 선을 긋는다 (12/19 — 검색어 표 밑줄 아래에 안내 문구 선이 또 그어져 선이 두 줄로 보였다)
+ */
+function Panel({ title, tag, note, edged = false, children }: { title: ReactNode; tag?: ReactNode; note?: ReactNode; edged?: boolean; children?: ReactNode }) {
   const inGroup = useContext(GroupCtx);
   return (
     <section className={inGroup ? "flex min-w-0 flex-col gap-3 px-3 py-5 sm:px-[18px] sm:py-6" : "flex min-w-0 flex-col gap-3 rounded-lg border border-line bg-panel p-3 sm:p-[18px]"}>
@@ -185,7 +189,7 @@ function Panel({ title, tag, note, children }: { title: ReactNode; tag?: ReactNo
         {tag && <span className="whitespace-nowrap rounded-full border border-line-strong px-2 text-2xs text-muted">{tag}</span>}
       </div>
       {children}
-      {note && <InfoNote divided>{note}</InfoNote>}
+      {note && <InfoNote divided={!edged} className={edged ? "mt-1" : ""}>{note}</InfoNote>}
     </section>
   );
 }
@@ -1568,7 +1572,7 @@ function SearchPanel({ search, posts, en, onOpen }: { search: ChannelSearch; pos
     [en ? "Avg. rank" : "평균 순위", SEARCH_TIP.position[en ? 1 : 0], w.position !== undefined ? w.position.toFixed(1) : "—"],
   ];
   return (
-    <Panel title={en ? "Google Search" : "구글 검색"} note={sinceNote}>
+    <Panel title={en ? "Google Search" : "구글 검색"} note={sinceNote} edged>
       <div className="grid grid-cols-3 border-y border-line">
         {kpi.map(([name, tip, v, sub], i) => (
           <div key={name} className={`flex min-w-0 flex-col gap-1 py-2.5 ${i ? "border-l border-line px-3 sm:px-4" : "pr-3"}`}>
@@ -1798,6 +1802,7 @@ export function ChannelInsights({ channel, data: raw, known }: { channel: string
         <Panel
           title={en ? `${tw(t.reel, true)}s by week posted: cumulative ${t.yt ? "views" : "plays"}` : `올린 주별 ${tw(t.reel, false)} 누적 ${tw(t.plays, false)}`}
           note={en ? "Empty: that day hasn't come yet, or it was before tracking began" : "빈 칸: 아직 그날째가 안 됐거나 기록을 시작하기 전"}
+          edged
         >
           <CohortTable cohorts={cohorts} en={en} onOpen={open} />
         </Panel>
@@ -1824,6 +1829,7 @@ export function ChannelInsights({ channel, data: raw, known }: { channel: string
               ? `Under 100 ${t.yt ? "views" : "plays"}: — · shared scale`
               : `${tw(t.plays, false)} 100 미만은 — · 네 칸 같은 눈금`
           }
+          edged
         >
           <ReactionMultiples posts={allByN} en={en} />
         </Panel>
