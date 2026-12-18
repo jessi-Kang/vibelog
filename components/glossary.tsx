@@ -67,21 +67,21 @@ const GLOSSARY: Record<string, Record<Lang, Entry>> = {
   lablog: {
     ko: {
       term: "랩로그",
-      note: "프로젝트도 채널도 아닌 기록을 주제별로 모아 쓰는 글입니다. 쓰던 도구와 하던 일을 붙인 짧은 메모가 한 주제에 3개 모이면 바로, 앞의 메모와 같은 날 데브로그를 함께 읽고 글 한 편으로 씁니다.",
+      note: "프로젝트도 채널도 아닌 기록을 주제별로 모아 쓰는 글입니다. 쓰던 도구와 하던 일을 붙인 짧은 메모가 한 주제에 쌓이다가 같은 도구, 같은 일로 이야기가 묶이면 글 한 편으로 씁니다.",
     },
     en: {
       term: "lab logs",
-      note: "Posts written from records that are neither a project nor a channel, sorted by topic. Once a topic has three short notes, each tagged with the tool and the task, the run reads them right away alongside earlier notes and the same day's devlogs and writes one post.",
+      note: "Posts written from records that are neither a project nor a channel, sorted by topic. Short notes, each tagged with the tool and the task, pile up in a topic, and once they share one tool or one task they become one post.",
     },
   },
   channellog: {
     ko: {
       term: "채널로그",
-      note: "GitHub 없이 운영하는 SNS 채널의 제작기입니다. 게시물을 올릴 때마다 캡션과 형식, 만들 때 하려던 것을 기록으로 받아 두었다가, 게시물이 3개 모이면 바로 글 한 편으로 씁니다.",
+      note: "GitHub 없이 운영하는 SNS 채널의 제작기입니다. 게시물을 올릴 때마다 캡션과 형식, 만들 때 하려던 것을 기록으로 받아 두었다가, 게시물과 작업 기록이 한 이야기로 묶이면 글 한 편으로 씁니다.",
     },
     en: {
       term: "channel logs",
-      note: "The making-of for social channels I run without GitHub. Each post sends a record (caption, format, what I meant to do), and once three posts gather, the run writes them up right away as one post.",
+      note: "The making-of for social channels I run without GitHub. Each post sends a record (caption, format, what I meant to do), and once the posts and work notes tell one story, they become one post.",
     },
   },
   shorts: {

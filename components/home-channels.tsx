@@ -71,8 +71,8 @@ export function HomeChannels({
           title={en ? "No public channel logs yet" : "공개한 채널로그가 아직 없습니다"}
           body={
             en
-              ? "The first channel log is written as soon as three posts have piled up."
-              : "게시물이 3개 모이면 바로 첫 채널로그가 나옵니다."
+              ? "The first channel log comes once a few posts tell one story."
+              : "게시물이 한 이야기로 묶이면 첫 채널로그가 나옵니다."
           }
         />
       </section>
