@@ -3,14 +3,11 @@
  * 보내는 쪽은 Zapier의 Webhooks 단계처럼 키를 가진 자동화뿐이다 (`Authorization: Bearer <CHANNEL_INGEST_KEY>`).
  *
  * 받은 기록은 글이 되기 전에 비밀 키 검사를 지난다. 끼워 넣은 지시는 여기서 막지 않는다: 프롬프트는
- * 원래 AI에게 하는 말이라 그 검사에 걸리는 것이 정상이다. 대신 밤 실행이 프롬프트를 지시가 아닌 인용
- * 재료로 넘기고, 완성된 글은 지금 데브로그와 같은 발행 전 검사를 거친다.
+ * 원래 AI에게 하는 말이라 그 검사에 걸리는 것이 정상이다. 대신 글을 쓰는 쪽이 프롬프트를 지시가 아닌 인용
+ * 재료로 넘기고(세션이 쓸 때도 같다), 완성된 글은 지금 데브로그와 같은 발행 전 검사를 거친다.
  */
 import { timingSafeEqual } from "node:crypto";
-import { after } from "next/server";
-import { pendingChannelPosts } from "@/lib/channel-pending";
-import { dispatch } from "@/lib/dispatch";
-import { ChannelRecordError, parseChannelRecord, skipsChannelLog } from "@/lib/channel-record";
+import { ChannelRecordError, parseChannelRecord } from "@/lib/channel-record";
 import { hasBlob, storeChannelRecord } from "@/lib/channel-store";
 import { fillYoutubeRecord } from "@/lib/channel-youtube";
 import { checkSafety, fmtSafety } from "@/scripts/safety";
@@ -79,16 +76,7 @@ export async function POST(req: Request) {
   }
 
   const r = await storeChannelRecord(await fillYoutubeRecord(record));
-  // 글이 되지 않은 게시물이 3개 모였으면 채널로그를 바로 쓰는 실행을 띄운다 (12/14) — 하루치 실행을
-  // 기다리지 않는다. 답은 먼저 보내고 뒤에서 센다. 못 띄우면 1시간마다 도는 인식 배치가 다시 본다
-  if (!r.duplicate && !skipsChannelLog(record.channel)) {
-    after(async () => {
-      try {
-        if ((await pendingChannelPosts(record.channel)).length >= 3) await dispatch("devlog.yml", { logs: "true" });
-      } catch (err) {
-        console.warn("[channel] 채널로그 실행을 띄우지 못함", (err as Error).message.slice(0, 120));
-      }
-    });
-  }
+  // 채널로그는 여기서 띄우지 않는다 — 맥락이 묶일 때 세션이 쓴다 (scripts/channel-source.ts, 12/19).
+  // 게시물 3개가 모이면 API 실행을 띄우던 때는 서로 이어지지 않는 게시물도 개수만 차면 한 글이 됐다
   return json({ ok: true, key: r.key, duplicate: r.duplicate, images: r.images, imageFailures: r.imageFailures, ...(r.video !== undefined ? { video: r.video } : {}) }, r.duplicate ? 200 : 201);
 }
