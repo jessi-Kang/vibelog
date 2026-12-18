@@ -221,7 +221,7 @@ export function MediaLightbox({
           ))}
         </div>
       )}
-      {/* 오른쪽 위 줄 — 공유·숨김(관리자에게만)·닫기. 한 줄에 세워 방문자에게 숨김 자리가 비어 보이지 않게 한다 */}
+      {/* 오른쪽 위 줄 — 공유·숨김(관리자에게만)·닫기. 한 줄에 두어 방문자에게 숨김 자리가 비어 보이지 않게 한다 */}
       <div
         onClick={(e) => e.stopPropagation()}
         className={`absolute right-4 top-[max(1rem,env(safe-area-inset-top))] z-10 flex items-start gap-2 md:right-8 md:top-8 md:gap-3 ${overlayCls}`}

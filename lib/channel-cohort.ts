@@ -60,7 +60,7 @@ export function followersAt(days: InsightsView["days"], postedAt: string): numbe
   return before ?? same;
 }
 
-/** 릴스(유튜브는 영상)만 묶는다 — 사진은 재생 대신 조회라 한 줄에 세우면 중앙값이 흔들린다 */
+/** 릴스(유튜브는 영상)만 묶는다 — 사진은 재생 대신 조회라 한 줄에 두면 중앙값이 흔들린다 */
 export function buildCohorts(data: Pick<InsightsView, "posts" | "days">): Cohort[] {
   const rows: CohortRow[] = data.posts
     .filter((p) => p.type === "reel")
