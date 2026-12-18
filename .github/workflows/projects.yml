@@ -132,15 +132,3 @@ jobs:
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
 
-      # 게시물·메모가 3개 모인 채널·주제가 있으면 채널로그·랩로그를 바로 쓰는 실행을 띄운다 (12/14).
-      # 채널 게시물은 기록을 받는 라우트가 먼저 띄우고, 세션이 Blob에 올리는 실험실 메모는 여기서 받는다.
-      # 검사는 비용이 없고, 같은 원료로는 다시 띄우지 않는다 (scripts/logs-ready.ts)
-      - name: Dispatch channel and lab logs
-        id: logs
-        run: npx tsx scripts/logs-ready.ts || echo "logs-ready 실패 — 다음 회차에 다시 본다"
-        env:
-          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
-      - if: steps.logs.outputs.ready == '1'
-        run: gh workflow run devlog.yml --ref main -f logs=true
-        env:
-          GH_TOKEN: ${{ github.token }}

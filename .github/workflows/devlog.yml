@@ -15,7 +15,7 @@ on:
     # /api/cron/devlog를 부르고, 그 라우트가 여기를 workflow_dispatch로
     # 띄운다 (guard: true). 아래 예약은 그 시계가 죽었을 때의 예비다.
     # 12/14부터 새벽 4시 — 새벽까지 작업하는 날이 많아 23:00에 돌면 그 뒤 커밋이 다음 날 글로 넘어갔다.
-    # 채널로그·랩로그는 여기서 기다리지 않고 원료가 모이면 바로 쓴다 (아래 logs 입력)
+    # 채널로그·랩로그는 여기서 쓰지 않는다 — 맥락이 묶일 때 세션이 쓴다 (아래 logs·lab 입력은 API로 손으로 쓸 때만)
     - cron: "0 19 * * *" # 04:00 KST — 정시
     - cron: "30 19 * * *" # 04:30 KST
     - cron: "0 20 * * *" # 05:00 KST
@@ -61,7 +61,7 @@ on:
         required: false
         default: ""
       logs:
-        description: "채널로그만 지금 쓰기 — 게시물 3개가 모인 채널의 글을 바로 쓴다. 채널 기록을 받는 라우트와 인식 배치(scripts/logs-ready.ts)가 띄운다 (채널마다 Opus 1–2번). 랩로그는 메모를 받은 세션이 직접 쓴다"
+        description: "채널로그를 API로 지금 쓰기 — 글이 안 된 게시물을 채널마다 한 글로 묶는다 (채널마다 Opus 1–2번, 비용이 든다). 평소에는 맥락이 묶일 때 세션이 직접 쓴다(scripts/channel-source.ts), 랩로그도 같다"
         required: false
         type: boolean
         default: false
