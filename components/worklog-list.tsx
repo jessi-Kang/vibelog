@@ -147,7 +147,7 @@ export function WorklogList({ slug, items: published, privateView = false }: { s
                       </span>
                     )}
                     {/* 공유·숨김은 리서치 줄과 같은 크기·간격으로 — 숨김 상태는 눈 아이콘이 보여 준다 */}
-                    <span className="ml-auto flex flex-none items-center gap-3">
+                    <span className="-mr-[7px] ml-auto flex flex-none items-center gap-3">
                       {!w.hidden && <ShareButton path={`/s/w/${slug}/${w.key}`} />}
                       <VisibilityToggle kind="wlog" id={wlogId(slug, w.key)} hidden={Boolean(w.hidden)} name={{ ko: label }} />
                     </span>

@@ -167,10 +167,13 @@ export function VisibilityToggle({
         disabled={busy || pending !== null}
         aria-label={label}
         title={label}
-        className={`hit relative grid cursor-pointer place-items-center border transition-colors duration-150 disabled:cursor-default ${
-          size === "lg" ? "h-9 w-9 rounded-md bg-panel/95 md:h-13 md:w-13 md:rounded-lg" : size === "sm" ? "h-[22px] w-[22px] rounded-md" : "h-[30px] w-[30px] rounded-lg"
+        className={`hit relative grid cursor-pointer place-items-center transition-colors duration-150 disabled:cursor-default ${
+          size === "lg" ? "h-9 w-9 rounded-md border bg-panel/95 md:h-13 md:w-13 md:rounded-lg" : size === "sm" ? "h-[22px] w-[22px] rounded-md" : "h-[30px] w-[30px] rounded-lg"
         } ${
-          shownHidden ? "border-warn/50 text-warn hover:bg-warn-soft" : "border-line-strong text-muted hover:bg-panel2 hover:text-ink"
+          // 팝업(lg)은 영상·사진 위에 떠서 판이 있어야 보인다. 나머지 자리는 테두리 없이 아이콘만 둔다 (12/18)
+          size === "lg"
+            ? shownHidden ? "border-warn/50 text-warn hover:bg-warn-soft" : "border-line-strong text-muted hover:bg-panel2 hover:text-ink"
+            : shownHidden ? "text-warn hover:text-warn/80" : "text-muted hover:text-ink"
         } ${pending !== null || busy ? "opacity-50" : ""}`}
       >
         {shownHidden ? <EyeOff size={size === "lg" ? 20 : size === "sm" ? 13 : 16} /> : <Eye size={size === "lg" ? 20 : size === "sm" ? 13 : 16} />}

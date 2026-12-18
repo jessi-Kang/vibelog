@@ -154,7 +154,7 @@ export function ShareLink() {
 
 /**
  * 콘텐츠 하나의 공유 — 글·리서치 제목 줄, 프로젝트·채널·주제 이름 줄, 메모 카드, 팝업 위쪽 줄.
- * 크기와 테두리는 옆에 서는 숨김 눈 아이콘(components/visibility-toggle.tsx)과 같다. 팝업 안에서는 size="lg"로
+ * 크기는 옆에 서는 숨김 눈 아이콘(components/visibility-toggle.tsx)과 같다. 팝업 안에서는 size="lg"로
  * 닫기 버튼과 맞춘다.
  */
 export function ShareButton({ path, size = "md", className = "" }: { path: string; size?: "md" | "lg"; className?: string }) {
@@ -172,8 +172,8 @@ export function ShareButton({ path, size = "md", className = "" }: { path: strin
         }}
         aria-label={lang === "en" ? "Share link" : "링크 공유"}
         title={lang === "en" ? "Share link" : "링크 공유"}
-        className={`hit relative grid cursor-pointer place-items-center border text-muted transition-colors duration-150 hover:text-ink ${
-          size === "lg" ? "h-9 w-9 rounded-md border-line bg-panel/95 text-ink-soft hover:bg-panel2 md:h-13 md:w-13 md:rounded-lg" : "h-[30px] w-[30px] rounded-lg border-line-strong hover:bg-panel2"
+        className={`hit relative grid cursor-pointer place-items-center rounded-lg text-muted transition-colors duration-150 hover:text-ink ${
+          size === "lg" ? "h-9 w-9 rounded-md border border-line bg-panel/95 text-ink-soft hover:bg-panel2 md:h-13 md:w-13 md:rounded-lg" : "h-[30px] w-[30px]"
         }`}
       >
         <ShareIcon size={size === "lg" ? 20 : 16} done={state === "copied"} />

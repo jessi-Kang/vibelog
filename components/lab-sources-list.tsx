@@ -261,7 +261,7 @@ export function LabResearchList({ topic, research: publicResearch }: { topic: st
               </span>
             </Link>
             {/* 공유·숨김은 줄 링크 밖에 둔다 — 링크 안의 버튼은 누르면 페이지로 넘어간다. 숨김 상태는 눈 아이콘이 보여 준다 */}
-            <span className="flex flex-none items-center gap-3 pt-3">
+            <span className="-mr-[7px] flex flex-none items-center gap-3 pt-3">
               {!r.hidden && <ShareButton path={r.href} />}
               <VisibilityToggle kind="research" id={`${topic}/${r.id}`} hidden={Boolean(r.hidden)} name={{ ko: r.title, en: r.titleEn }} />
             </span>
