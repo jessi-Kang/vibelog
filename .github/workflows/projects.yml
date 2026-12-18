@@ -72,13 +72,15 @@ jobs:
       # 유튜브 성과를 새벽 4시 한 번이 아니라 매시간 읽는다 — 채널을 연 뒤 한동안만 (12/18, 끝나는 날은 아래 UNTIL 한 곳).
       # 성과 탭 값(조회·시청·넘긴 비율)은 굳은 날(사흘 전)까지만 적으므로 자주 읽어도 그 값은 하루에 한 번 늘어난다 —
       # 새 날은 유튜브 하루가 끝나는 KST 오후 5시부터 받을 수 있어, 새벽 4시를 기다리지 않고 그날 저녁에 들어온다.
-      # 구독자 수는 읽을 때마다 바뀐다. Google API 무료 할당량 안이라 비용이 없다. 실패해도 인식 배치는 계속한다
+      # 구독자 수와 영상의 지금 조회·좋아요·댓글(성과 탭 "지금 값" 판, Blob — 커밋하지 않는다)은 읽을 때마다 바뀐다. Google API 무료 할당량 안이라 비용이 없다. 실패해도 인식 배치는 계속한다
       - name: Read YouTube insights (for a while)
         env:
           UNTIL: "2027-01-15"
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          # 영상의 지금 조회·좋아요·댓글을 Blob에 올린다 (lib/channel-live.ts)
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
         run: |
           if [ "$(TZ=Asia/Seoul date +%F)" \> "$UNTIL" ]; then echo "유튜브 자주 읽기 기간이 끝났습니다 ($UNTIL)"; exit 0; fi
           npx tsx scripts/channel-insights-youtube.ts || echo "youtube insights 단계 실패 — 건너뜀"

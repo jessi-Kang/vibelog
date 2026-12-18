@@ -22,6 +22,8 @@ import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { shareCpostPath } from "./share";
 import { POST_COVER, PlayMark, StackMark, postMedia, postMediaLabel } from "./channel-posts-grid";
 import { useLiveHidden } from "./live-hidden";
+import { LiveNow } from "./channel-live-now";
+import type { ChannelPostRef } from "@/lib/content";
 import { usePrivate } from "./private-data";
 import { InfoNote } from "./ui";
 import { HighlightText } from "@/components/highlight-text";
@@ -1613,7 +1615,7 @@ export function InsightsAsOf({ updatedAt, platform }: { updatedAt: string; platf
   );
 }
 
-export function ChannelInsights({ channel, data: raw }: { channel: string; data: InsightsView }) {
+export function ChannelInsights({ channel, data: raw, known }: { channel: string; data: InsightsView; known?: Pick<ChannelPostRef, "permalink" | "postedAt" | "n">[] }) {
   const { lang } = useLang();
   // 관리자가 방금 숨긴 게시물은 방문자 화면의 그래프·카드에서 뺀다 (components/live-hidden.tsx)
   const live = useLiveHidden();
@@ -1779,6 +1781,10 @@ export function ChannelInsights({ channel, data: raw }: { channel: string; data:
             ))}
           </ol>
         </Panel>
+      )}
+      {/* 유튜브는 굳기 전 지금 값을 따로 판에 — 아래 표는 사흘 전까지의 확정값이다 (components/channel-live-now.tsx) */}
+      {data.platform === "youtube" && known && (
+        <LiveNow channel={channel} known={known} colors={Object.fromEntries(data.posts.filter((p) => p.color).map((p) => [p.code, p.color as number]))} />
       )}
       {(data.posts.length > 0 || cohorts.length > 0 || hasLines) && (
       <Group label={en ? "Posts" : "게시물"}>

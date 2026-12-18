@@ -18,6 +18,7 @@ import { VisibilityToggle } from "@/components/visibility-toggle";
 import { ShareButton } from "@/components/share";
 import { PrivateRepoLogs } from "@/components/private-repo-logs";
 import { ChannelInsights, InsightsAsOf } from "@/components/channel-insights";
+import { LiveNow } from "@/components/channel-live-now";
 import { buildInsightsView, insightsPending } from "@/lib/channel-insights";
 import { readChannelInsights, readChannelPlan, readChannelSearch } from "@/lib/channel-insights-file";
 import { CHANNEL_ICONS, PLATFORM_NAME, allChannels, channelOf, platformUrl, type ChannelInfo } from "@/lib/channels";
@@ -46,6 +47,7 @@ export function ChannelView({ channel, logs, hidden = false, tab }: { channel: C
   const siblings = allChannels().filter((c) => c.slug !== channel.slug && c.name === channel.name && !c.slug.startsWith("test-") && !isHiddenChannel(c.slug));
   // 성과 값이 있는 채널만 "성과" 탭을 둔다 (밤 실행 scripts/channel-insights.ts가 쌓는다)
   const store = readChannelInsights(channel.slug);
+  const known = posts.map((p) => ({ postedAt: p.postedAt, ...(p.permalink ? { permalink: p.permalink } : {}), ...(p.n ? { n: p.n } : {}) }));
   const view = store ? buildInsightsView(store, posts) : undefined;
   const plan = readChannelPlan(channel.slug);
   const search = readChannelSearch(channel.slug);
@@ -201,8 +203,19 @@ export function ChannelView({ channel, logs, hidden = false, tab }: { channel: C
               ? [
                   insightsPending(insights, firstPostAt) && !insights.search
                     ? // 집계된 값이 없을 때 0 칸과 눈금만 있는 그래프를 그리면 성과가 0인 채널처럼 보였다 (12/17)
-                      { key: "insights", ko: "성과", en: "Insights", body: <EmptyState fill title={<T ko="집계 중" en="Counting" />} /> }
-                    : { key: "insights", ko: "성과", en: "Insights", body: <ChannelInsights channel={channel.slug} data={insights} />, aside: <InsightsAsOf updatedAt={insights.updatedAt} platform={insights.platform} /> },
+                      {
+                        key: "insights",
+                        ko: "성과",
+                        en: "Insights",
+                        // 유튜브는 굳은 값이 없어도 지금 조회·좋아요·댓글이 있으면 그것을 그린다 (components/channel-live-now.tsx)
+                        body:
+                          insights.platform === "youtube" ? (
+                            <LiveNow channel={channel.slug} known={known} fallback={<EmptyState fill title={<T ko="집계 중" en="Counting" />} />} />
+                          ) : (
+                            <EmptyState fill title={<T ko="집계 중" en="Counting" />} />
+                          ),
+                      }
+                    : { key: "insights", ko: "성과", en: "Insights", body: <ChannelInsights channel={channel.slug} data={insights} known={known} />, aside: <InsightsAsOf updatedAt={insights.updatedAt} platform={insights.platform} /> },
                 ]
               : []),
           ]}
