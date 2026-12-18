@@ -73,11 +73,11 @@ export function ProjectView({
           <h1 className="relative -top-0.5 max-[359px]:-top-px m-0 min-w-0 flex-[1_1_auto] text-xl font-bold tracking-[-.01em] [overflow-wrap:anywhere] text-accent lg:-top-px lg:text-[26px]">
             <T ko={project.name} en={project.nameEn ?? project.name} />
           </h1>
-          <div data-name-buttons className="ml-auto flex h-[1lh] flex-none items-center gap-0.5 text-xl group-data-[wrapped]:translate-x-[35px] lg:text-[26px]">
+          <div data-name-buttons className="ml-auto flex h-[1lh] flex-none items-center gap-0.5 hit-pair text-xl group-data-[wrapped]:translate-x-[35px] lg:text-[26px]">
             {!hidden && <ShareButton path={`/projects/${project.slug}`} />}
             <VisibilityToggle kind="project" id={project.slug} hidden={hidden} name={{ ko: project.name, en: project.nameEn }} />
           </div>
-          <span className="absolute right-0 top-0 flex h-[1lh] items-center text-xl lg:text-[26px]">
+          <span className="pointer-events-none absolute right-0 top-0 flex h-[1lh] items-center text-xl lg:text-[26px]">
             <ProjectIcon
               icon={project.icon}
               style={{ color: project.color ?? projectColor(project.slug) }}

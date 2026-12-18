@@ -191,6 +191,18 @@ html {
   width: max(44px, calc(100% + 12px));
   height: max(44px, calc(100% + 12px));
 }
+/* 아이콘 버튼 둘을 2px 사이로 붙여 둘 때(.hit-pair — 공유·눈) 가운데로 넓힌 44px 칸은 서로 12px 겹친다.
+   두 버튼 사이 한가운데를 경계로, 앞 버튼은 왼쪽으로, 뒤 버튼은 오른쪽으로 44px을 넓혀 겹치지 않게 한다.
+   버튼이 하나만 있으면(숨긴 것에는 공유가 없다) 그대로 가운데 (12/18) */
+.hit-pair > :first-child:not(:only-child) .hit::after {
+  left: auto;
+  right: calc(var(--pair-gap, 2px) / -2);
+  translate: 0 -50%;
+}
+.hit-pair > :last-child:not(:only-child) .hit::after {
+  left: calc(var(--pair-gap, 2px) / -2);
+  translate: 0 -50%;
+}
 
 .vl-blink {
   animation: vl-blink 1s steps(1) infinite;
