@@ -165,7 +165,7 @@ export function LabResearchView({
         </span>
         {hidden && until && <PublishAt at={until} />}
         {/* 앱으로 설치하면 주소창이 없다 — 공개 전 리서치(관리자 화면)에는 두지 않는다. 숨김 상태는 눈 아이콘이 보여 주고, 누르면 공개·숨김을 바꾼다 */}
-        <span className="-mr-[7px] ml-auto flex items-center gap-3">
+        <span className="-mr-[7px] ml-auto flex items-center gap-0.5">
           {!hidden && <ShareButton path={`/lab/${topic.slug}/r/${r.id}`} />}
           <VisibilityToggle kind="research" id={`${topic.slug}/${r.id}`} hidden={hidden} name={{ ko: r.title, en: r.titleEn }} />
         </span>

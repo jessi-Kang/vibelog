@@ -77,7 +77,7 @@ export function LabNoteCard({
         {n.hidden && n.until && <PublishAt at={n.until} />}
         <span className="ml-auto font-mono text-2xs tabular-nums text-muted">{new Date(new Date(n.at).getTime() + 9 * 3600_000).toISOString().slice(0, 10)}</span>
         {/* 아이콘만 두어 버튼 칸 안쪽 여백(7px)만큼 오른쪽 끝이 들어가 보였다 — 카드 오른쪽 선에 아이콘을 맞춘다 */}
-        <span className="-mr-[7px] flex items-center gap-2">
+        <span className="-mr-[7px] flex items-center gap-0.5">
         {share && topic && n.id && !n.pending && !n.hidden && <ShareButton path={shareNotePath(`${topic}/${n.id}`)} />}
         {topic && n.id && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} name={{ ko: stripHighlights(n.text), en: n.textEn && stripHighlights(n.textEn) }} />}
         </span>

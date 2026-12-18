@@ -80,8 +80,11 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
               {/* 검수 중인 랩로그는 공개 예약이 걸린 숨김이다 — "공개하기"를 누르면 예약을 기다리지 않고 공개된다 (scripts/lab-release.ts) */}
               {reviewAt && <PublishAt at={reviewAt} />}
               {/* 앱으로 설치하면 주소창이 없어 글 주소를 꺼낼 길이 이것뿐이다. 숨긴 글(관리자 화면)에는 두지 않는다 */}
-              {!hidden && <ShareButton path={postPath(d)} />}
-              <VisibilityToggle kind="post" id={`${d.repo}/${d.date}`} hidden={isHiddenPost(d.repo, d.date) || (inReviewNow && override !== "public")} name={{ ko: d.title, en: d.titleEn }} />
+              {/* 아이콘 사이는 다른 자리(소개 카드·리서치·메모·작업 기록)와 같이 버튼 칸 2px — 글리프 사이 16px (12/18) */}
+              <span className="flex items-center gap-0.5">
+                {!hidden && <ShareButton path={postPath(d)} />}
+                <VisibilityToggle kind="post" id={`${d.repo}/${d.date}`} hidden={isHiddenPost(d.repo, d.date) || (inReviewNow && override !== "public")} name={{ ko: d.title, en: d.titleEn }} />
+              </span>
             </span>
           )
         }
