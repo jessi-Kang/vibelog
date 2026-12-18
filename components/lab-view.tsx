@@ -66,11 +66,11 @@ export function LabView({ topic, logs, research, hidden = false, tab }: { topic:
             <h1 className="relative -top-0.5 max-[359px]:-top-px m-0 min-w-0 flex-[1_1_auto] text-xl font-bold tracking-[-.01em] [overflow-wrap:anywhere] lg:-top-px lg:text-[26px]" style={{ color }}>
               <T ko={topic.name} en={topic.nameEn ?? topic.name} />
             </h1>
-            <div data-name-buttons className="ml-auto flex h-[1lh] flex-none items-center gap-0.5 text-xl group-data-[wrapped]:translate-x-[35px] lg:text-[26px]">
+            <div data-name-buttons className="ml-auto flex h-[1lh] flex-none items-center gap-0.5 hit-pair text-xl group-data-[wrapped]:translate-x-[35px] lg:text-[26px]">
               {!hidden && <ShareButton path={`/lab/${topic.slug}`} />}
               <VisibilityToggle kind="lab" id={topic.slug} hidden={hidden} name={{ ko: topic.name, en: topic.nameEn }} />
             </div>
-            <span className="absolute right-0 top-0 flex h-[1lh] items-center text-xl lg:text-[26px]">
+            <span className="pointer-events-none absolute right-0 top-0 flex h-[1lh] items-center text-xl lg:text-[26px]">
               <ProjectIcon icon={labIcon(topic)} style={{ color }} />
             </span>
           </NameRow>
