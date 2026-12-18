@@ -45,9 +45,8 @@ import matter from "gray-matter";
 import { deleteLab, listLab, LAB_PENDING, LAB_REVIEW, putPendingMedia, putPendingNote, putPendingResearch, putReviewLog } from "../lib/lab-blob";
 import { countNotes, labPostText, LAB_STATE_FILE, loadSources, MIN_LAB_NOTES, pickLabWindow, type GeneratedLab, type LabState } from "./lab-log";
 import { checkSafety } from "./safety";
-import { findStyleHits } from "./korean-style";
-import { findEnglishHits } from "./english-style";
 import { headingsOf, postShapeHits, titlesBefore } from "./post-shape";
+import { shapeGate, styleGate } from "./session-gates";
 import { writeRunSection } from "./run-log";
 import { parseResearch, RESEARCH_ID_RE } from "../lib/lab-research";
 import { allLabTopics } from "../lib/lab";
@@ -61,19 +60,6 @@ const rand = () => crypto.randomBytes(3).toString("hex");
 function needTopic(t: string | undefined): string {
   if (!t || !allLabTopics().some((x) => x.slug === t)) throw new Error(`content/lab.json에 없는 주제입니다: ${t} — 새 주제는 그 파일에 한 줄 더한 뒤 올린다`);
   return t;
-}
-
-/** 한국어 문체 목록의 "강" 규칙에 걸리면 올리지 않는다 — 세션이 쓴 메모·리서치·랩로그도 밤 실행 글과 같은 검사를 거친다.
- * 12/16 랩로그 소제목 "게시물 하나를 집어 맡겼습니다"가 검사 없이 올라가 공개됐다. */
-function styleGate(what: string, ...texts: (string | undefined)[]) {
-  const hits = texts.flatMap((t) => (t ? [...findStyleHits(t), ...findEnglishHits(t, { quoted: true })] : [])).filter((h) => h.rule.level === "strong");
-  if (hits.length)
-    throw new Error(`${what} 문장이 표현 검사(한국어·영어)에 걸렸습니다 — 고쳐서 다시 올린다\n${hits.map((h) => `「${h.match}」 ${h.sentence}\n  → ${h.rule.why}`).join("\n")}`);
-}
-
-/** 제목·소제목 꼴 검사(scripts/post-shape.ts) — 랩로그는 앞선 글 제목과 견주고, 리서치는 TITLE_RULE 꼴만 본다 (12/17) */
-function shapeGate(what: string, hits: ReturnType<typeof postShapeHits>) {
-  if (hits.length) throw new Error(`${what} 제목·소제목이 꼴 검사에 걸렸습니다 — 고쳐서 다시 올린다\n${hits.map((h) => `「${h.match}」 ${h.sentence}\n  → ${h.rule.why}`).join("\n")}`);
 }
 
 function mediaName(file: string): string {
