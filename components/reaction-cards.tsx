@@ -73,7 +73,7 @@ export function ReactionCards({ items, en }: { items: ChannelReaction[]; en: boo
             })}
           </dl>
           {r.metrics.every((m) => !m.verdict) && (
-            <InfoNote divided className="mt-3">
+            <InfoNote className="mt-3">
               {en ? `Compared from 5 posts of this format · now ${r.baseCount}` : `같은 형식 5개부터 비교 · 지금 ${r.baseCount}개`}
             </InfoNote>
           )}
