@@ -154,7 +154,8 @@ export function ShareLink() {
 
 /**
  * 콘텐츠 하나의 공유 — 글·리서치 제목 줄, 프로젝트·채널·주제 이름 줄, 메모 카드, 팝업 위쪽 줄.
- * 크기는 옆에 서는 숨김 눈 아이콘(components/visibility-toggle.tsx)과 같다. 팝업 안에서는 size="lg"로
+ * 크기는 옆에 서는 숨김 눈 아이콘(components/visibility-toggle.tsx)과 같다. 둘을 나란히 둘 때 칸 사이는 gap-0.5(2px)로
+ * 둔다 — 칸 안쪽 여백 7px씩이 더해져 글리프 사이가 16px이 된다. gap-3이던 때는 26px이라 따로 떨어져 보였다 (12/18). 팝업 안에서는 size="lg"로
  * 닫기 버튼과 맞춘다.
  */
 export function ShareButton({ path, size = "md", className = "" }: { path: string; size?: "md" | "lg"; className?: string }) {
