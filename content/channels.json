@@ -33,5 +33,13 @@
     "url": "https://www.youtube.com/@jessi_studynote",
     "about": "일본어를 쓰는 사람에게 한국어 낱말과 표현을 알려 주는 유튜브 채널입니다.",
     "aboutEn": "A YouTube channel that teaches Korean words and expressions to Japanese speakers."
+  },
+  {
+    "slug": "jessi-studynote-yt-worklog",
+    "platform": "youtube",
+    "name": "스터디노트 작업 기록",
+    "nameEn": "StudyNote Work Log",
+    "nameManual": true,
+    "url": "https://www.youtube.com/@jessi_studynote"
   }
 ]
