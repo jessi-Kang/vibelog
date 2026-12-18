@@ -62,6 +62,8 @@ export type LightboxMedia = (
   visibility?: LightboxVisibility;
   /** 공유 주소(이 사이트 경로) — 있으면 닫기 옆에 공유 버튼. 숨긴 것이면 그리지 않는다 (components/share.tsx) */
   share?: string;
+  /** 원래 게시물 주소(인스타·유튜브) — 있으면 공유 옆에 원래 게시물로 가는 버튼. 폰의 글 화면에는 캡션 목록이 없어 이것이 원래 게시물로 가는 길이다 (12/18) */
+  origin?: { href: string; name: { ko: string; en: string } };
 };
 
 const UI_HIDE_MS = 2600;
@@ -224,6 +226,22 @@ export function MediaLightbox({
         onClick={(e) => e.stopPropagation()}
         className={`absolute right-4 top-[max(1rem,env(safe-area-inset-top))] z-10 flex items-start gap-2 md:right-8 md:top-8 md:gap-3 ${overlayCls}`}
       >
+        {media.origin && (
+          <a
+            href={media.origin.href}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            aria-label={site.lang === "en" ? `Open on ${media.origin.name.en}` : `${media.origin.name.ko}에서 보기`}
+            className="grid h-9 w-9 place-items-center rounded-md border border-line bg-panel/95 text-ink-soft transition-colors duration-150 hover:bg-panel2 md:h-13 md:w-13 md:rounded-lg"
+          >
+            {/* Tabler external-link */}
+            <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6" />
+              <path d="M11 13l9 -9" />
+              <path d="M15 4h5v5" />
+            </svg>
+          </a>
+        )}
         {media.share && !hiddenNow && <ShareButton path={media.share} size="lg" />}
         {vis && <VisibilityToggle kind={vis.kind} id={vis.id} hidden={hiddenNow} size="lg" name={{ ko: media.label.replace(/^Short: | 쇼츠$/g, "") }} />}
         <button
