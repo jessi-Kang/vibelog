@@ -1,0 +1,1000 @@
+[
+ {
+  "section": "did",
+  "after": 0,
+  "alt": "접는 방식을 고른 묶음에서 프로젝트가 한 줄씩 보이고, 펼친 줄은 성과 숫자와 Result, 인사이트가 먼저 보이며 Problem, Solution, Collaboration은 이름 줄만 보이는 모습입니다.",
+  "altEn": "In a folded group each project is one row; an opened row shows key numbers, Result, and insight first, while Problem, Solution, and Collaboration appear as name rows only.",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 410",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "접힌 묶음에서 줄 하나를 펼치면 성과 숫자와 Result, 인사이트가 먼저 보이고 나머지 단계는 이름 줄로 접혀 있습니다"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "28",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "접힌 묶음"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "40",
+      "width": "350",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "36",
+      "y": "65",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "기간 · 제목 · 부제"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "354",
+      "y": "65",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "▸"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "92",
+      "width": "350",
+      "height": "250",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "36",
+      "y": "117",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "기간 · 제목 · 부제"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "354",
+      "y": "117",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "▾"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "46",
+      "y1": "136",
+      "x2": "46",
+      "y2": "214",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "155",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "성과 숫자"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "181",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Result"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "207",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "인사이트"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "354",
+      "y": "181",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "먼저 보임"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "40",
+      "y": "226",
+      "width": "316",
+      "height": "30",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "54",
+      "y": "246",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Problem"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "326",
+      "y": "246",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "누르면 열림"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "346",
+      "y": "246",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "▸"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "40",
+      "y": "264",
+      "width": "316",
+      "height": "30",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "54",
+      "y": "284",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Solution"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "346",
+      "y": "284",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "▸"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "40",
+      "y": "302",
+      "width": "316",
+      "height": "30",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "54",
+      "y": "322",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Collaboration"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "346",
+      "y": "322",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "▸"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "354",
+      "width": "350",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "36",
+      "y": "379",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "기간 · 제목 · 부제"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "354",
+      "y": "379",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "▸"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 410",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Opening a row in a folded group shows key numbers, Result, and insight first, while the other steps stay folded as name rows"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "28",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Folded group"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "40",
+      "width": "350",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "36",
+      "y": "65",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Dates · Title · Subtitle"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "354",
+      "y": "65",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "▸"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "92",
+      "width": "350",
+      "height": "250",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "36",
+      "y": "117",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Dates · Title · Subtitle"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "354",
+      "y": "117",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "▾"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "46",
+      "y1": "136",
+      "x2": "46",
+      "y2": "214",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "3"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "155",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Key numbers"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "181",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Result"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "60",
+      "y": "207",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Insight"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "354",
+      "y": "181",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "Shown first"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "40",
+      "y": "226",
+      "width": "316",
+      "height": "30",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "54",
+      "y": "246",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Problem"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "326",
+      "y": "246",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Tap to open"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "346",
+      "y": "246",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "▸"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "40",
+      "y": "264",
+      "width": "316",
+      "height": "30",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "54",
+      "y": "284",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Solution"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "346",
+      "y": "284",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "▸"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "40",
+      "y": "302",
+      "width": "316",
+      "height": "30",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "54",
+      "y": "322",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Collaboration"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "346",
+      "y": "322",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "▸"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "354",
+      "width": "350",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "36",
+      "y": "379",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Dates · Title · Subtitle"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "354",
+      "y": "379",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "▸"
+    }
+   ]
+  }
+ },
+ {
+  "section": "fail",
+  "after": 0,
+  "alt": "위치 표시에서 고치기 전에는 접힌 줄을 읽어도 별이 없었고, 고친 뒤에는 접힌 줄에 별이, 묶음에는 섹션보다 작은 점이 붙습니다.",
+  "altEn": "In the position marker, a folded row had no star before the fix; after it, folded rows get a star and each group gets a dot smaller than a section's.",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 250",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "고치기 전에는 접힌 줄에 별이 없었고, 고친 뒤에는 접힌 줄에 별과 묶음 점이 생긴 위치 표시"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "40",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-muted)"
+     },
+     "text": "전"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "210",
+      "y": "40",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-muted)"
+     },
+     "text": "후"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "20",
+      "x2": "195",
+      "y2": "235",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "40",
+      "y1": "70",
+      "x2": "40",
+      "y2": "225",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "40",
+      "cy": "90",
+      "r": "7",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "58",
+      "y": "95",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "섹션"
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "40",
+      "cy": "190",
+      "r": "7",
+      "fill": "var(--color-bg)",
+      "stroke": "var(--color-warn)",
+      "stroke-dasharray": "3 3"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "58",
+      "y": "187",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "접힌 줄"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "58",
+      "y": "209",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "별 없음"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "230",
+      "y1": "70",
+      "x2": "230",
+      "y2": "225",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "230",
+      "cy": "90",
+      "r": "7",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "248",
+      "y": "95",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "섹션"
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "230",
+      "cy": "140",
+      "r": "4",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "248",
+      "y": "145",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "묶음"
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "230,181 232.4,186.8 238.6,187.2 233.8,191.2 235.3,197.3 230,194 224.7,197.3 226.2,191.2 221.4,187.2 227.6,186.8",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "248",
+      "y": "187",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "접힌 줄"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "248",
+      "y": "209",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "별 표시"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 250",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Position marker before and after the fix: folded rows had no star, then got a star along with group dots"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "40",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Before"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "210",
+      "y": "40",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-muted)"
+     },
+     "text": "After"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "20",
+      "x2": "195",
+      "y2": "235",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "40",
+      "y1": "70",
+      "x2": "40",
+      "y2": "225",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "40",
+      "cy": "90",
+      "r": "7",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "58",
+      "y": "95",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Section"
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "40",
+      "cy": "190",
+      "r": "7",
+      "fill": "var(--color-bg)",
+      "stroke": "var(--color-warn)",
+      "stroke-dasharray": "3 3"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "58",
+      "y": "187",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Folded row"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "58",
+      "y": "209",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "No star"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "230",
+      "y1": "70",
+      "x2": "230",
+      "y2": "225",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "230",
+      "cy": "90",
+      "r": "7",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "248",
+      "y": "95",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Section"
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "230",
+      "cy": "140",
+      "r": "4",
+      "fill": "var(--color-ink-soft)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "248",
+      "y": "145",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Group"
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "230,181 232.4,186.8 238.6,187.2 233.8,191.2 235.3,197.3 230,194 224.7,197.3 226.2,191.2 221.4,187.2 227.6,186.8",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "248",
+      "y": "187",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Folded row"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "248",
+      "y": "209",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "Star shown"
+    }
+   ]
+  }
+ }
+]
