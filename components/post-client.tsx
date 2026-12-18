@@ -490,11 +490,14 @@ export function PostClient({
           {en ? "Project intro" : "프로젝트 소개"}
         </span>
       )}
-      <div className="flex items-start justify-between gap-3">
-        <h1 className="m-0 min-w-0 text-xl font-bold leading-[1.3] tracking-[-.01em] md:text-[28px]">
+      {/* 공유·눈 아이콘은 제목 첫 줄 오른쪽에만 자리를 차지한다 — 옆 칸으로 두던 때는 제목이 세 줄로
+          꺾이면 아이콘이 없는 아래 줄까지 아이콘 칸 폭만큼 좁아져 오른쪽이 비었다 (12/18).
+          float 칸 높이를 제목 한 줄(1lh)로 두고 아이콘을 그 줄의 세로 가운데에 놓는다 */}
+      <div className="flow-root text-xl leading-[1.3] md:text-[28px]">
+        {titleAside && <div className="float-right ml-3 flex h-[1lh] items-center">{titleAside}</div>}
+        <h1 className="m-0 font-bold tracking-[-.01em]">
           {en && post.titleEn ? post.titleEn : post.title}
         </h1>
-        {titleAside}
       </div>
       {/* 메타 줄은 두 묶음이다 — "누구의 언제"(프로젝트 · 날짜)와 "얼마나"(커밋·day).
           묶음 안은 끊지 않고 묶음째로만 줄을 바꾼다. 한 줄로 이어 두던 때는 320에서
