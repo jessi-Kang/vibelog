@@ -20,6 +20,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { ChannelInsights, PostSnap, WeekSums } from "../lib/channel-insights";
+import { writeLiveStats, type LiveVideo } from "../lib/channel-live";
 import { isShort } from "../lib/channel-youtube";
 import { insightDay, loadInsights, saveInsights } from "./channel-insights";
 
@@ -164,7 +165,24 @@ async function report(token: string, params: Record<string, string>, metrics: st
 const VIDEO_METRICS = ["views", "engagedViews", "likes", "comments", "shares", "subscribersGained", "averageViewDuration", "averageViewPercentage"];
 const CHANNEL_METRICS = ["views", "engagedViews", "estimatedMinutesWatched", "subscribersGained", "subscribersLost", "likes", "comments", "shares"];
 
-async function collectChannel(token: string, ch: Json, store: ChannelInsights, day: string, now: Date): Promise<void> {
+/** 올린 지 TRACK_DAYS 안 된 영상의 지금 누적 조회·좋아요·댓글 (Data API, 굳기를 기다리지 않는다) — lib/channel-live.ts */
+async function liveVideos(token: string, tracked: { id: string; at: Date; reel: boolean }[]): Promise<LiveVideo[]> {
+  if (!tracked.length) return [];
+  const body = await get(`${DATA}/videos`, { part: "statistics", id: tracked.slice(0, 50).map((t) => t.id).join(","), maxResults: "50" }, token);
+  const out: LiveVideo[] = [];
+  for (const it of ((body?.items as Json[]) ?? [])) {
+    const t = tracked.find((x) => x.id === it.id);
+    const st = it.statistics as Json | undefined;
+    const views = Number(st?.viewCount);
+    if (!t || !Number.isFinite(views)) continue;
+    const likes = Number(st?.likeCount);
+    const comments = Number(st?.commentCount);
+    out.push({ code: t.id, type: t.reel ? "reel" : "post", postedAt: t.at.toISOString(), views, ...(Number.isFinite(likes) ? { likes } : {}), ...(Number.isFinite(comments) ? { comments } : {}) });
+  }
+  return out;
+}
+
+async function collectChannel(token: string, ch: Json, store: ChannelInsights, day: string, now: Date): Promise<LiveVideo[]> {
   store.platform = "youtube";
   const stats = ch.statistics as Json | undefined;
   const subs = stats && stats.hiddenSubscriberCount !== true ? Number(stats.subscriberCount) : NaN;
@@ -182,23 +200,27 @@ async function collectChannel(token: string, ch: Json, store: ChannelInsights, d
   }
 
   const uploads = ((ch.contentDetails as Json | undefined)?.relatedPlaylists as Json | undefined)?.uploads;
-  if (typeof uploads !== "string") return;
+  if (typeof uploads !== "string") return [];
+  const tracked: { id: string; at: Date; reel: boolean }[] = [];
   const list = await get(`${DATA}/playlistItems`, { part: "contentDetails", playlistId: uploads, maxResults: "50" }, token);
   for (const it of ((list?.items as Json[]) ?? [])) {
     const cd = it.contentDetails as Json | undefined;
     const id = typeof cd?.videoId === "string" ? cd.videoId : undefined;
     const at = typeof cd?.videoPublishedAt === "string" ? new Date(cd.videoPublishedAt) : undefined;
     if (!id || !at || Number.isNaN(at.getTime())) continue;
-    if (now.getTime() - at.getTime() > TRACK_DAYS * 86400_000 && store.posts[id]) continue;
-    const fromPt = ptDay(at);
-    if (fromPt > toPt) continue;
+    const recent = now.getTime() - at.getTime() <= TRACK_DAYS * 86400_000;
+    if (!recent && store.posts[id]) continue;
     const prev = store.posts[id];
     const reel = prev ? prev.type === "reel" : await isShort(id);
+    if (recent) tracked.push({ id, at, reel });
+    const fromPt = ptDay(at);
+    if (fromPt > toPt) continue;
     const rows = await report(token, { startDate: fromPt, endDate: toPt, filters: `video==${id}` }, VIDEO_METRICS);
     const snaps = cumulativeSnaps(rows, fromPt, toPt, reel);
     if (!Object.keys(snaps).length) continue;
     store.posts[id] = { type: reel ? "reel" : "post", postedAt: at.toISOString(), snaps };
   }
+  return liveVideos(token, tracked);
 }
 
 async function main(): Promise<void> {
@@ -213,6 +235,7 @@ async function main(): Promise<void> {
   const day = insightDay(now);
   let found = 0;
   let written = 0;
+  let liveWritten = 0;
   for (const refresh of tokens) {
     const token = await accessToken(refresh);
     if (!token) {
@@ -227,14 +250,18 @@ async function main(): Promise<void> {
       if (!slug) continue;
       const store = loadInsights(slug);
       const before = JSON.stringify({ ...store, updatedAt: "" });
-      await collectChannel(token, ch, store, day, now);
+      const videos = await collectChannel(token, ch, store, day, now);
+      // 지금 값은 Blob에 — 매시간 바뀌어 레포에 커밋하면 회차마다 배포가 돈다. 토큰이 없으면 건너뛴다
+      if (videos.length && process.env.BLOB_READ_WRITE_TOKEN) {
+        await writeLiveStats(slug, { at: now.toISOString(), videos }).then(() => liveWritten++).catch(() => failed++);
+      }
       if (JSON.stringify({ ...store, updatedAt: "" }) === before) continue;
       store.updatedAt = now.toISOString();
       saveInsights(slug, store);
       written++;
     }
   }
-  console.log(`insights · 유튜브 채널 ${found}개 중 ${written}개 저장 · 요청 성공 ${ok} · 실패 ${failed}`);
+  console.log(`insights · 유튜브 채널 ${found}개 중 ${written}개 저장 · 지금 값 ${liveWritten}개 · 요청 성공 ${ok} · 실패 ${failed}`);
 }
 
 if (process.argv[1]?.endsWith("channel-insights-youtube.ts")) {
