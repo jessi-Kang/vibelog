@@ -52,9 +52,9 @@ const FAST = new Set<VisibilityKind>(["short", "cpost", "lnote", "wlog"]);
 /** 숨기면 방문자 화면에서 무엇이 달라지나 — 확인 창의 한 줄 */
 const HIDE_EFFECT: Record<VisibilityKind, { ko: string; en: string }> = {
   post: { ko: "방문자 화면에서 이 글이 빠집니다.", en: "Visitors won't see this post." },
-  project: { ko: "방문자에게는 이름 없는 미공개 카드만 보이고 글·쇼츠가 빠집니다.", en: "Visitors see only an unnamed card. Its posts and shorts are removed." },
-  channel: { ko: "방문자에게는 이름 없는 미공개 카드만 보이고 채널로그·게시물이 빠집니다.", en: "Visitors see only an unnamed card. Its logs and posts are removed." },
-  lab: { ko: "방문자에게는 이름 없는 미공개 카드만 보이고 랩로그·메모·리서치가 빠집니다.", en: "Visitors see only an unnamed card. Its logs, notes and research are removed." },
+  project: { ko: "방문자에게는 이름 없는 미공개 카드만 보이고 글과 쇼츠가 빠집니다.", en: "Visitors see only an unnamed card. Its posts and shorts are removed." },
+  channel: { ko: "방문자에게는 이름 없는 미공개 카드만 보이고 채널로그와 게시물이 빠집니다.", en: "Visitors see only an unnamed card. Its logs and posts are removed." },
+  lab: { ko: "방문자에게는 이름 없는 미공개 카드만 보이고 랩로그, 메모, 리서치가 빠집니다.", en: "Visitors see only an unnamed card. Its logs, notes and research are removed." },
   short: { ko: "방문자 화면에서 바로 빠집니다.", en: "Visitors stop seeing it right away." },
   cpost: { ko: "방문자 화면에서 바로 빠집니다.", en: "Visitors stop seeing it right away." },
   lnote: { ko: "방문자 화면에서 바로 빠집니다.", en: "Visitors stop seeing it right away." },

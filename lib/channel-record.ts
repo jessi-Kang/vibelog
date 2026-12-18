@@ -139,7 +139,7 @@ export function parseChannelRecord(body: unknown, now = new Date()): ChannelReco
   const b = body as Record<string, unknown>;
 
   const channel = typeof b.channel === "string" ? b.channel.trim().toLowerCase() : "";
-  if (!SLUG.test(channel)) throw new ChannelRecordError("channel은 영문 소문자·숫자·하이픈 40자 이하여야 합니다");
+  if (!SLUG.test(channel)) throw new ChannelRecordError("channel은 영문 소문자, 숫자, 하이픈 40자 이하여야 합니다");
 
   const platform = typeof b.platform === "string" ? b.platform.trim().toLowerCase() : "";
   if (!(CHANNEL_PLATFORMS as readonly string[]).includes(platform)) {

@@ -46,7 +46,7 @@ const SECTIONS: { id: string; title: L; body: L[]; links?: { href: string; label
     title: { ko: "연결한 채널 계정", en: "Connected channel accounts" },
     body: [
       {
-        ko: "채널 페이지의 성과 탭은 제가 운영하는 인스타그램·유튜브 채널의 숫자를 보여 줍니다. 그 채널에 제가 직접 권한을 준 토큰으로 Instagram Graph API, YouTube Data API, YouTube Analytics API에서 조회·재생·시청 시간·구독처럼 채널과 게시물 단위로 합친 숫자만 읽습니다. 시청자 한 사람 한 사람의 정보는 받지 않습니다. 채널 프로필이 구글 검색에 나온 횟수·눌린 횟수·검색어는 Search Console API에서 같은 방식으로 합친 숫자만 읽습니다.",
+        ko: "채널 페이지의 성과 탭은 제가 운영하는 인스타그램과 유튜브 채널의 숫자를 보여 줍니다. 그 채널에 제가 직접 권한을 준 토큰으로 Instagram Graph API, YouTube Data API, YouTube Analytics API에서 조회, 재생, 시청 시간, 구독처럼 채널과 게시물 단위로 합친 숫자만 읽습니다. 시청자 한 사람 한 사람의 정보는 받지 않습니다. 채널 프로필이 구글 검색에 나온 횟수와 눌린 횟수, 검색어는 Search Console API에서 같은 방식으로 합친 숫자만 읽습니다.",
         en: "The Performance tab on a channel page shows numbers from the Instagram and YouTube channels I run. Using tokens I granted for my own channels, it reads only totals per channel and per post, such as views, plays, watch time and subscribers, from the Instagram Graph API, YouTube Data API and YouTube Analytics API. No data about individual viewers is collected. How often a channel profile appeared and was clicked in Google Search, and the search terms, are read the same way as totals from the Search Console API.",
       },
       {

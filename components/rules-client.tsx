@@ -248,7 +248,7 @@ export function RulesClient({
           <h2 className="text-lg font-bold text-ink">{lang === "ko" ? "쇼츠 테마" : "Shorts themes"}</h2>
           <p className="m-0 text-[15px] leading-relaxed text-ink-soft">
             {lang === "ko"
-              ? "레포에 topic 하나를 달면 그 레포의 쇼츠 색과 강조 방식이 바뀝니다. 장면 순서와 자막 규칙은 모든 테마가 같고, 색·강조·카드 모양만 다릅니다. 아무것도 안 달면 터미널입니다."
+              ? "레포에 topic 하나를 달면 그 레포의 쇼츠 색과 강조 방식이 바뀝니다. 장면 순서와 자막 규칙은 모든 테마가 같고, 색과 강조, 카드 모양만 다릅니다. 아무것도 안 달면 터미널입니다."
               : "One topic on a repo changes the colors and emphasis of its Shorts. Scene order and caption rules are the same for every theme; only colors, emphasis and card shapes differ. With no topic, it's Terminal."}
           </p>
           <div className="grid gap-3.5 sm:grid-cols-2">

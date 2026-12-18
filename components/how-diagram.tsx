@@ -106,7 +106,7 @@ function Box({
 
 export function HowDiagram({ flows, lang }: { flows: HowFlow[]; lang: "ko" | "en" }) {
   const run: Text = { ko: "AI 자동 실행", en: "Automatic AI run" };
-  const writes: Text = { ko: "AI가 한국어·영어로 씁니다", en: "AI writes it in Korean and English" };
+  const writes: Text = { ko: "AI가 한국어와 영어로 씁니다", en: "AI writes it in Korean and English" };
   const label = lang === "ko" ? "기록이 글이 되는 흐름" : "How records become posts";
   return (
     <figure aria-label={label} className="m-0">
