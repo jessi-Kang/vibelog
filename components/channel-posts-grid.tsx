@@ -18,20 +18,23 @@ import { useLiveHidden } from "./live-hidden";
 import { HiddenChip, usePrivate } from "./private-data";
 import { shareCpostPath, useOpenParam } from "./share";
 import { shortcode, youtubeId } from "@/lib/channel-insights";
-import { isPlayable, playLabel } from "@/lib/channel-post-kind";
+import { isPlayable, playLabel, postPlatformName } from "@/lib/channel-post-kind";
 
 /** 게시물을 팝업으로 열 값 — 릴스는 영상, 사진은 낱장 전부, 유튜브는 유튜브 재생기. 사본이 없으면 null (게시물 탭·성과 탭·글의 원료 칸이 같이 쓴다) */
 export function postMedia(
   p: Pick<ChannelPostRef, "video" | "image" | "images" | "slides" | "permalink" | "type">,
   label: string,
 ): LightboxMedia | null {
+  const origin = p.permalink?.startsWith("https://")
+    ? { href: p.permalink, name: { ko: postPlatformName(p, false), en: postPlatformName(p, true) } }
+    : undefined;
   const yt = youtubeId(p.permalink);
-  if (yt) return { kind: "youtube", id: yt, vertical: p.type === "reel", label };
+  if (yt) return { kind: "youtube", id: yt, vertical: p.type === "reel", label, origin };
   const slides = p.slides ?? (p.image ? (p.images ?? [p.image]).map((image) => ({ image })) : undefined);
   return p.video
-    ? { kind: "video", sources: { ko: p.video }, lang: "ko", label }
+    ? { kind: "video", sources: { ko: p.video }, lang: "ko", label, origin }
     : slides
-      ? { kind: "image", src: p.image ?? "", label, slides }
+      ? { kind: "image", src: p.image ?? "", label, slides, origin }
       : null;
 }
 
