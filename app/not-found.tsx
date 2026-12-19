@@ -2,6 +2,7 @@ import Link from "@/components/intent-link";
 import { PageContainer } from "@/components/page-container";
 import { Arrow, EmptyState } from "@/components/ui";
 import { T } from "@/components/lang";
+import { ev } from "@/lib/track";
 
 const BTN =
   "hit flex h-8 items-center rounded-sm border border-line bg-panel2 px-3 text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]";
@@ -20,11 +21,11 @@ export default function NotFound() {
         body={<T ko="주소가 바뀌었을 수 있습니다. 전체 로그에서 찾아보세요." en="The address may have changed. Try the full log." />}
         action={
           <div className="flex flex-wrap justify-center gap-2">
-            <Link href="/log" className={BTN}>
+            <Link href="/log" {...ev("not-found", "/log", false)} className={BTN}>
               <T ko="전체 로그" en="Full log" />
               <Arrow />
             </Link>
-            <Link href="/" className={BTN}>
+            <Link href="/" {...ev("not-found", "/", false)} className={BTN}>
               <T ko="홈" en="Home" />
             </Link>
           </div>

@@ -7,6 +7,7 @@ import { AnnotatedText } from "@/components/glossary";
 import { PageContainer } from "@/components/page-container";
 import { Arrow, SectionHeader } from "@/components/ui";
 import { HowDiagram, type HowFlow } from "@/components/how-diagram";
+import { ev } from "@/lib/track";
 
 interface Section {
   label: string;
@@ -145,10 +146,10 @@ export function AboutClient() {
         ]}
         aside={
           <div className="flex flex-col gap-3">
-            <Link href="/about/rules" className="hit self-start px-1 font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85">
+            <Link href="/about/rules" {...ev("doc-link", "/about/rules", false)} className="hit self-start px-1 font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85">
               {lang === "ko" ? "커밋 규칙과 쇼츠 테마" : "Commit rules and Shorts themes"}<Arrow />
             </Link>
-            <Link href="/about/privacy" className="hit self-start px-1 font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85">
+            <Link href="/about/privacy" {...ev("doc-link", "/about/privacy", false)} className="hit self-start px-1 font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85">
               {lang === "ko" ? "개인정보처리방침" : "Privacy policy"}<Arrow />
             </Link>
           </div>
@@ -221,6 +222,7 @@ export function AboutClient() {
                   <Link
                     key={l.href}
                     href={l.href}
+                    {...ev("doc-link", l.href, false)}
                     className="hit text-sm font-medium text-accent transition-opacity duration-150 hover:opacity-85"
                   >
                     {l[lang]}<Arrow />
@@ -231,6 +233,7 @@ export function AboutClient() {
             {s.link && (
               <Link
                 href={s.link.href}
+                {...ev("doc-link", s.link.href, false)}
                 className="hit self-start text-sm font-medium text-accent transition-opacity duration-150 hover:opacity-85"
               >
                 {s.link[lang]}<Arrow />

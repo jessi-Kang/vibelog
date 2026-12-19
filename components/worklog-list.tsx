@@ -21,6 +21,7 @@ import { byOrder, useSourceView } from "./source-view";
 import { sharedFetch } from "@/lib/shared-fetch";
 import { postPath } from "@/lib/post-id";
 import { wlogId, WORKLOG_TYPE_LABEL, WORKLOG_TYPES, type WorklogItem, type WorklogType } from "@/lib/worklog";
+import { ev } from "@/lib/track";
 
 const PAGE = 20;
 /** 서버가 CDN에 1분 두므로 그만큼 지나면 다시 받는다 */
@@ -180,6 +181,7 @@ export function WorklogList({ slug, items: published, privateView = false }: { s
                   {w.logDate && (
                     <Link
                       href={`${privateView ? "/private" : ""}${postPath({ repo: slug, date: w.logDate })}`}
+                      {...ev("worklog-log", w.logDate, false)}
                       className="hit relative inline-flex items-center gap-1 self-start font-sans text-xs text-muted transition-colors duration-150 hover:text-ink-soft"
                     >
                       {en ? "Channel log that used this" : "이 기록을 쓴 채널로그"}

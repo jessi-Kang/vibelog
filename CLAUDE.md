@@ -98,7 +98,7 @@ lib/term-marker.ts          글의 용어 설명 표시 `[[용어|설명]]` — 
 lib/remark-highlight.ts     형광펜 `==구절==` (12/16) — 글·리서치·메모·성과 탭 "다음에 할 것"에서 처음 읽는 사람이 놓치면 안 되는 한 곳에만 사이트 강조색을 어둡게 내린 판 한 색(`--color-accent-mark`)을 깐다. 밝은 칠은 흰 글자가 묻혀 어두운 판으로 정했고, 칠이 여럿이면 다시 정신없어져 섹션·메모·제안 한 줄마다 하나만 그린다(`limitHighlights`, 둘째부터 표시를 지운다). 밤 실행 글은 `scripts/generate.ts` `HIGHLIGHT_RULE`, 세션이 쓰는 랩로그·리서치·메모·다음에 할 것은 plain-meaning 스킬 "형광펜"을 따른다. 성과 탭 규칙 문장에는 칠하지 않는다. 짧은 글은 components/highlight-text.tsx로 그리고, 그리지 않는 자리(요약·공유 카드·숨김 확인 창 이름)는 `stripHighlights`·`plainTerms`가 표시를 지운다
 auth.ts                     댓글 로그인(Google, Auth.js) — 세션에 메일 주소를 남기지 않는다. 관리자는 Vercel 환경변수 ADMIN_EMAILS
 lib/comments.ts             댓글 규칙(누가 무엇을 보고 하는가) — app/api/comments·notifications·me가 부른다. lib/db.ts(Neon), lib/mail.ts(Resend), lib/comment-draft.ts(AI 초안)
-components/comments.tsx     글 아래 댓글, components/notify-bell.tsx 머리글 알림 종
+components/comments.tsx     글 아래 댓글, components/notify-bell.tsx 머리글 알림 종 — 관리자에게는 종을 두지 않고 관리자 메뉴(components/admin-menu.tsx) 맨 위 "알림"이 같은 목록 칸을 연다 (12/19)
 .github/workflows/devlog.yml   하루치 발행 새벽 4시 KST + 백업 04:30/05:00/07:00 (중복은 SCHEDULE_GUARD가 차단) + workflow_dispatch. 12/14 전에는 23:00 — 새벽까지 작업하는 날이 많아 그 뒤 커밋이 다음 날 글로 넘어갔다. `logs`·`lab` 입력은 채널로그·랩로그를 API로 손으로 쓸 때만(run.ts --logs-only·--lab-only, 비용이 든다 — 평소에는 세션이 쓴다)
 .github/workflows/projects.yml 1시간 — 새 프로젝트 인식(run.ts --projects-only), 검수 끝난 랩로그 공개, 유튜브 성과 읽기(12/18부터 한동안 — 끝나는 날은 그 단계의 `UNTIL`)
 vercel.json                 crons — 위 둘을 제때 띄우는 진짜 시계

@@ -116,7 +116,7 @@ function Measured({ minH, children }: { minH: number; children: (w: number) => R
 
 function Panel({ title, guide, full, children }: { title: string; guide?: string; full?: boolean; children: ReactNode }) {
   return (
-    <section className={`min-w-0 rounded-[10px] border border-line bg-panel px-4 pb-2 pt-[18px] md:px-[18px] ${full ? "lg:col-span-2" : ""}`}>
+    <section className={`flex min-w-0 flex-col rounded-[10px] border border-line bg-panel px-4 pb-2 pt-[18px] md:px-[18px] ${full ? "lg:col-span-2" : ""}`}>
       <h2 className="m-0 text-base font-semibold text-ink">{title}</h2>
       {guide && (
         <p className="m-0 mb-4 mt-1 flex items-start gap-1.5 text-xs leading-[1.6] text-muted">
@@ -134,8 +134,23 @@ function Read({ children }: { children: ReactNode }) {
   return <p className="m-0 mt-4 rounded-lg bg-panel2 px-3 py-2.5 text-[13px] leading-[1.6] text-ink-soft [&_b]:font-semibold [&_b]:text-ink">{children}</p>;
 }
 
-function Empty({ children = "이 기간에 쌓인 기록이 없습니다." }: { children?: ReactNode }) {
-  return <p className="m-0 rounded-lg border border-dashed border-line px-3 py-6 text-center text-[13px] text-muted">{children}</p>;
+/**
+ * 기록이 없을 때의 칸 — 칸 제목과 안내는 그대로 두고 그래프 자리만 이 상자가 채운다. 칸째 빼고 상자 하나만
+ * 남기던 때는 무엇이 나올 화면인지 알 수 없어 오류처럼 보였다 (12/19). 상자는 그래프가 설 높이만큼 늘리고
+ * 글은 가로·세로 가운데에 둔다 — 탭 빈 화면(components/ui.tsx EmptyState fill)과 같은 기준.
+ * `fill`은 칸 없이 페이지 전체가 빈 때(불러오는 중·오류)로, 브라우저 화면 아래까지 늘린다.
+ */
+function Empty({ children = "이 기간에 쌓인 기록이 없습니다.", fill }: { children?: ReactNode; fill?: boolean }) {
+  return (
+    <p
+      role="status"
+      className={`m-0 flex flex-1 items-center justify-center rounded-lg border border-dashed border-line px-3 py-6 text-center text-[13px] text-muted ${
+        fill ? "" : "mb-2 min-h-[160px]"
+      }`}
+    >
+      {children}
+    </p>
+  );
 }
 
 function Raw({ head, rows, hideXs = [] }: { head: string[]; rows: (string | number)[][]; hideXs?: number[] }) {
@@ -455,7 +470,13 @@ function Funnel({ s }: { s: Stats }) {
           const drop = i ? 1 - ratio(n, steps[i - 1][1]) : 0;
           return (
             <div key={name}>
-              {i > 0 && drop > 0 && <div className="mb-1 pl-[calc(min(36%,140px)+10px)] text-xs text-warn">{pctText(drop)} 빠짐</div>}
+              {i > 0 && drop > 0 && (
+                <div
+                  className={`mb-1 pl-[calc(min(36%,140px)+10px)] text-xs ${i === worst && f.visits >= MIN_READ ? "font-bold text-warn" : "text-muted"}`}
+                >
+                  {pctText(drop)} 빠짐
+                </div>
+              )}
               <div className="grid grid-cols-[minmax(0,min(36%,140px))_1fr] items-center gap-2.5 text-[13px]">
                 <span className="text-ink">{name}</span>
                 <div className="min-w-0">
@@ -464,7 +485,6 @@ function Funnel({ s }: { s: Stats }) {
                     style={{
                       width: `${Math.max(ratio(n, f.visits) * 100, 14)}%`,
                       background: "var(--color-accent)",
-                      boxShadow: i === worst && f.visits >= MIN_READ ? "0 0 0 2px var(--color-warn)" : undefined,
                     }}
                   >
                     {fmtNum(n)}
@@ -529,7 +549,7 @@ function Ctr({ s }: { s: Stats }) {
           <b>{best.label}</b>가 가장 잘 눌리고, <b>{worst.label}</b>는 가장 덜 눌립니다.
         </Read>
       )}
-      <Raw head={["자리", "노출", "클릭", "클릭률"]} rows={s.ctr.map((r) => [r.label, r.imp, r.click, `${(ratio(r.click, r.imp) * 100).toFixed(1)}%`])} />
+      <Raw head={["자리", "노출", "클릭", "클릭률"]} rows={s.ctr.map((r) => [r.label, r.imp, r.click, r.imp ? `${(ratio(r.click, r.imp) * 100).toFixed(1)}%` : "—"])} />
     </>
   );
 }
@@ -607,6 +627,8 @@ function Heat({ s }: { s: Stats }) {
 // ── 페이지 산점도 ─────────────────────────────────────
 
 function PagesScatter({ s }: { s: Stats }) {
+  // 점이 겹치면 뒤에 깔린 점이 안 보인다 — 점이나 아래 목록 줄에 올린 것을 맨 앞으로 꺼내 그린다 (12/19)
+  const [hot, setHot] = useState<number | null>(null);
   const pages = s.pages.slice(0, 8);
   if (!pages.length) return <Empty />;
   const pts = pages.map((p) => ({ ...p, avg: ratio(p.sec, p.leaves), read: ratio(p.ends, p.people) }));
@@ -669,14 +691,17 @@ function PagesScatter({ s }: { s: Stats }) {
               <text x={w - pr} y={h - 4} textAnchor="end" {...AX}>
                 평균 머문 시간
               </text>
-              {pts.map((p, i) => {
+              {pts
+                .map((p, i) => ({ p, i }))
+                .sort((a, b) => (a.i === hot ? 1 : b.i === hot ? -1 : 0))
+                .map(({ p, i }) => {
                 const r = w < 520 ? 6 + Math.sqrt(p.views / maxViews) * 8 : 7 + Math.sqrt(p.views / maxViews) * 13;
                 // 큰 점이 그래프 칸 밖으로 잘리지 않게 칸 안으로 민다
                 const cx = Math.min(w - pr - r, Math.max(pl + r, x(p.avg)));
                 const cy = Math.min(h - pb - r, Math.max(pt + r, y(p.read)));
                 return (
-                  <g key={p.path}>
-                    <circle cx={cx} cy={cy} r={r} fill={SERIES[i]} opacity={0.88}>
+                  <g key={p.path} onPointerEnter={() => setHot(i)} onPointerLeave={() => setHot(null)} className="cursor-default">
+                    <circle cx={cx} cy={cy} r={r} fill={SERIES[i]} opacity={hot === i ? 1 : 0.88} stroke={hot === i ? "var(--color-ink)" : undefined} strokeWidth={hot === i ? 1.5 : undefined}>
                       <title>{p.label}</title>
                     </circle>
                     <text x={cx} y={cy + 4} fontSize={w < 520 ? 10 : 11} fontWeight={700} fill="var(--color-bg)" textAnchor="middle">
@@ -691,7 +716,12 @@ function PagesScatter({ s }: { s: Stats }) {
       </Measured>
       <ol className="m-0 mt-3 grid list-none grid-cols-1 gap-x-4 gap-y-1.5 p-0 text-xs text-ink-soft md:grid-cols-2">
         {pts.map((p, i) => (
-          <li key={p.path} className="flex min-w-0 items-baseline gap-2">
+          <li
+            key={p.path}
+            onPointerEnter={() => setHot(i)}
+            onPointerLeave={() => setHot(null)}
+            className={`-mx-1.5 flex min-w-0 items-baseline gap-2 rounded px-1.5 py-0.5 transition-colors duration-150 ${hot === i ? "bg-panel2" : ""}`}
+          >
             <NumBadge n={i + 1} color={SERIES[i]} />
             <span className="min-w-0">
               <span className="text-ink">{p.label}</span>{" "}
@@ -912,7 +942,7 @@ export function AdminStats() {
   const total = data ? sum(data.daily).visits : 0;
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-1 flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="m-0 text-2xl font-bold text-ink">방문 기록</h1>
         <div role="group" aria-label="기간" className="flex overflow-hidden rounded-lg border border-line">
@@ -936,16 +966,13 @@ export function AdminStats() {
         {state === "loading" ? "불러오는 중" : state === "ok" ? `최근 ${days}일 기록` : ""}
       </div>
 
-      {state === "error" && <Empty>기록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</Empty>}
-      {state === "nodb" && <Empty>방문 기록을 쌓을 DB가 연결되어 있지 않습니다.</Empty>}
-      {state === "loading" && !data && <Empty>불러오는 중</Empty>}
+      {state === "error" && <Empty fill>기록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</Empty>}
+      {state === "nodb" && <Empty fill>방문 기록을 쌓을 DB가 연결되어 있지 않습니다.</Empty>}
+      {state === "loading" && !data && <Empty fill>불러오는 중</Empty>}
 
       {data && state !== "error" && state !== "nodb" && (
         <div className={`flex flex-col gap-4 transition-opacity duration-150 motion-reduce:transition-none ${state === "loading" ? "opacity-60" : ""}`}>
           <KpiRow items={k} />
-          {total === 0 ? (
-            <Empty>최근 {days}일에 쌓인 방문 기록이 없습니다.</Empty>
-          ) : (
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <Panel title="날짜별 방문" guide="선 위 점은 글이 나온 날입니다" full>
                 <Legend
@@ -985,7 +1012,6 @@ export function AdminStats() {
                 <Etc s={data} />
               </Panel>
             </div>
-          )}
         </div>
       )}
     </div>

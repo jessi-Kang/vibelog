@@ -11,6 +11,7 @@ import { PublishAt, usePrivate } from "./private-data";
 import { VisibilityToggle } from "./visibility-toggle";
 import { ShareButton, shareNotePath } from "./share";
 import { Arrow } from "./ui";
+import { ev } from "@/lib/track";
 
 /** 랩로그의 원료 메모 (lib/content.ts LabNoteRef와 같은 모양) */
 export interface LabNote {
@@ -106,7 +107,7 @@ export function LabNoteCard({
         </span>
       )}
       {href && (
-        <Link href={href} className="hit relative mt-auto self-start font-sans text-xs text-accent transition-opacity duration-150 hover:opacity-85">
+        <Link href={href} {...ev("note-log", href, false)} className="hit relative mt-auto self-start font-sans text-xs text-accent transition-opacity duration-150 hover:opacity-85">
           {en ? "Read the log" : "이 메모로 쓴 글"}<Arrow />
         </Link>
       )}
