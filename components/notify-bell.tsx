@@ -11,6 +11,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLang } from "./lang";
 import { PersonIcon } from "./person-icon";
+import { readCache, writeCache } from "@/lib/session-cache";
 
 interface Note {
   id: number;
@@ -31,10 +32,20 @@ const EVERY = 2 * 60 * 1000;
  * 하나로 합쳐 DB에 두 번 묻지 않게 한다.
  */
 let inflight: Promise<{ signedIn: boolean; admin?: boolean; unread: number; items: Note[] } | null> | null = null;
+/** 이 탭에서 앞서 받은 알림·관리자 여부 — 새로 받기 전에 먼저 그린다 (lib/session-cache.ts) */
+export function cachedNotes(): { signedIn: boolean; admin?: boolean; unread: number; items: Note[] } | null {
+  return readCache("notes");
+}
+
 export function fetchNotes(fresh = false) {
   if (fresh) inflight = null;
   inflight ??= fetch("/api/notifications")
     .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      // 받은 값만 남긴다 — 연결이 끊긴 실패로 남은 값을 지우면 다음 새로 고침이 다시 방문자 화면부터 그린다
+      if (d) writeCache("notes", d);
+      return d;
+    })
     .catch(() => null)
     .finally(() => setTimeout(() => (inflight = null), 1000));
   return inflight;
@@ -76,6 +87,8 @@ export function NotifyBell() {
   }, []);
 
   useEffect(() => {
+    const c = cachedNotes();
+    if (c) setData(c);
     load();
     const t = setInterval(() => document.visibilityState === "visible" && load(), EVERY);
     const v = () => document.visibilityState === "visible" && load();

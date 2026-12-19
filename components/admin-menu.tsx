@@ -12,7 +12,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { signOutAndReload } from "@/lib/sign-out";
 import { ADMIN_AVATAR } from "@/lib/avatar";
 import { AVATAR_PATHS } from "@/lib/avatar-icons";
-import { fetchNotes } from "./notify-bell";
+import { cachedNotes, fetchNotes } from "./notify-bell";
 import { useLang } from "./lang";
 
 export function AdminMenu() {
@@ -26,7 +26,8 @@ export function AdminMenu() {
 
   useEffect(() => {
     let live = true;
-    void fetchNotes().then((d) => live && setAdmin(d?.admin === true));
+    setAdmin(cachedNotes()?.admin === true);
+    void fetchNotes().then((d) => live && d && setAdmin(d.admin === true));
     return () => {
       live = false;
     };

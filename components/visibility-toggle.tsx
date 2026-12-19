@@ -17,7 +17,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import type { VisibilityKind } from "@/lib/visibility";
-import { fetchNotes } from "./notify-bell";
+import { cachedNotes, fetchNotes } from "./notify-bell";
 import { useLang } from "./lang";
 import { setLiveHidden } from "./live-hidden";
 
@@ -95,8 +95,9 @@ export function VisibilityToggle({
 
   useEffect(() => {
     let dead = false;
+    if (cachedNotes()?.admin) setAdmin(true);
     void fetchNotes().then((n) => {
-      if (!dead && n?.admin) setAdmin(true);
+      if (!dead && n) setAdmin(n.admin === true);
     });
     const p = readPending(kind, id);
     if (p === hidden) {

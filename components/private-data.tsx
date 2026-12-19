@@ -11,6 +11,7 @@ import type { ChannelCard, ChannelPostRef, LabCard, LabNoteRef, Project, RunLog,
 import type { LabResearchCard, PendingNote } from "@/lib/lab-sources";
 import { sharedFetch } from "@/lib/shared-fetch";
 import { fetchNotes } from "./notify-bell";
+import { readCache, writeCache } from "@/lib/session-cache";
 import { useLang } from "./lang";
 import { EyeOff } from "./visibility-toggle";
 
@@ -66,13 +67,19 @@ function load(): Promise<PrivateData | null> {
   return share("private", () =>
     fetchNotes()
       .then((n) =>
-        n?.admin
-          ? fetch("/api/private", { cache: "no-store" }).then((r) => (r.ok ? (r.json() as Promise<PrivateData>) : null))
-          : null,
+        // 알림 요청이 실패했으면(null) 관리자가 아니라고 정하지 않는다 — 앞서 받은 값을 그대로 둔다
+        !n
+          ? (last ?? readCache<PrivateData>("private"))
+          : n.admin
+            ? fetch("/api/private", { cache: "no-store" }).then((r) =>
+                r.ok ? (r.json() as Promise<PrivateData>) : r.status === 404 ? null : last,
+              )
+            : null,
       )
-      .catch(() => null)
+      .catch(() => last)
       .then((d) => {
-        if (d) last = d;
+        last = d;
+        writeCache("private", d);
         return d;
       }),
   );
@@ -83,6 +90,11 @@ export function usePrivate(): PrivateData | null {
   const [data, setData] = useState<PrivateData | null>(last);
   useEffect(() => {
     let dead = false;
+    // 새로 고친 직후 — 받는 동안 방문자 화면이 끼지 않게 이 탭에서 앞서 받은 값을 먼저 그린다 (12/19)
+    if (!last) {
+      const c = readCache<PrivateData>("private");
+      if (c) setData(c);
+    }
     void load().then((d) => {
       if (!dead) setData(d);
     });
