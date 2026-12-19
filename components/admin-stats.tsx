@@ -455,7 +455,13 @@ function Funnel({ s }: { s: Stats }) {
           const drop = i ? 1 - ratio(n, steps[i - 1][1]) : 0;
           return (
             <div key={name}>
-              {i > 0 && drop > 0 && <div className="mb-1 pl-[calc(min(36%,140px)+10px)] text-xs text-warn">{pctText(drop)} 빠짐</div>}
+              {i > 0 && drop > 0 && (
+                <div
+                  className={`mb-1 pl-[calc(min(36%,140px)+10px)] text-xs ${i === worst && f.visits >= MIN_READ ? "font-bold text-warn" : "text-muted"}`}
+                >
+                  {pctText(drop)} 빠짐
+                </div>
+              )}
               <div className="grid grid-cols-[minmax(0,min(36%,140px))_1fr] items-center gap-2.5 text-[13px]">
                 <span className="text-ink">{name}</span>
                 <div className="min-w-0">
@@ -464,7 +470,6 @@ function Funnel({ s }: { s: Stats }) {
                     style={{
                       width: `${Math.max(ratio(n, f.visits) * 100, 14)}%`,
                       background: "var(--color-accent)",
-                      boxShadow: i === worst && f.visits >= MIN_READ ? "0 0 0 2px var(--color-warn)" : undefined,
                     }}
                   >
                     {fmtNum(n)}
