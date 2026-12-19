@@ -138,6 +138,7 @@ function Read({ children }: { children: ReactNode }) {
  * 기록이 없을 때의 칸 — 칸 제목과 안내는 그대로 두고 그래프 자리만 이 상자가 채운다. 칸째 빼고 상자 하나만
  * 남기던 때는 무엇이 나올 화면인지 알 수 없어 오류처럼 보였다 (12/19). 상자는 그래프가 설 높이만큼 늘리고
  * 글은 가로·세로 가운데에 둔다 — 탭 빈 화면(components/ui.tsx EmptyState fill)과 같은 기준.
+ * 칸 아래 여백(칸 pb + 상자 mb)은 칸 좌우 여백과 같게 둔다.
  * `fill`은 칸 없이 페이지 전체가 빈 때(불러오는 중·오류)로, 브라우저 화면 아래까지 늘린다.
  */
 function Empty({ children = "이 기간에 쌓인 기록이 없습니다.", fill }: { children?: ReactNode; fill?: boolean }) {
@@ -145,7 +146,7 @@ function Empty({ children = "이 기간에 쌓인 기록이 없습니다.", fill
     <p
       role="status"
       className={`m-0 flex flex-1 items-center justify-center rounded-lg border border-dashed border-line px-3 py-6 text-center text-[13px] text-muted ${
-        fill ? "" : "mb-2 min-h-[160px]"
+        fill ? "" : "mb-2 min-h-[160px] md:mb-[10px]"
       }`}
     >
       {children}
