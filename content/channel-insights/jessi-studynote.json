@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T23:29:05.698Z",
+  "updatedAt": "2026-12-19T01:00:08.346Z",
   "account": {
     "days": {
       "2026-12-07": {
@@ -46,14 +46,14 @@
         "followers": 59
       },
       "2026-12-19": {
-        "reach": 2,
+        "reach": 3,
         "followers": 59
       }
     },
     "followers": 59,
     "week": {
-      "views": 2010,
-      "reach": 1468,
+      "views": 2012,
+      "reach": 1470,
       "interactions": 51,
       "engaged": 26,
       "likes": 37,
@@ -107,8 +107,8 @@
         "saves": 13
       },
       "2026-12-19": {
-        "views": 2010,
-        "reach": 1468,
+        "views": 2012,
+        "reach": 1470,
         "interactions": 51,
         "engaged": 26,
         "likes": 37,
@@ -376,15 +376,15 @@
           "at": "2026-12-17T22:02:07.173Z"
         },
         "2026-12-19": {
-          "views": 25,
-          "reach": 15,
+          "views": 27,
+          "reach": 16,
           "saved": 0,
           "shares": 0,
           "likes": 4,
           "comments": 0,
           "follows": 0,
           "profileVisits": 0,
-          "at": "2026-12-18T22:01:51.119Z"
+          "at": "2026-12-19T01:00:08.346Z"
         }
       }
     },
@@ -466,15 +466,15 @@
           "at": "2026-12-18T19:07:50.913Z"
         },
         "2026-12-19": {
-          "views": 2895,
-          "reach": 2361,
+          "views": 2896,
+          "reach": 2362,
           "saved": 65,
           "shares": 2,
           "likes": 38,
           "comments": 0,
           "avgWatch": 27.3,
           "skipRate": 59.5,
-          "at": "2026-12-18T22:01:51.119Z"
+          "at": "2026-12-19T01:00:08.346Z"
         }
       }
     },
@@ -706,15 +706,15 @@
           "at": "2026-12-17T22:02:07.173Z"
         },
         "2026-12-19": {
-          "views": 173,
+          "views": 174,
           "reach": 150,
           "saved": 1,
           "shares": 0,
           "likes": 3,
           "comments": 0,
           "avgWatch": 12.3,
-          "skipRate": 78.1,
-          "at": "2026-12-18T22:01:51.119Z"
+          "skipRate": 77.6,
+          "at": "2026-12-19T01:00:08.346Z"
         }
       }
     },
