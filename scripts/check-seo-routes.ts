@@ -35,6 +35,7 @@ const ROUTES: Record<string, Rule> = {
   "/s/w/[slug]/[key]": { skip: "공유 미리보기 — 작업 기록 탭의 그 줄로 옮긴다" },
   "/s/en/[[...path]]": { skip: "영어 공유 미리보기 — 원래 주소로 옮긴다" },
   "/private": { skip: "관리자 전용" },
+  "/private/stats": { skip: "관리자 전용" },
   "/private/p/[id]": { skip: "관리자 전용" },
   "/private/projects/[slug]": { skip: "관리자 전용" },
   "/private/channels/[slug]": { skip: "관리자 전용" },
