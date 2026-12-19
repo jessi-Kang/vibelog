@@ -1,5 +1,38 @@
 [
   {
+    "slug": "portfolio-tmp",
+    "color": "#FF9EC7",
+    "name": "portfolio-tmp",
+    "about": "링크를 받은 사람만 볼 수 있고, 보는 사람마다 다른 테마를 보여 줄 수 있는 포트폴리오 템플릿입니다.",
+    "aboutEn": "A portfolio template that only people with your link can see, with a different theme for each viewer.",
+    "icon": {
+      "name": "tabler:briefcase",
+      "paths": [
+        {
+          "d": "M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm5-2V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-4 5v.01"
+        },
+        {
+          "d": "M3 13a20 20 0 0 0 18 0"
+        }
+      ]
+    },
+    "description": "포트폴리오 템플릿 페이지",
+    "descriptionEn": "Portfolio Template Page",
+    "status": "building",
+    "stack": [
+      "JavaScript"
+    ],
+    "repoUrl": "https://github.com/jessi-Kang/portfolio-tmp",
+    "private": true,
+    "language": "JavaScript",
+    "lastActivity": "2026-12-19",
+    "weekCommits": 44,
+    "todayCommits": 7,
+    "totalCommits": 91,
+    "countsDate": "2026-12-19",
+    "theme": "blueprint"
+  },
+  {
     "slug": "vibelog",
     "name": "바이브 로그",
     "nameEn": "Vibelog",
@@ -26,7 +59,7 @@
     "homepage": "https://vibelog.space",
     "language": "TypeScript",
     "lastActivity": "2026-12-19",
-    "weekCommits": 592,
+    "weekCommits": 582,
     "todayCommits": 21,
     "totalCommits": 1325,
     "countsDate": "2026-12-19"
@@ -64,39 +97,6 @@
     "totalCommits": 328,
     "countsDate": "2026-12-19",
     "theme": "paper"
-  },
-  {
-    "slug": "portfolio-tmp",
-    "color": "#FF9EC7",
-    "name": "portfolio-tmp",
-    "about": "링크를 받은 사람만 볼 수 있고, 보는 사람마다 다른 테마를 보여 줄 수 있는 포트폴리오 템플릿입니다.",
-    "aboutEn": "A portfolio template that only people with your link can see, with a different theme for each viewer.",
-    "icon": {
-      "name": "tabler:briefcase",
-      "paths": [
-        {
-          "d": "M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm5-2V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-4 5v.01"
-        },
-        {
-          "d": "M3 13a20 20 0 0 0 18 0"
-        }
-      ]
-    },
-    "description": "포트폴리오 템플릿 페이지",
-    "descriptionEn": "Portfolio Template Page",
-    "status": "building",
-    "stack": [
-      "JavaScript"
-    ],
-    "repoUrl": "https://github.com/jessi-Kang/portfolio-tmp",
-    "private": true,
-    "language": "JavaScript",
-    "lastActivity": "2026-12-19",
-    "weekCommits": 43,
-    "todayCommits": 6,
-    "totalCommits": 90,
-    "countsDate": "2026-12-19",
-    "theme": "blueprint"
   },
   {
     "slug": "lie-detective",
