@@ -71,18 +71,8 @@
       "log": "devlog"
     },
     {
-      "text": "collect  · 채널 2개, 글이 안 된 게시물 3개",
-      "textEn": "collect  · 2 channels, 3 posts not yet in a log",
-      "log": "channel"
-    },
-    {
-      "text": "wait     · jessi-studynote-yt 글이 안 된 게시물 2개, 작업 기록 48개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
-      "textEn": "wait     · jessi-studynote-yt 2 posts not yet in a log — a session writes one once they share a thread",
-      "log": "channel"
-    },
-    {
-      "text": "wait     · jessi-studynote 글이 안 된 게시물 1개, 작업 기록 14개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
-      "textEn": "wait     · jessi-studynote 1 post not yet in a log — a session writes one once they share a thread",
+      "text": "channel  · jessi-studynote/2026-12-20 게시물 1개, 작업 기록 4개로 채널로그 (ko, en) · 맥락을 본 세션이 씀 · 10개는 다음 글로",
+      "textEn": "channel  · jessi-studynote/2026-12-20 channel log from 1 post (ko, en) · written by a session that read the context · 10 held for later",
       "log": "channel"
     },
     {
@@ -93,7 +83,7 @@
   ],
   "sections": {
     "devlog": "2026-12-19T19:05:14.035Z",
-    "channel": "2026-12-19T19:05:14.035Z",
+    "channel": "2026-12-19T20:22:28.380Z",
     "lab": "2026-12-14T15:11:20.560Z"
   }
 }

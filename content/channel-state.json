@@ -1,10 +1,16 @@
 {
   "jessi-studynote": {
-    "lastReceivedAt": "2026-12-17T04:53:00.526Z",
-    "lastDate": "2026-12-17",
-    "daySince": "2026-12-13T23:01:07.688Z",
-    "lastRun": "2026-12-17T04:56:00.398Z",
-    "worklogReceivedAt": "2026-12-16T08:43:55.037Z"
+    "lastReceivedAt": "2026-12-19T02:10:57.576Z",
+    "lastDate": "2026-12-20",
+    "daySince": "2026-12-17T04:53:00.526Z",
+    "lastRun": "2026-12-19T20:22:28.379Z",
+    "worklogReceivedAt": "2026-12-18T18:21:50.056Z",
+    "worklogDaySince": "2026-12-16T08:43:55.037Z",
+    "worklogHeld": [
+      "j9psfzrh1lpt",
+      "ptwtpdxclwbi",
+      "1r0l55xkks4y8"
+    ]
   },
   "jessi-studynote-yt": {
     "lastReceivedAt": "2026-12-17T00:56:25.656Z",
