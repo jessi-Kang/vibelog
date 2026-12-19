@@ -225,7 +225,13 @@ const AX = { fontSize: 11, fill: "var(--color-muted)" } as const;
 
 function Spark({ data, w, color }: { data: number[]; w: number; color: string }) {
   const h = 30;
-  if (data.length < 2 || data.every((v) => v === 0)) return <div style={{ height: h }} />;
+  // 값이 없어도 선이 그려질 자리를 비우지 않는다 — 빈 칸은 오류로 보였다
+  if (data.length < 2 || data.every((v) => v === 0))
+    return (
+      <svg width={w} height={h} aria-hidden className="block">
+        <line x1={1} x2={w - 1} y1={h - 3} y2={h - 3} stroke="var(--color-line-strong)" strokeWidth={1.5} strokeDasharray="3 4" strokeLinecap="round" />
+      </svg>
+    );
   const mn = Math.min(...data);
   const mx = Math.max(...data);
   const sx = (w - 4) / (data.length - 1);
