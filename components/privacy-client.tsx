@@ -1,7 +1,7 @@
 "use client";
 /**
  * 개인정보처리방침 (12/15) — 유튜브 성과를 읽는 Google OAuth 앱을 프로덕션으로 게시하려면 동의 화면에 이 주소가 있어야 한다.
- * 실제로 받는 것만 적는다: 댓글 로그인(lib/comments.ts·auth.ts), 방문 통계(components/analytics.tsx),
+ * 실제로 받는 것만 적는다: 댓글 로그인(lib/comments.ts·auth.ts), 방문 통계(components/analytics.tsx), 방문 행동 기록(lib/track.ts),
  * 채널 성과(scripts/channel-insights*.ts)·구글 검색 성과(scripts/channel-search.ts), 유튜브 재생기(youtube-nocookie). 받는 것이 바뀌면 여기도 고친다
  */
 import { useLang } from "@/components/lang";
@@ -20,6 +20,10 @@ const SECTIONS: { id: string; title: L; body: L[]; links?: { href: string; label
       {
         ko: "글을 읽는 데는 로그인이 필요하지 않습니다. 방문 수는 Cloudflare Web Analytics로 셉니다. 쿠키를 남기지 않고, 어느 페이지를 몇 번 열었는지만 모아서 보여 줍니다.",
         en: "Reading needs no sign-in. Visits are counted with Cloudflare Web Analytics, which sets no cookies and only reports how often each page was opened.",
+      },
+      {
+        ko: "방문 중에 한 일도 이 사이트에 따로 적습니다. 어느 페이지를 열고 얼마나 읽었는지, 어떤 카드와 탭을 눌렀는지, 영상을 어디까지 봤는지, 어느 사이트에서 들어왔는지입니다. 방문을 가르는 값은 탭을 닫으면 지워지는 무작위 번호 하나뿐입니다. 쿠키와 IP 주소, 브라우저 정보, 검색어는 저장하지 않고, 13개월이 지나면 지웁니다.",
+        en: "This site also keeps its own record of what happens during a visit: which pages were opened and how far they were read, which cards and tabs were pressed, how much of a video was watched, and which site the visit came from. A visit is told apart only by a random number that is deleted when the tab closes. No cookies, IP addresses, browser details or search words are stored, and records are deleted after 13 months.",
       },
       {
         ko: "채널 게시물의 유튜브 영상은 쿠키를 남기지 않는 유튜브 재생기(youtube-nocookie.com)로 띄웁니다. 재생을 누르면 영상은 유튜브에서 받아 옵니다.",
