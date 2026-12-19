@@ -10,7 +10,7 @@ import type { DayRow, Stats, StatRange } from "@/lib/stats";
 import { fmtNum } from "@/lib/format";
 import { ChevronDown, InfoIcon } from "./ui";
 
-const RANGES: StatRange[] = [7, 28, 90];
+const RANGES: StatRange[] = [7, 30, 90, 0];
 const MIN_READ = 20; // 읽은 문장을 쓰는 최소 방문 수
 
 /** 번호 점 색 — 사이트 식별색 토큰만 쓴다 */
@@ -250,7 +250,7 @@ function Spark({ data, w, color }: { data: number[]; w: number; color: string })
   );
 }
 
-function KpiRow({ items }: { items: Kpi[] }) {
+function KpiRow({ items, all }: { items: Kpi[]; all?: string }) {
   return (
     <div className="grid grid-cols-2 overflow-hidden rounded-[10px] border border-line bg-panel md:grid-cols-3 lg:grid-cols-6">
       {items.map((k, i) => (
@@ -260,7 +260,7 @@ function KpiRow({ items }: { items: Kpi[] }) {
         >
           <span className="block text-[13px] text-ink-soft">{k.name}</span>
           <b className="mt-1 block text-[22px] font-bold tabular-nums text-ink md:text-[28px]">{k.value}</b>
-          <span className={`block text-xs ${k.delta == null ? "text-muted" : k.good ? "text-accent" : "text-warn"}`}>{k.delta ?? "앞 기간 기록 없음"}</span>
+          <span className={`block text-xs ${k.delta == null ? "text-muted" : k.good ? "text-accent" : "text-warn"}`}>{k.delta ?? all ?? "앞 기간 기록 없음"}</span>
           <div className="mt-2">
             <Measured minH={30}>{(w) => <Spark data={k.series} w={w} color={k.good || k.delta == null ? "var(--color-accent)" : "var(--color-warn)"} />}</Measured>
           </div>
@@ -927,7 +927,7 @@ function Etc({ s }: { s: Stats }) {
 // ── 화면 ──────────────────────────────────────────────
 
 export function AdminStats() {
-  const [days, setDays] = useState<StatRange>(28);
+  const [days, setDays] = useState<StatRange>(30);
   const [data, setData] = useState<Stats | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "nodb" | "error">("loading");
 
@@ -966,14 +966,14 @@ export function AdminStats() {
                 days === r ? "bg-panel2 font-bold text-ink" : "text-muted hover:text-ink"
               }`}
             >
-              {r}일
+              {r === 0 ? "전체" : `${r}일`}
             </button>
           ))}
         </div>
       </div>
 
       <div aria-live="polite" className="sr-only">
-        {state === "loading" ? "불러오는 중" : state === "ok" ? `최근 ${days}일 기록` : ""}
+        {state === "loading" ? "불러오는 중" : state === "ok" ? days === 0 ? "전체 기록" : `최근 ${days}일 기록` : ""}
       </div>
 
       {state === "error" && <Empty fill>기록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</Empty>}
@@ -982,7 +982,7 @@ export function AdminStats() {
 
       {data && state !== "error" && state !== "nodb" && (
         <div className={`flex flex-col gap-4 transition-opacity duration-150 motion-reduce:transition-none ${state === "loading" ? "opacity-60" : ""}`}>
-          <KpiRow items={k} />
+          <KpiRow items={k} all={data.days === 0 ? `${md(data.from)}부터` : undefined} />
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <Panel title="날짜별 방문" guide="선 위 점은 글이 나온 날입니다" full>
                 <Legend
