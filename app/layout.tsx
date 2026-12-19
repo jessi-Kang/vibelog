@@ -4,6 +4,7 @@ import { ldJson } from "@/lib/ld-json";
 import { PERSON, WEBSITE } from "@/lib/structured-data";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { JumpRail } from "@/components/jump-rail";
 import { SiteHeader } from "@/components/shell";
 import { InstallAppLink, InstallToast } from "@/components/install-app";
 import { LangProvider, T } from "@/components/lang";
@@ -108,6 +109,7 @@ export default function RootLayout({
               </span>
             </div>
           </footer>
+          <JumpRail />
           <InstallToast />
           <ServiceWorker />
         </LangProvider>
