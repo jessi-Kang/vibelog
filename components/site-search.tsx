@@ -3,6 +3,7 @@
  * 사이트 전체 검색 (12/16) — 머리글의 돋보기 버튼이 검색 칸을 연다. 색인(/search-index.json, lib/search-index.ts)은
  * 칸을 처음 열 때 한 번 받고, 찾기는 브라우저에서 한다(lib/search.ts). 검색 서비스를 부르지 않는다.
  */
+import { track } from "@/lib/track";
 import Link from "@/components/intent-link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -107,7 +108,7 @@ function Marked({ text, ts }: { text: string; ts: string[] }) {
   );
 }
 
-export function ResultRow({ hit, ts, en, onGo }: { hit: Hit; ts: string[]; en: boolean; onGo?: () => void }) {
+export function ResultRow({ hit, ts, en, onGo, rank, qlen }: { hit: Hit; ts: string[]; en: boolean; onGo?: () => void; rank?: number; qlen?: number }) {
   const d = hit.doc;
   const title = (en ? d.te : undefined) ?? d.t;
   const sub = hit.snippet ?? (en ? (d.se ?? d.s) : (d.s ?? d.se));
@@ -117,7 +118,11 @@ export function ResultRow({ hit, ts, en, onGo }: { hit: Hit; ts: string[]; en: b
     <li>
       <Link
         href={`${d.u}${en ? `${d.u.includes("?") ? "&" : "?"}lang=en` : ""}`}
-        onClick={onGo}
+        onClick={() => {
+          // 검색어 원문은 보내지 않는다 — 몇 글자였는지와 몇 번째 결과를 눌렀는지만
+          track("search_pick", { kind: d.k, rank: (rank ?? 0) + 1, qlen: qlen ?? 0 });
+          onGo?.();
+        }}
         className="group flex gap-3.5 rounded-md px-3 py-3 transition-colors duration-150 hover:bg-panel2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent max-[359px]:px-2"
       >
         <span className="flex min-w-0 flex-1 flex-col gap-1">
@@ -219,8 +224,8 @@ export function GroupedResults({ q, onGo }: { q: string; onGo?: () => void }) {
               <span className="font-medium tabular-nums text-muted">{list.length}</span>
             </h3>
             <ul className="flex flex-col">
-              {shown.map((h) => (
-                <ResultRow key={`${h.doc.k}:${h.doc.id ?? h.doc.u}`} hit={h} ts={ts} en={en} onGo={onGo} />
+              {shown.map((h, i) => (
+                <ResultRow key={`${h.doc.k}:${h.doc.id ?? h.doc.u}`} hit={h} ts={ts} en={en} onGo={onGo} rank={i} qlen={q.trim().length} />
               ))}
             </ul>
             {list.length > shown.length && (
@@ -293,6 +298,9 @@ export function SearchButton({ keys = false }: { keys?: boolean }) {
   const { lang } = useLang();
   const en = lang === "en";
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (open) track("search_open");
+  }, [open]);
   useEffect(() => {
     // 머리글에 버튼이 둘(폰 줄·넓은 화면 줄) 들어가므로 단축키는 한쪽만 받는다
     if (!keys) return;

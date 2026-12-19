@@ -7,6 +7,7 @@
  * 채널로그 수만 적힌 목록 한 줄로 두던 것을, 채널이 늘어도 활발한 채널이 먼저 보이게 미리 바꿨다.
  * 공개 전 채널(lib/channels.ts PUBLIC_CHANNELS 밖)은 관리자에게만 "숨김" 칩과 함께 끼워 넣는다.
  */
+import { ev } from "@/lib/track";
 import Link from "@/components/intent-link";
 import { useEffect, useState } from "react";
 import { splitResting, todayKst } from "@/lib/commit-hours";
@@ -112,7 +113,7 @@ export function HomeChannels({
             }`}
           >
             <div className="flex h-full flex-col gap-2.5">
-              <Link href={href(c)} aria-label={`${name(c)} ${en ? "channel" : "채널 보기"}`} className="absolute inset-0 z-0 rounded-lg" />
+              <Link href={href(c)} {...ev("channel-card", c.slug)} aria-label={`${name(c)} ${en ? "channel" : "채널 보기"}`} className="absolute inset-0 z-0 rounded-lg" />
               <h3 className="m-0 flex min-w-0 items-center gap-2 text-lg font-semibold text-ink">
                 {icon(c, 20)}
                 <span className="truncate">{name(c)}</span>
@@ -156,7 +157,7 @@ export function HomeChannels({
                 {body}
               </div>
             ) : (
-              <Link key={c.slug} href={href(c)} className={`${row} transition-colors duration-150 hover:bg-panel2`}>
+              <Link key={c.slug} href={href(c)} {...ev("channel-row", c.slug)} className={`${row} transition-colors duration-150 hover:bg-panel2`}>
                 {body}
               </Link>
             );

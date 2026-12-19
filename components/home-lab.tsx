@@ -6,6 +6,7 @@
  * 위계·숨김 표시는 프로젝트·채널 칸과 같다 (12/12): 마지막 메모 순, 최근 7일 메모가 있으면 카드, 없으면
  * 쉬는 주제를 접는다. 숨긴 주제는 관리자에게만 "숨긴 주제" 칩과 함께 끼워 넣는다.
  */
+import { ev } from "@/lib/track";
 import Link from "@/components/intent-link";
 import { useEffect, useState } from "react";
 import { splitResting, todayKst } from "@/lib/commit-hours";
@@ -95,7 +96,7 @@ export function HomeLab({
             }`}
           >
             <div className="flex h-full flex-col gap-2.5">
-              <Link href={href(t)} aria-label={`${name(t)} ${en ? "topic" : "주제 보기"}`} className="absolute inset-0 z-0 rounded-lg" />
+              <Link href={href(t)} {...ev("lab-card", t.slug)} aria-label={`${name(t)} ${en ? "topic" : "주제 보기"}`} className="absolute inset-0 z-0 rounded-lg" />
               <h3 className="m-0 flex min-w-0 items-center gap-2 text-lg font-semibold text-ink">
                 {icon(t, 20)}
                 <span className="truncate">{name(t)}</span>
@@ -147,7 +148,7 @@ export function HomeLab({
                 {body}
               </div>
             ) : (
-              <Link key={t.slug} href={href(t)} className={`${row} transition-colors duration-150 hover:bg-panel2`}>
+              <Link key={t.slug} href={href(t)} {...ev("lab-row", t.slug)} className={`${row} transition-colors duration-150 hover:bg-panel2`}>
                 {body}
               </Link>
             );

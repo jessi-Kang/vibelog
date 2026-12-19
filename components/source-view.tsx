@@ -7,6 +7,7 @@
  * 목록(게시물 격자 등)은 자기 탭 칸 안에서 useSourceView로 거를 갈래를 알리고 지금 고른 값을 받는다.
  * 갈래가 둘 미만이면 메뉴에 거르기 묶음을 두지 않는다 — 고를 게 없는 거르기는 잡음이다.
  */
+import { track } from "@/lib/track";
 import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import { useLang } from "./lang";
 
@@ -70,7 +71,12 @@ function AdjustIcon() {
 }
 
 /** 탭 줄 오른쪽의 버튼과 메뉴 */
-export function SourceMenu({ state, set }: Ctx) {
+export function SourceMenu({ state, set: setState }: Ctx) {
+  // 정렬·거르기를 바꾼 것도 방문 행동 기록에 남긴다 (lib/track.ts)
+  const set = (patch: Partial<SourceState>) => {
+    track("sort", { value: patch.order ?? `filter:${patch.filter ?? ""}` });
+    setState(patch);
+  };
   const { lang } = useLang();
   const en = lang === "en";
   const [open, setOpen] = useState(false);

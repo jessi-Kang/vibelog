@@ -9,7 +9,8 @@
  * 여러 장(slides)이면 좌우 화살표·키보드 ←→·옆으로 밀기(손가락을 따라 끌린다)로 넘기고 몇 번째 장인지 띄운다 —
  * 인스타 여러 장 게시물을 열었는데 첫 장만 보이고 나머지를 볼 길이 없었다 (12/12).
  */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { track } from "@/lib/track";
+import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { useLang } from "./lang";
 import { MarkBoxes } from "./mark-boxes";
 import { NO_DOWNLOAD } from "./media-guard";
@@ -114,6 +115,36 @@ export function MediaLightbox({
   }, []);
   // 마우스로 밀어 넘긴 뒤 떨어지는 클릭이 바탕 클릭(닫기)으로 읽히지 않게 한 번 삼킨다
   const swiped = useRef(false);
+
+  // 방문 행동 기록 (lib/track.ts) — 무엇을 열었는지, 영상을 어디까지 봤는지, 몇 장째까지 넘겼는지
+  const evKind = media.kind === "video" ? "short" : media.kind === "youtube" ? "youtube" : pages ? "post" : "image";
+  const evId = (media.share ?? (media.kind === "youtube" ? media.id : media.kind === "image" ? media.src : media.label)).slice(0, 120);
+  const quartiles = useRef(new Set<number>());
+  // 효과가 두 번 도는 개발 모드에서도 한 번만 적도록 ref로 막는다
+  const opened = useRef(false);
+  useEffect(() => {
+    if (opened.current) return;
+    opened.current = true;
+    track("media_open", { kind: evKind, id: evId });
+  }, []);
+  const lastPage = useRef(page);
+  useEffect(() => {
+    if (lastPage.current === page) return;
+    lastPage.current = page;
+    track("media_page", { id: evId, page: page + 1 });
+  }, [page]);
+  const onProgress = (e: SyntheticEvent<HTMLVideoElement>) => {
+    const v = e.currentTarget;
+    if (!v.duration || !Number.isFinite(v.duration)) return;
+    const pct = (v.currentTime / v.duration) * 100;
+    for (const q of [25, 50, 75, 100]) {
+      // 끝 장면은 timeupdate가 정확히 100에 닿지 않는 일이 있어 97부터 다 본 것으로 친다
+      if ((q === 100 ? pct >= 97 : pct >= q) && !quartiles.current.has(q)) {
+        quartiles.current.add(q);
+        track("media_progress", { kind: evKind, id: pages ? `${evId}#${page + 1}` : evId, pct: q });
+      }
+    }
+  };
 
   useFocusTrap(dialogRef);
   useEffect(() => {
@@ -277,6 +308,7 @@ export function MediaLightbox({
           {...NO_DOWNLOAD}
           autoPlay
           playsInline
+          onTimeUpdate={onProgress}
           onClick={(e) => e.stopPropagation()}
           className="h-full w-full bg-bg-deep object-contain md:aspect-[9/16] md:h-[85dvh] md:w-auto md:rounded-lg md:border md:border-line"
         />
@@ -352,7 +384,11 @@ export function MediaLightbox({
                       autoPlay
                       playsInline
                       aria-label={total > 1 ? `${media.label} (${page + 1}/${total})` : media.label}
-                      onLoadedMetadata={(e) => fitRatio(e.currentTarget.videoWidth, e.currentTarget.videoHeight)}
+                      onLoadedMetadata={(e) => {
+                        quartiles.current.clear();
+                        fitRatio(e.currentTarget.videoWidth, e.currentTarget.videoHeight);
+                      }}
+                      onTimeUpdate={onProgress}
                       onClick={(e) => e.stopPropagation()}
                       className="block h-full w-full touch-pan-y bg-bg-deep object-contain"
                     />

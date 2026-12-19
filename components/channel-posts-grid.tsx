@@ -5,6 +5,7 @@
  * 받아 다시 찾아 눌러야 했다 (12/12). 글은 옆 채널로그 탭이 모아 보여 준다.
  * 영상도 그림도 사본이 없는 게시물만 예전처럼 채널로그로 가고, 아직 글이 안 된 게시물이면 그 게시물 주소로 간다.
  */
+import { ev } from "@/lib/track";
 import Image from "next/image";
 import Link from "@/components/intent-link";
 import { useState } from "react";
@@ -146,7 +147,7 @@ export function ChannelPostsGrid({ channel, posts: all }: { channel: string; pos
           const label = captionOf(p);
           const open = openOf(p);
           return (
-            <li key={`${p.postedAt}-${p.permalink ?? ""}`} className="flex flex-col gap-1">
+            <li key={`${p.postedAt}-${p.permalink ?? ""}`} {...ev("post-card", p.permalink ?? p.postedAt)} className="flex flex-col gap-1">
               {open ? (
                 <button
                   type="button"

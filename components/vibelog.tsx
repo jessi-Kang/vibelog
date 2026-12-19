@@ -2,6 +2,7 @@
 /** vibelog 도메인 컴포넌트 — 핸드오프 components/vibelog/ 재구현.
  * 라벨은 전역 언어 설정을 따르고, 데이터 텍스트(제목 등)는 호출부가
  * <T>로 언어별 값을 넘긴다 (props가 ReactNode인 이유). */
+import { ev } from "@/lib/track";
 import Link from "@/components/intent-link";
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -61,6 +62,7 @@ export function LatestPanel({ latest, anon, label }: { latest?: ProjectLatest; a
       {latest ? (
         <Link
           href={latest.href}
+          {...ev("latest-log", latest.href)}
           className="relative z-[1] line-clamp-2 font-sans text-md font-semibold leading-snug text-ink transition-colors duration-150 hover:text-accent"
         >
           {en ? (latest.titleEn ?? latest.title) : latest.title}
@@ -154,6 +156,7 @@ export function ProjectCard({
           components/shell.tsx 위쪽 주석에 적어 뒀다 */}
       <Link
         href={project.href ?? `/projects/${project.slug}`}
+        {...ev("project-card", project.slug)}
         aria-label={`${project.name} 상세 보기`}
         className="absolute inset-0 z-0 rounded-lg"
       />
@@ -459,7 +462,7 @@ export function DevlogTimelineEntry({
     // 전체 피드(repo 있음)는 타임라인 점을 프로젝트 식별색으로 — 이름도 같은
     // 색이라 점만 봐도 구분된다.
     // 프로젝트 상세 타임라인(repo 없음)은 기존 민트 점.
-    <Link href={href} className="group relative block pl-[22px]">
+    <Link href={href} {...ev("log-row", href)} className="group relative block pl-[22px]">
       {!last && (
         <div className="absolute bottom-[-28px] left-[3.5px] top-4 w-px bg-line" />
       )}
@@ -510,6 +513,7 @@ export function DevlogTimelineEntry({
 
 /** compact 변형 — 카드 안 행 목록 (홈 최근 데브로그) */
 export function DevlogCompactEntry({
+  evAt = "log-row",
   href,
   date,
   repo,
@@ -523,10 +527,13 @@ export function DevlogCompactEntry({
   title: ReactNode;
   meta: (string | { text: ReactNode; tone?: "warn" | "accent" | "soft"; className?: string })[];
   last?: boolean;
+  /** 방문 행동 기록의 자리 이름 (lib/track.ts) — 홈 목록과 글 끝 목록을 가른다 */
+  evAt?: string;
 }) {
   return (
     <Link
       href={href}
+      {...ev(evAt, href)}
       className={`grid grid-cols-1 items-start gap-3.5 px-[18px] py-3.5 transition-colors duration-150 hover:bg-panel2 sm:grid-cols-[auto_minmax(0,1fr)] ${
         last ? "" : "border-b border-line"
       }`}

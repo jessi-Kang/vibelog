@@ -16,6 +16,7 @@
  *   낱말 밖이 된다.
  * - 본문 칼럼의 overflow에 잘리지 않게 body에 띄우고(fixed), 스크롤하면 따라간다.
  */
+import { track } from "@/lib/track";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
@@ -101,7 +102,10 @@ export function TermTip({ note, children }: { note: string; children?: ReactNode
   }, [open, id, place]);
 
   const toggle = () => {
-    if (!open) window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: id }));
+    if (!open) {
+      window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: id }));
+      track("term", { term: (btn.current?.textContent ?? "").trim().slice(0, 40) });
+    }
     setOpen(!open);
   };
 

@@ -11,6 +11,7 @@
  *
  * 숨긴 콘텐츠에는 이 버튼을 두지 않는다 — 부르는 쪽이 정한다.
  */
+import { track } from "@/lib/track";
 import { useEffect, useRef, useState } from "react";
 import { SITE_URL } from "@/lib/site";
 import { useLang } from "./lang";
@@ -65,6 +66,21 @@ export function withLang(url: string, lang: "ko" | "en") {
   return u.toString();
 }
 
+/** 공유한 것이 무엇인지 — 주소 꼴로 가른다 (lib/track.ts) */
+function shareKind(path: string): string {
+  const p = path.replace(/^https?:\/\/[^/]+/, "");
+  if (p.includes("open=short")) return "short";
+  if (p.startsWith("/s/c/")) return "post";
+  if (p.startsWith("/s/n/")) return "note";
+  if (p.startsWith("/s/w/")) return "worklog";
+  if (p.startsWith("/p/")) return "devlog";
+  if (/^\/lab\/[^/]+\/r\//.test(p)) return "research";
+  if (p.startsWith("/projects/")) return "project";
+  if (p.startsWith("/channels/")) return "channel";
+  if (p.startsWith("/lab/")) return "lab";
+  return p === "/" || p === "" ? "home" : "page";
+}
+
 function useShare(path: string) {
   const { lang } = useLang();
   const [state, setState] = useState<State>("idle");
@@ -87,6 +103,7 @@ function useShare(path: string) {
         // 주소만 보낸다. 제목·설명을 같이 넘기면 카톡 같은 앱이 그걸 글자로 한 번 붙이고 미리보기 카드에서
         // 또 보여 준다 — "소개 · vibelog - https://..."처럼 애매한 이름이 붙어 나갔다.
         await navigator.share({ url });
+        track("share", { kind: shareKind(path), how: "sheet" });
       } catch {
         // 사용자가 시트를 닫은 것도 여기로 온다 — 실패로 취급하지 않는다
       }
@@ -94,6 +111,7 @@ function useShare(path: string) {
     }
     try {
       await navigator.clipboard.writeText(url);
+      track("share", { kind: shareKind(path), how: "copy" });
       flash("copied");
     } catch {
       flash("failed");
