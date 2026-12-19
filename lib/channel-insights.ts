@@ -63,6 +63,8 @@ export interface ChannelInsights {
     week?: WeekSums;
     /** 읽은 날(KST)별 7일 합 — week는 밤마다 덮이므로 지난 주와 견주려고 날짜째 쌓는다 (12/14부터) */
     weeks?: Record<string, WeekSums>;
+    /** 최근 30일 합 — 읽은 날의 값 (12/19부터). 성과 탭의 기간 단추가 고른다 */
+    month?: WeekSums;
   };
   /** 게시물 주소의 짧은 코드(instagram.com/reel/<코드>/)별 */
   posts: Record<string, InsightPost>;
@@ -120,6 +122,37 @@ export interface InsightPostView {
   series: { age: number; views?: number; reach?: number; hours?: number }[];
   /** 올린 뒤 7일째(없으면 그 뒤 가장 가까운 날) 도달(유튜브는 조회) — 7일이 안 됐으면 없음 */
   reach7?: number;
+  /** 최근 7일·30일 동안 늘어난 값 — 마지막으로 읽은 날의 누적에서 그 기간 앞 누적을 뺀다. 앞 값이 없으면(기록 전) 없음 */
+  gain: Partial<Record<InsightPeriod, PostSnap>>;
+}
+
+/** 성과 탭의 기간 — 누적, 최근 30일, 최근 7일 (12/19) */
+export type InsightPeriod = "all" | "30" | "7";
+export const INSIGHT_PERIODS: InsightPeriod[] = ["all", "30", "7"];
+/** 기간 안에서 더해지는 값 — 평균 시청·3초 이탈·시청 비율은 빼서 구할 수 없어 누적에서만 보인다 */
+const ADDITIVE = ["views", "reach", "saved", "shares", "likes", "comments", "follows", "profileVisits", "engaged"] as const;
+
+function gainOf(snaps: Record<string, PostSnap>, postedDay: string, end: string, back: number): PostSnap | undefined {
+  const days = Object.keys(snaps).sort();
+  const last = days.filter((d) => d <= end).at(-1);
+  if (!last) return undefined;
+  const start = new Date(Date.parse(`${end}T00:00:00Z`) - back * 86400_000).toISOString().slice(0, 10);
+  // 기간이 시작한 뒤에 올린 게시물은 0부터, 그 전 게시물은 시작 날(없으면 그 전 가장 가까운 날)의 누적에서 뺀다
+  const baseDay = postedDay > start ? undefined : days.filter((d) => d <= start).at(-1);
+  if (postedDay <= start && !baseDay) return undefined;
+  const now = snaps[last];
+  const base = baseDay ? snaps[baseDay] : {};
+  const out: PostSnap = {};
+  for (const k of ADDITIVE) if (now[k] !== undefined) out[k] = Math.max(0, (now[k] ?? 0) - (base[k] ?? 0));
+  return out;
+}
+
+/** 게시물 누적 합 — 계정 전체 누적은 Meta가 주지 않아 기록한 게시물을 더한다(스토리·기록 전 게시물은 빠진다) */
+function totalOf(posts: InsightPostView[], yt: boolean): WeekSums {
+  const sum = (k: (typeof ADDITIVE)[number]) => posts.reduce((a, p) => a + (p.latest[k] ?? 0), 0);
+  return yt
+    ? { views: sum("views"), engagedViews: sum("engaged"), subsGained: sum("follows"), likes: sum("likes"), shares: sum("shares"), comments: sum("comments") }
+    : { views: sum("views"), reach: sum("reach"), saves: sum("saved"), likes: sum("likes"), shares: sum("shares"), interactions: sum("likes") + sum("comments") + sum("shares") + sum("saved") };
 }
 
 export interface InsightsView {
@@ -127,6 +160,10 @@ export interface InsightsView {
   platform: InsightPlatform;
   followers?: number;
   week: WeekSums;
+  /** 최근 30일 합 — 12/19 전에는 없다 */
+  month?: WeekSums;
+  /** 기록한 게시물의 누적 합 */
+  total: WeekSums;
   /** 7일 전에 읽은 7일 합 — 있으면 숫자 칸이 지난 주와 견준다 */
   prevWeek?: WeekSums;
   /** reach는 그 채널의 날짜별 대표 값 — 인스타는 도달한 계정, 유튜브는 조회 */
@@ -197,9 +234,19 @@ export function buildInsightsView(store: ChannelInsights, channelPosts: ChannelP
       latestDay,
       series,
       ...(main7 !== undefined ? { reach7: main7 } : {}),
+      gain: {},
     });
   });
   if (!posts.length && !store.account.week) return undefined;
+  // 기간 끝은 모든 게시물 중 마지막으로 읽은 날 — 추적이 끝난 지난 게시물은 그 뒤로 늘지 않은 것으로 친다
+  const end = posts.map((p) => p.latestDay).sort().at(-1) ?? kstDay(store.updatedAt);
+  for (const p of posts) {
+    const snaps = store.posts[p.code].snaps;
+    for (const [k, back] of [["7", 7], ["30", 30]] as const) {
+      const g = gainOf(snaps, kstDay(p.postedAt), end, back);
+      if (g) p.gain[k] = g;
+    }
+  }
   // 최근 몇 개에만 색을 준다 — 오래된 것부터 1번 색
   posts.slice(-COLORED_POSTS).forEach((p, i) => (p.color = i + 1));
   const days = Object.entries(store.account.days)
@@ -210,6 +257,8 @@ export function buildInsightsView(store: ChannelInsights, channelPosts: ChannelP
     platform: yt ? "youtube" : "instagram",
     ...(store.account.followers !== undefined ? { followers: store.account.followers } : {}),
     week: store.account.week ?? {},
+    ...(store.account.month ? { month: store.account.month } : {}),
+    total: totalOf(posts, yt),
     ...prevWeekOf(store),
     days,
     posts: posts.reverse(),

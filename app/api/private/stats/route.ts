@@ -13,8 +13,9 @@ const NO_STORE = { "cache-control": "private, no-store" };
 export async function GET(req: Request) {
   const v = await viewer();
   if (!v?.isAdmin) return new Response(null, { status: 404, headers: NO_STORE });
-  const q = Number(new URL(req.url).searchParams.get("days"));
-  const days = isStatRange(q) ? q : 28;
+  const raw = new URL(req.url).searchParams.get("days");
+  const q = Number(raw);
+  const days = raw !== null && raw !== "" && isStatRange(q) ? q : 30;
   if (!hasDb()) return Response.json({ error: "db" }, { status: 503, headers: NO_STORE });
   try {
     const stats = await getStats(days);

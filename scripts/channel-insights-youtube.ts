@@ -108,10 +108,10 @@ export function cumulativeSnaps(rows: Map<string, Record<string, number>>, fromP
   return out;
 }
 
-/** 최근 7일(굳은 날까지) 합 */
-export function weekOf(rows: Map<string, Record<string, number>>, toPt: string): WeekSums {
+/** 최근 7일(굳은 날까지) 합 — days를 30으로 주면 30일 합 */
+export function weekOf(rows: Map<string, Record<string, number>>, toPt: string, days = 7): WeekSums {
   const w = { views: 0, engagedViews: 0, minutes: 0, subsGained: 0, subsLost: 0, likes: 0, shares: 0, comments: 0 };
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < days; i++) {
     const r = rows.get(addDays(toPt, -i));
     if (!r) continue;
     w.views += r.views ?? 0;
@@ -198,6 +198,8 @@ async function collectChannel(token: string, ch: Json, store: ChannelInsights, d
   if (chRows.size) {
     store.account.week = weekOf(chRows, toPt);
     store.account.weeks = { ...store.account.weeks, [day]: store.account.week };
+    // 같은 30일 표에서 30일 합도 낸다 — 성과 탭의 기간 단추 (12/19)
+    store.account.month = weekOf(chRows, toPt, 30);
   }
 
   const uploads = ((ch.contentDetails as Json | undefined)?.relatedPlaylists as Json | undefined)?.uploads;

@@ -13,7 +13,10 @@ import { channelOf } from "@/lib/channels";
 import { labTopicOf } from "@/lib/lab";
 import { fmtShort } from "@/lib/format";
 
-export const STAT_RANGES = [7, 28, 90] as const;
+/** 0은 전체 — 기록을 시작한 날부터 오늘까지 (12/19) */
+export const STAT_RANGES = [7, 30, 90, 0] as const;
+/** 전체 기간의 상한 — 기록은 13개월 지나면 지운다 */
+const ALL_CAP = 400;
 export type StatRange = (typeof STAT_RANGES)[number];
 
 export type DayRow = {
@@ -191,12 +194,19 @@ export function isStatRange(v: unknown): v is StatRange {
   return STAT_RANGES.includes(Number(v) as StatRange);
 }
 
-export async function getStats(days: StatRange): Promise<Stats | null> {
+export async function getStats(range: StatRange): Promise<Stats | null> {
   if (!hasDb()) return null;
   const s = await db();
   const to = kstDate(0);
+  // 전체는 첫 기록 날부터 센다. 견줄 앞 기간이 없으므로 앞 기간은 비운다
+  let days: number = range;
+  if (range === 0) {
+    const [first] = await s`select (min(at) at time zone ${TZ})::date::text d from events`.catch(() => [] as { d?: string }[]);
+    const d = first?.d as string | undefined;
+    days = d ? Math.min(ALL_CAP, Math.max(1, Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${d}T00:00:00Z`)) / 86_400_000) + 1)) : 1;
+  }
   const from = kstDate(days - 1);
-  const pfrom = kstDate(days * 2 - 1);
+  const pfrom = range === 0 ? from : kstDate(days * 2 - 1);
   const start = kstStart(from);
   const pstart = kstStart(pfrom);
   // 표가 아직 없으면(첫 기록 전) 빈 화면을 보여 준다
@@ -207,11 +217,11 @@ export async function getStats(days: StatRange): Promise<Stats | null> {
     Array.from({ length: count }, (_, i) => new Date(kstStart(a).getTime() + i * 86_400_000 + 9 * 3600_000).toISOString().slice(0, 10));
   const blank = (date: string): DayRow => ({ date, visits: 0, single: 0, views: 0, sec: 0, leaves: 0, postViews: 0, postEnds: 0, post: pubs.has(date) });
   const empty: Stats = {
-    days,
+    days: range,
     from,
     to,
     daily: dayList(from, days).map(blank),
-    prevDaily: dayList(pfrom, days).map(blank),
+    prevDaily: range === 0 ? [] : dayList(pfrom, days).map(blank),
     sources: [],
     funnel: { visits: 0, multi: 0, post: 0, half: 0, end: 0 },
     ctr: [],

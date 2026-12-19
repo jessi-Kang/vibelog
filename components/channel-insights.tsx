@@ -15,9 +15,10 @@ import { useDismiss } from "@/components/use-dismiss";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useLang } from "./lang";
+import { track } from "@/lib/track";
 import { fmtNum } from "@/lib/format";
 import { ctrOf, type ChannelSearch, type SearchDay, type SearchSums } from "@/lib/channel-search";
-import { multiKind, type InsightPlatform, type InsightPostView, type InsightsView, type PostSnap } from "@/lib/channel-insights";
+import { INSIGHT_PERIODS, multiKind, type InsightPeriod, type InsightPlatform, type InsightPostView, type InsightsView, type PostSnap } from "@/lib/channel-insights";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { shareCpostPath } from "./share";
 import { POST_COVER, PlayMark, StackMark, postMedia, postMediaLabel } from "./channel-posts-grid";
@@ -956,7 +957,7 @@ function PostTimeMatrix({ posts, en }: { posts: InsightPostView[]; en: boolean }
 /** 표에 처음 펴 두는 게시물 수 — 나머지는 "N개 더 보기" (게시물이 30일 치까지 쌓이면 표만 화면 여러 장이 된다) */
 const TABLE_ROWS = 5;
 
-function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[]; tone: Record<string, "good" | "bad" | undefined>; en: boolean; onOpen: (p: InsightPostView) => void }) {
+function PostTable({ posts: all, tone, en, onOpen, rates = true }: { posts: InsightPostView[]; tone: Record<string, "good" | "bad" | undefined>; en: boolean; onOpen: (p: InsightPostView) => void; rates?: boolean }) {
   const t = useTerms();
   const [more, setMore] = useState(false);
   const posts = more ? all : all.slice(0, TABLE_ROWS);
@@ -1005,7 +1006,12 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
   );
   // 릴스와 사진이 다른 값 둘 — 릴스는 3초 이탈·평균 시청, 사진은 팔로우·프로필 방문. 유튜브 영상은 평균 시청·시청 비율
   const special = (p: InsightPostView): [string, string, string?][] =>
-    t.yt && p.type !== "reel"
+    !rates
+      ? [
+          [tw(t.keep, en), v(t.keepOf(p.latest))],
+          [en ? "Likes" : "좋아요", v(p.latest.likes)],
+        ]
+      : t.yt && p.type !== "reel"
       ? [
           [en ? "Avg watch" : "평균 시청", v(p.latest.avgWatch, sec)],
           [en ? "Avg viewed" : "시청 비율", v(p.latest.avgPct, "%")],
@@ -1032,9 +1038,8 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
               [
                 ["plays", tw(t.plays, true), tw(t.plays, false)],
                 ["reach", tw(t.reach, true), tw(t.reach, false)],
-                ["skip", tw(t.skip, true), tw(t.skip, false)],
-                ["watch", "Avg watch", "평균 시청"],
-                ...(t.yt ? ([["pct", "Avg viewed", "시청 비율"]] as const) : []),
+                ...(rates ? ([["skip", tw(t.skip, true), tw(t.skip, false)], ["watch", "Avg watch", "평균 시청"]] as const) : []),
+                ...(t.yt && rates ? ([["pct", "Avg viewed", "시청 비율"]] as const) : []),
                 ["saved", tw(t.keep, true), tw(t.keep, false)],
                 ["shares", "Shares", "공유"],
                 ["likes", "Likes", "좋아요"],
@@ -1079,10 +1084,10 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
                   </span>
                 </td>
                 <td className={`${TD} text-ink`}>{v(t.yt ? p.latest.engaged : p.latest.reach)}</td>
-                <td className={`${TD} ${reel ? toneCls(tone[`skip-${p.code}`]) : "text-muted"}`}>{reel ? v(p.latest.skipRate, "%") : "—"}</td>
+                {rates && <td className={`${TD} ${reel ? toneCls(tone[`skip-${p.code}`]) : "text-muted"}`}>{reel ? v(p.latest.skipRate, "%") : "—"}</td>}
                 {/* 유튜브 영상은 평균 시청이 있다 — 인스타 사진에만 없다 */}
-                <td className={`${TD} ${reel ? toneCls(tone[`watch-${p.code}`]) : t.yt ? "text-ink" : "text-muted"}`}>{reel || t.yt ? v(p.latest.avgWatch, sec) : "—"}</td>
-                {t.yt && <td className={`${TD} text-ink`}>{v(p.latest.avgPct, "%")}</td>}
+                {rates && <td className={`${TD} ${reel ? toneCls(tone[`watch-${p.code}`]) : t.yt ? "text-ink" : "text-muted"}`}>{reel || t.yt ? v(p.latest.avgWatch, sec) : "—"}</td>}
+                {t.yt && rates && <td className={`${TD} text-ink`}>{v(p.latest.avgPct, "%")}</td>}
                 <td className={`${TD} text-ink`}>{v(t.keepOf(p.latest))}</td>
                 <td className={`${TD} text-ink`}>{v(p.latest.shares)}</td>
                 <td className={`${TD} text-ink`}>{v(p.latest.likes)}</td>
@@ -1101,12 +1106,12 @@ function PostTable({ posts: all, tone, en, onOpen }: { posts: InsightPostView[];
             [tw(t.reach, en), v(t.yt ? p.latest.engaged : p.latest.reach)],
             ...special(p),
           ];
-          const cellTip = (["plays", "reach", ...(p.type === "reel" ? ["skip", "watch"] : t.yt ? ["watch", "pct"] : ["follows", "profile"])] as (keyof typeof NOTES)[]).map((k) => note(k, en, t.yt));
+          const cellTip = (["plays", "reach", ...(!rates ? ["saved", "likes"] : p.type === "reel" ? ["skip", "watch"] : t.yt ? ["watch", "pct"] : ["follows", "profile"])] as (keyof typeof NOTES)[]).map((k) => note(k, en, t.yt));
           const rest = [
-            ...(t.yt && p.type === "reel" ? ([[en ? "Avg viewed" : "시청 비율", p.latest.avgPct, "%"]] as const) : []),
-            [tw(t.keep, en), t.keepOf(p.latest)],
+            ...(t.yt && p.type === "reel" && rates ? ([[en ? "Avg viewed" : "시청 비율", p.latest.avgPct, "%"]] as const) : []),
+            ...(rates ? ([[tw(t.keep, en), t.keepOf(p.latest)]] as const) : []),
             [en ? "Shares" : "공유", p.latest.shares],
-            [en ? "Likes" : "좋아요", p.latest.likes],
+            ...(rates ? ([[en ? "Likes" : "좋아요", p.latest.likes]] as const) : []),
             [en ? "Comments" : "댓글", p.latest.comments],
           ] as const;
           return (
@@ -1657,6 +1662,9 @@ export function ChannelInsights({ channel, data: raw, known }: { channel: string
   mark("skip", (p) => p.latest.skipRate, true);
   mark("watch", (p) => p.latest.avgWatch, false);
 
+  // 기간 단추 (12/19) — 누적·최근 30일·최근 7일. 숫자 칸과 게시물별 값이 같은 기간을 따른다
+  const [period, setPeriod] = useState<InsightPeriod>("7");
+  const periodName = (k: InsightPeriod) => (k === "all" ? (en ? "All time" : "누적") : en ? `Last ${k} days` : `최근 ${k}일`);
   const saves1k = per1k(w.saves, w.views);
   const fFirst = followerDays[0]?.followers;
   const fLast = followerDays[followerDays.length - 1]?.followers;
@@ -1685,7 +1693,7 @@ export function ChannelInsights({ channel, data: raw, known }: { channel: string
     ["반응", "Reactions", reacted, en ? `likes ${w.likes ?? "—"} · comments ${w.comments ?? "—"} · shares ${w.shares ?? "—"}` : `좋아요 ${w.likes ?? "—"} · 댓글 ${w.comments ?? "—"} · 공유 ${w.shares ?? "—"}`, pReacted],
     followerKpi,
   ];
-  const kpis: [string, string, number | undefined, ReactNode, number | undefined][] = t.yt ? ytKpis : [
+  const igKpis: [string, string, number | undefined, ReactNode, number | undefined][] = [
     ["7일 조회", "7-day views", w.views, en ? "reels, posts and stories" : "릴스·게시물·스토리 합", pw?.views],
     ["도달한 계정", "Accounts reached", w.reach, en ? "unique accounts" : "중복 없이", pw?.reach],
     [
@@ -1709,6 +1717,64 @@ export function ChannelInsights({ channel, data: raw, known }: { channel: string
     ["반응한 계정", "Accounts engaged", w.engaged, en ? `likes ${w.likes ?? "—"} · shares ${w.shares ?? "—"}` : `좋아요 ${w.likes ?? "—"} · 공유 ${w.shares ?? "—"}`, pw?.engaged],
     followerKpi,
   ];
+  // 최근 30일은 계정 합(밤 실행이 7일 합과 같은 값을 30일로 묻는다), 누적은 기록한 게시물을 더한 값 — 계정 전체 누적은 플랫폼이 주지 않는다
+  const m = data.month;
+  const tot = data.total;
+  const nPosts = data.posts.length;
+  const sumNote = en ? `${nPosts} posts summed` : `게시물 ${nPosts}개 합`;
+  const monthKpis: [string, string, number | undefined, ReactNode, number | undefined][] = t.yt
+    ? [
+        ["30일 조회", "30-day views", m?.views, m?.engagedViews !== undefined ? (en ? `engaged ${fmtNum(m.engagedViews)}` : `참여 조회 ${fmtNum(m.engagedViews)}`) : undefined, undefined],
+        ["시청 시간", "Watch time", m?.minutes !== undefined ? Math.round(m.minutes) : undefined, en ? "minutes" : "분", undefined],
+        ["구독 증감", "Subscribers", m?.subsGained !== undefined ? m.subsGained - (m.subsLost ?? 0) : undefined, m ? `+${m.subsGained ?? 0} · −${m.subsLost ?? 0}` : undefined, undefined],
+        ["반응", "Reactions", m ? (m.likes ?? 0) + (m.comments ?? 0) + (m.shares ?? 0) : undefined, m ? (en ? `likes ${m.likes ?? "—"} · comments ${m.comments ?? "—"}` : `좋아요 ${m.likes ?? "—"} · 댓글 ${m.comments ?? "—"}`) : undefined, undefined],
+        followerKpi,
+      ]
+    : [
+        ["30일 조회", "30-day views", m?.views, en ? "reels, posts and stories" : "릴스·게시물·스토리 합", undefined],
+        ["도달한 계정", "Accounts reached", m?.reach, en ? "unique accounts" : "중복 없이", undefined],
+        ["저장", "Saves", m?.saves, per1k(m?.saves, m?.views) !== undefined ? (en ? `${per1k(m?.saves, m?.views)} per 1,000 views` : `1,000 조회당 ${per1k(m?.saves, m?.views)}개`) : undefined, undefined],
+        ["반응한 계정", "Accounts engaged", m?.engaged, m ? (en ? `likes ${m.likes ?? "—"} · shares ${m.shares ?? "—"}` : `좋아요 ${m.likes ?? "—"} · 공유 ${m.shares ?? "—"}`) : undefined, undefined],
+        followerKpi,
+      ];
+  const allKpis: [string, string, number | undefined, ReactNode, number | undefined][] = t.yt
+    ? [
+        ["누적 조회", "Total views", tot.views, sumNote, undefined],
+        ["참여 조회", "Engaged views", tot.engagedViews, sumNote, undefined],
+        ["구독 늘린 수", "Subscribers gained", tot.subsGained, en ? "from videos" : "영상에서", undefined],
+        ["반응", "Reactions", (tot.likes ?? 0) + (tot.comments ?? 0) + (tot.shares ?? 0), en ? `likes ${tot.likes ?? 0} · comments ${tot.comments ?? 0}` : `좋아요 ${tot.likes ?? 0} · 댓글 ${tot.comments ?? 0}`, undefined],
+        followerKpi,
+      ]
+    : [
+        ["누적 조회", "Total views", tot.views, sumNote, undefined],
+        ["도달 합", "Reach summed", tot.reach, en ? "same account counted per post" : "게시물마다 따로 센 합", undefined],
+        ["저장", "Saves", tot.saves, per1k(tot.saves, tot.views) !== undefined ? (en ? `${per1k(tot.saves, tot.views)} per 1,000 views` : `1,000 조회당 ${per1k(tot.saves, tot.views)}개`) : undefined, undefined],
+        ["반응", "Reactions", tot.interactions, en ? `likes ${tot.likes ?? 0} · shares ${tot.shares ?? 0}` : `좋아요 ${tot.likes ?? 0} · 공유 ${tot.shares ?? 0}`, undefined],
+        followerKpi,
+      ];
+  // 칸 말풍선도 기간을 따른다 — 7일 문장을 30일로 바꾸고, 누적은 게시물을 더한 값이라 따로 쓴다
+  const ALL_TIPS: [string, string][] = t.yt
+    ? [
+        ["기록한 영상의 조회 합", "Views of tracked videos, summed"],
+        ["기록한 영상의 참여 조회 합", "Engaged views of tracked videos, summed"],
+        ["기록한 영상을 보고 구독한 수의 합", "Subscribers gained from tracked videos"],
+        ["기록한 영상이 받은 좋아요, 댓글, 공유의 합", "Likes, comments and shares on tracked videos"],
+      ]
+    : [
+        ["기록한 게시물의 재생·조회 합. 스토리는 빠집니다", "Plays and views of tracked posts, summed. Stories are not included"],
+        ["게시물마다 본 계정 수를 더한 값. 같은 계정이 여러 게시물을 보면 여러 번 셉니다", "Accounts reached per post, added up. One account that saw several posts counts several times"],
+        ["기록한 게시물이 저장된 횟수의 합", "Saves on tracked posts"],
+        ["기록한 게시물의 좋아요, 댓글, 공유, 저장 합", "Likes, comments, shares and saves on tracked posts"],
+      ];
+  const kpiNote = (i: number) => {
+    const base = note(kpiTip[i], en, t.yt);
+    if (period === "7" || kpiTip[i] === "followers") return base;
+    if (period === "30") return base.replace("최근 7일", "최근 30일").replace("last 7 days", "last 30 days");
+    return ALL_TIPS[i][en ? 1 : 0];
+  };
+  const kpis = period === "all" ? allKpis : period === "30" ? monthKpis : t.yt ? ytKpis : igKpis;
+  // 게시물별 값 — 기간을 고르면 그 기간에 늘어난 값만. 평균 시청·이탈은 빼서 구할 수 없어 누적에서만 보인다
+  const tablePosts = period === "all" ? data.posts : data.posts.map((p) => ({ ...p, latest: p.gain[period] ?? {} }));
 
   const { notes: allNotes, young, basis } = insightNotes(data);
   // 다음에 할 것이 있으면 규칙의 "해 볼 것"은 그 판이 대신한다
@@ -1737,6 +1803,24 @@ export function ChannelInsights({ channel, data: raw, known }: { channel: string
     >
       <HoverBubble tip={hover.tip} />
       {slot && rootW > 0 && data.posts.length > 0 && createPortal(<PostKey posts={data.posts} en={en} onOpen={open} hot={hot} />, slot)}
+      <div role="group" aria-label={en ? "Period" : "기간"} className="flex self-start overflow-hidden rounded-lg border border-line">
+        {INSIGHT_PERIODS.map((k) => (
+          <button
+            key={k}
+            type="button"
+            aria-pressed={period === k}
+            onClick={() => {
+              setPeriod(k);
+              track("sort", { tab: "insights", value: `period:${k}` });
+            }}
+            className={`min-h-[44px] cursor-pointer border-0 border-l border-line px-4 font-sans text-[13px] transition-colors duration-150 first:border-l-0 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
+              period === k ? "bg-panel2 font-bold text-ink" : "bg-transparent text-muted hover:text-ink"
+            }`}
+          >
+            {periodName(k)}
+          </button>
+        ))}
+      </div>
       {/* 좁은 화면은 5칸을 2+3으로 — 마지막 칸 하나만 다음 줄에 남지 않게. 넓은 화면은 한 줄 */}
       <div className="grid grid-cols-6 gap-2 sm:gap-3 md:grid-cols-5">
         {kpis.map(([ko, enL, n, d, prev], i) => {
@@ -1745,7 +1829,7 @@ export function ChannelInsights({ channel, data: raw, known }: { channel: string
           return (
             <div key={ko} className={`flex min-w-0 flex-col gap-1 rounded-lg border border-line bg-panel px-3 py-3 sm:px-4 sm:py-3.5 md:col-span-1 ${i < 2 ? "col-span-3" : "col-span-2"}`}>
               <span className="text-sm text-muted">
-                <span data-tip={note(kpiTip[i], en, t.yt)} className={TIP_LABEL}>
+                <span data-tip={kpiNote(i)} className={TIP_LABEL}>
                   {en ? enL : ko}
                 </span>
               </span>
@@ -1793,8 +1877,11 @@ export function ChannelInsights({ channel, data: raw, known }: { channel: string
       {(data.posts.length > 0 || cohorts.length > 0 || hasLines) && (
       <Group label={en ? "Posts" : "게시물"}>
       {data.posts.length > 0 && (
-        <Panel title={en ? "Each post" : "게시물별 값"} note={[en ? `Values as of ${md(latestDay)}` : `${md(latestDay)} 기준 값`, youngNote(young, en)].filter(Boolean).join(" · ")}>
-<PostTable posts={data.posts} tone={tone} en={en} onOpen={open} />
+        <Panel title={en ? "Each post" : "게시물별 값"} note={[
+            period === "all" ? (en ? `Values as of ${md(latestDay)}` : `${md(latestDay)} 기준 값`) : en ? `Gained in the ${periodName(period).toLowerCase()} to ${md(latestDay)}` : `${md(latestDay)}까지 ${periodName(period)} 동안 늘어난 값`,
+            youngNote(young, en),
+          ].filter(Boolean).join(" · ")}>
+<PostTable posts={tablePosts} tone={period === "all" ? tone : {}} en={en} onOpen={open} rates={period === "all"} />
           <NoteBlock notes={tableNotes} posts={data.posts} en={en} onOpen={open} basis={scatterNotes.length ? undefined : basis} />
         </Panel>
       )}
