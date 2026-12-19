@@ -38,7 +38,12 @@ function cleanProps(v: unknown): Record<string, string | number | boolean> {
 }
 
 export async function POST(req: Request) {
-  if (!hasDb() || !fromHere(req)) return done.clone();
+  if (!hasDb()) return done.clone();
+  if (!fromHere(req)) {
+    // 출처가 어긋나 버린 요청 — 운영에서 기록이 쌓이지 않을 때 이 줄로 까닭을 본다 (주소의 출처만 남긴다)
+    console.warn("track: 다른 출처라 버림", req.headers.get("origin") ?? "-", new URL(req.url).origin, req.headers.get("sec-fetch-site") ?? "-");
+    return done.clone();
+  }
   if (BOT.test(req.headers.get("user-agent") ?? "")) return done.clone();
   const text = await req.text().catch(() => "");
   if (!text || text.length > MAX_BODY) return done.clone();
@@ -69,8 +74,9 @@ export async function POST(req: Request) {
   try {
     await insertEvents(rows);
     if (Math.random() < 0.005) await pruneEvents();
-  } catch {
-    // DB가 잠깐 안 되면 그 묶음은 버린다
+  } catch (e) {
+    // DB가 잠깐 안 되면 그 묶음은 버린다 — 까닭은 함수 로그에만 남긴다(값은 남기지 않는다)
+    console.error("track: 기록을 넣지 못함", e instanceof Error ? e.message.slice(0, 200) : "unknown");
   }
   return done.clone();
 }
