@@ -508,6 +508,7 @@ export function PostClient({
         <span className="flex flex-wrap items-center gap-x-1.5 whitespace-nowrap">
           <Link
             href={projectHref}
+            {...ev("post-meta-source", projectHref, false)}
             className="hit relative font-bold underline decoration-1 underline-offset-[3px] transition-opacity duration-150 hover:opacity-85"
             style={{
               color,
@@ -542,6 +543,7 @@ export function PostClient({
       {about && aboutHref && (
         <Link
           href={aboutHref}
+          {...ev("post-about", aboutHref)}
           className="group mt-1 flex flex-col gap-1 rounded-md bg-panel px-3.5 py-3 transition-colors duration-150 hover:bg-panel2 md:grid md:grid-cols-[40px_minmax(0,1fr)_20px] md:items-center md:gap-3.5 md:px-4 md:py-3.5"
           style={{ ["--pc" as string]: color }}
         >
@@ -801,7 +803,7 @@ export function PostClient({
           <ul className="m-0 mb-3 list-none border-t border-line p-0">
             {labResearch.map((r) => (
               <li key={r.id} className="border-b border-line">
-                <Link href={`${hidden ? "/private" : ""}/lab/${post.repo}/r/${r.id}`} className="group flex min-h-12 items-center gap-2.5 py-2">
+                <Link href={`${hidden ? "/private" : ""}/lab/${post.repo}/r/${r.id}`} {...ev("post-research", r.id)} className="group flex min-h-12 items-center gap-2.5 py-2">
                   <span className="flex-none text-accent">
                     <ResearchMark />
                   </span>
@@ -889,6 +891,7 @@ export function PostClient({
               <Link
                 key={d.href}
                 href={d.href}
+                {...ev("post-same-source", d.href)}
                 className={`flex flex-col gap-1 px-4 py-3 transition-colors duration-150 hover:bg-panel2 ${
                   i > 0 ? "border-t border-line" : ""
                 }`}

@@ -23,6 +23,7 @@ import { allowedPostLink } from "@/lib/md-links";
 import { fmtDate } from "@/lib/format";
 import { readMinutes, type LabResearch, type ResearchImage } from "@/lib/lab-research";
 import type { LabTopic } from "@/lib/lab";
+import { ev } from "@/lib/track";
 
 const kstDay = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 
@@ -141,7 +142,7 @@ export function LabResearchView({
         <T ko="이 리서치가 들어간 글" en="Lab log using this" />
       </h2>
       {log ? (
-        <Link href={log.href} className="hit relative font-sans text-sm leading-relaxed text-ink-soft transition-colors duration-150 hover:text-ink">
+        <Link href={log.href} {...ev("research-log", log.href, false)} className="hit relative font-sans text-sm leading-relaxed text-ink-soft transition-colors duration-150 hover:text-ink">
           <T ko={log.title} en={log.titleEn ?? log.title} />
           <Arrow />
         </Link>
@@ -155,7 +156,7 @@ export function LabResearchView({
   const head = (en: boolean) => (
     <header className="flex flex-col gap-3">
       <span className="flex flex-wrap items-center gap-2 font-sans text-xs text-muted">
-        <Link href={topicHref} className="hit relative font-bold text-accent">
+        <Link href={topicHref} {...ev("research-topic", topicHref, false)} className="hit relative font-bold text-accent">
           {en ? (topic.nameEn ?? topic.name) : topic.name}
         </Link>
         <span aria-hidden>·</span>

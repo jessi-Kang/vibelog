@@ -10,6 +10,7 @@ import Link from "@/components/intent-link";
 import { useEffect } from "react";
 import { T } from "./lang";
 import { Arrow } from "./ui";
+import { ev } from "@/lib/track";
 
 export function ShareLanding({ to, image, title, heading, text, label }: { to: string; image?: string; title: string; heading?: string; text: string; label: { ko: string; en: string } }) {
   useEffect(() => {
@@ -25,7 +26,7 @@ export function ShareLanding({ to, image, title, heading, text, label }: { to: s
         </div>
       )}
       <p className="m-0 font-sans text-md leading-relaxed text-ink-soft">{text}</p>
-      <Link href={to} className="hit relative self-start font-sans text-sm font-bold text-accent">
+      <Link href={to} {...ev("share-landing", to, false)} className="hit relative self-start font-sans text-sm font-bold text-accent">
         <T ko={label.ko} en={label.en} />
         <Arrow />
       </Link>

@@ -9,6 +9,7 @@ import { PageContainer } from "@/components/page-container";
 import { Arrow, SectionHeader } from "@/components/ui";
 import { DocLayout } from "@/components/doc-layout";
 import Link from "@/components/intent-link";
+import { ev } from "@/lib/track";
 
 type L = { ko: string; en: string };
 
@@ -168,7 +169,7 @@ export function RulesClient({
           { id: "themes", label: lang === "ko" ? "쇼츠 테마" : "Shorts themes" },
         ]}
         aside={
-          <Link href="/about" className="hit self-start px-1 font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85">
+          <Link href="/about" {...ev("doc-link", "/about", false)} className="hit self-start px-1 font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85">
             <Arrow dir="left" />{lang === "ko" ? "소개로" : "Back to About"}
           </Link>
         }

@@ -15,6 +15,7 @@ import { AdminMenu } from "./admin-menu";
 import { SearchButton } from "./site-search";
 import { backTarget, cameFrom, currentPostKind, currentPostRepo, onPostRepo, rememberPage, type BackTarget } from "@/lib/nav-memory";
 import { Arrow, Wordmark } from "./ui";
+import { ev } from "@/lib/track";
 
 const TABS = [
   { href: "/", ko: "홈", en: "Home" },
@@ -102,6 +103,7 @@ function Tabs({
           <Link
             key={t.href}
             href={t.href}
+            {...ev(bottom ? "nav-bottom" : "nav", t.href, false)}
             aria-current={on ? "page" : undefined}
             onClick={(e) => {
               // 지금 보고 있는 그 페이지의 메뉴를 다시 누르면 페이지를 새로 연다 — 맨 위에서, 고른 필터
@@ -163,6 +165,7 @@ function BackRow() {
   return (
     <Link
       href={target.href}
+      {...ev("back", target.href, false)}
       aria-label={lang === "en" ? `Back to ${label}` : `${label}(으)로 돌아가기`}
       onClick={(e) => {
         if (cameFrom(target.href)) {
@@ -274,12 +277,12 @@ export function SiteHeader({ counts }: { counts?: TabCounts }) {
                 <span className="min-w-0 md:hidden">
                   <BackRow />
                 </span>
-                <Link href="/" className="hit -mx-1.5 hidden rounded-md px-1.5 md:block">
+                <Link href="/" {...ev("logo", "home", false)} className="hit -mx-1.5 hidden rounded-md px-1.5 md:block">
                   <Wordmark />
                 </Link>
               </>
             ) : (
-              <Link href="/" className="hit -mx-1.5 rounded-md px-1.5">
+              <Link href="/" {...ev("logo", "home", false)} className="hit -mx-1.5 rounded-md px-1.5">
                 <Wordmark />
               </Link>
             )}

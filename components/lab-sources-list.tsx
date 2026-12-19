@@ -150,7 +150,7 @@ function NoteDialog({ note: n, topic, onClose }: { note: Note; topic: string; on
         </div>
         {n.logHref && (
           <div className="flex min-h-14 flex-none items-center border-t border-line px-4 md:px-5">
-            <Link href={n.logHref} className="hit relative font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85">
+            <Link href={n.logHref} {...ev("note-log", n.logHref, false)} className="hit relative font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85">
               {en ? "Read the log" : "이 메모로 쓴 글"}
               <Arrow />
             </Link>

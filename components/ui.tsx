@@ -4,6 +4,7 @@
  */
 import Link from "@/components/intent-link";
 import type { ReactNode, CSSProperties } from "react";
+import { ev } from "@/lib/track";
 
 export function Wordmark({ size = 18 }: { size?: number }) {
   // 헤더 로고는 모노 — 터미널 톤과 맞춘다
@@ -79,6 +80,7 @@ export function SectionHeader({
         (href ? (
           <Link
             href={href}
+            {...ev("section-more", href, false)}
             className="hit font-sans text-xs text-accent transition-opacity duration-150 hover:opacity-85"
           >
             {aside}
@@ -281,7 +283,7 @@ export function LinkRows({
                 {inner}
               </a>
             ) : (
-              <Link href={l.href} className={cls} style={l.color ? { color: l.color } : undefined}>
+              <Link href={l.href} {...ev("card-link", l.href, false)} className={cls} style={l.color ? { color: l.color } : undefined}>
                 {inner}
               </Link>
             )}
