@@ -1,0 +1,818 @@
+[
+ {
+  "section": "fail",
+  "after": 0,
+  "alt": "처음 방문 흐름 그래프에서는 여러 페이지 본 방문 단계가 앞의 글을 연 방문 단계보다 길었고, 고친 뒤에는 들어온 방문부터 끝까지 읽은 방문까지 막대가 차례로 짧아집니다.",
+  "altEn": "In the first visit flow chart, the step for visits that saw several pages was longer than the step before it for visits that opened a post. After the fix, the bars get shorter in order, from visits that arrived to visits that read to the end.",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 400",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "처음 그래프에서는 한 단계가 앞 단계보다 컸고, 고친 그래프에서는 단계마다 값이 줄어듭니다"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "26",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "처음"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "52",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "들어온 방문"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "60",
+      "width": "340",
+      "height": "14",
+      "rx": "3",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "96",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "글을 연 방문"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "104",
+      "width": "200",
+      "height": "14",
+      "rx": "3",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "140",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "여러 페이지 본 방문"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "374",
+      "y": "140",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "앞 단계보다 큼"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "148",
+      "width": "260",
+      "height": "14",
+      "rx": "3",
+      "fill": "var(--color-warn)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "16",
+      "y1": "182",
+      "x2": "374",
+      "y2": "182",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "208",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "고친 뒤"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "234",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "들어온 방문"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "242",
+      "width": "340",
+      "height": "14",
+      "rx": "3",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "278",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "글을 연 방문"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "286",
+      "width": "200",
+      "height": "14",
+      "rx": "3",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "322",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "절반 넘게 읽은 방문"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "330",
+      "width": "130",
+      "height": "14",
+      "rx": "3",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "366",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "끝까지 읽은 방문"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "374",
+      "width": "80",
+      "height": "14",
+      "rx": "3",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 400",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "In the first chart one step was bigger than the step before it, and in the fixed chart each step is smaller than the one before"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "26",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "At first"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "52",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Arrived"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "60",
+      "width": "340",
+      "height": "14",
+      "rx": "3",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "96",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Opened a post"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "104",
+      "width": "200",
+      "height": "14",
+      "rx": "3",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "140",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Saw several pages"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "374",
+      "y": "140",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "bigger than before"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "148",
+      "width": "260",
+      "height": "14",
+      "rx": "3",
+      "fill": "var(--color-warn)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "16",
+      "y1": "182",
+      "x2": "374",
+      "y2": "182",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "208",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "Fixed"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "234",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Arrived"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "242",
+      "width": "340",
+      "height": "14",
+      "rx": "3",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "278",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Opened a post"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "286",
+      "width": "200",
+      "height": "14",
+      "rx": "3",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "322",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Read past halfway"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "330",
+      "width": "130",
+      "height": "14",
+      "rx": "3",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "366",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Read to the end"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "374",
+      "width": "80",
+      "height": "14",
+      "rx": "3",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "section": "next",
+  "after": 0,
+  "alt": "방문 기록이 다른 주소라서 버려졌을 수도 있고 DB에 저장하다 실패했을 수도 있는데, 어느 쪽이든 Vercel 함수 로그에 까닭이 적힙니다.",
+  "altEn": "A visit record may have been dropped as coming from another address, or saving it to the DB may have failed. Either way, the reason is written to the Vercel function log.",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 290",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "방문 기록이 사라지는 두 갈래가 모두 Vercel 함수 로그로 이어집니다"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "115",
+      "y": "14",
+      "width": "160",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "40",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "방문 기록"
+    },
+    {
+     "tag": "polyline",
+     "attrs": {
+      "points": "195,54 195,74 98,74 98,94",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polyline",
+     "attrs": {
+      "points": "195,74 292,74 292,94",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "92,94 104,94 98,102",
+      "fill": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "286,94 298,94 292,102",
+      "fill": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "8",
+      "y": "102",
+      "width": "180",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "98",
+      "y": "130",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "다른 주소라 버림?"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "202",
+      "y": "102",
+      "width": "180",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "292",
+      "y": "130",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "DB 저장 실패?"
+    },
+    {
+     "tag": "polyline",
+     "attrs": {
+      "points": "98,146 98,170 292,170 292,146",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "170",
+      "x2": "195",
+      "y2": "192",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "189,192 201,192 195,200",
+      "fill": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "85",
+      "y": "200",
+      "width": "220",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "228",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Vercel 함수 로그"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "272",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "어느 쪽이든 까닭을 적음"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 290",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Both ways a visit record can go missing lead to the Vercel function log"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "115",
+      "y": "14",
+      "width": "160",
+      "height": "40",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "40",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Visit record"
+    },
+    {
+     "tag": "polyline",
+     "attrs": {
+      "points": "195,54 195,74 98,74 98,94",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polyline",
+     "attrs": {
+      "points": "195,74 292,74 292,94",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "92,94 104,94 98,102",
+      "fill": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "286,94 298,94 292,102",
+      "fill": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "8",
+      "y": "102",
+      "width": "180",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "98",
+      "y": "130",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Dropped as foreign?"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "202",
+      "y": "102",
+      "width": "180",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "292",
+      "y": "130",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "DB save failed?"
+    },
+    {
+     "tag": "polyline",
+     "attrs": {
+      "points": "98,146 98,170 292,170 292,146",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "170",
+      "x2": "195",
+      "y2": "192",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "189,192 201,192 195,200",
+      "fill": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "85",
+      "y": "200",
+      "width": "220",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "228",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Vercel function log"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "272",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Reason written either way"
+    }
+   ]
+  }
+ }
+]

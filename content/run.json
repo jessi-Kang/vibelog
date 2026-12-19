@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18T19:07:50.039Z",
+  "at": "2026-12-19T19:05:14.035Z",
   "lines": [
     {
       "text": "npx tsx scripts/run.ts",
@@ -7,12 +7,17 @@
       "log": "devlog"
     },
     {
-      "text": "collect  · 6 repos, 2 active",
+      "text": "collect  · 6 repos, 1 active",
       "log": "devlog"
     },
     {
-      "text": "skip     · apart 봇이 남긴 커밋뿐이라 글을 쓰지 않습니다",
-      "textEn": "skip     · apart only bot commits — no post",
+      "text": "skip     · portfolio-tmp 본문을 쓴 커밋이 아직 2개 (전체 2개) — 5개가 모이면 글을 씁니다",
+      "textEn": "skip     · portfolio-tmp only 2 of 2 commits have a body — a post comes at 5",
+      "log": "devlog"
+    },
+    {
+      "text": "skip     · apart 본문을 쓴 커밋이 아직 1개 (전체 1개) — 5개가 모이면 글을 씁니다",
+      "textEn": "skip     · apart only 1 of 1 commit have a body — a post comes at 5",
       "log": "devlog"
     },
     {
@@ -31,59 +36,28 @@
       "log": "devlog"
     },
     {
-      "text": "safety   · vibelog 재료 46개 통과 · Jev 토큰 43,224",
-      "textEn": "safety   · vibelog 46 inputs passed · Jev tokens 43,224",
+      "text": "safety   · vibelog 재료 35개 통과 · Jev 토큰 34,079",
+      "textEn": "safety   · vibelog 35 inputs passed · Jev tokens 34,079",
       "log": "devlog"
     },
     {
-      "text": "generate · vibelog/2026-12-18.md (ko, en) · 토큰 in 48,392 · out 10,447 · cache 25,469",
-      "textEn": "generate · vibelog/2026-12-18.md (ko, en) · tokens in 48,392 · out 10,447 · cache 25,469",
+      "text": "generate · vibelog/2026-12-19.md (ko, en) · 토큰 in 43,234 · out 7,829 · cache 25,469",
+      "textEn": "generate · vibelog/2026-12-19.md (ko, en) · tokens in 43,234 · out 7,829 · cache 25,469",
       "log": "devlog"
     },
     {
-      "text": "review   · vibelog/2026-12-18 막힌 문장 6개, 다시 쓴 뒤 남은 것 1개 · 토큰 in 27,177 · out 5,110",
-      "textEn": "review   · vibelog/2026-12-18 6 unclear, after rewrite 1 left · tokens in 27,177 · out 5,110",
+      "text": "review   · vibelog/2026-12-19 막힌 문장 2개, 다시 쓴 뒤 남은 것 6개 · 토큰 in 13,027 · out 2,535",
+      "textEn": "review   · vibelog/2026-12-19 2 unclear, after rewrite 6 left · tokens in 13,027 · out 2,535",
       "log": "devlog"
     },
     {
-      "text": "ground   · vibelog/2026-12-18 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 12,430 · out 527",
-      "textEn": "ground   · vibelog/2026-12-18 nothing beyond the commits · tokens in 12,430 · out 527",
+      "text": "ground   · vibelog/2026-12-19 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 10,492 · out 4",
+      "textEn": "ground   · vibelog/2026-12-19 nothing beyond the commits · tokens in 10,492 · out 4",
       "log": "devlog"
     },
     {
-      "text": "figures  · vibelog/2026-12-18 1장 · 토큰 in 1,547 · out 5,335",
-      "textEn": "figures  · vibelog/2026-12-18 1 figure · tokens in 1,547 · out 5,335",
-      "log": "devlog"
-    },
-    {
-      "text": "safety   · portfolio-tmp 재료 8개 통과 · Jev 토큰 6,194",
-      "textEn": "safety   · portfolio-tmp 8 inputs passed · Jev tokens 6,194",
-      "log": "devlog"
-    },
-    {
-      "text": "hold     · portfolio-tmp/2026-12-18 표현 검사에 걸린 문장 1개 — 고친 뒤 공개합니다",
-      "textEn": "hold     · portfolio-tmp/2026-12-18 1 sentence(s) failed the Korean style check — published after fixing",
-      "kind": "fail",
-      "log": "devlog"
-    },
-    {
-      "text": "generate · portfolio-tmp/2026-12-18.md (ko, en) · 토큰 in 23,550 · out 9,828 · cache 50,938",
-      "textEn": "generate · portfolio-tmp/2026-12-18.md (ko, en) · tokens in 23,550 · out 9,828 · cache 50,938",
-      "log": "devlog"
-    },
-    {
-      "text": "review   · portfolio-tmp/2026-12-18 막힌 문장 5개, 다시 쓴 뒤 남은 것 2개 · 토큰 in 13,505 · out 3,523",
-      "textEn": "review   · portfolio-tmp/2026-12-18 5 unclear, after rewrite 2 left · tokens in 13,505 · out 3,523",
-      "log": "devlog"
-    },
-    {
-      "text": "ground   · portfolio-tmp/2026-12-18 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 5,174 · out 420",
-      "textEn": "ground   · portfolio-tmp/2026-12-18 nothing beyond the commits · tokens in 5,174 · out 420",
-      "log": "devlog"
-    },
-    {
-      "text": "figures  · portfolio-tmp/2026-12-18 2장 · 토큰 in 1,857 · out 8,262 · cache 14,431",
-      "textEn": "figures  · portfolio-tmp/2026-12-18 2 figures · tokens in 1,857 · out 8,262 · cache 14,431",
+      "text": "figures  · vibelog/2026-12-19 2장 · 토큰 in 1,686 · out 8,005",
+      "textEn": "figures  · vibelog/2026-12-19 2 figures · tokens in 1,686 · out 8,005",
       "log": "devlog"
     },
     {
@@ -97,13 +71,18 @@
       "log": "devlog"
     },
     {
-      "text": "collect  · 채널 2개, 글이 안 된 게시물 1개",
-      "textEn": "collect  · 2 channels, 1 post not yet in a log",
+      "text": "collect  · 채널 2개, 글이 안 된 게시물 3개",
+      "textEn": "collect  · 2 channels, 3 posts not yet in a log",
       "log": "channel"
     },
     {
-      "text": "wait     · jessi-studynote-yt 글이 안 된 게시물 1개, 작업 기록 19개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
-      "textEn": "wait     · jessi-studynote-yt 1 post not yet in a log — a session writes one once they share a thread",
+      "text": "wait     · jessi-studynote-yt 글이 안 된 게시물 2개, 작업 기록 48개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
+      "textEn": "wait     · jessi-studynote-yt 2 posts not yet in a log — a session writes one once they share a thread",
+      "log": "channel"
+    },
+    {
+      "text": "wait     · jessi-studynote 글이 안 된 게시물 1개, 작업 기록 14개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
+      "textEn": "wait     · jessi-studynote 1 post not yet in a log — a session writes one once they share a thread",
       "log": "channel"
     },
     {
@@ -113,8 +92,8 @@
     }
   ],
   "sections": {
-    "devlog": "2026-12-18T19:07:50.039Z",
-    "channel": "2026-12-18T19:07:50.039Z",
+    "devlog": "2026-12-19T19:05:14.035Z",
+    "channel": "2026-12-19T19:05:14.035Z",
     "lab": "2026-12-14T15:11:20.560Z"
   }
 }
