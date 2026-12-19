@@ -7,6 +7,7 @@
  * 방문자에게는 공개된 랩로그가 쓴 소스만, 관리자에게는 아직 공개되지 않은 소스와 하나씩 숨긴 메모도 숨김 칩과
  * 함께 섞는다. 공개 예약이 걸린 것(검수 중인 글이 쓴 소스)은 칩 옆에 공개 시각이 붙는다 (app/api/private).
  */
+import { ev } from "@/lib/track";
 import Link from "@/components/intent-link";
 import { stripHighlights } from "@/lib/term-marker";
 import { HighlightText } from "@/components/highlight-text";
@@ -196,7 +197,7 @@ export function LabNotesList({ topic, notes: publicNotes }: { topic: string; not
     <div className="flex flex-col gap-6">
       <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2 xl:grid-cols-3">
         {page.map((n) => (
-          <li key={n.id ?? n.at}>
+          <li key={n.id ?? n.at} {...ev("note-row", n.id ?? n.at)}>
             <button
               type="button"
               onClick={() => setOpen(n)}
@@ -244,7 +245,7 @@ export function LabResearchList({ topic, research: publicResearch }: { topic: st
     <div className="flex flex-col">
       <ul className="m-0 list-none border-t border-line p-0">
         {shown.slice(0, limit).map((r) => (
-          <li key={r.id} className="flex items-start gap-2 border-b border-line">
+          <li key={r.id} {...ev("research-row", r.id)} className="flex items-start gap-2 border-b border-line">
             <Link href={r.href} className="group flex min-h-14 min-w-0 flex-1 items-start gap-3 py-3">
               <span className="flex-none pt-[3px] text-accent">
                 <ResearchMark />

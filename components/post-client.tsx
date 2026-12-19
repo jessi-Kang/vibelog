@@ -4,6 +4,7 @@
  * 데스크톱(lg): 본문은 왼쪽 읽기 컬럼(≈680), 쇼츠 썸네일은 오른쪽 340px
  * 고정 레일 — 남는 좌우 여백을 미디어에 쓴다. 모바일·태블릿: 기존 세로 순서.
  */
+import { ev } from "@/lib/track";
 import { captionTitle } from "@/lib/caption-title";
 import Link from "@/components/intent-link";
 import Image from "next/image";
@@ -1013,6 +1014,7 @@ export function PostClient({
             {nearby.map((d, i, a) => (
               <DevlogCompactEntry
                 key={d.href}
+                evAt="post-end-next"
                 href={d.href}
                 date={d.date}
                 repo={d.repo}
@@ -1040,6 +1042,7 @@ export function PostClient({
         // utm_source로 글 맨 아래에 있는 이 링크를 눌렀는지 센다 — 무료 요금제의 방문 통계는 클릭
         // 이벤트를 못 받지만 들어온 주소의 utm 값은 나눠서 보여 준다
         href={hidden ? projectHref : `${projectHref}?utm_source=post-end`}
+        {...ev("post-end-project", projectHref)}
         className="hit self-start font-sans text-sm text-accent transition-opacity duration-150 hover:opacity-85"
       >
         {en ? `More days of ${projectName}` : `${projectName}의 다른 날`}<Arrow />

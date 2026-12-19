@@ -1,5 +1,6 @@
 "use client";
 /** 쇼츠 그리드 — 영상이 있으면 카드가 레이어 팝업으로 재생, 없으면 글로 이동 */
+import { ev } from "@/lib/track";
 import Image from "next/image";
 import Link from "@/components/intent-link";
 import { useState } from "react";
@@ -130,7 +131,7 @@ export function ShortsGrid({
               : s.media?.poster,
           };
           return (
-            <div key={`${s.repo}/${s.date}`} className="flex flex-col gap-2">
+            <div key={`${s.repo}/${s.date}`} {...ev("short-card", `${s.repo}/${s.date}`)} className="flex flex-col gap-2">
               {/* 한쪽 언어 업로드만 성공해도 재생은 가능해야 한다 — 팝업이 있는 쪽으로 폴백 */}
               {s.media?.ko || s.media?.en ? (
                 <button

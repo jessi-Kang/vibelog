@@ -83,6 +83,15 @@ export function AdminMenu() {
           >
             {en ? "Hidden items" : "숨긴 것"}
           </Link>
+          {/* 방문 행동 기록을 그래프로 (app/private/stats, 12/19) */}
+          <Link
+            href="/private/stats"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="flex min-h-[44px] cursor-pointer items-center whitespace-nowrap rounded-sm px-3 text-left text-sm text-ink-soft transition-colors duration-150 hover:bg-line hover:text-ink focus-visible:bg-line"
+          >
+            {en ? "Visit stats" : "방문 기록"}
+          </Link>
           <button
             type="button"
             role="menuitem"

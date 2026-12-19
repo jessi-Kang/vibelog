@@ -4,6 +4,7 @@
  * 선택은 localStorage("vibelog-lang")에 저장되어 다음 방문에도 유지된다.
  * 서버 렌더는 항상 ko — 마운트 후 저장값으로 전환한다 (hydration 불일치 방지).
  */
+import { track } from "@/lib/track";
 import {
   createContext,
   useContext,
@@ -47,6 +48,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = lang;
   }, [lang]);
   const setLang = (v: Lang) => {
+    if (v !== lang) track("lang", { to: v });
     setLangState(v);
     try {
       localStorage.setItem(KEY, v);

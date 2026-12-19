@@ -10,6 +10,7 @@
  * 탭 페이지를 찾는다 (12/15). 누르면 페이지를 다시 받지 않고 그 자리에서 바꾸고 주소만 고친다.
  * 페이지가 없는 탭과 지난 주소는 ?tab=을 쓴다.
  */
+import { ev } from "@/lib/track";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLang } from "./lang";
 import { INITIAL_SOURCE, SourceMenu, SourceViewContext, type SourceState } from "./source-view";
@@ -140,6 +141,7 @@ export function ViewTabs({ tabs, label, initial, paths }: { tabs: ViewTab[]; lab
                 key={t.key}
                 href={href}
                 {...a11y}
+                {...ev("tab", t.key, false)}
                 onClick={(e) => {
                   // 새 탭·새 창으로 여는 누르기는 링크 그대로 둔다
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -151,7 +153,7 @@ export function ViewTabs({ tabs, label, initial, paths }: { tabs: ViewTab[]; lab
                 {inner}
               </a>
             ) : (
-              <button key={t.key} type="button" {...a11y} onClick={() => pick(t.key)} className={cls}>
+              <button key={t.key} type="button" {...a11y} {...ev("tab", t.key, false)} onClick={() => pick(t.key)} className={cls}>
                 {inner}
               </button>
             );
