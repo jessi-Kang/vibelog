@@ -116,7 +116,7 @@ function Measured({ minH, children }: { minH: number; children: (w: number) => R
 
 function Panel({ title, guide, full, children }: { title: string; guide?: string; full?: boolean; children: ReactNode }) {
   return (
-    <section className={`flex min-w-0 flex-col rounded-[10px] border border-line bg-panel px-4 pb-2 pt-[18px] md:px-[18px] ${full ? "lg:col-span-2" : ""}`}>
+    <section className={`flex min-w-0 flex-col rounded-[10px] border border-line bg-panel px-4 pb-4 pt-[18px] md:px-[18px] md:pb-[18px] ${full ? "lg:col-span-2" : ""}`}>
       <h2 className="m-0 text-base font-semibold text-ink">{title}</h2>
       {guide && (
         <p className="m-0 mb-4 mt-1 flex items-start gap-1.5 text-xs leading-[1.6] text-muted">
@@ -138,7 +138,7 @@ function Read({ children }: { children: ReactNode }) {
  * 기록이 없을 때의 칸 — 칸 제목과 안내는 그대로 두고 그래프 자리만 이 상자가 채운다. 칸째 빼고 상자 하나만
  * 남기던 때는 무엇이 나올 화면인지 알 수 없어 오류처럼 보였다 (12/19). 상자는 그래프가 설 높이만큼 늘리고
  * 글은 가로·세로 가운데에 둔다 — 탭 빈 화면(components/ui.tsx EmptyState fill)과 같은 기준.
- * 칸 아래 여백(칸 pb + 상자 mb)은 칸 좌우 여백과 같게 둔다.
+ * 칸 아래 여백은 칸 좌우 여백과 같다(Panel pb).
  * `fill`은 칸 없이 페이지 전체가 빈 때(불러오는 중·오류)로, 브라우저 화면 아래까지 늘린다.
  */
 function Empty({ children = "이 기간에 쌓인 기록이 없습니다.", fill }: { children?: ReactNode; fill?: boolean }) {
@@ -146,7 +146,7 @@ function Empty({ children = "이 기간에 쌓인 기록이 없습니다.", fill
     <p
       role="status"
       className={`m-0 flex flex-1 items-center justify-center rounded-lg border border-dashed border-line px-3 py-6 text-center text-[13px] text-muted ${
-        fill ? "" : "mb-2 min-h-[160px] md:mb-[10px]"
+        fill ? "" : "min-h-[160px]"
       }`}
     >
       {children}
@@ -156,12 +156,14 @@ function Empty({ children = "이 기간에 쌓인 기록이 없습니다.", fill
 
 function Raw({ head, rows, hideXs = [] }: { head: string[]; rows: (string | number)[][]; hideXs?: number[] }) {
   return (
-    <details className="group mt-4 border-t border-line">
+    // 칸 아래 줄: 칸이 옆 칸 높이로 늘어나도 맨 아래에 붙고, 위 구분선과 칸 아래 끝 사이 가운데에 글자가 온다
+    <div className="-mb-4 mt-auto pt-4 md:-mb-[18px]">
+    <details className="group border-t border-line">
       <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-1.5 rounded text-[13px] text-ink-soft hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
         원데이터 보기
         <ChevronDown size={16} className="transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
       </summary>
-      <div className="mb-2 overflow-x-auto">
+      <div className="overflow-x-auto pb-4 md:pb-[18px]">
         <table className="w-full border-collapse text-xs md:text-[13px]">
           <thead>
             <tr>
@@ -193,6 +195,7 @@ function Raw({ head, rows, hideXs = [] }: { head: string[]; rows: (string | numb
         </table>
       </div>
     </details>
+    </div>
   );
 }
 
@@ -253,7 +256,7 @@ function KpiRow({ items }: { items: Kpi[] }) {
       {items.map((k, i) => (
         <div
           key={k.name}
-          className={`min-w-0 border-line px-3 pb-2.5 pt-3.5 md:px-[18px] md:pb-3 md:pt-4 ${i % 2 ? "border-l" : ""} ${i >= 2 ? "border-t" : ""} md:border-l md:border-t-0 md:[&:nth-child(3n+1)]:border-l-0 md:[&:nth-child(n+4)]:border-t lg:border-t-0 lg:[&:nth-child(n)]:border-l lg:[&:nth-child(1)]:border-l-0 lg:[&:nth-child(n+4)]:border-t-0`}
+          className={`min-w-0 border-line p-3 md:p-[18px] ${i % 2 ? "border-l" : ""} ${i >= 2 ? "border-t" : ""} md:border-l md:border-t-0 md:[&:nth-child(3n+1)]:border-l-0 md:[&:nth-child(n+4)]:border-t lg:border-t-0 lg:[&:nth-child(n)]:border-l lg:[&:nth-child(1)]:border-l-0 lg:[&:nth-child(n+4)]:border-t-0`}
         >
           <span className="block text-[13px] text-ink-soft">{k.name}</span>
           <b className="mt-1 block text-[22px] font-bold tabular-nums text-ink md:text-[28px]">{k.value}</b>
