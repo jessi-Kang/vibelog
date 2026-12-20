@@ -36,6 +36,7 @@ import { POST_COVER, PlayMark, StackMark, postMedia } from "./channel-posts-grid
 import { isPlayable, playLabel, postPlatformName, videoKindName } from "@/lib/channel-post-kind";
 import { Arrow, Card, ChevronDown, ChevronRight, EmptyState, FailMark, SectionHeader, ShortMark } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
+import { CommitPeekA, CommitPeekB, CommitPeekPanel } from "./commit-peek";
 import { LabNoteCard, type LabNote } from "./lab-note-card";
 import { HiddenChip, usePrivate } from "./private-data";
 import { useLiveHidden } from "./live-hidden";
@@ -319,6 +320,9 @@ export function PostClient({
   const logRows = gitLogRows(post.shas ?? [], post.pulls ?? []);
   const shasTruncated = !showAllShas && logRows.length > 10;
   const en = lang === "en";
+  const [peek, setPeek] = useState("");
+  const [peekOpen, setPeekOpen] = useState(false);
+  useEffect(() => setPeek(new URLSearchParams(location.search).get("peek") ?? ""), []);
   const s = en ? post.sectionsEn : post.sections;
   const figsOf = (k: FigSection): PostFigure[] =>
     (post.figures ?? []).filter((f) => f.section === k);
@@ -525,7 +529,13 @@ export function PostClient({
           {meta.map((m, i) => (
             <span key={m} className="flex items-center gap-x-1.5">
               {i > 0 && <span aria-hidden>·</span>}
-              {m}
+              {i === 0 && !post.intro && !post.channel && !post.lab && logRows.length > 0 && peek === "a" ? (
+                <CommitPeekA label={m} rows={logRows} en={en} total={post.shas?.length ?? 0} />
+              ) : i === 0 && !post.intro && !post.channel && !post.lab && logRows.length > 0 && peek === "b" ? (
+                <CommitPeekB label={m} open={peekOpen} onToggle={() => setPeekOpen((o) => !o)} />
+              ) : (
+                m
+              )}
             </span>
           ))}
           {short && (
@@ -535,6 +545,7 @@ export function PostClient({
           )}
         </span>
       </div>
+      {peek === "b" && peekOpen && <CommitPeekPanel rows={logRows} en={en} total={post.shas?.length ?? 0} />}
       {/* 프로젝트 설명 — 글 주소로 바로 들어온 사람이 무슨 프로젝트의 글인지 알고 읽게. 소개 글이
           쓴 한두 문장이고, 상자 전체가 소개 글로 가는 링크다. 설명만 두던 때는 어느 프로젝트
           얘기인지 상자 안에서 알 수 없어 이름을 머리에 둔다 (12/14 시안 B안). 넓은 화면은 색 바탕
@@ -909,7 +920,7 @@ export function PostClient({
   const footer = (
     <div className="mx-auto flex w-full max-w-[680px] flex-col gap-10 lg:col-start-1 lg:mx-0 lg:max-w-none">
       {post.shas && post.shas.length > 0 && (
-        <section className="flex flex-col gap-3.5">
+        <section id="git-log" className="flex scroll-mt-20 flex-col gap-3.5">
           <h2 className="m-0 text-md font-bold text-ink">
             {en ? "Raw material · git log" : "원료 · git log"}
           </h2>
