@@ -244,8 +244,10 @@ function Body({
   const paras = splitParas(md);
   return (
     <>
+      {/* 문단마다 Md를 따로 그려 첫·끝 문단 여백이 0이 된다 — 둘째 문단부터 위 여백을 문단 사이(my-2)와 같게 준다.
+          없던 때는 삽화가 든 섹션의 문단끼리 틈 없이 붙었다. 삽화 아래 여백(my-7)과는 겹쳐 큰 쪽만 남는다 */}
       {paras.map((p, i) => (
-        <div key={i}>
+        <div key={i} className={i > 0 ? "mt-2" : undefined}>
           <Md highlight={highlight}>{p}</Md>
           {figures
             .filter((f) => f.after === i)
@@ -630,7 +632,8 @@ export function PostClient({
     <div className="mx-auto flex w-full max-w-[680px] flex-col gap-10 lg:mx-0 lg:max-w-none">
       {head}
       {mobileStrip && <div className="-mt-4 lg:hidden">{mobileStrip}</div>}
-      {mobileToc && <div className="-mt-4">{mobileToc}</div>}
+      {/* 감싼 칸도 lg:hidden — 목차만 숨기던 때는 넓은 화면에 빈 칸이 남아 글 머리와 첫 소제목 사이가 간격 하나만큼 더 벌어졌다 */}
+      {mobileToc && <div className="-mt-4 lg:hidden">{mobileToc}</div>}
 
       {en && !post.hasEn && (
         <EmptyState
