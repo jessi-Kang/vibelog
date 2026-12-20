@@ -23,13 +23,14 @@
     ],
     "repoUrl": "https://github.com/jessi-Kang/vibelog",
     "private": false,
+    "branch": "claude/table-head-1797778733",
     "homepage": "https://vibelog.space",
     "language": "TypeScript",
-    "lastActivity": "2026-12-20",
-    "weekCommits": 500,
-    "todayCommits": 62,
-    "totalCommits": 1413,
-    "countsDate": "2026-12-20"
+    "lastActivity": "2026-12-21",
+    "weekCommits": 495,
+    "todayCommits": 1,
+    "totalCommits": 1426,
+    "countsDate": "2026-12-21"
   },
   {
     "slug": "portfolio-tmp",
@@ -58,10 +59,10 @@
     "private": true,
     "language": "JavaScript",
     "lastActivity": "2026-12-20",
-    "weekCommits": 27,
-    "todayCommits": 4,
+    "weekCommits": 26,
+    "todayCommits": 0,
     "totalCommits": 95,
-    "countsDate": "2026-12-20",
+    "countsDate": "2026-12-21",
     "theme": "blueprint"
   },
   {
@@ -95,7 +96,7 @@
     "weekCommits": 34,
     "todayCommits": 0,
     "totalCommits": 328,
-    "countsDate": "2026-12-20",
+    "countsDate": "2026-12-21",
     "theme": "paper"
   },
   {
@@ -129,7 +130,7 @@
     "weekCommits": 0,
     "todayCommits": 0,
     "totalCommits": 379,
-    "countsDate": "2026-12-20",
+    "countsDate": "2026-12-21",
     "theme": "highlighter"
   },
   {
@@ -167,7 +168,7 @@
     "weekCommits": 0,
     "todayCommits": 0,
     "totalCommits": 1080,
-    "countsDate": "2026-12-20",
+    "countsDate": "2026-12-21",
     "theme": "blueprint",
     "hidden": true,
     "alias": "A"
@@ -186,7 +187,7 @@
     "weekCommits": 0,
     "todayCommits": 0,
     "totalCommits": 3,
-    "countsDate": "2026-12-20",
+    "countsDate": "2026-12-21",
     "theme": "highlighter",
     "hidden": true,
     "alias": "C"
