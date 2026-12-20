@@ -119,11 +119,14 @@ export function ChannelPostsGrid({ channel, posts: all }: { channel: string; pos
     const m = openOf(p);
     if (m) setMedia(m);
   });
-  const cls = `group relative block ${POST_COVER} w-full cursor-pointer overflow-hidden rounded-sm border-0 bg-panel2 p-0`;
+  // 유튜브 가로 영상은 한 줄을 다 쓰고 16:9로 둔다 — 3:4 칸에 넣으면 표지 가운데만 남아 제목 글자가 잘렸다 (12/20).
+  // 2칸으로 두면 줄 높이에서 3:2쯤이라 여전히 좌우가 잘렸다. 앞 줄이 덜 찬 채 끊기면 다음 게시물이 그 칸을 채운다(grid-flow-dense)
+  const wide = (p: GridPost) => postKind(p) === "video";
+  const cls = (p: GridPost) => `group relative block ${wide(p) ? "aspect-video" : POST_COVER} w-full cursor-pointer overflow-hidden rounded-sm border-0 bg-panel2 p-0`;
 
   const inner = (p: GridPost) => (
     <>
-      {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 220px, 33vw" className="object-cover transition-opacity duration-150 group-hover:opacity-85" />}
+      {p.image && <Image src={p.image} alt="" fill sizes={wide(p) ? "(min-width: 1024px) 720px, 100vw" : "(min-width: 1024px) 220px, 33vw"} className="object-cover transition-opacity duration-150 group-hover:opacity-85" />}
       {/* 표지 사본이 없는 게시물 — 영상이 있으면 첫 장면을, 그것도 없으면 캡션 첫 줄을 둔다 (빈 칸은 깨진 것처럼 보였다) */}
       {!p.image && p.video && <video src={`${p.video}#t=0.1`} preload="metadata" muted playsInline aria-hidden="true" tabIndex={-1} {...NO_DOWNLOAD} className="pointer-events-none absolute inset-0 h-full w-full object-cover" />}
       {!p.image && !p.video && captionOf(p) && (
@@ -142,31 +145,31 @@ export function ChannelPostsGrid({ channel, posts: all }: { channel: string; pos
 
   return (
     <>
-      <ul className="m-0 grid list-none grid-cols-3 gap-1.5 p-0 sm:gap-2">
+      <ul className="m-0 grid list-none grid-flow-dense grid-cols-3 gap-1.5 p-0 sm:gap-2">
         {posts.map((p) => {
           const label = captionOf(p);
           const open = openOf(p);
           return (
-            <li key={`${p.postedAt}-${p.permalink ?? ""}`} {...ev("post-card", p.permalink ?? p.postedAt)} className="flex flex-col gap-1">
+            <li key={`${p.postedAt}-${p.permalink ?? ""}`} {...ev("post-card", p.permalink ?? p.postedAt)} className={`flex flex-col gap-1 ${wide(p) ? "col-span-full" : ""}`}>
               {open ? (
                 <button
                   type="button"
                   aria-label={postMediaLabel(p, label, en)}
                   onClick={() => setMedia(open)}
-                  className={cls}
+                  className={cls(p)}
                 >
                   {inner(p)}
                 </button>
               ) : p.logHref ? (
-                <Link href={p.logHref} aria-label={label} className={cls}>
+                <Link href={p.logHref} aria-label={label} className={cls(p)}>
                   {inner(p)}
                 </Link>
               ) : p.permalink ? (
-                <a href={p.permalink} target="_blank" rel="noopener noreferrer" aria-label={label} className={cls}>
+                <a href={p.permalink} target="_blank" rel="noopener noreferrer" aria-label={label} className={cls(p)}>
                   {inner(p)}
                 </a>
               ) : (
-                <div role="img" aria-label={label} className={cls}>
+                <div role="img" aria-label={label} className={cls(p)}>
                   {inner(p)}
                 </div>
               )}
