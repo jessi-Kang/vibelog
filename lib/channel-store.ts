@@ -12,6 +12,7 @@
  */
 import { list, put } from "@vercel/blob";
 import { recordKey, type ChannelRecord, type StoredChannelRecord } from "./channel-record";
+import { fetchRepoMedia, repoMedia } from "./repo-media";
 
 export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 /** 릴스 한 편 — 인스타 릴스는 90초까지라 1080p로도 대개 50MB 안쪽이다 */
@@ -76,11 +77,20 @@ export async function copyMedia(src: string, path: string, types: Record<string,
   };
   if (!publicHost(src)) return fail("내부 주소");
   let res: Response;
+  // 작업 기록 캡처를 템플릿 레포에 커밋해 그 주소로 보낸 것 — 토큰으로 읽는다 (lib/repo-media.ts)
+  const fromRepo = repoMedia(src);
   try {
-    res = await fetch(src, { redirect: "follow", signal: AbortSignal.timeout(timeoutMs) });
+    if (fromRepo) {
+      res = await fetchRepoMedia(fromRepo, timeoutMs);
+      // 커밋을 푸시한 직후라 브랜치가 아직 안 보일 수 있다 — 잠깐 뒤 한 번 더
+      if (res.status === 404 || res.status >= 500) {
+        await new Promise((r) => setTimeout(r, RETRY_MS));
+        res = await fetchRepoMedia(fromRepo, timeoutMs);
+      }
+    } else res = await fetch(src, { redirect: "follow", signal: AbortSignal.timeout(timeoutMs) });
     // 올린 직후 인스타 CDN이 403을 돌려준 적이 있어 (12/13 릴스 표지·영상 둘 다) 잠깐 뒤 한 번 더 묻는다.
     // 그래도 못 받으면 매시간 도는 channel-media-repair.ts가 인스타 API의 새 주소로 다시 뜬다
-    if (res.status === 403 || res.status === 404 || res.status >= 500) {
+    if (!fromRepo && (res.status === 403 || res.status === 404 || res.status >= 500)) {
       await new Promise((r) => setTimeout(r, RETRY_MS));
       res = await fetch(src, { redirect: "follow", signal: AbortSignal.timeout(timeoutMs) });
     }
