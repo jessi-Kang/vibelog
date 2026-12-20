@@ -22,7 +22,8 @@ import { LiveNow } from "@/components/channel-live-now";
 import { buildInsightsView, insightsPending } from "@/lib/channel-insights";
 import { readChannelInsights, readChannelPlan, readChannelSearch } from "@/lib/channel-insights-file";
 import { CHANNEL_ICONS, PLATFORM_NAME, allChannels, channelOf, platformUrl, type ChannelInfo } from "@/lib/channels";
-import { isHiddenChannel, isHiddenDesign } from "@/lib/visibility";
+import { isHiddenChannel, isHiddenChannelPost, isHiddenDesign } from "@/lib/visibility";
+import { isRemovedCode } from "@/lib/channel-removed";
 import { WorklogList } from "@/components/worklog-list";
 import { worklogSlug, type WorklogItem } from "@/lib/worklog";
 import type { ChannelPostRef, DevlogEntry } from "@/lib/content";
@@ -63,7 +64,7 @@ export function ChannelView({
   // 성과 값이 있는 채널만 "성과" 탭을 둔다 (밤 실행 scripts/channel-insights.ts가 쌓는다)
   const store = readChannelInsights(channel.slug);
   const known = posts.map((p) => ({ postedAt: p.postedAt, ...(p.permalink ? { permalink: p.permalink } : {}), ...(p.n ? { n: p.n } : {}) }));
-  const view = store ? buildInsightsView(store, posts) : undefined;
+  const view = store ? buildInsightsView(store, posts, (code) => isHiddenChannelPost(channel.slug, code) || isRemovedCode(channel.slug, code)) : undefined;
   const plan = readChannelPlan(channel.slug);
   const search = readChannelSearch(channel.slug);
   const insights = view && (plan || search) ? { ...view, ...(plan ? { plan } : {}), ...(search ? { search } : {}) } : view;
