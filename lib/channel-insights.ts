@@ -147,9 +147,11 @@ function gainOf(snaps: Record<string, PostSnap>, postedDay: string, end: string,
   return out;
 }
 
-/** 게시물 누적 합 — 계정 전체 누적은 Meta가 주지 않아 기록한 게시물을 더한다(스토리·기록 전 게시물은 빠진다) */
-function totalOf(posts: InsightPostView[], yt: boolean): WeekSums {
-  const sum = (k: (typeof ADDITIVE)[number]) => posts.reduce((a, p) => a + (p.latest[k] ?? 0), 0);
+/** 게시물 누적 합 — 계정 전체 누적은 플랫폼이 주지 않아 성과를 읽은 게시물을 더한다(스토리·읽기 전 게시물은 빠진다).
+ * 채널로그 글에 아직 안 들어간 게시물도 더한다 — 글에 든 게시물만 더하던 때(12/20) 유튜브 누적 조회가 989로 최근 7일 1,796보다 작았다.
+ * 그 주 조회의 절반을 낸 영상이 채널 기록에 없어서 빠졌다 */
+function totalOf(latest: PostSnap[], yt: boolean): WeekSums {
+  const sum = (k: (typeof ADDITIVE)[number]) => latest.reduce((a, p) => a + (p[k] ?? 0), 0);
   return yt
     ? { views: sum("views"), engagedViews: sum("engaged"), subsGained: sum("follows"), likes: sum("likes"), shares: sum("shares"), comments: sum("comments") }
     : { views: sum("views"), reach: sum("reach"), saves: sum("saved"), likes: sum("likes"), shares: sum("shares"), interactions: sum("likes") + sum("comments") + sum("shares") + sum("saved") };
@@ -162,8 +164,10 @@ export interface InsightsView {
   week: WeekSums;
   /** 최근 30일 합 — 12/19 전에는 없다 */
   month?: WeekSums;
-  /** 기록한 게시물의 누적 합 */
+  /** 성과를 읽은 게시물의 누적 합 */
   total: WeekSums;
+  /** 누적 합에 든 게시물 수 — 표에 잇지 못한 게시물도 센다 */
+  totalPosts: number;
   /** 7일 전에 읽은 7일 합 — 있으면 숫자 칸이 지난 주와 견준다 */
   prevWeek?: WeekSums;
   /** reach는 그 채널의 날짜별 대표 값 — 인스타는 도달한 계정, 유튜브는 조회 */
@@ -196,7 +200,7 @@ export function parsePlan(raw: unknown): ChannelPlan | undefined {
 }
 
 /** 채널 기록(캡션·표지)이 있는 게시물만 성과와 잇는다 — 기록 없는 지난 게시물은 이름도 표지도 없어서 그리지 않는다 */
-export function buildInsightsView(store: ChannelInsights, channelPosts: ChannelPostRef[]): InsightsView | undefined {
+export function buildInsightsView(store: ChannelInsights, channelPosts: ChannelPostRef[], skip: (code: string) => boolean = () => false): InsightsView | undefined {
   const yt = store.platform === "youtube";
   const known = [...channelPosts].sort((a, b) => a.postedAt.localeCompare(b.postedAt));
   const posts: InsightPostView[] = [];
@@ -252,13 +256,19 @@ export function buildInsightsView(store: ChannelInsights, channelPosts: ChannelP
   const days = Object.entries(store.account.days)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([date, v]) => ({ date, ...(yt ? { reach: v.views } : v.reach !== undefined ? { reach: v.reach } : {}), ...(v.followers !== undefined ? { followers: v.followers } : {}) }));
+  // 누적 합은 표에 잇지 못한 게시물까지 — 숨기거나 지운 게시물만 뺀다
+  const summed = Object.entries(store.posts)
+    .filter(([code]) => !skip(code))
+    .map(([, ins]) => ins.snaps[Object.keys(ins.snaps).sort().at(-1) ?? ""])
+    .filter((x): x is PostSnap => Boolean(x));
   return {
     updatedAt: store.updatedAt,
     platform: yt ? "youtube" : "instagram",
     ...(store.account.followers !== undefined ? { followers: store.account.followers } : {}),
     week: store.account.week ?? {},
     ...(store.account.month ? { month: store.account.month } : {}),
-    total: totalOf(posts, yt),
+    total: totalOf(summed, yt),
+    totalPosts: summed.length,
     ...prevWeekOf(store),
     days,
     posts: posts.reverse(),

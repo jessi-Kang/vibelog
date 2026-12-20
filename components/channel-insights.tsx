@@ -1720,7 +1720,7 @@ export function ChannelInsights({ channel, data: raw, known }: { channel: string
   // 최근 30일은 계정 합(밤 실행이 7일 합과 같은 값을 30일로 묻는다), 누적은 기록한 게시물을 더한 값 — 계정 전체 누적은 플랫폼이 주지 않는다
   const m = data.month;
   const tot = data.total;
-  const nPosts = data.posts.length;
+  const nPosts = data.totalPosts ?? data.posts.length;
   const sumNote = en ? `${nPosts} posts summed` : `게시물 ${nPosts}개 합`;
   const monthKpis: [string, string, number | undefined, ReactNode, number | undefined][] = t.yt
     ? [
