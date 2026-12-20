@@ -106,12 +106,20 @@ async function main() {
       console.log(`channel-commits: ${label} — 레포를 읽지 못했습니다`);
       continue;
     }
-    if (repoInfo.size === 0) continue; // 빈 레포 — 커밋 목록이 409로 거절된다
-    const branch = await getWorkBranch(octokit, owner, cfg.repo, repoInfo.default_branch);
+    // 레포 크기(size)는 GitHub가 늦게 고쳐서 커밋이 있어도 0으로 나온다 — 빈 레포는 커밋 목록의 409로 가른다
+    let listed;
+    try {
+      const branch = await getWorkBranch(octokit, owner, cfg.repo, repoInfo.default_branch);
+      listed = await getCommits(octokit, owner, cfg.repo, since, undefined, branch === repoInfo.default_branch ? undefined : branch, false);
+    } catch (e) {
+      if ((e as { status?: number }).status === 409) {
+        console.log(`channel-commits: ${label} — 레포가 비어 있습니다`);
+        continue;
+      }
+      throw e;
+    }
     const skip = new Set(cfg.skip ?? []);
-    const commits = (await getCommits(octokit, owner, cfg.repo, since, undefined, branch === repoInfo.default_branch ? undefined : branch, false)).filter(
-      (c) => (!skip.has(c.sha) || (all && dry)) && isMaterialCommit(c) && followsCommitRule(c.message),
-    );
+    const commits = listed.filter((c) => (!skip.has(c.sha) || (all && dry)) && isMaterialCommit(c) && followsCommitRule(c.message));
     const added = new Map<string, number>();
     let dup = 0;
     let rejected = 0;
