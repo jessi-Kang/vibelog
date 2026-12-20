@@ -820,7 +820,7 @@ export function PostClient({
                     target="_blank"
                     rel="noopener noreferrer nofollow"
                     aria-label={en ? `Open post #${p.n ?? i + 1} on ${postPlatformName(p, en)}` : `#${p.n ?? i + 1} 게시물 ${postPlatformName(p, en)}에서 보기`}
-                    className="hit relative mt-auto self-start font-sans text-xs text-accent transition-opacity duration-150 hover:opacity-85"
+                    className="hit relative mt-auto self-start pt-2 font-sans text-xs text-accent transition-opacity duration-150 hover:opacity-85"
                   >
                     {postPlatformName(p, en)}<Arrow dir="out" />
                   </a>
