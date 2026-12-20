@@ -159,7 +159,7 @@ export function AboutClient() {
           <SectionHeader level={1} title={lang === "ko" ? "소개" : "About"} />
           <AnnotatedText
             text={INTRO[lang]}
-            className="m-0 text-[15px] leading-relaxed text-ink-soft"
+            className="m-0 text-md leading-relaxed text-ink-soft"
           />
           {/* 만든 사람 — 소개 글 바로 아래 바이라인.
               이름만 또렷하게, 역할은 낮춰서, 링크는 이름에 바로 붙는 작은
@@ -201,7 +201,7 @@ export function AboutClient() {
               <AnnotatedText
                 key={i}
                 text={p[lang]}
-                className="m-0 text-[15px] leading-relaxed text-ink-soft"
+                className="m-0 text-md leading-relaxed text-ink-soft"
               />
             ))}
             {s.diagram && (
@@ -213,7 +213,7 @@ export function AboutClient() {
               <AnnotatedText
                 key={`after-${i}`}
                 text={p[lang]}
-                className="m-0 text-[15px] leading-relaxed text-ink-soft"
+                className="m-0 text-md leading-relaxed text-ink-soft"
               />
             ))}
             {s.links && (

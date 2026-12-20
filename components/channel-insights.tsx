@@ -1814,7 +1814,7 @@ export function ChannelInsights({ channel, data: raw, known }: { channel: string
               setPeriod(k);
               track("sort", { tab: "insights", value: `period:${k}` });
             }}
-            className={`min-h-[44px] cursor-pointer border-0 border-l border-line px-4 font-sans text-[13px] transition-colors duration-150 first:border-l-0 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
+            className={`min-h-[44px] cursor-pointer border-0 border-l border-line px-4 font-sans text-sm transition-colors duration-150 first:border-l-0 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
               period === k ? "bg-panel2 font-bold text-ink" : "bg-transparent text-muted hover:text-ink"
             }`}
           >

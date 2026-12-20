@@ -6,6 +6,11 @@
           {
             "type": "command",
             "command": "git config core.hooksPath .githooks"
+          },
+          {
+            "type": "command",
+            "command": "node scripts/design-principles.mjs status",
+            "timeout": 30
           }
         ]
       }

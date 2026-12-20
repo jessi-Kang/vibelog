@@ -87,7 +87,7 @@ export function PrivacyClient() {
       >
         <div className="flex flex-col gap-3.5">
           <SectionHeader level={1} title={lang === "ko" ? "개인정보처리방침" : "Privacy policy"} />
-          <p className="m-0 text-[15px] leading-relaxed text-ink-soft">
+          <p className="m-0 text-md leading-relaxed text-ink-soft">
             {lang === "ko"
               ? "vibelog가 무엇을 받고 어디에 쓰는지 적었습니다. 2026년 12월 15일에 처음 썼습니다."
               : "What vibelog collects and what it is used for. First written on December 15, 2026."}
@@ -97,7 +97,7 @@ export function PrivacyClient() {
           <div key={s.id} id={s.id} className="flex scroll-mt-24 flex-col gap-4 border-t border-line pt-6">
             <h2 className="m-0 text-lg font-bold text-ink">{t(s.title)}</h2>
             {s.body.map((p, i) => (
-              <p key={i} className="m-0 text-[15px] leading-relaxed text-ink-soft">{t(p)}</p>
+              <p key={i} className="m-0 text-md leading-relaxed text-ink-soft">{t(p)}</p>
             ))}
             {s.links && (
               <ul className="m-0 flex list-none flex-col gap-1 p-0">
