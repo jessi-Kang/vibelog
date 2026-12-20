@@ -151,6 +151,18 @@ export function alignFigure(root: FigNode): FigNode {
   const { rects, texts, lines } = out;
   for (const t of texts) t.box = innermost(rects, t.x, t.y - OPTICAL_MID * t.f);
 
+  // 굵은 글자 옆 선은 조금 굵게 — 글자 획과 같은 무게로 보이게
+  const strokeOf = (n: FigNode) => (Number(n.attrs["font-weight"] ?? 400) >= 600 || n.attrs["font-weight"] === "bold" ? "2" : "1.5");
+  // 글자 하나짜리 꺾쇠·화살표가 선 아이콘이 됐을 때의 잉크 높이와 선 굵기
+  const iconInk = (t: Txt) => {
+    const ch = (t.node.text ?? "").trim();
+    const dir = CHEVRONS[ch] ?? ARROWS[ch];
+    if (!dir) return null;
+    const flat = dir === "right" || dir === "left";
+    const h = (ch in CHEVRONS ? (flat ? 0.6 : 0.3) : flat ? 0.6 : 0.8) * t.f;
+    return { h, sw: Number(strokeOf(t.node)) };
+  };
+
   // 1. 한 줄 칸의 세로 가운데
   const byBox = new Map<Box, Txt[]>();
   for (const t of texts) if (t.box) byBox.set(t.box, [...(byBox.get(t.box) ?? []), t]);
@@ -164,14 +176,21 @@ export function alignFigure(root: FigNode): FigNode {
     }
   }
 
-  // 2. 칸 안 오른쪽 끝 묶음의 여백을 왼쪽 여백과 같게
+  // 2. 칸 안 오른쪽 끝 묶음의 여백 — 글자면 왼쪽 여백과 같게, 끝이 꺾쇠·화살표 아이콘이면
+  //    아이콘 잉크의 오른쪽 여백을 위아래 여백과 같게 (아이콘을 칸 안에 상하좌우 같은 여백으로 둔다)
   for (const [b, ts] of byBox) {
     const starts = ts.filter((t) => t.anchor === "start");
     const ends = ts.filter((t) => t.anchor === "end");
     if (!starts.length || !ends.length) continue;
-    const inset = Math.min(...starts.map((t) => t.x)) - b.x;
-    if (inset <= 0 || inset > b.w / 3) continue;
     const right = Math.max(...ends.map((t) => t.x));
+    const last = ends.find((t) => t.x === right)!;
+    const icon = iconInk(last);
+    let inset = Math.min(...starts.map((t) => t.x)) - b.x;
+    if (icon && b.h <= ROW_MAX * last.f) {
+      // 잉크 위아래 여백 = (칸 높이 − 잉크 높이 − 선 굵기) / 2, 잉크 오른쪽 끝은 기준점 + 선 굵기 절반
+      inset = (b.h - icon.h - icon.sw) / 2 + icon.sw / 2;
+    }
+    if (inset <= 0 || inset > b.w / 3) continue;
     const d = b.x + b.w - inset - right;
     if (Math.abs(d) < 0.25 || Math.abs(d) > inset) continue;
     // 끝 맞춤 글자가 시작 글자를 덮지 않을 때만 옮긴다
@@ -200,8 +219,6 @@ export function alignFigure(root: FigNode): FigNode {
     ln.attrs.y2 = r2(y1 <= y2 ? ny2 : ny1);
   }
 
-  // 굵은 글자 옆 선은 조금 굵게 — 글자 획과 같은 무게로 보이게
-  const strokeOf = (n: FigNode) => (Number(n.attrs["font-weight"] ?? 400) >= 600 || n.attrs["font-weight"] === "bold" ? "2" : "1.5");
 
   // 3. 글자 화살표 → 선 아이콘
   const swap = new Map<FigNode, FigNode>();
