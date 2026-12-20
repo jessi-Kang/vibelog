@@ -350,13 +350,17 @@ export function WorklogList({
   const [media, setMedia] = useState<LightboxMedia | null>(null);
   const [mark, setMark] = useState<string | null>(null);
   const [open, setOpen] = useState<Set<string>>(new Set());
-  const toggle = (key: string) =>
-    setOpen((s) => {
-      const n = new Set(s);
-      if (n.has(key)) n.delete(key);
-      else n.add(key);
-      return n;
+  // 한 번에 하나만 펼친다 — 여러 개가 펼쳐져 있으면 목록이 길어져 어느 기록을 보던 중인지 놓친다.
+  // 위쪽 기록이 접히면 누른 줄이 위로 밀려 올라가므로, 누른 줄이 화면에서 있던 자리를 지킨다.
+  const toggle = (key: string) => {
+    const before = document.getElementById(`w-${key}`)?.getBoundingClientRect().top;
+    setOpen((s) => (s.has(key) ? new Set() : new Set([key])));
+    if (before === undefined) return;
+    requestAnimationFrame(() => {
+      const after = document.getElementById(`w-${key}`)?.getBoundingClientRect().top;
+      if (after !== undefined && after !== before) window.scrollBy(0, after - before);
     });
+  };
   // 공유 주소(app/s/w)로 들어오면 그 기록을 펼치고 그리로 내려가 잠깐 테두리를 둔다 — 값은 기록 열쇠
   useOpenParam(
     all,
@@ -364,7 +368,7 @@ export function WorklogList({
     (w) => {
       const i = shown.indexOf(w);
       if (i >= limit) setLimit(i + 1);
-      setOpen((s) => new Set(s).add(w.key));
+      setOpen(new Set([w.key]));
       setMark(w.key);
       requestAnimationFrame(() =>
         document
