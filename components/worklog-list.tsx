@@ -86,8 +86,9 @@ export function useLiveWorklog(
 const TYPE_TONE: Record<WorklogType, string> = {
   fix: "bg-warn-soft text-warn",
   feat: "bg-accent-soft text-accent",
-  check: "bg-panel2 text-ink-soft",
-  flow: "bg-panel2 text-ink-soft",
+  // 회색 판은 펼친 줄 바탕(panel2)과 같아 보이지 않았다 — 접은 줄·펼친 줄 어디서나 색 판과 같은 대비(1.3–1.5)로
+  check: "bg-line-strong/70 text-ink-soft",
+  flow: "bg-line-strong/70 text-ink-soft",
 };
 
 const kst = (at: string) => new Date(new Date(at).getTime() + 9 * 3600_000);
