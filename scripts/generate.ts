@@ -32,6 +32,8 @@ export interface GeneratedDevlog {
   shortWorthy: boolean;
   /** 이 글이 이어 가는 지난 글의 날짜 — 글 끝 "이 이야기의 앞뒤" (docs/post-thread.html). 없으면 null */
   continues: string | null;
+  /** "그 밖의 소식"의 소식마다 든 커밋 해시(7자리) — 글 화면의 커밋 수 말풍선 (components/commit-peek.tsx). 맞는지는 scripts/run.ts가 본다 */
+  news?: string[][];
 }
 
 /**
@@ -175,6 +177,8 @@ const SYSTEM = `당신은 "vibelog"의 데브로그 작성자입니다. 바이�
   둘째 문장은 왜 했나 — 커밋 본문의 "왜"에서 가져옵니다. 재료에 이유가 없으면 무엇이 달라졌는지를
   한 문장 더 풀고, 이유를 지어내지 않습니다.
   문단 끝에 그 일에 든 커밋 수를 기울임으로 붙입니다(_커밋 25개_). 어림하지 말고 그 일의 커밋을 셉니다.
+  JSON의 news에 소식마다 그 일에 든 커밋의 해시(재료의 7자리)를 소식 순서대로 담습니다 — 글 화면에서 커밋 수를
+  누르면 그 커밋 제목이 뜹니다. 기울임 커밋 수는 그 소식의 해시 개수와 같습니다. 소식이 없으면 빈 배열입니다.
   글 아래에는 커밋 제목 목록(git log)이 따로 나갑니다. 커밋 제목을 옮겨 적으면 같은 말이 두 번
   나옵니다 — 커밋 여러 개를 한 소식으로 묶어, 어떻게 고쳤나가 아니라 읽는 사람에게 무엇이 생겼나를 씁니다.
   작은 손질은 넣지 않습니다. 큰 작업이 없으면 이 섹션을 아예 쓰지 않습니다.
@@ -256,7 +260,7 @@ false인 날: 사용자 눈에 안 보이는 안쪽 일이 줄기인 날 — 검
 이야기이거나 확실하지 않으면 null — 잘못 이은 링크는 링크가 없는 것보다 나쁩니다.
 
 반드시 아래 JSON 하나만 출력합니다 (코드펜스 없이):
-{"title": "한국어 제목 (…했습니다 체)", "titleEn": "English title", "summary": "한국어 요약 한 문장", "summaryEn": "English summary sentence", "ko": "한국어 마크다운", "en": "English markdown", "failStory": false, "shortWorthy": false, "continues": null}`;
+{"title": "한국어 제목 (…했습니다 체)", "titleEn": "English title", "summary": "한국어 요약 한 문장", "summaryEn": "English summary sentence", "ko": "한국어 마크다운", "en": "English markdown", "failStory": false, "shortWorthy": false, "continues": null, "news": [["abc1234", "def5678"]]}`;
 
 /** 글 재료 중 생성에 쓰는 부분 — 지난 글을 다시 써 보는 미리보기도 같은 꼴로 만든다 */
 export type DevlogMaterial = Pick<
@@ -356,6 +360,10 @@ export function parseJson(text: string, ctx?: PostContext): GeneratedDevlog {
     typeof parsed.continues === "string" && ctx?.recent.some((r) => r.date === parsed.continues)
       ? parsed.continues
       : null;
+  // 소식별 커밋 — 글자열 배열의 배열만 남긴다. 재료에 있는 해시인지는 파일을 쓸 때 본다 (scripts/run.ts newsShasFor)
+  parsed.news = Array.isArray(parsed.news)
+    ? parsed.news.map((x: unknown) => (Array.isArray(x) ? x.filter((v): v is string => typeof v === "string") : []))
+    : undefined;
   return parsed as GeneratedDevlog;
 }
 

@@ -29,6 +29,7 @@ import { writeRunSections } from "./run-log";
 import { fmtNum } from "../lib/format";
 import { getDevlog, getDevlogs, getProject, parseSections, recentPosts, includeHiddenProjects } from "../lib/content";
 import { hasRealFail } from "../lib/has-fail";
+import { alignNewsShas } from "../lib/news-commits";
 import { runShorts } from "./shorts";
 import { shortsGate } from "./shorts-gate";
 import { NoScreensError, takeListenCheck } from "./script";
@@ -455,6 +456,7 @@ async function writeDevlog(
     failStory?: boolean;
     shortWorthy?: boolean;
     continues?: string | null;
+    news?: string[][];
   },
   a: RepoActivity,
 ): Promise<void> {
@@ -467,6 +469,8 @@ async function writeDevlog(
     c.sha.slice(0, 7),
     c.message.split("\n")[0],
   ]);
+  // 소식마다 든 커밋 — 재료에 있는 해시만 남기고 소식 끝 커밋 수를 그 개수로 맞춘다 (lib/news-commits.ts)
+  const aligned = alignNewsShas(d.ko, d.en, d.news, new Set(a.commits.map((c) => c.sha.slice(0, 7))));
 
   // EN 모드용 커밋 메시지 번역 — 같은 날 재실행에서 이미 번역된 sha는
   // 기존 파일에서 재사용하고, 새 것만 번역한다. 실패해도 발행은 계속.
@@ -565,11 +569,12 @@ async function writeDevlog(
     ...(pullRows.length > 0 ? [`pulls: ${JSON.stringify(pullRows)}`] : []),
     `shas: ${JSON.stringify(shas)}`,
     ...(shasEn.length > 0 ? [`shasEn: ${JSON.stringify(shasEn)}`] : []),
+    ...(aligned.newsShas ? [`newsShas: ${JSON.stringify(aligned.newsShas)}`] : []),
     "---",
   ].join("\n");
   fs.writeFileSync(
     file,
-    `${frontmatter}\n\n${d.ko.trim()}\n\n<!-- en -->\n\n${d.en.trim()}\n`,
+    `${frontmatter}\n\n${aligned.ko.trim()}\n\n<!-- en -->\n\n${aligned.en.trim()}\n`,
   );
 }
 
