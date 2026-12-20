@@ -139,7 +139,8 @@ function mdComponents(strips: DocImage[][], prefix: string): Components {
 function Part({ md, images, prefix }: { md: string; images: Record<string, DocImage[]>; prefix: string }) {
   const { md: marked, strips } = useMemo(() => withMarkers(md, images), [md, images]);
   return (
-    <ReactMarkdown remarkPlugins={REMARK} components={mdComponents(strips, prefix)}>
+    // 원문 속 HTML 주석(<!-- 값 표 시작 … -->)은 GitHub 화면처럼 그리지 않는다 — 원문에 다른 HTML 태그는 없다
+    <ReactMarkdown skipHtml remarkPlugins={REMARK} components={mdComponents(strips, prefix)}>
       {marked}
     </ReactMarkdown>
   );
