@@ -105,7 +105,8 @@ function NoteDialog({ note: n, topic, onClose }: { note: Note; topic: string; on
             </span>
             {n.hidden && n.until && <PublishAt at={n.until} />}
           </span>
-          <span className="flex flex-none items-center">
+          {/* 눈 칸(30px)의 44px 누르는 칸이 닫기 버튼 위로 7px 넘어가지 않게 hit-pair로 왼쪽으로만 넓힌다 */}
+          <span className="flex flex-none items-center hit-pair [--pair-gap:0px]">
             {n.id && <VisibilityToggle kind="lnote" id={`${topic}/${n.id}`} hidden={Boolean(n.hidden)} name={{ ko: stripHighlights(n.text), en: n.textEn && stripHighlights(n.textEn) }} />}
             <button
               type="button"

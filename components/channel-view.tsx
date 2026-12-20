@@ -245,7 +245,7 @@ export function ChannelView({
                         channel={channel.slug}
                         initial={designDocs}
                         actions={
-                          <span className="flex items-center gap-4 hit-pair">
+                          <span className="-mr-[7px] flex items-center gap-0.5 hit-pair">
                             {!isHiddenDesign(channel.slug) && <ShareButton path={`/channels/${channel.slug}/design`} />}
                             <VisibilityToggle kind="design" id={channel.slug} hidden={isHiddenDesign(channel.slug)} name={{ ko: "디자인 가이드", en: "Design guide" }} />
                           </span>
