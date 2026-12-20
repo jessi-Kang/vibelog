@@ -13,7 +13,7 @@ import { fmtNum } from "@/lib/format";
 
 const VERDICT = {
   good: { ko: "잘됨", en: "Did well", cls: "bg-accent-soft text-accent" },
-  same: { ko: "비슷함", en: "About the same", cls: "bg-panel2 text-ink-soft" },
+  same: { ko: "비슷함", en: "About the same", cls: "bg-line-strong/70 text-ink-soft" },
   bad: { ko: "빗나감", en: "Missed", cls: "bg-warn-soft text-warn" },
 } as const;
 
