@@ -71,8 +71,8 @@
       "log": "devlog"
     },
     {
-      "text": "channel  · jessi-studynote/2026-12-20 게시물 1개, 작업 기록 4개로 채널로그 (ko, en) · 맥락을 본 세션이 씀 · 10개는 다음 글로",
-      "textEn": "channel  · jessi-studynote/2026-12-20 channel log from 1 post (ko, en) · written by a session that read the context · 10 held for later",
+      "text": "channel  · jessi-studynote-yt/2026-12-21 게시물 3개, 작업 기록 8개로 채널로그 (ko, en) · 맥락을 본 세션이 씀 · 64개는 다음 글로",
+      "textEn": "channel  · jessi-studynote-yt/2026-12-21 channel log from 3 posts (ko, en) · written by a session that read the context · 64 held for later",
       "log": "channel"
     },
     {
@@ -83,7 +83,7 @@
   ],
   "sections": {
     "devlog": "2026-12-19T19:05:14.035Z",
-    "channel": "2026-12-19T20:22:28.380Z",
+    "channel": "2026-12-20T17:20:22.809Z",
     "lab": "2026-12-14T15:11:20.560Z"
   }
 }
