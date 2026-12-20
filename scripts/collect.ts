@@ -5,6 +5,7 @@
  * 체크포인트(content/state.json)의 lastRun 이후 활동만 모은다.
  */
 import { Octokit } from "@octokit/rest";
+import { channelRepos } from "./channel-repos";
 import { PIPELINE_BOT_EMAIL, humanCommitTimes, isBotCommit } from "../lib/bot-commit";
 import { HIDDEN_TOPIC } from "../lib/hidden-projects";
 import { overrideOf } from "../lib/visibility";
@@ -413,6 +414,7 @@ async function getDevlogFiles(
  * 실제로 그랬다). 인증 사용자의 레포를 직접 나열하고 topics로 거른다.
  */
 async function listVibelogRepos(octokit: Octokit, owner: string) {
+  const channelRepoNames = new Set(channelRepos().map((c) => c.repo));
   try {
     // GH_PAT 경로 — private 포함 내 레포 전부, topic이 달리는 즉시 보인다
     const repos = await octokit.paginate(octokit.rest.repos.listForAuthenticatedUser, {
@@ -422,7 +424,9 @@ async function listVibelogRepos(octokit: Octokit, owner: string) {
     return repos.filter(
       (r) =>
         r.owner.login.toLowerCase() === owner.toLowerCase() &&
-        (r.topics ?? []).includes("vibelog"),
+        (r.topics ?? []).includes("vibelog") &&
+        // 채널 콘텐츠를 만드는 레포는 데브로그가 아니라 그 채널의 작업 기록이 된다 (scripts/channel-commits.ts)
+        !channelRepoNames.has(r.name),
     );
   } catch {
     // GITHUB_TOKEN 폴백 — 설치 토큰은 /user 엔드포인트가 안 되므로 search로.
@@ -431,7 +435,7 @@ async function listVibelogRepos(octokit: Octokit, owner: string) {
       q: `topic:vibelog user:${owner} fork:true`,
       per_page: 100,
     });
-    return data.items;
+    return data.items.filter((r) => !channelRepoNames.has(r.name));
   }
 }
 
