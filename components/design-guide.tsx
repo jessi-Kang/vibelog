@@ -3,7 +3,7 @@
  * 채널 "디자인 가이드" 탭 (12/20) — 콘텐츠를 만드는 레포의 디자인 원칙·디자인 시스템 문서를 고치지 않고 통째로 그린다
  * (lib/design-docs.ts). 문서는 탭 주소(/channels/<채널>/design)에서는 서버가 미리 넣어 주고, 다른 탭에서 넘어오면
  * 이 칸이 처음 보일 때 /api/design-docs/<채널>에서 받는다 — 문서가 130KB라 채널 페이지마다 실으면 무겁다.
- * 표는 칸 폭을 줄이지 않고 좁은 화면에서는 표만 가로로 밀어 본다.
+ * 표는 칸 폭에 맞춰 칸 안에서 줄을 바꾸고, 칸마다 가장 좁은 폭(3.75em)을 지켜도 들어가지 않는 표만 가로로 밀어 본다.
  */
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -26,13 +26,13 @@ function textOf(n: ReactNode): string {
 function Strip({ images, kind }: { images: DocImage[]; kind: "crop" | "wide" | "catalog" }) {
   const label = (im: DocImage) => im.name.replace(/\.(png|jpe?g)$/i, "");
   if (kind === "wide")
-    // 가로 영상 장면(16:9) — 한 줄로 두고 옆으로 밀어 본다
+    // 가로 영상 장면(16:9) — 칸 폭에 맞춰 줄을 바꾸는 격자. 한 줄로 두고 옆으로 밀던 때는 26장 중 두 장만 보이고 나머지는 가로 스크롤 뒤에 있었다
     return (
-      <div className="-mx-1 mt-4 flex gap-3 overflow-x-auto px-1 pb-2" role="list">
+      <div className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3" role="list">
         {images.map((im) => (
-          <a key={im.path} role="listitem" href={imgSrc(im)} target="_blank" rel="noopener" className="flex flex-none flex-col gap-1.5">
+          <a key={im.path} role="listitem" href={imgSrc(im)} target="_blank" rel="noopener" className="flex min-w-0 flex-col gap-1.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={imgSrc(im)} alt={label(im)} loading="lazy" decoding="async" className="aspect-video w-[260px] rounded-md border border-line bg-panel2 object-cover md:w-[320px]" />
+            <img src={imgSrc(im)} alt={label(im)} loading="lazy" decoding="async" className="aspect-video w-full rounded-md border border-line bg-panel2 object-cover" />
             <span className="text-xs text-muted">{label(im)}</span>
           </a>
         ))}
@@ -234,7 +234,7 @@ function DocTable({ children }: { children?: ReactNode }) {
   return (
     <>
       <div ref={wrapRef} className="mt-3 overflow-x-auto rounded-lg border border-line">
-        <table className="w-full min-w-[560px] border-separate border-spacing-0 text-sm leading-[1.6]">{children}</table>
+        <table className="w-full border-separate border-spacing-0 text-sm leading-[1.6]">{children}</table>
       </div>
       <div ref={floatRef} aria-hidden className="fixed z-20 hidden shadow-[0_6px_12px_rgba(5,8,12,0.5)]">
         <div className="overflow-hidden" />
@@ -281,8 +281,8 @@ function mdComponents(strips: DocImage[][], prefix: string, first: boolean): Com
     blockquote: ({ children }) => <blockquote className="m-0 mt-3 border-l-2 border-line-strong pl-4">{children}</blockquote>,
     hr: () => <hr className="my-6 border-line" />,
     table: ({ children }) => <DocTable>{children}</DocTable>,
-    th: ({ children }) => <th className="border-b border-r border-line bg-panel2 px-3 py-2 text-center align-middle font-bold text-ink first:sticky first:left-0 first:z-[2] last:border-r-0">{children}</th>,
-    td: ({ children }) => <td className="min-w-[7em] border-r border-t border-line px-3 py-2 align-top text-ink-soft first:sticky first:left-0 first:z-[1] first:bg-bg last:border-r-0 [tr:first-child>&]:border-t-0">{children}</td>,
+    th: ({ children }) => <th className="border-b border-r border-line bg-panel2 px-2 py-2 [overflow-wrap:break-word] [word-break:normal] sm:px-3 text-center align-middle font-bold text-ink first:sticky first:left-0 first:z-[2] last:border-r-0">{children}</th>,
+    td: ({ children }) => <td className="min-w-[3.75em] border-r border-t border-line px-2 py-2 [overflow-wrap:break-word] [word-break:normal] sm:px-3 align-top text-ink-soft first:sticky first:left-0 first:z-[1] first:bg-bg last:border-r-0 [tr:first-child>&]:border-t-0">{children}</td>,
   } as Components;
 }
 
@@ -385,7 +385,7 @@ export function DesignGuide({
             </div>
           </div>
           {en && <p className="m-0 mt-3 text-xs text-muted">This document is in Korean.</p>}
-          <article lang="ko" className="post-body mt-6 flex flex-col">
+          <article lang="ko" className="post-body mt-6 flex flex-col [overflow-wrap:anywhere]">
             {doc.parts.map((p, i) => (
               <Part key={p.file} md={p.md} images={p.images} prefix={`${doc.key}-${i}`} first={i === 0} />
             ))}
