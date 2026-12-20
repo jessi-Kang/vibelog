@@ -43,6 +43,11 @@ export interface ChannelRecord {
   imagesRejected?: number;
   /** 작업 기록 종류 (lib/worklog.ts WORKLOG_TYPES) — 작업 기록 채널만 보낸다. 모르는 값은 그대로 두고 라우트가 거절한다 */
   type?: string;
+  /**
+   * 작업 기록에 그림이 없는 까닭 (lib/worklog.ts WORKLOG_NO_IMAGE) — 작업 기록은 그림이 있거나 이 칸이 있어야 받는다(12/21).
+   * 모르는 값은 그대로 두고 라우트가 거절한다
+   */
+  noImage?: string;
 }
 
 /**
@@ -190,6 +195,7 @@ export function parseChannelRecord(body: unknown, now = new Date()): ChannelReco
     ...(video ? { video } : {}),
     ...(imagesRejected ? { imagesRejected } : {}),
     ...(typeof b.type === "string" && b.type.trim() ? { type: b.type.trim().toLowerCase().slice(0, 20) } : {}),
+    ...(typeof b.noImage === "string" && b.noImage.trim() ? { noImage: b.noImage.trim().toLowerCase().slice(0, 20) } : {}),
   };
 }
 

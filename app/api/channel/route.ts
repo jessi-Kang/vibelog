@@ -12,7 +12,7 @@ import { hasBlob, storeChannelRecord } from "@/lib/channel-store";
 import { fillYoutubeRecord } from "@/lib/channel-youtube";
 import { checkSafety, fmtSafety } from "@/scripts/safety";
 import { englishProblems, worklogProblems } from "@/lib/worklog-check";
-import { isWorklogChannel, isWorklogType, WORKLOG_TYPES } from "@/lib/worklog";
+import { isWorklogChannel, isWorklogNoImage, isWorklogType, WORKLOG_NO_IMAGE, WORKLOG_TYPES } from "@/lib/worklog";
 
 export const dynamic = "force-dynamic";
 /** 릴스 영상을 Blob으로 복사하는 데 시간이 걸린다 (lib/channel-store.ts MAX_VIDEO_BYTES) */
@@ -66,6 +66,11 @@ export async function POST(req: Request) {
     if (!isWorklogType(record.type)) return json({ error: `type은 ${WORKLOG_TYPES.join(", ")} 가운데 하나여야 합니다` }, 422);
     // 캡처는 https 주소만 사본을 뜬다 — 파일 경로나 data: 주소를 보내면 말없이 빠져 그림 없는 기록이 된다
     if (record.imagesRejected) return json({ error: `images에 https 주소가 아닌 값이 ${record.imagesRejected}개 있습니다 — 캡처를 https 주소로 올려 다시 보내 주세요` }, 422);
+    // 고친 것 대부분이 화면이라 그림이 없으면 무엇이 바뀌었는지 보이지 않는다 — 그림이 없으면 까닭을 골라야 받는다 (12/21).
+    // 이미 저장한 기록에는 그림을 붙일 수 없어서, 빠뜨린 채 들어오면 고칠 길이 없었다
+    if (!record.images.length && !isWorklogNoImage(record.noImage)) {
+      return json({ error: `images에 고치기 전·후 캡처를 넣어 주세요. 화면이 바뀌지 않은 일이면 noImage에 ${WORKLOG_NO_IMAGE.join(", ")} 가운데 하나를 넣습니다` }, 422);
+    }
     // 영어 화면은 보낸 영어판을 그대로 쓴다 — 빠지면 영어 화면에 한국어가 섞인다
     const problems = [...worklogProblems([record.caption, record.intent]), ...englishProblems(record)];
     if (problems.length) return json({ error: "작업 기록 문장을 고쳐 다시 보내 주세요", problems }, 422);
@@ -77,7 +82,12 @@ export async function POST(req: Request) {
     return json({ error: `받을 수 없는 내용이 있습니다 (${fmtSafety(["secret"])})` }, 422);
   }
 
-  const r = await storeChannelRecord(await fillYoutubeRecord(record));
+  const worklog = isWorklogChannel(record.channel);
+  const r = await storeChannelRecord(await fillYoutubeRecord(record), undefined, { allImages: worklog });
+  // 작업 기록은 그림을 하나라도 못 받으면 저장하지 않는다 — 고쳐 같은 문장으로 다시 보내면 된다
+  if (r.incomplete) {
+    return json({ error: `그림 ${r.images + r.imageFailures}장 가운데 ${r.imageFailures}장을 받지 못해 저장하지 않았습니다. 주소를 확인해 다시 보내 주세요`, images: r.images, imageFailures: r.imageFailures }, 422);
+  }
   // 채널로그는 여기서 띄우지 않는다 — 맥락이 묶일 때 세션이 쓴다 (scripts/channel-source.ts, 12/19).
   // 게시물 3개가 모이면 API 실행을 띄우던 때는 서로 이어지지 않는 게시물도 개수만 차면 한 글이 됐다
   return json({ ok: true, key: r.key, duplicate: r.duplicate, images: r.images, imageFailures: r.imageFailures, ...(record.imagesRejected ? { imagesRejected: record.imagesRejected } : {}), ...(r.video !== undefined ? { video: r.video } : {}) }, r.duplicate ? 200 : 201);
