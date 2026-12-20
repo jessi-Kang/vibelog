@@ -339,7 +339,7 @@ function ReachColumns({ days, posts, en, onOpen }: { days: InsightsView["days"];
                       </Txt>
                     )}
                     {ps.length > 0 && (
-                      <Txt x={cx} y={base + 33} textAnchor="middle" className="fill-accent" fontSize={bw < 24 ? 10 : 11}>
+                      <Txt x={cx} y={base + 33} textAnchor="middle" className="fill-accent" fontSize={bw < 24 ? 11 : 12}>
                         {en ? String(ps.length) : `${ps.length}편`}
                       </Txt>
                     )}
@@ -624,7 +624,7 @@ function CumulativeViews({ posts, en }: { posts: InsightPostView[]; en: boolean 
               );
             })}
             {ends.map((e) => (
-              <Txt key={e.p.code} data-post={e.p.code} x={e.x + 6} y={e.y + 4} className="fill-ink-soft" fontSize={12.5}>{`#${e.p.n}`}</Txt>
+              <Txt key={e.p.code} data-post={e.p.code} x={e.x + 6} y={e.y + 4} className="fill-ink-soft" fontSize={12}>{`#${e.p.n}`}</Txt>
             ))}
           </Svg>
         );
@@ -720,7 +720,7 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
               q.cy = Math.min(H - B - r, Math.max(T + r, q.cy));
             }
           }
-          const fs = W < 400 ? 11.5 : 12.5;
+          const fs = 12;
           const quadRect: Record<Quad, [number, number, number, number]> = {
             good: [L, T, bx - L, by - T],
             hook: [bx, T, W - R - bx, by - T],
@@ -763,11 +763,11 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
               {/* 기준선 — 값을 선 끝에 적는다 */}
               <line x1={bx} x2={bx} y1={T} y2={H - B} stroke="var(--color-line-strong)" strokeDasharray="4 4" />
               <line x1={L} x2={W - R} y1={by} y2={by} stroke="var(--color-line-strong)" strokeDasharray="4 4" />
-              <Txt num x={W - R - 4} y={by - 5} textAnchor="end" className="fill-ink-soft" fontSize={11}>
+              <Txt num x={W - R - 4} y={by - 5} textAnchor="end" className="fill-ink-soft" fontSize={12}>
                 {`${en ? "median" : "기준"} ${ay}${sec}`}
                 <desc>{en ? `Median average watch time of this channel's ${tw(t.reel, true).toLowerCase()}s: ${ay}s` : `이 채널 ${reelKo} 평균 시청의 중앙값 ${ay}초`}</desc>
               </Txt>
-              <Txt num x={bx + 5} y={T + 14} className="fill-ink-soft" fontSize={11}>
+              <Txt num x={bx + 5} y={T + 14} className="fill-ink-soft" fontSize={12}>
                 {`${en ? "median" : "기준"} ${ax}%`}
                 <desc>{en ? `Median ${tw(t.skip, true).toLowerCase()} of this channel's ${tw(t.reel, true).toLowerCase()}s: ${ax}%` : `이 채널 ${reelKo} ${tw(t.skip, false)}의 중앙값 ${ax}%`}</desc>
               </Txt>
@@ -805,7 +805,7 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
                     <circle cx={q.cx} cy={q.cy} r={r} fill={QUAD[d.q].color} stroke="var(--color-panel)" strokeWidth={2}>
                       <desc>{`#${d.p.n} · ${en ? QUAD[d.q].en : QUAD[d.q].ko} · ${tw(t.skip, en)} ${d.sx}% · ${en ? "avg watch" : "평균 시청"} ${d.wy}${sec}`}</desc>
                     </circle>
-                    <text x={q.cx} y={q.cy + 4} textAnchor="middle" fontSize={11.5} className="pointer-events-none fill-accent-ink font-mono font-bold">
+                    <text x={q.cx} y={q.cy + 4} textAnchor="middle" fontSize={12} className="pointer-events-none fill-accent-ink font-mono font-bold">
                       {d.p.n}
                     </text>
                   </g>

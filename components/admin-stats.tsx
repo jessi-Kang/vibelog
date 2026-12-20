@@ -322,10 +322,10 @@ function DailyChart({ rows, w }: { rows: DayRow[]; w: number }) {
           {visits[pk]}
         </text>
       )}
-      <text x={w - pr + 6} y={y(views[n - 1]) + 4} fontSize={11} fill="var(--color-post-1)">
+      <text x={w - pr + 6} y={y(views[n - 1]) + 4} fontSize={12} fill="var(--color-post-1)">
         {views[n - 1]}
       </text>
-      <text x={w - pr + 6} y={y(visits[n - 1]) + (Math.abs(y(visits[n - 1]) - y(views[n - 1])) < 12 ? 16 : 4)} fontSize={11} fill="var(--color-accent)">
+      <text x={w - pr + 6} y={y(visits[n - 1]) + (Math.abs(y(visits[n - 1]) - y(views[n - 1])) < 12 ? 16 : 4)} fontSize={12} fill="var(--color-accent)">
         {visits[n - 1]}
       </text>
     </svg>
@@ -681,7 +681,7 @@ function PagesScatter({ s }: { s: Stats }) {
               {quads.map((q) => (
                 <g key={q[5]}>
                   <rect x={q[0]} y={q[1]} width={Math.max(0, q[2])} height={Math.max(0, q[3])} fill={q[4]} opacity={0.07} />
-                  <text x={q[7]} y={q[8]} fontSize={11} fill={q[4]} textAnchor={q[6]}>
+                  <text x={q[7]} y={q[8]} fontSize={12} fill={q[4]} textAnchor={q[6]}>
                     {q[5]}
                   </text>
                 </g>

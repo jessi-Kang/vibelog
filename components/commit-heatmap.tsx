@@ -161,10 +161,10 @@ export function CommitHeatmap({
 
       {/* 축 눈금과 고른 칸을 한 줄에 — 위에 요약 줄을 따로 두면 바로 옆
           통계 줄과 같은 숫자가 두 번 적힌다. 숫자는 통계 줄이 맡는다. */}
-      {/* 높이를 9px로 못 박는다 — 위 칸과의 간격 6px과 합친 15px만큼 옆 통계 줄이 아래 여백을 둬서
+      {/* 높이를 12px(글자 크기)로 못 박는다 — 위 칸과의 간격 6px과 합친 18px만큼 옆 통계 줄이 아래 여백을 둬서
           통계가 칸 덩어리의 가운데에 오게 한다 (home-stats.tsx의 HEAT_CAPTION) */}
       {/* 한글 글꼴로 — 코딩용 글꼴엔 한글이 없어 "시"·"최근 7일"만 기기마다 다른 글꼴로 바뀌었다. 숫자 폭은 tabular-nums로 맞춘다 */}
-      <figcaption className="flex h-[9px] items-baseline justify-between gap-3 font-alnum text-[9px] leading-none tabular-nums text-muted">
+      <figcaption className="flex h-[12px] items-baseline justify-between gap-3 font-alnum text-xs leading-none tabular-nums text-muted">
         {/* 24시는 오른쪽 끝에 붙인다 (12/14) — 18시 뒤가 비어 하루가 어디서 끝나는지 안 보였다.
             눈금 줄은 칸을 골라도 바뀌지 않는다 */}
         <span aria-hidden className="flex flex-1">
