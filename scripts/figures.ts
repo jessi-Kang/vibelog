@@ -19,6 +19,7 @@ import { findStyleHits } from "./korean-style";
 import { findEnglishHits } from "./english-style";
 import { streamMessage } from "./models";
 import { plainExamples, plainWriteRules } from "./plain-meaning";
+import { CAPTION_FLAVOR_RULE } from "./flavor-rule";
 import {
   FIG_COLOR_TOKENS,
   FIG_H_MAX,
@@ -122,6 +123,8 @@ caption은 그림 아래 한 줄이고, 글 본문과 같은 사람이 쓰는 �
 깎아내렸다가 "이제 ~"로 뒤집는 한 줄 요약을 쓰지 않습니다 — 12/10 그림 설명이 그렇게
 나갔고, 지난 그림 설명 140개 중 12개가 "이제 ~", "~가 남습니다" 같은 꼴이었습니다.
 아래 규칙을 alt·caption에도 그대로 지킵니다.
+
+${CAPTION_FLAVOR_RULE}
 
 ${plainWriteRules()}
 ${plainExamples()}

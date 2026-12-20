@@ -42,7 +42,7 @@ import { titleWriteBlock } from "./post-shape";
 import { checkSafety, SafetyBlockError } from "./safety";
 import { publishHits } from "./style-hold";
 import { fmtTally, noteUsage, takeUsage } from "./usage";
-import { FLAVOR_RULE } from "./flavor-rule";
+import { CAPTION_FLAVOR_RULE, FLAVOR_RULE } from "./flavor-rule";
 
 /** 한 글에 들어갈 소스의 최소 — 쓸지 말지는 개수가 아니라 맥락으로 정한다 (12/14, scripts/lab-source.ts post) */
 export const MIN_LAB_NOTES = 2;
@@ -243,13 +243,15 @@ const SYSTEM = `당신은 "vibelog"의 랩로그 작성자입니다. vibelog는 
 캡처가 붙은 메모 중 글을 이해하는 데 도움이 되는 것은 본문 문단 사이에 넣습니다. "images"에 메모 번호,
 섹션(did 뭘 했나 / why 왜 / next 다음 할 것), 그 섹션의 몇 번째 문단 뒤인지(0부터), 캡션을 적습니다.
 - 캡처에 표시(테두리)가 있는 메모는 그 자리를 본문이 가리키게 씁니다("아래 캡처에 표시한 버튼").
-- 캡션은 한 줄(한국어 30자 안팎, 마침표 없이). 캡처를 보지 않은 사람이 무엇을 보는지 알 수 있게.
+- 캡션은 한 줄(한국어 35자 안팎, 마침표 없이). 캡처를 보지 않은 사람이 무엇을 보는지 알 수 있게. 말맛은 아래 "그림 설명의 말맛"을 따릅니다.
   "캡처 설명"이 있으면 그것을 바탕으로 쓰고, 없으면 메모 문장에서 그 캡처가 보여 주는 것만 씁니다.
 - held에 넣은 메모의 캡처는 넣지 않습니다. 한 메모의 캡처는 한 번만.
 - 리서치의 그림은 "pic"에 그 리서치의 그림 번호를 함께 적어 고릅니다. 한 리서치에서 그림 여럿을 고를 수 있습니다.
   그 그림에 표시가 있으면 본문이 그 자리를 가리키게 씁니다.
 - "웹에서 찾아 넣은 그림"은 내가 찍은 화면이 아닙니다. 본문에서 "제 화면"처럼 쓰지 않고, 캡션은 그림이
   무엇인지만 씁니다(출처는 화면이 따로 붙입니다).
+
+${CAPTION_FLAVOR_RULE}
 
 ## 섹션
 "## 뭘 했나" — 어떤 도구로 무엇을 하다가 무엇을 봤는지. 첫 문장은 도구와 하던 일.
