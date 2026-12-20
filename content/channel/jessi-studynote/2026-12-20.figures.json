@@ -1,0 +1,530 @@
+[
+ {
+  "section": "why",
+  "after": 2,
+  "alt": "처음에는 3분 편집 일정을 그대로 렌더해 화면이 음성과 어긋났고, 다시 렌더할 때는 195초 원래 일정으로 전체를 렌더한 뒤 시간 대응표로 프레임을 골라 179.4초 영상을 만들었습니다.",
+  "altEn": "The first try rendered the 3-minute edit schedule as is and drifted from the voice. The re-render used the original 195-second schedule, then picked frames with the time map to make the 179.4-second video.",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 268",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "3분 편집 일정으로 렌더하면 음성과 어긋났고, 195초 일정으로 렌더한 뒤 대응표로 프레임을 고르자 179.4초 영상이 됐습니다"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "101",
+      "y": "26",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "처음"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "44",
+      "width": "170",
+      "height": "48",
+      "rx": "8",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "101",
+      "y": "74",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "3분 편집 일정"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "101",
+      "y1": "96",
+      "x2": "101",
+      "y2": "114",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "95,112 107,112 101,120",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "124",
+      "width": "170",
+      "height": "48",
+      "rx": "8",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "101",
+      "y": "154",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "그대로 렌더"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "101",
+      "y1": "176",
+      "x2": "101",
+      "y2": "194",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "95,192 107,192 101,200",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "204",
+      "width": "170",
+      "height": "48",
+      "rx": "8",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "101",
+      "y": "234",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink)"
+     },
+     "text": "음성과 어긋남"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "289",
+      "y": "26",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "다시 렌더"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "204",
+      "y": "44",
+      "width": "170",
+      "height": "48",
+      "rx": "8",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "289",
+      "y": "74",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "195초 원래 일정"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "289",
+      "y1": "96",
+      "x2": "289",
+      "y2": "114",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "283,112 295,112 289,120",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "204",
+      "y": "124",
+      "width": "170",
+      "height": "48",
+      "rx": "8",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "289",
+      "y": "154",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "전체를 렌더"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "289",
+      "y1": "176",
+      "x2": "289",
+      "y2": "194",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "283,192 295,192 289,200",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "204",
+      "y": "204",
+      "width": "170",
+      "height": "48",
+      "rx": "8",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "289",
+      "y": "234",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink)"
+     },
+     "text": "대응표로 179.4초"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 268",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Rendering from the 3-minute edit schedule fell out of sync; rendering the 195-second schedule and picking frames with the time map gave the 179.4-second video"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "101",
+      "y": "26",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "First try"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "44",
+      "width": "170",
+      "height": "48",
+      "rx": "8",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "101",
+      "y": "74",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "3-min edit plan"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "101",
+      "y1": "96",
+      "x2": "101",
+      "y2": "114",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "95,112 107,112 101,120",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "124",
+      "width": "170",
+      "height": "48",
+      "rx": "8",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "101",
+      "y": "154",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "rendered as is"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "101",
+      "y1": "176",
+      "x2": "101",
+      "y2": "194",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "95,192 107,192 101,200",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "204",
+      "width": "170",
+      "height": "48",
+      "rx": "8",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "101",
+      "y": "234",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink)"
+     },
+     "text": "off from the voice"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "289",
+      "y": "26",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Re-render"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "204",
+      "y": "44",
+      "width": "170",
+      "height": "48",
+      "rx": "8",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "289",
+      "y": "74",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "195-sec original"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "289",
+      "y1": "96",
+      "x2": "289",
+      "y2": "114",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "283,112 295,112 289,120",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "204",
+      "y": "124",
+      "width": "170",
+      "height": "48",
+      "rx": "8",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "289",
+      "y": "154",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "render it all"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "289",
+      "y1": "176",
+      "x2": "289",
+      "y2": "194",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "polygon",
+     "attrs": {
+      "points": "283,192 295,192 289,200",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "204",
+      "y": "204",
+      "width": "170",
+      "height": "48",
+      "rx": "8",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "289",
+      "y": "234",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink)"
+     },
+     "text": "time map: 179.4s"
+    }
+   ]
+  }
+ }
+]

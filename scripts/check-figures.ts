@@ -13,6 +13,7 @@
  * 파일을 읽으므로 **figure-types.ts가 아니라 여기에** 둔다 — figure-types는
  * 브라우저로 번들되는 코드가 가져가므로 node 전용 모듈이 들어가면 안 된다.
  */
+import { splitHeading } from "../lib/content";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -31,6 +32,8 @@ import { figureStyleHits, nodeTexts, parseFigureReply } from "./figures";
 
 const ROOT = process.cwd();
 const DEVLOG = path.join(ROOT, "content", "devlog");
+// 세션이 쓰는 채널로그도 다이어그램을 넣는다 (12/20, scripts/channel-pictures.ts) — 섹션 순서가 달라(반응 섹션) 이름으로 찾는다
+const CHANNEL = path.join(ROOT, "content", "channel");
 const FIXTURE = path.join(ROOT, "scripts", "fixtures", "figure-sample.svg");
 
 /** 저장된 트리를 다시 문자열로 — 검사를 원문과 같은 길로 태우기 위해 */
@@ -53,9 +56,10 @@ const say = (ok: boolean, msg: string) => {
 /* ① 저장된 삽화 */
 console.log("저장된 삽화");
 let checked = 0;
-if (fs.existsSync(DEVLOG)) {
-  for (const repo of fs.readdirSync(DEVLOG)) {
-    const dir = path.join(DEVLOG, repo);
+for (const ROOT_DIR of [DEVLOG, CHANNEL].filter((d) => fs.existsSync(d))) {
+  const byName = ROOT_DIR === CHANNEL;
+  for (const repo of fs.readdirSync(ROOT_DIR)) {
+    const dir = path.join(ROOT_DIR, repo);
     if (!fs.statSync(dir).isDirectory()) continue;
     for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".figures.json"))) {
       const date = f.replace(".figures.json", "");
@@ -75,6 +79,7 @@ if (fs.existsSync(DEVLOG)) {
       const [ko, en] = raw.split(/<!--\s*en\s*-->/);
       const sectionText = (body: string, key: string): string => {
         const parts = body.split(/^##\s+/m).slice(1);
+        if (byName) return parts.find((p) => splitHeading(p.slice(0, p.indexOf("\n"))).key === key) ?? "";
         const order = ["did", "why", "fail", "next"];
         const i = order.indexOf(key);
         return parts[i] ?? "";
