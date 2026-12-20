@@ -7,8 +7,8 @@
  * 재료로 넘기고(세션이 쓸 때도 같다), 완성된 글은 지금 데브로그와 같은 발행 전 검사를 거친다.
  */
 import { timingSafeEqual } from "node:crypto";
-import { ChannelRecordError, parseChannelRecord } from "@/lib/channel-record";
-import { hasBlob, storeChannelRecord } from "@/lib/channel-store";
+import { ChannelRecordError, parseChannelRecord, parseImageAppend } from "@/lib/channel-record";
+import { appendImagesByKey, hasBlob, isStoredRecord, storeChannelRecord } from "@/lib/channel-store";
 import { fillYoutubeRecord } from "@/lib/channel-youtube";
 import { checkSafety, fmtSafety } from "@/scripts/safety";
 import { englishProblems, worklogProblems } from "@/lib/worklog-check";
@@ -51,6 +51,25 @@ export async function POST(req: Request) {
     return json({ error: "JSON으로 읽을 수 없습니다" }, 400);
   }
 
+  // 이미 받은 작업 기록에 그림만 더한다 — {channel, key, images} (12/21). 화면을 고친 기록이 그림 없이 들어와도
+  // 문장을 다시 보내지 않고 열쇠로 그림을 붙인다. 하나라도 못 뜨면 더하지 않는다
+  let append;
+  try {
+    append = parseImageAppend(body);
+  } catch (e) {
+    if (e instanceof ChannelRecordError) return json({ error: e.message }, 400);
+    throw e;
+  }
+  if (append) {
+    if (!isWorklogChannel(append.channel)) return json({ error: "그림 더하기는 작업 기록 채널(-worklog)만 받습니다" }, 422);
+    if (append.rejected) return json({ error: `images에 https 주소가 아닌 값이 ${append.rejected}개 있습니다` }, 422);
+    if (!append.images.length) return json({ error: "images가 비었습니다" }, 422);
+    const a = await appendImagesByKey(append.channel, append.key, append.images);
+    if (!a) return json({ error: "그 열쇠의 기록이 없습니다 — 보낼 때 받은 key와 channel을 확인해 주세요" }, 404);
+    if (a.incomplete) return json({ error: `그림 ${a.images + a.imageFailures}장 가운데 ${a.imageFailures}장을 받지 못해 더하지 않았습니다. 주소를 확인해 다시 보내 주세요`, images: a.images, imageFailures: a.imageFailures }, 422);
+    return json({ ok: true, key: a.key, duplicate: true, images: a.images, imagesAdded: a.imagesAdded ?? 0 }, 200);
+  }
+
   let record;
   try {
     record = parseChannelRecord(body);
@@ -71,8 +90,11 @@ export async function POST(req: Request) {
     if (!record.images.length && !isWorklogNoImage(record.noImage)) {
       return json({ error: `images에 고치기 전·후 캡처를 넣어 주세요. 화면이 바뀌지 않은 일이면 noImage에 ${WORKLOG_NO_IMAGE.join(", ")} 가운데 하나를 넣습니다` }, 422);
     }
-    // 영어 화면은 보낸 영어판을 그대로 쓴다 — 빠지면 영어 화면에 한국어가 섞인다
-    const problems = [...worklogProblems([record.caption, record.intent]), ...englishProblems(record)];
+    // 영어 화면은 보낸 영어판을 그대로 쓴다 — 빠지면 영어 화면에 한국어가 섞인다.
+    // 이미 받은 기록에 그림만 더하러 같은 문장을 다시 보낸 것이면 문장 검사를 건너뛴다 — 받을 때 지난 문장이고,
+    // 그 뒤에 늘어난 검사에 걸려 그림을 붙일 수 없게 되면 안 된다 (12/21)
+    const appending = record.images.length > 0 && (await isStoredRecord(record));
+    const problems = appending ? [] : [...worklogProblems([record.caption, record.intent]), ...englishProblems(record)];
     if (problems.length) return json({ error: "작업 기록 문장을 고쳐 다시 보내 주세요", problems }, 422);
   }
 
@@ -84,11 +106,12 @@ export async function POST(req: Request) {
 
   const worklog = isWorklogChannel(record.channel);
   const r = await storeChannelRecord(await fillYoutubeRecord(record), undefined, { allImages: worklog });
-  // 작업 기록은 그림을 하나라도 못 받으면 저장하지 않는다 — 고쳐 같은 문장으로 다시 보내면 된다
+  // 작업 기록은 그림을 하나라도 못 받으면 저장하지 않는다 — 고쳐 같은 문장으로 다시 보내면 된다.
+  // 이미 저장된 기록을 같은 문장과 그림으로 다시 보내면 그림만 더한다(imagesAdded) — 이때도 하나라도 못 받으면 더하지 않는다
   if (r.incomplete) {
     return json({ error: `그림 ${r.images + r.imageFailures}장 가운데 ${r.imageFailures}장을 받지 못해 저장하지 않았습니다. 주소를 확인해 다시 보내 주세요`, images: r.images, imageFailures: r.imageFailures }, 422);
   }
   // 채널로그는 여기서 띄우지 않는다 — 맥락이 묶일 때 세션이 쓴다 (scripts/channel-source.ts, 12/19).
   // 게시물 3개가 모이면 API 실행을 띄우던 때는 서로 이어지지 않는 게시물도 개수만 차면 한 글이 됐다
-  return json({ ok: true, key: r.key, duplicate: r.duplicate, images: r.images, imageFailures: r.imageFailures, ...(record.imagesRejected ? { imagesRejected: record.imagesRejected } : {}), ...(r.video !== undefined ? { video: r.video } : {}) }, r.duplicate ? 200 : 201);
+  return json({ ok: true, key: r.key, duplicate: r.duplicate, images: r.images, imageFailures: r.imageFailures, ...(r.imagesAdded !== undefined ? { imagesAdded: r.imagesAdded } : {}), ...(record.imagesRejected ? { imagesRejected: record.imagesRejected } : {}), ...(r.video !== undefined ? { video: r.video } : {}) }, r.duplicate ? 200 : 201);
 }

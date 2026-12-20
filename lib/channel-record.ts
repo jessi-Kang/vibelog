@@ -86,6 +86,11 @@ export interface StoredChannelRecord extends ChannelRecord {
   imageFailures: number;
   /** 영상 주소를 받았는데 복사하지 못했나 */
   videoFailed?: boolean;
+  /**
+   * 작업 기록이 그림을 받은 주소의 해시(lib/channel-store.ts `sourceHash`) — 같은 기록을 그림과 함께 다시 보내면
+   * 여기 없는 그림만 뒤에 더한다 (12/21). 주소 원문은 두지 않는다: 비공개 레포의 파일 경로가 들어 있다
+   */
+  imageSources?: string[];
 }
 
 /** 칸마다 받는 최대 길이 — 넘치면 자른다 (거절하지 않는다: 캡션이 조금 길다고 기록을 잃지 않게) */
@@ -144,6 +149,22 @@ function images(v: unknown): { list: string[]; rejected: number } {
     if (list.length >= LIMITS.images) break;
   }
   return { list, rejected };
+}
+
+/**
+ * 이미 받은 작업 기록에 그림만 더하는 요청 — `{channel, key, images}` (12/21). 문장을 다시 보내지 않고 기록 열쇠로
+ * 가리킨다. 열쇠는 보낼 때 응답의 key이고, 보낸 쪽 기록(trials.md 태그)에 남아 있다. 이 꼴이 아니면 undefined
+ */
+export function parseImageAppend(body: unknown): { channel: string; key: string; images: string[]; rejected: number } | undefined {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return undefined;
+  const b = body as Record<string, unknown>;
+  if (typeof b.key !== "string" || typeof b.channel !== "string" || b.caption !== undefined || b.postedAt !== undefined) return undefined;
+  const channel = b.channel.trim();
+  const key = b.key.trim();
+  if (!SLUG.test(channel)) throw new ChannelRecordError("channel은 영문 소문자, 숫자, 하이픈 40자 이하여야 합니다");
+  if (!/^[a-z0-9]{1,16}$/.test(key)) throw new ChannelRecordError("key는 보낼 때 받은 기록 열쇠(영문 소문자·숫자)여야 합니다");
+  const { list, rejected } = images(b.images);
+  return { channel, key, images: list, rejected };
 }
 
 /** 받은 JSON을 기록으로 다듬는다. 꼭 있어야 할 칸이 없으면 ChannelRecordError */
