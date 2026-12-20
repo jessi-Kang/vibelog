@@ -141,7 +141,7 @@ export function JumpRail() {
                   onClick={() => go(s)}
                   aria-current={on ? "location" : undefined}
                   {...ev("jump-rail", s.label, false)}
-                  className={`${base} justify-end pl-3 text-right text-[13px] ${on ? "font-bold text-ink" : "text-muted hover:text-ink"}`}
+                  className={`${base} justify-end pl-3 text-right text-sm ${on ? "font-bold text-ink" : "text-muted hover:text-ink"}`}
                 >
                   {label}
                   <span
@@ -162,7 +162,7 @@ export function JumpRail() {
                   onClick={() => go(s)}
                   aria-current={on ? "location" : undefined}
                   {...ev("jump-rail", s.label, false)}
-                  className={`${base} justify-between pl-3 text-left text-[13px] font-bold ${on ? "text-accent" : "text-ink-soft hover:text-ink"}`}
+                  className={`${base} justify-between pl-3 text-left text-sm font-bold ${on ? "text-accent" : "text-ink-soft hover:text-ink"}`}
                 >
                   {label}
                   <span

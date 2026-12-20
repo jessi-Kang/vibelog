@@ -176,7 +176,7 @@ export function RulesClient({
       >
         <div className="flex flex-col gap-3.5">
           <SectionHeader level={1} title={lang === "ko" ? "커밋 규칙과 쇼츠 테마" : "Commit rules and Shorts themes"} />
-          <p className="m-0 text-[15px] leading-relaxed text-ink-soft">
+          <p className="m-0 text-md leading-relaxed text-ink-soft">
             {lang === "ko"
               ? "새 프로젝트를 vibelog에 올릴 때 그 레포에 붙이는 두 가지입니다. 커밋 규칙은 레포의 CLAUDE.md에, 쇼츠 테마는 레포 topic에 넣습니다. 프로젝트의 데브로그와 쇼츠는 이 규칙을 따른 커밋에서 나옵니다."
               : "Two things I add to every repo I put on vibelog: the commit rules go in the repo's CLAUDE.md, the Shorts theme goes in a repo topic. Every project devlog and Short comes from commits that follow these rules."}
@@ -186,7 +186,7 @@ export function RulesClient({
         <div id="rules" className="flex scroll-mt-24 flex-col gap-4 border-t border-line pt-6">
           <div className="font-mono text-2xs uppercase tracking-[.08em] text-muted">rules</div>
           <h2 className="text-lg font-bold text-ink">{lang === "ko" ? "커밋 규칙과 대화 비공개" : "Commit rules and chat privacy"}</h2>
-          <p className="m-0 text-[15px] leading-relaxed text-ink-soft">
+          <p className="m-0 text-md leading-relaxed text-ink-soft">
             {lang === "ko"
               ? "커밋 메시지가 데브로그와 쇼츠의 재료가 됩니다. 본문이 40자 이상인 커밋이 5개 모여야 그날 글이 나오므로, 이 블록이 없으면 글이 아예 안 나올 수 있습니다. 커밋 메시지는 그대로 공개되므로, AI와 나눈 말이 커밋에 들어가지 않게 하는 규칙도 같이 붙입니다."
               : "Commit messages are the raw material for the devlog and Shorts. A post needs five commits with bodies of 40+ characters, so without this block there may be no post at all. Commit messages go public as written, so a rule that keeps my chats with the AI out of commits comes with it."}
@@ -247,7 +247,7 @@ export function RulesClient({
         <div id="themes" className="flex scroll-mt-24 flex-col gap-4 border-t border-line pt-6">
           <div className="font-mono text-2xs uppercase tracking-[.08em] text-muted">themes</div>
           <h2 className="text-lg font-bold text-ink">{lang === "ko" ? "쇼츠 테마" : "Shorts themes"}</h2>
-          <p className="m-0 text-[15px] leading-relaxed text-ink-soft">
+          <p className="m-0 text-md leading-relaxed text-ink-soft">
             {lang === "ko"
               ? "레포에 topic 하나를 달면 그 레포의 쇼츠 색과 강조 방식이 바뀝니다. 장면 순서와 자막 규칙은 모든 테마가 같고, 색과 강조, 카드 모양만 다릅니다. 아무것도 안 달면 터미널입니다."
               : "One topic on a repo changes the colors and emphasis of its Shorts. Scene order and caption rules are the same for every theme; only colors, emphasis and card shapes differ. With no topic, it's Terminal."}
@@ -333,7 +333,7 @@ export function RulesClient({
           <h2 className="text-lg font-bold text-ink">{lang === "ko" ? "테마 적용하는 법" : "Applying a theme"}</h2>
           <ol className="m-0 flex list-none flex-col gap-2.5 p-0">
             {STEPS.map((s, i) => (
-              <li key={i} className="grid grid-cols-[24px_minmax(0,1fr)] gap-2.5 text-[15px] leading-relaxed text-ink-soft">
+              <li key={i} className="grid grid-cols-[24px_minmax(0,1fr)] gap-2.5 text-md leading-relaxed text-ink-soft">
                 <span className="mt-[3px] grid size-6 place-items-center rounded-full border border-line-strong font-mono text-2xs text-accent">
                   {i + 1}
                 </span>

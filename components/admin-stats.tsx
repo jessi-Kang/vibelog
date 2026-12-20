@@ -131,7 +131,7 @@ function Panel({ title, guide, full, children }: { title: string; guide?: string
 }
 
 function Read({ children }: { children: ReactNode }) {
-  return <p className="m-0 mt-4 rounded-lg bg-panel2 px-3 py-2.5 text-[13px] leading-[1.6] text-ink-soft [&_b]:font-semibold [&_b]:text-ink">{children}</p>;
+  return <p className="m-0 mt-4 rounded-lg bg-panel2 px-3 py-2.5 text-sm leading-[1.6] text-ink-soft [&_b]:font-semibold [&_b]:text-ink">{children}</p>;
 }
 
 /**
@@ -145,7 +145,7 @@ function Empty({ children = "이 기간에 쌓인 기록이 없습니다.", fill
   return (
     <p
       role="status"
-      className={`m-0 flex flex-1 items-center justify-center rounded-lg border border-dashed border-line px-3 py-6 text-center text-[13px] text-muted ${
+      className={`m-0 flex flex-1 items-center justify-center rounded-lg border border-dashed border-line px-3 py-6 text-center text-sm text-muted ${
         fill ? "" : "min-h-[160px]"
       }`}
     >
@@ -159,12 +159,12 @@ function Raw({ head, rows, hideXs = [] }: { head: string[]; rows: (string | numb
     // 칸 아래 줄: 칸이 옆 칸 높이로 늘어나도 맨 아래에 붙고, 위 구분선과 칸 아래 끝 사이 가운데에 글자가 온다
     <div className="-mb-4 mt-auto pt-4 md:-mb-[18px]">
     <details className="group border-t border-line">
-      <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-1.5 rounded text-[13px] text-ink-soft hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-1.5 rounded text-sm text-ink-soft hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
         원데이터 보기
         <ChevronDown size={16} className="transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
       </summary>
       <div className="overflow-x-auto pb-4 md:pb-[18px]">
-        <table className="w-full border-collapse text-xs md:text-[13px]">
+        <table className="w-full border-collapse text-xs md:text-sm">
           <thead>
             <tr>
               {head.map((h, i) => (
@@ -217,7 +217,7 @@ function Legend({ items }: { items: { label: string; color: string; line?: boole
 
 function NumBadge({ n, color }: { n: number; color: string }) {
   return (
-    <b className="inline-flex size-5 flex-none items-center justify-center rounded-full text-[11px] font-bold text-bg" style={{ background: color }}>
+    <b className="inline-flex size-5 flex-none items-center justify-center rounded-full text-2xs font-bold text-bg" style={{ background: color }}>
       {n}
     </b>
   );
@@ -258,7 +258,7 @@ function KpiRow({ items, all }: { items: Kpi[]; all?: string }) {
           key={k.name}
           className={`min-w-0 border-line p-3 md:p-[18px] ${i % 2 ? "border-l" : ""} ${i >= 2 ? "border-t" : ""} md:border-l md:border-t-0 md:[&:nth-child(3n+1)]:border-l-0 md:[&:nth-child(n+4)]:border-t lg:border-t-0 lg:[&:nth-child(n)]:border-l lg:[&:nth-child(1)]:border-l-0 lg:[&:nth-child(n+4)]:border-t-0`}
         >
-          <span className="block text-[13px] text-ink-soft">{k.name}</span>
+          <span className="block text-sm text-ink-soft">{k.name}</span>
           <b className="mt-1 block text-[22px] font-bold tabular-nums text-ink md:text-[28px]">{k.value}</b>
           <span className={`block text-xs ${k.delta == null ? "text-muted" : k.good ? "text-accent" : "text-warn"}`}>{k.delta ?? all ?? "앞 기간 기록 없음"}</span>
           <div className="mt-2">
@@ -413,7 +413,7 @@ function Sources({ s }: { s: Stats }) {
   return (
     <>
       <Legend items={[{ label: "방문", color: "var(--color-accent)" }, { label: "방문당 페이지", color: "var(--color-post-1)" }]} />
-      <div className="grid grid-cols-[minmax(80px,36%)_1fr] items-center gap-x-2.5 gap-y-2 text-[13px] md:grid-cols-[minmax(96px,34%)_1fr]">
+      <div className="grid grid-cols-[minmax(80px,36%)_1fr] items-center gap-x-2.5 gap-y-2 text-sm md:grid-cols-[minmax(96px,34%)_1fr]">
         {top.map((r) => {
           const pp = ratio(r.views, r.visits);
           return (
@@ -424,7 +424,7 @@ function Sources({ s }: { s: Stats }) {
                 <div className="relative mt-[3px] h-2">
                   <div className="absolute inset-y-0 left-0 rounded" style={{ width: `${(pp / pmx) * 100}%`, background: "var(--color-post-1)" }} />
                   <div className="absolute -inset-y-[3px] border-l border-dashed border-ink-soft" style={{ left: `${(avg / pmx) * 100}%` }} />
-                  <span className="absolute -top-[3px] whitespace-nowrap text-[11px] tabular-nums text-post-1" style={{ left: `calc(${(pp / pmx) * 100}% + 6px)` }}>
+                  <span className="absolute -top-[3px] whitespace-nowrap text-2xs tabular-nums text-post-1" style={{ left: `calc(${(pp / pmx) * 100}% + 6px)` }}>
                     {pp.toFixed(1)}
                   </span>
                 </div>
@@ -487,7 +487,7 @@ function Funnel({ s }: { s: Stats }) {
                   {pctText(drop)} 빠짐
                 </div>
               )}
-              <div className="grid grid-cols-[minmax(0,min(36%,140px))_1fr] items-center gap-2.5 text-[13px]">
+              <div className="grid grid-cols-[minmax(0,min(36%,140px))_1fr] items-center gap-2.5 text-sm">
                 <span className="text-ink">{name}</span>
                 <div className="min-w-0">
                   <div
@@ -534,14 +534,14 @@ function Ctr({ s }: { s: Stats }) {
   const worst = enough.length >= 2 ? enough.reduce((a, b) => (ratio(b.click, b.imp) < ratio(a.click, a.imp) ? b : a)) : null;
   return (
     <>
-      <div className="grid grid-cols-[minmax(80px,36%)_1fr] items-center gap-x-2.5 gap-y-2.5 text-[13px] md:grid-cols-[minmax(96px,34%)_1fr]">
+      <div className="grid grid-cols-[minmax(80px,36%)_1fr] items-center gap-x-2.5 gap-y-2.5 text-sm md:grid-cols-[minmax(96px,34%)_1fr]">
         {rows.map((r) => {
           const p = ratio(r.click, r.imp);
           return (
             <div key={r.at} className="contents">
               <div className="min-w-0">
                 <div className="truncate text-ink">{r.label}</div>
-                <div className="text-[11px] text-muted">노출 {fmtNum(r.imp)}</div>
+                <div className="text-2xs text-muted">노출 {fmtNum(r.imp)}</div>
               </div>
               <div className="relative min-w-0">
                 <Bar pct={(p / mx) * 100} color={p >= avg ? "var(--color-accent)" : "var(--color-warn)"} label={`${(p * 100).toFixed(1)}%`} />
@@ -585,7 +585,7 @@ function Heat({ s }: { s: Stats }) {
   }
   const weekday = s.heat.slice(0, 5).flat().reduce((a, b) => a + b, 0) / 5;
   const weekend = s.heat.slice(5).flat().reduce((a, b) => a + b, 0) / 2;
-  const grid = "grid grid-cols-[18px_repeat(24,minmax(0,1fr))] gap-px text-[11px] text-muted md:grid-cols-[22px_repeat(24,minmax(0,1fr))] md:gap-0.5";
+  const grid = "grid grid-cols-[18px_repeat(24,minmax(0,1fr))] gap-px text-2xs text-muted md:grid-cols-[22px_repeat(24,minmax(0,1fr))] md:gap-0.5";
   return (
     <>
       <div className={grid} role="img" aria-label="요일과 시간대별 방문 수">
@@ -609,7 +609,7 @@ function Heat({ s }: { s: Stats }) {
           <span key={h}>{h % 6 === 0 ? h : ""}</span>
         ))}
       </div>
-      <div className="mt-2 flex items-center gap-1.5 text-[11px] text-muted" aria-hidden>
+      <div className="mt-2 flex items-center gap-1.5 text-2xs text-muted" aria-hidden>
         적음
         {[0.12, 0.35, 0.6, 0.85, 1].map((o) => (
           <i key={o} className="inline-block h-2.5 w-3.5 rounded-[2px] bg-accent" style={{ opacity: o }} />
@@ -852,7 +852,7 @@ function Stack({ title, total, parts }: { title: string; total: number; parts: P
   const sumParts = parts.reduce((a, p) => a + p.n, 0);
   return (
     <div className="mb-4">
-      <div className="mb-1.5 flex justify-between text-[13px]">
+      <div className="mb-1.5 flex justify-between text-sm">
         <span className="text-ink">{title}</span>
         <em className="not-italic tabular-nums text-muted">{fmtNum(total)}</em>
       </div>
@@ -864,7 +864,7 @@ function Stack({ title, total, parts }: { title: string; total: number; parts: P
               .map((p) => (
                 <span
                   key={p.label}
-                  className={`flex min-w-0 items-center justify-center overflow-hidden whitespace-nowrap text-[11px] font-bold ${p.dim ? "text-ink-soft" : "text-bg"}`}
+                  className={`flex min-w-0 items-center justify-center overflow-hidden whitespace-nowrap text-2xs font-bold ${p.dim ? "text-ink-soft" : "text-bg"}`}
                   style={{ flex: p.n, background: p.color }}
                   title={`${p.label} ${p.n}`}
                 >
@@ -962,7 +962,7 @@ export function AdminStats() {
               type="button"
               aria-pressed={days === r}
               onClick={() => setDays(r)}
-              className={`min-h-[44px] cursor-pointer px-4 text-[13px] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
+              className={`min-h-[44px] cursor-pointer px-4 text-sm transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
                 days === r ? "bg-panel2 font-bold text-ink" : "text-muted hover:text-ink"
               }`}
             >
