@@ -94,6 +94,78 @@ function withMarkers(md: string, images: Record<string, DocImage[]>): { md: stri
 // 제목 글자로 주소 조각을 만든다 — 그릴 때마다 세는 번호는 서버와 브라우저가 달라 어긋났다
 const slug = (prefix: string, c: ReactNode) => `${prefix}-${textOf(c).trim().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 60)}`;
 
+/**
+ * 표 — 넓은 표는 칸 안에서 가로로만 민다. 첫 칸(번호·묶음)은 왼쪽에 붙고(sticky), 머리글은 표를 내려 읽는 동안
+ * 사이트 머리글 바로 아래에 같은 머리글 사본을 띄워 붙여 둔다. 가로로 미는 칸 안에서는 sticky top이 페이지 스크롤을
+ * 따라가지 못해서, 표 높이를 묶고 표 안에서 세로로 밀게 했더니 페이지 안에 스크롤이 또 생겼다.
+ * 사본은 원래 머리글을 복제하고 칸 폭을 원래 칸에 맞추며, 가로 위치는 원래 표의 가로 스크롤을 따른다.
+ */
+function DocTable({ children }: { children?: ReactNode }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const floatRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const float = floatRef.current;
+    const table = wrap?.querySelector("table");
+    const head = table?.querySelector("thead");
+    if (!wrap || !float || !table || !head) return;
+    const copy = document.createElement("table");
+    copy.className = table.className;
+    const headCopy = head.cloneNode(true) as HTMLElement;
+    copy.appendChild(headCopy);
+    float.firstElementChild?.replaceChildren(copy);
+    const siteHeader = () => document.querySelector<HTMLElement>("body header.sticky")?.offsetHeight ?? 0;
+    const size = () => {
+      copy.style.width = `${table.offsetWidth}px`;
+      copy.style.minWidth = `${table.offsetWidth}px`;
+      const src = head.querySelectorAll("th");
+      headCopy.querySelectorAll("th").forEach((th, i) => {
+        const w = src[i]?.getBoundingClientRect().width ?? 0;
+        th.style.width = th.style.minWidth = th.style.maxWidth = `${w}px`;
+      });
+    };
+    const place = () => {
+      const top = siteHeader();
+      const t = table.getBoundingClientRect();
+      const h = head.getBoundingClientRect().height;
+      const on = table.offsetParent !== null && t.top < top && t.bottom > top + h;
+      float.style.display = on ? "block" : "none";
+      if (!on) return;
+      const r = wrap.getBoundingClientRect();
+      float.style.top = `${top}px`;
+      float.style.left = `${r.left + wrap.clientLeft}px`;
+      float.style.width = `${wrap.clientWidth}px`;
+      (float.firstElementChild as HTMLElement).scrollLeft = wrap.scrollLeft;
+    };
+    const sync = () => {
+      size();
+      place();
+    };
+    sync();
+    const ro = new ResizeObserver(sync);
+    ro.observe(table);
+    window.addEventListener("scroll", place, { passive: true });
+    window.addEventListener("resize", sync);
+    wrap.addEventListener("scroll", place, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("scroll", place);
+      window.removeEventListener("resize", sync);
+      wrap.removeEventListener("scroll", place);
+    };
+  }, []);
+  return (
+    <>
+      <div ref={wrapRef} className="mt-3 overflow-x-auto rounded-lg border border-line">
+        <table className="w-full min-w-[560px] border-separate border-spacing-0 text-sm leading-[1.6]">{children}</table>
+      </div>
+      <div ref={floatRef} aria-hidden className="fixed z-20 hidden shadow-[0_6px_12px_rgba(5,8,12,0.5)]">
+        <div className="overflow-hidden" />
+      </div>
+    </>
+  );
+}
+
 function mdComponents(strips: DocImage[][], prefix: string): Components {
   const hid = (c: ReactNode) => slug(prefix, c);
   return {
@@ -126,14 +198,8 @@ function mdComponents(strips: DocImage[][], prefix: string): Components {
     pre: ({ children }) => <pre className="m-0 mt-3 overflow-x-auto rounded-lg border border-line bg-bg p-3 text-sm">{children}</pre>,
     blockquote: ({ children }) => <blockquote className="m-0 mt-3 border-l-2 border-line-strong pl-4">{children}</blockquote>,
     hr: () => <hr className="my-6 border-line" />,
-    // 머리글은 위에, 첫 칸(번호·이름)은 왼쪽에 붙여 둔다 — 값 표가 길고 넓어 어느 칸·어느 줄인지 놓쳤다.
-    // 위로 붙이려면 표 칸 안에서 세로로도 밀려야 해서 높이를 화면의 75%로 묶는다. 붙는 칸의 테두리가 따라오도록 border-separate
-    table: ({ children }) => (
-      <div className="mt-3 max-h-[75dvh] overflow-auto rounded-lg border border-line">
-        <table className="w-full min-w-[560px] border-separate border-spacing-0 text-sm leading-[1.6]">{children}</table>
-      </div>
-    ),
-    th: ({ children }) => <th className="sticky top-0 z-[2] border-b border-r border-line bg-panel2 px-3 py-2 text-center align-middle font-bold text-ink first:left-0 first:z-[3] last:border-r-0">{children}</th>,
+    table: ({ children }) => <DocTable>{children}</DocTable>,
+    th: ({ children }) => <th className="border-b border-r border-line bg-panel2 px-3 py-2 text-center align-middle font-bold text-ink first:sticky first:left-0 first:z-[2] last:border-r-0">{children}</th>,
     td: ({ children }) => <td className="min-w-[7em] border-r border-t border-line px-3 py-2 align-top text-ink-soft first:sticky first:left-0 first:z-[1] first:bg-bg last:border-r-0 [tr:first-child>&]:border-t-0">{children}</td>,
   } as Components;
 }
