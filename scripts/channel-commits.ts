@@ -16,6 +16,8 @@
  * 받는 주소(/api/channel)와 같은 문장 검사(lib/worklog-check.ts)를 지나지 못한 커밋은 받지 않고 개수만 찍는다 —
  * 작업 기록은 받은 문장이 그대로 채널 페이지에 실린다. 영어판은 보내지 않는다 — 채널로그를 쓰는 세션이 글을 쓸 때 옮긴다(post의 worklogEn).
  *
+ * 화면을 고친 커밋은 고치기 전·후 캡처를 같은 커밋의 `worklog/`에 넣는다 — 그 그림이 기록에 붙는다(splitWorklogFiles, 12/21).
+ *
  * 비용 없음(GitHub API·Blob). projects.yml이 매시간 부른다. 환경: GH_PAT, BLOB_READ_WRITE_TOKEN.
  *   npx tsx scripts/channel-commits.ts [--days 7] [--dry [--all]]   (--dry는 저장하지 않고 커밋마다 나눈 채널을 찍는다)
  */
@@ -29,6 +31,7 @@ import type { ChannelPlatform, ChannelRecord } from "../lib/channel-record";
 import { worklogProblems } from "../lib/worklog-check";
 import { worklogSlug, type WorklogType } from "../lib/worklog";
 import { channelRepos, type ChannelRepo } from "./channel-repos";
+import { WORKLOG_DIR } from "../lib/repo-media";
 
 /** 바뀐 파일 경로로 커밋이 들어갈 채널들 — 파일이 없으면 기본 채널 하나 */
 export function channelsForFiles(cfg: Pick<ChannelRepo, "channel" | "paths">, files: string[]): string[] {
@@ -65,15 +68,28 @@ export function commitToWorklog(message: string): { type: WorklogType; title: st
 }
 
 /** 커밋이 바꾼 파일 경로 전부 — 한 번에 300개까지라 넘기며 받는다(커밋 하나 3,000개 한도) */
-async function commitFiles(octokit: Octokit, owner: string, repo: string, sha: string): Promise<string[]> {
-  const files: string[] = [];
+async function commitFiles(octokit: Octokit, owner: string, repo: string, sha: string): Promise<{ filename: string; status: string }[]> {
+  const files: { filename: string; status: string }[] = [];
   for (let page = 1; page <= 10; page++) {
     const { data } = await octokit.rest.repos.getCommit({ owner, repo, ref: sha, per_page: 300, page });
-    const part = (data.files ?? []).map((f) => f.filename);
+    const part = (data.files ?? []).map((f) => ({ filename: f.filename, status: f.status ?? "" }));
     files.push(...part);
     if (part.length < 300) break;
   }
   return files;
+}
+
+/**
+ * 커밋의 `worklog/` 캡처를 그 기록의 그림으로 (12/21, lib/repo-media.ts) — 화면을 고친 커밋에 고치기 전·후 캡처를 같이 넣으면
+ * 작업 기록에 그림이 붙는다. 캡처는 커밋 해시로 가리켜 뒤에 파일이 바뀌어도 그 커밋 때 그림을 뜬다.
+ * 채널을 나눌 때는 캡처 파일을 세지 않는다 — 캡처만 바꾼 커밋(다른 기록에 붙일 그림을 올린 것)은 기록으로 받지 않는다
+ */
+export function splitWorklogFiles(owner: string, repo: string, sha: string, files: { filename: string; status: string }[]) {
+  const shots = files.filter((f) => f.filename.startsWith(WORKLOG_DIR) && f.status !== "removed" && /\.(png|jpe?g|webp)$/i.test(f.filename));
+  return {
+    images: shots.slice(0, 10).map((f) => `https://github.com/${owner}/${repo}/blob/${sha}/${f.filename.split("/").map(encodeURIComponent).join("/")}`),
+    rest: files.filter((f) => !f.filename.startsWith(WORKLOG_DIR)).map((f) => f.filename),
+  };
 }
 
 async function main() {
@@ -123,6 +139,7 @@ async function main() {
     const added = new Map<string, number>();
     let dup = 0;
     let rejected = 0;
+    let failed = 0;
     // 오래된 것부터 — 기록 시각 순서로 쌓인다
     for (const c of [...commits].reverse()) {
       const { type, title, caption } = commitToWorklog(c.message);
@@ -130,7 +147,10 @@ async function main() {
         rejected++;
         continue;
       }
-      const targets = channelsForFiles(cfg, await commitFiles(octokit, owner, cfg.repo, c.sha));
+      const files = await commitFiles(octokit, owner, cfg.repo, c.sha);
+      const { images, rest } = splitWorklogFiles(owner, cfg.repo, c.sha, files);
+      if (files.length && !rest.length) continue; // 캡처만 올린 커밋
+      const targets = channelsForFiles(cfg, rest);
       for (const ch of targets) {
         const record: ChannelRecord = {
           channel: worklogSlug(ch),
@@ -140,19 +160,27 @@ async function main() {
           permalink: `https://github.com/${owner}/${cfg.repo}/commit/${c.sha}`,
           title,
           caption,
-          images: [],
+          images,
           type,
         };
-        if (dry) console.log(`  ${c.sha.slice(0, 8)} → ${ch}  [${type}] ${title}`);
-        else if ((await storeChannelRecord(record)).duplicate) {
-          dup++;
-          continue;
+        if (dry) console.log(`  ${c.sha.slice(0, 8)} → ${ch}  [${type}] ${title}${images.length ? ` · 그림 ${images.length}장` : ""}`);
+        else {
+          // 그림을 하나라도 못 뜨면 저장하지 않는다 — 다음 시간에 다시 읽는다(저장하면 같은 기록으로 보고 그림을 다시 붙이지 않는다)
+          const saved = await storeChannelRecord(record, undefined, { allImages: true });
+          if (saved.incomplete) {
+            failed++;
+            continue;
+          }
+          if (saved.duplicate) {
+            dup++;
+            continue;
+          }
         }
         added.set(ch, (added.get(ch) ?? 0) + 1);
       }
     }
     const per = [...added].map(([ch, n]) => `${ch} ${n}개`).join(", ") || "없음";
-    console.log(`channel-commits: ${label} 커밋 ${commits.length}개 — 새 작업 기록 ${per}${dup ? `, 이미 받은 것 ${dup}개` : ""}${rejected ? `, 문장 검사에 걸려 받지 않은 것 ${rejected}개` : ""}${dry ? " (저장 안 함)" : ""}`);
+    console.log(`channel-commits: ${label} 커밋 ${commits.length}개 — 새 작업 기록 ${per}${dup ? `, 이미 받은 것 ${dup}개` : ""}${rejected ? `, 문장 검사에 걸려 받지 않은 것 ${rejected}개` : ""}${failed ? `, 그림을 못 받아 다음에 다시 읽을 것 ${failed}개` : ""}${dry ? " (저장 안 함)" : ""}`);
   }
 }
 
