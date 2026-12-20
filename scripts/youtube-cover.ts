@@ -16,7 +16,7 @@ import path from "node:path";
 import { del, put } from "@vercel/blob";
 import { youtubeId } from "../lib/channel-insights";
 import type { StoredChannelRecord } from "../lib/channel-record";
-import { isShort } from "../lib/channel-youtube";
+import { shortAnswer } from "../lib/channel-youtube";
 
 export type YoutubeRecord = StoredChannelRecord & { coverSha?: string };
 
@@ -51,16 +51,19 @@ export async function refreshCover(r: YoutubeRecord): Promise<YoutubeRecord | un
   const id = youtubeId(r.permalink);
   if (!id) return undefined;
   const src = await fetchCover(id);
-  // 쇼츠인지는 받을 때 못 물었으면 다시 묻는다 — 쇼츠 주소가 열리면 쇼츠다
-  const mediaType = r.mediaType === "reel" ? "reel" : (await isShort(id)) ? "reel" : r.mediaType;
+  // 쇼츠인지는 유튜브에 다시 묻는다 — 쇼츠 주소가 열리면 쇼츠다. 보낸 쪽이 가로 영상을 reel로 보낸 일이 있어(12/20)
+  // reel로 적힌 기록도 묻고, 묻지 못했으면 적힌 값을 그대로 둔다
+  const answer = await shortAnswer(id);
+  const mediaType = answer === null ? r.mediaType : answer ? "reel" : "post";
   const sha = src ? crypto.createHash("sha1").update(src).digest("hex").slice(0, 12) : undefined;
-  const coverChanged = Boolean(sha && (sha !== r.coverSha || !r.images?.length));
+  // 형식이 바뀌면 표지도 다시 뜬다 — 쇼츠 표지는 세로로 잘라 두었다
+  const coverChanged = Boolean(sha && (sha !== r.coverSha || !r.images?.length || mediaType !== r.mediaType));
   if (!coverChanged && mediaType === r.mediaType) return undefined;
   let images = r.images ?? [];
   if (coverChanged && src) {
     const out = mediaType === "reel" ? await cropVertical(src) : src;
-    // 원본이 바뀌면 주소도 바뀐다 — 같은 주소에 덮어쓰면 CDN이 옛 그림을 계속 준다
-    const blob = await put(`channels/${r.channel}/media/${r.key}-yt-${sha}.jpg`, out, {
+    // 원본이나 형식이 바뀌면 주소도 바뀐다 — 같은 주소에 덮어쓰면 CDN이 옛 그림을 계속 준다 (가로 영상 표지는 -w)
+    const blob = await put(`channels/${r.channel}/media/${r.key}-yt-${sha}${mediaType === "reel" ? "" : "-w"}.jpg`, out, {
       access: "public",
       addRandomSuffix: false,
       allowOverwrite: true,
