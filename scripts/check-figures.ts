@@ -225,7 +225,7 @@ console.log("\n광학 정렬");
   say(paths.length === 2 && !kids.some((k) => /[▸→]/.test(k.text ?? "")), "글자 화살표·꺾쇠가 선으로 바뀐다");
   const chev = paths[0]?.attrs.d ?? "";
   const xs = [...chev.matchAll(/[ML]([\d.]+) /g)].map((m) => Number(m[1]));
-  say(Math.max(...xs) === 354, `꺾쇠 오른쪽 끝이 왼쪽 여백과 같은 여백에 (${Math.max(...xs)})`);
+  say(Math.max(...xs) === 354.5, `꺾쇠 잉크 오른쪽 여백이 위아래 여백과 같게 (${Math.max(...xs)})`);
   let leftover = 0;
   for (const dir of [DEVLOG, CHANNEL].filter((d) => fs.existsSync(d)))
     for (const repo of fs.readdirSync(dir))
