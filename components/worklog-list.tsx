@@ -84,7 +84,7 @@ export function useLiveWorklog(
 }
 
 /** 종류 뱃지 색 — git log 커밋 타입과 같다: 고침 주황(fix), 새로 만듦 민트(feat), 나머지 회색 */
-// 뱃지 글자는 줄 상자 가운데보다 아래에 잉크가 앉는다 — 3배 화면에서 한글 위 20·아래 15, 영어 위 23·아래 17로 재서 1px 올렸다가 글자가 위로 떠 보여 반 단계(pb-px)로 내렸다.
+// 뱃지 글자는 줄 상자 가운데보다 아래에 잉크가 앉는다 — 3배 화면에서 한글 위 20·아래 15, 영어 위 23·아래 17로 재서 1px 올렸다가 글자가 위로 떠 보여 반 단계(pb-px)로 내렸는데 이번엔 처져 보여 그 사이(pb-[1.5px])로 맞췄다.
 const TYPE_TONE: Record<WorklogType, string> = {
   fix: "bg-warn-soft text-warn",
   feat: "bg-accent-soft text-accent",
@@ -479,7 +479,7 @@ export function WorklogList({
           setType(key);
           track("sort", { tab: "worklog", value: `filter:${key}` });
         }}
-        className={`hit relative inline-flex h-8 flex-none cursor-pointer items-baseline gap-1.5 whitespace-nowrap rounded-full border px-3 pt-[5px] font-sans text-xs font-bold transition-colors duration-150 ${
+        className={`hit relative inline-flex h-8 flex-none cursor-pointer items-baseline gap-1.5 whitespace-nowrap rounded-full border px-3 pt-[4.5px] font-sans text-xs font-bold transition-colors duration-150 ${
           on
             ? "border-accent bg-accent-soft text-ink"
             : "border-line text-ink-soft hover:border-line-strong hover:text-ink"
@@ -576,7 +576,7 @@ export function WorklogList({
                 const isOpen = open.has(w.key);
                 const badge = w.type && (
                   <span
-                    className={`inline-flex h-6 flex-none items-center rounded-sm px-2 font-sans text-2xs font-bold pb-px ${TYPE_TONE[w.type]}`}
+                    className={`inline-flex h-6 flex-none items-center rounded-sm px-2 font-sans text-2xs font-bold pb-[1.5px] ${TYPE_TONE[w.type]}`}
                   >
                     {WORKLOG_TYPE_LABEL[w.type][en ? "en" : "ko"]}
                   </span>
