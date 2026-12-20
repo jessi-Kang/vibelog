@@ -14,7 +14,7 @@ import { englishRulesForPrompt } from "./english-style";
 import { plainExamples, plainReviewItems, plainWriteRules } from "./plain-meaning";
 import { recentDevlogShapes, REPEAT_TAG, repeatReviewBlock, repeatWriteBlock } from "./recent-shapes";
 import { titleWriteBlock } from "./post-shape";
-import { ALL_COMMITS_RULE, FLAVOR_RULE } from "./flavor-rule";
+import { ALL_COMMITS_RULE, FLAVOR_RULE, newsTooLong } from "./flavor-rule";
 
 export type { Readability, Unclear };
 import { MAX_PRS, type RepoActivity } from "./collect";
@@ -172,16 +172,17 @@ const SYSTEM = `당신은 "vibelog"의 데브로그 작성자입니다. 바이�
   재료에 삽질이 없으면 "특별한 삽질은 없었습니다." 한 줄.
 - 다음 할 것: 한두 문장.
 - 그 밖의 소식 (줄기에 들지 않은 커밋이 있으면, 맨 끝 "다음 할 것" 다음 — 본문 이야기가 끊기지 않게): 줄기 이야기에 못 담은 커밋을 소식으로 씁니다.
-  개수 상한은 없습니다. 소식마다 한 문단, 두 문장에서 네 문장.
+  가볍게 훑는 나머지 이야기라 섹션 전체가 본문 네 섹션의 3분의 1을 넘지 않고, 소식은 5개까지입니다(아래 "커밋을 다 씁니다").
+  소식마다 한 문단, 두 문장까지.
   첫 문장은 **굵게**, 읽는 사람에게 무엇이 생겼나("글 아래에 댓글을 달 수 있습니다.").
   둘째 문장은 왜 했나 — 커밋 본문의 "왜"에서 가져옵니다. 재료에 이유가 없으면 무엇이 달라졌는지를
-  한 문장 더 풀고, 이유를 지어내지 않습니다.
+  한 문장으로 쓰고, 이유를 지어내지 않습니다. 수치나 고친 과정을 덧붙이지 않습니다.
   문단 끝에 그 일에 든 커밋 수를 기울임으로 붙입니다(_커밋 25개_). 어림하지 말고 그 일의 커밋을 셉니다.
   JSON의 news에 소식마다 그 일에 든 커밋의 해시(재료의 7자리)를 소식 순서대로 담습니다 — 글 화면에서 커밋 수를
   누르면 그 커밋 제목이 뜹니다. 기울임 커밋 수는 그 소식의 해시 개수와 같습니다. 소식이 없으면 빈 배열입니다.
   글 아래에는 커밋 제목 목록(git log)이 따로 나갑니다. 커밋 제목을 옮겨 적으면 같은 말이 두 번
   나옵니다 — 커밋 여러 개를 한 소식으로 묶어, 어떻게 고쳤나가 아니라 읽는 사람에게 무엇이 생겼나를 씁니다.
-  작은 손질도 빼지 않고 비슷한 것끼리 묶어 씁니다. 줄기 밖 커밋이 없으면 이 섹션을 쓰지 않습니다.
+  작은 손질도 빼지 않고 비슷한 것끼리 묶고, 묶을 데가 없는 것들은 마지막 소식 한 문장에 모읍니다. 줄기 밖 커밋이 없으면 이 섹션을 쓰지 않습니다.
   ○ "**글 아래에 댓글을 달 수 있습니다.** Google 계정으로 로그인하면 누구나 남길 수 있고, 제가 답글을 달면
     메일로 알려 드립니다. _커밋 25개_"
 
@@ -518,6 +519,9 @@ export async function generateDevlog(
     return null;
   });
   // 커밋 메시지보다 구체적인 문장을 앞에 둔다 — 합칠 때 8개에서 잘리므로
+  // 소식이 본문만큼 길면 읽기 검사와 같은 한 번의 다시 쓰기에서 줄인다 (scripts/flavor-rule.ts newsTooLong)
+  const newsWhy = newsTooLong(draft.ko);
+  if (newsWhy) reviewed.unshift({ sentence: "## 그 밖의 소식", why: newsWhy });
   const unclear = mergeUnclear(grounded ?? [], mergeUnclear(reviewed, styleUnclear(`${draft.title}\n${draft.summary ?? ""}\n${plainTerms(draft.ko)}`)));
   // 표현 목록에만 걸린 글은 모델로 다시 쓰지 않는다 — 다시 쓰기는 Opus 비용이 든다. 걸린 채로 두면
   // run.ts가 글을 숨긴 채 쓰고 세션이 고쳐 공개한다(scripts/style-hold.ts). 다른 까닭으로 다시 쓸 때는 같이 고친다
