@@ -45,6 +45,7 @@ const LABEL: Record<VisibilityKind, { ko: string; en: string }> = {
   lnote: { ko: "이 메모", en: "This note" },
   research: { ko: "이 리서치", en: "This research" },
   wlog: { ko: "이 작업 기록", en: "This work log entry" },
+  design: { ko: "이 디자인 가이드", en: "This design guide" },
 };
 
 const FAST = new Set<VisibilityKind>(["short", "cpost", "lnote", "wlog"]);
@@ -60,6 +61,7 @@ const HIDE_EFFECT: Record<VisibilityKind, { ko: string; en: string }> = {
   lnote: { ko: "방문자 화면에서 바로 빠집니다.", en: "Visitors stop seeing it right away." },
   research: { ko: "배포가 끝나면(몇 분) 방문자 화면에서 빠집니다.", en: "Visitors stop seeing it once the deploy finishes (a few minutes)." },
   wlog: { ko: "방문자 화면에서 바로 빠집니다.", en: "Visitors stop seeing it right away." },
+  design: { ko: "배포가 끝나면(몇 분) 방문자 화면에서 디자인 가이드 탭이 빠집니다.", en: "Visitors lose the design guide tab once the deploy finishes (a few minutes)." },
 };
 const SHOW_EFFECT = { ko: "배포가 끝나면(몇 분) 방문자에게 보입니다.", en: "Visitors will see it once the deploy finishes (a few minutes)." };
 

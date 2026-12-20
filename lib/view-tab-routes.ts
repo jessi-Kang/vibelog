@@ -8,6 +8,8 @@
 import { getDevlogs, getProjectShorts } from "@/lib/content";
 import { readChannelInsights } from "@/lib/channel-insights-file";
 import { forcedPublicNotes, publicResearch } from "@/lib/lab-sources";
+import { hasDesignDocs } from "@/lib/design-docs";
+import { isHiddenDesign } from "@/lib/visibility";
 
 export interface TabRoute {
   key: string;
@@ -22,6 +24,7 @@ export const CHANNEL_TAB: Record<string, TabRoute> = {
   worklog: { key: "worklog", ko: "작업 기록", en: "Work log" },
   posts: { key: "posts", ko: "게시물", en: "Posts" },
   insights: { key: "insights", ko: "성과", en: "Insights" },
+  design: { key: "design", ko: "디자인 가이드", en: "Design guide" },
 };
 export const LAB_TAB: Record<string, TabRoute> = {
   notes: { key: "notes", ko: "메모", en: "Notes" },
@@ -39,6 +42,8 @@ export function channelTabs(slug: string): TabRoute[] {
   if (logs.some((d) => (d.channel?.worklog ?? []).length > 0)) out.push(CHANNEL_TAB.worklog);
   if (logs.some((d) => (d.channel?.posts ?? []).length > 0)) out.push(CHANNEL_TAB.posts);
   if (readChannelInsights(slug)) out.push(CHANNEL_TAB.insights);
+  // 디자인 가이드는 문서를 정해 둔 채널만 (lib/design-docs.ts)
+  if (hasDesignDocs(slug) && !isHiddenDesign(slug)) out.push(CHANNEL_TAB.design);
   return out;
 }
 

@@ -22,13 +22,28 @@ import { LiveNow } from "@/components/channel-live-now";
 import { buildInsightsView, insightsPending } from "@/lib/channel-insights";
 import { readChannelInsights, readChannelPlan, readChannelSearch } from "@/lib/channel-insights-file";
 import { CHANNEL_ICONS, PLATFORM_NAME, allChannels, channelOf, platformUrl, type ChannelInfo } from "@/lib/channels";
-import { isHiddenChannel } from "@/lib/visibility";
+import { isHiddenChannel, isHiddenDesign } from "@/lib/visibility";
 import { WorklogList } from "@/components/worklog-list";
 import { worklogSlug, type WorklogItem } from "@/lib/worklog";
 import type { ChannelPostRef, DevlogEntry } from "@/lib/content";
+import { DesignGuide } from "@/components/design-guide";
+import { hasDesignDocs, type DesignDoc } from "@/lib/design-docs";
 
 
-export function ChannelView({ channel, logs, hidden = false, tab }: { channel: ChannelInfo; logs: DevlogEntry[]; hidden?: boolean; tab?: string }) {
+export function ChannelView({
+  channel,
+  logs,
+  hidden = false,
+  tab,
+  designDocs,
+}: {
+  channel: ChannelInfo;
+  logs: DevlogEntry[];
+  hidden?: boolean;
+  tab?: string;
+  /** 디자인 가이드 탭 주소에서만 서버가 미리 읽어 넣는다 — 다른 탭에서는 탭을 열 때 받는다 */
+  designDocs?: DesignDoc[];
+}) {
   // 숨긴 채널은 관리자 전용 주소(/private/channels/<slug>)에서 열리고, 글도 /private/p/…로 간다
   const href = (d: DevlogEntry) => (hidden ? `/private${postPath(d)}` : postPath(d));
   const color = projectColor(channel.slug);
@@ -216,6 +231,28 @@ export function ChannelView({ channel, logs, hidden = false, tab }: { channel: C
                           ),
                       }
                     : { key: "insights", ko: "성과", en: "Insights", body: <ChannelInsights channel={channel.slug} data={insights} known={known} />, aside: <InsightsAsOf updatedAt={insights.updatedAt} platform={insights.platform} /> },
+                ]
+              : []),
+            ...(hasDesignDocs(channel.slug) && !hidden
+              ? [
+                  {
+                    key: "design",
+                    ko: "디자인 가이드",
+                    en: "Design guide",
+                    adminOnly: isHiddenDesign(channel.slug),
+                    body: (
+                      <DesignGuide
+                        channel={channel.slug}
+                        initial={designDocs}
+                        actions={
+                          <span className="flex items-center gap-4 hit-pair">
+                            {!isHiddenDesign(channel.slug) && <ShareButton path={`/channels/${channel.slug}/design`} />}
+                            <VisibilityToggle kind="design" id={channel.slug} hidden={isHiddenDesign(channel.slug)} name={{ ko: "디자인 가이드", en: "Design guide" }} />
+                          </span>
+                        }
+                      />
+                    ),
+                  },
                 ]
               : []),
           ]}

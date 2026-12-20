@@ -48,6 +48,8 @@ export const VISIBILITY_KINDS = {
   research: /^[a-z0-9-]{1,100}\/r-[a-z0-9-]{1,80}$/,
   /** 작업 기록 하나 — `채널/기록 열쇠` (12/16, lib/worklog.ts). 채널 게시물처럼 바로 반영 목록에도 적는다 */
   wlog: /^[a-z0-9-]{1,100}\/[a-z0-9]{6,40}$/,
+  /** 채널의 디자인 가이드 탭 — 채널 slug (12/20, lib/design-docs.ts) */
+  design: /^[A-Za-z0-9._-]{1,100}$/,
 } as const;
 export type VisibilityKind = keyof typeof VISIBILITY_KINDS;
 
@@ -77,6 +79,11 @@ export function isHiddenChannel(slug: string): boolean {
 /** 작업 기록 하나만 숨겼나 — 채널째 숨김은 따로 본다 */
 export function isHiddenWorklog(parent: string, key: string): boolean {
   return overrideOf("wlog", `${parent}/${key}`) === "hidden";
+}
+
+/** 채널의 디자인 가이드 탭을 숨겼나 — 정한 적 없으면 공개 */
+export function isHiddenDesign(slug: string): boolean {
+  return overrideOf("design", slug) === "hidden";
 }
 
 export function isHiddenLabTopic(slug: string): boolean {
