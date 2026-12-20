@@ -55,7 +55,7 @@ function useHidden(repo: string, on: boolean, live = false) {
             : kind === "channelPosts"
               ? posts.reduce((n, d) => n + (d.channelPosts?.length ?? 0), 0) + fresh.length + hiddenPosts.length
               : shorts.length;
-  return { posts, shorts, fresh, hiddenPosts, count };
+  return { posts, shorts, fresh, hiddenPosts, count, admin: Boolean(priv) };
 }
 
 /** 탭 — add가 붙은 탭은 숨긴 것까지 센다 */
@@ -73,7 +73,7 @@ export function HiddenAwareTabs({
   repo: string;
   on: boolean;
   label: string;
-  tabs: (ViewTab & { add?: HiddenKind; optional?: boolean })[];
+  tabs: (ViewTab & { add?: HiddenKind; optional?: boolean; adminOnly?: boolean })[];
   live?: boolean;
   /** 처음 열 탭 — 탭 페이지(/projects/<slug>/shorts 등)가 넘긴다 */
   initial?: string;
@@ -84,7 +84,9 @@ export function HiddenAwareTabs({
   const shown = tabs
     .map(({ add, ...t }) => (add && t.count != null ? { ...t, count: t.count + h.count(add) } : t))
     .filter(({ optional, count }, i) => i === 0 || !optional || (count ?? 0) > 0)
-    .map(({ optional: _o, ...t }) => t);
+    // 숨긴 탭(디자인 가이드)은 관리자에게만 — 눈 아이콘으로 다시 공개할 자리가 그 탭 안에 있다
+    .filter(({ adminOnly }) => !adminOnly || h.admin)
+    .map(({ optional: _o, adminOnly: _a, ...t }) => t);
   return <ViewTabs label={label} tabs={shown} initial={initial} paths={paths} />;
 }
 
