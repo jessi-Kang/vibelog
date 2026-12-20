@@ -42,6 +42,7 @@ import { titleWriteBlock } from "./post-shape";
 import { checkSafety, SafetyBlockError } from "./safety";
 import { publishHits } from "./style-hold";
 import { fmtTally, noteUsage, takeUsage } from "./usage";
+import { FLAVOR_RULE } from "./flavor-rule";
 
 /** 한 글에 들어갈 소스의 최소 — 쓸지 말지는 개수가 아니라 맥락으로 정한다 (12/14, scripts/lab-source.ts post) */
 export const MIN_LAB_NOTES = 2;
@@ -259,7 +260,7 @@ const SYSTEM = `당신은 "vibelog"의 랩로그 작성자입니다. vibelog는 
 영어(en)는 "## What I did", "## Why", "## Next up"(한국어에 있을 때만).
 
 ## 문장
-- 한국어 존댓말. 담백하고 구체적으로. 과장·이모지·홍보 문구·느낌표 금지. 도구를 칭찬하는 말을 붙이지 않습니다.
+- 한국어 존댓말("~습니다"를 바탕으로 해요체를 섞습니다 — 아래 "말맛"). 구체적으로. 과장·이모지·홍보 문구·느낌표 금지. 도구를 칭찬하는 말을 붙이지 않습니다.
 - 소리 내어 읽어 자연스러운 입말로. 문장은 짧게, 한 문장에 정보 하나.
   앞 문장에 덧붙이거나(그리고·또), 맞대거나(반면·그와 달리), 까닭·결과로 이어지는(그래서·~했는데)
   문장은 그 관계를 이음말로 드러냅니다. 같은 꼴 문장을 이음말 없이 나란히 쓰면 글이 끊겨 읽힙니다.
@@ -280,8 +281,10 @@ ${HEADING_RULE}
 
 ${HIGHLIGHT_RULE}
 
+${FLAVOR_RULE}
+
 ## summary
-글 목록에서 제목 바로 아래 붙는 한 문장(25–45자, …습니다 체). 제목을 다시 말하지 않고,
+글 목록에서 제목 바로 아래 붙는 한 문장(25–45자, "~습니다"나 해요체). 제목을 다시 말하지 않고,
 제목이 말하지 않은 것 하나를 씁니다.
 
 반드시 아래 JSON 하나만 출력합니다 (코드펜스 없이):
