@@ -102,9 +102,9 @@
     {
      "tag": "line",
      "attrs": {
-      "x1": "46",
+      "x1": "41.5",
       "y1": "136",
-      "x2": "46",
+      "x2": "41.5",
       "y2": "214",
       "stroke": "var(--color-accent)",
       "stroke-width": "3"
@@ -113,7 +113,7 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "60",
+      "x": "54",
       "y": "155",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -124,7 +124,7 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "60",
+      "x": "54",
       "y": "181",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -135,7 +135,7 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "60",
+      "x": "54",
       "y": "207",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -405,9 +405,9 @@
     {
      "tag": "line",
      "attrs": {
-      "x1": "46",
+      "x1": "41.5",
       "y1": "136",
-      "x2": "46",
+      "x2": "41.5",
       "y2": "214",
       "stroke": "var(--color-accent)",
       "stroke-width": "3"
@@ -416,7 +416,7 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "60",
+      "x": "54",
       "y": "155",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -427,7 +427,7 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "60",
+      "x": "54",
       "y": "181",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -438,7 +438,7 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "60",
+      "x": "54",
       "y": "207",
       "font-family": "var(--font-sans)",
       "font-size": "15",
