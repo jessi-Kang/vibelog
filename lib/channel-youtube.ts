@@ -8,21 +8,29 @@ import { youtubeId } from "./channel-insights";
 import type { ChannelRecord } from "./channel-record";
 
 export async function isShort(id: string): Promise<boolean> {
+  return (await shortAnswer(id)) ?? false;
+}
+
+/** 쇼츠면 true, 일반 영상이면(/watch로 옮겨 가면) false, 묻지 못했으면 null */
+export async function shortAnswer(id: string): Promise<boolean | null> {
   try {
     const res = await fetch(`https://www.youtube.com/shorts/${id}`, { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(6_000) });
     if (res.status === 200) return true;
+    if (res.status >= 300 && res.status < 400) return false;
   } catch {
-    // 못 물었으면 일반 영상으로 친다
+    // 못 물었으면 보낸 쪽 값을 쓴다
   }
-  return false;
+  return null;
 }
 
 export async function fillYoutubeRecord(r: ChannelRecord): Promise<ChannelRecord> {
   const id = r.platform === "youtube" ? youtubeId(r.permalink) : undefined;
   if (!id) return r;
   const images = r.images.length ? r.images : [`https://i.ytimg.com/vi/${id}/hqdefault.jpg`];
-  // 물어보지 못했으면 일반 영상으로 둔다 — 형식이 틀려도 재생은 같은 재생기로 된다
-  const mediaType = r.mediaType ?? ((await isShort(id)) ? "reel" : "post");
+  // 유튜브에 물은 답이 보낸 쪽 값보다 앞선다 — 12/20 9분짜리 가로 영상이 mediaType reel로 와서 쇼츠로 표시됐다.
+  // 물어보지 못했으면 보낸 쪽 값, 그것도 없으면 일반 영상으로 둔다 — 형식이 틀려도 재생은 같은 재생기로 된다
+  const answer = await shortAnswer(id);
+  const mediaType = answer === null ? (r.mediaType ?? "post") : answer ? "reel" : "post";
   // 유튜브 영상은 사본을 뜨지 않는다 — 팝업이 유튜브 재생기를 띄운다 (components/lightbox.tsx)
   const rest = { ...r };
   delete rest.video;
