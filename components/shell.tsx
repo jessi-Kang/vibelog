@@ -314,6 +314,7 @@ export function SiteHeader({ counts }: { counts?: TabCounts }) {
           본문과 같은 배경이면 묻힌다 — 패널색 + 위쪽 그림자로 층을 분리.
           스크롤 내리면 아래로 내려가 숨고, 올리면 복귀. 모션 축소 설정은 즉시 전환 */}
       <div
+        data-bottom-nav
         className={`fixed inset-x-0 bottom-0 z-30 border-t border-line-strong bg-panel/85 pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_24px_rgba(5,8,12,0.55)] backdrop-blur-md transition-transform duration-200 ease-out motion-reduce:transition-none md:hidden ${
           scrollingDown ? "translate-y-full" : "translate-y-0"
         }`}
