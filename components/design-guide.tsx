@@ -7,9 +7,9 @@
  */
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { T, useLang } from "@/components/lang";
-import { InfoIcon } from "@/components/ui";
+import { ChevronDown, InfoIcon } from "@/components/ui";
 import type { DesignDoc, DocImage } from "@/lib/design-docs";
 
 const REMARK = [[remarkGfm, { singleTilde: false }]] as never;
@@ -62,6 +62,83 @@ function Strip({ images, kind }: { images: DocImage[]; kind: "crop" | "wide" | "
         </a>
       ))}
     </div>
+  );
+}
+
+/**
+ * 문서 출처 줄 빼기 — 원문은 그대로 두고 이 화면에서만 뺀다. 제목과 첫 섹션 사이에 다른 파일·문서가 어디 있는지
+ * 가리키는 줄(파일 경로 목록, "원문:" 줄)이 있는데, 이 사이트에서는 그 파일을 열 수 없어 읽을거리가 되지 않았다.
+ * 목록 줄은 가리키는 줄만, 문단은 짧은 것만 뺀다 — 긴 문단은 경로 말고도 내용이 있다.
+ */
+const POINTER = /`[^`]*\.(md|json|jpg|png|js|ya?ml)`|\.md\b|Claude Doc|드라이브|^원문:/;
+function dropPointers(md: string): string {
+  const lines = md.split("\n");
+  const start = lines.findIndex((l) => /^#\s/.test(l));
+  let end = lines.findIndex((l, i) => i > start && /^##\s/.test(l));
+  if (start < 0) return md;
+  if (end < 0) end = lines.length;
+  const lead = lines.slice(start + 1, end);
+  const kept: string[] = [];
+  for (let i = 0; i < lead.length; ) {
+    if (!lead[i].trim()) {
+      kept.push(lead[i++]);
+      continue;
+    }
+    let j = i;
+    while (j < lead.length && lead[j].trim()) j++;
+    const block = lead.slice(i, j);
+    if (/^\s*[-*]\s/.test(block[0])) kept.push(...block.filter((l) => !POINTER.test(l)));
+    else if (!(POINTER.test(block.join(" ")) && block.join(" ").length < 140)) kept.push(...block);
+    i = j;
+  }
+  return [...lines.slice(0, start + 1), ...kept, ...lines.slice(end)].join("\n");
+}
+
+/**
+ * 문서 제목 아래 목차 — 접어 두고 누르면 그 문서의 섹션이 번호 열과 함께 펼쳐진다(12/20 시안 B·번호 줄).
+ * 섹션은 그린 뒤 같은 문서의 h2에서 읽어 주소 조각이 제목과 어긋나지 않는다.
+ */
+function PartToc() {
+  const ref = useRef<HTMLDetailsElement>(null);
+  const [items, setItems] = useState<{ id: string; n: string; t: string }[]>([]);
+  useEffect(() => {
+    const part = ref.current?.closest("[data-part]");
+    if (!part) return;
+    setItems(
+      [...part.querySelectorAll<HTMLElement>("h2[data-sec]")].map((h) => {
+        const text = (h.textContent ?? "").trim();
+        const m = text.match(/^(\d+)\.\s*(.*)$/);
+        return { id: h.id, n: m ? m[1] : "", t: m ? m[2] : text };
+      }),
+    );
+  }, []);
+  return (
+    <details ref={ref} data-jump-skip className="group/toc mt-4 rounded-xl border border-line bg-panel">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 text-sm font-bold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+        <T ko="목차" en="Contents" />
+        <span className="flex items-center gap-2 text-xs font-normal text-muted">
+          {items.length > 0 && <T ko={`섹션 ${items.length}개`} en={`${items.length} sections`} />}
+          <ChevronDown size={16} className="transition-transform duration-150 group-open/toc:rotate-180" />
+        </span>
+      </summary>
+      {/* 넓은 화면은 두 열 — 열마다 위에서 아래로 읽고, 열 끝 줄에는 아래 선을 두지 않는다 */}
+      <ol
+        className="m-0 grid list-none border-t border-line px-4 pb-1 pt-0 text-sm lg:grid-flow-col lg:grid-cols-2 lg:gap-x-8 lg:[grid-template-rows:repeat(var(--rows),auto)]"
+        style={{ "--rows": Math.ceil(items.length / 2) } as CSSProperties}
+      >
+        {items.map((it, i) => (
+          <li
+            key={it.id}
+            className={`border-line ${i === items.length - 1 ? "" : "border-b"} ${i === Math.ceil(items.length / 2) - 1 ? "lg:border-b-0" : ""}`}
+          >
+            <a href={`#${it.id}`} className="flex min-h-11 items-center gap-3 py-1 text-ink-soft no-underline hover:text-ink">
+              <span className="w-5 flex-none text-right font-mono text-muted">{it.n || "·"}</span>
+              <span className="min-w-0">{it.t}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </details>
   );
 }
 
@@ -166,11 +243,16 @@ function DocTable({ children }: { children?: ReactNode }) {
   );
 }
 
-function mdComponents(strips: DocImage[][], prefix: string): Components {
+function mdComponents(strips: DocImage[][], prefix: string, first: boolean): Components {
   const hid = (c: ReactNode) => slug(prefix, c);
   return {
-    h1: ({ children }) => <h2 id={hid(children)} className="m-0 mt-10 scroll-mt-24 border-t border-line pt-8 text-xl font-bold text-ink first:mt-0 first:border-0 first:pt-0 lg:text-2xl">{children}</h2>,
-    h2: ({ children }) => <h2 id={hid(children)} className="m-0 mt-8 scroll-mt-24 text-lg font-bold text-ink">{children}</h2>,
+    h1: ({ children }) => (
+      <>
+        <h2 id={hid(children)} className={`m-0 scroll-mt-24 text-xl font-bold text-ink lg:text-2xl ${first ? "" : "mt-10 border-t border-line pt-8"}`}>{children}</h2>
+        <PartToc />
+      </>
+    ),
+    h2: ({ children }) => <h2 data-sec id={hid(children)} className="m-0 mt-8 scroll-mt-24 text-lg font-bold text-ink">{children}</h2>,
     h3: ({ children }) => <h3 className="m-0 mt-6 text-md font-bold text-ink">{children}</h3>,
     h4: ({ children }) => <h4 className="m-0 mt-4 text-sm font-bold text-ink">{children}</h4>,
     p: ({ children }) => {
@@ -204,13 +286,15 @@ function mdComponents(strips: DocImage[][], prefix: string): Components {
   } as Components;
 }
 
-function Part({ md, images, prefix }: { md: string; images: Record<string, DocImage[]>; prefix: string }) {
-  const { md: marked, strips } = useMemo(() => withMarkers(md, images), [md, images]);
+function Part({ md, images, prefix, first }: { md: string; images: Record<string, DocImage[]>; prefix: string; first: boolean }) {
+  const { md: marked, strips } = useMemo(() => withMarkers(dropPointers(md), images), [md, images]);
   return (
-    // 원문 속 HTML 주석(<!-- 값 표 시작 … -->)은 GitHub 화면처럼 그리지 않는다 — 원문에 다른 HTML 태그는 없다
-    <ReactMarkdown skipHtml remarkPlugins={REMARK} components={mdComponents(strips, prefix)}>
-      {marked}
-    </ReactMarkdown>
+    <div data-part className="contents">
+      {/* 원문 속 HTML 주석(<!-- 값 표 시작 … -->)은 GitHub 화면처럼 그리지 않는다 — 원문에 다른 HTML 태그는 없다 */}
+      <ReactMarkdown skipHtml remarkPlugins={REMARK} components={mdComponents(strips, prefix, first)}>
+        {marked}
+      </ReactMarkdown>
+    </div>
   );
 }
 
@@ -303,7 +387,7 @@ export function DesignGuide({
           {en && <p className="m-0 mt-3 text-xs text-muted">This document is in Korean.</p>}
           <article lang="ko" className="post-body mt-6 flex flex-col">
             {doc.parts.map((p, i) => (
-              <Part key={p.file} md={p.md} images={p.images} prefix={`${doc.key}-${i}`} />
+              <Part key={p.file} md={p.md} images={p.images} prefix={`${doc.key}-${i}`} first={i === 0} />
             ))}
           </article>
         </>
