@@ -138,23 +138,37 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "195",
+      "x": "210.4",
       "y": "200",
-      "text-anchor": "middle",
+      "text-anchor": "end",
       "font-family": "var(--font-sans)",
       "font-size": "17",
       "fill": "var(--color-muted)"
      },
-     "text": "경고 222건 →",
-     "children": [
-      {
-       "tag": "tspan",
-       "attrs": {
-        "fill": "var(--color-accent)"
-       },
-       "text": "0건"
-      }
-     ]
+     "text": "경고 222건"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M215.2 194.05H228.8M223.7 188.95L228.8 194.05L223.7 199.15",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "233.6",
+      "y": "200",
+      "text-anchor": "start",
+      "font-family": "var(--font-sans)",
+      "font-size": "17",
+      "fill": "var(--color-accent)"
+     },
+     "text": "0건"
     }
    ]
   },
@@ -290,23 +304,37 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "195",
+      "x": "230.2",
       "y": "200",
-      "text-anchor": "middle",
+      "text-anchor": "end",
       "font-family": "var(--font-sans)",
       "font-size": "17",
       "fill": "var(--color-muted)"
      },
-     "text": "222 warnings →",
-     "children": [
-      {
-       "tag": "tspan",
-       "attrs": {
-        "fill": "var(--color-accent)"
-       },
-       "text": "0"
-      }
-     ]
+     "text": "222 warnings"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M235 194.05H248.6M243.5 188.95L248.6 194.05L243.5 199.15",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "253.4",
+      "y": "200",
+      "text-anchor": "start",
+      "font-family": "var(--font-sans)",
+      "font-size": "17",
+      "fill": "var(--color-accent)"
+     },
+     "text": "0"
     }
    ]
   }

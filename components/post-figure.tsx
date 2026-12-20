@@ -21,6 +21,7 @@ import {
   type FigNode,
   type FigTag,
 } from "../scripts/figure-types";
+import { alignFigure } from "../scripts/figure-align";
 
 /** 화면에서 한 번 더 거른다 — 통과 못 한 노드는 통째로 안 그린다 */
 function draw(n: FigNode, key: number): React.ReactNode {
@@ -51,6 +52,9 @@ export function PostFigure({
   caption: string;
 }) {
   if (node?.tag !== "svg") return null;
+  // 그리기 전에 광학 정렬을 맞춘다 — 칸 안 글자의 세로 가운데, 오른쪽 끝 여백, 글자 화살표를
+  // 선 아이콘으로 (scripts/figure-align.ts). 저장된 트리는 그대로 두므로 지난 그림에도 들어간다
+  node = alignFigure(node);
   const vb = node.attrs?.viewBox ?? `0 0 ${FIG_W} 200`;
   // 계약은 <title>을 요구하지만 **그릴 때는 aria-label로 옮긴다.**
   // React 19는 <title>을 문서 메타데이터로 다뤄 서버 렌더에서 속을 비워

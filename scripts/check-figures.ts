@@ -29,6 +29,7 @@ import {
   captionEchoesBody,
 } from "./figure-types";
 import { figureStyleHits, nodeTexts, parseFigureReply } from "./figures";
+import { alignFigure, OPTICAL_MID } from "./figure-align";
 
 const ROOT = process.cwd();
 const DEVLOG = path.join(ROOT, "content", "devlog");
@@ -206,6 +207,34 @@ say(
   parseFigureReply("이건 JSON이 아닙니다", sections).dropped[0]?.index === -1,
   "JSON이 아니면 전체를 한 번에 거절한다",
 );
+
+/* ⑤ 광학 정렬 (scripts/figure-align.ts) — 그리기 전에 맞추는 것이 제대로 맞는가 */
+console.log("\n광학 정렬");
+{
+  const t = (x: number, y: number, text: string, anchor = "start"): FigNode => ({
+    tag: "text",
+    attrs: { x: String(x), y: String(y), "font-size": "15", "text-anchor": anchor, fill: "var(--color-muted)" },
+    text,
+  });
+  const rect: FigNode = { tag: "rect", attrs: { x: "20", y: "40", width: "350", height: "40" } };
+  const out = alignFigure({ tag: "svg", attrs: { viewBox: "0 0 390 120" }, children: [rect, t(36, 66, "제목"), t(350, 63, "▸", "end"), t(195, 105, "가 → 나", "middle")] });
+  const kids = out.children ?? [];
+  const title = kids.find((k) => k.text === "제목");
+  say(Number(title?.attrs.y) === 60 + OPTICAL_MID * 15, `한 줄 칸 글자를 칸 세로 가운데에 (y ${title?.attrs.y})`);
+  const paths = kids.filter((k) => k.tag === "path");
+  say(paths.length === 2 && !kids.some((k) => /[▸→]/.test(k.text ?? "")), "글자 화살표·꺾쇠가 선으로 바뀐다");
+  const chev = paths[0]?.attrs.d ?? "";
+  const xs = [...chev.matchAll(/[ML]([\d.]+) /g)].map((m) => Number(m[1]));
+  say(Math.max(...xs) === 354, `꺾쇠 오른쪽 끝이 왼쪽 여백과 같은 여백에 (${Math.max(...xs)})`);
+  let leftover = 0;
+  for (const dir of [DEVLOG, CHANNEL].filter((d) => fs.existsSync(d)))
+    for (const repo of fs.readdirSync(dir))
+      for (const f of fs.readdirSync(path.join(dir, repo)).filter((n) => n.endsWith(".figures.json")))
+        for (const fig of JSON.parse(fs.readFileSync(path.join(dir, repo, f), "utf8")))
+          for (const n of [fig.node, fig.nodeEn])
+            leftover += nodeTexts(alignFigure(n)).filter((s: string) => /[▸▾▶▼◀▲►→←↓↑]/.test(s)).length;
+  say(leftover === 0, `저장된 삽화에 글자 화살표가 남지 않는다 (${leftover}곳)`);
+}
 
 console.log(fail ? `\n지적 ${fail}건` : "\n삽화 규칙 이상 없음");
 process.exit(fail ? 1 : 0);
