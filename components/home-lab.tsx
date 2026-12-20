@@ -75,7 +75,7 @@ export function HomeLab({
   return (
     <section className="flex flex-col gap-3.5">
       <SectionHeader level={level} title={en ? "Lab" : "실험실"} aside={recentAside(topics.length, en)} />
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:[&>*:only-child]:col-span-2 lg:grid-cols-1">
+      <div className="grid grid-cols-1 gap-[18px] empty:hidden md:grid-cols-2 md:[&>*:only-child]:col-span-2 lg:grid-cols-1">
         {shown.map((t) => t.anon ? (
           <AnonCard
             key={t.slug}
@@ -127,7 +127,7 @@ export function HomeLab({
         ))}
       </div>
       {collapse && (
-        <Card className="p-0">
+        <Card className={shown.length > 0 ? "mt-1.5 p-0" : "p-0"}>
           <div className="border-b border-line px-[18px] py-2.5 font-sans text-xs text-muted">
             {en ? "Resting · no notes in 7 days" : "쉬는 주제 · 최근 7일 메모 없음"}
           </div>
