@@ -121,15 +121,15 @@ function PartToc() {
           <ChevronDown size={16} className="transition-transform duration-150 group-open/toc:rotate-180" />
         </span>
       </summary>
-      {/* 넓은 화면은 두 열 — 열마다 위에서 아래로 읽고, 열 끝 줄에는 아래 선을 두지 않는다 */}
+      {/* 넓은 화면은 두 열 — 열마다 위에서 아래로 읽는다. 줄마다 위 선만 긋고 첫 줄 위 선은 목차 머리 선 밑으로 1px 올려 숨겨, 몇 열·몇 줄이든 판 테두리와 선이 겹치지 않는다 */}
       <ol
-        className="m-0 grid list-none border-t border-line px-4 pb-1 pt-0 text-sm lg:grid-flow-col lg:grid-cols-2 lg:gap-x-8 lg:[grid-template-rows:repeat(var(--rows),auto)]"
+        className="m-0 grid list-none overflow-hidden border-t border-line px-4 pb-1 pt-0 text-sm lg:grid-flow-col lg:grid-cols-2 lg:gap-x-8 lg:[grid-template-rows:repeat(var(--rows),auto)]"
         style={{ "--rows": Math.ceil(items.length / 2) } as CSSProperties}
       >
-        {items.map((it, i) => (
+        {items.map((it) => (
           <li
             key={it.id}
-            className={`border-line ${i === items.length - 1 ? "" : "border-b"} ${i === Math.ceil(items.length / 2) - 1 ? "lg:border-b-0" : ""}`}
+            className="-mt-px border-t border-line"
           >
             <a href={`#${it.id}`} className="flex min-h-11 items-center gap-3 py-1 text-ink-soft no-underline hover:text-ink">
               <span className="w-5 flex-none text-right font-mono text-muted">{it.n || "·"}</span>
