@@ -36,6 +36,11 @@ export interface ChannelRecord {
   mediaType?: ChannelMediaType;
   /** 릴스 영상 주소 — 라우트가 Blob으로 복사한 뒤 그 주소로 바꾼다 */
   video?: string;
+  /**
+   * images 가운데 https 주소가 아니어서 받지 않은 개수 — 사본을 뜨기 전에 버려져 imageFailures에 세지 않는다.
+   * 작업 기록은 라우트가 이 값이 있으면 거절한다: 그림 없는 기록 25건을 볼 때 보낸 쪽이 안 붙인 것인지 여기서 버린 것인지 가를 수 없었다 (12/20)
+   */
+  imagesRejected?: number;
   /** 작업 기록 종류 (lib/worklog.ts WORKLOG_TYPES) — 작업 기록 채널만 보낸다. 모르는 값은 그대로 두고 라우트가 거절한다 */
   type?: string;
   /**
@@ -127,15 +132,18 @@ function mediaType(v: unknown): ChannelMediaType | undefined {
   return MEDIA_TYPES[v.trim().toLowerCase().replace(/[\s-]+/g, "_")];
 }
 
-function images(v: unknown): string[] {
+function images(v: unknown): { list: string[]; rejected: number } {
   const raw = Array.isArray(v) ? v : typeof v === "string" ? v.split(/[,\n]/) : [];
-  const out: string[] = [];
+  const list: string[] = [];
+  let rejected = 0;
   for (const r of raw) {
+    if (typeof r === "string" && !r.trim()) continue;
     const u = httpsUrl(typeof r === "string" ? r.trim() : r, LIMITS.mediaUrl);
-    if (u && !out.includes(u)) out.push(u);
-    if (out.length >= LIMITS.images) break;
+    if (!u) rejected++;
+    else if (!list.includes(u)) list.push(u);
+    if (list.length >= LIMITS.images) break;
   }
-  return out;
+  return { list, rejected };
 }
 
 /** 받은 JSON을 기록으로 다듬는다. 꼭 있어야 할 칸이 없으면 ChannelRecordError */
@@ -164,7 +172,7 @@ export function parseChannelRecord(body: unknown, now = new Date()): ChannelReco
   const video = httpsUrl(b.video, LIMITS.mediaUrl);
   // 릴스의 표지 그림(인스타 thumbnail_url)은 이미지 목록 맨 앞에 둔다 — 화면이 첫 그림을 표지로 쓴다
   const thumbnail = httpsUrl(b.thumbnail, LIMITS.mediaUrl);
-  const imgs = images(b.images);
+  const { list: imgs, rejected: imagesRejected } = images(b.images);
   if (thumbnail && !imgs.includes(thumbnail)) imgs.unshift(thumbnail);
   if (imgs.length > LIMITS.images) imgs.length = LIMITS.images;
 
@@ -185,6 +193,7 @@ export function parseChannelRecord(body: unknown, now = new Date()): ChannelReco
     // 형식을 안 보냈어도 영상 주소가 있으면 릴스다
     mediaType: mediaType(b.mediaType) ?? (video ? "reel" : undefined),
     ...(video ? { video } : {}),
+    ...(imagesRejected ? { imagesRejected } : {}),
     ...(typeof b.type === "string" && b.type.trim() ? { type: b.type.trim().toLowerCase().slice(0, 20) } : {}),
     ...(typeof b.noImage === "string" && b.noImage.trim() ? { noImage: b.noImage.trim().toLowerCase().slice(0, 20) } : {}),
   };

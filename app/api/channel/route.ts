@@ -64,6 +64,8 @@ export async function POST(req: Request) {
   if (isWorklogChannel(record.channel)) {
     // 종류는 시간 옆 뱃지가 된다 — 빠지면 그 기록만 뱃지 없이 섞이므로 받지 않는다
     if (!isWorklogType(record.type)) return json({ error: `type은 ${WORKLOG_TYPES.join(", ")} 가운데 하나여야 합니다` }, 422);
+    // 캡처는 https 주소만 사본을 뜬다 — 파일 경로나 data: 주소를 보내면 말없이 빠져 그림 없는 기록이 된다
+    if (record.imagesRejected) return json({ error: `images에 https 주소가 아닌 값이 ${record.imagesRejected}개 있습니다 — 캡처를 https 주소로 올려 다시 보내 주세요` }, 422);
     // 고친 것 대부분이 화면이라 그림이 없으면 무엇이 바뀌었는지 보이지 않는다 — 그림이 없으면 까닭을 골라야 받는다 (12/21).
     // 이미 저장한 기록에는 그림을 붙일 수 없어서, 빠뜨린 채 들어오면 고칠 길이 없었다
     if (!record.images.length && !isWorklogNoImage(record.noImage)) {
@@ -88,5 +90,5 @@ export async function POST(req: Request) {
   }
   // 채널로그는 여기서 띄우지 않는다 — 맥락이 묶일 때 세션이 쓴다 (scripts/channel-source.ts, 12/19).
   // 게시물 3개가 모이면 API 실행을 띄우던 때는 서로 이어지지 않는 게시물도 개수만 차면 한 글이 됐다
-  return json({ ok: true, key: r.key, duplicate: r.duplicate, images: r.images, imageFailures: r.imageFailures, ...(r.video !== undefined ? { video: r.video } : {}) }, r.duplicate ? 200 : 201);
+  return json({ ok: true, key: r.key, duplicate: r.duplicate, images: r.images, imageFailures: r.imageFailures, ...(record.imagesRejected ? { imagesRejected: record.imagesRejected } : {}), ...(r.video !== undefined ? { video: r.video } : {}) }, r.duplicate ? 200 : 201);
 }
