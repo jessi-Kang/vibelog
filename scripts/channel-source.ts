@@ -10,6 +10,8 @@
  *     것과 같은 글이다(buildChannelPrompt). 채널을 주지 않으면 글이 안 된 게시물이 있는 채널을 모두 본다
  *   npx tsx scripts/channel-source.ts rules
  *     글 꼴·문장 규칙 — 모델 지시문(scripts/channel-log.ts CHANNEL_SYSTEM)을 그대로 찍는다. 세션도 이것을 따른다
+ *   npx tsx scripts/channel-source.ts split <그림 주소> <저장할 파일.jpg> [조각 수]
+ *     세로로 이어 붙은 캡처를 나란히 둔 모양을 미리 만든다 — 글.json images의 split과 같은 그림. marks를 이것을 보고 정한다
  *   npx tsx scripts/channel-source.ts post <채널> <글.json>
  *     글.json: {posts: [게시물 열쇠…], worklog?: [작업 기록 열쇠…], title, titleEn, summary, summaryEn, ko, en,
  *       captionsEn: [posts와 같은 순서의 캡션 첫 줄 영어], reactionCaptionsEn?: [반응 판정 순서의 캡션 영어],
@@ -53,7 +55,7 @@ import { headingsOf, postShapeHits, titlesBefore } from "./post-shape";
 import { checkSafety } from "./safety";
 import { shapeGate, styleGate } from "./session-gates";
 import { writeRunSection } from "./run-log";
-import { channelFigures, channelImages } from "./channel-pictures";
+import { channelFigures, channelImages, splitStacked } from "./channel-pictures";
 
 /** 맥락 기준의 최소 — 게시물과 작업 기록을 합친 수. 반응 판정은 세지 않는다 */
 export const MIN_CHANNEL_SOURCES = 2;
@@ -159,7 +161,7 @@ async function post(slug: string, file: string) {
 
   const d: GeneratedDevlog = { title: draft.title!, titleEn: draft.titleEn!, summary: draft.summary!, summaryEn: draft.summaryEn!, ko: draft.ko!, en: draft.en! } as GeneratedDevlog;
   // 그림 — 캡처는 이 글에 넣는 기록에 딸린 것만, 다이어그램은 데브로그 삽화와 같은 검증기 (scripts/channel-pictures.ts)
-  const images = channelImages(draft.images, [...posts, ...worklog], d.ko, d.en);
+  const images = await channelImages(draft.images, [...posts, ...worklog], d.ko, d.en, slug);
   const figures = channelFigures(draft.figures, d.ko, d.en);
   const picTexts = [...images.flatMap((x) => [x.caption, x.captionEn ?? ""]), ...figures.flatMap((f) => [f.caption, f.captionEn, f.alt, f.altEn])].filter(Boolean);
   styleGate("채널로그", d.title, d.summary, d.ko, d.titleEn, d.summaryEn, d.en, ...captionsEn, ...reactionCaptionsEn, ...worklogEn, ...picTexts);
@@ -190,7 +192,13 @@ async function main() {
   if (cmd === "pending") await pending(a);
   else if (cmd === "rules") console.log(CHANNEL_SYSTEM);
   else if (cmd === "post") await post(a, b);
-  else throw new Error("쓰는 법: pending [채널] | rules | post <채널> <글.json> (파일 맨 위 설명)");
+  else if (cmd === "split") {
+    // 세로로 이어 붙은 캡처를 나란히 둔 모양을 미리 본다 — marks를 이 그림을 보고 정한다
+    const made = await splitStacked(a, Number(process.argv[5] ?? 2));
+    fs.writeFileSync(b, made.bytes);
+    console.log(`${b} ${made.width}×${made.height}`);
+  }
+  else throw new Error("쓰는 법: pending [채널] | rules | split <그림 주소> <파일.jpg> [조각 수] | post <채널> <글.json> (파일 맨 위 설명)");
 }
 
 main().catch((e) => {
