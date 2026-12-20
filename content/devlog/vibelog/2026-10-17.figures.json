@@ -4,7 +4,7 @@
   "after": 0,
   "alt": "방문자에게는 이름 없이 상태와 만드는 도구만 남은 카드가 보이고, Google로 로그인하면 이름·설명·글·쇼츠까지 모두 보이는 비교 그림",
   "altEn": "A comparison: visitors see a nameless card with only status and what it's built with, while signing in with Google shows the name, description, posts and shorts too",
-  "caption": "같은 프로젝트라도 방문자에게는 이름 없는 카드만 보입니다",
+  "caption": "같은 프로젝트라도 방문자에게는 이름 없는 카드만 보여요",
   "captionEn": "The same project shows up as a nameless card to visitors",
   "node": {
    "tag": "svg",
@@ -424,8 +424,8 @@
   "after": 0,
   "alt": "전에는 화면 코드가 숨긴 것까지 든 전체 목록을 브라우저로 보냈고, 후에는 빌드 직전에 숨긴 것을 뺀 목록만 브라우저로 간다는 비교 그림",
   "altEn": "Before, the screen code sent the full list including hidden projects to the browser; after, only a list without the hidden ones, made right before the build, reaches the browser",
-  "caption": "화면에 안 보여도 브라우저로 내려가면 읽힙니다 — 그래서 목록을 미리 걸렀습니다",
-  "captionEn": "Off screen isn't hidden if it reaches the browser — so the list is filtered first",
+  "caption": "화면에 안 보여도 브라우저로 가면 읽혀서 목록을 미리 걸렀어요",
+  "captionEn": "Anything sent to the browser can be read even off screen, so the list is filtered first",
   "node": {
    "tag": "svg",
    "attrs": {

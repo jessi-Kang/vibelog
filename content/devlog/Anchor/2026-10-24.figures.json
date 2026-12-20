@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "대화에서 커밋을 거쳐 데브로그로 나가는 흐름에서, 대화와 커밋 사이에서 정한 것과 이유만 걸러져 넘어가는 그림.",
   "altEn": "A flow from conversation to commit to devlog, where only the decision and its reason pass from the conversation into the commit.",
-  "caption": "커밋은 매일 밤 공개되니, 대화에서는 정한 것과 이유만 넘깁니다",
-  "captionEn": "Commits go public every night, so only the decision and why pass through",
+  "caption": "커밋은 매일 밤 공개돼서 정한 것과 이유만 넘겨요",
+  "captionEn": "Commits go public every night, so only the decision and the reason pass through",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -326,8 +326,8 @@
   "after": 0,
   "alt": "고치기 전 문서에는 따옴표 속 말과 말한 사람이 있었고, 고친 뒤에는 정한 내용과 정한 때만 남은 전후 비교.",
   "altEn": "Before and after: the docs once held quoted words and the speaker, and now hold only what was decided and when.",
-  "caption": "따옴표와 말한 사람을 빼도 뜻은 그대로입니다",
-  "captionEn": "Dropping the quotes and the speaker leaves the meaning unchanged",
+  "caption": "따옴표와 말한 사람을 빼도 뜻은 그대로예요",
+  "captionEn": "Drop the quotes and the speaker, and the meaning stays the same",
   "node": {
    "tag": "svg",
    "attrs": {

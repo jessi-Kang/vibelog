@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "임시 점수 3이 비슷함 판정 범위 안에 있었고, 범위 밖 큰 수로 옮기자 경고가 사라진 그림",
   "altEn": "The placeholder score of 3 sat inside the too-similar range; moving it outside cleared the warnings",
-  "caption": "임시 점수 3이 하필 비슷함 범위 안. 범위에 들지 않는 큰 수로 바꾸니 경고 222건이 0건.",
-  "captionEn": "The placeholder 3 landed inside the too-similar range. Moved outside, 222 warnings became 0.",
+  "caption": "임시 점수 3을 범위 밖 큰 수로 바꾸니 경고 222건이 0건이 됐어요",
+  "captionEn": "Moving the placeholder 3 outside the range took warnings from 222 to 0",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -316,8 +316,8 @@
   "after": 0,
   "alt": "서버가 정답을 보관하고 문제만 사람들에게 내려보내는 그림",
   "altEn": "A server keeps the answers and sends only the questions down to players",
-  "caption": "같은 날 전국에 같은 문제를 내고, 정답은 서버에만 저장합니다.",
-  "captionEn": "Everyone gets the same questions on the same day; the answers are stored only on the server.",
+  "caption": "같은 날 전국에 같은 문제를 내고, 정답은 서버에만 둬요",
+  "captionEn": "Everyone gets the same questions on the same day, and the answers stay on the server",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -620,8 +620,8 @@
   "after": 0,
   "alt": "서버마다 따로 세던 정답률을 한 곳으로 모은 전후 그림",
   "altEn": "Before and after: counts kept per server, then gathered into one place",
-  "caption": "따로 세던 숫자를 한 곳으로. 집계가 실패해도 게임은 멈추지 않습니다.",
-  "captionEn": "Separate counts become one. If the counting fails, the game runs on.",
+  "caption": "따로 세던 숫자를 한 곳에 모았고, 집계가 실패해도 게임은 계속돼요",
+  "captionEn": "Separate counts are merged, and the game keeps going if counting fails",
   "node": {
    "tag": "svg",
    "attrs": {

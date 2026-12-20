@@ -4,7 +4,7 @@
   "after": 0,
   "alt": "바꾸기 전에는 아래쪽 버튼에 눌려 그림이 작았고, 바꾼 뒤에는 그림이 화면 전체를 채우고 메뉴는 위에, 입력창은 그림 위에 얇게 놓인 모습.",
   "altEn": "Before, the picture was small, squeezed by buttons at the bottom; after, the picture fills the screen, the menu sits at the top, and a thin input box lies over the picture.",
-  "caption": "아래 메뉴를 없애고 그림을 화면 가득 깔았습니다",
+  "caption": "아래 메뉴를 없애고 그림을 화면 가득 깔았어요",
   "captionEn": "The bottom menu is gone, and the picture fills the screen",
   "node": {
    "tag": "svg",

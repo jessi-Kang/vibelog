@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "새 프로젝트가 들어오면 AI가 기획서와 코드를 읽고 첫 글로 소개 글을 쓰며, 다음 글의 프로젝트 설명을 누르면 소개 글로 이어지는 흐름도",
   "altEn": "Flow: a new project comes in, the AI reads its plan and code, writes an intro as the first post, and the blurb on every later post links back to that intro.",
-  "caption": "첫 글은 소개 글, 다음 글은 모두 소개 글로 이어집니다",
-  "captionEn": "The first post is the intro; every later post links back to it",
+  "caption": "첫 글은 소개 글이고, 다음 글은 모두 소개 글로 이어져요",
+  "captionEn": "The first post is the intro, and every later post links back to it",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -502,7 +502,7 @@
   "after": 0,
   "alt": "프로젝트 시간선에서 예전 지시는 꽤 만든 뒤를 보고 있었고, 고친 지시는 등록할 때를 보도록 바뀐 그림",
   "altEn": "A project timeline: the old instructions looked at a project already well along, while the fixed ones look at the moment of registration.",
-  "caption": "지시가 엉뚱한 때를 보고 있어서 소개 글 5편을 내렸습니다",
+  "caption": "지시가 엉뚱한 때를 보고 있어서 소개 글 5편을 내렸어요",
   "captionEn": "The instructions looked at the wrong moment, so 5 intro posts came down",
   "node": {
    "tag": "svg",

@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "푸는 것은 나에게서 끝나고, 짓는 것은 검수를 거쳐 다른 사람의 문제로 나가는 두 갈래 그림.",
   "altEn": "Two paths: solving ends with you, while creating goes through review and becomes someone else's question.",
-  "caption": "소비하고 끝나는 길과, 남의 화면까지 가는 길.",
-  "captionEn": "One path ends with you; the other reaches other people.",
+  "caption": "혼자 쓰고 끝나는 길과 남의 화면까지 가는 길이에요",
+  "captionEn": "One path ends with you; the other reaches other people's screens",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -358,8 +358,8 @@
   "after": 3,
   "alt": "로그인 요구가 마지막에 있으면 지은 것이 날아가고, 첫 화면에 있으면 그대로 남는다는 비교 그림.",
   "altEn": "If the sign-in wall comes last, your work is gone; if it comes first, nothing is lost.",
-  "caption": "로그인을 첫 화면에서 받으면 지은 이름이 지워지지 않습니다.",
-  "captionEn": "Asking for sign-in on the first screen keeps the names you made.",
+  "caption": "첫 화면에서 로그인을 받으면 지은 이름이 지워지지 않아요",
+  "captionEn": "Asking for sign-in on the first screen keeps the names you made",
   "node": {
    "tag": "svg",
    "attrs": {

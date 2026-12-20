@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "AI와 코딩해서 남긴 커밋이 매일 밤 저절로 데브로그와 쇼츠가 되고, 읽는 분이 그것을 하루하루 따라 보는 흐름도.",
   "altEn": "A flow diagram: commits from coding with AI become a devlog and a Shorts clip every night on their own, and readers follow along day by day.",
-  "caption": "코딩만 하면 커밋이 밤마다 저절로 글과 영상이 됩니다",
-  "captionEn": "Just keep coding, and each night the commits turn into a story and a clip on their own",
+  "caption": "코딩만 하면 커밋이 밤마다 글과 영상이 돼요",
+  "captionEn": "Just keep coding, and each night the commits become a post and a clip",
   "node": {
    "tag": "svg",
    "attrs": {

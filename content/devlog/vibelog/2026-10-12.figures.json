@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "그날 커밋 121개 가운데 최근 20개만 글 재료로 들어가고 101개는 빠졌다.",
   "altEn": "Of the day's 121 commits, only the latest 20 reached the post; 101 were left out.",
-  "caption": "최근 20개만 읽혀서, 댓글 기능을 만든 커밋은 글 재료에 들어가지 못했습니다.",
-  "captionEn": "Only the latest 20 were read, so the commits that built comments never reached the post.",
+  "caption": "최근 20개만 읽혀서 댓글 기능 커밋이 글 재료에 못 들어갔어요",
+  "captionEn": "Only the latest 20 were read, so the commits that built comments never reached the post",
   "node": {
    "tag": "svg",
    "attrs": {

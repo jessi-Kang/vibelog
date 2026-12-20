@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "방 A에서 방 B에 갔다가 방 A로 돌아올 때, 화면이 처음 모습으로 돌아가는 경우와 보던 자리가 그대로 남는 경우를 나란히 보여 주는 그림.",
   "altEn": "A diagram of going from Room A to Room B and back to Room A, comparing a screen that resets with one that keeps your view where you left it.",
-  "caption": "돌아왔을 때 처음 모습이면 흐름이 끊기고, 그대로면 이어서 봅니다.",
-  "captionEn": "Coming back to a reset screen breaks the flow; coming back to your old view lets you pick up where you left off.",
+  "caption": "돌아왔을 때 보던 모습 그대로면 이어서 볼 수 있어요",
+  "captionEn": "If the view is unchanged when you come back, you can pick up where you left off",
   "node": {
    "tag": "svg",
    "attrs": {

@@ -348,8 +348,8 @@
   "after": 0,
   "alt": "설치가 설정 파일의 빈 줄만 지웠고, 그래서 원래대로 되돌린 모습",
   "altEn": "The install only removed blank lines from a settings file, so the original was put back",
-  "caption": "내용은 같고 빈 줄만 빠졌습니다.",
-  "captionEn": "Same contents, only blank lines gone.",
+  "caption": "내용은 같고 빈 줄만 빠졌어요",
+  "captionEn": "Same contents, only the blank lines are gone",
   "node": {
    "tag": "svg",
    "attrs": {

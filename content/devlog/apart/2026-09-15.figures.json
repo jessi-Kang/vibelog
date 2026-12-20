@@ -176,7 +176,7 @@
   "after": 0,
   "alt": "전에는 부산에서 한 번 실패하자 나머지 세 지역이 시작도 못 했고, 후에는 실패한 지역만 건너뛰는 그림",
   "altEn": "Before, one failure at Busan stopped the other three regions; after, only the failed region is skipped",
-  "caption": "오류가 한 번 나면 전부 멈추던 것 → 그 지역만 건너뜀",
+  "caption": "예전엔 오류 한 번에 다 멈췄고, 지금은 그 지역만 건너뛰어요",
   "captionEn": "One error used to stop everything; now only that region is skipped",
   "node": {
    "tag": "svg",
@@ -684,8 +684,8 @@
   "after": 0,
   "alt": "진짜 이름 15,837개와 지어낸 이름 504개의 막대 길이가 크게 차이 나는 그림",
   "altEn": "A long bar for 15,837 real names beside a tiny bar for 504 invented ones",
-  "caption": "지어낸 이름 쪽이 너무 짧습니다",
-  "captionEn": "The invented side is far too short",
+  "caption": "지어낸 이름 쪽이 너무 짧아요",
+  "captionEn": "The invented names are far too short",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -910,8 +910,8 @@
   "after": 0,
   "alt": "하루 5,000건씩 나눠 받되 남은 양이 적은 지역부터 순서대로 받는 그림",
   "altEn": "A daily 5,000-record slice, with regions fetched in order from smallest remaining to largest",
-  "caption": "남은 양이 가장 적은 곳부터, 경기는 맨 뒤",
-  "captionEn": "Smallest remaining first; Gyeonggi comes last",
+  "caption": "남은 양이 가장 적은 곳부터 하고, 경기는 맨 뒤예요",
+  "captionEn": "Smallest remaining goes first, and Gyeonggi goes last",
   "node": {
    "tag": "svg",
    "attrs": {

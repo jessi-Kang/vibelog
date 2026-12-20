@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "자바스크립트를 돌리지 않는 크롤러에는 게임 화면의 빈 틀만 보이고, 따로 만든 이용 안내 화면에는 문답 글이 적혀 있습니다.",
   "altEn": "A crawler that doesn't run JavaScript sees only the empty outline of the game screen, while the separate help page holds question-and-answer text.",
-  "caption": "크롤러에는 게임 화면의 틀만 보여서, 설명 글은 이용 안내 화면에 따로 모았습니다.",
-  "captionEn": "A crawler saw only the outline of the game screen, so the help text went on its own page.",
+  "caption": "크롤러에는 게임 화면의 틀만 보여서 설명 글을 이용 안내 화면에 모았어요",
+  "captionEn": "A crawler saw only the outline of the game screen, so the help text went on its own page",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -398,8 +398,8 @@
   "after": 0,
   "alt": "대표 주소를 전체 설정에 한 번 적었을 때는 홈과 게임 화면이 모두 홈 주소를 가리켰고, 화면마다 따로 적은 뒤에는 각 화면이 자기 주소를 가리킵니다.",
   "altEn": "With the main address set once site-wide, the home and game pages all pointed to the home address; set on each page, every page points to its own address.",
-  "caption": "대표 주소를 전체 설정에 한 번 적었더니 모든 화면이 홈 주소를 가리켜서, 화면마다 따로 적어 맞췄습니다.",
-  "captionEn": "Set once site-wide, the main address pointed every page to the home page, so I wrote it on each page separately.",
+  "caption": "대표 주소를 한 번만 적으니 모든 화면이 홈을 가리켜서 화면마다 따로 적었어요",
+  "captionEn": "Set once site-wide, the main address pointed every page home, so each page got its own",
   "node": {
    "tag": "svg",
    "attrs": {

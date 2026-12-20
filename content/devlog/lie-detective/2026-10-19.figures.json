@@ -4,8 +4,8 @@
   "after": 1,
   "alt": "짧은 장면 6개를 이은 26초 인트로를, 행동 하나로 짠 12초 인트로로 다시 만든 것을 길이로 비교한 그림",
   "altEn": "A length comparison of the first 26-second intro stitched from short clips and the rebuilt 12-second intro built around one action",
-  "caption": "멈춘 장면을 이어 붙이는 대신, 행동 하나로 다시 짰습니다",
-  "captionEn": "Instead of stitching frozen scenes, I rebuilt it around one action",
+  "caption": "멈춘 장면을 이어 붙이지 않고 행동 하나로 다시 짰어요",
+  "captionEn": "I rebuilt it around one action instead of stitching frozen scenes",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -294,8 +294,8 @@
   "after": 0,
   "alt": "카메라가 지후에서 시작해 탁자 위 사진을 따라간 뒤 해원에서 끝나는 경로를 보여 주는 그림",
   "altEn": "The camera path starting on Jihoo, following the photo across the table, and ending on Haewon",
-  "caption": "두 사람을 한꺼번에 담는 대신, 카메라가 사진을 따라 건너갑니다",
-  "captionEn": "Instead of framing both at once, the camera travels with the photo",
+  "caption": "두 사람을 한 번에 담지 않고 카메라가 사진을 따라 건너가요",
+  "captionEn": "The camera follows the photo across instead of framing both people at once",
   "node": {
    "tag": "svg",
    "attrs": {

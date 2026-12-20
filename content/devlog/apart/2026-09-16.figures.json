@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "밤마다 실제 목록이 갱신될 때 가짜 이름 60개가 함께 만들어지고, 가짜 이름은 504개에서 564개가 되었다.",
   "altEn": "Each night the real list is refreshed and 60 fake names are made alongside it, taking the fake pool from 504 to 564.",
-  "caption": "밤마다 같이 도는 작업 하나가 늘었습니다.",
-  "captionEn": "One more job now runs alongside the nightly refresh.",
+  "caption": "밤마다 같이 도는 작업이 하나 늘었어요",
+  "captionEn": "One more job runs alongside the nightly refresh",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -562,8 +562,8 @@
   "after": 2,
   "alt": "가짜 이름의 띄어쓰기 비율이 49.6%에서 44.5%로 내려와 실제 단지의 15.9%에 조금 가까워졌다.",
   "altEn": "The spacing ratio of fake names fell from 49.6% to 44.5%, a step toward the 15.9% of real names.",
-  "caption": "아직 멀지만, 처음으로 실제 쪽으로 움직였습니다.",
-  "captionEn": "Still far, but moving toward the real side for once.",
+  "caption": "아직 멀지만 처음으로 실제 쪽으로 움직였어요",
+  "captionEn": "Still far off, but it moved toward the real side for the first time",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -752,8 +752,8 @@
   "after": 0,
   "alt": "가짜 이름이 2,000개가 되면 생성이 멈추고, 그때까지 매일 밤 띄어쓰기 비율과 짧은 이름 생성 가능 여부를 보고받는다.",
   "altEn": "Generation stops at 2,000 fake names, and until then two numbers are reported nightly: the spacing ratio and whether short names can still be made.",
-  "caption": "멈출 자리를 정해 두고, 매일 밤 두 가지만 봅니다.",
-  "captionEn": "A fixed stopping point, and two numbers checked each night.",
+  "caption": "멈출 자리를 정해 두고 매일 밤 두 가지만 봐요",
+  "captionEn": "A fixed stopping point, and two numbers checked each night",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -972,8 +972,8 @@
   "after": 0,
   "alt": "실제 단지 15,837건에 견주면 가짜 504건은 아주 가느다란 막대이고, 그중 일부는 실제로 존재하는 이름이 되어 빠진다.",
   "altEn": "Next to 15,837 real complexes, 504 fakes is a sliver of a bar, and some of them drop out by turning out to exist.",
-  "caption": "실제 단지 15,837건에 견주면 가짜는 504건뿐이고, 그중 일부가 실제 이름이 되어 빠집니다.",
-  "captionEn": "Against 15,837 real complexes there are only 504 fakes, and some of them drop out as real names.",
+  "caption": "실제 단지 15,837건에 가짜는 504건뿐이고, 그중 일부는 실제 이름이라 빠져요",
+  "captionEn": "Against 15,837 real complexes there are only 504 fakes, and some drop out as real names",
   "node": {
    "tag": "svg",
    "attrs": {

@@ -4,7 +4,7 @@
   "after": 0,
   "alt": "예전에는 답변 규칙이 휴대폰 브라우저 안에 있었고, 지금은 브라우저가 질문을 보내면 서버가 답변 규칙으로 답합니다.",
   "altEn": "Before, the answer rules lived inside the phone's browser; now the browser sends a question and the server answers using the rules.",
-  "caption": "답변 규칙의 자리가 브라우저에서 서버로 옮겨 갔습니다",
+  "caption": "답변 규칙이 브라우저에서 서버로 옮겨 갔어요",
   "captionEn": "The answer rules moved from the browser to the server",
   "node": {
    "tag": "svg",
@@ -488,8 +488,8 @@
   "after": 0,
   "alt": "배포 전에 브라우저 코드를 검사해서, 인물 소개만 있으면 배포되고 정답이나 API 키가 섞여 있으면 배포가 멈춥니다.",
   "altEn": "Before deploying, the browser code is checked: with only character intros it deploys, but if answers or the API key slipped in, the deploy stops.",
-  "caption": "브라우저 코드에 비밀이 섞이면 배포 단계에서 막힙니다",
-  "captionEn": "If a secret slips into the browser code, the deploy is blocked",
+  "caption": "브라우저 코드에 비밀이 섞이면 배포 단계에서 막혀요",
+  "captionEn": "If a secret slips into browser code, the deploy is blocked",
   "node": {
    "tag": "svg",
    "attrs": {

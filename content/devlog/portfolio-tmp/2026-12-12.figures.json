@@ -244,8 +244,8 @@
   "after": 0,
   "alt": "위에는 문제·해결·협업·결과가 좁은 가로 칸에 나란히 놓여 글이 짧게 꺾인 모습이고, 아래에는 왼쪽에 제목과 성과 숫자를 고정하고 오른쪽에 단계를 위아래로 쌓은 모습입니다.",
   "altEn": "Top: problem, solution, collaboration and result in narrow side-by-side columns with text broken into short lines. Bottom: title and achievement number fixed on the left, steps stacked top to bottom on the right.",
-  "caption": "좁은 가로 칸에 늘어놓던 문제·해결·협업·결과를 오른쪽에 위아래로 쌓고, 제목과 성과 숫자는 왼쪽에 고정했습니다.",
-  "captionEn": "Problem, solution, collaboration and result moved from narrow side-by-side columns into a stack on the right, with the title and achievement number fixed on the left.",
+  "caption": "문제, 해결, 협업, 결과는 오른쪽에 쌓고 제목과 성과 숫자는 왼쪽에 고정했어요",
+  "captionEn": "Problem, solution, collaboration and result stack on the right; the title and number stay on the left",
   "node": {
    "tag": "svg",
    "attrs": {

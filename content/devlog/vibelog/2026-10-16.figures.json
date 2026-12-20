@@ -4,7 +4,7 @@
   "after": 0,
   "alt": "처음에는 최근 글 목록이 본문과 댓글 사이에 끼어 있었고, 지금은 앞뒤 글이 댓글 아래에 놓인 모습",
   "altEn": "At first the recent-posts list sat between the post and the comments; now the previous and next posts sit below the comments.",
-  "caption": "목록을 본문 바로 아래에서 댓글 아래로 옮겼습니다",
+  "caption": "목록을 본문 바로 아래에서 댓글 아래로 옮겼어요",
   "captionEn": "The list moved from right under the post to below the comments",
   "node": {
    "tag": "svg",
@@ -428,8 +428,8 @@
   "after": 1,
   "alt": "최근 글 3편이던 목록을 바로 앞 글과 바로 뒤 글만 남기도록 줄인 모습",
   "altEn": "The list of three recent posts was cut down to just the previous post and the next post.",
-  "caption": "3편 대신 바로 앞과 바로 뒤만 남겼습니다",
-  "captionEn": "Instead of a list, just the post before and the post after",
+  "caption": "3편 대신 바로 앞 글과 바로 뒤 글만 둬요",
+  "captionEn": "Just the post before and the post after, instead of 3",
   "node": {
    "tag": "svg",
    "attrs": {

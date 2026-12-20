@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "전과 후: 큰 검은 버튼이 계정 삭제에서 그만두기로 바뀌고, 삭제는 아래 회색 링크로 내려갔다.",
   "altEn": "Before and after: the big button changes from Delete account to No, never mind, and deleting moves down to a grey link.",
-  "caption": "큰 버튼 자리에는 되돌릴 수 있는 쪽을 둡니다.",
-  "captionEn": "The big button slot now holds the undoable choice.",
+  "caption": "큰 버튼 자리에는 되돌릴 수 있는 쪽을 둬요",
+  "captionEn": "The big button holds the choice you can undo",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -280,8 +280,8 @@
   "after": 2,
   "alt": "고정된 빈칸은 답의 길이를 숨기고, 늘어나는 빈칸은 글자 수를 드러낸다.",
   "altEn": "A fixed blank hides the answer length while a stretching blank reveals how many letters it has.",
-  "caption": "빈칸 너비를 고정한 이유.",
-  "captionEn": "Why the blank has a fixed width.",
+  "caption": "빈칸 너비를 고정한 이유가 여기 있어요",
+  "captionEn": "Here's why the blank keeps a fixed width",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -516,8 +516,8 @@
   "after": 0,
   "alt": "녹음 목록이 먼저 사라지면 어느 음성 파일을 지울지 알 수 없게 된다.",
   "altEn": "The recording list is wiped first, so there is no way to know which audio files to delete.",
-  "caption": "녹음 목록을 먼저 지워서, 어느 녹음의 것인지 모르는 음성 파일이 지워지지 않습니다.",
-  "captionEn": "The recording list is deleted first, so audio files no recording points to are never deleted.",
+  "caption": "녹음 목록부터 지우면 어느 녹음 것인지 모르는 음성 파일이 안 지워져요",
+  "captionEn": "Delete the recording list first, and audio files no recording points to are never deleted",
   "node": {
    "tag": "svg",
    "attrs": {

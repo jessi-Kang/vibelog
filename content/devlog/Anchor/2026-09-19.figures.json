@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "내 자료에서 모르는 낱말을 이미 아는 말과 이어 뜻을 짐작한 뒤, 소리 내어 말해 보는 흐름을 위에서 아래로 보여 주는 그림.",
   "altEn": "A top-to-bottom flow: you put in your own materials, you link unfamiliar words to ones you already know, guess what they mean, then say it out loud.",
-  "caption": "넣는 것은 내 자료, 얻는 것은 내 입으로 해 본 말",
-  "captionEn": "What goes in is your own material; what comes out is something you've said yourself",
+  "caption": "넣는 건 내 자료고, 얻는 건 내 입으로 해 본 말이에요",
+  "captionEn": "You put in your own material and get back lines you've said yourself",
   "node": {
    "tag": "svg",
    "attrs": {

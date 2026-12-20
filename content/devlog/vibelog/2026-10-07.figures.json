@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "커밋은 검사를 거쳐 AI에게 가고, 완성된 글은 한 번 더 검사를 거쳐 공개됩니다. 어느 검사에서든 걸리면 그날은 올리지 않습니다.",
   "altEn": "Commits pass a check before reaching the AI, and the finished post passes another check before publishing. If either check catches something, the post doesn't go out that day.",
-  "caption": "AI에 넘기기 전과 올리기 전에 각각 검사하고, 걸리면 그날은 올리지 않습니다.",
-  "captionEn": "One check before the AI and one before publishing. If either catches something, nothing goes out that day.",
+  "caption": "AI에 넘기기 전과 올리기 전에 검사하고, 걸리면 그날은 안 올려요",
+  "captionEn": "One check before the AI and one before publishing; if either catches something, nothing goes out that day",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -586,8 +586,8 @@
   "after": 0,
   "alt": "규칙과 작은 AI 중 하나라도 걸면 글을 막습니다. 시험 결과 가짜 글 15편은 모두 잡혔고, 이미 올라간 글 51편은 하나도 막히지 않았습니다.",
   "altEn": "The rules and a small AI each check the text, and either one can block it. All 15 fake posts were caught, and none of the 51 published posts were blocked.",
-  "caption": "규칙과 AI 중 하나라도 걸면 막습니다. 가짜 글은 다 잡혔고, 멀쩡한 글은 막히지 않았습니다.",
-  "captionEn": "Either the rules or the AI can block. The fakes were all caught, and normal posts weren't blocked.",
+  "caption": "규칙이나 AI가 걸면 막고, 가짜 글은 다 잡혔어요",
+  "captionEn": "Either the rules or the AI can block, and every fake post was caught",
   "node": {
    "tag": "svg",
    "attrs": {

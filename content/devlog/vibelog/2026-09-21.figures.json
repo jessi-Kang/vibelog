@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "고치기 전에는 카드가 화면 밖으로 310픽셀 삐져나왔고, 고친 뒤에는 320픽셀 화면 안에 292픽셀로 들어왔다.",
   "altEn": "Before the fix a card spilled 310 pixels past the screen; after, it fits in 292 pixels on a 320-pixel screen.",
-  "caption": "화면 밖으로 나가던 카드가 화면 안으로 들어왔습니다.",
-  "captionEn": "The card that ran off the screen now fits inside it.",
+  "caption": "화면 밖으로 나가던 카드가 화면 안에 들어와요",
+  "captionEn": "The card that ran off the screen fits inside it",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -298,8 +298,8 @@
   "after": 0,
   "alt": "도구 8개가 적힌 긴 줄이 600픽셀을 넘어 카드를 늘였고, 카드 폭을 화면에 묶자 줄이 말줄임표로 잘렸다.",
   "altEn": "A line listing 8 tools ran past 600 pixels and stretched the card; capping the card width cut the line with an ellipsis.",
-  "caption": "긴 줄이 카드를 늘였고, 폭을 묶자 줄이 잘렸습니다.",
-  "captionEn": "The long line stretched the card; capping the width cut it off.",
+  "caption": "긴 줄이 카드를 늘였고, 폭을 묶으니 줄이 잘렸어요",
+  "captionEn": "The long line stretched the card, and capping the width cut it off",
   "node": {
    "tag": "svg",
    "attrs": {

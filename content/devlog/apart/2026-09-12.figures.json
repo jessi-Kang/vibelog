@@ -226,8 +226,8 @@
   "after": 0,
   "alt": "처음에는 서울 점수와 부산 점수가 모두 부산 순위표로 가서 서울 순위표의 점수가 사라졌고, 고친 뒤에는 각 점수가 자기 지역 순위표로 간다.",
   "altEn": "At first, both Seoul and Busan scores went to the Busan board and the Seoul board lost its score; after the fix, each score goes to its own region's board.",
-  "caption": "점수를 마지막 지역 하나가 아니라 지역마다 따로 쌓게 바꿨습니다",
-  "captionEn": "Scores now pile up per region instead of only in the last region picked",
+  "caption": "점수를 마지막 지역 하나에만 쌓지 않고 지역마다 쌓아요",
+  "captionEn": "Scores build up in each region, not just the last one picked",
   "node": {
    "tag": "svg",
    "attrs": {

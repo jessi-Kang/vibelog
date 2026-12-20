@@ -4,7 +4,7 @@
   "after": 0,
   "alt": "전에는 원본 파일 없이 글 설명만 AI에게 가서 다른 얼굴이 나왔고, 지금은 원본이 넘어갔는지 먼저 확인해 넘어갔으면 그리고 아니면 멈춥니다.",
   "altEn": "Before, only the text description reached the AI and a different face came out; now it first checks the original was sent, drawing if yes and stopping if no.",
-  "caption": "원본 파일이 안 넘어가면 아예 그리지 않습니다",
+  "caption": "원본 파일이 안 넘어가면 아예 그리지 않아요",
   "captionEn": "If the original file isn't sent, nothing gets drawn",
   "node": {
    "tag": "svg",
@@ -590,8 +590,8 @@
   "after": 1,
   "alt": "원본 얼굴에 실패한 그림의 입 모양만 잘라 붙여 하나의 그림으로 합쳤습니다.",
   "altEn": "Only the mouth from the failed image is cut out and placed on the original face to make one image.",
-  "caption": "눈매는 원본 그대로, 입만 실패작에서 가져왔습니다",
-  "captionEn": "The eyes stay original; only the mouth comes from the failed image",
+  "caption": "눈매는 원본 그대로고, 입만 실패작에서 가져왔어요",
+  "captionEn": "The eyes are the original; only the mouth comes from the failed image",
   "node": {
    "tag": "svg",
    "attrs": {

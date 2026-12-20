@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "대화 화면의 배치: 위쪽에 메뉴 버튼, 가운데에 인물, 아래쪽에 대화 글과 버튼이 놓인 휴대폰 세로 화면.",
   "altEn": "Layout of the conversation screen: a menu button at the top, the character in the middle, and dialogue and buttons at the bottom of a vertical phone screen.",
-  "caption": "대화 화면의 자리 배치. 시안마다 아래쪽 대화 글과 버튼을 담는 재질이 다릅니다.",
-  "captionEn": "Where things sit on the conversation screen. Each draft changes the material holding the dialogue and buttons.",
+  "caption": "시안마다 아래쪽 대화 글과 버튼을 담는 재질이 달라요",
+  "captionEn": "Each draft uses a different material behind the dialogue and buttons",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -482,8 +482,8 @@
   "after": 0,
   "alt": "고치기 전에는 인물 얼굴이 메뉴 버튼 밑에 붙고 종이와 수첩의 두 줄 테두리가 맞물렸고, 고친 뒤에는 인물을 내리고 종이와 수첩 사이를 띄워 버튼을 한 줄에 모았다.",
   "altEn": "Before: the character's face sat right under the menu button and the double borders of the paper and notebook ran into each other. After: the character moved down, a gap separates paper and notebook, and the buttons sit in one row.",
-  "caption": "인물만 아래로 내리고, 종이와 수첩 사이를 띄워 테두리가 맞물리지 않게 했습니다.",
-  "captionEn": "Only the character moved down, and a gap keeps the paper and notebook borders from colliding.",
+  "caption": "인물만 아래로 내리고 종이와 수첩 사이를 띄워 테두리가 겹치지 않아요",
+  "captionEn": "The character moved down, and a gap keeps the paper and notebook borders apart",
   "node": {
    "tag": "svg",
    "attrs": {

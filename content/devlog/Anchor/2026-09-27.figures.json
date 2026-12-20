@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "첫 방문부터 첫 학습까지 13번 눌렀고 목표는 17번 이하였다",
   "altEn": "It took 13 taps from first visit to first lesson, against a target of 17 or fewer",
-  "caption": "첫 방문부터 첫 학습까지 13번, 목표는 17번 이하",
-  "captionEn": "13 taps from first visit to first lesson, against a target of 17",
+  "caption": "첫 방문부터 첫 학습까지 13번이고, 목표는 17번 이하예요",
+  "captionEn": "13 taps from first visit to first lesson; the target is 17 or fewer",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -198,7 +198,7 @@
   "after": 0,
   "alt": "다음을 누르면 있어야 할 화면이 없어 엉뚱한 곳으로 보내진다",
   "altEn": "Pressing next leads to a screen that does not exist, so it sends you somewhere else",
-  "caption": "다음 버튼이 없는 화면을 가리켜 엉뚱한 곳으로 갔습니다",
+  "caption": "다음 버튼이 없는 화면을 가리켜서 엉뚱한 곳으로 갔어요",
   "captionEn": "The next button pointed to a missing screen, so it went somewhere else",
   "node": {
    "tag": "svg",
@@ -438,7 +438,7 @@
   "after": 0,
   "alt": "첫 학습이 5분 안에 끝나는지는 자동 검사로 잴 수 없고 사람이 써 봐야 안다",
   "altEn": "Whether the first lesson fits in 5 minutes cannot be measured by a machine, only by a person using it",
-  "caption": "5분 기준은 사람이 직접 써 봐야 잴 수 있습니다",
+  "caption": "5분 기준은 사람이 직접 써 봐야 잴 수 있어요",
   "captionEn": "The 5 minute mark can only be checked by a person using the app",
   "node": {
    "tag": "svg",

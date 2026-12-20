@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "오가는 횟수는 13,431번에서 18번으로, 시간은 2.8초에서 0.37초로 줄었습니다.",
   "altEn": "Round trips drop from 13,431 to 18, and time from 2.8 seconds to 0.37 seconds.",
-  "caption": "묶어 보내니 오가는 횟수도 시간도 크게 줄었습니다.",
-  "captionEn": "Batching cut both the trips and the time.",
+  "caption": "묶어 보내니 오가는 횟수도 시간도 크게 줄었어요",
+  "captionEn": "Batching cut both the round trips and the time",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -260,8 +260,8 @@
   "after": 0,
   "alt": "14분 59초까지 진행하다 15분 제한에 걸려 끊기고, 넣던 것이 통째로 처음으로 되돌아갑니다.",
   "altEn": "The load reaches 14 minutes 59 seconds, hits the 15-minute cap, and everything rolls back to the start.",
-  "caption": "끝을 코앞에 두고 끊기면, 넣은 것도 남지 않습니다.",
-  "captionEn": "Cut off near the end, nothing written survives.",
+  "caption": "끝을 코앞에 두고 끊기면 넣은 것도 저장되지 않아요",
+  "captionEn": "Cut off near the end, nothing written is saved",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -442,8 +442,8 @@
   "after": 1,
   "alt": "옛 방식과 새 방식으로 각각 채운 두 데이터베이스가 항목 3,108개, 연결 6,048개로 같습니다.",
   "altEn": "Two databases, one loaded the old way and one the new way, both end with 3,108 items and 6,048 links.",
-  "caption": "같다고 믿지 않고, 두 번 돌려 숫자를 맞춰 봤습니다.",
-  "captionEn": "Not assumed identical — loaded twice and compared the counts.",
+  "caption": "같다고 믿지 않고 두 번 돌려 숫자를 맞춰 봤어요",
+  "captionEn": "I loaded it twice and compared the counts",
   "node": {
    "tag": "svg",
    "attrs": {

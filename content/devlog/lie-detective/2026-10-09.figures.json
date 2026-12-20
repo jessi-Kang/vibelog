@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "플레이어가 전시실을 살펴보고, 사진으로 남기고, 그 사진과 추리로 인물에게 질문해 진실에 다가가는 흐름",
   "altEn": "The flow of play: explore the gallery, keep findings as photos, question people with those photos and your theories, and reach the truth.",
-  "caption": "찾은 것을 사진으로 남기고, 그 사진으로 묻는다",
-  "captionEn": "Keep what you find as photos, then ask with them",
+  "caption": "찾은 것을 사진으로 찍어 두고 그 사진으로 물어요",
+  "captionEn": "Take photos of what you find, then ask with them",
   "node": {
    "tag": "svg",
    "attrs": {

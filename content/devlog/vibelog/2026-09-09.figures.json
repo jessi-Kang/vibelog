@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "설정 파일 안의 한 줄이 잘못되자 파일 전체가 무효로 취급된 모습.",
   "altEn": "One wrong line inside the configuration file, and the whole file is treated as invalid.",
-  "caption": "설정 파일의 한 줄 때문에 파일 전체가 무효가 됐습니다.",
-  "captionEn": "One line in the config file made the whole file invalid.",
+  "caption": "설정 파일의 한 줄 때문에 파일 전체가 무효가 됐어요",
+  "captionEn": "One line in the config file made the whole file invalid",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -458,8 +458,8 @@
   "after": 1,
   "alt": "조립할 때 글씨체를 받으면 인터넷이 막힌 곳에서 실패하고, 방문할 때 받으면 문제가 없다는 전후 비교.",
   "altEn": "Before and after: fetching fonts at build time fails without internet, while fetching them when a visitor arrives works.",
-  "caption": "글씨체를 받는 시점을 조립할 때에서 방문할 때로 옮겼습니다.",
-  "captionEn": "Fonts moved from build time to visit time.",
+  "caption": "글씨체를 받는 때를 조립할 때에서 방문할 때로 옮겼어요",
+  "captionEn": "Fonts are fetched at visit time instead of build time",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -900,8 +900,8 @@
   "after": 1,
   "alt": "코드 변경 기록이 글 한 편이 되고, 대본과 목소리 내레이션·화면 녹화를 거쳐 세로 영상 30초대로 이어지는 흐름도.",
   "altEn": "A flow chart: code-change records become a post, then a script, cloned voice and screen capture, ending in a vertical video of around 30 seconds.",
-  "caption": "밤마다 기록 → 글 → 영상으로 이어지는 한 줄기.",
-  "captionEn": "One nightly line: records → post → video.",
+  "caption": "밤마다 기록이 글이 되고, 글이 영상이 돼요",
+  "captionEn": "Each night the records become a post, and the post becomes a video",
   "node": {
    "tag": "svg",
    "attrs": {
