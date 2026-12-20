@@ -342,7 +342,7 @@ export function RunLog({
         tabIndex={0}
         role="region"
         aria-label={lang === "en" ? "Last run log" : "지난 실행 기록"}
-        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain py-2.5 font-mono text-[12px] leading-[1.9] sm:text-[12.5px] text-muted focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain py-2.5 font-mono text-xs leading-[1.9] text-muted focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
       >
         <div ref={bodyRef}>
         {rows.map((row, i) => {

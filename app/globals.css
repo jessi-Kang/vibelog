@@ -62,10 +62,12 @@
   --font-alnum: "VL Mono Alnum", var(--font-noto-kr), "Noto Sans KR", "Noto Sans CJK KR",
     ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", var(--font-noto-kr), "Noto Sans KR", ui-monospace, Menlo, monospace;
-  --text-2xs: 11px;
+  /* 크기는 12·15·18·22 네 단계와 홈 숫자 34 (12/21). 이웃 단계가 1.18배 넘게 차이 나야 위계가 보여서,
+     11–15를 1px씩 쓰던 다섯 이름을 둘로 합쳤다 — 2xs·xs는 12, sm·base·md는 15 */
+  --text-2xs: 12px;
   --text-xs: 12px;
-  --text-sm: 13px;
-  --text-base: 14px;
+  --text-sm: 15px;
+  --text-base: 15px;
   --text-md: 15px;
   --text-lg: 18px;
   --text-xl: 22px;
@@ -108,12 +110,12 @@
  */
 @media (max-width: 359px) {
   :root {
-    --text-2xs: 10px;
+    --text-2xs: 11px;
     --text-xs: 11px;
-    --text-sm: 12px;
-    --text-base: 13px;
+    --text-sm: 14px;
+    --text-base: 14px;
     --text-md: 14px;
-    --text-lg: 16px;
+    --text-lg: 17px;
     --text-xl: 20px;
     --text-2xl: 27px;
   }

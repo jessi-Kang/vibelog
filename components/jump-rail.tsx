@@ -182,7 +182,7 @@ export function JumpRail() {
                 onClick={() => go(s)}
                 aria-current={on ? "location" : undefined}
                 {...ev("jump-rail", s.label, false)}
-                className={`${base} justify-between text-left text-[12.5px] group-hover/jr:pl-[30px] group-focus-within/jr:pl-[30px] ${on ? "font-bold text-accent" : "text-muted hover:text-ink"}`}
+                className={`${base} justify-between text-left text-xs group-hover/jr:pl-[30px] group-focus-within/jr:pl-[30px] ${on ? "font-bold text-accent" : "text-muted hover:text-ink"}`}
               >
                 {label}
                 {/* 점 칸을 문서 제목 빈 원(10px)과 같은 폭으로 두어 점이 한 세로줄에 선다 */}
