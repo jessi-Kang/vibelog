@@ -97,7 +97,7 @@ export function HomeChannels({
   return (
     <section className="flex flex-col gap-3.5">
       {header}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:[&>*:only-child]:col-span-2 lg:grid-cols-1">
+      <div className="grid grid-cols-1 gap-[18px] empty:hidden md:grid-cols-2 md:[&>*:only-child]:col-span-2 lg:grid-cols-1">
         {shown.map((c) => c.anon ? (
           <AnonCard
             key={c.slug}
@@ -135,7 +135,7 @@ export function HomeChannels({
         ))}
       </div>
       {collapse && (
-        <Card className="p-0">
+        <Card className={shown.length > 0 ? "mt-1.5 p-0" : "p-0"}>
           <div className="border-b border-line px-[18px] py-2.5 font-sans text-xs text-muted">
             {en ? "Resting · no posts in 7 days" : "쉬는 채널 · 최근 7일 게시물 없음"}
           </div>

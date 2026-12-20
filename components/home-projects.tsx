@@ -72,7 +72,7 @@ export function HomeProjects({
         // 스택 여덟 개가 들어오자 320px 화면에서 카드가 616px로 벌어져 홈이
         // 가로로 300px 넘쳤다 (9/20 실측). minmax(0,1fr)이 폭을 화면에 묶는다.
         <div
-          className={`grid grid-cols-1 gap-3 md:grid-cols-2 md:[&>*:only-child]:col-span-2 ${
+          className={`grid grid-cols-1 gap-[18px] empty:hidden md:grid-cols-2 md:[&>*:only-child]:col-span-2 ${
             projects.length > 6 ? "lg:grid-cols-2" : "lg:grid-cols-1"
           }`}
         >
@@ -84,7 +84,7 @@ export function HomeProjects({
       {/* 쉬는 프로젝트 — 카드로 펼치기는 없앴다. 눌러 들어가면 다 보이니 목록은 이름과
           마지막 활동만 둔다. 상태 표시도 뺐다 — 한 줄에 셋이면 좁은 화면에서 이름이 밀렸다 (10/11) */}
       {collapse && (
-        <Card className="p-0">
+        <Card className={shown.length > 0 ? "mt-1.5 p-0" : "p-0"}>
           <div className="border-b border-line px-[18px] py-2.5 font-sans text-xs text-muted">
             {lang === "ko" ? "쉬는 프로젝트 · 최근 7일 커밋 없음" : "Resting · no commits in 7 days"}
           </div>
