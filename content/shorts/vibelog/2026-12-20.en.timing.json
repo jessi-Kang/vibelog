@@ -1,0 +1,856 @@
+{
+  "lang": "en",
+  "duration": 53.699999999999996,
+  "sentences": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 2.68,
+      "words": [
+        {
+          "text": "Read",
+          "start": 0,
+          "end": 0.24
+        },
+        {
+          "text": "my",
+          "start": 0.32,
+          "end": 0.4
+        },
+        {
+          "text": "design",
+          "start": 0.48,
+          "end": 0.8
+        },
+        {
+          "text": "guide",
+          "start": 0.88,
+          "end": 1.2
+        },
+        {
+          "text": "right",
+          "start": 1.36,
+          "end": 1.52
+        },
+        {
+          "text": "on",
+          "start": 1.56,
+          "end": 1.6
+        },
+        {
+          "text": "the",
+          "start": 1.68,
+          "end": 1.76
+        },
+        {
+          "text": "channel",
+          "start": 1.84,
+          "end": 2.08
+        },
+        {
+          "text": "page.",
+          "start": 2.16,
+          "end": 2.68
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "start": 3.68,
+      "end": 6.84,
+      "words": [
+        {
+          "text": "I",
+          "start": 3.68,
+          "end": 3.8400000000000003
+        },
+        {
+          "text": "follow",
+          "start": 4,
+          "end": 4.16
+        },
+        {
+          "text": "design",
+          "start": 4.36,
+          "end": 4.5600000000000005
+        },
+        {
+          "text": "docs",
+          "start": 4.76,
+          "end": 4.96
+        },
+        {
+          "text": "when",
+          "start": 5.04,
+          "end": 5.12
+        },
+        {
+          "text": "making",
+          "start": 5.28,
+          "end": 5.44
+        },
+        {
+          "text": "my",
+          "start": 5.5200000000000005,
+          "end": 5.6
+        },
+        {
+          "text": "Studynote",
+          "start": 5.68,
+          "end": 6.08
+        },
+        {
+          "text": "videos.",
+          "start": 6.16,
+          "end": 6.84
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 7.39,
+      "end": 10.790000000000001,
+      "words": [
+        {
+          "text": "They",
+          "start": 7.39,
+          "end": 7.63
+        },
+        {
+          "text": "sat",
+          "start": 7.75,
+          "end": 7.87
+        },
+        {
+          "text": "in",
+          "start": 7.909999999999999,
+          "end": 7.95
+        },
+        {
+          "text": "a",
+          "start": 8.03,
+          "end": 8.11
+        },
+        {
+          "text": "private",
+          "start": 8.31,
+          "end": 8.51
+        },
+        {
+          "text": "repo,",
+          "start": 8.59,
+          "end": 9.23
+        },
+        {
+          "text": "so",
+          "start": 9.31,
+          "end": 9.47
+        },
+        {
+          "text": "the",
+          "start": 9.55,
+          "end": 9.63
+        },
+        {
+          "text": "site",
+          "start": 9.71,
+          "end": 9.950000000000001
+        },
+        {
+          "text": "couldn't",
+          "start": 10.030000000000001,
+          "end": 10.190000000000001
+        },
+        {
+          "text": "show",
+          "start": 10.27,
+          "end": 10.43
+        },
+        {
+          "text": "them.",
+          "start": 10.510000000000002,
+          "end": 10.790000000000001
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 11.34,
+      "end": 14.34,
+      "words": [
+        {
+          "text": "The",
+          "start": 11.34,
+          "end": 11.5
+        },
+        {
+          "text": "site's",
+          "start": 11.58,
+          "end": 11.9
+        },
+        {
+          "text": "server",
+          "start": 11.98,
+          "end": 12.299999999999999
+        },
+        {
+          "text": "fetches",
+          "start": 12.459999999999999,
+          "end": 12.78
+        },
+        {
+          "text": "those",
+          "start": 12.86,
+          "end": 13.1
+        },
+        {
+          "text": "docs",
+          "start": 13.299999999999999,
+          "end": 13.5
+        },
+        {
+          "text": "from",
+          "start": 13.58,
+          "end": 13.66
+        },
+        {
+          "text": "GitHub.",
+          "start": 13.74,
+          "end": 14.34
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 14.89,
+      "end": 17.490000000000002,
+      "words": [
+        {
+          "text": "They",
+          "start": 14.89,
+          "end": 15.05
+        },
+        {
+          "text": "then",
+          "start": 15.17,
+          "end": 15.290000000000001
+        },
+        {
+          "text": "show",
+          "start": 15.370000000000001,
+          "end": 15.530000000000001
+        },
+        {
+          "text": "up",
+          "start": 15.610000000000001,
+          "end": 15.770000000000001
+        },
+        {
+          "text": "in",
+          "start": 15.81,
+          "end": 15.85
+        },
+        {
+          "text": "a",
+          "start": 15.930000000000001,
+          "end": 16.009999999999998
+        },
+        {
+          "text": "tab",
+          "start": 16.21,
+          "end": 16.41
+        },
+        {
+          "text": "on",
+          "start": 16.450000000000003,
+          "end": 16.490000000000002
+        },
+        {
+          "text": "the",
+          "start": 16.57,
+          "end": 16.61
+        },
+        {
+          "text": "channel",
+          "start": 16.65,
+          "end": 16.89
+        },
+        {
+          "text": "page.",
+          "start": 16.97,
+          "end": 17.490000000000002
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 18.19,
+      "end": 20.71,
+      "words": [
+        {
+          "text": "In",
+          "start": 18.19,
+          "end": 18.35
+        },
+        {
+          "text": "the",
+          "start": 18.39,
+          "end": 18.43
+        },
+        {
+          "text": "tab",
+          "start": 18.51,
+          "end": 18.830000000000002
+        },
+        {
+          "text": "you",
+          "start": 18.990000000000002,
+          "end": 19.07
+        },
+        {
+          "text": "can",
+          "start": 19.150000000000002,
+          "end": 19.23
+        },
+        {
+          "text": "pick",
+          "start": 19.35,
+          "end": 19.470000000000002
+        },
+        {
+          "text": "one",
+          "start": 19.55,
+          "end": 19.630000000000003
+        },
+        {
+          "text": "of",
+          "start": 19.71,
+          "end": 19.790000000000003
+        },
+        {
+          "text": "two",
+          "start": 19.87,
+          "end": 20.03
+        },
+        {
+          "text": "docs.",
+          "start": 20.11,
+          "end": 20.71
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 21.259999999999998,
+      "end": 24.58,
+      "words": [
+        {
+          "text": "Its",
+          "start": 21.259999999999998,
+          "end": 21.5
+        },
+        {
+          "text": "version",
+          "start": 21.740000000000002,
+          "end": 21.979999999999997
+        },
+        {
+          "text": "and",
+          "start": 22.060000000000002,
+          "end": 22.14
+        },
+        {
+          "text": "last-updated",
+          "start": 22.22,
+          "end": 23.020000000000003
+        },
+        {
+          "text": "date",
+          "start": 23.18,
+          "end": 23.339999999999996
+        },
+        {
+          "text": "show",
+          "start": 23.42,
+          "end": 23.58
+        },
+        {
+          "text": "in",
+          "start": 23.659999999999997,
+          "end": 23.700000000000003
+        },
+        {
+          "text": "the",
+          "start": 23.740000000000002,
+          "end": 23.82
+        },
+        {
+          "text": "top",
+          "start": 23.939999999999998,
+          "end": 24.060000000000002
+        },
+        {
+          "text": "right.",
+          "start": 24.14,
+          "end": 24.58
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 25.13,
+      "end": 28.77,
+      "words": [
+        {
+          "text": "If",
+          "start": 25.13,
+          "end": 25.29
+        },
+        {
+          "text": "I",
+          "start": 25.369999999999997,
+          "end": 25.45
+        },
+        {
+          "text": "edit",
+          "start": 25.529999999999998,
+          "end": 25.77
+        },
+        {
+          "text": "the",
+          "start": 25.81,
+          "end": 25.849999999999998
+        },
+        {
+          "text": "docs,",
+          "start": 25.93,
+          "end": 26.57
+        },
+        {
+          "text": "the",
+          "start": 26.65,
+          "end": 26.73
+        },
+        {
+          "text": "page",
+          "start": 26.81,
+          "end": 27.05
+        },
+        {
+          "text": "changes",
+          "start": 27.13,
+          "end": 27.529999999999998
+        },
+        {
+          "text": "within",
+          "start": 27.61,
+          "end": 27.849999999999998
+        },
+        {
+          "text": "10",
+          "start": 27.93,
+          "end": 28.09
+        },
+        {
+          "text": "minutes.",
+          "start": 28.169999999999998,
+          "end": 28.77
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 29.32,
+      "end": 32.879999999999995,
+      "words": [
+        {
+          "text": "The",
+          "start": 29.32,
+          "end": 29.48
+        },
+        {
+          "text": "design",
+          "start": 29.68,
+          "end": 29.88
+        },
+        {
+          "text": "docs",
+          "start": 29.96,
+          "end": 30.2
+        },
+        {
+          "text": "have",
+          "start": 30.28,
+          "end": 30.44
+        },
+        {
+          "text": "tables",
+          "start": 30.52,
+          "end": 31
+        },
+        {
+          "text": "over",
+          "start": 31.080000000000002,
+          "end": 31.4
+        },
+        {
+          "text": "100",
+          "start": 31.48,
+          "end": 32.04
+        },
+        {
+          "text": "rows",
+          "start": 32.120000000000005,
+          "end": 32.36
+        },
+        {
+          "text": "long.",
+          "start": 32.44,
+          "end": 32.879999999999995
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 33.43,
+      "end": 36.75,
+      "words": [
+        {
+          "text": "Scroll",
+          "start": 33.43,
+          "end": 33.83
+        },
+        {
+          "text": "down",
+          "start": 33.91,
+          "end": 34.07
+        },
+        {
+          "text": "the",
+          "start": 34.11,
+          "end": 34.15
+        },
+        {
+          "text": "page,",
+          "start": 34.23,
+          "end": 34.87
+        },
+        {
+          "text": "and",
+          "start": 34.949999999999996,
+          "end": 35.03
+        },
+        {
+          "text": "the",
+          "start": 35.07,
+          "end": 35.11
+        },
+        {
+          "text": "column",
+          "start": 35.19,
+          "end": 35.43
+        },
+        {
+          "text": "names",
+          "start": 35.51,
+          "end": 35.83
+        },
+        {
+          "text": "scrolled",
+          "start": 35.91,
+          "end": 36.23
+        },
+        {
+          "text": "away.",
+          "start": 36.43,
+          "end": 36.75
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 37.3,
+      "end": 39.5,
+      "words": [
+        {
+          "text": "I",
+          "start": 37.3,
+          "end": 37.46
+        },
+        {
+          "text": "made",
+          "start": 37.54,
+          "end": 37.62
+        },
+        {
+          "text": "a",
+          "start": 37.699999999999996,
+          "end": 37.78
+        },
+        {
+          "text": "copy",
+          "start": 37.94,
+          "end": 38.1
+        },
+        {
+          "text": "of",
+          "start": 38.14,
+          "end": 38.18
+        },
+        {
+          "text": "the",
+          "start": 38.26,
+          "end": 38.300000000000004
+        },
+        {
+          "text": "table's",
+          "start": 38.34,
+          "end": 38.74
+        },
+        {
+          "text": "header",
+          "start": 38.82,
+          "end": 39.06
+        },
+        {
+          "text": "row.",
+          "start": 39.14,
+          "end": 39.5
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 40.05,
+      "end": 43.37,
+      "words": [
+        {
+          "text": "As",
+          "start": 40.05,
+          "end": 40.29
+        },
+        {
+          "text": "you",
+          "start": 40.33,
+          "end": 40.37
+        },
+        {
+          "text": "read",
+          "start": 40.449999999999996,
+          "end": 40.61
+        },
+        {
+          "text": "down,",
+          "start": 40.69,
+          "end": 41.25
+        },
+        {
+          "text": "it",
+          "start": 41.33,
+          "end": 41.41
+        },
+        {
+          "text": "stays",
+          "start": 41.489999999999995,
+          "end": 41.809999999999995
+        },
+        {
+          "text": "just",
+          "start": 41.89,
+          "end": 42.129999999999995
+        },
+        {
+          "text": "under",
+          "start": 42.21,
+          "end": 42.449999999999996
+        },
+        {
+          "text": "the",
+          "start": 42.489999999999995,
+          "end": 42.529999999999994
+        },
+        {
+          "text": "site",
+          "start": 42.61,
+          "end": 42.849999999999994
+        },
+        {
+          "text": "menu.",
+          "start": 42.93,
+          "end": 43.37
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 43.92,
+      "end": 46.84,
+      "words": [
+        {
+          "text": "When",
+          "start": 43.92,
+          "end": 44.08
+        },
+        {
+          "text": "the",
+          "start": 44.120000000000005,
+          "end": 44.16
+        },
+        {
+          "text": "docs",
+          "start": 44.239999999999995,
+          "end": 44.480000000000004
+        },
+        {
+          "text": "next",
+          "start": 44.56,
+          "end": 44.8
+        },
+        {
+          "text": "change,",
+          "start": 45.03999999999999,
+          "end": 45.519999999999996
+        },
+        {
+          "text": "I'll",
+          "start": 45.56,
+          "end": 45.760000000000005
+        },
+        {
+          "text": "open",
+          "start": 45.84,
+          "end": 46
+        },
+        {
+          "text": "the",
+          "start": 46.08,
+          "end": 46.16
+        },
+        {
+          "text": "tab",
+          "start": 46.28,
+          "end": 46.39999999999999
+        },
+        {
+          "text": "again.",
+          "start": 46.56,
+          "end": 46.84
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 47.39,
+      "end": 50.07,
+      "words": [
+        {
+          "text": "I",
+          "start": 47.39,
+          "end": 47.55
+        },
+        {
+          "text": "want",
+          "start": 47.63,
+          "end": 47.71
+        },
+        {
+          "text": "to",
+          "start": 47.75,
+          "end": 47.79
+        },
+        {
+          "text": "see",
+          "start": 47.87,
+          "end": 47.95
+        },
+        {
+          "text": "its",
+          "start": 48.03,
+          "end": 48.27
+        },
+        {
+          "text": "date",
+          "start": 48.43,
+          "end": 48.59
+        },
+        {
+          "text": "change",
+          "start": 48.75,
+          "end": 48.910000000000004
+        },
+        {
+          "text": "within",
+          "start": 49.07,
+          "end": 49.230000000000004
+        },
+        {
+          "text": "10",
+          "start": 49.35,
+          "end": 49.47
+        },
+        {
+          "text": "minutes.",
+          "start": 49.71,
+          "end": 50.07
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 50.62,
+      "end": 53.699999999999996,
+      "words": [
+        {
+          "text": "My",
+          "start": 50.62,
+          "end": 50.86
+        },
+        {
+          "text": "Studynote",
+          "start": 50.94,
+          "end": 51.419999999999995
+        },
+        {
+          "text": "design",
+          "start": 51.62,
+          "end": 51.82
+        },
+        {
+          "text": "rules",
+          "start": 51.9,
+          "end": 52.22
+        },
+        {
+          "text": "are",
+          "start": 52.3,
+          "end": 52.46
+        },
+        {
+          "text": "on",
+          "start": 52.5,
+          "end": 52.54
+        },
+        {
+          "text": "the",
+          "start": 52.62,
+          "end": 52.66
+        },
+        {
+          "text": "channel",
+          "start": 52.699999999999996,
+          "end": 52.94
+        },
+        {
+          "text": "page",
+          "start": 53.019999999999996,
+          "end": 53.26
+        },
+        {
+          "text": "now.",
+          "start": 53.339999999999996,
+          "end": 53.699999999999996
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19T19:05:14.035Z",
+  "at": "2026-12-20T19:19:36.788Z",
   "lines": [
     {
       "text": "npx tsx scripts/run.ts",
@@ -11,8 +11,8 @@
       "log": "devlog"
     },
     {
-      "text": "skip     · portfolio-tmp 본문을 쓴 커밋이 아직 2개 (전체 2개) — 5개가 모이면 글을 씁니다",
-      "textEn": "skip     · portfolio-tmp only 2 of 2 commits have a body — a post comes at 5",
+      "text": "skip     · portfolio-tmp 본문을 쓴 커밋이 아직 4개 (전체 4개) — 5개가 모이면 글을 씁니다",
+      "textEn": "skip     · portfolio-tmp only 4 of 4 commits have a body — a post comes at 5",
       "log": "devlog"
     },
     {
@@ -36,33 +36,614 @@
       "log": "devlog"
     },
     {
-      "text": "safety   · vibelog 재료 35개 통과 · Jev 토큰 34,079",
-      "textEn": "safety   · vibelog 35 inputs passed · Jev tokens 34,079",
+      "text": "safety   · vibelog 재료 154개 통과 · Jev 토큰 143,107",
+      "textEn": "safety   · vibelog 154 inputs passed · Jev tokens 143,107",
       "log": "devlog"
     },
     {
-      "text": "generate · vibelog/2026-12-19.md (ko, en) · 토큰 in 43,234 · out 7,829 · cache 25,469",
-      "textEn": "generate · vibelog/2026-12-19.md (ko, en) · tokens in 43,234 · out 7,829 · cache 25,469",
+      "text": "generate · vibelog/2026-12-20.md (ko, en) · 토큰 in 101,283 · out 20,961 · cache 27,628",
+      "textEn": "generate · vibelog/2026-12-20.md (ko, en) · tokens in 101,283 · out 20,961 · cache 27,628",
       "log": "devlog"
     },
     {
-      "text": "review   · vibelog/2026-12-19 막힌 문장 2개, 다시 쓴 뒤 남은 것 6개 · 토큰 in 13,027 · out 2,535",
-      "textEn": "review   · vibelog/2026-12-19 2 unclear, after rewrite 6 left · tokens in 13,027 · out 2,535",
+      "text": "review   · vibelog/2026-12-20 막힌 문장 6개, 다시 쓴 뒤 남은 것 6개 · 토큰 in 45,710 · out 10,125",
+      "textEn": "review   · vibelog/2026-12-20 6 unclear, after rewrite 6 left · tokens in 45,710 · out 10,125",
       "log": "devlog"
     },
     {
-      "text": "ground   · vibelog/2026-12-19 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 10,492 · out 4",
-      "textEn": "ground   · vibelog/2026-12-19 nothing beyond the commits · tokens in 10,492 · out 4",
+      "text": "ground   · vibelog/2026-12-20 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 37,534 · out 476",
+      "textEn": "ground   · vibelog/2026-12-20 nothing beyond the commits · tokens in 37,534 · out 476",
       "log": "devlog"
     },
     {
-      "text": "figures  · vibelog/2026-12-19 2장 · 토큰 in 1,686 · out 8,005",
-      "textEn": "figures  · vibelog/2026-12-19 2 figures · tokens in 1,686 · out 8,005",
+      "text": "figures  · vibelog/2026-12-20 3장 · 토큰 in 3,250 · out 6,423",
+      "textEn": "figures  · vibelog/2026-12-20 3 figures · tokens in 3,250 · out 6,423",
       "log": "devlog"
     },
     {
-      "text": "skip     · vibelog 오늘 일은 화면에서 달라진 것이 없어 쇼츠를 만들지 않습니다",
-      "textEn": "skip     · vibelog no short — nothing a viewer can see changed today",
+      "text": "shorts   · vibelog/2026-12-20 (ko, en) · 대본 토큰 in 19,687 · out 14,750 · cache 26,422",
+      "textEn": "shorts   · vibelog/2026-12-20 (ko, en) · script tokens in 19,687 · out 14,750 · cache 26,422",
+      "log": "devlog"
+    },
+    {
+      "text": "listen   · vibelog/2026-12-20 막힌 문장 4개, 다시 쓴 뒤 남은 것 4개 · 토큰 in 7,984 · out 1,403",
+      "textEn": "listen   · vibelog/2026-12-20 4 unclear, after rewrite 4 left · tokens in 7,984 · out 1,403",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-20.md 의도 없는 서식(emphasis) — \"커밋 3개\"",
+      "textEn": "warn     · Anchor/2026-09-20.md unintended markup (emphasis) — \"커밋 3개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-20.md 의도 없는 서식(emphasis) — \"커밋 1개\"",
+      "textEn": "warn     · Anchor/2026-09-20.md unintended markup (emphasis) — \"커밋 1개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-20.md 의도 없는 서식(emphasis) — \"커밋 1개\"",
+      "textEn": "warn     · Anchor/2026-09-20.md unintended markup (emphasis) — \"커밋 1개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-20.md 의도 없는 서식(emphasis) — \"커밋 2개\"",
+      "textEn": "warn     · Anchor/2026-09-20.md unintended markup (emphasis) — \"커밋 2개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-20.md 의도 없는 서식(emphasis) — \"3 commits\"",
+      "textEn": "warn     · Anchor/2026-09-20.md unintended markup (emphasis) — \"3 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-20.md 의도 없는 서식(emphasis) — \"1 commit\"",
+      "textEn": "warn     · Anchor/2026-09-20.md unintended markup (emphasis) — \"1 commit\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-20.md 의도 없는 서식(emphasis) — \"1 commit\"",
+      "textEn": "warn     · Anchor/2026-09-20.md unintended markup (emphasis) — \"1 commit\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-20.md 의도 없는 서식(emphasis) — \"2 commits\"",
+      "textEn": "warn     · Anchor/2026-09-20.md unintended markup (emphasis) — \"2 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-21.md 의도 없는 서식(emphasis) — \"커밋 1개\"",
+      "textEn": "warn     · Anchor/2026-09-21.md unintended markup (emphasis) — \"커밋 1개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-21.md 의도 없는 서식(emphasis) — \"커밋 4개\"",
+      "textEn": "warn     · Anchor/2026-09-21.md unintended markup (emphasis) — \"커밋 4개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-21.md 의도 없는 서식(emphasis) — \"커밋 2개\"",
+      "textEn": "warn     · Anchor/2026-09-21.md unintended markup (emphasis) — \"커밋 2개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-21.md 의도 없는 서식(emphasis) — \"커밋 1개\"",
+      "textEn": "warn     · Anchor/2026-09-21.md unintended markup (emphasis) — \"커밋 1개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-21.md 의도 없는 서식(emphasis) — \"1 commit\"",
+      "textEn": "warn     · Anchor/2026-09-21.md unintended markup (emphasis) — \"1 commit\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-21.md 의도 없는 서식(emphasis) — \"4 commits\"",
+      "textEn": "warn     · Anchor/2026-09-21.md unintended markup (emphasis) — \"4 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-21.md 의도 없는 서식(emphasis) — \"2 commits\"",
+      "textEn": "warn     · Anchor/2026-09-21.md unintended markup (emphasis) — \"2 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-21.md 의도 없는 서식(emphasis) — \"1 commit\"",
+      "textEn": "warn     · Anchor/2026-09-21.md unintended markup (emphasis) — \"1 commit\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-22.md 의도 없는 서식(emphasis) — \"커밋 1개\"",
+      "textEn": "warn     · Anchor/2026-09-22.md unintended markup (emphasis) — \"커밋 1개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-22.md 의도 없는 서식(emphasis) — \"커밋 2개\"",
+      "textEn": "warn     · Anchor/2026-09-22.md unintended markup (emphasis) — \"커밋 2개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-22.md 의도 없는 서식(emphasis) — \"커밋 2개\"",
+      "textEn": "warn     · Anchor/2026-09-22.md unintended markup (emphasis) — \"커밋 2개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-22.md 의도 없는 서식(emphasis) — \"커밋 2개\"",
+      "textEn": "warn     · Anchor/2026-09-22.md unintended markup (emphasis) — \"커밋 2개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-22.md 의도 없는 서식(emphasis) — \"1 commit\"",
+      "textEn": "warn     · Anchor/2026-09-22.md unintended markup (emphasis) — \"1 commit\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-22.md 의도 없는 서식(emphasis) — \"2 commits\"",
+      "textEn": "warn     · Anchor/2026-09-22.md unintended markup (emphasis) — \"2 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-22.md 의도 없는 서식(emphasis) — \"2 commits\"",
+      "textEn": "warn     · Anchor/2026-09-22.md unintended markup (emphasis) — \"2 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · Anchor/2026-09-22.md 의도 없는 서식(emphasis) — \"2 commits\"",
+      "textEn": "warn     · Anchor/2026-09-22.md unintended markup (emphasis) — \"2 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-10.md 의도 없는 서식(emphasis) — \"커밋 7개\"",
+      "textEn": "warn     · apart/2026-09-10.md unintended markup (emphasis) — \"커밋 7개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-10.md 의도 없는 서식(emphasis) — \"커밋 4개\"",
+      "textEn": "warn     · apart/2026-09-10.md unintended markup (emphasis) — \"커밋 4개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-10.md 의도 없는 서식(emphasis) — \"커밋 1개\"",
+      "textEn": "warn     · apart/2026-09-10.md unintended markup (emphasis) — \"커밋 1개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-10.md 의도 없는 서식(emphasis) — \"커밋 1개\"",
+      "textEn": "warn     · apart/2026-09-10.md unintended markup (emphasis) — \"커밋 1개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-10.md 의도 없는 서식(emphasis) — \"커밋 1개\"",
+      "textEn": "warn     · apart/2026-09-10.md unintended markup (emphasis) — \"커밋 1개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-10.md 의도 없는 서식(emphasis) — \"7 commits\"",
+      "textEn": "warn     · apart/2026-09-10.md unintended markup (emphasis) — \"7 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-10.md 의도 없는 서식(emphasis) — \"4 commits\"",
+      "textEn": "warn     · apart/2026-09-10.md unintended markup (emphasis) — \"4 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-10.md 의도 없는 서식(emphasis) — \"1 commit\"",
+      "textEn": "warn     · apart/2026-09-10.md unintended markup (emphasis) — \"1 commit\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-10.md 의도 없는 서식(emphasis) — \"1 commit\"",
+      "textEn": "warn     · apart/2026-09-10.md unintended markup (emphasis) — \"1 commit\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-10.md 의도 없는 서식(emphasis) — \"1 commit\"",
+      "textEn": "warn     · apart/2026-09-10.md unintended markup (emphasis) — \"1 commit\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-11.md 의도 없는 서식(emphasis) — \"커밋 10개\"",
+      "textEn": "warn     · apart/2026-09-11.md unintended markup (emphasis) — \"커밋 10개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-11.md 의도 없는 서식(emphasis) — \"커밋 1개\"",
+      "textEn": "warn     · apart/2026-09-11.md unintended markup (emphasis) — \"커밋 1개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-11.md 의도 없는 서식(emphasis) — \"커밋 5개\"",
+      "textEn": "warn     · apart/2026-09-11.md unintended markup (emphasis) — \"커밋 5개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-11.md 의도 없는 서식(emphasis) — \"10 commits\"",
+      "textEn": "warn     · apart/2026-09-11.md unintended markup (emphasis) — \"10 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-11.md 의도 없는 서식(emphasis) — \"1 commit\"",
+      "textEn": "warn     · apart/2026-09-11.md unintended markup (emphasis) — \"1 commit\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-11.md 의도 없는 서식(emphasis) — \"5 commits\"",
+      "textEn": "warn     · apart/2026-09-11.md unintended markup (emphasis) — \"5 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-12.md 의도 없는 서식(emphasis) — \"커밋 3개\"",
+      "textEn": "warn     · apart/2026-09-12.md unintended markup (emphasis) — \"커밋 3개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-12.md 의도 없는 서식(emphasis) — \"커밋 2개\"",
+      "textEn": "warn     · apart/2026-09-12.md unintended markup (emphasis) — \"커밋 2개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-12.md 의도 없는 서식(emphasis) — \"커밋 1개\"",
+      "textEn": "warn     · apart/2026-09-12.md unintended markup (emphasis) — \"커밋 1개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-12.md 의도 없는 서식(emphasis) — \"커밋 1개\"",
+      "textEn": "warn     · apart/2026-09-12.md unintended markup (emphasis) — \"커밋 1개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-12.md 의도 없는 서식(emphasis) — \"3 commits\"",
+      "textEn": "warn     · apart/2026-09-12.md unintended markup (emphasis) — \"3 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-12.md 의도 없는 서식(emphasis) — \"2 commits\"",
+      "textEn": "warn     · apart/2026-09-12.md unintended markup (emphasis) — \"2 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-12.md 의도 없는 서식(emphasis) — \"1 commit\"",
+      "textEn": "warn     · apart/2026-09-12.md unintended markup (emphasis) — \"1 commit\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-12.md 의도 없는 서식(emphasis) — \"1 commit\"",
+      "textEn": "warn     · apart/2026-09-12.md unintended markup (emphasis) — \"1 commit\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-15.md 의도 없는 서식(emphasis) — \"커밋 2개\"",
+      "textEn": "warn     · apart/2026-09-15.md unintended markup (emphasis) — \"커밋 2개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-15.md 의도 없는 서식(emphasis) — \"커밋 1개\"",
+      "textEn": "warn     · apart/2026-09-15.md unintended markup (emphasis) — \"커밋 1개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-15.md 의도 없는 서식(emphasis) — \"커밋 2개\"",
+      "textEn": "warn     · apart/2026-09-15.md unintended markup (emphasis) — \"커밋 2개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-15.md 의도 없는 서식(emphasis) — \"2 commits\"",
+      "textEn": "warn     · apart/2026-09-15.md unintended markup (emphasis) — \"2 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-15.md 의도 없는 서식(emphasis) — \"1 commit\"",
+      "textEn": "warn     · apart/2026-09-15.md unintended markup (emphasis) — \"1 commit\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-09-15.md 의도 없는 서식(emphasis) — \"2 commits\"",
+      "textEn": "warn     · apart/2026-09-15.md unintended markup (emphasis) — \"2 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-10-06.md 의도 없는 서식(emphasis) — \"커밋 4개\"",
+      "textEn": "warn     · apart/2026-10-06.md unintended markup (emphasis) — \"커밋 4개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-10-06.md 의도 없는 서식(emphasis) — \"4 commits\"",
+      "textEn": "warn     · apart/2026-10-06.md unintended markup (emphasis) — \"4 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-10-15.md 의도 없는 서식(emphasis) — \"커밋 2개\"",
+      "textEn": "warn     · apart/2026-10-15.md unintended markup (emphasis) — \"커밋 2개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · apart/2026-10-15.md 의도 없는 서식(emphasis) — \"2 commits\"",
+      "textEn": "warn     · apart/2026-10-15.md unintended markup (emphasis) — \"2 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · lie-detective/2026-10-10.md 의도 없는 서식(emphasis) — \"커밋 9개\"",
+      "textEn": "warn     · lie-detective/2026-10-10.md unintended markup (emphasis) — \"커밋 9개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · lie-detective/2026-10-10.md 의도 없는 서식(emphasis) — \"9 commits\"",
+      "textEn": "warn     · lie-detective/2026-10-10.md unintended markup (emphasis) — \"9 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-11.md 의도 없는 서식(emphasis) — \"커밋 16개\"",
+      "textEn": "warn     · vibelog/2026-09-11.md unintended markup (emphasis) — \"커밋 16개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-11.md 의도 없는 서식(emphasis) — \"커밋 1개\"",
+      "textEn": "warn     · vibelog/2026-09-11.md unintended markup (emphasis) — \"커밋 1개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-11.md 의도 없는 서식(emphasis) — \"16 commits\"",
+      "textEn": "warn     · vibelog/2026-09-11.md unintended markup (emphasis) — \"16 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-11.md 의도 없는 서식(emphasis) — \"1 commit\"",
+      "textEn": "warn     · vibelog/2026-09-11.md unintended markup (emphasis) — \"1 commit\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-12.md 의도 없는 서식(emphasis) — \"커밋 7개\"",
+      "textEn": "warn     · vibelog/2026-09-12.md unintended markup (emphasis) — \"커밋 7개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-12.md 의도 없는 서식(emphasis) — \"커밋 1개\"",
+      "textEn": "warn     · vibelog/2026-09-12.md unintended markup (emphasis) — \"커밋 1개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-12.md 의도 없는 서식(emphasis) — \"커밋 3개\"",
+      "textEn": "warn     · vibelog/2026-09-12.md unintended markup (emphasis) — \"커밋 3개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-12.md 의도 없는 서식(emphasis) — \"7 commits\"",
+      "textEn": "warn     · vibelog/2026-09-12.md unintended markup (emphasis) — \"7 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-12.md 의도 없는 서식(emphasis) — \"1 commit\"",
+      "textEn": "warn     · vibelog/2026-09-12.md unintended markup (emphasis) — \"1 commit\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-12.md 의도 없는 서식(emphasis) — \"3 commits\"",
+      "textEn": "warn     · vibelog/2026-09-12.md unintended markup (emphasis) — \"3 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-13.md 의도 없는 서식(emphasis) — \"커밋 6개\"",
+      "textEn": "warn     · vibelog/2026-09-13.md unintended markup (emphasis) — \"커밋 6개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-13.md 의도 없는 서식(emphasis) — \"커밋 6개\"",
+      "textEn": "warn     · vibelog/2026-09-13.md unintended markup (emphasis) — \"커밋 6개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-13.md 의도 없는 서식(emphasis) — \"커밋 2개\"",
+      "textEn": "warn     · vibelog/2026-09-13.md unintended markup (emphasis) — \"커밋 2개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-13.md 의도 없는 서식(emphasis) — \"6 commits\"",
+      "textEn": "warn     · vibelog/2026-09-13.md unintended markup (emphasis) — \"6 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-13.md 의도 없는 서식(emphasis) — \"6 commits\"",
+      "textEn": "warn     · vibelog/2026-09-13.md unintended markup (emphasis) — \"6 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-13.md 의도 없는 서식(emphasis) — \"2 commits\"",
+      "textEn": "warn     · vibelog/2026-09-13.md unintended markup (emphasis) — \"2 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-16.md 의도 없는 서식(emphasis) — \"커밋 8개\"",
+      "textEn": "warn     · vibelog/2026-09-16.md unintended markup (emphasis) — \"커밋 8개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-16.md 의도 없는 서식(emphasis) — \"커밋 3개\"",
+      "textEn": "warn     · vibelog/2026-09-16.md unintended markup (emphasis) — \"커밋 3개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-16.md 의도 없는 서식(emphasis) — \"커밋 1개\"",
+      "textEn": "warn     · vibelog/2026-09-16.md unintended markup (emphasis) — \"커밋 1개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-16.md 의도 없는 서식(emphasis) — \"8 commits\"",
+      "textEn": "warn     · vibelog/2026-09-16.md unintended markup (emphasis) — \"8 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-16.md 의도 없는 서식(emphasis) — \"3 commits\"",
+      "textEn": "warn     · vibelog/2026-09-16.md unintended markup (emphasis) — \"3 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-09-16.md 의도 없는 서식(emphasis) — \"1 commit\"",
+      "textEn": "warn     · vibelog/2026-09-16.md unintended markup (emphasis) — \"1 commit\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-10-07.md 의도 없는 서식(emphasis) — \"커밋 3개\"",
+      "textEn": "warn     · vibelog/2026-10-07.md unintended markup (emphasis) — \"커밋 3개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-10-07.md 의도 없는 서식(emphasis) — \"3 commits\"",
+      "textEn": "warn     · vibelog/2026-10-07.md unintended markup (emphasis) — \"3 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-10-11.md 의도 없는 서식(emphasis) — \"커밋 17개\"",
+      "textEn": "warn     · vibelog/2026-10-11.md unintended markup (emphasis) — \"커밋 17개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-10-11.md 의도 없는 서식(emphasis) — \"17 commits\"",
+      "textEn": "warn     · vibelog/2026-10-11.md unintended markup (emphasis) — \"17 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-10-12.md 의도 없는 서식(emphasis) — \"커밋 2개\"",
+      "textEn": "warn     · vibelog/2026-10-12.md unintended markup (emphasis) — \"커밋 2개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-10-12.md 의도 없는 서식(emphasis) — \"2 commits\"",
+      "textEn": "warn     · vibelog/2026-10-12.md unintended markup (emphasis) — \"2 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-10-13.md 의도 없는 서식(emphasis) — \"커밋 4개\"",
+      "textEn": "warn     · vibelog/2026-10-13.md unintended markup (emphasis) — \"커밋 4개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-10-13.md 의도 없는 서식(emphasis) — \"커밋 1개\"",
+      "textEn": "warn     · vibelog/2026-10-13.md unintended markup (emphasis) — \"커밋 1개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-10-13.md 의도 없는 서식(emphasis) — \"4 commits\"",
+      "textEn": "warn     · vibelog/2026-10-13.md unintended markup (emphasis) — \"4 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-10-13.md 의도 없는 서식(emphasis) — \"1 commit\"",
+      "textEn": "warn     · vibelog/2026-10-13.md unintended markup (emphasis) — \"1 commit\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-10-15.md 의도 없는 서식(emphasis) — \"커밋 4개\"",
+      "textEn": "warn     · vibelog/2026-10-15.md unintended markup (emphasis) — \"커밋 4개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-10-15.md 의도 없는 서식(emphasis) — \"4 commits\"",
+      "textEn": "warn     · vibelog/2026-10-15.md unintended markup (emphasis) — \"4 commits\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-10-16.md 의도 없는 서식(emphasis) — \"커밋 4개\"",
+      "textEn": "warn     · vibelog/2026-10-16.md unintended markup (emphasis) — \"커밋 4개\"",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "warn     · vibelog/2026-10-16.md 의도 없는 서식(emphasis) — \"4 commits\"",
+      "textEn": "warn     · vibelog/2026-10-16.md unintended markup (emphasis) — \"4 commits\"",
+      "kind": "fail",
       "log": "devlog"
     },
     {
@@ -71,8 +652,13 @@
       "log": "devlog"
     },
     {
-      "text": "channel  · jessi-studynote-yt/2026-12-21 게시물 3개, 작업 기록 8개로 채널로그 (ko, en) · 맥락을 본 세션이 씀 · 64개는 다음 글로",
-      "textEn": "channel  · jessi-studynote-yt/2026-12-21 channel log from 3 posts (ko, en) · written by a session that read the context · 64 held for later",
+      "text": "collect  · 채널 2개, 글이 안 된 게시물 3개",
+      "textEn": "collect  · 2 channels, 3 posts not yet in a log",
+      "log": "channel"
+    },
+    {
+      "text": "wait     · jessi-studynote-yt 글이 안 된 게시물 3개, 작업 기록 73개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
+      "textEn": "wait     · jessi-studynote-yt 3 posts not yet in a log — a session writes one once they share a thread",
       "log": "channel"
     },
     {
@@ -82,8 +668,8 @@
     }
   ],
   "sections": {
-    "devlog": "2026-12-19T19:05:14.035Z",
-    "channel": "2026-12-20T17:20:22.809Z",
+    "devlog": "2026-12-20T19:19:36.788Z",
+    "channel": "2026-12-20T19:19:36.788Z",
     "lab": "2026-12-14T15:11:20.560Z"
   }
 }

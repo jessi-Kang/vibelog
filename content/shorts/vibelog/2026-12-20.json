@@ -1,0 +1,1391 @@
+{
+  "template": "ship-it",
+  "music": "calm",
+  "theme": "terminal",
+  "repo": "vibelog",
+  "date": "2026-12-20",
+  "day": 37,
+  "lines": [
+    {
+      "scene": "hook",
+      "ko": "채널 페이지에서 디자인 가이드를 읽어요.",
+      "en": "Read my design guide right on the channel page.",
+      "keywords": [
+        "디자인 가이드를"
+      ],
+      "keywordsEn": [
+        "design guide"
+      ],
+      "koLines": [
+        "채널 페이지에서",
+        "디자인 가이드를",
+        "읽어요."
+      ],
+      "enLines": [
+        "Read my design guide",
+        "right on the",
+        "channel page."
+      ]
+    },
+    {
+      "scene": "build",
+      "ko": "스터디노트 영상을 만들 때 따르는 디자인 문서가 있어요.",
+      "en": "I follow design docs when making my Studynote videos.",
+      "keywords": [
+        "디자인 문서가"
+      ],
+      "keywordsEn": [
+        "design docs"
+      ],
+      "koLines": [
+        "스터디노트 영상을 만들 때",
+        "따르는 디자인 문서가 있어요."
+      ],
+      "enLines": [
+        "I follow design docs when",
+        "making my Studynote videos."
+      ],
+      "art": "a closed notebook resting inside a locked drawer",
+      "icon": {
+        "name": "tabler:lock",
+        "paths": [
+          {
+            "d": "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"
+          },
+          {
+            "d": "M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "그 문서는 비공개 레포에 있어서 사이트에서 볼 수 없었어요.",
+      "en": "They sat in a private repo, so the site couldn't show them.",
+      "keywords": [
+        "비공개 레포에"
+      ],
+      "keywordsEn": [
+        "private repo"
+      ],
+      "koLines": [
+        "그 문서는 비공개 레포에 있어서",
+        "사이트에서 볼 수 없었어요."
+      ],
+      "enLines": [
+        "They sat in a private repo,",
+        "so the site couldn't show them."
+      ],
+      "art": "a closed notebook resting inside a locked drawer",
+      "icon": {
+        "name": "tabler:lock",
+        "paths": [
+          {
+            "d": "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"
+          },
+          {
+            "d": "M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "사이트 서버가 GitHub에서 그 문서를 직접 받아 와요.",
+      "en": "The site's server fetches those docs from GitHub.",
+      "keywords": [
+        "GitHub에서"
+      ],
+      "keywordsEn": [
+        "from GitHub."
+      ],
+      "koLines": [
+        "사이트 서버가 GitHub에서",
+        "그 문서를 직접 받아 와요."
+      ],
+      "enLines": [
+        "The site's server fetches",
+        "those docs from GitHub."
+      ],
+      "diagram": {
+        "kind": "pipeline",
+        "labels": [
+          "비공개 레포 원본",
+          "서버가 받기",
+          "10분 저장",
+          "채널 페이지"
+        ],
+        "labelsEn": [
+          "Private repo",
+          "Server fetches",
+          "Kept 10 min",
+          "Channel page"
+        ],
+        "icons": [
+          {
+            "name": "tabler:lock",
+            "paths": [
+              {
+                "d": "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"
+              },
+              {
+                "d": "M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:server",
+            "paths": [
+              {
+                "d": "M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm0 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm4-7v.01M7 16v.01"
+              }
+            ]
+          },
+          {
+            "name": "tabler:clock",
+            "paths": [
+              {
+                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"
+              },
+              {
+                "d": "M12 7v5l3 3"
+              }
+            ]
+          },
+          {
+            "name": "tabler:layout",
+            "paths": [
+              {
+                "d": "M4 6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm0 9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm10-9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "받아 온 문서가 채널 페이지의 탭에 나와요.",
+      "en": "They then show up in a tab on the channel page.",
+      "keywords": [
+        "채널 페이지의 탭에"
+      ],
+      "keywordsEn": [
+        "a tab"
+      ],
+      "koLines": [
+        "받아 온 문서가",
+        "채널 페이지의 탭에 나와요."
+      ],
+      "enLines": [
+        "They then show up in a tab",
+        "on the channel page."
+      ],
+      "diagram": {
+        "kind": "pipeline",
+        "labels": [
+          "비공개 레포 원본",
+          "서버가 받기",
+          "10분 저장",
+          "채널 페이지"
+        ],
+        "labelsEn": [
+          "Private repo",
+          "Server fetches",
+          "Kept 10 min",
+          "Channel page"
+        ],
+        "icons": [
+          {
+            "name": "tabler:lock",
+            "paths": [
+              {
+                "d": "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"
+              },
+              {
+                "d": "M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:server",
+            "paths": [
+              {
+                "d": "M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm0 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm4-7v.01M7 16v.01"
+              }
+            ]
+          },
+          {
+            "name": "tabler:clock",
+            "paths": [
+              {
+                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"
+              },
+              {
+                "d": "M12 7v5l3 3"
+              }
+            ]
+          },
+          {
+            "name": "tabler:layout",
+            "paths": [
+              {
+                "d": "M4 6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm0 9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm10-9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "탭에서 두 문서 중 하나를 고를 수 있어요.",
+      "en": "In the tab you can pick one of two docs.",
+      "keywords": [
+        "두 문서 중"
+      ],
+      "keywordsEn": [
+        "one of two docs."
+      ],
+      "koLines": [
+        "탭에서 두 문서 중",
+        "하나를 고를 수 있어요."
+      ],
+      "enLines": [
+        "In the tab you can pick",
+        "one of two docs."
+      ],
+      "screen": "/channels",
+      "find": "디자인 가이드",
+      "findEn": "design guide",
+      "shot": "focus"
+    },
+    {
+      "scene": "demo",
+      "ko": "오른쪽 위에는 그 문서의 버전과 갱신일이 나와요.",
+      "en": "Its version and last-updated date show in the top right.",
+      "keywords": [
+        "버전과 갱신일이"
+      ],
+      "keywordsEn": [
+        "version",
+        "last-updated date"
+      ],
+      "koLines": [
+        "오른쪽 위에는 그 문서의",
+        "버전과 갱신일이 나와요."
+      ],
+      "enLines": [
+        "Its version and last-updated",
+        "date show in the top right."
+      ],
+      "screen": "/channels",
+      "find": "디자인 가이드",
+      "findEn": "design guide",
+      "shot": "focus"
+    },
+    {
+      "scene": "demo",
+      "ko": "문서를 고치면 늦어도 10분 안에 화면도 바뀌고요.",
+      "en": "If I edit the docs, the page changes within 10 minutes.",
+      "keywords": [
+        "10분 안에"
+      ],
+      "keywordsEn": [
+        "within 10 minutes."
+      ],
+      "koLines": [
+        "문서를 고치면 늦어도",
+        "10분 안에 화면도 바뀌고요."
+      ],
+      "enLines": [
+        "If I edit the docs, the page",
+        "changes within 10 minutes."
+      ],
+      "stat": "10분",
+      "statEn": "10 minutes",
+      "icon": {
+        "name": "tabler:clock",
+        "paths": [
+          {
+            "d": "M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"
+          },
+          {
+            "d": "M12 7v5l3 3"
+          }
+        ]
+      },
+      "motif": "late"
+    },
+    {
+      "scene": "fail",
+      "ko": "디자인 문서에는 100줄이 넘는 표도 있어요.",
+      "en": "The design docs have tables over 100 rows long.",
+      "keywords": [
+        "100줄이 넘는 표도"
+      ],
+      "keywordsEn": [
+        "over 100 rows"
+      ],
+      "koLines": [
+        "디자인 문서에는",
+        "100줄이 넘는 표도 있어요."
+      ],
+      "enLines": [
+        "The design docs have tables",
+        "over 100 rows long."
+      ],
+      "diagram": {
+        "kind": "fork",
+        "labels": [
+          "표 머리글",
+          "위에 붙음",
+          "사라짐",
+          "표 안에서 내림",
+          "페이지를 내림"
+        ],
+        "labelsEn": [
+          "Table header",
+          "Stays on top",
+          "Disappears",
+          "Scroll the table",
+          "Scroll the page"
+        ],
+        "pick": 2
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "페이지를 내리면 표 맨 위 머리글이 같이 올라가 사라졌어요.",
+      "en": "Scroll down the page, and the column names scrolled away.",
+      "keywords": [
+        "머리글이",
+        "사라졌어요."
+      ],
+      "keywordsEn": [
+        "column names",
+        "scrolled away."
+      ],
+      "koLines": [
+        "페이지를 내리면 표 맨 위",
+        "머리글이 같이 올라가 사라졌어요."
+      ],
+      "enLines": [
+        "Scroll down the page, and",
+        "the column names scrolled away."
+      ],
+      "diagram": {
+        "kind": "fork",
+        "labels": [
+          "표 머리글",
+          "위에 붙음",
+          "사라짐",
+          "표 안에서 내림",
+          "페이지를 내림"
+        ],
+        "labelsEn": [
+          "Table header",
+          "Stays on top",
+          "Disappears",
+          "Scroll the table",
+          "Scroll the page"
+        ],
+        "pick": 2
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "표 머리글과 똑같은 줄을 하나 더 만들었어요.",
+      "en": "I made a copy of the table's header row.",
+      "keywords": [
+        "똑같은 줄을"
+      ],
+      "keywordsEn": [
+        "a copy"
+      ],
+      "koLines": [
+        "표 머리글과 똑같은 줄을",
+        "하나 더 만들었어요."
+      ],
+      "enLines": [
+        "I made a copy of",
+        "the table's header row."
+      ],
+      "diagram": {
+        "kind": "beforeafter",
+        "labels": [
+          "페이지 내리기",
+          "머리글 사라짐",
+          "머리글 사본",
+          "화면 위에 붙음"
+        ],
+        "labelsEn": [
+          "Scroll page",
+          "Header gone",
+          "Header copy",
+          "Stays on top"
+        ],
+        "icons": [
+          {
+            "name": "tabler:arrow-down",
+            "paths": [
+              {
+                "d": "M12 5v14m6-6l-6 6m-6-6l6 6"
+              }
+            ]
+          },
+          {
+            "name": "tabler:eye-off",
+            "paths": [
+              {
+                "d": "M10.585 10.587a2 2 0 0 0 2.829 2.828"
+              },
+              {
+                "d": "M16.681 16.673A8.7 8.7 0 0 1 12 18q-5.4 0-9-6q1.908-3.18 4.32-4.674m2.86-1.146A9 9 0 0 1 12 6q5.4 0 9 6q-1 1.665-2.138 2.87M3 3l18 18"
+              }
+            ]
+          },
+          {
+            "name": "tabler:copy",
+            "paths": [
+              {
+                "d": "M7 9.667A2.667 2.667 0 0 1 9.667 7h8.666A2.667 2.667 0 0 1 21 9.667v8.666A2.667 2.667 0 0 1 18.333 21H9.667A2.667 2.667 0 0 1 7 18.333z"
+              },
+              {
+                "d": "M4.012 16.737A2 2 0 0 1 3 15V5c0-1.1.9-2 2-2h10c.75 0 1.158.385 1.5 1"
+              }
+            ]
+          },
+          {
+            "name": "tabler:pin",
+            "paths": [
+              {
+                "d": "m15 4.5l-4 4L7 10l-1.5 1.5l7 7L14 17l1.5-4l4-4M9 15l-4.5 4.5M14.5 4L20 9.5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "표를 내려 읽는 동안 그 줄이 메뉴 바로 아래에 떠 있어요.",
+      "en": "As you read down, it stays just under the site menu.",
+      "keywords": [
+        "메뉴 바로 아래에"
+      ],
+      "keywordsEn": [
+        "just under the site menu."
+      ],
+      "koLines": [
+        "표를 내려 읽는 동안 그 줄이",
+        "메뉴 바로 아래에 떠 있어요."
+      ],
+      "enLines": [
+        "As you read down, it stays",
+        "just under the site menu."
+      ],
+      "diagram": {
+        "kind": "beforeafter",
+        "labels": [
+          "페이지 내리기",
+          "머리글 사라짐",
+          "머리글 사본",
+          "화면 위에 붙음"
+        ],
+        "labelsEn": [
+          "Scroll page",
+          "Header gone",
+          "Header copy",
+          "Stays on top"
+        ],
+        "icons": [
+          {
+            "name": "tabler:arrow-down",
+            "paths": [
+              {
+                "d": "M12 5v14m6-6l-6 6m-6-6l6 6"
+              }
+            ]
+          },
+          {
+            "name": "tabler:eye-off",
+            "paths": [
+              {
+                "d": "M10.585 10.587a2 2 0 0 0 2.829 2.828"
+              },
+              {
+                "d": "M16.681 16.673A8.7 8.7 0 0 1 12 18q-5.4 0-9-6q1.908-3.18 4.32-4.674m2.86-1.146A9 9 0 0 1 12 6q5.4 0 9 6q-1 1.665-2.138 2.87M3 3l18 18"
+              }
+            ]
+          },
+          {
+            "name": "tabler:copy",
+            "paths": [
+              {
+                "d": "M7 9.667A2.667 2.667 0 0 1 9.667 7h8.666A2.667 2.667 0 0 1 21 9.667v8.666A2.667 2.667 0 0 1 18.333 21H9.667A2.667 2.667 0 0 1 7 18.333z"
+              },
+              {
+                "d": "M4.012 16.737A2 2 0 0 1 3 15V5c0-1.1.9-2 2-2h10c.75 0 1.158.385 1.5 1"
+              }
+            ]
+          },
+          {
+            "name": "tabler:pin",
+            "paths": [
+              {
+                "d": "m15 4.5l-4 4L7 10l-1.5 1.5l7 7L14 17l1.5-4l4-4M9 15l-4.5 4.5M14.5 4L20 9.5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "next",
+      "ko": "다음에 디자인 문서가 고쳐지면 탭을 열어 볼게요.",
+      "en": "When the docs next change, I'll open the tab again.",
+      "keywords": [
+        "탭을 열어"
+      ],
+      "keywordsEn": [
+        "open the tab"
+      ],
+      "koLines": [
+        "다음에 디자인 문서가 고쳐지면",
+        "탭을 열어 볼게요."
+      ],
+      "enLines": [
+        "When the docs next change,",
+        "I'll open the tab again."
+      ],
+      "icon": {
+        "name": "tabler:calendar-time",
+        "paths": [
+          {
+            "d": "M11.795 21H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"
+          },
+          {
+            "d": "M14 18a4 4 0 1 0 8 0a4 4 0 1 0-8 0m1-15v4M7 3v4m-4 4h16"
+          },
+          {
+            "d": "M18 16.496V18l1 1"
+          }
+        ]
+      },
+      "motif": "watch"
+    },
+    {
+      "scene": "next",
+      "ko": "갱신일이 10분 안에 바뀌는지 보려고요.",
+      "en": "I want to see its date change within 10 minutes.",
+      "keywords": [
+        "10분 안에"
+      ],
+      "keywordsEn": [
+        "within 10 minutes."
+      ],
+      "koLines": [
+        "갱신일이 10분 안에",
+        "바뀌는지 보려고요."
+      ],
+      "enLines": [
+        "I want to see its date change",
+        "within 10 minutes."
+      ],
+      "icon": {
+        "name": "tabler:calendar-time",
+        "paths": [
+          {
+            "d": "M11.795 21H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"
+          },
+          {
+            "d": "M14 18a4 4 0 1 0 8 0a4 4 0 1 0-8 0m1-15v4M7 3v4m-4 4h16"
+          },
+          {
+            "d": "M18 16.496V18l1 1"
+          }
+        ]
+      },
+      "motif": "watch"
+    },
+    {
+      "scene": "end",
+      "ko": "스터디노트 영상의 디자인 원칙이 채널 페이지 탭에 있어요.",
+      "en": "My Studynote design rules are on the channel page now.",
+      "keywords": [
+        "디자인 원칙이"
+      ],
+      "keywordsEn": [
+        "design rules"
+      ],
+      "koLines": [
+        "스터디노트 영상의 디자인 원칙이",
+        "채널 페이지 탭에 있어요."
+      ],
+      "enLines": [
+        "My Studynote design rules",
+        "are on the channel page now."
+      ]
+    }
+  ],
+  "demo": {
+    "url": "https://vibelog.space",
+    "steps": []
+  },
+  "failCard": {
+    "title": "표 머리글이 사라졌다",
+    "titleEn": "The table header vanished",
+    "before": "페이지를 내리면 표 머리글이 같이 올라감",
+    "after": "사이트 머리글 아래에 같은 머리글을 띄움",
+    "beforeEn": "Scrolling the page pushed the table header away",
+    "afterEn": "A copy of the header floats below the site header"
+  },
+  "commits": [
+    [
+      "1c05621",
+      "design: 사이트 글자 크기를 12, 15, 18, 22 네 단계와 홈 숫자 34로 줄인다"
+    ],
+    [
+      "d0d3108",
+      "design: 디자인 가이드 문서의 가로 스크롤을 줄였다"
+    ],
+    [
+      "4ee5d77",
+      "design: 홈과 목록의 카드 사이를 카드 안 여백과 같은 18px로 넓힌다"
+    ],
+    [
+      "b43ccf0",
+      "fix: 작업 기록 뱃지와 거르기 칩 글자를 0.5px 단위로 맞춤"
+    ],
+    [
+      "fb78769",
+      "fix: 작업 기록 뱃지와 거르기 칩 글자를 반 단계 내림"
+    ],
+    [
+      "928b987",
+      "fix: 글 머리 카드와 첫 소제목 사이가 넓던 것을 고친다"
+    ],
+    [
+      "6ab3a51",
+      "design: 글자 크기를 박아 쓴 29곳을 크기 토큰으로 바꾼다"
+    ],
+    [
+      "aa7e4b0",
+      "docs: UI 검증 첫 단계에 스터디노트 디자인 원칙 확인을 넣는다"
+    ],
+    [
+      "d7c16bf",
+      "chore: 스터디노트 디자인 원칙이 바뀌면 세션 시작 때 알린다"
+    ],
+    [
+      "0d19a97",
+      "docs: apart, lie-detective, portfolio-tmp, Anchor 지난 글 28편의 소식마다 든 커밋을 적음"
+    ],
+    [
+      "c9f365d",
+      "docs: vibelog 지난 글 25편의 소식마다 든 커밋을 적음"
+    ],
+    [
+      "b23cb42",
+      "feat: 소식 커밋 수와 소식별 커밋 목록이 맞는지 커밋 때 검사"
+    ],
+    [
+      "f9e87e6",
+      "fix: 글 오른쪽 게시물 카드의 플랫폼 링크를 캡션에서 띄운다"
+    ],
+    [
+      "56503a2",
+      "fix: 작업 기록 종류 칩과 규칙 페이지 복사 버튼의 글자를 세로 가운데에 맞춘다"
+    ],
+    [
+      "ecebe49",
+      "fix: 작업 기록 종류 뱃지 글자를 판 세로 가운데에 맞춘다"
+    ],
+    [
+      "2d39c9d",
+      "design: 삽화 칸 끝 꺾쇠를 위아래 여백과 같은 거리에 둔다"
+    ],
+    [
+      "9e29766",
+      "docs: 9월부터 11월까지 글 28편의 그 밖의 소식을 줄임"
+    ],
+    [
+      "9b1fe9e",
+      "docs: 12월 글 17편의 그 밖의 소식을 줄임"
+    ],
+    [
+      "3ba3b12",
+      "fix: 유튜브 가로 영상 표지가 세로 칸에 잘리던 것을 고친다"
+    ],
+    [
+      "d3d0883",
+      "design: 펼친 작업 기록 본문을 문장 두세 개씩 문단으로 나눈다"
+    ],
+    [
+      "d90d7e9",
+      "fix: 작업 기록을 펼치면 검사·절차 뱃지 판이 보이지 않던 것을 고친다"
+    ],
+    [
+      "6b1fccc",
+      "docs: 삽화 지시문에서 글자 화살표를 빼고 정렬 기준을 넣는다"
+    ],
+    [
+      "0fe2971",
+      "design: 접힌 묶음 그림과 경고 수 그림의 줄을 맞춘다"
+    ],
+    [
+      "a22f088",
+      "design: 글 삽화를 그리기 전에 광학 정렬을 맞춘다"
+    ],
+    [
+      "6346bad",
+      "fix: 그 밖의 소식이 본문만큼 길어지던 것을 줄임"
+    ],
+    [
+      "6ea6296",
+      "fix: 글 페이지 오른쪽 칸이 길 때 본문 아래가 비던 것을 고침"
+    ],
+    [
+      "132c40b",
+      "design: 게시물 탭의 유튜브 가로 영상은 한 줄 전체에 16:9로 둔다"
+    ],
+    [
+      "34ab1c8",
+      "docs: 유튜브 첫 가로 긴 영상과 쇼츠 2편으로 채널로그를 쓴다"
+    ],
+    [
+      "cffc8c0",
+      "fix: 유튜브 가로 영상이 쇼츠로 적히던 것을 고친다"
+    ],
+    [
+      "eb310dd",
+      "feat: 작업 기록은 한 번에 하나만 펼친다"
+    ],
+    [
+      "6f0a3f7",
+      "feat: 키나 정보를 주어로 둔 물이 샌다는 빗댄 말도 표현 검사가 잡는다"
+    ],
+    [
+      "2b9b2b2",
+      "docs: 실험실 리서치 글에도 말맛을 적용한다"
+    ],
+    [
+      "68bc524",
+      "feat: 이미 받은 작업 기록에 그림 더하기"
+    ],
+    [
+      "493b213",
+      "design: 펼친 작업 기록 줄의 왼쪽 민트 막대를 빼고 바탕 톤으로 가른다"
+    ],
+    [
+      "a41acf4",
+      "design: 작업 기록 캡처를 원래 비율 그대로 보여 준다"
+    ],
+    [
+      "ddeb476",
+      "docs: 같은 영상을 두 채널에 올린 날의 채널로그 기준을 적는다"
+    ],
+    [
+      "9eb7955",
+      "design: 작업 기록 검색 칸이 날짜 묶음 옆 남는 폭을 채운다"
+    ],
+    [
+      "404fa9b",
+      "feat: 작업 기록 탭에 날짜 고르기, 검색, 종류 칩을 두고 기록을 한 줄로 접는다"
+    ],
+    [
+      "c7177bf",
+      "feat: 템플릿 커밋의 캡처를 작업 기록 그림으로 붙인다"
+    ],
+    [
+      "daf41bf",
+      "fix: 그림 없는 작업 기록을 받지 않는다"
+    ],
+    [
+      "398fb00",
+      "feat: 작업 기록 캡처를 템플릿 레포에서 받는다"
+    ],
+    [
+      "a2df441",
+      "feat: 작업 기록 캡처 주소가 https가 아니면 받지 않는다"
+    ],
+    [
+      "006683a",
+      "design: 점 레일이 여러 문서를 이어 붙인 화면에서 문서 제목과 섹션을 단계로 나눠 보여 준다"
+    ],
+    [
+      "a689d09",
+      "feat: 말맛 지표를 글마다 같은 자로 재는 스크립트를 둔다"
+    ],
+    [
+      "c28883e",
+      "fix: 디자인 가이드 목차 마지막 줄 아래 선이 판 테두리와 겹쳐 두 줄로 보이던 것"
+    ],
+    [
+      "a308292",
+      "feat: 디자인 가이드 문서 제목 아래에 접힌 목차를 두고 출처 줄을 뺀다"
+    ],
+    [
+      "6a815fb",
+      "design: 디자인 가이드 탭의 공유·눈 아이콘 간격을 다른 자리와 맞춤"
+    ],
+    [
+      "20da999",
+      "fix: 성과 탭 누적 값에 채널로그에 안 든 게시물도 더한다"
+    ],
+    [
+      "a59b764",
+      "design: 디자인 가이드 표 안의 세로 스크롤을 없애고 머리글 사본을 띄운다"
+    ],
+    [
+      "c989de7",
+      "design: 디자인 가이드 표의 머리글과 첫 칸을 밀어도 붙어 있게 한다"
+    ],
+    [
+      "0d573e0",
+      "fix: 디자인 가이드에 원문의 HTML 주석이 글자로 나오던 것을 감춘다"
+    ],
+    [
+      "b01d8ad",
+      "design: 점 레일 판을 넓혀 섹션 이름을 한 줄에 다 보인다"
+    ],
+    [
+      "630fb5a",
+      "fix: 점 레일 판의 긴 섹션 이름을 한 줄로 줄인다"
+    ],
+    [
+      "8307745",
+      "docs: 디자인 가이드 탭의 읽는 길을 CLAUDE.md에 적다"
+    ],
+    [
+      "117ad5d",
+      "feat: 채널 페이지에 디자인 가이드 탭을 둔다"
+    ],
+    [
+      "a086509",
+      "feat: 스터디노트 템플릿 레포의 디자인 문서를 서버에서 읽는다"
+    ],
+    [
+      "959a7a4",
+      "asset: 이미 나간 그림 설명을 말하듯 고쳐 씀"
+    ],
+    [
+      "81016c7",
+      "feat: 그림 설명에도 말맛 규칙을 넣다"
+    ],
+    [
+      "7aa47cd",
+      "feat: 세로로 이어 붙은 캡처를 잘라 옆으로 나란히 넣다"
+    ],
+    [
+      "d0504b4",
+      "asset: 12/20 채널로그에 모눈 캡처와 렌더 순서 그림을 넣다"
+    ],
+    [
+      "151a656",
+      "feat: 채널로그에 캡처와 다이어그램을 넣는 길을 만들다"
+    ],
+    [
+      "4fd902f",
+      "fix: 템플릿 레포 커밋을 읽지 않고 넘어가던 것을 고친다"
+    ],
+    [
+      "7d45335",
+      "feat: 템플릿 레포 커밋을 스터디노트 작업 기록으로 받는다"
+    ],
+    [
+      "0a5af8b",
+      "feat: 소개 글과 댓글 답글 초안에도 말맛 규칙을 넣는다"
+    ],
+    [
+      "86b5f03",
+      "docs: 채널로그 6편과 랩로그 3편을 말맛 기준으로 다시 쓴다"
+    ],
+    [
+      "76c7c1f",
+      "docs: 9월 데브로그 마지막 2편을 말맛 기준으로 다시 쓴다"
+    ],
+    [
+      "7407830",
+      "docs: 9월 데브로그 3편을 말맛 기준으로 다시 쓴다"
+    ],
+    [
+      "d64cc30",
+      "docs: 9월 데브로그 3편을 말맛 기준으로 다시 쓴다"
+    ],
+    [
+      "a50749c",
+      "docs: Anchor 9월 글 3편을 말맛 기준으로 다시 쓴다"
+    ],
+    [
+      "fdbe99a",
+      "docs: 9월 데브로그 10편을 말맛 기준으로 다시 쓴다"
+    ],
+    [
+      "6ce8547",
+      "docs: 10/6–10/10 데브로그와 소개 글 3편을 말맛 기준으로 다시 쓴다"
+    ],
+    [
+      "9f02ce3",
+      "docs: 10/11·10/12 데브로그를 말맛 기준으로 다시 쓰고 커밋 169개를 다 넣는다"
+    ],
+    [
+      "62cc9ff",
+      "docs: 10/13–10/18 데브로그 6편을 말맛 기준으로 다시 쓰고 커밋을 다 넣는다"
+    ],
+    [
+      "5f6fadc",
+      "docs: 10/19–10/23 데브로그 7편을 말맛 기준으로 다시 쓰고 커밋을 다 넣는다"
+    ],
+    [
+      "b58264e",
+      "docs: 10/24–11/14 데브로그 6편을 말맛 기준으로 다시 쓰고 커밋을 다 넣는다"
+    ],
+    [
+      "8809148",
+      "docs: 12/10·12/11 데브로그 5편을 말맛 기준으로 다시 쓰고 커밋을 다 넣는다"
+    ],
+    [
+      "1d943fc",
+      "docs: 12/12·12/13 데브로그 4편을 말맛 기준으로 다시 쓰고 커밋을 다 넣음"
+    ],
+    [
+      "d721401",
+      "docs: 다시 쓴 12/18·12/19 글의 소식마다 든 커밋을 적음"
+    ],
+    [
+      "47cdec6",
+      "docs: 12/14 데브로그 3편을 말맛 기준으로 다시 쓰고 커밋을 다 넣음"
+    ],
+    [
+      "831bdcf",
+      "docs: 12/17·12/19 글에 소식별 커밋을 적고 말풍선 자리를 문서에 남김"
+    ],
+    [
+      "b778012",
+      "feat: 그 밖의 소식 커밋 수에도 그 소식에 든 커밋 제목을 띄움"
+    ],
+    [
+      "18889c9",
+      "feat: 글 머리 커밋 수에 마우스를 올리면 그날 커밋 제목을 띄움"
+    ],
+    [
+      "989a958",
+      "docs: vibelog 12/15·12/16 데브로그를 말맛 기준으로 다시 쓰고 커밋을 다 넣음"
+    ],
+    [
+      "b4f9d13",
+      "docs: 12/17–12/19 데브로그 4편을 말맛 기준으로 다시 쓰고 커밋을 다 넣음"
+    ],
+    [
+      "851539a",
+      "design: 글 머리 커밋 수에서 커밋 제목을 보는 시안 두 가지"
+    ],
+    [
+      "afdfba6",
+      "feat: 글 지시문에 말맛 규칙과 커밋을 다 쓰는 규칙을 넣는다"
+    ],
+    [
+      "41bd4f3",
+      "docs: 12/17 글에 빠졌던 커밋을 모두 넣어 다시 짠다"
+    ],
+    [
+      "4d86959",
+      "docs: 12/17 유튜브 표지 글을 말맛 문체로 다시 쓴다"
+    ],
+    [
+      "5cf0c7f",
+      "docs: 12/18 데브로그에서 앞 문장에 이어지지 않는 문장을 고친다"
+    ],
+    [
+      "61f3463",
+      "docs: 스터디노트 채널로그 — 「そっくり韓国語」 2화와 모눈 맞춤"
+    ]
+  ],
+  "commitsEn": [
+    [
+      "1c05621",
+      "design: Reduce site font sizes to four steps (12, 15, 18, 22) and home number to 34"
+    ],
+    [
+      "d0d3108",
+      "design: Reduce horizontal scrolling in the design guide document"
+    ],
+    [
+      "4ee5d77",
+      "design: Widen spacing between home and list cards to 18px, matching inner card padding"
+    ],
+    [
+      "b43ccf0",
+      "fix: Align font size of work log badge and filter chips to 0.5px increments"
+    ],
+    [
+      "fb78769",
+      "fix: Step down font size of work log badge and filter chips by half a step"
+    ],
+    [
+      "928b987",
+      "fix: Fix excessive gap between post header card and first subheading"
+    ],
+    [
+      "6ab3a51",
+      "design: Replace hardcoded font sizes in 29 places with size tokens"
+    ],
+    [
+      "aa7e4b0",
+      "docs: Add Study Note design principle check to first step of UI verification"
+    ],
+    [
+      "d7c16bf",
+      "chore: Notify at session start when Study Note design principles change"
+    ],
+    [
+      "0d19a97",
+      "docs: Record commits for each update in 28 past apart, lie-detective, portfolio-tmp, and Anchor posts"
+    ],
+    [
+      "c9f365d",
+      "docs: Record commits for each update in 25 past vibelog posts"
+    ],
+    [
+      "b23cb42",
+      "feat: Check at commit time that update commit counts and per-update commit lists match"
+    ],
+    [
+      "f9e87e6",
+      "fix: Offset platform links in right-side post cards from captions on article pages"
+    ],
+    [
+      "56503a2",
+      "fix: Vertically center text of work log type chips and rules page copy buttons"
+    ],
+    [
+      "ecebe49",
+      "fix: Vertically center work log type badge text within its plate"
+    ],
+    [
+      "2d39c9d",
+      "design: Place end brackets of illustration slots at the same distance as top and bottom padding"
+    ],
+    [
+      "9e29766",
+      "docs: Trim other updates in 28 posts from September to November"
+    ],
+    [
+      "9b1fe9e",
+      "docs: Trim other updates in 17 December posts"
+    ],
+    [
+      "3ba3b12",
+      "fix: Fix YouTube landscape video thumbnails being cropped in portrait slots"
+    ],
+    [
+      "d3d0883",
+      "design: Split expanded work log body into paragraphs of two or three sentences each"
+    ],
+    [
+      "d90d7e9",
+      "fix: Fix inspection and procedure badge plate not visible when work log is expanded"
+    ],
+    [
+      "6b1fccc",
+      "docs: Remove text arrows from illustration prompts and add alignment criteria"
+    ],
+    [
+      "0fe2971",
+      "design: Align lines of collapsed group icon and warning count icon"
+    ],
+    [
+      "a22f088",
+      "design: Apply optical alignment before drawing article illustrations"
+    ],
+    [
+      "6346bad",
+      "fix: Trim other updates that grew as long as the body text"
+    ],
+    [
+      "6ea6296",
+      "fix: Fix empty space below body text when right column on article page is long"
+    ],
+    [
+      "132c40b",
+      "design: Show YouTube landscape videos on the posts tab at 16:9 across the full row"
+    ],
+    [
+      "34ab1c8",
+      "docs: Write channel log with two YouTube posts: a first long landscape video and a Short"
+    ],
+    [
+      "cffc8c0",
+      "fix: Fix YouTube landscape videos being recorded as Shorts"
+    ],
+    [
+      "eb310dd",
+      "feat: Expand only one work log at a time"
+    ],
+    [
+      "6f0a3f7",
+      "feat: Catch metaphors like 'water leaking' with a subject of keys or information in expression checks"
+    ],
+    [
+      "2b9b2b2",
+      "docs: Apply wordplay to lab research articles too"
+    ],
+    [
+      "68bc524",
+      "feat: Add drawings to already-received work logs"
+    ],
+    [
+      "493b213",
+      "design: Remove mint left bar from expanded work log rows and separate them with background tone"
+    ],
+    [
+      "a41acf4",
+      "design: Show work log captures at their original aspect ratio"
+    ],
+    [
+      "ddeb476",
+      "docs: Record channel log criteria for days when the same video was posted to two channels"
+    ],
+    [
+      "9eb7955",
+      "design: Fill remaining width beside date groups with work log search field"
+    ],
+    [
+      "404fa9b",
+      "feat: Add date picker, search, and type chips to work log tab and collapse records into one line"
+    ],
+    [
+      "c7177bf",
+      "feat: Attach captures from template commits as work log drawings"
+    ],
+    [
+      "daf41bf",
+      "fix: Reject work logs without drawings"
+    ],
+    [
+      "398fb00",
+      "feat: Receive work-log captures from the template repo"
+    ],
+    [
+      "a2df441",
+      "feat: Reject work-log capture URLs that aren't https"
+    ],
+    [
+      "006683a",
+      "design: On the multi-document dot rail, show document titles and sections as steps"
+    ],
+    [
+      "a689d09",
+      "feat: Add a script that measures voice metrics on every post with the same ruler"
+    ],
+    [
+      "c28883e",
+      "fix: Line under the last design-guide TOC entry overlapped the box border and showed as two lines"
+    ],
+    [
+      "a308292",
+      "feat: Add a collapsed TOC under the design-guide document title and drop the source line"
+    ],
+    [
+      "6a815fb",
+      "design: Align spacing of share and eye icons on the design-guide tab with other spots"
+    ],
+    [
+      "20da999",
+      "fix: Cumulative stats on the performance tab now include posts missing from the channel log"
+    ],
+    [
+      "a59b764",
+      "design: Remove vertical scroll in design-guide tables and show a floating header copy"
+    ],
+    [
+      "c989de7",
+      "design: Keep the design-guide table header and first column sticky when scrolling"
+    ],
+    [
+      "0d573e0",
+      "fix: Hide HTML comments from the original text that were showing up as literal characters in the design guide"
+    ],
+    [
+      "b01d8ad",
+      "design: Widen the dot rail panel so all section names fit on one line"
+    ],
+    [
+      "630fb5a",
+      "fix: Shorten long section names in the dot rail panel to a single line"
+    ],
+    [
+      "8307745",
+      "docs: Describe the design-guide tab reading path in CLAUDE.md"
+    ],
+    [
+      "117ad5d",
+      "feat: Add a design-guide tab to the channel page"
+    ],
+    [
+      "a086509",
+      "feat: Read design docs from the study-note template repo on the server"
+    ],
+    [
+      "959a7a4",
+      "asset: Rewrote an already-published image caption to sound more natural spoken"
+    ],
+    [
+      "81016c7",
+      "feat: Apply voice rules to image captions too"
+    ],
+    [
+      "7aa47cd",
+      "feat: Slice vertically stacked captures and place them side by side"
+    ],
+    [
+      "d0504b4",
+      "asset: Add grid capture and render-order diagram to the 12/20 channel log"
+    ],
+    [
+      "151a656",
+      "feat: Build a way to embed captures and diagrams in the channel log"
+    ],
+    [
+      "4fd902f",
+      "fix: Stop skipping template-repo commits when reading"
+    ],
+    [
+      "7d45335",
+      "feat: Receive template-repo commits as study-note work records"
+    ],
+    [
+      "0a5af8b",
+      "feat: Apply voice rules to the intro post and comment reply drafts"
+    ],
+    [
+      "86b5f03",
+      "docs: Rewrite 6 channel-log posts and 3 lab-log posts with voice criteria"
+    ],
+    [
+      "76c7c1f",
+      "docs: Rewrite the last 2 September devlogs with voice criteria"
+    ],
+    [
+      "7407830",
+      "docs: Rewrite 3 September devlogs with voice criteria"
+    ],
+    [
+      "d64cc30",
+      "docs: Rewrite 3 September devlogs with voice criteria"
+    ],
+    [
+      "a50749c",
+      "docs: Rewrite 3 Anchor September posts with voice criteria"
+    ],
+    [
+      "fdbe99a",
+      "docs: Rewrite 10 September devlogs with voice criteria"
+    ],
+    [
+      "6ce8547",
+      "docs: Rewrite 10/6–10/10 devlogs and 3 intro posts with voice criteria"
+    ],
+    [
+      "9f02ce3",
+      "docs: Rewrite 10/11 and 10/12 devlogs with voice criteria and include all 169 commits"
+    ],
+    [
+      "62cc9ff",
+      "docs: Rewrite 10/13–10/18 devlogs (6 posts) with voice criteria and include all commits"
+    ],
+    [
+      "5f6fadc",
+      "docs: Rewrite 10/19–10/23 devlogs (7 posts) with voice criteria and include all commits"
+    ],
+    [
+      "b58264e",
+      "docs: Rewrite 10/24–11/14 devlogs (6 posts) with voice criteria and include all commits"
+    ],
+    [
+      "8809148",
+      "docs: Rewrite 12/10 and 12/11 devlogs (5 posts) with voice criteria and include all commits"
+    ],
+    [
+      "1d943fc",
+      "docs: Rewrite 12/12 and 12/13 devlogs (4 posts) with voice criteria and include all commits"
+    ],
+    [
+      "d721401",
+      "docs: Record commits per update in the rewritten 12/18 and 12/19 posts"
+    ],
+    [
+      "47cdec6",
+      "docs: Rewrite 3 12/14 devlogs with voice criteria and include all commits"
+    ],
+    [
+      "831bdcf",
+      "docs: Add per-update commits to the 12/17 and 12/19 posts and keep speech-bubble spots in the doc"
+    ],
+    [
+      "b778012",
+      "feat: Show commit titles on hover for other-news commit counts"
+    ],
+    [
+      "18889c9",
+      "feat: Show that day's commit titles on hover over headline commit counts"
+    ],
+    [
+      "989a958",
+      "docs: Rewrite vibelog 12/15–12/16 devlogs in a lively voice and include all commits"
+    ],
+    [
+      "b4f9d13",
+      "docs: Rewrite four devlogs for 12/17–12/19 in a lively voice and include all commits"
+    ],
+    [
+      "851539a",
+      "design: Two mockups for viewing commit titles from headline commit counts"
+    ],
+    [
+      "afdfba6",
+      "feat: Add lively-voice and include-all-commits rules to the article prompt"
+    ],
+    [
+      "41bd4f3",
+      "docs: Rebuild the 12/17 article to include the commits it had missed"
+    ],
+    [
+      "4d86959",
+      "docs: Rewrite the 12/17 YouTube cover article in a lively voice"
+    ],
+    [
+      "5cf0c7f",
+      "docs: Fix sentences in the 12/18 devlog that don't follow from the previous one"
+    ],
+    [
+      "61f3463",
+      "docs: Study-note channel log — 「そっくり韓国語」 episode 2 and grid alignment"
+    ]
+  ],
+  "commitCount": 90,
+  "handle": "vibelog.space",
+  "captions": {
+    "ko": "스터디노트 영상의 디자인 가이드를 비공개 레포에서 꺼내 채널 페이지 탭으로 읽을 수 있게 됐어요. 서버가 GitHub 원본을 읽어 와서 고치면 10분 안에 바뀝니다.",
+    "en": "The design guide behind my Studynote videos now lives in a tab on the channel page. The server reads the original from GitHub, so edits show up within 10 minutes."
+  },
+  "hashtags": [
+    "#vibelog",
+    "#데브로그",
+    "#디자인시스템",
+    "#개발일지",
+    "#devlog",
+    "#designsystem",
+    "#buildinpublic"
+  ],
+  "media": {
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-20.mxw87609.poster.jpg?v=mxw89tvy",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-20.mxw87609.ko.mp4?v=mxw89vdr",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-20.mxw87609.ko.sm.mp4?v=mxw8a3xe",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-20.mxw87609.en.poster.jpg?v=mxw8cg0f",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-20.mxw87609.en.mp4?v=mxw8ci2n",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-20.mxw87609.en.sm.mp4?v=mxw8cqng"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "screens": [
+    {
+      "path": "/channels",
+      "find": "design guide",
+      "start": 0.92,
+      "end": 29.06
+    },
+    {
+      "path": "/",
+      "start": 29.95,
+      "end": 58.93
+    }
+  ]
+}
