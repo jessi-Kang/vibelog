@@ -1,0 +1,8 @@
+[
+  {
+    "repo": "studynote-template",
+    "channel": "jessi-studynote",
+    "paths": [{ "prefix": "longform/", "channel": "jessi-studynote-yt" }],
+    "skip": ["c0d3d2a7bc3d3792ebd55bd4da3b3583ec17d0c8", "a144704a87a89d2cfd0de7e03e598e23577138ca"]
+  }
+]
