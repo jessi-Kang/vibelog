@@ -600,7 +600,7 @@ export function WorklogList({
                   <li
                     key={w.key}
                     id={`w-${w.key}`}
-                    className={`flex flex-col gap-3 bg-panel2/60 px-4 pb-5 pt-4 shadow-[inset_3px_0_var(--color-accent)] transition-colors duration-300 md:px-5 ${mark === w.key ? "bg-panel2" : ""}`}
+                    className={`flex flex-col gap-3 px-4 pb-5 pt-4 transition-colors duration-300 md:px-5 ${mark === w.key ? "bg-line/60" : "bg-panel2"}`}
                   >
                     <div className="flex items-center gap-2">
                       <button
@@ -663,14 +663,16 @@ export function WorklogList({
                                 ? `View capture ${i + 1}`
                                 : `캡처 ${i + 1} 크게 보기`
                             }
-                            className="relative h-24 w-24 flex-none cursor-zoom-in overflow-hidden rounded-sm border border-line bg-panel2 p-0 transition-colors duration-150 hover:border-line-strong md:h-28 md:w-28"
+                            className="block max-w-full flex-none cursor-zoom-in overflow-hidden rounded-sm border border-line bg-panel2 p-0 transition-colors duration-150 hover:border-line-strong"
                           >
+                            {/* 캡처는 원래 비율 그대로 — 정사각형으로 자르면 화면 대부분이 잘리고 옆이 비었다 */}
                             <Image
                               src={src}
                               alt=""
-                              fill
-                              sizes="112px"
-                              className="object-cover object-top"
+                              width={0}
+                              height={0}
+                              sizes="(min-width: 768px) 480px, 90vw"
+                              className="block h-auto max-h-40 w-auto max-w-full md:max-h-52"
                             />
                           </button>
                         ))}
