@@ -23,7 +23,7 @@ type Stat = {
   lenStdev: number;
 };
 
-const ROOTS = ["content/devlog", "content/channel", "content/lab"];
+const ROOTS = ["content/devlog", "content/channel", "content/lab", "content/lab-research"];
 
 const walk = (dir: string): string[] =>
   readdirSync(dir).flatMap((n) => {
