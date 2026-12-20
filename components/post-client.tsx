@@ -36,6 +36,8 @@ import { POST_COVER, PlayMark, StackMark, postMedia } from "./channel-posts-grid
 import { isPlayable, playLabel, postPlatformName, videoKindName } from "@/lib/channel-post-kind";
 import { Arrow, Card, ChevronDown, ChevronRight, EmptyState, FailMark, SectionHeader, ShortMark } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
+import { CommitPeek } from "./commit-peek";
+import { newsItems } from "@/lib/news-commits";
 import { LabNoteCard, type LabNote } from "./lab-note-card";
 import { HiddenChip, usePrivate } from "./private-data";
 import { useLiveHidden } from "./live-hidden";
@@ -95,6 +97,8 @@ export interface PostData {
   commits?: number;
   shas?: [string, string][];
   shasEn?: [string, string][];
+  /** "그 밖의 소식"의 소식마다 든 커밋 해시 (lib/news-commits.ts) */
+  newsShas?: string[][];
   /** 이 글의 커밋이 들어간 PR — 커밋 둘 이상인 PR은 git log에서 제목 아래 묶는다 */
   pulls?: PostPull[];
   sections: { did?: string; why?: string; fail?: string; next?: string; built?: string; news?: string; reaction?: string };
@@ -200,13 +204,16 @@ const REMARK: PluggableList = [[remarkGfm, { singleTilde: false }], remarkHighli
 /** 반응 섹션 — 형광펜이 판정 색(잘됨 민트·빗나감 주황)이 된다. 다른 섹션은 읽을 곳 칠 (lib/remark-highlight.ts) */
 const REMARK_HL: PluggableList = [[remarkGfm, { singleTilde: false }], [remarkHighlight, { reaction: true }], remarkTerms];
 
-function Md({ children, highlight = false }: { children: string; highlight?: boolean }) {
+function Md({ children, highlight = false, em }: { children: string; highlight?: boolean; em?: (label: string) => React.ReactNode }) {
   const refs = useContext(PostRefsContext);
   const base = highlight ? REMARK_HL : REMARK;
   const plugins: PluggableList = refs ? [...base, [remarkPostRefs, { nums: refs.nums, en: refs.en }]] : base;
   return (
     <div className="post-body text-md leading-[1.75] text-ink-soft [&_a]:text-accent [&_code]:rounded-sm [&_code]:bg-panel2 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[.9em] [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5">
-      <ReactMarkdown remarkPlugins={plugins} components={mdComponents}>
+      <ReactMarkdown
+        remarkPlugins={plugins}
+        components={em ? { ...mdComponents, em: ({ children: c }: { children?: React.ReactNode }) => <em>{em(String(c ?? ""))}</em> } : mdComponents}
+      >
         {keepBackslashes(children)}
       </ReactMarkdown>
     </div>
@@ -319,6 +326,9 @@ export function PostClient({
   const logRows = gitLogRows(post.shas ?? [], post.pulls ?? []);
   const shasTruncated = !showAllShas && logRows.length > 10;
   const en = lang === "en";
+  /** 커밋 메시지를 지금 언어로 — 말풍선(components/commit-peek.tsx)이 쓴다 */
+  const msgOf = (sha: string, msg: string, msgEn?: string) =>
+    en ? (msgEn ?? splitPrTail(post.shasEn?.find(([x]) => x === sha)?.[1] ?? msg).text) : msg;
   const s = en ? post.sectionsEn : post.sections;
   const figsOf = (k: FigSection): PostFigure[] =>
     (post.figures ?? []).filter((f) => f.section === k);
@@ -525,7 +535,18 @@ export function PostClient({
           {meta.map((m, i) => (
             <span key={m} className="flex items-center gap-x-1.5">
               {i > 0 && <span aria-hidden>·</span>}
-              {m}
+              {/* "커밋 N"은 누르거나 마우스를 올리면 그날 커밋 제목을 보여 준다 (components/commit-peek.tsx) */}
+              {i === 0 && !post.intro && !post.channel && !post.lab && logRows.length > 0 ? (
+                <CommitPeek
+                  label={m}
+                  rows={logRows}
+                  total={post.shas?.length ?? 0}
+                  en={en}
+                  msgOf={msgOf}
+                />
+              ) : (
+                m
+              )}
             </span>
           ))}
           {short && (
@@ -694,7 +715,27 @@ export function PostClient({
               {!post.intro && s.news && (
                 <div className="[&_em]:ml-1.5 [&_em]:whitespace-nowrap [&_em]:font-sans [&_em]:text-xs [&_em]:tabular-nums [&_em]:not-italic [&_em]:text-muted [&_strong]:text-ink">
                   <H id="news">{headings.news}</H>
-                  <Md>{s.news}</Md>
+                  {/* 소식 끝 커밋 수를 누르면 그 소식에 든 커밋 제목 — 소식별 해시가 있는 글만 (frontmatter newsShas) */}
+                  {post.newsShas
+                    ? <div className="flex flex-col gap-2">{newsItems(s.news).map((item, k) => {
+                        const own = new Set(post.newsShas?.[k] ?? []);
+                        const rows = own.size ? gitLogRows((post.shas ?? []).filter(([x]) => own.has(x)), post.pulls ?? []) : [];
+                        return (
+                          <Md
+                            key={k}
+                            em={(label) =>
+                              rows.length ? (
+                                <CommitPeek label={label} rows={rows} total={own.size} en={en} msgOf={msgOf} footer={false} />
+                              ) : (
+                                label
+                              )
+                            }
+                          >
+                            {item}
+                          </Md>
+                        );
+                      })}</div>
+                    : <Md>{s.news}</Md>}
                 </div>
               )}
             </section>
@@ -909,7 +950,7 @@ export function PostClient({
   const footer = (
     <div className="mx-auto flex w-full max-w-[680px] flex-col gap-10 lg:col-start-1 lg:mx-0 lg:max-w-none">
       {post.shas && post.shas.length > 0 && (
-        <section className="flex flex-col gap-3.5">
+        <section id="git-log" className="flex scroll-mt-20 flex-col gap-3.5">
           <h2 className="m-0 text-md font-bold text-ink">
             {en ? "Raw material · git log" : "원료 · git log"}
           </h2>

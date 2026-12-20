@@ -104,6 +104,7 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
           commits: d.commits,
           shas: d.shas,
           shasEn: d.shasEn,
+          ...(d.newsShas ? { newsShas: d.newsShas } : {}),
           ...(d.pulls?.length ? { pulls: d.pulls } : {}),
           sections: d.sections,
           sectionsEn: d.sectionsEn,

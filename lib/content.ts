@@ -1,4 +1,5 @@
 import type { PostPull } from "./git-log-rows";
+import { readNewsShas } from "./news-commits";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -124,6 +125,8 @@ export interface DevlogEntry {
   pulls?: PostPull[];
   shas?: [string, string][]; // 원료 git log [sha, 한 줄 메시지]
   shasEn?: [string, string][]; // 커밋 메시지 영어 번역 (파이프라인 생성)
+  /** "그 밖의 소식"의 소식마다 든 커밋 해시 — 소식 끝 커밋 수의 말풍선 (lib/news-commits.ts) */
+  newsShas?: string[][];
   day: number; // 이 레포의 몇 번째 글
   short?: ShortsMeta; // 이 글의 쇼츠 (있으면)
   /** 책 삽화처럼 문단 사이에 들어가는 그림. 검증을 통과한 것만 실린다 */
@@ -699,6 +702,7 @@ export function parseDevlogRaw(raw: string, r: string, f: string, opts: { dir?: 
     const shas = parseShas(data.shas);
     const shasEn = parseShas(data.shasEn);
     const pulls = readPulls(data.pulls);
+    const newsShas = readNewsShas(data.newsShas);
     // 삽화는 사이드카 JSON이다 — SVG를 frontmatter에 넣으면 글이 안 읽힌다.
     // 파이프라인이 검증을 통과한 것만 쓴다 (scripts/figure-types.ts).
     const figures = dir ? readFigures(dir, f) : [];
@@ -739,6 +743,7 @@ export function parseDevlogRaw(raw: string, r: string, f: string, opts: { dir?: 
       ...(pulls.length ? { pulls } : {}),
       ...(shas ? { shas } : {}),
       ...(shasEn ? { shasEn } : {}),
+      ...(newsShas ? { newsShas } : {}),
       ...(figures?.length ? { figures } : {}),
       ...(videos.length ? { videos } : {}),
       ...(typeof data.continues === "string" ? { continues: data.continues } : {}),
