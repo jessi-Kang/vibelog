@@ -707,7 +707,7 @@ export function parseDevlogRaw(raw: string, r: string, f: string, opts: { dir?: 
     // 파이프라인이 검증을 통과한 것만 쓴다 (scripts/figure-types.ts).
     const figures = dir ? readFigures(dir, f) : [];
     // 랩로그는 메모에 붙은 캡처를 frontmatter images로 받아 영상과 같은 자리(문단 사이)에 넣는다
-    const videos = [...(dir ? readVideos(dir, f) : []), ...(typeof data.lab === "string" ? cleanVideos(data.images, { blob: opts.blob }).map((v) => ({ ...v, kind: "image" as const })) : [])];
+    const videos = [...(dir ? readVideos(dir, f) : []), ...(typeof data.lab === "string" || typeof data.channel === "string" ? cleanVideos(data.images, { blob: opts.blob || typeof data.channel === "string" }).map((v) => ({ ...v, kind: "image" as const })) : [])];
     const channel = parseChannel(data);
     const lab = parseLab(data, opts.blob);
     return {

@@ -16,6 +16,7 @@
  * 프롬프트 원문은 AI에게 하는 말이라, 글 모델에는 지시가 아니라 인용한 재료로 넘긴다. 완성된 글은
  * 데브로그와 같은 발행 전 안전 검사를 거친다.
  */
+import type { PostVideo } from "../lib/post-video";
 import { publishedAt } from "./published-at";
 import fs from "node:fs";
 import path from "node:path";
@@ -461,7 +462,7 @@ export function isManual(file: string): boolean {
 }
 
 /** 채널로그 파일 내용 — 밤 실행이 쓰는 것과 시험 생성(channel-sample.ts)이 내는 것이 같다 */
-export function channelPostText(slug: string, date: string, name: string, platform: string, d: GeneratedDevlog, records: StoredChannelRecord[], captionsEn: string[], reactions: ReactionItem[] = [], reactionCaptionsEn: string[] = [], worklog: StoredChannelRecord[] = [], worklogEn: string[] = []): string {
+export function channelPostText(slug: string, date: string, name: string, platform: string, d: GeneratedDevlog, records: StoredChannelRecord[], captionsEn: string[], reactions: ReactionItem[] = [], reactionCaptionsEn: string[] = [], worklog: StoredChannelRecord[] = [], worklogEn: string[] = [], images: PostVideo[] = []): string {
   // 글 아래 "원료" 목록 — 게시물 주소와 사본 이미지, 캡션 첫 줄. 프롬프트는 공개 파일에 남기지 않는다
   const posts = records.map((r, i) => ({
     postedAt: r.postedAt,
@@ -487,6 +488,8 @@ export function channelPostText(slug: string, date: string, name: string, platfo
     `platform: ${JSON.stringify(platform)}`,
     `name: ${JSON.stringify(name)}`,
     `posts: ${JSON.stringify(posts)}`,
+    // 본문 캡처 — 문단 사이에 테두리와 함께 (scripts/channel-pictures.ts, 화면은 랩로그와 같은 길)
+    ...(images.length ? [`images: ${JSON.stringify(images)}`] : []),
     // 반응 섹션 아래 판정 카드 — 코드가 낸 숫자와 판정 그대로 (글 모델의 문장과 따로 둔다)
     ...(reactions.length
       ? [

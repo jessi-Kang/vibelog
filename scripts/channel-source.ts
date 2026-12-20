@@ -13,7 +13,8 @@
  *   npx tsx scripts/channel-source.ts post <채널> <글.json>
  *     글.json: {posts: [게시물 열쇠…], worklog?: [작업 기록 열쇠…], title, titleEn, summary, summaryEn, ko, en,
  *       captionsEn: [posts와 같은 순서의 캡션 첫 줄 영어], reactionCaptionsEn?: [반응 판정 순서의 캡션 영어],
- *       worklogEn?: {열쇠: {textEn, whyEn?}} (보낸 쪽 영어판이 없는 작업 기록만)}
+ *       worklogEn?: {열쇠: {textEn, whyEn?}} (보낸 쪽 영어판이 없는 작업 기록만),
+ *       images?: [캡처 — 기록에 딸린 그림에 테두리], figures?: [다이어그램] (꼴과 기준은 scripts/channel-pictures.ts)}
  *     세션이 쓰므로 번역도 세션이 한다 — 이 명령은 모델을 부르지 않는다.
  *     표현 검사·제목 꼴 검사·안전 검사를 거쳐 content/channel/<채널>/<날짜>.md를 쓰고
  *     content/channel-state.json·content/run.json을 고친다 — 셋을 main에 커밋한다. 쓰지 않은 게시물·작업 기록은 다음 글 재료로 미룬다.
@@ -52,6 +53,7 @@ import { headingsOf, postShapeHits, titlesBefore } from "./post-shape";
 import { checkSafety } from "./safety";
 import { shapeGate, styleGate } from "./session-gates";
 import { writeRunSection } from "./run-log";
+import { channelFigures, channelImages } from "./channel-pictures";
 
 /** 맥락 기준의 최소 — 게시물과 작업 기록을 합친 수. 반응 판정은 세지 않는다 */
 export const MIN_CHANNEL_SOURCES = 2;
@@ -93,6 +95,12 @@ async function pending(only?: string) {
     console.log("\n열쇠 (글.json의 posts·worklog에 쓴다):");
     m.picked.forEach((r, i) => console.log(`  게시물 ${i + 1}  ${r.key}  ${kst(r.postedAt)} (${daysAgo(r.postedAt)}일 전)  ${(r.title || r.caption).split("\n")[0].slice(0, 80)}`));
     m.worklog.forEach((r) => console.log(`  작업 기록  ${r.key}  ${kst(r.postedAt)}  ${r.caption.split("\n")[0].slice(0, 80)}${r.captionEn?.trim() ? "" : "  (영어판 없음 — worklogEn에 적는다)"}`));
+    // 글에 넣을 수 있는 그림 — 내려받아 보고 marks를 정한다 (scripts/channel-pictures.ts)
+    const pics = [...m.picked, ...m.worklog].filter((r) => r.images.length);
+    if (pics.length) {
+      console.log("\n그림 (글.json images의 from·pic):");
+      pics.forEach((r) => r.images.forEach((u, i) => console.log(`  ${r.key}  pic ${i + 1}  ${u}`)));
+    }
     if (m.reactions.length) console.log(`  반응 판정 ${m.reactions.length}개는 이 글에 함께 실린다 — "## 반응" 섹션과 reactionCaptionsEn(${m.reactions.length}개)이 필요하다`);
     console.log("\n---------- 재료 ----------");
     console.log(buildChannelPrompt(m.name, m.platform, m.picked, date, recentChannelPosts(m.slug, date), recentDevlogShapes(date), m.reactions, m.worklog));
@@ -108,6 +116,8 @@ async function post(slug: string, file: string) {
     captionsEn?: unknown;
     reactionCaptionsEn?: unknown;
     worklogEn?: Record<string, { textEn?: string; whyEn?: string }>;
+    images?: unknown;
+    figures?: unknown;
   };
   for (const k of ["title", "titleEn", "summary", "summaryEn", "ko", "en"] as const)
     if (typeof draft[k] !== "string" || !String(draft[k]).trim()) throw new Error(`${k}가 비었습니다`);
@@ -148,14 +158,19 @@ async function post(slug: string, file: string) {
   });
 
   const d: GeneratedDevlog = { title: draft.title!, titleEn: draft.titleEn!, summary: draft.summary!, summaryEn: draft.summaryEn!, ko: draft.ko!, en: draft.en! } as GeneratedDevlog;
-  styleGate("채널로그", d.title, d.summary, d.ko, d.titleEn, d.summaryEn, d.en, ...captionsEn, ...reactionCaptionsEn, ...worklogEn);
+  // 그림 — 캡처는 이 글에 넣는 기록에 딸린 것만, 다이어그램은 데브로그 삽화와 같은 검증기 (scripts/channel-pictures.ts)
+  const images = channelImages(draft.images, [...posts, ...worklog], d.ko, d.en);
+  const figures = channelFigures(draft.figures, d.ko, d.en);
+  const picTexts = [...images.flatMap((x) => [x.caption, x.captionEn ?? ""]), ...figures.flatMap((f) => [f.caption, f.captionEn, f.alt, f.altEn])].filter(Boolean);
+  styleGate("채널로그", d.title, d.summary, d.ko, d.titleEn, d.summaryEn, d.en, ...captionsEn, ...reactionCaptionsEn, ...worklogEn, ...picTexts);
   shapeGate("채널로그", postShapeHits({ title: d.title, titleEn: d.titleEn, headings: headingsOf(d.ko) }, titlesBefore(date), titlesBefore(date, { en: true })));
-  const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...captionsEn, ...m.reactions.map((r) => r.intent ?? ""), ...reactionCaptionsEn, ...worklogEn].join("\n\n"));
+  const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...captionsEn, ...m.reactions.map((r) => r.intent ?? ""), ...reactionCaptionsEn, ...worklogEn, ...picTexts].join("\n\n"));
   if (out.flags.length) throw new Error(`안전 검사에 걸렸습니다: ${out.flags.join(", ")} — 고쳐서 다시 올린다`);
 
   const target = postFile(slug, date);
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, channelPostText(slug, date, m.name, m.platform, d, posts, captionsEn, m.reactions, reactionCaptionsEn, worklog, worklogEn));
+  fs.writeFileSync(target, channelPostText(slug, date, m.name, m.platform, d, posts, captionsEn, m.reactions, reactionCaptionsEn, worklog, worklogEn, images));
+  if (figures.length) fs.writeFileSync(target.replace(/\.md$/, ".figures.json"), `${JSON.stringify(figures, null, 1)}\n`);
   state[slug] = nextChannelState(state[slug], m, date, posts, worklog);
   fs.writeFileSync(STATE_FILE, `${JSON.stringify(state, null, 2)}\n`);
   const held = m.picked.length - posts.length + m.worklog.length - worklog.length;
@@ -166,6 +181,7 @@ async function post(slug: string, file: string) {
     },
   ]);
   console.log(`채널로그 ${path.relative(process.cwd(), target)} 씀`);
+  if (images.length || figures.length) console.log(`그림 — 캡처 ${images.length}장, 다이어그램 ${figures.length}장`);
   console.log("content/channel/…·content/channel-state.json·content/run.json을 main에 커밋한다");
 }
 
