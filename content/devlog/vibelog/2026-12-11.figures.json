@@ -1,7 +1,7 @@
 [
  {
   "section": "fail",
-  "after": 0,
+  "after": 1,
   "alt": "ElevenLabs가 알려 준 문장 끝 시각에 그은 자르는 선이 실제 소리에서는 아직 읽고 있는 낱말 가운데를 지나는 그림.",
   "altEn": "A cut line drawn at the sentence-end time reported by ElevenLabs passes through the middle of a word that is still being spoken in the actual sound.",
   "caption": "ElevenLabs가 알려 준 문장 끝 시각에 잘랐는데, 그 자리에서는 아직 낱말을 읽고 있어서 소리가 낱말 중간에 끊겼습니다.",
@@ -251,7 +251,7 @@
  },
  {
   "section": "fail",
-  "after": 1,
+  "after": 2,
   "alt": "위에는 녹음 하나를 문장 사이에서 자르는 방식, 아래에는 문장마다 따로 받은 녹음을 쉬는 틈을 두고 이어 붙이는 방식이 그려진 그림.",
   "altEn": "Top: one recording cut between sentences. Bottom: separate recordings for each sentence joined with pauses between them.",
   "caption": "녹음 하나를 문장 사이에서 자르던 방식을 바꿔서, 문장마다 녹음을 따로 받아 쉬는 틈을 두고 이어 붙였습니다.",
