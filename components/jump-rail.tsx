@@ -127,7 +127,7 @@ export function JumpRail() {
                 {/* 이름은 판이 펼쳐졌을 때만 — 접혀 있을 때도 화면 읽기 프로그램은 읽는다 */}
                 {/* not-sr-only가 white-space를 normal로 되돌려 긴 이름이 두 줄로 꺾였다 — 말줄임은 안쪽 칸이 맡는다 */}
                 <span className="sr-only min-w-0 group-hover/jr:not-sr-only group-focus-within/jr:not-sr-only">
-                  <span className="block max-w-[280px] truncate">{s.label}</span>
+                  <span className="block max-w-[min(480px,40vw)] truncate">{s.label}</span>
                 </span>
                 <span
                   aria-hidden

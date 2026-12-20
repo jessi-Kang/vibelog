@@ -126,20 +126,23 @@ function mdComponents(strips: DocImage[][], prefix: string): Components {
     pre: ({ children }) => <pre className="m-0 mt-3 overflow-x-auto rounded-lg border border-line bg-bg p-3 text-sm">{children}</pre>,
     blockquote: ({ children }) => <blockquote className="m-0 mt-3 border-l-2 border-line-strong pl-4">{children}</blockquote>,
     hr: () => <hr className="my-6 border-line" />,
+    // 머리글은 위에, 첫 칸(번호·이름)은 왼쪽에 붙여 둔다 — 값 표가 길고 넓어 어느 칸·어느 줄인지 놓쳤다.
+    // 위로 붙이려면 표 칸 안에서 세로로도 밀려야 해서 높이를 화면의 75%로 묶는다. 붙는 칸의 테두리가 따라오도록 border-separate
     table: ({ children }) => (
-      <div className="mt-3 overflow-x-auto rounded-lg border border-line">
-        <table className="w-full min-w-[560px] border-collapse text-sm leading-[1.6]">{children}</table>
+      <div className="mt-3 max-h-[75dvh] overflow-auto rounded-lg border border-line">
+        <table className="w-full min-w-[560px] border-separate border-spacing-0 text-sm leading-[1.6]">{children}</table>
       </div>
     ),
-    th: ({ children }) => <th className="border-b border-r border-line bg-panel2 px-3 py-2 text-center align-middle font-bold text-ink last:border-r-0">{children}</th>,
-    td: ({ children }) => <td className="min-w-[7em] border-r border-t border-line px-3 py-2 align-top text-ink-soft last:border-r-0">{children}</td>,
+    th: ({ children }) => <th className="sticky top-0 z-[2] border-b border-r border-line bg-panel2 px-3 py-2 text-center align-middle font-bold text-ink first:left-0 first:z-[3] last:border-r-0">{children}</th>,
+    td: ({ children }) => <td className="min-w-[7em] border-r border-t border-line px-3 py-2 align-top text-ink-soft first:sticky first:left-0 first:z-[1] first:bg-bg last:border-r-0 [tr:first-child>&]:border-t-0">{children}</td>,
   } as Components;
 }
 
 function Part({ md, images, prefix }: { md: string; images: Record<string, DocImage[]>; prefix: string }) {
   const { md: marked, strips } = useMemo(() => withMarkers(md, images), [md, images]);
   return (
-    <ReactMarkdown remarkPlugins={REMARK} components={mdComponents(strips, prefix)}>
+    // 원문 속 HTML 주석(<!-- 값 표 시작 … -->)은 GitHub 화면처럼 그리지 않는다 — 원문에 다른 HTML 태그는 없다
+    <ReactMarkdown skipHtml remarkPlugins={REMARK} components={mdComponents(strips, prefix)}>
       {marked}
     </ReactMarkdown>
   );
