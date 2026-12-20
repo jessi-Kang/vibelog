@@ -84,6 +84,7 @@ export function useLiveWorklog(
 }
 
 /** 종류 뱃지 색 — git log 커밋 타입과 같다: 고침 주황(fix), 새로 만듦 민트(feat), 나머지 회색 */
+// 뱃지 글자는 줄 상자 가운데보다 아래에 잉크가 앉는다 — 3배 화면에서 한글 위 20·아래 15, 영어 위 23·아래 17로 재서 1px 올린다(pb-[2px]).
 const TYPE_TONE: Record<WorklogType, string> = {
   fix: "bg-warn-soft text-warn",
   feat: "bg-accent-soft text-accent",
@@ -575,7 +576,7 @@ export function WorklogList({
                 const isOpen = open.has(w.key);
                 const badge = w.type && (
                   <span
-                    className={`inline-flex h-6 flex-none items-center rounded-sm px-2 font-sans text-2xs font-bold ${TYPE_TONE[w.type]}`}
+                    className={`inline-flex h-6 flex-none items-center rounded-sm px-2 font-sans text-2xs font-bold pb-[2px] ${TYPE_TONE[w.type]}`}
                   >
                     {WORKLOG_TYPE_LABEL[w.type][en ? "en" : "ko"]}
                   </span>
