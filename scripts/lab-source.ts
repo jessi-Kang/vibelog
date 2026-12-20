@@ -38,6 +38,7 @@
  * id는 뜻이 없는 값으로 붙인다(n-·r-날짜-무작위) — 미룬 메모 id가 공개되는 content/lab-state.json에 적히므로
  * id에 내용을 담으면 공개 전 소스의 주제가 거기서 읽힌다.
  */
+import { nounEnding } from "./flavor-rule";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -138,6 +139,8 @@ async function post(topic: string, file: string) {
   if (countNotes(notes) < MIN_LAB_NOTES) throw new Error(`겪은 일을 적은 메모가 ${MIN_LAB_NOTES}개 이상 있어야 한다 (리서치는 세지 않는다) — 다음 메모를 기다린다`);
   const images = (Array.isArray(draft.images) ? draft.images : []).filter((x) => x && Number.isInteger(x.note) && x.note >= 1 && x.note <= notes.length);
   const d = { ...(draft as GeneratedLab), held: [], images };
+  const flat = images.find((x) => nounEnding(String(x.caption ?? "")));
+  if (flat) throw new Error(`캡션이 명사로 맺습니다 ("${String(flat.caption).slice(-12)}") — 말하듯 맺습니다 (scripts/flavor-rule.ts CAPTION_FLAVOR_RULE)`);
   styleGate("랩로그", d.title, d.summary, d.ko, d.titleEn, d.summaryEn, d.en, ...images.map((x) => x.caption));
   shapeGate("랩로그", postShapeHits({ title: d.title, titleEn: d.titleEn, headings: headingsOf(d.ko) }, titlesBefore(date), titlesBefore(date, { en: true })));
   const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...images.map((x) => `${x.caption}\n${x.captionEn ?? ""}`)].join("\n\n"));
