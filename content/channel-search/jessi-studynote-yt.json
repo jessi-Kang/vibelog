@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-19T01:00:36.571Z",
+  "updatedAt": "2026-12-20T00:22:36.244Z",
   "property": "sc-creator-profile:youtube.com/channel/kmrahprihqwjwg_csrko0w",
   "window": {
-    "from": "2026-11-20",
-    "to": "2026-12-17",
+    "from": "2026-11-21",
+    "to": "2026-12-18",
     "clicks": 0,
-    "impressions": 91,
-    "position": 9.8
+    "impressions": 177,
+    "position": 10.2
   },
   "types": {
     "web": {
       "clicks": 0,
-      "impressions": 91,
-      "position": 9.8
+      "impressions": 177,
+      "position": 10.2
     },
     "image": {
       "clicks": 0,
@@ -42,53 +42,95 @@
       "clicks": 0,
       "impressions": 74,
       "position": 10.1
+    },
+    {
+      "date": "2026-12-18",
+      "clicks": 0,
+      "impressions": 86,
+      "position": 10.7
     }
   ],
   "queries": [
     {
       "query": "無理 韓国語",
       "clicks": 0,
-      "impressions": 20,
-      "position": 10.5
-    },
-    {
-      "query": "無理韓国語",
-      "clicks": 0,
-      "impressions": 7,
-      "position": 9.3
-    },
-    {
-      "query": "무리 意味",
-      "clicks": 0,
-      "impressions": 6,
-      "position": 10.3
+      "impressions": 35,
+      "position": 10.4
     },
     {
       "query": "マシッソヨ 韓国語",
       "clicks": 0,
-      "impressions": 5,
-      "position": 10.8
+      "impressions": 14,
+      "position": 10.3
     },
     {
       "query": "ポゴシプタ 韓国語",
       "clicks": 0,
-      "impressions": 4,
-      "position": 8.8
+      "impressions": 12,
+      "position": 8.5
+    },
+    {
+      "query": "無理韓国語",
+      "clicks": 0,
+      "impressions": 9,
+      "position": 9.4
+    },
+    {
+      "query": "무리 意味",
+      "clicks": 0,
+      "impressions": 9,
+      "position": 10.6
     },
     {
       "query": "韓国語 無理",
       "clicks": 0,
+      "impressions": 8,
+      "position": 8.4
+    },
+    {
+      "query": "見たい 韓国語",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 10
+    },
+    {
+      "query": "韓国語で無理は",
+      "clicks": 0,
       "impressions": 4,
-      "position": 7.8
+      "position": 9
     },
     {
       "query": "ポゴシポヨ 意味",
       "clicks": 0,
-      "impressions": 2,
-      "position": 12
+      "impressions": 3,
+      "position": 11.7
     },
     {
-      "query": "見たい 韓国語",
+      "query": "マシッソヨ ハングル",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 8
+    },
+    {
+      "query": "無理を韓国語で",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 10
+    },
+    {
+      "query": "見たい韓国語",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 7.5
+    },
+    {
+      "query": "韓国語 マシソヨ",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 11.5
+    },
+    {
+      "query": "韓国語 マシッソヨ",
       "clicks": 0,
       "impressions": 2,
       "position": 10
@@ -98,6 +140,12 @@
       "clicks": 0,
       "impressions": 2,
       "position": 6.5
+    },
+    {
+      "query": "韓国語無理",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 7
     },
     {
       "query": "보고 싶어 意味",
@@ -112,58 +160,16 @@
       "position": 10.5
     },
     {
+      "query": "ポゴシッタ 韓国語",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 8
+    },
+    {
       "query": "マシッソヨ 発音",
       "clicks": 0,
       "impressions": 1,
       "position": 9
-    },
-    {
-      "query": "店員さんを呼ぶ時 韓国",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 11
-    },
-    {
-      "query": "無理を韓国語で",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 8
-    },
-    {
-      "query": "見たい 会いたい 韓国語",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 8
-    },
-    {
-      "query": "謙遜",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 3
-    },
-    {
-      "query": "韓国 店員さんを呼ぶ時",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 10
-    },
-    {
-      "query": "韓国語 マシソヨ",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 12
-    },
-    {
-      "query": "韓国語 マシッソヨ",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 10
-    },
-    {
-      "query": "韓国語 無理です",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 11
     }
   ],
   "pages": [
@@ -171,40 +177,46 @@
       "url": "https://www.youtube.com/shorts/h3lMLwPTNlE",
       "code": "h3lMLwPTNlE",
       "clicks": 0,
-      "impressions": 51,
-      "position": 9.5
+      "impressions": 83,
+      "position": 9.7
     },
     {
       "url": "https://www.youtube.com/shorts/3--2lqq5pMw",
       "code": "3--2lqq5pMw",
       "clicks": 0,
-      "impressions": 22,
-      "position": 10.9
+      "impressions": 51,
+      "position": 11.9
     },
     {
       "url": "https://www.youtube.com/shorts/RbS5NI7cVSw",
       "code": "RbS5NI7cVSw",
       "clicks": 0,
-      "impressions": 14,
-      "position": 9.6
+      "impressions": 32,
+      "position": 9.5
     },
     {
       "url": "https://www.youtube.com/shorts/b0Qpl6c4tUQ",
       "code": "b0Qpl6c4tUQ",
       "clicks": 0,
-      "impressions": 2,
-      "position": 10.5
+      "impressions": 5,
+      "position": 9
+    },
+    {
+      "url": "https://www.youtube.com/shorts/ilo8auMvzic",
+      "code": "ilo8auMvzic",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 10.3
     },
     {
       "url": "https://www.youtube.com/shorts/MEBJqL6-nVU",
       "code": "MEBJqL6-nVU",
       "clicks": 0,
-      "impressions": 1,
-      "position": 3
+      "impressions": 2,
+      "position": 5
     },
     {
-      "url": "https://www.youtube.com/shorts/ilo8auMvzic",
-      "code": "ilo8auMvzic",
+      "url": "https://m.youtube.com/channel/UCKMRAHPRihQWjWG_CSrko0w/about",
       "clicks": 0,
       "impressions": 1,
       "position": 10
