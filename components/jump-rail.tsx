@@ -117,6 +117,7 @@ export function JumpRail() {
               <button
                 type="button"
                 onClick={() => go(s)}
+                title={s.label}
                 aria-current={on ? "location" : undefined}
                 {...ev("jump-rail", s.label, false)}
                 className={`flex h-7 w-full cursor-pointer items-center justify-end gap-3 rounded-md pl-3 pr-2.5 text-right font-sans text-[13px] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${
@@ -124,8 +125,9 @@ export function JumpRail() {
                 }`}
               >
                 {/* 이름은 판이 펼쳐졌을 때만 — 접혀 있을 때도 화면 읽기 프로그램은 읽는다 */}
-                <span className="sr-only max-w-[280px] truncate whitespace-nowrap group-hover/jr:not-sr-only group-focus-within/jr:not-sr-only">
-                  {s.label}
+                {/* not-sr-only가 white-space를 normal로 되돌려 긴 이름이 두 줄로 꺾였다 — 말줄임은 안쪽 칸이 맡는다 */}
+                <span className="sr-only min-w-0 group-hover/jr:not-sr-only group-focus-within/jr:not-sr-only">
+                  <span className="block max-w-[280px] truncate">{s.label}</span>
                 </span>
                 <span
                   aria-hidden
