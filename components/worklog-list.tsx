@@ -491,7 +491,7 @@ export function WorklogList({
         <div className="flex items-center gap-3">
           <DayPicker days={dayList} current={cur} en={en} onPick={jump} />
           {/* 넓은 화면은 검색 칸, 좁은 화면은 단추를 누르면 아래에 칸이 열린다 */}
-          <div className="ml-auto hidden w-[260px] flex-none md:flex">
+          <div className="hidden min-w-0 flex-1 md:flex">
             {searchField}
           </div>
           <button
