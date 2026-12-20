@@ -131,7 +131,7 @@ function CopyButton({ done, label, onClick, ghost }: { done: boolean; label: str
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={`hit h-8 shrink-0 rounded-md px-3 pb-[2px] font-sans text-xs font-bold transition-opacity duration-150 hover:opacity-85 active:translate-y-px ${
+      className={`hit h-8 shrink-0 rounded-md px-3 pb-px font-sans text-xs font-bold transition-opacity duration-150 hover:opacity-85 active:translate-y-px ${
         done
           ? "bg-panel2 text-accent"
           : ghost
