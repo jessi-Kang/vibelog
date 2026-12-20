@@ -454,7 +454,7 @@ export function DevlogTimelineEntry({
   last?: boolean;
   /** 글의 원료 그림 — 채널로그는 게시물 표지(3:4), 랩로그는 메모 캡처(16:10). 목록에서 "게시물 3개"만으로는
       무엇을 모아 쓴 글인지 보이지 않았다 (12/15). 꾸밈 그림이라 alt는 비우고 넷까지만 */
-  thumbs?: { src: string; shape: "cover" | "capture" }[];
+  thumbs?: { src: string; shape: "cover" | "wide" | "capture" }[];
   /** 빈 점 — 그날 한 일이 아닌 글(프로젝트 소개 글)을 하루 글과 구분한다 */
   hollow?: boolean;
 }) {
@@ -499,9 +499,9 @@ export function DevlogTimelineEntry({
             {thumbs.slice(0, 4).map((t) => (
               <span
                 key={t.src}
-                className={`relative block min-w-0 shrink overflow-hidden rounded-sm border border-line bg-panel2 ${t.shape === "cover" ? "aspect-[3/4] w-14 md:w-16" : "aspect-[16/10] w-24 md:w-28"}`}
+                className={`relative block min-w-0 shrink overflow-hidden rounded-sm border border-line bg-panel2 ${t.shape === "cover" ? "aspect-[3/4] w-14 md:w-16" : t.shape === "wide" ? "aspect-video h-[calc(3.5rem*4/3)] flex-none md:h-[calc(4rem*4/3)]" : "aspect-[16/10] w-24 md:w-28"}`}
               >
-                <Image src={t.src} alt="" fill sizes={t.shape === "cover" ? "64px" : "112px"} className="object-cover" />
+                <Image src={t.src} alt="" fill sizes={t.shape === "cover" ? "64px" : t.shape === "wide" ? "152px" : "112px"} className="object-cover" />
               </span>
             ))}
           </div>

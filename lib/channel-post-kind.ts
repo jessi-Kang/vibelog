@@ -11,6 +11,8 @@ type Kindable = Pick<ChannelPostRef, "type" | "permalink" | "video">;
 export const isYoutubePost = (p: Pick<ChannelPostRef, "permalink">) => Boolean(youtubeId(p.permalink));
 
 /** 누르면 재생하는 게시물인가 — 영상 사본이 있거나 유튜브 영상 */
+/** 유튜브 가로 영상인가 — 표지가 16:9라 3:4 칸에 넣으면 가운데만 남고 제목 글자가 잘린다 (12/20). 표지를 그리는 자리는 모두 이것으로 칸 비율을 고른다 */
+export const isWidePost = (p: Pick<ChannelPostRef, "type" | "permalink">) => isYoutubePost(p) && p.type !== "reel";
 export const isPlayable = (p: Kindable) => Boolean(p.video || isYoutubePost(p));
 
 /** 재생하는 게시물의 형식 이름 — 릴스·쇼츠·영상 */

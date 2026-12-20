@@ -19,7 +19,7 @@ import { useLiveHidden } from "./live-hidden";
 import { HiddenChip, usePrivate } from "./private-data";
 import { shareCpostPath, useOpenParam } from "./share";
 import { shortcode, youtubeId } from "@/lib/channel-insights";
-import { isPlayable, playLabel, postPlatformName } from "@/lib/channel-post-kind";
+import { isPlayable, isWidePost, playLabel, postPlatformName } from "@/lib/channel-post-kind";
 
 /** 게시물을 팝업으로 열 값 — 릴스는 영상, 사진은 낱장 전부, 유튜브는 유튜브 재생기. 사본이 없으면 null (게시물 탭·성과 탭·글의 원료 칸이 같이 쓴다) */
 export function postMedia(
@@ -83,6 +83,9 @@ export function postKind(p: Pick<ChannelPostRef, "type" | "count" | "images" | "
   return n > 1 ? "carousel" : "photo";
 }
 
+/** 표지 칸 비율 — 유튜브 가로 영상은 16:9 (isWidePost, lib/channel-post-kind.ts) */
+export const coverAspect = (p: Pick<ChannelPostRef, "type" | "permalink">) => (isWidePost(p) ? "aspect-video" : POST_COVER);
+
 const kstDay = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 
 /** logHref가 없으면 아직 채널로그 글에 들어가지 않은 게시물이다 (components/live-channel-posts.tsx).
@@ -121,8 +124,8 @@ export function ChannelPostsGrid({ channel, posts: all }: { channel: string; pos
   });
   // 유튜브 가로 영상은 한 줄을 다 쓰고 16:9로 둔다 — 3:4 칸에 넣으면 표지 가운데만 남아 제목 글자가 잘렸다 (12/20).
   // 2칸으로 두면 줄 높이에서 3:2쯤이라 여전히 좌우가 잘렸다. 앞 줄이 덜 찬 채 끊기면 다음 게시물이 그 칸을 채운다(grid-flow-dense)
-  const wide = (p: GridPost) => postKind(p) === "video";
-  const cls = (p: GridPost) => `group relative block ${wide(p) ? "aspect-video" : POST_COVER} w-full cursor-pointer overflow-hidden rounded-sm border-0 bg-panel2 p-0`;
+  const wide = isWidePost;
+  const cls = (p: GridPost) => `group relative block ${coverAspect(p)} w-full cursor-pointer overflow-hidden rounded-sm border-0 bg-panel2 p-0`;
 
   const inner = (p: GridPost) => (
     <>

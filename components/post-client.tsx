@@ -33,7 +33,7 @@ import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { multiKind } from "@/lib/channel-insights";
 import { Thumb } from "./shorts-grid";
 import { POST_COVER, PlayMark, StackMark, postMedia } from "./channel-posts-grid";
-import { isPlayable, playLabel, postPlatformName, videoKindName } from "@/lib/channel-post-kind";
+import { isPlayable, isWidePost, playLabel, postPlatformName, videoKindName } from "@/lib/channel-post-kind";
 import { Arrow, Card, ChevronDown, ChevronRight, EmptyState, FailMark, SectionHeader, ShortMark } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
 import { CommitPeek } from "./commit-peek";
@@ -469,15 +469,16 @@ export function PostClient({
         {channelPosts.map((p, i) => {
           const n = p.n ?? i + 1;
           return (
-            <li key={`${p.postedAt}-${i}`}>
+            // 가로 영상은 두 칸을 쓰고 표지를 자르지 않는다 — 한 칸의 3:4에 넣으면 표지 가운데만 남았다 (12/20)
+            <li key={`${p.postedAt}-${i}`} className={isWidePost(p) ? "col-span-2" : undefined}>
               <button
                 type="button"
                 disabled={!(isPlayable(p) || p.image)}
                 onClick={() => openChannelPost(p)}
                 aria-label={isPlayable(p) ? playLabel(p, en, n) : en ? `View post #${n}` : `#${n} 게시물 크게 보기`}
-                className={`relative block w-full cursor-pointer overflow-hidden rounded-sm bg-panel2 p-0 disabled:cursor-default ${POST_COVER}`}
+                className={`relative block w-full cursor-pointer overflow-hidden rounded-sm p-0 disabled:cursor-default ${isWidePost(p) ? "aspect-[3/2] bg-panel2" : `${POST_COVER} bg-panel2`}`}
               >
-                {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 768px) 160px, 25vw" className="object-cover" />}
+                {p.image && <Image src={p.image} alt="" fill sizes={isWidePost(p) ? "(min-width: 768px) 320px, 50vw" : "(min-width: 768px) 160px, 25vw"} className={isWidePost(p) ? "object-contain" : "object-cover"} />}
                 <span className="absolute bottom-1 left-1 rounded-full bg-black/60 px-1.5 font-mono text-2xs leading-[18px] text-white">#{n}</span>
                 {isPlayable(p) && (
                   <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/55 text-white">
@@ -778,7 +779,8 @@ export function PostClient({
           const caption = captionOf(p);
           const canOpen = Boolean(isPlayable(p) || p.image);
           return (
-            <li key={`${p.postedAt}-${i}`} className="flex gap-3.5 rounded-md border border-line bg-panel p-3">
+            // 가로 영상은 표지를 카드 폭에 16:9로 두고 글을 그 아래에 둔다 — 88px 3:4 칸에서는 표지 가운데만 남았다 (12/20)
+            <li key={`${p.postedAt}-${i}`} className={`flex ${isWidePost(p) ? "flex-col gap-3" : "gap-3.5"} rounded-md border border-line bg-panel p-3`}>
               <button
                 type="button"
                 disabled={!canOpen}
@@ -790,10 +792,10 @@ export function PostClient({
                       ? `View post #${p.n ?? i + 1} image: ${caption}`
                       : `#${p.n ?? i + 1} 게시물 그림 크게 보기: ${caption}`
                 }
-                className={`group relative block w-[88px] flex-none cursor-pointer self-start overflow-hidden rounded-sm bg-panel2 p-0 disabled:cursor-default ${POST_COVER}`}
+                className={`group relative block flex-none cursor-pointer self-start overflow-hidden rounded-sm bg-panel2 p-0 disabled:cursor-default ${isWidePost(p) ? "aspect-video w-full" : `w-[88px] ${POST_COVER}`}`}
               >
                 {p.image && (
-                  <Image src={p.image} alt="" fill sizes="88px" className="object-cover" />
+                  <Image src={p.image} alt="" fill sizes={isWidePost(p) ? "400px" : "88px"} className="object-cover" />
                 )}
                 {/* 표지 위 표시는 게시물 탭·성과 카드와 같은 오른쪽 위 작은 원 — 가운데 큰 재생 단추가 표지 글자를 가렸다 */}
                 {(isPlayable(p) || (p.slides?.length ?? p.count ?? 0) > 1) && (
