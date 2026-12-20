@@ -478,8 +478,8 @@
   "after": 0,
   "alt": "보도니 글꼴로 크게 쓴 1의 가는 획이 끊겨 I처럼 보이다가, 글꼴 설정을 바꾼 뒤 가는 획까지 보이는 그림입니다.",
   "altEn": "A large Bodoni 1 with broken thin strokes looks like an I, and after the font setting change its thin strokes show.",
-  "caption": "보도니 글꼴을 크게 쓰면 1의 가는 획이 끊겨 I처럼 읽혀서, 글꼴 설정을 바꿔 가는 획까지 보이게 맞췄습니다.",
-  "captionEn": "At large sizes the thin strokes of the Bodoni 1 broke and it read like an I, so I changed the font setting to keep the thin strokes visible.",
+  "caption": "보도니 1의 가는 획이 끊겨 I처럼 읽혀서 글꼴 설정을 바꿨어요",
+  "captionEn": "The thin stroke of the Bodoni 1 broke and read like an I, so I changed the font setting",
   "node": {
    "tag": "svg",
    "attrs": {

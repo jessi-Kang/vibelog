@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "다시 눌러도 같은 자리에서 멈추는 안내와, 다시 누르면 되는 안내 4개를 나란히 비교한 그림.",
   "altEn": "A side-by-side comparison: one message where pressing again always stops at the same place, and the other retry messages that really work.",
-  "caption": "안 되는 재시도만 문구를 바꾸고, 되는 쪽은 그대로 뒀습니다.",
-  "captionEn": "Only the retry that cannot work was reworded; the ones that work stayed.",
+  "caption": "안 되는 재시도만 문구를 바꾸고 되는 쪽은 그대로 뒀어요",
+  "captionEn": "Only the retry that can't work got new wording; the rest stayed",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -298,8 +298,8 @@
   "after": 1,
   "alt": "두 문서가 이름으로 서로를 가리키고, 그 자리가 있는지 매번 확인해 알려 주기만 하는 그림.",
   "altEn": "Two documents point at each other by name, and a check reports whether the spot exists without blocking anything.",
-  "caption": "가리킨 자리가 있는지 확인하되, 틀려도 작업을 막지는 않습니다.",
-  "captionEn": "It checks whether the target exists, but never blocks the work.",
+  "caption": "가리킨 자리가 있는지 보지만, 틀려도 작업은 막지 않아요",
+  "captionEn": "It checks the target exists but never blocks the work",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -538,8 +538,8 @@
   "after": 0,
   "alt": "개수는 맞았지만 이유는 틀렸고, 열어 보니 반례 3개가 나왔다는 그림.",
   "altEn": "The count was right but the reason was wrong; opening them turned up counterexamples.",
-  "caption": "세기만 하고 열어 보지 않으면, 숫자는 맞아도 설명이 틀립니다.",
-  "captionEn": "Counting without opening: the number holds, the explanation doesn't.",
+  "caption": "세기만 하고 열어 보지 않으면 숫자는 맞아도 설명이 틀려요",
+  "captionEn": "Count without opening, and the number is right but the explanation is wrong",
   "node": {
    "tag": "svg",
    "attrs": {

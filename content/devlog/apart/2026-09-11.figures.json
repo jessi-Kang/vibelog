@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "어제는 10문제를 풀면 그날이 끝났지만, 지금은 무한 감별이 먼저 시작되고 공식전 10문제는 원하는 사람만 출전합니다.",
   "altEn": "Yesterday the game ended after 10 questions; now endless mode starts first and the daily 10 are an optional official match.",
-  "caption": "끝나던 하루 10문제가, 끝없이 이어지는 무한 감별 뒤의 선택지가 됐습니다",
-  "captionEn": "The daily 10 that used to end the day are now an option beside endless mode",
+  "caption": "끝나던 하루 10문제가 무한 감별 뒤의 선택지가 됐어요",
+  "captionEn": "The daily 10 that used to end the day is now an option after endless mode",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -454,8 +454,8 @@
   "after": 0,
   "alt": "지금은 기기가 보낸 기록을 그대로 믿지만, 다음에는 서버가 기록을 확인한 뒤에 순위표에 올립니다.",
   "altEn": "Right now records from the device are taken on trust; next, the server checks them before they reach a leaderboard.",
-  "caption": "순위표 앞에 서버의 확인을 한 단계 끼워 넣을 계획입니다",
-  "captionEn": "The plan: put a server check in front of the leaderboard",
+  "caption": "순위표 앞에 서버 확인을 한 단계 넣을 계획이에요",
+  "captionEn": "The plan is a server check in front of the leaderboard",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -908,8 +908,8 @@
   "after": 0,
   "alt": "코드를 한 번 올리면 원래 길과 새 길로 배포가 두 번 나갔고, 하루 한도 100번은 이 프로젝트의 48번이 아니라 계정 전체 합계였습니다.",
   "altEn": "Each push went out through both the original and new route, and the 100-a-day limit counted the whole account, not just this project's 48.",
-  "caption": "길이 둘이라 배포가 두 배로 나갔고, 한도는 계정 전체에서 이미 바닥났습니다",
-  "captionEn": "Two routes doubled every deploy, and the account-wide limit was already used up",
+  "caption": "길이 둘이라 배포가 두 번씩 나갔고, 한도는 이미 다 썼어요",
+  "captionEn": "Two routes doubled every deploy, and the account limit was already used up",
   "node": {
    "tag": "svg",
    "attrs": {

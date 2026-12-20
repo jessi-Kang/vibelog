@@ -588,8 +588,8 @@
   "after": 0,
   "alt": "대본 9편 79문장에서 그림을 못 고른 자리 29개를 추려 정말 없던 6가지만 더한 과정.",
   "altEn": "A funnel from 79 sentences in 9 scripts to 29 unmatched spots to only the 6 that were missing.",
-  "caption": "감으로 늘리지 않고, 밀린 자리부터 세었습니다.",
-  "captionEn": "Counted the unmatched spots first, instead of guessing.",
+  "caption": "감으로 늘리지 않고 밀린 자리 수부터 확인했어요",
+  "captionEn": "I counted the unmatched spots first instead of guessing",
   "node": {
    "tag": "svg",
    "attrs": {

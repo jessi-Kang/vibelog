@@ -304,7 +304,7 @@
   "after": 0,
   "alt": "전에는 위아래 불투명한 띠가 인물 그림을 가렸고, 지금은 메뉴를 열어도 인물이 흐리게 보이는 비교 그림",
   "altEn": "Before, opaque bars at top and bottom covered the portrait; now the portrait stays visible, blurred, behind the menu",
-  "caption": "메뉴를 열어도 인물이 흐리게 보입니다",
+  "caption": "메뉴를 열어도 인물이 흐리게 보여요",
   "captionEn": "With the menu open, the portrait still shows, blurred",
   "node": {
    "tag": "svg",
@@ -730,8 +730,8 @@
   "after": 0,
   "alt": "짙은 색과 흐림은 배경을 가렸고, 흐림만 쓰니 경계가 보였고, 약하게 천천히 옅어지게 해서 풀린 순서 그림",
   "altEn": "Dark color plus blur covered the background, blur alone showed an edge, and a lighter, slowly fading blur fixed it",
-  "caption": "흐림을 고친 순서: 가림 → 경계 → 풀림",
-  "captionEn": "How the blur got fixed: covered → edge → fixed",
+  "caption": "흐림은 가림, 경계, 풀림 순서로 고쳤어요",
+  "captionEn": "The blur was fixed in three steps: covered, edge, cleared",
   "node": {
    "tag": "svg",
    "attrs": {

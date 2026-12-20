@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "화면에 뜬 아파트 이름을 보고 진짜인지 가짜인지 고르고, 하루 10문제를 다 풀면 등급이 나와 SNS에 공유하는 흐름",
   "altEn": "The flow: an apartment name appears, you pick real or fake, and after the day's questions you get a grade to share on social media.",
-  "caption": "이름을 보고, 고르고, 10문제를 마치면 등급을 받아 공유합니다",
-  "captionEn": "See a name, pick real or fake, finish the day's set, then share your grade",
+  "caption": "이름을 보고 고르고, 10문제를 마치면 등급을 받아 공유해요",
+  "captionEn": "See a name, pick one, finish 10 questions, then share your grade",
   "node": {
    "tag": "svg",
    "attrs": {

@@ -4,8 +4,8 @@
   "after": 1,
   "alt": "새벽 6시를 하루의 경계로 삼아 6시 6분 실행이 새 날의 첫 발행으로 계산됐고, 12시간 기준으로 바꾸자 같은 밤으로 보고 멈추는 그림.",
   "altEn": "Because 6 in the morning is the day boundary, a 6:06 run counted as a new day's first post; measuring hours since the last publish makes it the same night, so it stops.",
-  "caption": "날짜로 세면 새 날, 시간으로 세면 같은 밤.",
-  "captionEn": "By date it's a new day; by hours it's the same night.",
+  "caption": "날짜로 세면 새 날이고, 시간으로 세면 같은 밤이에요",
+  "captionEn": "By date it's a new day; by hours it's the same night",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -284,8 +284,8 @@
   "after": 0,
   "alt": "적어 둔 값이 비어 있어 엉뚱한 크기가 나오며 지적 54건이 떴고, 그려진 크기를 그대로 읽자 맞는 크기가 나오는 그림.",
   "altEn": "Empty recorded values produced wrong sizes and 54 reports; reading the size as drawn produces the correct size.",
-  "caption": "같은 계산, 다른 입력.",
-  "captionEn": "Same math, different input.",
+  "caption": "계산은 같고 넣는 값만 달라요",
+  "captionEn": "Same math, different input",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -656,8 +656,8 @@
   "after": 1,
   "alt": "밤 발행을 기다려 그림을 보던 방식에서, 검수 페이지에서 여러 그림을 한 화면에 펼쳐 보는 방식으로 바뀐 그림.",
   "altEn": "Checking a graphic used to mean waiting for the night run; now a review page lays out the graphic types at once.",
-  "caption": "기다림 대신 한 화면.",
-  "captionEn": "One screen instead of a wait.",
+  "caption": "기다리지 않고 한 화면에서 봐요",
+  "captionEn": "One screen to look at instead of a wait",
   "node": {
    "tag": "svg",
    "attrs": {

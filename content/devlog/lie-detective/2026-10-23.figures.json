@@ -4,7 +4,7 @@
   "after": 1,
   "alt": "물건 그림을 위아래로 계속 끌면 앞면에서 점점 기울어 옆선이 되었다가 거꾸로 뒤집힌 뒷면이 나오는 모습",
   "altEn": "Dragging the object picture up or down keeps tilting it from the front, through its edge, to a back side that shows upside down",
-  "caption": "계속 끌면 앞면을 지나 뒷면까지, 뒷면은 거꾸로 보입니다",
+  "caption": "계속 끌면 앞면을 지나 뒷면까지 가고, 뒷면은 거꾸로 보여요",
   "captionEn": "Keep dragging and it rolls past the front to the back, which shows upside down",
   "node": {
    "tag": "svg",
@@ -390,8 +390,8 @@
   "after": 0,
   "alt": "전에는 지금 그림을 지운 뒤 빈 화면이 끼어들었고, 고친 뒤에는 다음 그림이 준비될 때까지 지금 그림을 그대로 둔다",
   "altEn": "Before, the current picture was erased and a blank screen appeared; after the fix, the current picture stays until the next one is ready",
-  "caption": "다음 그림이 준비될 때까지 지금 그림을 지우지 않아 번쩍임이 사라졌습니다",
-  "captionEn": "Keeping the current picture until the next is ready removed the flash",
+  "caption": "다음 그림이 준비될 때까지 지금 그림을 두니 번쩍임이 없어졌어요",
+  "captionEn": "Keeping the current picture until the next one is ready removed the flash",
   "node": {
    "tag": "svg",
    "attrs": {

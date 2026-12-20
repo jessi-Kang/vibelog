@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "인사 화면에서 링크로 온 방문자와 링크 없이 온 방문자가 서로 다른 길로 나뉘는 그림",
   "altEn": "A diagram where visitors who came through a link and visitors who came without one take different paths from the greeting screen",
-  "caption": "링크로 온 사람은 확인 단계를 보며 본문으로 들어가고, 링크 없이 온 사람은 인사 화면에서 이메일이나 LinkedIn으로 열람을 요청합니다.",
-  "captionEn": "People with a link see the check step and go on to the main page, while people without one ask for access by email or LinkedIn from the greeting screen.",
+  "caption": "링크가 있으면 확인 단계를 거쳐 들어가고, 없으면 이메일이나 LinkedIn으로 열람을 요청해요",
+  "captionEn": "With a link you pass the check and go in; without one you ask for access by email or LinkedIn",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -618,8 +618,8 @@
   "after": 0,
   "alt": "필기체 글꼴을 따로 받을 때와 레포에 넣었을 때 인사 문구가 화면에 나오는 순서를 나란히 비교한 그림",
   "altEn": "A side-by-side comparison of how the greeting appears when the script font is fetched separately and when it is in the repo",
-  "caption": "필기체 글꼴을 따로 받을 때는 글꼴이 도착하는 순간 문구가 들썩였는데, 글꼴 파일을 레포에 넣은 뒤로는 같은 높이의 빈 틀이 먼저 자리를 잡아서 문구가 움직이지 않습니다.",
-  "captionEn": "When the script font was fetched separately, the greeting jumped the moment it arrived; with the font files in the repo, a frame of the same height holds the space first and the greeting stays put.",
+  "caption": "글꼴 파일을 레포에 넣으니 같은 높이 빈 틀이 먼저 자리를 잡아 문구가 안 움직여요",
+  "captionEn": "With the font files in the repo, a frame of the same height holds the space and the greeting stays put",
   "node": {
    "tag": "svg",
    "attrs": {

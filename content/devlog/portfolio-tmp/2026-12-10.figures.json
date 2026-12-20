@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "예전에는 입력창을 거치지 않고 Firestore에 바로 요청해도 내용이 보였고, 지금은 서버가 토큰을 확인해야 Firestore에 닿습니다.",
   "altEn": "Before, a direct request to Firestore that skipped the input box still showed the content. Now the server must check the token before Firestore is reached.",
-  "caption": "입력창을 거치지 않은 요청도 내용을 받았는데, 지금은 서버가 토큰을 확인한 뒤에만 Firestore에 닿습니다.",
-  "captionEn": "Requests that skipped the input box used to get the content; now they reach Firestore only after the server checks the token.",
+  "caption": "입력창을 거치지 않은 요청도 내용을 받았는데, 지금은 토큰 확인 뒤에만 Firestore에 닿아요",
+  "captionEn": "Requests that skipped the input box got the content; now they reach Firestore only after a token check",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -650,8 +650,8 @@
   "after": 1,
   "alt": "포트폴리오 레포의 최신 코드를 바닥에 깔고, 그 위에 템플릿만 바꾼 가상 인물·예시 주소·문서를 다시 적용합니다.",
   "altEn": "The portfolio repo's latest code is the base, and the template-only changes — fake person, placeholder addresses, docs — are reapplied on top.",
-  "caption": "파일을 하나씩 옮기지 않고, 최신 코드 위에 템플릿의 변경만 다시 얹었습니다.",
-  "captionEn": "Instead of moving files one by one, I laid the template's changes back on top of the latest code.",
+  "caption": "파일을 하나씩 옮기지 않고 최신 코드 위에 템플릿 변경만 다시 얹었어요",
+  "captionEn": "I put the template's changes back on top of the latest code instead of moving files one by one",
   "node": {
    "tag": "svg",
    "attrs": {

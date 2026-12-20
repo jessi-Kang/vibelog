@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "폰 두 대를 비교한 그림. 왼쪽은 메뉴가 위에 있어 엄지가 닿는 곳에서 멀고, 오른쪽은 탭바가 아래에 있어 엄지가 닿는 곳 안에 있다.",
   "altEn": "Two phones compared: on the left the menu sits at the top, far from where the thumb reaches; on the right the tab bar sits at the bottom, inside the thumb's reach.",
-  "caption": "메뉴를 위에서 아래로 내려 엄지가 닿는 자리에 두었습니다.",
-  "captionEn": "The menu moved from the top to the bottom, where the thumb can reach it.",
+  "caption": "메뉴를 위에서 아래로 내려 엄지가 닿는 자리에 뒀어요",
+  "captionEn": "The menu moved from the top to the bottom, where the thumb can reach it",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -312,8 +312,8 @@
   "after": 0,
   "alt": "앱 설치가 두 갈래로 나뉘는 그림. 서비스 워커가 없으면 바로가기가 되어 주소창이 있는 브라우저 탭으로 열리고, 있으면 앱이 되어 주소창 없는 앱 창으로 열린다.",
   "altEn": "Installing splits two ways: with no service worker it becomes a shortcut that opens a browser tab with an address bar; with one it becomes an app that opens in an app window without an address bar.",
-  "caption": "서비스 워커가 있어야 바로가기가 아니라 앱으로 설치됩니다.",
-  "captionEn": "Only with a service worker does it install as an app instead of a shortcut.",
+  "caption": "서비스 워커가 있어야 바로가기가 아닌 앱으로 설치돼요",
+  "captionEn": "Only with a service worker does it install as an app instead of a shortcut",
   "node": {
    "tag": "svg",
    "attrs": {

@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "하루 5,000건 한도 안에서, 남은 양이 적은 지역부터 밤마다 나눠 받는 순서를 보여 주는 막대 그림.",
   "altEn": "Bars showing the 5,000-a-day cap and the order: regions with the least remaining go first, the largest goes last.",
-  "caption": "적게 남은 곳부터, 경기도는 맨 뒤로.",
-  "captionEn": "Least remaining first; the largest region goes last.",
+  "caption": "적게 남은 곳부터 하고 경기도는 맨 뒤로 보내요",
+  "captionEn": "Least remaining goes first, and the largest region goes last",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -276,8 +276,8 @@
   "after": 1,
   "alt": "진짜 목록이 늘면 가짜 하나가 진짜로 밝혀져 빠지고, 그만큼 가짜를 새로 채워 넣는 그림.",
   "altEn": "As the real list grows, a fake turns out to be real and leaves the fake pool, which is topped up again.",
-  "caption": "빠진 만큼 새로 채워야 가짜가 줄지 않습니다.",
-  "captionEn": "Topping up keeps the fake pool from shrinking.",
+  "caption": "빠진 만큼 새로 채워야 가짜가 줄지 않아요",
+  "captionEn": "Topping up keeps the fake pool from shrinking",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -656,8 +656,8 @@
   "after": 0,
   "alt": "덮어쓰면 손으로 넣은 단지가 지워지고, 더하면 둘 다 남는다는 비교 그림.",
   "altEn": "Comparison: overwriting erases the hand-entered entries, adding keeps both.",
-  "caption": "덮어쓰기 대신 더하기.",
-  "captionEn": "Add instead of overwrite.",
+  "caption": "덮어쓰지 않고 더해요",
+  "captionEn": "It adds instead of overwriting",
   "node": {
    "tag": "svg",
    "attrs": {

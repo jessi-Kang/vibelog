@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "첫 문장만 읽고 대목 전체를 한 줄로 접어, 뒤따르던 이야기와 옆 그림이 함께 사라졌다.",
   "altEn": "Reading only the first sentence, the page folded the whole section into one line, losing the story and the picture with it.",
-  "caption": "접히면서 옆에 있던 그림까지 같이 사라졌습니다.",
-  "captionEn": "The fold took the picture along with the story.",
+  "caption": "접히면서 옆에 있던 그림까지 같이 사라졌어요",
+  "captionEn": "Folding the story took the picture beside it too",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -332,8 +332,8 @@
   "after": 0,
   "alt": "준비한 그림 3장 가운데 2장만 화면에 나오고 마지막 그림은 사라졌다.",
   "altEn": "Of 3 prepared illustrations only 2 appeared, and the last one went missing.",
-  "caption": "마지막 자리가 비어 있었습니다.",
-  "captionEn": "The last slot came up empty.",
+  "caption": "마지막 자리가 비어 있었어요",
+  "captionEn": "The last slot came up empty",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -638,8 +638,8 @@
   "after": 1,
   "alt": "제각각 판단하던 자리를 모아 한군데로 두고, 첫 문장 뒤 40자가 넘으면 진짜 삽질로 보는 규칙을 정했다.",
   "altEn": "Places that judged on their own were merged into a single spot, with one rule: more than 40 characters after the first sentence counts as real.",
-  "caption": "판단도 기준도 하나로 모았습니다.",
-  "captionEn": "Judgement and rule, merged into a single spot.",
+  "caption": "판단도 기준도 한 곳에 모았어요",
+  "captionEn": "The judgment and the rule sit in one place",
   "node": {
    "tag": "svg",
    "attrs": {

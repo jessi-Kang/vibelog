@@ -224,8 +224,8 @@
   "after": 0,
   "alt": "어림한 양이 실제의 3분의 1이었고, 빠진 것은 생각하는 과정과 다시 그리기였다는 그림",
   "altEn": "A short estimate bar next to a real bar three times longer, with the two missing parts listed",
-  "caption": "짧은 쪽이 제 어림, 긴 쪽이 실제입니다.",
-  "captionEn": "The short bar is my guess, the long one is reality.",
+  "caption": "짧은 막대가 제 어림이고, 긴 막대가 실제예요",
+  "captionEn": "The short bar is my guess, and the long one is the real cost",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -460,8 +460,8 @@
   "after": 0,
   "alt": "실행 중 흘러가던 기록이 글 단위로 합쳐져 홈의 지난 실행 줄에 붙는 그림",
   "altEn": "Usage that scrolled by in run logs is summed per post and attached to the home page's recent runs line",
-  "caption": "흘러가던 숫자가 글 한 편의 줄로 모입니다.",
-  "captionEn": "Numbers that scrolled by are gathered into one line per post.",
+  "caption": "지나가던 숫자를 글 한 편마다 한 줄로 모았어요",
+  "captionEn": "Numbers that scrolled past sit on one line per post",
   "node": {
    "tag": "svg",
    "attrs": {

@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "1280px 화면에서 성과 탭 길이가 4,534px에서 2,354px로 줄어든 것을 막대 두 개로 견준 그림.",
   "altEn": "Two bars comparing the performance tab height on a 1280px screen: 4,534px before and 2,354px after.",
-  "caption": "막대 그래프 3개와 게시물 카드를 표 한 장으로 합쳐서, 1280px 화면에서 탭 길이가 4,534px에서 2,354px로 줄었습니다.",
-  "captionEn": "With the 3 bar charts and the post cards merged into one table, the tab on a 1280px screen went from 4,534px to 2,354px tall.",
+  "caption": "막대 그래프 3개와 카드를 표 하나로 합쳐 탭이 4,534px에서 2,354px로 줄었어요",
+  "captionEn": "Merging the 3 bar charts and the cards into one table took the tab from 4,534px to 2,354px",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -504,8 +504,8 @@
   "after": 0,
   "alt": "가로축은 3초 이탈, 세로축은 평균 시청인 그래프를 좋음, 훅 약함, 전개 약함, 둘 다 약함 칸으로 나눈 그림.",
   "altEn": "A chart with 3-second drop-off across and average watch time up, split into good, weak hook, weak middle, and both weak areas.",
-  "caption": "3초 이탈이 적고 오래 본 게시물은 좋음 칸에, 3초 안에 많이 넘긴 게시물은 훅 약함 칸에, 시청이 짧은 게시물은 전개 약함 칸에 점이 찍힙니다.",
-  "captionEn": "Posts with little 3-second drop-off and long watch time land in good, many early swipes land in weak hook, and short watch time lands in weak middle.",
+  "caption": "3초 이탈과 시청 길이에 따라 좋음, 훅 약함, 전개 약함 칸에 점이 찍혀요",
+  "captionEn": "Each post lands in good, weak hook, or weak middle by 3-second drop-off and watch time",
   "node": {
    "tag": "svg",
    "attrs": {

@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "대본 문장마다 적힌 글자를 화면에서 찾아, 그 문장을 읽는 동안 그 자리에 테두리를 치고 멈추는 흐름",
   "altEn": "Each script line carries a piece of text; the recording finds it on screen and holds there with an outline while the line is read",
-  "caption": "문장마다 보여 줄 글자를 적고, 화면에서 찾아 멈춥니다",
-  "captionEn": "Each line names what to show; the video finds it and holds there",
+  "caption": "문장마다 보여 줄 글자를 적으면 화면에서 찾아 멈춰요",
+  "captionEn": "Each line names what to show, and the video finds it and holds there",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -332,7 +332,7 @@
   "after": 0,
   "alt": "화면 속 글자를 먼저 찾고, 없으면 낭독기용 그림 이름을, 그것도 없으면 가장 큰 그림을 가리키는 차례",
   "altEn": "The recording looks for on-screen text first, then a picture's screen-reader name, then falls back to the largest picture",
-  "caption": "글자가 없는 도장 그림은 마지막 차례인 가장 큰 그림 찾기에서 잡힙니다",
+  "caption": "글자 없는 도장 그림은 마지막 순서인 가장 큰 그림 찾기에서 잡혀요",
   "captionEn": "A stamp with no text is caught at the last step, by picking the largest image",
   "node": {
    "tag": "svg",

@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "24초 인트로가 빈 사무실, 확인하고 건네기, 받은 사람이 들여다보기, 뒤로 빠지며 로고의 순서로 이어지고, 이 가운데 건네는 장면만 지난번의 12초 장면이라는 것을 보여 주는 그림.",
   "altEn": "The 24-second intro runs from an empty office, to checking and handing over the photo, to the receiver studying it, to pulling back to the logo, and only the handoff is the earlier 12-second shot.",
-  "caption": "지난번의 12초 장면 앞뒤에 새 장면을 붙여 24초가 됐습니다.",
-  "captionEn": "New shots before and after the earlier 12-second shot make up 24 seconds.",
+  "caption": "지난번 12초 장면 앞뒤에 새 장면을 붙여 24초가 됐어요",
+  "captionEn": "New shots before and after the earlier 12-second shot make 24 seconds",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -376,8 +376,8 @@
   "after": 0,
   "alt": "위에서 내려다본 탁자에서, 처음에는 사진 속 그림이 아래쪽 카메라를 향해 있어 건너편의 받는 사람에게는 거꾸로였고, 그림만 돌려 받는 사람 쪽으로 바로 서게 고친 모습.",
   "altEn": "Seen from above the table: at first the picture faced the camera below, so it was upside down for the receiver across the table; rotating only the picture made it upright for the receiver.",
-  "caption": "종이 테두리와 손가락은 그대로 두고, 종이 위 그림만 돌렸습니다.",
-  "captionEn": "The paper's edges and fingers stayed; only the picture on it was rotated.",
+  "caption": "종이 테두리와 손가락은 두고 종이 위 그림만 돌렸어요",
+  "captionEn": "The paper's edges and fingers stay; only the picture on the paper turned",
   "node": {
    "tag": "svg",
    "attrs": {

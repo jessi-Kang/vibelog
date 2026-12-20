@@ -168,8 +168,8 @@
   "after": 0,
   "alt": "한 채널에 두 플랫폼을 섞으면 게시물 탭, 성과 탭, 채널로그가 각각 인스타그램과 유튜브로 나뉘고, 채널을 따로 두면 플랫폼마다 채널 하나에 다음 플랫폼 칸이 하나 더 붙습니다.",
   "altEn": "Mixing two platforms in one channel splits the posts tab, performance tab, and channel logs into Instagram and YouTube halves, while separate channels give each platform its own channel with room for one more.",
-  "caption": "한 채널에 두 플랫폼을 섞으면 탭과 채널로그를 플랫폼마다 나눠야 해서, 채널을 따로 두고 다음 플랫폼은 채널 하나로 더합니다.",
-  "captionEn": "Mixing platforms in one channel would split every tab and the channel logs by platform, so each platform gets its own channel and a new one adds just one more.",
+  "caption": "플랫폼마다 채널을 따로 두고, 새 플랫폼은 채널 하나로 더해요",
+  "captionEn": "Each platform gets its own channel, and a new platform adds one more",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -772,8 +772,8 @@
   "after": 0,
   "alt": "시험용 OAuth 앱을 게시하려 했는데 버튼이 눌리지 않았고, 동의 화면에 개인정보처리방침 주소가 필요해서 그 페이지를 만든 순서입니다.",
   "altEn": "The steps: the testing OAuth app's publish button wouldn't work, the consent screen needed a privacy policy URL, and so a privacy policy page was made.",
-  "caption": "앱을 정식으로 게시하려면 동의 화면에 개인정보처리방침 주소가 있어야 해서, 사이트에 그 페이지를 만들었습니다.",
-  "captionEn": "Publishing the app required a privacy policy URL on the consent screen, so I made that page on the site.",
+  "caption": "게시 버튼이 안 눌려서 개인정보처리방침 페이지부터 만든 순서예요",
+  "captionEn": "The consent screen needed a privacy policy URL, so I made that page",
   "node": {
    "tag": "svg",
    "attrs": {

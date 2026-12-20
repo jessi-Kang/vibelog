@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "이전 글 목록은 10편만 보이고 나머지는 버튼 뒤에 숨어 있었지만, 지금은 전부 보인다.",
   "altEn": "The post list used to show only 10 entries with the rest behind a button; now every entry is visible.",
-  "caption": "버튼 뒤에 숨던 글이 한 번에 다 보입니다.",
-  "captionEn": "Posts once hidden behind a button now all show at once.",
+  "caption": "버튼 뒤에 숨어 있던 글이 한 번에 다 보여요",
+  "captionEn": "Posts once hidden behind a button all show at once",
   "node": {
    "tag": "svg",
    "attrs": {

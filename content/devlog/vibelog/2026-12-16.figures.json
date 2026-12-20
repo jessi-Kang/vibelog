@@ -330,8 +330,8 @@
   "after": 1,
   "alt": "폰에서 검색어를 넣기 전에는 팝업이 위쪽 칸에만 떠 아래 어두운 자리를 눌러 닫고, 결과가 나오면 팝업이 화면을 다 덮어 입력칸 왼쪽 화살표로 닫는 두 화면.",
   "altEn": "Two phone screens: before typing, the popup sits in a top panel and tapping the dark area below closes it; with results, it covers the screen and a back arrow left of the input closes it.",
-  "caption": "검색어를 넣기 전에는 위쪽 칸 아래 어두운 자리를 눌러 닫고, 결과가 나와 팝업이 화면을 다 덮으면 입력칸 왼쪽 화살표로 닫습니다.",
-  "captionEn": "Before typing, tap the dark area below the top panel to close; once results cover the screen, the back arrow left of the input closes it.",
+  "caption": "검색 전엔 아래 어두운 자리를 누르고, 결과가 덮으면 왼쪽 화살표로 닫아요",
+  "captionEn": "Before typing, tap the dark area to close; once results cover the screen, use the back arrow",
   "node": {
    "tag": "svg",
    "attrs": {

@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "사람이 접수한 이름이 검사와 승인을 거쳐, 12시간과 하루 30건이라는 조건을 지나 새벽 출제로 가는 흐름",
   "altEn": "A submitted name passes checks and approval, then two gates — 12 hours and 30 a day — before going out each morning",
-  "caption": "접수한 이름은 12시간을 기다리고, 하루 30건까지만 나갑니다.",
-  "captionEn": "A submitted name waits 12 hours, and at most 30 go out a day.",
+  "caption": "접수한 이름은 12시간 기다리고, 하루 30건까지만 나가요",
+  "captionEn": "A submitted name waits 12 hours, and at most 30 go out a day",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -832,8 +832,8 @@
   "after": 1,
   "alt": "부정행위 두 가지와 각각의 조치를 짝지어 보여 주는 표",
   "altEn": "Two cheats paired with the fix for each",
-  "caption": "두 가지 부정행위와 각각의 조치.",
-  "captionEn": "Two cheats, and what each one got.",
+  "caption": "부정행위 두 가지와 각각의 조치예요",
+  "captionEn": "Two kinds of cheating and what each one got",
   "node": {
    "tag": "svg",
    "attrs": {

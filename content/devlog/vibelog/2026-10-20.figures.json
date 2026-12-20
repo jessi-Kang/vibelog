@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "폰 화면에서 고치기 전에는 줄마다 오른쪽이 비어 있고, 고친 뒤에는 줄 끝까지 글자가 차 있는 모습.",
   "altEn": "On a phone screen, before the fix each line leaves empty space on the right; after the fix the lines fill to the end.",
-  "caption": "전에는 줄마다 오른쪽이 비었고, 이제는 줄 끝까지 찹니다.",
-  "captionEn": "Before, every line left a gap on the right; now the lines fill to the edge.",
+  "caption": "전에는 줄마다 오른쪽이 비었는데, 지금은 줄 끝까지 차요",
+  "captionEn": "Lines used to leave a gap on the right; now they fill to the edge",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -488,8 +488,8 @@
   "after": 2,
   "alt": "용어 뒤 조사 '을'만 다음 줄로 떨어진 경우와, 용어와 조사를 묶어 함께 다음 줄로 넘긴 경우를 비교한 그림.",
   "altEn": "A comparison: the particle '을' dropping alone to the next line, versus the term and particle kept together and moved to the next line.",
-  "caption": "용어와 바로 뒤 조사는 한 덩어리로 묶어 같이 넘깁니다.",
-  "captionEn": "A term and the particle right after it now move to the next line together.",
+  "caption": "용어와 바로 뒤 조사를 묶어 같이 다음 줄로 넘겨요",
+  "captionEn": "A term and the particle right after it move to the next line together",
   "node": {
    "tag": "svg",
    "attrs": {

@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "화면에 메시지가 없다는 같은 상황을 한쪽 기준은 정상으로, 다른 쪽 기준은 실패로 읽는다.",
   "altEn": "The same blank screen is read as fine by one rule and as a failure by the other.",
-  "caption": "같은 화면을 두 기준이 반대로 읽습니다.",
-  "captionEn": "Two rules read the same screen in opposite ways.",
+  "caption": "같은 화면을 두 기준이 반대로 읽어요",
+  "captionEn": "Two rules read the same screen in opposite ways",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -252,8 +252,8 @@
   "after": 0,
   "alt": "절차 파일이 저장소에 없어 화면 메시지 규칙을 버리고, 저장된 개수를 물어 판정하기로 바꿨다.",
   "altEn": "The procedure file was missing from the repo, so the screen-message rule was dropped in favor of asking the storage for a count.",
-  "caption": "열어 볼 수 없으니, 개수를 물어보는 쪽으로 바꿨습니다.",
-  "captionEn": "Couldn't open it, so the check became a count.",
+  "caption": "열어 볼 수 없어서 개수를 묻는 쪽으로 바꿨어요",
+  "captionEn": "It couldn't be opened, so the check asks for a count",
   "node": {
    "tag": "svg",
    "attrs": {

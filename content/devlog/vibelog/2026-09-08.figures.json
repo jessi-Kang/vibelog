@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "오늘의 AI와 내일의 AI 사이는 기억이 끊겨 있고, 두 쪽 모두 프로젝트 안의 글에서 기준을 받아옵니다.",
   "altEn": "Today's AI and tomorrow's AI are cut off from each other, and both draw their standards from writing kept inside the project.",
-  "caption": "AI는 작업이 끝나면 대화를 기억하지 못해서, 프로젝트 안에 적어 둔 기준을 매번 다시 읽습니다.",
-  "captionEn": "The AI forgets the conversation when a session ends, so it rereads the standards written in the project each time.",
+  "caption": "AI는 대화를 기억하지 못해서 프로젝트에 적어 둔 기준을 매번 다시 읽어요",
+  "captionEn": "The AI forgets the conversation, so it rereads the standards written in the project each time",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -342,8 +342,8 @@
   "after": 0,
   "alt": "위쪽은 프로젝트마다 수집 장치를 둔 모습이고, 아래쪽은 이 블로그가 매일 밤 프로젝트를 차례로 읽는 모습입니다.",
   "altEn": "Above, every house has its own mailbox; below, 1 mail carrier walks the whole neighborhood.",
-  "caption": "프로젝트마다 설치하지 않고, 이 블로그가 매일 밤 읽어 옵니다.",
-  "captionEn": "Nothing installed per project; this blog reads them every night.",
+  "caption": "프로젝트마다 설치하지 않고 이 블로그가 매일 밤 읽어 와요",
+  "captionEn": "Nothing is installed per project; this blog reads them every night",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -894,8 +894,8 @@
   "after": 0,
   "alt": "설명서 4권이 왜 만드는가, 글감 모으는 법, 영상 규격, 로드맵으로 나뉘어 있습니다.",
   "altEn": "The 4 guides are split into why it exists, gathering material, the video format, and the roadmap.",
-  "caption": "프로젝트의 기준을 설명서 4권으로 고정했습니다.",
-  "captionEn": "The project's standards, fixed in 4 written guides.",
+  "caption": "프로젝트 기준을 설명서 4권에 적어 뒀어요",
+  "captionEn": "The project's standards are written down in 4 guides",
   "node": {
    "tag": "svg",
    "attrs": {

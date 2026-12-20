@@ -314,8 +314,8 @@
   "after": 0,
   "alt": "낱말 목록으로 막던 방식은 목록에 없는 새 비유를 놓쳤고, 바꾼 방식은 처음 읽는 AI가 멈춘 문장을 골라낸다",
   "altEn": "The word list missed new metaphors that weren't on it; the new check has an AI read like a first-time reader and pick out where it got stuck",
-  "caption": "낱말 목록 대신, 처음 읽는 사람처럼 읽다가 멈춘 문장을 고릅니다",
-  "captionEn": "Instead of a word list, an AI reads like a newcomer and flags where it got stuck",
+  "caption": "낱말 목록 대신 처음 읽는 사람처럼 읽다가 멈춘 문장을 골라요",
+  "captionEn": "An AI reads like a newcomer and flags where it got stuck, instead of using a word list",
   "node": {
    "tag": "svg",
    "attrs": {

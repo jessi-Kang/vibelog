@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "확인을 한 번 통과하면 10분 동안 같은 답으로 낸 제보가 모두 통과하던 모습",
   "altEn": "After passing the check once, every report sent with the same answer for 10 minutes got through",
-  "caption": "한 번 통과하면 10분 동안 확인란이 아무것도 막지 못했습니다",
-  "captionEn": "One pass, and for 10 minutes the check stopped nothing",
+  "caption": "한 번 통과하면 10분 동안 확인란이 아무것도 막지 못했어요",
+  "captionEn": "After one pass, the check stopped nothing for 10 minutes",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -382,8 +382,8 @@
   "after": 0,
   "alt": "고치기 전에는 다시 보낸 제보도 받았지만, 고친 뒤에는 서버가 쓴 번호를 적어 두고 같은 번호를 거절하는 모습",
   "altEn": "Before the fix a resent report was accepted; after it, the server logs used numbers and rejects a repeated one",
-  "caption": "브라우저에 지우라고 부탁하는 대신, 서버가 쓴 번호를 직접 기억합니다",
-  "captionEn": "Instead of asking the browser to delete the mark, the server remembers used numbers itself",
+  "caption": "브라우저에 지우라고 맡기지 않고 서버가 쓴 번호를 직접 적어 둬요",
+  "captionEn": "The server writes down used numbers instead of asking the browser to delete them",
   "node": {
    "tag": "svg",
    "attrs": {

@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "대화 속 말이 커밋 메모를 거쳐 매일 밤 블로그 글로 흘러갈 수 있는 길을 보여 주는 그림",
   "altEn": "A diagram showing how words from a chat could flow through commit notes into a blog post every night",
-  "caption": "대화의 말이 메모에 남으면, 밤마다 글로 옮겨질 수 있었습니다",
-  "captionEn": "Words left in commit notes could be carried into a post each night",
+  "caption": "대화의 말이 커밋에 들어가면 밤마다 글로 옮겨질 수 있었어요",
+  "captionEn": "Words from a conversation in a commit could be carried into a post each night",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -358,8 +358,8 @@
   "after": 0,
   "alt": "처음 검사는 이름 뒤 따옴표 말만 막고, 이름 없는 따옴표 말은 통과시켜서 14곳을 더 찾아 검사를 넓혔다는 그림",
   "altEn": "The first check blocked quotes after my name but let unnamed quotes slip through, so 14 more were found and the check was widened",
-  "caption": "이름 없는 따옴표 말은 처음 검사를 그대로 빠져나갔습니다",
-  "captionEn": "Quotes without a name slipped right past the first check",
+  "caption": "이름 없는 따옴표 말은 처음 검사를 그대로 지나갔어요",
+  "captionEn": "Quotes without a name went right past the first check",
   "node": {
    "tag": "svg",
    "attrs": {

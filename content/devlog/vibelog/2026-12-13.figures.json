@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "실험실 아래에 AI 도구 사용기 주제 페이지가 있고, 그 페이지에 랩로그 탭과 메모 탭이 있으며 메모를 모아 랩로그를 쓰는 구조를 보여 주는 그림.",
   "altEn": "A diagram showing the Lab containing the AI tool notes topic page, which has a lab log tab and a notes tab, with notes gathered into lab logs.",
-  "caption": "실험실의 주제 페이지에는 랩로그 탭과 메모 탭이 있고, 메모를 모아 랩로그를 씁니다.",
-  "captionEn": "Each topic page in the Lab has a lab log tab and a notes tab, and lab logs are written from the notes.",
+  "caption": "주제 페이지에 랩로그 탭과 메모 탭이 있고, 메모로 랩로그를 써요",
+  "captionEn": "Each topic page has a lab log tab and a notes tab, and lab logs come from the notes",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -356,8 +356,8 @@
   "after": 0,
   "alt": "메모에 다음 할 일이 있으면 섹션을 쓰고, 없으면 섹션을 빼는 두 갈래를 보여 주는 그림.",
   "altEn": "A diagram with two branches: if a note names a next step the section is written, otherwise the section is dropped.",
-  "caption": "메모에 다음 할 일이 적혀 있으면 그 섹션을 쓰고, 적혀 있지 않으면 섹션을 뺍니다.",
-  "captionEn": "The section is written when a note names a next step and dropped when none does.",
+  "caption": "메모에 다음 할 일이 있으면 그 섹션을 쓰고, 없으면 빼요",
+  "captionEn": "The section is written when a note names a next step and dropped when none does",
   "node": {
    "tag": "svg",
    "attrs": {

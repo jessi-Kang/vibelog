@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "전과 후를 나란히 놓은 그림입니다. 전에는 아래쪽 행을 골라도 상세 칸이 페이지 위쪽, 화면 밖에 있었고, 후에는 상세 칸이 화면 안에서 고른 행 옆에 보입니다.",
   "altEn": "Side-by-side before and after: before, picking a row near the bottom left the details at the top of the page, outside the screen; after, the details column sits inside the screen next to the chosen row.",
-  "caption": "아래쪽 행을 고르면 상세가 페이지 위쪽에 그려져 화면 밖에 있었는데, 지금은 상세 칸이 헤더 아래에 붙어 고른 행 옆에 보입니다.",
-  "captionEn": "Picking a row near the bottom used to draw the details at the top of the page, off screen; the details column now stays pinned under the header beside the chosen row.",
+  "caption": "아래쪽 행을 골라도 상세 칸이 헤더 아래에 붙어 고른 행 옆에 보여요",
+  "captionEn": "Pick a row near the bottom, and the details stay pinned under the header beside it",
   "node": {
    "tag": "svg",
    "attrs": {

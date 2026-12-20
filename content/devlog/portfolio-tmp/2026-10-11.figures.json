@@ -4,8 +4,8 @@
   "after": 0,
   "alt": "템플릿에 내 내용을 넣으면 내 포트폴리오가 생기고, 초대한 사람에게는 열리고 그 밖의 사람에게는 닫힌다는 흐름도.",
   "altEn": "A flow diagram: the template plus your content becomes your portfolio, which opens to invited people and stays closed to everyone else.",
-  "caption": "템플릿에 내 내용만 넣으면 링크를 받은 사람만 볼 수 있는 포트폴리오가 됩니다.",
-  "captionEn": "Add your content to the template, and you get a portfolio only people with your link can see.",
+  "caption": "템플릿에 내 내용만 넣으면 링크 받은 사람만 보는 포트폴리오가 돼요",
+  "captionEn": "Add your content to the template, and only people with your link can see the portfolio",
   "node": {
    "tag": "svg",
    "attrs": {

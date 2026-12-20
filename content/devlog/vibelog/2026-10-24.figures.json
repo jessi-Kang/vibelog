@@ -4,8 +4,8 @@
   "after": 1,
   "alt": "AI가 쓴 글을 다른 AI가 커밋 메시지와 대조하고, 더 많이 말했으면 다시 쓰게 하며, 그래도 남으면 그날은 글을 내지 않는 흐름도.",
   "altEn": "Flowchart: a second AI checks the post against the commit messages, sends it back for a rewrite if it says more, and if such a sentence still remains, no post goes out that day.",
-  "caption": "커밋 메시지보다 더 말한 문장이 있으면 다시 쓰고, 비공개 레포는 그래도 남으면 그날 내지 않습니다.",
-  "captionEn": "If a sentence says more than the commits, it's rewritten. For a private repo, if one still remains, nothing goes out that day.",
+  "caption": "커밋보다 더 말한 문장은 다시 쓰고, 비공개 레포는 그래도 걸리면 안 내요",
+  "captionEn": "Sentences that say more than the commits are rewritten; a private repo skips the day if one remains",
   "node": {
    "tag": "svg",
    "attrs": {
@@ -608,8 +608,8 @@
   "after": 0,
   "alt": "비공개 레포 안에서 커밋 메시지만 AI에게 가고 파일 이름은 막혔으며, 밖으로 나가는 길은 공개 글 하나뿐인 그림.",
   "altEn": "Inside the private repo, only commit messages reach the AI and file names are blocked; the public post is the only way out.",
-  "caption": "비공개 레포는 커밋 메시지만 AI에게 보내고 파일 이름은 보내지 않습니다.",
-  "captionEn": "Private repos send only commit messages to the AI, not file names.",
+  "caption": "비공개 레포는 커밋 메시지만 AI에 보내고 파일 이름은 안 보내요",
+  "captionEn": "Private repos send only commit messages to the AI, not file names",
   "node": {
    "tag": "svg",
    "attrs": {
