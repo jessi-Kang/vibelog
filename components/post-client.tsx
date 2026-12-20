@@ -948,7 +948,7 @@ export function PostClient({
   );
 
   const footer = (
-    <div className="mx-auto flex w-full max-w-[680px] flex-col gap-10 lg:col-start-1 lg:mx-0 lg:max-w-none">
+    <div className="mx-auto flex w-full max-w-[680px] flex-col gap-10 lg:col-start-1 lg:row-start-2 lg:mx-0 lg:max-w-none">
       {post.shas && post.shas.length > 0 && (
         <section id="git-log" className="flex scroll-mt-20 flex-col gap-3.5">
           <h2 className="m-0 text-md font-bold text-ink">
@@ -1096,7 +1096,9 @@ export function PostClient({
 
   return (
     <PostRefsContext.Provider value={postRefs}>
-      <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-x-12 lg:gap-y-12">
+      {/* 오른쪽 칸은 두 줄(글·글 아래)에 걸친다 — 한 줄에만 두던 때는 오른쪽 칸이 글보다 길면 첫 줄이
+          오른쪽 칸 높이까지 늘어나 글 끝과 댓글 사이가 비었다. 늘어나는 높이는 둘째 줄(1fr)이 받는다 */}
+      <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-12 lg:gap-y-12 lg:[&>aside]:col-start-2 lg:[&>aside]:row-span-2 lg:[&>aside]:row-start-1">
         {article}
         {aside || channelAside || labAside || tocAside}
         {footer}

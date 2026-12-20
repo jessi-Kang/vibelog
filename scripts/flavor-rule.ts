@@ -32,10 +32,46 @@ export const FLAVOR_RULE = `## 말맛 — 한 가지 말투로 굳지 않게
 
 export const ALL_COMMITS_RULE = `## 커밋을 다 씁니다
 그날 재료에 든 커밋은 모두 글에 들어갑니다. 커밋마다 본문에 "왜"가 적혀 있어 그 자체가 읽을거리입니다.
-- 줄기 이야기에 든 커밋은 본문 섹션에서, 나머지는 "## 그 밖의 소식"에서 씁니다. 소식 개수에 상한은 없습니다.
-- 같은 화면·같은 일을 고친 커밋은 한 소식으로 묶습니다. 묶을 데가 없는 작은 일도 빼지 않고 한 소식으로 씁니다.
+- 줄기 이야기에 든 커밋은 본문 섹션에서, 나머지는 "## 그 밖의 소식"에서 씁니다.
+- "그 밖의 소식"은 본문을 다 읽은 사람이 가볍게 훑는 나머지 이야기입니다. 섹션 전체가 본문 네 섹션 길이의
+  3분의 1을 넘지 않고, 소식은 5개까지입니다. 커밋이 많은 날은 더 크게 묶어 맞춥니다.
+- 소식 하나는 두 문장까지 씁니다: 굵은 첫 문장(읽는 사람에게 무엇이 생겼나)과 왜 한 문장. 수치와 고친 과정은
+  본문 몫이라 소식에 늘어놓지 않습니다.
+- 같은 화면·같은 일을 고친 커밋은 한 소식으로 묶습니다. 묶을 데가 없는 작은 손질 여럿은 마지막 소식 하나에
+  "그 밖에 ~와 ~를 고쳤습니다"처럼 한 문장으로 모읍니다. 빼지는 않습니다.
 - 소식 끝 기울임 커밋 수를 모두 더하면, 본문 섹션에서 쓴 커밋과 합쳐 그날 커밋 수가 됩니다.
 - 커밋 제목을 그대로 옮기지 않습니다. 읽는 사람에게 무엇이 달라졌는지와 왜를 씁니다.`;
+
+/**
+ * "그 밖의 소식"의 분량 (12/21). 커밋을 다 쓰게 하면서(12/20) 소식 개수와 길이에 상한을 두지 않자,
+ * 소식마다 너댓 문장이 붙어 12/17 apart 글은 소식이 본문만큼(52%), 12/18 vibelog 글은 본문보다 길었다(56%).
+ * 줄기 이야기를 다 읽은 사람이 가볍게 훑는 섹션이라 본문의 3분의 1, 소식 5개를 넘으면 다시 쓰기 한 번에서 줄인다.
+ */
+/** 위 ALL_COMMITS_RULE 문장의 "5개"·"3분의 1"과 같은 값이다 — 바꾸면 같이 고친다 */
+export const NEWS_MAX_ITEMS = 5;
+export const NEWS_MAX_SHARE = 1 / 3;
+
+/** 한국어 본문(`<!-- en -->` 앞)을 "그 밖의 소식"과 나머지로 나눠 글자 수와 소식 개수를 센다 */
+export function newsShape(ko: string): { news: number; body: number; items: number } {
+  const text = ko.split("<!-- en -->")[0];
+  const m = text.match(/\n## 그 밖의 소식[^\n]*\n/);
+  if (!m || m.index === undefined) return { news: 0, body: text.replace(/\s+/g, "").length, items: 0 };
+  const before = text.slice(0, m.index);
+  const after = text.slice(m.index + m[0].length).split(/\n## /)[0];
+  const items = after.split(/\n\s*\n/).filter((p) => /^\s*\*\*/.test(p)).length;
+  return { news: after.replace(/\s+/g, "").length, body: before.replace(/\s+/g, "").length, items };
+}
+
+/** 소식이 너무 많거나 길면 고칠 까닭 한 줄, 아니면 null */
+export function newsTooLong(ko: string): string | null {
+  const { news, body, items } = newsShape(ko);
+  if (!news) return null;
+  const why: string[] = [];
+  if (items > NEWS_MAX_ITEMS) why.push(`소식이 ${items}개라 ${NEWS_MAX_ITEMS}개 넘게 이어집니다`);
+  if (body > 0 && news > body * NEWS_MAX_SHARE) why.push(`섹션이 본문의 ${Math.round((100 * news) / body)}%라 3분의 1을 넘습니다`);
+  if (!why.length) return null;
+  return `"그 밖의 소식"이 너무 깁니다 — ${why.join(", ")}. 더 크게 묶고 소식마다 굵은 첫 문장과 왜 한 문장만 남기세요. 커밋은 빼지 않습니다.`;
+}
 
 /**
  * 그림 설명(캡션)의 말맛 (12/20). 캡션만 "고친 뒤 겹쳐진 두 선"처럼 명사로 맺는 메모 꼴로 남아,
