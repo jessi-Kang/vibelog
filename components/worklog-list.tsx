@@ -600,7 +600,7 @@ export function WorklogList({
                   <li
                     key={w.key}
                     id={`w-${w.key}`}
-                    className={`flex flex-col gap-3 bg-panel2/60 px-4 pb-5 pt-4 shadow-[inset_3px_0_var(--color-accent)] transition-colors duration-300 md:px-5 ${mark === w.key ? "bg-panel2" : ""}`}
+                    className={`flex flex-col gap-3 px-4 pb-5 pt-4 transition-colors duration-300 md:px-5 ${mark === w.key ? "bg-line/60" : "bg-panel2"}`}
                   >
                     <div className="flex items-center gap-2">
                       <button
