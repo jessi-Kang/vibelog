@@ -24,6 +24,7 @@
  *   npx tsx scripts/intro.ts redo         # 이미 있는 소개 글을 지금 지시문으로 같은 날짜에 다시 쓴다
  */
 import { publishedAt } from "./published-at";
+import { FLAVOR_RULE } from "./flavor-rule";
 import fs from "node:fs";
 import { writePublicProjects } from "./public-projects";
 import path from "node:path";
@@ -275,6 +276,9 @@ ${styleRulesForPrompt()}
 
 영어판(en·titleEn·summaryEn)에서 쓰지 않는 말 — 한국어와 같은 이유로 AI 티가 납니다:
 ${englishRulesForPrompt()}
+
+${FLAVOR_RULE}
+- 소개 글의 재료는 커밋이 아니라 기획서와 코드입니다. 반응·처음 짐작은 기획서에 적힌 것만 씁니다.
 
 ## 서비스 이름
 레포 이름과 실제 서비스 이름은 다를 수 있습니다. **기획서가 정한 서비스 이름**(제목이나 "서비스명"
