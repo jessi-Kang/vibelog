@@ -13,6 +13,11 @@ if [ -n "$content_files" ]; then
   # 영어판도 같은 자리에서 본다 (scripts/check-english.ts, 12/17)
   npx --no-install tsx scripts/check-english.ts --content --strict $content_files || exit 1
 fi
+# 그 밖의 소식의 커밋 수와 소식별 커밋(newsShas)이 맞는지 본다 — 커밋 수 말풍선이 그 값을 그린다 (scripts/check-news-commits.ts, 12/20)
+news_files=$(git diff --cached --name-only --diff-filter=AM | grep -E '^content/devlog/.*\.md$')
+if [ -n "$news_files" ]; then
+  npx --no-install tsx scripts/check-news-commits.ts $news_files || exit 1
+fi
 # 글 삽화(그림 글자·설명)를 손으로 고쳐 올리면 같은 표현 검사를 포함한 삽화 검사를 거친다 (scripts/check-figures.ts, 12/17)
 if git diff --cached --name-only --diff-filter=AM | grep -qE '^content/.*\.figures\.json$'; then
   npx --no-install tsx scripts/check-figures.ts || exit 1
