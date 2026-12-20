@@ -12,7 +12,7 @@ import { T } from "./lang";
 import { Arrow } from "./ui";
 import { ev } from "@/lib/track";
 
-export function ShareLanding({ to, image, title, heading, text, label }: { to: string; image?: string; title: string; heading?: string; text: string; label: { ko: string; en: string } }) {
+export function ShareLanding({ to, image, wide, title, heading, text, label }: { to: string; image?: string; wide?: boolean; title: string; heading?: string; text: string; label: { ko: string; en: string } }) {
   useEffect(() => {
     window.location.replace(to);
   }, [to]);
@@ -21,7 +21,7 @@ export function ShareLanding({ to, image, title, heading, text, label }: { to: s
       <span className="font-sans text-xs font-bold text-accent">{title}</span>
       {heading && <h1 className="m-0 font-sans text-xl font-bold leading-snug text-ink">{heading}</h1>}
       {image && (
-        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-md bg-panel2">
+        <div className={`relative ${wide ? "aspect-video" : "aspect-[3/4]"} w-full overflow-hidden rounded-md bg-panel2`}>
           <Image src={image} alt="" fill sizes="420px" className="object-cover" />
         </div>
       )}

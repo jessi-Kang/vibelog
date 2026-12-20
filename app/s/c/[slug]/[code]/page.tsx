@@ -7,7 +7,7 @@
  * 숨긴 채널·숨긴 게시물·플랫폼에서 지운 게시물은 없는 주소다.
  */
 import type { Metadata } from "next";
-import { isPlayable, videoKindName } from "@/lib/channel-post-kind";
+import { isPlayable, isWidePost, videoKindName } from "@/lib/channel-post-kind";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { channelOf } from "@/lib/channels";
@@ -75,6 +75,7 @@ export default async function SharedChannelPost({ params, searchParams }: Props)
     <ShareLanding
       to={`/channels/${slug}?tab=posts&open=${encodeURIComponent(code)}${en ? "&lang=en" : ""}`}
       image={p.image}
+      wide={isWidePost(p)}
       title={en ? c.nameEn || c.name : c.name}
       text={(en ? firstLine(p.captionEn ?? "") : "") || firstLine(p.caption)}
       label={{ ko: "게시물 보기", en: "View post" }}

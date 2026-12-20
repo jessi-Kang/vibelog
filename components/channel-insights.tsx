@@ -979,7 +979,7 @@ function PostTable({ posts: all, tone, en, onOpen, rates = true }: { posts: Insi
         data-post={p.code}
         onClick={() => onOpen(p)}
         aria-label={postMediaLabel(p, caption(p), en)}
-        className={`group relative block ${POST_COVER} ${cls} flex-none cursor-pointer overflow-hidden rounded-sm border-0 bg-panel2 p-0`}
+        className={`group relative block ${t.yt && p.type !== "reel" ? "aspect-video" : POST_COVER} ${cls} flex-none cursor-pointer overflow-hidden rounded-sm border-0 bg-panel2 p-0`}
       >
         {p.image && <Image src={p.image} alt="" fill sizes="56px" className="object-cover object-center transition-opacity duration-150 group-hover:opacity-85" />}
         {(p.type === "reel" || t.yt || (p.count ?? 0) > 1) && (
@@ -989,7 +989,7 @@ function PostTable({ posts: all, tone, en, onOpen, rates = true }: { posts: Insi
         )}
       </button>
     ) : (
-      <div className={`relative ${POST_COVER} ${cls} flex-none overflow-hidden rounded-sm bg-panel2`}>
+      <div className={`relative ${t.yt && p.type !== "reel" ? "aspect-video" : POST_COVER} ${cls} flex-none overflow-hidden rounded-sm bg-panel2`}>
         {p.image && <Image src={p.image} alt="" fill sizes="56px" className="object-cover object-center" />}
       </div>
     );
@@ -1153,6 +1153,7 @@ function PostTable({ posts: all, tone, en, onOpen, rates = true }: { posts: Insi
 // 그래프를 읽으면서 어느 게시물인지 옆에서 견준다 (12/14). 좁은 화면은 왼쪽 칸이 없어 표가 그 일을 한다.
 
 function PostKey({ posts, en, onOpen, hot }: { posts: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void; hot?: string | null }) {
+  const t = useTerms();
   const caption = (p: InsightPostView) => (en ? (p.captionEn ?? p.caption) : p.caption).split("\n")[0];
   const listRef = useRef<HTMLUListElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -1195,12 +1196,12 @@ function PostKey({ posts, en, onOpen, hot }: { posts: InsightPostView[]; en: boo
         data-post={p.code}
         onClick={() => onOpen(p)}
         aria-label={postMediaLabel(p, caption(p), en)}
-        className={`group relative block ${POST_COVER} w-8 flex-none cursor-pointer overflow-hidden rounded-xs border-0 bg-panel2 p-0`}
+        className={`group relative block ${t.yt && p.type !== "reel" ? "aspect-video" : POST_COVER} w-8 flex-none cursor-pointer overflow-hidden rounded-xs border-0 bg-panel2 p-0`}
       >
         {p.image && <Image src={p.image} alt="" fill sizes="32px" className="object-cover object-center transition-opacity duration-150 group-hover:opacity-85" />}
       </button>
     ) : (
-      <div className={`relative ${POST_COVER} w-8 flex-none overflow-hidden rounded-xs bg-panel2`}>
+      <div className={`relative ${t.yt && p.type !== "reel" ? "aspect-video" : POST_COVER} w-8 flex-none overflow-hidden rounded-xs bg-panel2`}>
         {p.image && <Image src={p.image} alt="" fill sizes="32px" className="object-cover object-center" />}
       </div>
     );

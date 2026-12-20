@@ -12,6 +12,7 @@ import { T } from "@/components/lang";
 import { Card, EmptyState, CardFacts, LinkRows } from "@/components/ui";
 import { ChannelPostsFact, EmptyUnlessHidden, HiddenAwareChannelGrid, HiddenAwareCount, HiddenAwareDate, HiddenAwareTabs } from "@/components/hidden-aware";
 import { DevlogTimelineEntry } from "@/components/vibelog";
+import { isWidePost } from "@/lib/channel-post-kind";
 import { fmtDate } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
 import { VisibilityToggle } from "@/components/visibility-toggle";
@@ -177,7 +178,7 @@ export function ChannelView({
             thumbs={(d.channel?.posts ?? [])
               .filter((p) => p.image)
               .sort((a, b) => a.postedAt.localeCompare(b.postedAt))
-              .map((p) => ({ src: p.image!, shape: "cover" as const }))}
+              .map((p) => ({ src: p.image!, shape: isWidePost(p) ? ("wide" as const) : ("cover" as const) }))}
             meta={[
               {
                 text: (
