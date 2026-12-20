@@ -139,11 +139,22 @@ async function alreadyStored(channel: string, key: string): Promise<boolean> {
   return blobs.length > 0;
 }
 
-export async function storeChannelRecord(r: ChannelRecord, now = new Date()): Promise<{ key: string; duplicate: boolean; images: number; imageFailures: number; video?: boolean; record?: StoredChannelRecord }> {
+/**
+ * allImages: 그림 사본을 하나라도 못 뜨면 기록을 저장하지 않고 `incomplete`로 돌려준다 — 작업 기록(12/21).
+ * 저장해 버리면 같은 문장으로 다시 보내도 같은 기록으로 보고 새 그림을 버려서, 빠진 그림을 붙일 길이 없었다
+ */
+export async function storeChannelRecord(
+  r: ChannelRecord,
+  now = new Date(),
+  opts: { allImages?: boolean } = {},
+): Promise<{ key: string; duplicate: boolean; images: number; imageFailures: number; video?: boolean; record?: StoredChannelRecord; incomplete?: boolean }> {
   const key = recordKey(r);
   if (await alreadyStored(r.channel, key)) return { key, duplicate: true, images: 0, imageFailures: 0 };
 
   const { images, video } = await copyRecordMedia(r, key);
+  if (opts.allImages && images.length < r.images.length) {
+    return { key, duplicate: false, images: images.length, imageFailures: r.images.length - images.length, incomplete: true };
+  }
   const rest: ChannelRecord = { ...r };
   delete rest.video;
   const stored: StoredChannelRecord = {
