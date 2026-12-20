@@ -248,7 +248,7 @@ function mdComponents(strips: DocImage[][], prefix: string, first: boolean): Com
   return {
     h1: ({ children }) => (
       <>
-        <h2 id={hid(children)} className={`m-0 scroll-mt-24 text-xl font-bold text-ink lg:text-2xl ${first ? "" : "mt-10 border-t border-line pt-8"}`}>{children}</h2>
+        <h2 data-rail-group id={hid(children)} className={`m-0 scroll-mt-24 text-xl font-bold text-ink lg:text-2xl ${first ? "" : "mt-10 border-t border-line pt-8"}`}>{children}</h2>
         <PartToc />
       </>
     ),
