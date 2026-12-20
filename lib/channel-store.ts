@@ -10,8 +10,9 @@
  * - `channels/<slug>/media/<열쇠>-<n>.<확장자>` — 게시물 이미지 사본(릴스는 `<열쇠>-video.mp4`도). 인스타 이미지 주소는 시간이 지나면
  *   만료되므로 받을 때 복사한다. 이미 공개된 게시물의 그림이라 꼬리를 붙이지 않는다.
  */
-import { list, put } from "@vercel/blob";
-import { recordKey, type ChannelRecord, type StoredChannelRecord } from "./channel-record";
+import { createHash } from "node:crypto";
+import { del, list, put } from "@vercel/blob";
+import { LIMITS, recordKey, type ChannelRecord, type StoredChannelRecord } from "./channel-record";
 import { fetchRepoMedia, repoMedia } from "./repo-media";
 
 export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
@@ -133,23 +134,83 @@ export async function copyRecordMedia(r: ChannelRecord, key: string): Promise<{ 
   return { images: copied.filter((u): u is string => Boolean(u)), video };
 }
 
+/** 그림 주소의 짧은 해시 — 다시 보낸 그림이 이미 붙은 것인지 가른다 (`imageSources`) */
+export function sourceHash(src: string): string {
+  return createHash("sha256").update(src).digest("hex").slice(0, 16);
+}
+
 /** 같은 게시물이 이미 저장돼 있나 — Zapier가 실패한 단계를 다시 돌리면 같은 기록이 다시 온다 */
-async function alreadyStored(channel: string, key: string): Promise<boolean> {
+async function storedBlob(channel: string, key: string): Promise<{ url: string } | undefined> {
   const { blobs } = await list({ prefix: `channels/${channel}/posts/${key}-`, limit: 1 });
-  return blobs.length > 0;
+  return blobs[0];
+}
+
+/** 이 기록이 이미 저장돼 있나 — 작업 기록에 그림만 더하러 다시 보낸 것인지 받는 라우트가 먼저 가른다 */
+export async function isStoredRecord(r: ChannelRecord): Promise<boolean> {
+  return Boolean(await storedBlob(r.channel, recordKey(r)));
+}
+
+type StoreResult = {
+  key: string;
+  duplicate: boolean;
+  images: number;
+  imageFailures: number;
+  video?: boolean;
+  record?: StoredChannelRecord;
+  incomplete?: boolean;
+  /** 이미 있던 기록에 더한 그림 수 (appendImages) */
+  imagesAdded?: number;
+};
+
+/**
+ * 이미 저장된 작업 기록에 다시 보낸 그림을 더한다 (12/21). 문장이 같아 열쇠가 같으면 같은 기록이므로 새 기록을
+ * 만들지 않고, 그 기록에 없는 그림만 뒤에 붙인다. 하나라도 못 뜨면 아무것도 더하지 않는다(allImages와 같다).
+ * 기록은 새 파일로 쓰고 옛 파일을 지운다 — 같은 주소에 덮어쓰면 CDN에 옛 기록이 남는다(channel-media-repair.ts와 같다).
+ * 글이 된 기록의 글 파일은 scripts/worklog-images.ts가 매시간 따라 고친다
+ */
+async function appendRecordImages(r: Pick<ChannelRecord, "images">, key: string, blobUrl: string): Promise<StoreResult> {
+  const old = (await fetch(blobUrl, { cache: "no-store", signal: AbortSignal.timeout(15_000) })
+    .then((res) => (res.ok ? res.json() : undefined))
+    .catch(() => undefined)) as StoredChannelRecord | undefined;
+  if (!old?.key) return { key, duplicate: true, images: 0, imageFailures: 0, imagesAdded: 0 };
+  const have = old.images ?? [];
+  const seen = new Set(old.imageSources ?? []);
+  const fresh = [...new Set(r.images)].filter((src) => !seen.has(sourceHash(src))).slice(0, Math.max(0, LIMITS.images - have.length));
+  if (!fresh.length) return { key, duplicate: true, images: have.length, imageFailures: 0, imagesAdded: 0 };
+  const copied = await Promise.all(
+    fresh.map((src, i) => copyMedia(src, `channels/${old.channel}/media/${key}-${have.length + i + 1}`, IMAGE_TYPES, MAX_IMAGE_BYTES, 15_000)),
+  );
+  const ok = copied.filter((u): u is string => Boolean(u));
+  if (ok.length < fresh.length) return { key, duplicate: true, images: ok.length, imageFailures: fresh.length - ok.length, incomplete: true, imagesAdded: 0 };
+  const next: StoredChannelRecord = { ...old, images: [...have, ...ok], imageSources: [...seen, ...fresh.map(sourceHash)] };
+  delete next.noImage;
+  await put(`channels/${old.channel}/posts/${key}.json`, JSON.stringify(next, null, 2), {
+    access: "public",
+    addRandomSuffix: true,
+    contentType: "application/json",
+  });
+  await del(blobUrl).catch(() => undefined);
+  return { key, duplicate: true, images: next.images.length, imageFailures: 0, imagesAdded: ok.length, record: next };
+}
+
+/** 열쇠로 가리킨 작업 기록에 그림을 더한다 — `{channel, key, images}` 요청 (lib/channel-record.ts parseImageAppend). 기록이 없으면 undefined */
+export async function appendImagesByKey(channel: string, key: string, images: string[]): Promise<StoreResult | undefined> {
+  const existing = await storedBlob(channel, key);
+  return existing ? appendRecordImages({ images }, key, existing.url) : undefined;
 }
 
 /**
  * allImages: 그림 사본을 하나라도 못 뜨면 기록을 저장하지 않고 `incomplete`로 돌려준다 — 작업 기록(12/21).
- * 저장해 버리면 같은 문장으로 다시 보내도 같은 기록으로 보고 새 그림을 버려서, 빠진 그림을 붙일 길이 없었다
+ * 저장해 버리면 같은 문장으로 다시 보내도 같은 기록으로 보고 새 그림을 버려서, 빠진 그림을 붙일 길이 없었다.
+ * 작업 기록은 같은 기록을 그림과 함께 다시 보내면 그림만 더한다(appendRecordImages)
  */
-export async function storeChannelRecord(
-  r: ChannelRecord,
-  now = new Date(),
-  opts: { allImages?: boolean } = {},
-): Promise<{ key: string; duplicate: boolean; images: number; imageFailures: number; video?: boolean; record?: StoredChannelRecord; incomplete?: boolean }> {
+export async function storeChannelRecord(r: ChannelRecord, now = new Date(), opts: { allImages?: boolean } = {}): Promise<StoreResult> {
   const key = recordKey(r);
-  if (await alreadyStored(r.channel, key)) return { key, duplicate: true, images: 0, imageFailures: 0 };
+  const existing = await storedBlob(r.channel, key);
+  if (existing) {
+    if (opts.allImages && r.images.length) return appendRecordImages(r, key, existing.url);
+    return { key, duplicate: true, images: 0, imageFailures: 0 };
+  }
 
   const { images, video } = await copyRecordMedia(r, key);
   if (opts.allImages && images.length < r.images.length) {
@@ -163,6 +224,7 @@ export async function storeChannelRecord(
     // 복사하지 못한 영상 주소는 남기지 않는다 — 인스타 주소는 곧 만료되고, 화면은 우리 저장소 주소만 그린다
     ...(video ? { video } : {}),
     ...(r.video && !video ? { videoFailed: true } : {}),
+    ...(opts.allImages && images.length ? { imageSources: r.images.map(sourceHash) } : {}),
     key,
     receivedAt: now.toISOString(),
     imageFailures: r.images.length - images.length,
