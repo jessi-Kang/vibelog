@@ -479,7 +479,7 @@ export function WorklogList({
           setType(key);
           track("sort", { tab: "worklog", value: `filter:${key}` });
         }}
-        className={`hit relative inline-flex h-8 flex-none cursor-pointer items-baseline gap-1.5 whitespace-nowrap rounded-full border px-3 pt-[6px] font-sans text-xs font-bold transition-colors duration-150 ${
+        className={`hit relative inline-flex h-8 flex-none cursor-pointer items-baseline gap-1.5 whitespace-nowrap rounded-full border px-3 pt-[4px] font-sans text-xs font-bold transition-colors duration-150 ${
           on
             ? "border-accent bg-accent-soft text-ink"
             : "border-line text-ink-soft hover:border-line-strong hover:text-ink"
