@@ -9,42 +9,16 @@
     {
       "scene": "hook",
       "ko": "댓글 내용 검사는 1분에 3번까지만 해요.",
-      "en": "Comments get checked at most 3 times a minute.",
+      "en": "Comment checks run at most 3 times a minute.",
       "keywords": [
-        "3번까지만"
+        "1분에 3번까지만"
       ],
       "keywordsEn": [
-        "at most 3 times"
-      ],
-      "koLines": [
-        "댓글 내용",
-        "검사는 1분에",
-        "3번까지만 해요."
-      ],
-      "enLines": [
-        "Comments get checked",
-        "at most 3 times",
-        "a minute."
+        "3 times a minute."
       ]
     },
     {
       "scene": "build",
-      "ko": "이 블로그 댓글은 올라가기 전에 검사를 받습니다.",
-      "en": "Comments on this blog get checked before they go up.",
-      "keywords": [
-        "올라가기 전에"
-      ],
-      "keywordsEn": [
-        "before they go up"
-      ],
-      "koLines": [
-        "이 블로그 댓글은",
-        "올라가기 전에 검사를 받습니다."
-      ],
-      "enLines": [
-        "Comments on this blog get",
-        "checked before they go up."
-      ],
       "art": "a magnifying glass inspecting a speech bubble",
       "icon": {
         "name": "tabler:shield-check",
@@ -53,50 +27,18 @@
             "d": "M11.46 20.846A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3a12 12 0 0 1-.09 7.06M15 19l2 2l4-4"
           }
         ]
-      }
+      },
+      "ko": "이 블로그 댓글은 올라가기 전에 유료 AI 서비스가 비밀 키나 AI에게 끼워 넣은 지시가 없는지 검사해요.",
+      "en": "Before a comment goes up on this blog, a paid AI service checks it for secret keys or instructions slipped in for the AI.",
+      "keywords": [
+        "유료 AI 서비스가"
+      ],
+      "keywordsEn": [
+        "paid AI service"
+      ]
     },
     {
       "scene": "build",
-      "ko": "바깥 서비스가 내용이 안전한지 살펴봐요.",
-      "en": "An outside service makes sure the content is safe.",
-      "keywords": [
-        "바깥 서비스가"
-      ],
-      "keywordsEn": [
-        "outside service"
-      ],
-      "koLines": [
-        "바깥 서비스가",
-        "내용이 안전한지 살펴봐요."
-      ],
-      "enLines": [
-        "An outside service makes sure",
-        "the content is safe."
-      ],
-      "art": "a magnifying glass inspecting a speech bubble",
-      "icon": {
-        "name": "tabler:shield-check",
-        "paths": [
-          {
-            "d": "M11.46 20.846A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3a12 12 0 0 1-.09 7.06M15 19l2 2l4-4"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "build",
-      "ko": "검사는 한 번 할 때마다 비용이 듭니다.",
-      "en": "Each check costs money.",
-      "keywords": [
-        "비용이"
-      ],
-      "keywordsEn": [
-        "costs money"
-      ],
-      "koLines": [
-        "검사는 한 번 할 때마다",
-        "비용이 듭니다."
-      ],
       "icon": {
         "name": "tabler:coin",
         "paths": [
@@ -108,55 +50,18 @@
           }
         ]
       },
-      "motif": "loop"
-    },
-    {
-      "scene": "build",
-      "ko": "전에는 검사에서 막힌 댓글을 계속 보내면 매번 검사했어요.",
-      "en": "Before, a blocked comment sent again got checked again.",
+      "motif": "loop",
+      "ko": "검사는 할 때마다 비용이 드는데, 검사에 막힌 댓글은 몇 번을 보내도 매번 검사했습니다.",
+      "en": "Each check costs money, yet a blocked comment got checked again every time it was sent.",
       "keywords": [
-        "매번 검사했어요."
+        "매번 검사했습니다."
       ],
       "keywordsEn": [
-        "got checked again"
-      ],
-      "koLines": [
-        "전에는 검사에서 막힌 댓글을",
-        "계속 보내면 매번 검사했어요."
-      ],
-      "enLines": [
-        "Before, a blocked comment",
-        "sent again got checked again."
-      ],
-      "icon": {
-        "name": "tabler:repeat",
-        "paths": [
-          {
-            "d": "M4 12V9a3 3 0 0 1 3-3h13m-3-3l3 3l-3 3m3 3v3a3 3 0 0 1-3 3H4m3 3l-3-3l3-3"
-          }
-        ]
-      },
-      "motif": "loop"
+        "every time"
+      ]
     },
     {
       "scene": "demo",
-      "ko": "막힌 댓글도 1분에 3개를 넘으면 검사를 더 부르지 않습니다.",
-      "en": "Even blocked ones stop being checked after 3 a minute.",
-      "keywords": [
-        "1분에 3개를",
-        "부르지 않습니다."
-      ],
-      "keywordsEn": [
-        "after 3 a minute"
-      ],
-      "koLines": [
-        "막힌 댓글도 1분에 3개를 넘으면",
-        "검사를 더 부르지 않습니다."
-      ],
-      "enLines": [
-        "Even blocked ones stop being",
-        "checked after 3 a minute."
-      ],
       "diagram": {
         "kind": "numberline",
         "labels": [
@@ -169,26 +74,18 @@
           "Unlimited",
           "Up to 3"
         ]
-      }
+      },
+      "ko": "그래서 지금은 막힌 댓글도 1분에 3개를 넘으면 더는 검사하지 않아요.",
+      "en": "So blocked comments count too, and past 3 a minute, the checks stop.",
+      "keywords": [
+        "1분에 3개를"
+      ],
+      "keywordsEn": [
+        "3 a minute,"
+      ]
     },
     {
       "scene": "demo",
-      "ko": "1시간 동안 막힌 횟수도 따로 봐요.",
-      "en": "There's a separate hourly rule for blocked comments too.",
-      "keywords": [
-        "1시간 동안"
-      ],
-      "keywordsEn": [
-        "separate hourly rule"
-      ],
-      "koLines": [
-        "1시간 동안",
-        "막힌 횟수도 따로 봐요."
-      ],
-      "enLines": [
-        "There's a separate hourly",
-        "rule for blocked comments too."
-      ],
       "icon": {
         "name": "tabler:clock-pause",
         "paths": [
@@ -199,59 +96,18 @@
             "d": "M12 7v5l2 2m3 3v5m4-5v5"
           }
         ]
-      }
-    },
-    {
-      "scene": "demo",
-      "ko": "한 사람의 댓글이 10번 막히면 그 시간에는 검사하지 않습니다.",
-      "en": "If one person gets blocked 10 times, their comments go unchecked for that hour.",
+      },
+      "ko": "또, 한 사람의 댓글이 1시간에 10번 막히면 그 시간 동안은 아예 검사하지 않습니다.",
+      "en": "And if one person gets blocked 10 times in an hour, nothing of theirs gets checked for that hour.",
       "keywords": [
-        "10번 막히면",
-        "검사하지 않습니다."
+        "1시간에 10번"
       ],
       "keywordsEn": [
-        "10 times",
-        "go unchecked"
-      ],
-      "koLines": [
-        "한 사람의 댓글이 10번 막히면",
-        "그 시간에는 검사하지 않습니다."
-      ],
-      "enLines": [
-        "If one person gets blocked 10 times,",
-        "their comments go unchecked for that hour."
-      ],
-      "icon": {
-        "name": "tabler:clock-pause",
-        "paths": [
-          {
-            "d": "M20.942 13.018a9 9 0 1 0-7.909 7.922"
-          },
-          {
-            "d": "M12 7v5l2 2m3 3v5m4-5v5"
-          }
-        ]
-      }
+        "10 times in an hour,"
+      ]
     },
     {
       "scene": "fail",
-      "ko": "내용 검사를 먼저 하고 개수는 그 뒤에 확인했거든요.",
-      "en": "The safety check ran first, then the 3-a-minute limit.",
-      "keywords": [
-        "먼저",
-        "그 뒤에"
-      ],
-      "keywordsEn": [
-        "ran first"
-      ],
-      "koLines": [
-        "내용 검사를 먼저 하고",
-        "개수는 그 뒤에 확인했거든요."
-      ],
-      "enLines": [
-        "The safety check ran first,",
-        "then the 3-a-minute limit."
-      ],
       "diagram": {
         "kind": "pipeline",
         "labels": [
@@ -293,26 +149,18 @@
             ]
           }
         ]
-      }
+      },
+      "ko": "전에는 내용 검사를 먼저 하고 개수를 나중에 확인해서 막힌 댓글은 1분 제한에 들어가지 않았어요.",
+      "en": "Before, the content check came first and the count came after, so blocked comments never counted toward the limit.",
+      "keywords": [
+        "개수를 나중에"
+      ],
+      "keywordsEn": [
+        "the count came after,"
+      ]
     },
     {
       "scene": "fail",
-      "ko": "1분에 3개 제한에는 실제로 올라간 댓글만 들어갔어요.",
-      "en": "The 3-a-minute limit only counted comments that went up.",
-      "keywords": [
-        "올라간 댓글만"
-      ],
-      "keywordsEn": [
-        "comments that went up"
-      ],
-      "koLines": [
-        "1분에 3개 제한에는",
-        "실제로 올라간 댓글만 들어갔어요."
-      ],
-      "enLines": [
-        "The 3-a-minute limit only",
-        "counted comments that went up."
-      ],
       "diagram": {
         "kind": "sets",
         "labels": [
@@ -325,95 +173,25 @@
           "Blocked",
           "0"
         ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "막힌 댓글은 몇 번을 보내도 제한에 걸리지 않았습니다.",
-      "en": "Blocked ones, however many, never hit the limit.",
+      },
+      "ko": "비용도 많이 들었고요.",
+      "en": "And it cost a lot.",
       "keywords": [
-        "몇 번을 보내도"
+        "비용도"
       ],
       "keywordsEn": [
-        "never hit the limit"
-      ],
-      "koLines": [
-        "막힌 댓글은 몇 번을 보내도",
-        "제한에 걸리지 않았습니다."
-      ],
-      "enLines": [
-        "Blocked ones, however many,",
-        "never hit the limit."
-      ],
-      "diagram": {
-        "kind": "sets",
-        "labels": [
-          "개수에 든 댓글",
-          "막힌 댓글",
-          "0개"
-        ],
-        "labelsEn": [
-          "Counted",
-          "Blocked",
-          "0"
-        ]
-      }
-    },
-    {
-      "scene": "end",
-      "ko": "댓글이 오면 1분에 몇 개째인지 보고 검사해요.",
-      "en": "Each comment hits the limit first, then the safety check.",
-      "keywords": [
-        "몇 개째인지"
-      ],
-      "keywordsEn": [
-        "hits the limit first"
-      ],
-      "koLines": [
-        "댓글이 오면 1분에",
-        "몇 개째인지 보고 검사해요."
-      ],
-      "enLines": [
-        "Each comment hits the limit first,",
-        "then the safety check."
+        "cost a lot."
       ]
     },
     {
       "scene": "end",
-      "ko": "막힌 댓글도 따로 기록해서 1분 제한에 넣습니다.",
-      "en": "I log blocked comments too, so they count toward the limit.",
+      "ko": "지금은 개수를 먼저 보고 검사하고, 기록에는 누가 언제 보냈는지만 적어요.",
+      "en": "The count comes first, then the check, and the log keeps only who sent it and when.",
       "keywords": [
-        "따로 기록해서"
+        "개수를 먼저"
       ],
       "keywordsEn": [
-        "log blocked comments"
-      ],
-      "koLines": [
-        "막힌 댓글도 따로 기록해서",
-        "1분 제한에 넣습니다."
-      ],
-      "enLines": [
-        "I log blocked comments too,",
-        "so they count toward the limit."
-      ]
-    },
-    {
-      "scene": "end",
-      "ko": "기록에는 누가 언제 보냈는지만 적고, 내용은 적지 않아요.",
-      "en": "The log keeps only who sent it and when, never the text.",
-      "keywords": [
-        "누가 언제"
-      ],
-      "keywordsEn": [
-        "who sent it and when"
-      ],
-      "koLines": [
-        "기록에는 누가 언제 보냈는지만",
-        "적고, 내용은 적지 않아요."
-      ],
-      "enLines": [
-        "The log keeps only who sent it",
-        "and when, never the text."
+        "The count comes first,"
       ]
     }
   ],
@@ -503,5 +281,6 @@
     "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.mxx0o7c2.en.poster.jpg?v=mxx0t23q",
     "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.mxx0o7c2.en.mp4?v=mxx0t3rp",
     "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.mxx0o7c2.en.sm.mp4?v=mxx0tcnu"
-  }
+  },
+  "edited": true
 }

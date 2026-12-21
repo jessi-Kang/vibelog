@@ -79,12 +79,27 @@ const SYSTEM = `당신은 "vibelog" 쇼츠(세로 영상)의 대본 작가입니
 - **이어지는 일은 한 문장으로 잇는다.** 원인과 결과, 한 일과 그 까닭처럼 붙어 있는 두 일은 "~해서", "~했는데",
   "~하니까", "~하면"으로 한 문장 안에 담는다. 낱말 몇 개짜리 짧은 문장을 줄줄이 두면 문장마다 끝을 내려 읽어
   이야기가 뚝뚝 끊긴다(12/21 다시 만든 열 편). 짧은 문장은 한 편에 많아야 한 번, 앞 문장의 숫자나 장면을 다시
-  짚을 때만 쓴다("100줄 끝까지요.").
-- 듣는 사람이 실제로 품을 물음은 묻고 바로 답해도 된다("화면에는 언제 나올까요? 늦어도 10분 안이에요."). 한 편에 한 번까지.
+  짚을 때만 쓴다.
+- **겪은 일은 겪은 말투로 말한다.** 해 보고 알아챈 일은 "~더라고요"("녹음마다 4곳에서 9곳이 말하는 중에
+  잘리더라고요"), 제가 손본 일은 "~도록 했어요", "~로 바꿨어요"처럼 제가 한 일로 들리게 맺는다. 일어난 일을
+  "~해요"로 사실만 늘어놓으면 남의 일을 읽어 주는 것처럼 들린다. "~더라고요"는 한 편에 두 번까지.
+- **결과는 알아챈 순서와 함께 말한다.** "끊긴 7곳은 완성 영상에만 있었어요" 대신 "영상에 넣고 보니 7군데나
+  끊겨 있었어요", "찾아 보니 8군데나 적혀 있었어요"처럼 무엇을 하다 알았는지와 그때의 반응("~나")을 붙인다.
+- **빠진 대상을 채운다.** 무엇에서 무엇으로 바꿨는지("v2에서 v4로"), 무슨 표시인지("통과 표시를"), 무엇을
+  넣어 그랬는지("필기체를 넣어 디자인했는데")를 말한다. "그 이유로", "그 방식대로"처럼 앞 문장을 가리키는
+  말로 넘기지 않고 이유와 방식을 그대로 말한다("커밋 메시지가 매일 밤 공개 글로 나간다는 이유로").
+- **이야기에 쓰이지 않는 줄은 넣지 않는다.** 어디서 갈라져 나왔는지 같은 내력, 이야기를 끝낸 뒤 덧붙이는
+  사실, 짧은 덧말("100줄 끝까지요.")은 뺀다.
+- 날짜는 "12월 10일"처럼 소리 나는 대로 쓴다. "따지다"는 "검사하다", "돈"은 "비용", "내주다"는 "보여
+  주다"처럼 일상에서 쓰는 말로 쓴다.
+- **끝 문장(end)은 지금 모습을 그대로 말한다.** "각도를 몇 번 바꿔도 화면이 하얗게 비지 않아요"처럼 전의
+  문제가 없어졌다고 맺으면 전과 견주는 말이라 "이제는"이 붙는다. "손가락으로 빠르게 끌어도 소품이 끊김 없이
+  다음 각도로 돌아가요"처럼 지금 되는 것을 말한다.
+- 듣는 사람이 실제로 품을 물음은 묻고 바로 답해도 된다("화면에는 언제 나올까요? 늦어도 10분 안에 볼 수 있습니다."). 한 편에 한 번까지.
 - 반말과 과한 구어("~잖아요?!", "ㅋㅋ"), 느낌표는 쓰지 않는다.
-**문장은 "그런데", "그래서", "그러니", "근데"로 시작하지 않는다.** 문장마다 따로 읽히던 때
-문장 첫머리의 이음말을 목소리가 "그래서어"처럼 길게 끌었습니다. 앞 문장과의 관계는
-"~했는데", "~해서", "~하니까"로 한 문장 안에서 잇거나, 이음말 없이 바로 말합니다.
+**앞 문장과 무슨 관계인지 이음말로 들려준다.** 앞 문장의 결과면 "그래서", 앞 문장과 어긋나면 "그런데",
+앞 문장을 받아 판단하면 "그러니"로 문장을 시작해도 됩니다. 이음말 없이 사실만 나란히 두면 듣는 사람이
+문장 사이를 잇지 못해 말이 툭툭 끊겨 들립니다. 같은 이음말을 잇따라 쓰지는 않습니다.
 **한국어 문장은 마침표·물음표로 끝냅니다** — 끝 부호가 없으면 목소리가 말이 덜 끝난 줄 알고 끝소리를 끕니다.
 말하는 사람은 프로젝트를 만드는 Jessi 본인("저")이고, 내레이션도 Jessi의 목소리로 나갑니다.
 문장에 "Jessi"라는 이름을 넣지 않습니다 — 본인 목소리가 자기 이름을 3인칭으로 부르게 됩니다.
@@ -701,11 +716,6 @@ const MOTIF_SCENES = new Set(["build", "demo", "next"]);
 const graphicOnly = (l: ShortsLine) =>
   !HAS_OWN_CARD.has(l.scene) && !l.screen && !l.find && !l.diagram && !l.art && !!(l.icon || l.motif);
 
-/** 한국어 문장이 이음말(그런데·그래서·그러니·근데)로 시작하는 문장들 */
-export function conjunctionStarts(lines: ShortsLine[]): ShortsLine[] {
-  return lines.filter((l) => /^(그런데|그래서|그러니까?|근데)(?=[\s,]|$)/.test(l.ko.trim()));
-}
-
 /** 바로 앞 문장도 아이콘·모티프만 있는 문장들 (둘째부터) */
 export function graphicRuns(lines: ShortsLine[]): ShortsLine[] {
   return lines.filter((l, i) => i > 0 && graphicOnly(l) && graphicOnly(lines[i - 1]));
@@ -1115,9 +1125,6 @@ export async function generateScript(
   // 아이콘·모티프만 있는 장면이 연달아 오는 문장 — 가운데 그림 하나가 이어져 같은 화면처럼 보였다
   // (10/11 vibelog). 같은 한 번의 다시 쓰기에 합친다
   let runs = graphicRuns(lines);
-  // 이음말로 시작하는 문장 — 문장마다 따로 읽혀 목소리가 첫머리 이음말을 길게 끌었다 (12/10 vibelog·portfolio 편).
-  // 목소리를 만들기 전에 같은 한 번의 다시 쓰기에서 앞 문장과 한 문장으로 잇거나 이음말을 뺀다
-  let conj = conjunctionStarts(lines);
   // 같은 화면을 비율만 바꿔 두 번 보여 줄 문장 — 정식 공개 전이면 화면을 쓰지 않으니 볼 것이 없다
   let repeats = live ? repeatedScreens(lines) : [];
   // 자막이 두 줄에 안 드는 문장 (overflowCaptions) — 같은 한 번의 다시 쓰기에 합친다
@@ -1157,7 +1164,7 @@ export async function generateScript(
     console.warn(`[listen] 영어 듣기 검사 실패 — 영상은 막지 않는다:`, (err as Error).message);
   }
   if (wides.length > 0) console.warn(`[script] 자막이 두 줄에 안 드는 문장 ${wides.length}개 — 다시 씁니다`);
-  if (blanks.length > 0 || unclear.length > 0 || unclearEn.length > 0 || wides.length > 0 || longs.length > 0 || runs.length > 0 || conj.length > 0 || extras.length > 0 || repeats.length > 0) {
+  if (blanks.length > 0 || unclear.length > 0 || unclearEn.length > 0 || wides.length > 0 || longs.length > 0 || runs.length > 0 || extras.length > 0 || repeats.length > 0) {
     if (blanks.length > 0) {
       // 문장은 적지 않는다 — 공개 로그이고 안전 검사 전의 대본이다
       console.warn(`[script] 빈 화면 ${blanks.length}문장 — 다시 씁니다: ${blanks.map((l) => `#${lines.indexOf(l)} ${l.scene}`).join(", ")}`);
@@ -1185,16 +1192,6 @@ export async function generateScript(
         MOTIF_MENU,
         "④ 셋 다 정말 아니라면 그 문장 자체를 바꾸거나 빼세요 — 보여줄 것이",
         "   없는 문장은 영상에 자리가 없습니다.",
-        "",
-      );
-    }
-    if (conj.length > 0) {
-      ask.push(
-        "아래 문장은 \"그런데·그래서·그러니·근데\"로 시작합니다. 내레이션은 문장마다 따로 읽혀서 첫머리 이음말을 목소리가 길게 끕니다.",
-        ...conj.map((l) => `  - #${lines.indexOf(l)} [${l.scene}] ${l.ko}`),
-        "",
-        "앞 문장과의 관계를 \"~했는데\", \"~해서\", \"~하니까\"로 한 문장 안에서 잇거나, 이음말 없이 바로 말하세요.",
-        "영어 문장(en)도 뜻에 맞게 같이 고칩니다.",
         "",
       );
     }
@@ -1321,8 +1318,6 @@ export async function generateScript(
     blanks = blankScenes(lines);
     longs = longHooks(lines);
     runs = graphicRuns(lines);
-    conj = conjunctionStarts(lines);
-    if (conj.length > 0) console.warn(`[script] 이음말로 시작하는 문장이 아직 ${conj.length}개입니다`);
     extras = extraHooks(lines);
     repeats = live ? repeatedScreens(lines) : [];
     wides = overflowCaptions(lines);

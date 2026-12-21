@@ -9,40 +9,44 @@
     {
       "scene": "hook",
       "ko": "토큰을 안 넣었는데 경력이 보였어요.",
-      "en": "No token entered, yet the career showed up.",
+      "en": "I never entered a token, yet my work history showed up.",
       "keywords": [
-        "안 넣었는데"
-      ],
-      "keywordsEn": [
-        "No token"
-      ],
-      "koLines": [
-        "토큰을 안 넣었는데",
         "경력이 보였어요."
       ],
-      "enLines": [
-        "No token entered,",
-        "yet the career showed up."
+      "keywordsEn": [
+        "showed up."
       ]
     },
     {
       "scene": "fail",
+      "diagram": {
+        "kind": "fork",
+        "labels": [
+          "포트폴리오 내용",
+          "보임",
+          "보임",
+          "입력창 거침",
+          "바로 요청"
+        ],
+        "labelsEn": [
+          "Portfolio content",
+          "shown",
+          "shown",
+          "via the box",
+          "direct request"
+        ]
+      },
       "ko": "포트폴리오 내용은 Firestore에 들어 있어요.",
-      "en": "The portfolio content is stored in Firestore.",
+      "en": "The portfolio content lives in Firestore.",
       "keywords": [
         "Firestore에"
       ],
       "keywordsEn": [
-        "Firestore"
-      ],
-      "koLines": [
-        "포트폴리오 내용은",
-        "Firestore에 들어 있어요."
-      ],
-      "enLines": [
-        "The portfolio content",
-        "is stored in Firestore."
-      ],
+        "Firestore."
+      ]
+    },
+    {
+      "scene": "fail",
       "diagram": {
         "kind": "fork",
         "labels": [
@@ -59,26 +63,18 @@
           "via the box",
           "direct request"
         ]
-      }
+      },
+      "ko": "보안을 위해서 허용한 토큰을 통해서만 읽을 수 있습니다.",
+      "en": "For security, it should be readable only with an approved token.",
+      "keywords": [
+        "허용한 토큰을"
+      ],
+      "keywordsEn": [
+        "approved token."
+      ]
     },
     {
       "scene": "fail",
-      "ko": "누구든 입력창을 건너뛰고 바로 요청하면 경력이 보였습니다.",
-      "en": "Anyone skipping the token box could still read the career.",
-      "keywords": [
-        "입력창을 건너뛰고"
-      ],
-      "keywordsEn": [
-        "skipping the token box"
-      ],
-      "koLines": [
-        "누구든 입력창을 건너뛰고",
-        "바로 요청하면 경력이 보였습니다."
-      ],
-      "enLines": [
-        "Anyone skipping the token box",
-        "could still read the career."
-      ],
       "diagram": {
         "kind": "fork",
         "labels": [
@@ -95,93 +91,18 @@
           "via the box",
           "direct request"
         ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "토큰이 맞는지는 방문자의 브라우저가 확인했어요.",
-      "en": "The visitor's browser checked whether the token was right.",
+      },
+      "ko": "입력창을 건너뛰고 Firestore에 바로 읽기 요청을 보내면 누구든 경력을 읽을 수 있었습니다.",
+      "en": "But anyone who skipped the input box and sent a read request straight to Firestore could read my work history.",
       "keywords": [
-        "방문자의 브라우저가"
-      ],
-      "keywordsEn": [
-        "The visitor's browser"
-      ],
-      "koLines": [
-        "토큰이 맞는지는",
-        "방문자의 브라우저가 확인했어요."
-      ],
-      "enLines": [
-        "The visitor's browser checked",
-        "whether the token was right."
-      ],
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "브라우저가 확인",
-          "토큰 기록 읽기",
-          "누구나 읽기 허용"
-        ],
-        "labelsEn": [
-          "Browser checks",
-          "Reads token records",
-          "Anyone can read"
-        ],
-        "icons": [
-          {
-            "name": "tabler:browser",
-            "paths": [
-              {
-                "d": "M4 8h16M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm4-2v4"
-              }
-            ]
-          },
-          {
-            "name": "tabler:database",
-            "paths": [
-              {
-                "d": "M4 6a8 3 0 1 0 16 0A8 3 0 1 0 4 6"
-              },
-              {
-                "d": "M4 6v6a8 3 0 0 0 16 0V6"
-              },
-              {
-                "d": "M4 12v6a8 3 0 0 0 16 0v-6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:lock-open",
-            "paths": [
-              {
-                "d": "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"
-              },
-              {
-                "d": "M11 16a1 1 0 1 0 2 0a1 1 0 1 0-2 0m-3-5V6a4 4 0 0 1 8 0"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "브라우저가 토큰 기록을 읽으려면 모두가 읽을 수 있어야 했습니다.",
-      "en": "So anyone had to be allowed to read the token records.",
-      "keywords": [
-        "모두가 읽을 수"
+        "누구든"
       ],
       "keywordsEn": [
         "anyone"
-      ],
-      "koLines": [
-        "브라우저가 토큰 기록을 읽으려면",
-        "모두가 읽을 수 있어야 했습니다."
-      ],
-      "enLines": [
-        "So anyone had to be allowed",
-        "to read the token records."
-      ],
+      ]
+    },
+    {
+      "scene": "fail",
       "diagram": {
         "kind": "pipeline",
         "labels": [
@@ -229,266 +150,143 @@
             ]
           }
         ]
-      }
-    },
-    {
-      "scene": "build",
-      "ko": "이건 제 포트폴리오 레포에서 갈라져 나온 템플릿이에요.",
-      "en": "This one is a template built from my portfolio code.",
+      },
+      "ko": "토큰이 맞는지는 방문자 화면에서 돌아가는 코드가 검사했어요.",
+      "en": "The token check ran in code on the visitor's screen.",
       "keywords": [
-        "템플릿이에요."
+        "방문자 화면에서"
       ],
       "keywordsEn": [
-        "a template"
-      ],
-      "koLines": [
-        "이건 제 포트폴리오 레포에서",
-        "갈라져 나온 템플릿이에요."
-      ],
-      "enLines": [
-        "This one is a template",
-        "built from my portfolio code."
-      ],
-      "icon": {
-        "name": "tabler:git-fork",
-        "paths": [
+        "visitor's screen."
+      ]
+    },
+    {
+      "scene": "fail",
+      "diagram": {
+        "kind": "pipeline",
+        "labels": [
+          "브라우저가 확인",
+          "토큰 기록 읽기",
+          "누구나 읽기 허용"
+        ],
+        "labelsEn": [
+          "Browser checks",
+          "Reads token records",
+          "Anyone can read"
+        ],
+        "icons": [
           {
-            "d": "M10 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0m10 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"
+            "name": "tabler:browser",
+            "paths": [
+              {
+                "d": "M4 8h16M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm4-2v4"
+              }
+            ]
           },
           {
-            "d": "M7 8v2a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8m-5 4v4"
+            "name": "tabler:database",
+            "paths": [
+              {
+                "d": "M4 6a8 3 0 1 0 16 0A8 3 0 1 0 4 6"
+              },
+              {
+                "d": "M4 6v6a8 3 0 0 0 16 0V6"
+              },
+              {
+                "d": "M4 12v6a8 3 0 0 0 16 0v-6"
+              }
+            ]
+          },
+          {
+            "name": "tabler:lock-open",
+            "paths": [
+              {
+                "d": "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"
+              },
+              {
+                "d": "M11 16a1 1 0 1 0 2 0a1 1 0 1 0-2 0m-3-5V6a4 4 0 0 1 8 0"
+              }
+            ]
           }
         ]
-      }
+      },
+      "ko": "그렇기 때문에 그 코드가 토큰 기록을 읽으려면 데이터베이스를 누구에게나 열어 둬야 했거든요.",
+      "en": "So for that code to read the token list, the database had to stay open to everyone.",
+      "keywords": [
+        "누구에게나"
+      ],
+      "keywordsEn": [
+        "open to everyone."
+      ]
     },
     {
       "scene": "build",
-      "ko": "그 레포에서는 이미 서버가 토큰을 확인했습니다.",
-      "en": "In that code, the server already checked the token.",
+      "diagram": {
+        "kind": "beforeafter",
+        "labels": [
+          "브라우저가 확인",
+          "누구나 읽음",
+          "서버가 확인",
+          "확인된 방문자만"
+        ],
+        "labelsEn": [
+          "Browser checks",
+          "Anyone reads",
+          "Server checks",
+          "Checked visitors only"
+        ],
+        "icons": [
+          {
+            "name": "tabler:browser",
+            "paths": [
+              {
+                "d": "M4 8h16M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm4-2v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:lock-open",
+            "paths": [
+              {
+                "d": "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"
+              },
+              {
+                "d": "M11 16a1 1 0 1 0 2 0a1 1 0 1 0-2 0m-3-5V6a4 4 0 0 1 8 0"
+              }
+            ]
+          },
+          {
+            "name": "tabler:server",
+            "paths": [
+              {
+                "d": "M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm0 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm4-7v.01M7 16v.01"
+              }
+            ]
+          },
+          {
+            "name": "tabler:lock",
+            "paths": [
+              {
+                "d": "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"
+              },
+              {
+                "d": "M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4"
+              }
+            ]
+          }
+        ]
+      },
+      "ko": "보안을 강화하기 위해 이제는 서버가 토큰을 확인한 뒤에 내용을 보여줍니다.",
+      "en": "To tighten security, the server checks the token first and only then shows the content.",
       "keywords": [
         "서버가"
       ],
       "keywordsEn": [
         "the server"
-      ],
-      "koLines": [
-        "그 레포에서는 이미",
-        "서버가 토큰을 확인했습니다."
-      ],
-      "enLines": [
-        "In that code, the server",
-        "already checked the token."
-      ],
-      "icon": {
-        "name": "tabler:git-fork",
-        "paths": [
-          {
-            "d": "M10 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0m10 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"
-          },
-          {
-            "d": "M7 8v2a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8m-5 4v4"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "build",
-      "ko": "그 레포의 최신 코드를 템플릿으로 가져왔어요.",
-      "en": "I pulled that latest code into the template.",
-      "keywords": [
-        "최신 코드를"
-      ],
-      "keywordsEn": [
-        "latest code"
-      ],
-      "koLines": [
-        "그 레포의 최신 코드를",
-        "템플릿으로 가져왔어요."
-      ],
-      "enLines": [
-        "I pulled that latest code",
-        "into the template."
-      ],
-      "diagram": {
-        "kind": "beforeafter",
-        "labels": [
-          "브라우저가 확인",
-          "누구나 읽음",
-          "서버가 확인",
-          "확인된 방문자만"
-        ],
-        "labelsEn": [
-          "Browser checks",
-          "Anyone reads",
-          "Server checks",
-          "Checked visitors only"
-        ],
-        "icons": [
-          {
-            "name": "tabler:browser",
-            "paths": [
-              {
-                "d": "M4 8h16M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm4-2v4"
-              }
-            ]
-          },
-          {
-            "name": "tabler:lock-open",
-            "paths": [
-              {
-                "d": "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"
-              },
-              {
-                "d": "M11 16a1 1 0 1 0 2 0a1 1 0 1 0-2 0m-3-5V6a4 4 0 0 1 8 0"
-              }
-            ]
-          },
-          {
-            "name": "tabler:server",
-            "paths": [
-              {
-                "d": "M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm0 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm4-7v.01M7 16v.01"
-              }
-            ]
-          },
-          {
-            "name": "tabler:lock",
-            "paths": [
-              {
-                "d": "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"
-              },
-              {
-                "d": "M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "scene": "build",
-      "ko": "템플릿에서도 토큰 확인을 브라우저 대신 서버가 해요.",
-      "en": "So the template's token check moved from browser to server.",
-      "keywords": [
-        "서버가"
-      ],
-      "keywordsEn": [
-        "browser to server"
-      ],
-      "koLines": [
-        "템플릿에서도 토큰 확인을",
-        "브라우저 대신 서버가 해요."
-      ],
-      "enLines": [
-        "So the template's token check",
-        "moved from browser to server."
-      ],
-      "diagram": {
-        "kind": "beforeafter",
-        "labels": [
-          "브라우저가 확인",
-          "누구나 읽음",
-          "서버가 확인",
-          "확인된 방문자만"
-        ],
-        "labelsEn": [
-          "Browser checks",
-          "Anyone reads",
-          "Server checks",
-          "Checked visitors only"
-        ],
-        "icons": [
-          {
-            "name": "tabler:browser",
-            "paths": [
-              {
-                "d": "M4 8h16M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm4-2v4"
-              }
-            ]
-          },
-          {
-            "name": "tabler:lock-open",
-            "paths": [
-              {
-                "d": "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"
-              },
-              {
-                "d": "M11 16a1 1 0 1 0 2 0a1 1 0 1 0-2 0m-3-5V6a4 4 0 0 1 8 0"
-              }
-            ]
-          },
-          {
-            "name": "tabler:server",
-            "paths": [
-              {
-                "d": "M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm0 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm4-7v.01M7 16v.01"
-              }
-            ]
-          },
-          {
-            "name": "tabler:lock",
-            "paths": [
-              {
-                "d": "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"
-              },
-              {
-                "d": "M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4"
-              }
-            ]
-          }
-        ]
-      }
+      ]
     },
     {
       "scene": "demo",
-      "ko": "토큰을 확인한 방문자만 포트폴리오 내용을 읽을 수 있습니다.",
-      "en": "Only visitors whose token was checked can read the portfolio.",
-      "keywords": [
-        "방문자만"
-      ],
-      "keywordsEn": [
-        "Only visitors"
-      ],
-      "koLines": [
-        "토큰을 확인한 방문자만",
-        "포트폴리오 내용을 읽을 수 있습니다."
-      ],
-      "enLines": [
-        "Only visitors whose token was",
-        "checked can read the portfolio."
-      ],
-      "icon": {
-        "name": "tabler:lock",
-        "paths": [
-          {
-            "d": "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"
-          },
-          {
-            "d": "M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "demo",
-      "ko": "PR을 올릴 때마다 테스트가 돌아서 토큰 없이 내용이 읽히는지 봅니다.",
-      "en": "Each PR runs a test that tries to read with no token.",
-      "keywords": [
-        "PR을 올릴 때마다",
-        "토큰 없이"
-      ],
-      "keywordsEn": [
-        "Each PR",
-        "with no token"
-      ],
-      "koLines": [
-        "PR을 올릴 때마다 테스트가 돌아서",
-        "토큰 없이 내용이 읽히는지 봅니다."
-      ],
-      "enLines": [
-        "Each PR runs a test that tries",
-        "to read with no token."
-      ],
       "diagram": {
         "kind": "pipeline",
         "labels": [
@@ -546,75 +344,25 @@
             ]
           }
         ]
-      }
+      },
+      "ko": "PR을 올릴 때마다 토큰 없이 내용이 읽히는지 테스트로 확인해요.",
+      "en": "Every PR runs a test to see whether the content can be read without a token.",
+      "keywords": [
+        "테스트로"
+      ],
+      "keywordsEn": [
+        "a test"
+      ]
     },
     {
-      "scene": "next",
-      "ko": "새로 쓴 README대로 처음부터 배포해 볼게요.",
-      "en": "I'll deploy from scratch following the new README.",
+      "scene": "end",
+      "ko": "다음에는 새로 바꾼 방식대로 처음부터 배포해 볼게요.",
+      "en": "Next, I'll deploy from scratch the new way.",
       "keywords": [
         "처음부터"
       ],
       "keywordsEn": [
         "from scratch"
-      ],
-      "koLines": [
-        "새로 쓴 README대로",
-        "처음부터 배포해 볼게요."
-      ],
-      "enLines": [
-        "I'll deploy from scratch",
-        "following the new README."
-      ],
-      "art": "a person following an open instruction booklet step by step while assembling a small rocket from its first piece",
-      "icon": {
-        "name": "tabler:file-text",
-        "paths": [
-          {
-            "d": "M14 3v4a1 1 0 0 0 1 1h4"
-          },
-          {
-            "d": "M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2M9 9h1m-1 4h6m-6 4h6"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "end",
-      "ko": "다른 사람이 이 템플릿을 포크해서 자기 포트폴리오를 배포해요.",
-      "en": "Other people fork this template and put up their own portfolio.",
-      "keywords": [
-        "포크해서"
-      ],
-      "keywordsEn": [
-        "fork this template"
-      ],
-      "koLines": [
-        "다른 사람이 이 템플릿을 포크해서",
-        "자기 포트폴리오를 배포해요."
-      ],
-      "enLines": [
-        "Other people fork this template",
-        "and put up their own portfolio."
-      ]
-    },
-    {
-      "scene": "end",
-      "ko": "그렇게 올린 포트폴리오도 토큰을 받은 사람에게만 보입니다.",
-      "en": "Those portfolios also open only for people given a token.",
-      "keywords": [
-        "토큰을 받은 사람에게만"
-      ],
-      "keywordsEn": [
-        "people given a token"
-      ],
-      "koLines": [
-        "그렇게 올린 포트폴리오도",
-        "토큰을 받은 사람에게만 보입니다."
-      ],
-      "enLines": [
-        "Those portfolios also open",
-        "only for people given a token."
       ]
     }
   ],
@@ -745,5 +493,6 @@
     "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.mxx0arqa.en.poster.jpg?v=mxx0iian",
     "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.mxx0arqa.en.mp4?v=mxx0ikdo",
     "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/portfolio-tmp/2026-12-10.mxx0arqa.en.sm.mp4?v=mxx0iwvf"
-  }
+  },
+  "edited": true
 }
