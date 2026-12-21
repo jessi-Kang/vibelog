@@ -398,14 +398,158 @@ function mdComponents(strips: DocImage[][], figures: Record<string, DocImage>, p
   } as Components;
 }
 
+/**
+ * "바뀐 기록" 섹션 (12/21) — 문서마다 맨 끝에 날짜별 기록이 수십 건 이어져 본문보다 길었다. 원문은 그대로 두고
+ * 화면에서만 섹션째 접어 두고, 펼치면 기록마다 한 줄(날짜·제목), 그 줄을 펼치면 세부 줄을 표로 보인다.
+ * 세부 줄이 "증상: …"처럼 짧은 이름으로 시작하면 그 이름을 왼쪽 칸에 두고, 이름이 없는 줄은 두 칸을 합쳐 쓴다.
+ */
+type LogRow = { label: string; md: string };
+type LogEntry = { date: string; title: string; lead: string; rows: LogRow[] };
+const LOG_HEAD = /^##\s+바뀐 기록\s*$/;
+// 이름은 띄어쓰기·꺾쇠·백틱 없는 6자까지 — "영상 자리를 16:" 같은 문장 속 쌍점은 이름으로 보지 않는다
+const ROW_LABEL = /^([^\s:：`*()]{1,6})[:：]\s+/;
+const ROW_NUM = /^\((\d{1,2})\)\s*/;
+// 라벨 색은 작업 기록 탭(components/worklog-list.tsx)과 같다 — 증상 주황, 해결 민트, 나머지는 제목색
+const LABEL_TONE: Record<string, string> = { 증상: "text-warn", 원인: "text-ink-soft", 해결: "text-accent" };
+
+function splitLog(md: string): { body: string; log?: { head: string; intro: string; entries: LogEntry[] }; tail: string } {
+  const lines = md.split("\n");
+  const start = lines.findIndex((l) => LOG_HEAD.test(l));
+  if (start < 0) return { body: md, tail: "" };
+  let end = lines.findIndex((l, i) => i > start && /^#{1,2}\s/.test(l));
+  if (end < 0) end = lines.length;
+  const intro: string[] = [];
+  const entries: LogEntry[] = [];
+  let row: LogRow | undefined;
+  for (const l of lines.slice(start + 1, end)) {
+    const top = l.match(/^[-*]\s+(.*)$/);
+    const sub = l.match(/^\s{2,}[-*]\s+(.*)$/);
+    if (top) {
+      const m = top[1].match(/^\*\*(.+?)\*\*\s*[:：]?\s*(.*)$/);
+      const title = m ? m[1] : top[1];
+      const d = title.match(/^(\d{1,2}-\d{1,2})\s+(.*)$/);
+      entries.push({ date: d ? d[1] : "", title: d ? d[2] : title, lead: m ? m[2] : "", rows: [] });
+      row = undefined;
+    } else if (sub && entries.length) {
+      let text = sub[1];
+      let label = "";
+      const lm = text.match(ROW_LABEL);
+      const nm = lm ? null : text.match(ROW_NUM);
+      if (lm || nm) {
+        label = lm ? lm[1] : `(${nm![1]})`;
+        text = text.slice((lm ?? nm)![0].length);
+      }
+      row = { label, md: text };
+      entries[entries.length - 1].rows.push(row);
+    } else if (l.trim() && entries.length) {
+      // 줄이 이어지는 자리 — 세부 줄이 있으면 그 줄에, 없으면 기록 첫 문장에 붙인다
+      if (row) row.md += " " + l.trim();
+      else entries[entries.length - 1].lead += " " + l.trim();
+    } else if (l.trim()) intro.push(l.trim());
+  }
+  return { body: lines.slice(0, start).join("\n"), log: { head: lines[start], intro: intro.join(" "), entries }, tail: lines.slice(end).join("\n") };
+}
+
+const INLINE: Components = {
+  p: ({ children }) => <>{children}</>,
+  strong: ({ children }) => <strong className="font-bold text-ink">{children}</strong>,
+  code: ({ children }) => <code className="rounded-sm bg-panel2 px-1 py-px font-mono text-[0.88em] text-ink [overflow-wrap:anywhere]">{children}</code>,
+  a: ({ children }) => <span>{children}</span>,
+} as Components;
+const Inline = ({ md }: { md: string }) => (
+  <ReactMarkdown skipHtml remarkPlugins={REMARK} components={INLINE} allowedElements={["p", "strong", "em", "code", "a", "del"]} unwrapDisallowed>
+    {md}
+  </ReactMarkdown>
+);
+
+function LogTable({ entry }: { entry: LogEntry }) {
+  const rows: LogRow[] = entry.lead ? [{ label: "", md: entry.lead }, ...entry.rows] : entry.rows;
+  const labeled = rows.some((r) => r.label);
+  return (
+    <table className="w-full table-fixed border-collapse text-sm leading-[1.7]">
+      {labeled && (
+        <colgroup>
+          <col className="w-[4.5em] sm:w-[5.5em]" />
+          <col />
+        </colgroup>
+      )}
+      <tbody>
+        {rows.map((r, i) => (
+          <tr key={i} className="border-t border-line first:border-t-0">
+            {labeled && r.label ? (
+              <>
+                <th scope="row" className={`bg-panel2 px-2 py-2 text-left align-top font-bold [word-break:keep-all] sm:px-3 ${LABEL_TONE[r.label] ?? "text-ink"}`}>{r.label}</th>
+                <td className="px-3 py-2 align-top text-ink-soft"><Inline md={r.md} /></td>
+              </>
+            ) : (
+              <td colSpan={labeled ? 2 : 1} className="px-3 py-2 align-top text-ink-soft"><Inline md={r.md} /></td>
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function ChangeLog({ intro, entries }: { intro: string; entries: LogEntry[] }) {
+  return (
+    <details data-jump-skip className="group/log mt-4 rounded-xl border border-line bg-panel">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 text-sm font-bold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+        <T ko="기록 펼치기" en="Show history" />
+        <span className="flex items-center gap-2 text-xs font-normal text-muted">
+          <T ko={`${entries.length}건`} en={`${entries.length} entries`} />
+          <ChevronDown size={16} className="transition-transform duration-150 group-open/log:rotate-180" />
+        </span>
+      </summary>
+      <div className="border-t border-line">
+        {intro && <p className="m-0 px-4 pt-3 text-xs text-muted"><Inline md={intro} /></p>}
+        <ul className="m-0 list-none px-4 pb-1 pt-2">
+          {entries.map((e, i) => (
+            <li key={i} className="-mt-px border-t border-line first:mt-0 first:border-t-0">
+              <details className="group/entry">
+                <summary
+                  className="flex min-h-11 cursor-pointer list-none items-start gap-3 py-2.5 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden"
+                >
+                  <span className="w-11 flex-none pt-px font-mono text-xs leading-[1.7] text-muted">{e.date}</span>
+                  <span className="min-w-0 flex-1 leading-[1.6] text-ink"><Inline md={e.title} /></span>
+                  <ChevronDown size={16} className="mt-[3px] text-muted transition-transform duration-150 group-open/entry:rotate-180" />
+                </summary>
+                <div className="mb-3 overflow-hidden rounded-lg border border-line bg-bg">
+                  <LogTable entry={e} />
+                </div>
+              </details>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
+  );
+}
+
 function Part({ md, images, figures, prefix, first }: { md: string; images: Record<string, DocImage[]>; figures: Record<string, DocImage>; prefix: string; first: boolean }) {
-  const { md: marked, strips } = useMemo(() => withMarkers(dropPointers(md), images), [md, images]);
+  const { marked, strips, log, tail } = useMemo(() => {
+    const { body, log, tail } = splitLog(dropPointers(md));
+    const w = withMarkers(body, images);
+    return { marked: w.md, strips: w.strips, log, tail };
+  }, [md, images]);
+  const comps = mdComponents(strips, figures ?? {}, prefix, first);
   return (
     <div data-part className="contents">
       {/* 원문 속 HTML 주석(<!-- 값 표 시작 … -->)은 GitHub 화면처럼 그리지 않는다 — 원문에 다른 HTML 태그는 없다 */}
-      <ReactMarkdown skipHtml remarkPlugins={REMARK} rehypePlugins={REHYPE} components={mdComponents(strips, figures ?? {}, prefix, first)}>
+      <ReactMarkdown skipHtml remarkPlugins={REMARK} rehypePlugins={REHYPE} components={comps}>
         {marked}
       </ReactMarkdown>
+      {log && (
+        <>
+          <ReactMarkdown skipHtml remarkPlugins={REMARK} components={comps}>{log.head}</ReactMarkdown>
+          <ChangeLog intro={log.intro} entries={log.entries} />
+        </>
+      )}
+      {tail.trim() && (
+        <ReactMarkdown skipHtml remarkPlugins={REMARK} rehypePlugins={REHYPE} components={comps}>
+          {tail}
+        </ReactMarkdown>
+      )}
     </div>
   );
 }
