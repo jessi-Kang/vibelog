@@ -1,0 +1,596 @@
+/**
+ * stage-plan.ts — 움직임 연출(무대)의 계약과 배치 계산. **타입과 순수 함수만** 둔다 (video/가 브라우저용으로 번들한다).
+ *
+ * 쇼츠가 화면 녹화나 그림 한 장을 띄워 두고 한 문장(4–6초)을 말해 심심했고, 녹화가 문장과 맞지 않는 화면을
+ * 잡는 일이 잦았다. 12/20 편을 손으로 짠 움직임 연출판이 승인되어(12/22) 앞으로의 쇼츠도 같은 방식으로 만든다:
+ *   - 대본이 문장마다 그릴 부품(문서·브라우저·서버…)과, 부품이 무엇을 할지(들어옴·보냄·확대…)를 **그 문장의 단어**에
+ *     묶어 적는다 (`ShortsLine.stage`).
+ *   - 배치·크기·가운데 맞춤·연결선 경로는 이 파일이 정한다. 대본은 좌표를 모른다.
+ *   - 렌더(video/src/Stage.tsx)는 여기서 계산한 상태를 그리기만 한다.
+ *   - 검사(`stageProblems`)는 같은 계산으로 잘림·가운데 어긋남·자막 자리 침범·겹침을 프레임마다 본다.
+ *
+ * 화면 규칙 (12/22 시안 검수에서 정한 것):
+ *   물건이 화면 중간에서 잘려 보이지 않는다, 여러 물건은 묶음째 가운데, 자막 자리(STAGE.bottom 아래)를 덮지 않는다,
+ *   키우고 줄여도 테두리·선 굵기는 그대로(치수를 곱하고 transform scale을 쓰지 않는다),
+ *   연결선은 직각선 + 둥근 모서리 + 같은 굵기 실선.
+ */
+import type { ShortsScript, ShortsTiming } from "./shorts-types";
+
+/** 무대 부품 — 그리는 모양이 정해져 있다. 새 종류는 Stage.tsx 그림과 BASE 치수를 같이 더한다 */
+export const STAGE_KINDS = [
+  "doc", // 문서 한 장
+  "browser", // 사이트 화면
+  "phone", // 폰 화면 (영상·앱)
+  "server", // 서버 랙
+  "box", // 서랍·저장소 (잠글 수 있다)
+  "table", // 표 (헤더 + 줄)
+  "clock", // 시계 고리 (숫자를 셀 수 있다)
+  "question", // 물음표 원
+  "user", // 사람
+  "chart", // 막대그래프
+  "code", // 코드 창
+  "card", // 글자 카드 — label을 크게 쓴다
+] as const;
+export type StageKind = (typeof STAGE_KINDS)[number];
+
+export const STAGE_ACTIONS = [
+  "enter", // 들어온다 (다른 부품은 비켜서 묶음이 가운데에 다시 선다)
+  "exit", // 나간다
+  "send", // item에서 to로 작은 문서가 직각 연결선을 따라 날아간다 (선은 남는다)
+  "focus", // item이 화면을 채울 만큼 커지고 나머지는 물러난다
+  "mark", // item 테두리가 강조색으로 바뀐다
+  "count", // item(clock·card)의 숫자가 0에서 value까지 올라간다 — label의 #이 숫자 자리
+  "lock", // item(box)에 자물쇠가 찍힌다
+  "fill", // item 안이 채워진다 (문서 마지막 줄이 그어짐, 표 줄이 차오름, 차트 막대가 오름, 체크 표시)
+  "scroll", // item(browser·table·phone) 안 내용이 위로 내려간다
+] as const;
+export type StageAction = (typeof STAGE_ACTIONS)[number];
+
+export interface StageItem {
+  /** 같은 id는 다음 문장으로 그대로 이어진다 — 같은 물건이 다시 들어오지 않는다 */
+  id: string;
+  kind: StageKind;
+  /** 부품 아래(card는 안) 짧은 글자 — 6자 안팎. count면 #이 숫자 자리 ("#분") */
+  label?: string;
+  labelEn?: string;
+}
+
+export interface StageBeat {
+  /** 이 동작이 일어날 ko 문장의 단어 (문장에 있는 단어 그대로) */
+  at: string;
+  /** en 문장의 단어 — 없으면 ko 단어의 문장 안 위치 비율로 옮긴다 */
+  atEn?: string;
+  do: StageAction;
+  item: string;
+  /** send의 도착 부품 */
+  to?: string;
+  /** count의 마지막 숫자 */
+  value?: number;
+}
+
+export interface ShortsStage {
+  items: StageItem[];
+  beats?: StageBeat[];
+}
+
+/* ---------- 무대 치수 ---------- */
+
+/** 무대가 쓰는 화면 칸 — 위는 머리글(88–150) 아래, 아래는 자막 자리 위 */
+export const STAGE = { left: 60, right: 1020, top: 250, bottom: 1450, cx: 540, cy: 880 } as const;
+/** 부품 기본 치수(배율 1) */
+export const BASE: Record<StageKind, { w: number; h: number }> = {
+  doc: { w: 220, h: 280 },
+  browser: { w: 440, h: 340 },
+  phone: { w: 200, h: 380 },
+  server: { w: 230, h: 270 },
+  box: { w: 300, h: 220 },
+  table: { w: 440, h: 360 },
+  clock: { w: 280, h: 280 },
+  question: { w: 230, h: 230 },
+  user: { w: 200, h: 230 },
+  chart: { w: 360, h: 270 },
+  code: { w: 420, h: 300 },
+  card: { w: 360, h: 150 },
+};
+export const LABEL_H = 48;
+export const LABEL_GAP = 22;
+/** 묶음 사이 간격 — 연결선이 지나갈 자리 */
+export const GAP = 110;
+/** 개수마다 키울 수 있는 상한 — 하나면 크게, 넷이면 작게 */
+const MAX_SCALE = [0, 1.9, 1.6, 1.25, 1.05];
+/** 테두리가 머리카락처럼 보이지 않게 부품은 이보다 작아지지 않는다 */
+export const MIN_SCALE = 0.55;
+/** 움직임 길이(초) — 빠르게 붙고 천천히 멈춘다 */
+export const MOVE_SEC = 0.55;
+export const SEND_SEC = 0.9;
+export const COUNT_SEC = 0.9;
+
+export interface Rect {
+  x: number; // 가운데
+  y: number;
+  w: number; // 부품 몸통
+  h: number;
+}
+
+const c01 = (p: number) => Math.min(1, Math.max(0, p));
+export const glide = (p: number) => 1 - Math.pow(1 - c01(p), 3.6);
+const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
+const lerpRect = (a: Rect, b: Rect, p: number): Rect => ({
+  x: lerp(a.x, b.x, p),
+  y: lerp(a.y, b.y, p),
+  w: lerp(a.w, b.w, p),
+  h: lerp(a.h, b.h, p),
+});
+
+/** 글자 폭 어림(한글 1, 영문 0.55) — 라벨이 부품보다 넓으면 그 폭을 묶음 폭에 넣는다 */
+export function labelWidth(text: string | undefined, px = 34): number {
+  if (!text) return 0;
+  let u = 0;
+  for (const ch of text) u += /[\u3131-\uD79D]/.test(ch) ? 1 : /[A-Z0-9]/.test(ch) ? 0.66 : 0.55;
+  return u * px + 8;
+}
+
+function itemLabel(it: StageItem, lang: "ko" | "en"): string | undefined {
+  return lang === "en" ? it.labelEn ?? it.label : it.label;
+}
+
+/** 보이는 부품들을 한 줄(넷이면 2×2)로 놓고 묶음째 가운데에 둔다 */
+export function layoutRow(items: StageItem[], lang: "ko" | "en"): Map<string, Rect> {
+  const out = new Map<string, Rect>();
+  const n = items.length;
+  if (!n) return out;
+  const grid = n === 4;
+  const cols = grid ? [items.slice(0, 2), items.slice(2)] : [items];
+  const unitW = (row: StageItem[]) =>
+    row.reduce((s, it) => s + Math.max(BASE[it.kind].w, it.kind === "card" ? 0 : labelWidth(itemLabel(it, lang))), 0);
+  const fullH = (it: StageItem) => BASE[it.kind].h + (itemLabel(it, lang) && it.kind !== "card" ? LABEL_GAP + LABEL_H : 0);
+  const avail = STAGE.right - STAGE.left;
+  let s = MAX_SCALE[Math.min(4, n)];
+  for (const row of cols) {
+    const gaps = GAP * (row.length - 1);
+    s = Math.min(s, (avail - gaps) / unitW(row));
+  }
+  const rowsH = cols.map((row) => Math.max(...row.map(fullH)));
+  const availH = STAGE.bottom - STAGE.top - (grid ? GAP : 0);
+  s = Math.min(s, availH / rowsH.reduce((a, b) => a + b, 0));
+  s = Math.max(MIN_SCALE, s);
+  const totalH = rowsH.reduce((a, b) => a + b * s, 0) + (grid ? GAP : 0);
+  let top = STAGE.cy - totalH / 2;
+  cols.forEach((row, ri) => {
+    const slot = (it: StageItem) =>
+      Math.max(BASE[it.kind].w * s, it.kind === "card" ? 0 : labelWidth(itemLabel(it, lang)));
+    const rowW = row.reduce((a, it) => a + slot(it), 0) + GAP * (row.length - 1);
+    let left = STAGE.cx - rowW / 2;
+    const rh = rowsH[ri] * s;
+    for (const it of row) {
+      const w = BASE[it.kind].w * s;
+      const h = BASE[it.kind].h * s;
+      const sw = slot(it);
+      const lab = itemLabel(it, lang) && it.kind !== "card" ? LABEL_GAP + LABEL_H : 0;
+      // 부품과 라벨을 한 덩어리로 줄 높이 가운데에
+      const blockH = h + lab;
+      out.set(it.id, { x: left + sw / 2, y: top + (rh - blockH) / 2 + h / 2, w, h });
+      left += sw + GAP;
+    }
+    top += rh + GAP;
+  });
+  return out;
+}
+
+/** 확대한 부품 — 무대를 거의 채운다 */
+export function focusRect(it: StageItem): Rect {
+  const b = BASE[it.kind];
+  const s = Math.min((STAGE.right - STAGE.left - 40) / b.w, (STAGE.bottom - STAGE.top - 60) / b.h, 2.6);
+  return { x: STAGE.cx, y: STAGE.cy, w: b.w * s, h: b.h * s };
+}
+
+/* ---------- 시각 ---------- */
+
+export interface WordClock {
+  start: number;
+  end: number;
+  words: { text: string; start: number }[];
+}
+
+const norm = (w: string) => w.replace(/[.,!?…:;"'“”‘’()[\]]/g, "").toLowerCase();
+
+/** 문장에서 단어가 처음 나오는 자리 — 못 찾으면 -1 */
+export function wordIndex(words: { text: string }[], at: string): number {
+  const want = norm(at);
+  if (!want) return -1;
+  const first = want.split(/\s+/)[0];
+  let i = words.findIndex((w) => norm(w.text) === first);
+  if (i < 0) i = words.findIndex((w) => norm(w.text).startsWith(first) || (first.length >= 2 && norm(w.text).includes(first)));
+  return i;
+}
+
+/**
+ * 동작 시각(오디오 초). 영어판은 atEn을 찾고, 없거나 못 찾으면 ko 단어의 문장 안 위치 비율을 옮긴다.
+ * 그래도 없으면 문장 시작.
+ */
+export function beatTime(beat: StageBeat, lang: "ko" | "en", sent: WordClock, koSent?: WordClock): number {
+  const want = lang === "en" ? beat.atEn : beat.at;
+  if (want) {
+    const i = wordIndex(sent.words, want);
+    if (i >= 0) return sent.words[i].start;
+  }
+  if (lang === "en" && koSent) {
+    const k = wordIndex(koSent.words, beat.at);
+    if (k >= 0) {
+      const f = (koSent.words[k].start - koSent.start) / Math.max(0.01, koSent.end - koSent.start);
+      return sent.start + f * (sent.end - sent.start);
+    }
+  }
+  return sent.start;
+}
+
+/* ---------- 계획 ---------- */
+
+export interface StageEvent {
+  t: number;
+  line: number;
+  beat: StageBeat;
+}
+
+export interface StagePlan {
+  /** 무대가 시작·끝나는 오디오 시각 */
+  from: number;
+  to: number;
+  items: Map<string, StageItem>;
+  /** 배치가 바뀌는 때와 그때의 목표 자리 */
+  layouts: { t: number; rects: Map<string, Rect>; visible: Set<string>; focus?: string }[];
+  /** 부품마다 들어온 때·나간 때 (보이는 구간이 여러 번일 수 있다) */
+  spans: Map<string, [number, number][]>;
+  events: StageEvent[];
+}
+
+/**
+ * 이어진 무대 문장들(한 블록)을 계획으로 바꾼다.
+ * lines: [문장 번호, stage]. clocks: 그 언어의 문장 시각, koClocks: 영어판이 단어를 옮길 한국어 시각.
+ */
+export function planStage(
+  lines: { index: number; stage: ShortsStage }[],
+  lang: "ko" | "en",
+  clocks: Map<number, WordClock>,
+  koClocks?: Map<number, WordClock>,
+  blockEnd?: number,
+): StagePlan {
+  const items = new Map<string, StageItem>();
+  const events: StageEvent[] = [];
+  const layouts: StagePlan["layouts"] = [];
+  const spans = new Map<string, [number, number][]>();
+  let order: string[] = []; // 보이는 부품, 들어온 순서
+  let focus: string | undefined;
+  const push = (t: number) => {
+    const vis = order.map((id) => items.get(id)!);
+    layouts.push({ t, rects: layoutRow(vis, lang), visible: new Set(order), focus });
+  };
+  const open = (id: string, t: number) => {
+    const s = spans.get(id) ?? [];
+    if (!s.length || s[s.length - 1][1] < Infinity) s.push([t, Infinity]);
+    spans.set(id, s);
+  };
+  const close = (id: string, t: number) => {
+    const s = spans.get(id);
+    if (s?.length && s[s.length - 1][1] === Infinity) s[s.length - 1][1] = t;
+  };
+  let from = Infinity;
+  for (const { index, stage } of lines) {
+    const clk = clocks.get(index);
+    if (!clk) continue;
+    const t0 = Math.max(0, clk.start - 0.15);
+    from = Math.min(from, t0);
+    for (const it of stage.items) items.set(it.id, { ...items.get(it.id), ...it });
+    const beats = (stage.beats ?? [])
+      .filter((b) => items.has(b.item) && (b.do !== "send" || (b.to && items.has(b.to))))
+      .map((b) => ({ t: beatTime(b, lang, clk, koClocks?.get(index)), line: index, beat: b }))
+      .sort((a, b) => a.t - b.t);
+    const enteringLater = new Set(beats.filter((e) => e.beat.do === "enter").map((e) => e.beat.item));
+    // 문장 시작: 이 문장에 없는 부품은 나가고, 이 문장 부품 중 enter 동작이 없는 것은 바로 들어온다
+    const want = stage.items.map((i) => i.id);
+    const before = order.join();
+    const leaving = order.filter((id) => !want.includes(id));
+    for (const id of leaving) close(id, t0);
+    order = order.filter((id) => want.includes(id));
+    if (focus && !order.includes(focus)) focus = undefined;
+    for (const id of want) if (!order.includes(id) && !enteringLater.has(id)) (order.push(id), open(id, t0));
+    if (order.join() !== before || !layouts.length) push(t0);
+    for (const e of beats) {
+      events.push(e);
+      const id = e.beat.item;
+      if (e.beat.do === "enter" && !order.includes(id)) {
+        order.push(id);
+        open(id, e.t);
+        push(e.t);
+      } else if (e.beat.do === "exit" && order.includes(id)) {
+        order = order.filter((x) => x !== id);
+        close(id, e.t);
+        if (focus === id) focus = undefined;
+        push(e.t);
+      } else if (e.beat.do === "focus") {
+        if (!order.includes(id)) (order.push(id), open(id, e.t));
+        focus = id;
+        push(e.t);
+      }
+    }
+  }
+  const to = blockEnd ?? Math.max(...[...clocks.values()].map((c) => c.end));
+  for (const id of order) close(id, to);
+  return { from: from === Infinity ? 0 : from, to, items, layouts, spans, events };
+}
+
+/** 계획의 시각 t에서 부품 자리 — 배치가 바뀔 때마다 그 순간의 자리에서 새 목표로 미끄러진다 */
+export function rectAt(plan: StagePlan, id: string, t: number): Rect | undefined {
+  let start: Rect | undefined;
+  let tgt: Rect | undefined;
+  let t0 = 0;
+  for (const L of plan.layouts) {
+    if (L.t > t) break;
+    const r = L.focus === id ? focusRect(plan.items.get(id)!) : L.visible.has(id) ? L.rects.get(id) : undefined;
+    if (!r) continue; // 나간 뒤에는 마지막 자리에서 흐려진다
+    if (!tgt) {
+      start = r;
+      tgt = r;
+    } else {
+      start = lerpRect(start!, tgt, glide((L.t - t0) / MOVE_SEC));
+      tgt = r;
+    }
+    t0 = L.t;
+  }
+  if (!tgt) return undefined;
+  return lerpRect(start!, tgt, glide((t - t0) / MOVE_SEC));
+}
+
+/** 부품이 보이는 정도 (들고 날 때 0↔1) */
+export function opacityAt(plan: StagePlan, id: string, t: number): number {
+  const s = plan.spans.get(id);
+  if (!s) return 0;
+  let o = 0;
+  for (const [a, b] of s) {
+    if (t < a) continue;
+    const inP = glide((t - a) / 0.45);
+    const outP = t >= b ? glide((t - b) / 0.35) : 0;
+    o = Math.max(o, inP * (1 - outP));
+  }
+  // 확대된 다른 부품이 있으면 물러난다
+  const L = [...plan.layouts].reverse().find((x) => x.t <= t);
+  if (L?.focus && L.focus !== id) o *= 1 - glide((t - L.t) / 0.4);
+  return o;
+}
+
+/** 동작별 진행 0→1 (그 부품에 그 동작이 없으면 0) */
+export function actionAt(plan: StagePlan, id: string, act: StageAction, t: number, dur = 0.5): number {
+  let v = 0;
+  for (const e of plan.events) if (e.beat.item === id && e.beat.do === act && t >= e.t) v = glide((t - e.t) / dur);
+  return v;
+}
+
+/** 보냄 연결선 — 직각선 경로(점 목록)와 그리는 시각 */
+export interface StageLink {
+  from: string;
+  to: string;
+  t: number;
+  pts: [number, number][];
+}
+
+/** 두 부품 사이 직각 경로 — 같은 줄이면 곧은 선, 다르면 가운데에서 한 번 꺾는다 */
+export function linkPath(a: Rect, b: Rect): [number, number][] {
+  const pad = 18;
+  if (Math.abs(a.y - b.y) < 4 || Math.abs(a.x - b.x) > (a.w + b.w) / 2) {
+    const dir = b.x > a.x ? 1 : -1;
+    const x1 = a.x + (dir * a.w) / 2 + dir * pad;
+    const x2 = b.x - (dir * b.w) / 2 - dir * pad;
+    if (Math.abs(a.y - b.y) < 4) return [[x1, a.y], [x2, b.y]];
+    const mx = (x1 + x2) / 2;
+    return [[x1, a.y], [mx, a.y], [mx, b.y], [x2, b.y]];
+  }
+  const dir = b.y > a.y ? 1 : -1;
+  const y1 = a.y + (dir * a.h) / 2 + dir * pad;
+  const y2 = b.y - (dir * b.h) / 2 - dir * pad;
+  const my = (y1 + y2) / 2;
+  return [[a.x, y1], [a.x, my], [b.x, my], [b.x, y2]];
+}
+
+export function linksAt(plan: StagePlan, t: number): (StageLink & { draw: number; o: number })[] {
+  const out: (StageLink & { draw: number; o: number })[] = [];
+  for (const e of plan.events) {
+    if (e.beat.do !== "send" || t < e.t || !e.beat.to) continue;
+    const a = rectAt(plan, e.beat.item, t);
+    const b = rectAt(plan, e.beat.to, t);
+    if (!a || !b) continue;
+    const o = Math.min(opacityAt(plan, e.beat.item, t), opacityAt(plan, e.beat.to, t));
+    if (o <= 0.01) continue;
+    out.push({ from: e.beat.item, to: e.beat.to, t: e.t, pts: linkPath(a, b), draw: glide((t - e.t) / 0.4), o });
+  }
+  return out;
+}
+
+/** 점 목록 위 비율 p 자리 */
+export function along(pts: [number, number][], p: number): [number, number] {
+  const seg: number[] = [];
+  let total = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    seg.push(d);
+    total += d;
+  }
+  let want = c01(p) * total;
+  for (let i = 1; i < pts.length; i++) {
+    if (want <= seg[i - 1] || i === pts.length - 1) {
+      const q = seg[i - 1] ? want / seg[i - 1] : 0;
+      return [lerp(pts[i - 1][0], pts[i][0], c01(q)), lerp(pts[i - 1][1], pts[i][1], c01(q))];
+    }
+    want -= seg[i - 1];
+  }
+  return pts[pts.length - 1];
+}
+
+/* ---------- 검사 ---------- */
+
+/**
+ * 무대가 화면 규칙을 어기는 자리 — 대본 검사(목소리 전)와 렌더 전 검사가 같이 쓴다.
+ * 0.1초마다 보이는 부품(라벨 포함)의 테두리를 본다.
+ */
+export function stageProblems(plan: StagePlan, lang: "ko" | "en"): string[] {
+  const out = new Set<string>();
+  const labelOf = (id: string) => {
+    const it = plan.items.get(id)!;
+    return it.kind === "card" ? undefined : lang === "en" ? it.labelEn ?? it.label : it.label;
+  };
+  for (let t = plan.from; t <= plan.to; t += 0.1) {
+    const boxes: { id: string; l: number; r: number; t: number; b: number }[] = [];
+    for (const id of plan.items.keys()) {
+      if (opacityAt(plan, id, t) < 0.5) continue;
+      const r = rectAt(plan, id, t);
+      if (!r) continue;
+      const lw = labelWidth(labelOf(id));
+      const half = Math.max(r.w, lw) / 2;
+      const bottom = r.y + r.h / 2 + (labelOf(id) ? LABEL_GAP + LABEL_H : 0);
+      boxes.push({ id, l: r.x - half, r: r.x + half, t: r.y - r.h / 2, b: bottom });
+    }
+    for (const b of boxes) {
+      if (b.l < 20 || b.r > 1060) out.add(`${b.id}: 화면 옆으로 잘림`);
+      if (b.t < STAGE.top - 20) out.add(`${b.id}: 머리글 자리를 덮음`);
+      if (b.b > STAGE.bottom + 10) out.add(`${b.id}: 자막 자리를 덮음`);
+    }
+    // 움직이는 중이 아닐 때 묶음 가운데
+    const moving = plan.layouts.some((L) => t >= L.t && t < L.t + MOVE_SEC + 0.1);
+    if (!moving && boxes.length) {
+      const l = Math.min(...boxes.map((b) => b.l));
+      const r = Math.max(...boxes.map((b) => b.r));
+      if (Math.abs((l + r) / 2 - STAGE.cx) > 16) out.add(`묶음이 가운데에서 ${Math.round((l + r) / 2 - STAGE.cx)}px 벗어남`);
+      for (let i = 0; i < boxes.length; i++)
+        for (let j = i + 1; j < boxes.length; j++) {
+          const A = boxes[i], B = boxes[j];
+          if (A.l < B.r - 4 && B.l < A.r - 4 && A.t < B.b - 4 && B.t < A.b - 4) out.add(`${A.id}·${B.id}: 겹침`);
+        }
+    }
+    if (boxes.length > 4) out.add("부품이 한 번에 다섯 개 넘게 보임");
+  }
+  return [...out];
+}
+
+/** 대본 무대의 계약 검사 — 모르는 종류·동작, 문장에 없는 단어, 없는 부품을 가리킨 동작 */
+export function stageContractProblems(stage: ShortsStage, ko: string, en: string): string[] {
+  const out: string[] = [];
+  const ids = new Set(stage.items.map((i) => i.id));
+  if (!stage.items.length) out.push("부품이 없음");
+  if (stage.items.length > 4) out.push("부품이 넷보다 많음");
+  for (const it of stage.items) {
+    if (!(STAGE_KINDS as readonly string[]).includes(it.kind)) out.push(`모르는 부품 ${it.kind}`);
+    if ((it.label?.length ?? 0) > 10) out.push(`라벨이 김: ${it.label}`);
+  }
+  const koW = ko.split(/\s+/).map((text) => ({ text }));
+  const enW = en.split(/\s+/).map((text) => ({ text }));
+  for (const b of stage.beats ?? []) {
+    if (!(STAGE_ACTIONS as readonly string[]).includes(b.do)) out.push(`모르는 동작 ${b.do}`);
+    if (!ids.has(b.item)) out.push(`없는 부품 ${b.item}`);
+    if (b.do === "send" && (!b.to || !ids.has(b.to))) out.push(`보낼 곳이 없음 ${b.item}`);
+    if (wordIndex(koW, b.at) < 0) out.push(`문장에 없는 단어 "${b.at}"`);
+    if (b.atEn && wordIndex(enW, b.atEn) < 0) out.push(`영어 문장에 없는 단어 "${b.atEn}"`);
+  }
+  return out;
+}
+
+/** 대본 모델이 낸 무대를 계약에 맞는 것만 남긴다 — 모르는 종류·동작, 없는 부품을 가리킨 동작은 뺀다 */
+export function validStage(raw: unknown): ShortsStage | undefined {
+  if (!raw || typeof raw !== "object") return undefined;
+  const r = raw as { items?: unknown; beats?: unknown };
+  const str = (v: unknown, n: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, n) : undefined);
+  const items: StageItem[] = [];
+  for (const x of Array.isArray(r.items) ? r.items : []) {
+    const o = x as Record<string, unknown>;
+    const id = str(o?.id, 24);
+    const kind = o?.kind as StageKind;
+    if (!id || !(STAGE_KINDS as readonly string[]).includes(kind) || items.some((i) => i.id === id)) continue;
+    const label = str(o.label, 14);
+    const labelEn = str(o.labelEn, 22);
+    items.push({ id, kind, ...(label ? { label } : {}), ...(labelEn ? { labelEn } : {}) });
+  }
+  if (!items.length) return undefined;
+  const ids = new Set(items.slice(0, 4).map((i) => i.id));
+  const beats: StageBeat[] = [];
+  for (const x of Array.isArray(r.beats) ? r.beats : []) {
+    const o = x as Record<string, unknown>;
+    const at = str(o?.at, 30);
+    const act = o?.do as StageAction;
+    const item = str(o?.item, 24);
+    if (!at || !item || !ids.has(item) || !(STAGE_ACTIONS as readonly string[]).includes(act)) continue;
+    const to = str(o.to, 24);
+    if (act === "send" && (!to || !ids.has(to) || to === item)) continue;
+    const atEn = str(o.atEn, 30);
+    const value = typeof o.value === "number" && Number.isFinite(o.value) ? Math.round(o.value) : undefined;
+    beats.push({ at, do: act, item, ...(atEn ? { atEn } : {}), ...(to ? { to } : {}), ...(value != null ? { value } : {}) });
+  }
+  return { items: items.slice(0, 4), ...(beats.length ? { beats } : {}) };
+}
+
+/** 단어 시각 없이(대본만 보고) 문장 하나의 무대를 미리 세워 본다 — 단어를 고르게 놓는다 */
+export function previewProblems(stage: ShortsStage, ko: string, en: string): string[] {
+  const out = stageContractProblems(stage, ko, en);
+  for (const lang of ["ko", "en"] as const) {
+    const words = (lang === "ko" ? ko : en).split(/\s+/).filter(Boolean);
+    const dur = Math.max(2, words.length * 0.35);
+    const clk: WordClock = { start: 0, end: dur, words: words.map((text, i) => ({ text, start: (i / words.length) * dur })) };
+    const plan = planStage([{ index: 0, stage }], lang, new Map([[0, clk]]), undefined, dur + 0.5);
+    for (const p of stageProblems(plan, lang)) out.push(lang === "en" ? `영어판 ${p}` : p);
+  }
+  return [...new Set(out)];
+}
+
+/* ---------- 한 편의 무대 블록 ---------- */
+
+export interface StageBlock {
+  /** 이 블록에 든 문장 번호들 */
+  lines: number[];
+  /** 블록이 끝나는 오디오 시각 */
+  end: number;
+}
+
+/** 무대 계획 — 렌더(Stage.tsx)와 렌더 전 검사가 같은 계산을 쓴다 */
+export function stagePlanFor(script: ShortsScript, timing: ShortsTiming, lang: "ko" | "en", block: StageBlock): StagePlan {
+  const clocks = new Map<number, WordClock>();
+  const koClocks = new Map<number, WordClock>();
+  for (const s of timing.sentences) clocks.set(s.index, { start: s.start, end: s.end, words: s.words });
+  // 영어판은 ko 단어의 문장 안 위치로 옮길 때 쓴다 — 영어 렌더에는 ko 단어 시각이 없어 고르게 놓는다
+  for (const i of block.lines) {
+    const ko = script.lines[i]?.ko.split(/\s+/) ?? [];
+    koClocks.set(i, { start: 0, end: 1, words: ko.map((text, j) => ({ text, start: j / Math.max(1, ko.length) })) });
+  }
+  const lines = block.lines.filter((i) => script.lines[i]?.stage).map((i) => ({ index: i, stage: script.lines[i].stage! }));
+  return planStage(lines, lang, clocks, lang === "en" ? koClocks : undefined, block.end);
+}
+
+/** 이어진 무대 문장 묶음 — ShipIt buildSegments와 같은 묶음(훅·끝 문장은 무대가 아니다) */
+export function stageBlocks(script: ShortsScript, timing: ShortsTiming): StageBlock[] {
+  const out: StageBlock[] = [];
+  let cur: StageBlock | null = null;
+  for (const s of timing.sentences) {
+    const l = script.lines[s.index];
+    const on = !!l?.stage?.items?.length && l.scene !== "hook" && l.scene !== "end";
+    if (on) {
+      if (!cur) out.push((cur = { lines: [], end: s.end }));
+      cur.lines.push(s.index);
+      cur.end = s.end;
+    } else if (cur) {
+      cur.end = s.start;
+      cur = null;
+    }
+  }
+  if (cur) cur.end = timing.duration;
+  return out;
+}
+
+/** 렌더 전 검사 — 문장 번호마다 걸린 것. 렌더가 이 문장들의 무대를 빼고(다른 그림으로) 그린다 */
+export function renderStageProblems(script: ShortsScript, timing: ShortsTiming, lang: "ko" | "en"): Map<number, string[]> {
+  const out = new Map<number, string[]>();
+  for (const b of stageBlocks(script, timing)) {
+    const plan = stagePlanFor(script, timing, lang, b);
+    const probs = stageProblems(plan, lang);
+    if (!probs.length) continue;
+    // 걸린 부품이 든 문장을 찾는다 — 못 찾으면 블록 전체
+    const hit = b.lines.filter((i) => script.lines[i].stage!.items.some((it) => probs.some((p) => p.includes(it.id))));
+    for (const i of hit.length ? hit : b.lines) out.set(i, probs);
+  }
+  return out;
+}
