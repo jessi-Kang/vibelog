@@ -58,19 +58,60 @@ export function paragraphs(text: string, en = /^[\x00-\x7F\s]*$/.test(text.repla
  * 파일 이름·경로·코드 값(`design-system/principles.js`, `COVER_VDROP`)을 한 덩어리로 — 폰에서 하이픈·빗금 자리에서
  * 갈라져 `design-` / `system/…`로 읽혔다. 32자를 넘는 것은 좁은 화면 폭을 넘을 수 있어 묶지 않는다.
  */
-const CODE_RE = /[A-Za-z0-9_][\w-]*(?:[./][\w-]+)+|\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b/g;
+const CODE_RE =
+  /[A-Za-z0-9_][\w-]*(?:[./][\w-]+)+|\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b|![a-z]+\b|(?<![\w.])\.[a-z][\w-]*|\b[0-9a-f]{7,40}\b/g;
 
 export function codeParts(text: string): { text: string; code?: boolean }[] {
   const out: { text: string; code?: boolean }[] = [];
   let last = 0;
   for (const m of text.matchAll(CODE_RE)) {
     const t = m[0];
-    const codeLike = /[/_]|\.[a-z]{1,5}$/.test(t) && !/^\d+(\.\d+)*$/.test(t);
-    if (!codeLike || t.length > 32) continue;
+    // `!important`, `.phw` 같은 CSS 값과 커밋 해시(`c4eeb79` — 숫자와 글자가 섞인 7자 이상 16진수)도 코드로 본다 (12/21)
+    const codeLike =
+      (/[/_]|\.[a-z]{1,5}$/.test(t) && !/^\d+(\.\d+)*$/.test(t)) ||
+      /^![a-z]+$/.test(t) ||
+      /^\.[a-z]/.test(t) ||
+      (/^[0-9a-f]{7,40}$/.test(t) && /\d/.test(t) && /[a-f]/.test(t));
+    if (!codeLike || t.length > 32 || /^[a-z]\.[a-z]$/i.test(t)) continue;
     if (m.index! > last) out.push({ text: text.slice(last, m.index) });
     out.push({ text: t, code: true });
     last = m.index! + t.length;
   }
   if (last < text.length) out.push({ text: text.slice(last) });
+  return out;
+}
+
+/**
+ * 고침 기록의 `증상:`·`원인:`·`해결:` 머리말을 화면에서 라벨 칸으로 뗀다 (12/21, 시안 B안).
+ * 세 묶음이 같은 크기·굵기의 긴 글로 이어져 어디서 원인이 시작되는지 훑어 찾을 수 없었다. 원문은 고치지 않는다.
+ * 머리말은 글 맨 앞, 줄 첫머리, 문장 끝 뒤에 올 때만 본다. 둘 이상 나와야 나누고, 아니면 null을 돌려 그대로 그린다.
+ */
+export type SectionTone = "symptom" | "cause" | "fix";
+const SECTION_LABELS: Record<string, SectionTone> = {
+  증상: "symptom",
+  원인: "cause",
+  해결: "fix",
+  symptom: "symptom",
+  cause: "cause",
+  fix: "fix",
+  solution: "fix",
+};
+const SECTION_RE = /(^|\n|[.?!…]\s+)(증상|원인|해결|Symptom|Cause|Fix|Solution)\s*[:：]\s*/gi;
+
+export function labeledSections(
+  text: string,
+): { label?: string; tone?: SectionTone; text: string }[] | null {
+  const hits = [...text.matchAll(SECTION_RE)];
+  if (hits.length < 2) return null;
+  const out: { label?: string; tone?: SectionTone; text: string }[] = [];
+  const firstStart = hits[0].index! + hits[0][1].length;
+  const lead = text.slice(0, firstStart).trim();
+  if (lead) out.push({ text: lead });
+  hits.forEach((m, i) => {
+    const start = m.index! + m[0].length;
+    const end = i + 1 < hits.length ? hits[i + 1].index! + hits[i + 1][1].length : text.length;
+    const body = text.slice(start, end).trim();
+    if (body) out.push({ label: m[2], tone: SECTION_LABELS[m[2].toLowerCase()], text: body });
+  });
   return out;
 }
