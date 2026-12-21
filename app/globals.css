@@ -435,3 +435,44 @@ video {
   overflow-wrap: normal !important;
   word-break: keep-all !important;
 }
+
+/* 확인 목록(md의 `- [ ]`·`- [x]`, remark-gfm이 contains-task-list·task-list-item을 단다) — 12/21.
+   ul에 둔 list-disc 점과 체크 칸이 한 줄에 둘 다 찍혔다. 칸이 곧 표지라 점을 지우고,
+   칸은 다른 목록의 점과 같은 들여쓰기 자리에 두며 첫 줄 글자의 세로 가운데에 맞춘다.
+   md를 그리는 모든 화면(디자인 가이드·글·리서치)에 같이 든다 */
+ul.contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+/* 칸 16px + 글자와 띄우는 10px — 칸 왼쪽 끝은 위 문단 첫 글자와 같은 선 */
+ul.contains-task-list > li.task-list-item {
+  position: relative;
+  padding-left: 26px;
+}
+ul.contains-task-list > li.task-list-item::marker {
+  content: none;
+}
+li.task-list-item > input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  left: 0;
+  /* li의 줄 높이를 받아 16px 칸을 첫 줄 가운데로 (1lh = 그 줄 높이) */
+  font: inherit;
+  line-height: inherit;
+  top: calc((1lh - 16px) / 2);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1.5px solid var(--color-line-strong);
+  border-radius: 4px;
+  background: transparent;
+  opacity: 1;
+  cursor: default;
+}
+li.task-list-item > input[type="checkbox"]:checked {
+  border-color: var(--color-accent);
+  background: var(--color-accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306261f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l10 -10'/%3E%3C/svg%3E")
+    center / 12px 12px no-repeat;
+}
