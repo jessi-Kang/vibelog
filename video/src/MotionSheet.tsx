@@ -14,7 +14,7 @@
  * 렌더: cd video && npx remotion render MotionSheet out.mp4 --props=<12/20 ShipIt props 파일>
  */
 import React from "react";
-import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { ShortsScript, ShortsTiming } from "../../scripts/shorts-types";
 import { Captions } from "./Captions";
 import { Background } from "./Scenes";
@@ -35,7 +35,13 @@ const lerp = (x: number, y: number, p: number) => x + (y - x) * p;
 export type MotionSheetProps = {
   script: ShortsScript;
   timing: ShortsTiming;
+  /** 한 편 전체 — 앞(콜드오픈·훅)과 끝 카드는 발행본 영상을 그대로 쓰고, 그 사이를 이 연출로 그린다 */
+  full?: boolean;
 };
+/** 전체판에서 발행본으로 넘기는 화면 시각 — 훅이 끝난 뒤, 끝 카드가 들어오기 직전 */
+export const FULL_HEAD = 6.2;
+export const FULL_TAIL = 55.4;
+export const FULL_END = 63.34;
 
 /* ---------- 부품 ---------- */
 
@@ -196,8 +202,9 @@ function liftOf(scene: number, a: number): number {
   }
 }
 
-export const MotionSheet: React.FC<MotionSheetProps> = ({ script, timing }) => {
+export const MotionSheet: React.FC<MotionSheetProps> = ({ script, timing, full }) => {
   const { fps } = useVideoConfig();
+  if (full) return <Full script={script} timing={timing} />;
   return (
     <AbsoluteFill>
       <Sequence from={-Math.round(MOTION_START * fps)}>
@@ -207,13 +214,89 @@ export const MotionSheet: React.FC<MotionSheetProps> = ({ script, timing }) => {
   );
 };
 
-const Inner: React.FC<MotionSheetProps> = ({ script, timing }) => {
+const Full: React.FC<MotionSheetProps> = ({ script, timing }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const head = Math.round(FULL_HEAD * fps);
+  const tail = Math.round(FULL_TAIL * fps);
+  const X = 0.3; // 이어 붙이는 곳은 0.3초 겹쳐 흐려 넘긴다
+  return (
+    <AbsoluteFill>
+      <Inner script={script} timing={timing} full />
+      <Sequence durationInFrames={head + Math.round(X * fps)}>
+        <AbsoluteFill style={{ opacity: 1 - c01((t - FULL_HEAD) / X) }}>
+          <OffthreadVideo src={staticFile("bm-orig.ko.mp4")} muted />
+        </AbsoluteFill>
+      </Sequence>
+      <Sequence from={tail}>
+        <AbsoluteFill style={{ opacity: c01((t - FULL_TAIL) / X) }}>
+          <OffthreadVideo src={staticFile("bm-orig.ko.mp4")} startFrom={tail} muted />
+        </AbsoluteFill>
+      </Sequence>
+    </AbsoluteFill>
+  );
+};
+
+const fmtT = (sec: number) => `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+
+/** 발행본과 같은 머리글·진행 막대·바닥글 (ShipIt과 같은 자리·크기) */
+const Chrome: React.FC<{ th: ShortsTheme; script: ShortsScript; t: number }> = ({ th, script, t }) => (
+  <>
+    <div
+      style={{
+        position: "absolute",
+        top: 88,
+        left: 80,
+        right: 80,
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        fontFamily: FONT_MONO,
+        fontSize: 30,
+        fontWeight: 700,
+        letterSpacing: "0.08em",
+        color: th.muted,
+        textTransform: "uppercase",
+      }}
+    >
+      <span>
+        <span style={{ color: th.accent }}>vibelog</span> · day {String(script.day).padStart(2, "0")}
+      </span>
+      <span style={{ border: `2px solid ${th.line}`, borderRadius: th.badgeRadius, padding: "10px 24px", color: th.ink }}>ship it</span>
+    </div>
+    <div style={{ position: "absolute", left: 80, right: 80, bottom: 110, height: 8, background: th.line, borderRadius: 99, overflow: "hidden" }}>
+      <div style={{ height: "100%", width: `${Math.min(100, (t / FULL_END) * 100)}%`, background: th.accent }} />
+    </div>
+    <div
+      style={{
+        position: "absolute",
+        left: 80,
+        right: 80,
+        bottom: 44,
+        display: "flex",
+        justifyContent: "space-between",
+        fontFamily: FONT_MONO,
+        fontSize: 24,
+        color: th.muted,
+        letterSpacing: "0.06em",
+      }}
+    >
+      <span>© {script.date.slice(0, 4)} vibelog · Jessi</span>
+      <span>
+        {fmtT(t)} / {fmtT(FULL_END)}
+      </span>
+    </div>
+  </>
+);
+
+const Inner: React.FC<MotionSheetProps> = ({ script, timing, full }) => {
   const th = getTheme(script.theme);
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const a = frame / fps - OFF; // 오디오 시각
   const scene =
-    a < 8.3 ? 1 : a < 13.8 ? 2 : a < 19.7 ? 3 : a < 26.4 ? 4 : a < 29.5 ? 5 : 6;
+    a < 8.3 ? 1 : a < 13.8 ? 2 : a < 19.7 ? 3 : a < 26.4 ? 4 : a < 29.5 ? 5 : a < 32.3 ? 6 : a < 47.1 ? 7 : 9;
   const tags = ["", "① 말 따라 컷", "② 물건이 움직인다", "③ 이어지는 여정", "④ 같은 물건 확대", "⑤ 질문 장면 전환", "⑥ 숫자와 시간"];
   const starts = [0, 4.0, 8.3, 13.8, 19.7, 26.4, 29.5];
   const tagO = P(a, starts[scene], 0.3);
@@ -240,7 +323,9 @@ const Inner: React.FC<MotionSheetProps> = ({ script, timing }) => {
         {scene === 5 && <S5 th={th} a={a} />}
         {scene === 6 && <S6 th={th} a={a} />}
       </AbsoluteFill>
-      <Tag th={th} text={tags[scene]} o={tagO} />
+      {scene === 7 && <S78 th={th} a={a} />}
+      {scene === 9 && <S9 th={th} a={a} />}
+      {full ? <Chrome th={th} script={script} t={frame / fps} /> : <Tag th={th} text={tags[scene] ?? ""} o={tagO} />}
       <Captions script={script} timing={timing} lang="ko" th={th} offsetSec={OFF} />
     </AbsoluteFill>
   );
@@ -652,7 +737,267 @@ const S6: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
           opacity: c01(sweep * 4),
         }}
       >
-        <span style={{ color: th.accent, fontFamily: FONT_MONO }}>{n}</span>분
+        {/* 숫자와 "분"을 같은 글꼴로 — 고정폭 숫자는 같은 크기에서도 한글보다 작고 가늘어 보였다. 셀 때 폭이 흔들리지 않게 고른 폭 숫자 */}
+        <span style={{ color: th.accent, fontVariantNumeric: "tabular-nums" }}>{n}</span>분
+      </div>
+    </>
+  );
+};
+
+/* ---------- 전체판의 뒷부분 (문장 7–9) — 화면 좌표 그대로 (올리기 없음), 묶음 가운데 860 ---------- */
+
+const COLS = ["이름", "크기", "색"];
+const ROW_H = 56;
+const HEAD_H = 68;
+
+/** 표 한 줄 — 헤더면 민트 바탕에 열 이름 */
+const TableRow: React.FC<{ th: ShortsTheme; head?: boolean; i?: number; o?: number; outline?: boolean }> = ({ th, head, i = 0, o = 1, outline }) => (
+  <div
+    style={{
+      height: head ? HEAD_H : ROW_H,
+      display: "grid",
+      gridTemplateColumns: "1.3fr 1fr 1fr",
+      alignItems: "center",
+      padding: "0 28px",
+      columnGap: 28,
+      boxSizing: "border-box",
+      background: head ? th.accent : th.panel,
+      borderBottom: head ? "none" : `2px solid ${th.line}`,
+      outline: outline ? `3px solid ${th.ink}` : undefined,
+      outlineOffset: -3,
+      borderRadius: head ? 14 : 0,
+      opacity: o,
+    }}
+  >
+    {COLS.map((c, k) =>
+      head ? (
+        <div key={c} style={{ fontFamily: FONT_SANS, fontSize: 30, fontWeight: 800, color: th.accentInk, transform: "translateY(-2px)" }}>
+          {c}
+        </div>
+      ) : (
+        <div key={c} style={{ height: 14, borderRadius: 99, background: th.line, width: `${[78, 52, 64, 44, 70][(i * 3 + k) % 5]}%` }} />
+      ),
+    )}
+  </div>
+);
+
+/** ⑦ 100줄이(33.8) 넘는 표 — 페이지를(35.84) 내리면 헤더가(37.04) 올라가(37.84) 무슨 칸인지(38.72) 모른다
+ *  ⑧ 그래서(41.04) 머리글과 똑같은 줄을(42.24) 하나 더 만들어서(43.36) 내리는 동안(44.32) 메뉴 아래에(45.44) */
+const S78: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
+  const inB = P(a, 32.3, 0.6);
+  // 문서에는(33.08) 헤더가 먼저, 100줄이(33.8) 줄들이 차례로
+  const rowsIn = (i: number) => (i === 0 ? P(a, 33.08, 0.35) : P(a, 33.8 + i * 0.03, 0.3));
+  const count = P(a, 34.16, 0.35);
+  // 첫 번째 내리기 → 되돌리기 → 두 번째 내리기
+  const SCROLL = 520;
+  const s1 = P(a, 35.9, 2.2) * (1 - P(a, 41.6, 0.6));
+  const s2 = P(a, 44.32, 1.6);
+  const scroll = SCROLL * Math.max(s1, s2);
+  const ask = P(a, 38.72, 0.3) * (1 - P(a, 41.04, 0.3));
+  const copyIn = P(a, 42.24, 0.4);
+  const copyDock = P(a, 43.36, 0.5);
+  const menu = P(a, 45.44, 0.3) * (1 - P(a, 46.6, 0.5));
+  const out = P(a, 46.85, 0.25);
+  const W = 860;
+  const H = 1000;
+  const cx = 540;
+  const cy = 860 + (1 - inB) * 40;
+  const MENU = 76;
+  return (
+    <div style={{ position: "absolute", inset: 0, opacity: inB * (1 - out) }}>
+      <Browser th={th} x={cx} y={cy} w={W} h={H}>
+        {/* 사이트 메뉴 줄 */}
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: 0,
+            height: MENU,
+            display: "flex",
+            alignItems: "center",
+            gap: 20,
+            padding: "0 32px",
+            borderBottom: `3px solid ${menu > 0.5 ? th.accent : th.line}`,
+            background: th.panel2,
+            zIndex: 2,
+          }}
+        >
+          <div style={{ width: 22, height: 22, borderRadius: 99, background: th.accent }} />
+          {[110, 80, 96].map((w, i) => (
+            <div key={i} style={{ width: w, height: 14, borderRadius: 99, background: th.line }} />
+          ))}
+          <div
+            style={{
+              marginLeft: "auto",
+              fontFamily: FONT_SANS,
+              fontSize: 28,
+              fontWeight: 800,
+              color: th.accent,
+              opacity: count,
+              transform: "translateY(-2px)",
+              fontVariantNumeric: "tabular-nums",
+            }}
+          >
+            {Math.round(100 * count)}줄+
+          </div>
+        </div>
+        {/* 표 — 메뉴 줄 아래에서 위로 내려간다 */}
+        <div style={{ position: "absolute", left: 32, right: 32, top: MENU + 3 + 28, bottom: 0, overflow: "hidden" }}>
+          <div style={{ transform: `translateY(${-scroll}px)` }}>
+            <TableRow th={th} head o={rowsIn(0)} />
+            {Array.from({ length: 30 }, (_, i) => (
+              <TableRow key={i} th={th} i={i} o={rowsIn(i + 1)} />
+            ))}
+          </div>
+          {/* 무슨 칸인지 모르는 열마다 물음표 */}
+          {ask > 0 && (
+            <div
+              style={{
+                position: "absolute",
+                left: 0,
+                right: 0,
+                top: 14,
+                display: "grid",
+                gridTemplateColumns: "1.3fr 1fr 1fr",
+                columnGap: 28,
+                padding: "0 28px",
+              }}
+            >
+              {COLS.map((c, k) => {
+                const q = P(a, 38.72 + k * 0.2, 0.3) * (1 - P(a, 41.04, 0.3));
+                return (
+                  <div
+                    key={c}
+                    style={{
+                      width: 52,
+                      height: 52,
+                      borderRadius: 99,
+                      border: `3px solid ${th.accent}`,
+                      background: th.panel2,
+                      color: th.accent,
+                      fontFamily: FONT_SANS,
+                      fontWeight: 800,
+                      fontSize: 32,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      opacity: q,
+                    }}
+                  >
+                    <span style={{ transform: "translateY(-2px)" }}>?</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          {/* 헤더와 똑같은 줄 — 옆에 하나 더 생겼다가 헤더 자리에 겹쳐 붙고, 내려도 메뉴 줄 바로 아래에 머문다 */}
+          {copyIn > 0 && (
+            <div
+              style={{
+                position: "absolute",
+                left: 0,
+                right: 0,
+                top: lerp(HEAD_H + 24, 0, copyDock),
+                opacity: copyIn,
+              }}
+            >
+              <TableRow th={th} head outline />
+            </div>
+          )}
+        </div>
+      </Browser>
+    </div>
+  );
+};
+
+/** ⑨ 다음에(47.44) 디자인 문서가(48.24) 고쳐지면(48.64) 갱신일이(49.6) 10분(50.36) 안에 바뀌는지(51.04) 탭을 열어(51.76) */
+const S9: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
+  const docIn = P(a, 47.1, 0.4);
+  const pen = P(a, 48.64, 0.9);
+  const web = P(a, 49.4, 0.45);
+  const arrow = P(a, 50.2, 0.5);
+  const ten = P(a, 50.36, 0.35);
+  const flip = P(a, 51.04, 0.35);
+  const tab = P(a, 51.76, 0.3);
+  const Y = 860;
+  // 문서(폭 286)·틈 150·브라우저(폭 420)를 한 묶음으로 가운데에
+  const DS = 1.3;
+  const DX = 255;
+  const WX = 758;
+  const WW = 420;
+  const WH = 364;
+  const x1 = DX + 143 + 16;
+  const x2 = WX - WW / 2 - 16;
+  return (
+    <>
+      {/* 혼자 있을 땐 가운데, 브라우저가 들어오면 왼쪽으로 비켜 둘이 한 묶음으로 가운데에 선다 */}
+      <Doc th={th} x={lerp(540, DX, web)} y={Y + (1 - docIn) * 30} s={DS} o={docIn} pen={pen} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <g fill="none" stroke={th.muted} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" opacity={arrow}>
+          <path d={`M${x1} ${Y} L${lerp(x1, x2, arrow)} ${Y}`} />
+          {arrow > 0.95 && <path d={`M${x2 - 14} ${Y - 14} L${x2} ${Y} L${x2 - 14} ${Y + 14}`} />}
+        </g>
+      </svg>
+      {/* 화살표 위 — 걸리는 시간 */}
+      <div
+        style={{
+          position: "absolute",
+          left: (x1 + x2) / 2 - 80,
+          width: 160,
+          top: Y - 78,
+          textAlign: "center",
+          fontFamily: FONT_SANS,
+          fontWeight: 800,
+          fontSize: 40,
+          color: th.ink,
+          opacity: ten,
+          transform: `translateY(${(1 - ten) * 12}px)`,
+        }}
+      >
+        <span style={{ color: th.accent }}>10</span>분
+      </div>
+      <div style={{ opacity: web }}>
+        <Browser th={th} x={WX} y={Y + (1 - web) * 30} w={WW} h={WH} lit={tab}>
+          <div style={{ display: "flex", padding: 20, gap: 10 }}>
+            <div
+              style={{
+                fontFamily: FONT_SANS,
+                fontSize: 22,
+                fontWeight: 700,
+                padding: "6px 16px 9px",
+                borderRadius: 99,
+                whiteSpace: "nowrap",
+                color: tab > 0.5 ? th.accentInk : th.muted,
+                background: tab > 0.5 ? th.accent : th.panel2,
+              }}
+            >
+              디자인 원칙
+            </div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              right: 18,
+              top: 18,
+              fontFamily: FONT_SANS,
+              fontSize: 22,
+              fontWeight: 700,
+              padding: "5px 12px 8px",
+              borderRadius: 10,
+              border: `3px solid ${flip > 0.5 ? th.accent : th.line}`,
+              color: th.ink,
+              background: th.panel2,
+              whiteSpace: "nowrap",
+              fontVariantNumeric: "tabular-nums",
+            }}
+          >
+            갱신일 {flip > 0.5 ? "12/22" : "12/20"}
+          </div>
+          {[0.9, 0.7, 0.8].map((q, i) => (
+            <div key={i} style={{ margin: "18px 20px 0", height: 12, borderRadius: 99, width: `${q * 80}%`, background: th.line }} />
+          ))}
+        </Browser>
       </div>
     </>
   );
