@@ -157,7 +157,10 @@ function toTiming(
         if (!/\s/.test(chars[cursor])) consumed++;
         cursor++;
       }
-      const wEndIdx = Math.max(wStartIdx, cursor - 1);
+      let wEndIdx = Math.max(wStartIdx, cursor - 1);
+      // 낱말 끝의 문장부호는 빼고 마지막 글자에서 끝낸다 (12/21). 한 번에 읽힌 녹음은 마침표 한 글자가 문장 사이
+      // 쉼(0.4–0.7초)을 통째로 차지해, 그것까지 넣으면 문장 사이가 0.1초로 재여 숨 쉴 틈 0.55초를 쉼 위에 또 넣었다
+      while (wEndIdx > wStartIdx && /[\p{P}]/u.test(chars[wEndIdx])) wEndIdx--;
       words.push({
         text: word,
         start: starts[wStartIdx] ?? 0,
