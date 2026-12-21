@@ -280,7 +280,7 @@
  {
   "section": "fail",
   "after": 1,
-  "alt": "사이트 머리글 바로 아래에 표 머리글 사본이 붙어 있고, 그 아래로 표의 줄을 내려 읽는 모습",
+  "alt": "사이트 머리글 바로 아래에 표 헤더 사본이 붙어 있고, 그 아래로 표의 줄을 내려 읽는 모습",
   "altEn": "A copy of the table header sits right below the site header while the table rows scroll beneath it",
   "caption": "",
   "captionEn": "",
@@ -294,7 +294,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "사이트 머리글 아래에 표 머리글 사본이 붙어 있는 화면"
+     "text": "사이트 머리글 아래에 표 헤더 사본이 붙어 있는 화면"
     },
     {
      "tag": "rect",
@@ -340,7 +340,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "표 머리글 사본"
+     "text": "표 헤더 사본"
     },
     {
      "tag": "line",

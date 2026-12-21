@@ -3,7 +3,7 @@
  * 채널 "디자인 가이드" 탭 (12/20) — 콘텐츠를 만드는 레포의 디자인 원칙·디자인 시스템 문서를 고치지 않고 통째로 그린다
  * (lib/design-docs.ts). 문서는 탭 주소(/channels/<채널>/design)에서는 서버가 미리 넣어 주고, 다른 탭에서 넘어오면
  * 이 칸이 처음 보일 때 /api/design-docs/<채널>에서 받는다 — 문서가 130KB라 채널 페이지마다 실으면 무겁다.
- * 표가 칸 폭에 들어가지 않으면(좁은 칸에서는 3열 넘는 표도) 줄마다 묶음 하나로 풀어 칸 이름(머리글)을 값 왼쪽에
+ * 표가 칸 폭에 들어가지 않으면(좁은 칸에서는 3열 넘는 표도) 줄마다 묶음 하나로 풀어 칸 이름(헤더)을 값 왼쪽에
  * 붙인다 (12/21). 칸을 3.75em까지 좁혀 욱여넣던 때는 단어가 글자마다 끊겨 읽을 수 없었다.
  */
 import ReactMarkdown, { type Components } from "react-markdown";
@@ -34,7 +34,7 @@ function addBreaks(n: HNode) {
   });
 }
 
-/** 표 칸마다 그 열의 머리글을 data-label로 단다 — 폰에서 줄을 묶음으로 풀 때 칸 이름으로 쓴다 */
+/** 표 칸마다 그 열의 헤더를 data-label로 단다 — 폰에서 줄을 묶음으로 풀 때 칸 이름으로 쓴다 */
 function rehypeCellLabels() {
   const walk = (n: HNode) => {
     if (n.type === "element" && n.tagName === "table") {
@@ -232,10 +232,10 @@ function withMarkers(md: string, images: Record<string, DocImage[]>): { md: stri
 const slug = (prefix: string, c: ReactNode) => `${prefix}-${textOf(c).trim().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 60)}`;
 
 /**
- * 표 — 넓은 표는 칸 안에서 가로로만 민다. 첫 칸(번호·묶음)은 왼쪽에 붙고(sticky), 머리글은 표를 내려 읽는 동안
- * 사이트 머리글 바로 아래에 같은 머리글 사본을 띄워 붙여 둔다. 가로로 미는 칸 안에서는 sticky top이 페이지 스크롤을
+ * 표 — 넓은 표는 칸 안에서 가로로만 민다. 첫 칸(번호·묶음)은 왼쪽에 붙고(sticky), 헤더는 표를 내려 읽는 동안
+ * 사이트 머리글 바로 아래에 같은 헤더 사본을 띄워 붙여 둔다. 가로로 미는 칸 안에서는 sticky top이 페이지 스크롤을
  * 따라가지 못해서, 표 높이를 묶고 표 안에서 세로로 밀게 했더니 페이지 안에 스크롤이 또 생겼다.
- * 사본은 원래 머리글을 복제하고 칸 폭을 원래 칸에 맞추며, 가로 위치는 원래 표의 가로 스크롤을 따른다.
+ * 사본은 원래 헤더를 복제하고 칸 폭을 원래 칸에 맞추며, 가로 위치는 원래 표의 가로 스크롤을 따른다.
  */
 function DocTable({ children }: { children?: ReactNode }) {
   const [view, setView] = useState<"pending" | "table" | "tight" | "rows">("pending");
