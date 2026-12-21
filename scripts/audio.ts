@@ -30,8 +30,8 @@ const API = "https://api.elevenlabs.io/v1";
 /**
  * 목소리 모델 — Eleven v4로 만들고, 실패하면(크레딧을 다 쓴 경우 등) 예전 모델 v2로 다시 만든다 (12/10).
  * 10/11에도 v4를 먼저 쓰게 했다가 같은 날 v2로 되돌렸는데, 12/10 v4를 설정값과 함께 다시 쓰기로 했다.
- * 값은 ElevenLabs 앱의 v4 설정 화면과 같게 둔다 (12/21): 안정성 Robust(1.0), 유사성 최대, 복제 강도 0,
- * 언어 자동. 앱 화면에 없는 값(speaker boost·style·speed)은 보내지 않는다. 같은 문장을 앱에서 만들면 고르게
+ * 값은 ElevenLabs 앱의 v4 설정 화면과 같게 둔다 (12/21): 안정성 Robust(1.0), 유사성 최대, 복제 강도 0.
+ * 언어는 한국어판 ko, 영어판 en으로 고른다 — 앱에서 영어 대본을 언어 자동으로 만들면 영어로 고른 것보다 못했다. 앱 화면에 없는 값(speaker boost·style·speed)은 보내지 않는다. 같은 문장을 앱에서 만들면 고르게
  * 들리는데 파이프라인 녹음만 들뜨고 끝을 끌어서, 앱과 다른 값과 읽는 방식을 모두 걷어냈다.
  */
 const MODEL_V4 = "eleven_v4";
@@ -46,10 +46,10 @@ const VOICE_SETTINGS = {
   use_speaker_boost: true,
   speed: 1.0,
 };
-type Model = { id: string; settings: Record<string, number | boolean> };
+type Model = { id: string; settings: Record<string, number | boolean>; language?: string };
 function modelsFor(lang: "ko" | "en"): Model[] {
   return [
-    { id: MODEL_V4, settings: { ...VOICE_SETTINGS_V4, clone_strength: CLONE_STRENGTH[lang] } },
+    { id: MODEL_V4, settings: { ...VOICE_SETTINGS_V4, clone_strength: CLONE_STRENGTH[lang] }, language: lang },
     { id: MODEL_V2, settings: VOICE_SETTINGS },
   ];
 }
@@ -421,7 +421,16 @@ async function cachedTts(
 /** 한 번에 읽힌 녹음의 Blob 위치. v2 지문은 예전과 같은 모양으로 둔다 — 그래야 이미 저장해 둔 녹음을 그대로 받아 쓴다 */
 function takeBase(script: ShortsScript, lang: "ko" | "en", spoken: string, model: Model): string {
   const key = createHash("sha256")
-    .update(JSON.stringify({ spoken, voice: process.env.ELEVENLABS_VOICE_ID, MODEL_ID: model.id, VOICE_SETTINGS: model.settings }))
+    .update(
+      JSON.stringify({
+        spoken,
+        voice: process.env.ELEVENLABS_VOICE_ID,
+        MODEL_ID: model.id,
+        VOICE_SETTINGS: model.settings,
+        // 언어를 고르기 전 녹음과 열쇠가 같으면 그 녹음을 받아 쓰므로, 고른 때만 넣는다 (v2 열쇠는 예전 그대로)
+        ...(model.language ? { language: model.language } : {}),
+      }),
+    )
     .digest("hex")
     .slice(0, 16);
   return `shorts/${script.repo}/${script.date}.${lang}.narration.${key}`;
@@ -471,7 +480,7 @@ async function cachedTtsWith(
       // 타임스탬프가 깨졌으면 새로 녹음한다
     }
   }
-  const fresh = await tts(spoken, model);
+  const fresh = await tts(spoken, model, [], model.language ? { languageCode: model.language } : {});
   console.log(`[audio] ${lang} 목소리 모델 ${model.id}`);
   const take: Take = { ...fresh, base, cached: false };
   if (!skipCache) await saveTake(take);
