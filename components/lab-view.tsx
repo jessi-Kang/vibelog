@@ -8,6 +8,7 @@ import { NameRow } from "@/components/name-row";
 import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
+import { AsideLayout } from "@/components/aside-layout";
 import { T } from "@/components/lang";
 import { Card, EmptyState, CardFacts } from "@/components/ui";
 import { PrivateRepoLogs } from "@/components/private-repo-logs";
@@ -138,8 +139,7 @@ export function LabView({ topic, logs, research, hidden = false, tab }: { topic:
 
   return (
     <PageContainer>
-      <div className="contents lg:grid lg:flex-1 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-12">
-        <div className="contents lg:sticky lg:top-[90px] lg:block">{head}</div>
+      <AsideLayout aside={head}>
         <HiddenAwareTabs
           repo={topic.slug}
           on={!hidden}
@@ -153,7 +153,7 @@ export function LabView({ topic, logs, research, hidden = false, tab }: { topic:
             { key: "research", ko: "리서치", en: "Research", count: research.length, body: researchTab, source: true, add: "labResearch", optional: true },
           ]}
         />
-      </div>
+      </AsideLayout>
     </PageContainer>
   );
 }
