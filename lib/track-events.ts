@@ -20,6 +20,7 @@ export const EVENT_NAMES = [
   "sort", // 정렬·거르기 바꾸기 — tab, value
   "term", // 용어 말풍선 열기 — term
   "commits", // 글 머리 커밋 수 말풍선 열기 — how(hover·tap)
+  "aside", // 프로젝트·채널·주제 페이지의 소개 카드 접기·펼치기 — to(close·open)
 ] as const;
 
 export type EventName = (typeof EVENT_NAMES)[number];

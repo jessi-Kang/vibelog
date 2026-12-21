@@ -1,4 +1,7 @@
 "use client";
+
+import { AsideToggle } from "@/components/aside-layout";
+
 /**
  * 프로젝트·채널 페이지의 탭 — 프로젝트는 데브로그·쇼츠, 채널은 채널로그·게시물.
  * 두 페이지는 같은 급이라 짜임을 맞춘다. 게시물·쇼츠를 글 목록 위아래에 쌓으면 쌓일수록
@@ -97,6 +100,8 @@ export function ViewTabs({ tabs, label, initial, paths }: { tabs: ViewTab[]; lab
           12px 아래에 앉아 탭 줄이 떨어져 보였다 (12/12). 눌리는 영역은 그대로다 */}
       {/* 탭 목록(tablist)에는 탭만 둔다 — 정렬 버튼·안내 글자가 같은 상자에 들어 있어 화면 읽기 프로그램이 탭 묶음을 잘못 읽었다 (12/15) */}
       <div className="flex gap-1 border-b border-line lg:-mt-3">
+        {/* 왼쪽 소개 카드 접기·펼치기 — 카드가 있는 페이지의 넓은 화면에서만 (components/aside-layout.tsx) */}
+        <AsideToggle />
         {/* 탭 이름은 줄을 바꾸지 않는다 — 폰에서 "작업 기록"이 두 줄로 쪼개졌다 (12/16). 넘치면 탭 줄을 옆으로 민다.
             위아래 4px·양옆 6px은 눌리는 영역(.hit)을 담는 여유다 — 양옆이 없던 때는 마지막 탭의 눌리는 영역이 상자를 6px 넘겨
             넘친 것으로 읽혀, 넘치지 않는 탭 줄에서도 마지막 탭이 흐려졌다 (12/16) */}

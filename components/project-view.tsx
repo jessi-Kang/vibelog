@@ -8,6 +8,7 @@ import Link from "@/components/intent-link";
 import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
+import { AsideLayout } from "@/components/aside-layout";
 import { T } from "@/components/lang";
 import { Card, EmptyState, CardFacts, LinkRows, ShortMark, FailMark, StatusBadge } from "@/components/ui";
 import { DevlogTimelineEntry } from "@/components/vibelog";
@@ -192,8 +193,7 @@ export function ProjectView({
 
   return (
     <PageContainer>
-      <div className="contents lg:grid lg:flex-1 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-12">
-        <div className="contents lg:sticky lg:top-[90px] lg:block">{head}</div>
+      <AsideLayout aside={head}>
         {/* 데브로그·쇼츠 탭 — 채널 페이지(채널로그·게시물)와 같은 짜임 (components/view-tabs.tsx) */}
         <HiddenAwareTabs
           repo={project.slug}
@@ -233,7 +233,7 @@ export function ProjectView({
             },
           ]}
         />
-      </div>
+      </AsideLayout>
     </PageContainer>
   );
 }

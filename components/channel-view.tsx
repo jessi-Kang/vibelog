@@ -8,6 +8,7 @@ import { NameRow } from "@/components/name-row";
 import { projectColor } from "@/lib/project-color";
 import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
+import { AsideLayout } from "@/components/aside-layout";
 import { T } from "@/components/lang";
 import { Card, EmptyState, CardFacts, LinkRows } from "@/components/ui";
 import { ChannelPostsFact, EmptyUnlessHidden, HiddenAwareChannelGrid, HiddenAwareCount, HiddenAwareDate, HiddenAwareTabs } from "@/components/hidden-aware";
@@ -197,12 +198,16 @@ export function ChannelView({
 
   return (
     <PageContainer>
-      <div className="contents lg:grid lg:flex-1 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-12">
-        <div className="contents lg:sticky lg:top-[90px] lg:flex lg:flex-col lg:gap-4">
-          {head}
-          {/* 성과 탭이 넓은 화면에서 #번호별 게시물 목록을 여기에 띄운다 (components/channel-insights.tsx `PostKey`) */}
-          <div id="channel-aside" className="hidden lg:block" />
-        </div>
+      <AsideLayout
+        asideClassName="lg:flex lg:flex-col lg:gap-4"
+        aside={
+          <>
+            {head}
+            {/* 성과 탭이 넓은 화면에서 #번호별 게시물 목록을 여기에 띄운다 (components/channel-insights.tsx `PostKey`) */}
+            <div id="channel-aside" className="hidden lg:block" />
+          </>
+        }
+      >
         <HiddenAwareTabs
           repo={channel.slug}
           on={!hidden}
@@ -259,7 +264,7 @@ export function ChannelView({
               : []),
           ]}
         />
-      </div>
+      </AsideLayout>
     </PageContainer>
   );
 }

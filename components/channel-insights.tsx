@@ -1061,14 +1061,14 @@ function PostTable({ posts: all, tone, en, onOpen, rates = true }: { posts: Insi
               <tr key={p.code} data-post={p.code} className="border-b border-line last:border-b-0 hover:bg-panel2/60">
                 <td className="py-2.5 pl-0 pr-2.5 align-middle">
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="contents lg:hidden">{cover(p, "w-10")}</span>
+                    <span className="contents lg:hidden lg:[[data-aside=closed]_&]:contents">{cover(p, "w-10")}</span>
                     {(
-                      <button type="button" data-post={p.code} onClick={() => onOpen(p)} className="hit relative hidden flex-none cursor-pointer items-center gap-1.5 whitespace-nowrap border-0 bg-transparent p-0 font-mono text-xs text-ink-soft lg:inline-flex">
+                      <button type="button" data-post={p.code} onClick={() => onOpen(p)} className="hit relative hidden flex-none cursor-pointer items-center gap-1.5 whitespace-nowrap border-0 bg-transparent p-0 font-mono text-xs text-ink-soft lg:inline-flex lg:[[data-aside=closed]_&]:hidden">
                         <span className="inline-block h-2.5 w-2.5 flex-none rounded-xs" style={{ background: colorOf(p) }} aria-hidden />
                         {`#${p.n} ${kind(p)}`}
                       </button>
                     )}
-                    <div className="min-w-0 flex-1 lg:hidden">
+                    <div className="min-w-0 flex-1 lg:hidden lg:[[data-aside=closed]_&]:block">
                       {head(p)}
                       {!reel && !t.yt && (
                         <p className="m-0 mt-1 font-mono text-xs text-muted">{special(p).map(([k, val]) => `${k} ${val}`).join(" · ")}</p>
