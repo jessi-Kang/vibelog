@@ -331,10 +331,17 @@ const S2: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
 const BOX = { x: 250, y: 600 };
 const SRV = { x: 760, y: 820 };
 const WEB = { x: 380, y: 1230, w: 600, h: 420 };
-function bez(p: number, a: { x: number; y: number }, c: { x: number; y: number }, b: { x: number; y: number }) {
+type Pt = { x: number; y: number };
+function cub(p: number, a: Pt, c1: Pt, c2: Pt, b: Pt) {
   const q = 1 - p;
-  return { x: q * q * a.x + 2 * q * p * c.x + p * p * b.x, y: q * q * a.y + 2 * q * p * c.y + p * p * b.y };
+  const k = (u: number, v: number, w: number, z: number) => q * q * q * u + 3 * q * q * p * v + 3 * q * p * p * w + p * p * p * z;
+  return { x: k(a.x, c1.x, c2.x, b.x), y: k(a.y, c1.y, c2.y, b.y) };
 }
+// 길은 상자 테두리에서 16px 떨어진 곳에서 시작하고 끝난다 — 상자 안으로 들어가거나 상자 사이로 삐져나오지 않게.
+// 서랍 오른쪽(398) → 서버 윗칸 왼쪽(594), 서버 아랫칸 왼쪽 → 브라우저 위쪽(1004). 접선이 수평·수직으로 들어가는 3차 곡선
+const L1 = [{ x: 398, y: 600 }, { x: 500, y: 600 }, { x: 500, y: 758 }, { x: 594, y: 758 }] as const;
+const L2 = [{ x: 594, y: 878 }, { x: 550, y: 878 }, { x: 540, y: 960 }, { x: 540, y: 1004 }] as const;
+const dOf = (l: readonly Pt[]) => `M${l[0].x} ${l[0].y} C${l[1].x} ${l[1].y} ${l[2].x} ${l[2].y} ${l[3].x} ${l[3].y}`;
 
 /** ③ 이제는(13.96) 사이트 서버가(14.52) GitHub에서(15.6) 그 문서를(16.56) 받아 와 / 채널 페이지(17.72) 탭에 띄워요(18.68) */
 const S3: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
@@ -350,21 +357,26 @@ const S3: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   const bs = lerp(1, 0.6, zoom);
   const at =
     leg2 > 0
-      ? bez(leg2, SRV, { x: 700, y: 1150 }, { x: WEB.x, y: WEB.y - 20 })
-      : bez(leg1, { x: BOX.x, y: BOX.y - 40 }, { x: 420, y: 520 }, SRV);
+      ? cub(leg2, L2[0], L2[1], L2[2], L2[3])
+      : cub(leg1, L1[0], L1[1], L1[2], L1[3]);
   const docS = leg2 > 0 ? lerp(0.45, 0.32, leg2) : 0.45;
   return (
     <>
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-        <path
-          d={`M${BOX.x} ${BOX.y - 40} Q420 520 ${SRV.x} ${SRV.y} Q700 1150 ${WEB.x} ${WEB.y - 20}`}
-          fill="none"
-          stroke={th.line}
-          strokeWidth={5}
-          strokeDasharray="4 18"
-          strokeLinecap="round"
-          opacity={srv}
-        />
+        {[L1, L2].map((l, i) => (
+          <path
+            key={i}
+            d={dOf(l)}
+            fill="none"
+            stroke={th.line}
+            strokeWidth={6}
+            // 점 간격을 길 길이에 맞춰 양 끝이 점으로 끝나게 (pathLength 100, 점 0 + 간격 100/12)
+            pathLength={100}
+            strokeDasharray={`0 ${100 / 12}`}
+            strokeLinecap="round"
+            opacity={i === 0 ? srv : web}
+          />
+        ))}
       </svg>
       <div
         style={{
