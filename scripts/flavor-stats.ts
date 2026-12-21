@@ -28,8 +28,14 @@ const ROOTS = ["content/devlog", "content/channel", "content/lab", "content/lab-
 const walk = (dir: string): string[] =>
   readdirSync(dir).flatMap((n) => {
     const p = join(dir, n);
-    return statSync(p).isDirectory() ? walk(p) : /^\d{4}-\d{2}-\d{2}\.md$/.test(n) ? [p] : [];
+    return statSync(p).isDirectory() ? walk(p) : /^(\d{4}-\d{2}-\d{2}|r-\d{8}-[\w-]+)\.md$/.test(n) ? [p] : [];
   });
+
+// 글은 파일 이름이 날짜고, 실험실 리서치는 r-YYYYMMDD-… 꼴이다.
+const dateOf = (file: string) => {
+  const m = file.match(/(\d{4}-\d{2}-\d{2})\.md$/) ?? file.match(/r-(\d{4})(\d{2})(\d{2})-/);
+  return !m ? "" : m.length > 2 ? `${m[1]}-${m[2]}-${m[3]}` : m[1];
+};
 
 const koBody = (raw: string) => {
   const body = raw.replace(/^---[\s\S]*?\n---\n/, "").split("<!-- en -->")[0];
@@ -80,7 +86,7 @@ if (process.argv[1]?.endsWith("flavor-stats.ts")) {
   const si = args.indexOf("--since");
   const since = si >= 0 ? args[si + 1] : "";
   const stats = ROOTS.flatMap(walk)
-    .filter((f) => !since || f.slice(-13, -3) >= since)
+    .filter((f) => !since || dateOf(f) >= since)
     .map(flavorStat)
     .filter((s): s is Stat => !!s);
   if (args.includes("--json")) {
