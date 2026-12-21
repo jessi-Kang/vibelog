@@ -10,7 +10,7 @@ export async function GET(req: Request) {
   const url = new URL(req.url);
   const p = url.searchParams.get("p") ?? "";
   if (!allowedImagePath(p)) return new Response("not found", { status: 404 });
-  // 줄인 사본 (12/21) — 본문 그림 원본은 가로 2,400–3,400px에 장당 300–800KB라, 칸 폭(720px 안팎)에 맞춘 webp를 보낸다.
+  // 줄인 사본 (12/21) — 본문 그림 원본은 가로 2,400–3,400px에 장당 300–800KB라, 칸 폭과 그 2배 화면에 맞춘 webp를 보낸다.
   // 폭은 정해 둔 값만 받는다 — 아무 폭이나 받으면 같은 그림을 폭마다 새로 줄이게 된다
   const w = Number(url.searchParams.get("w") ?? 0);
   if (w && !(FIGURE_WIDTHS as readonly number[]).includes(w)) return new Response("not found", { status: 404 });
@@ -20,7 +20,8 @@ export async function GET(req: Request) {
   if (w) {
     const out = await sharp(Buffer.from(await res.arrayBuffer()))
       .resize({ width: w, withoutEnlargement: true })
-      .webp({ quality: 82 })
+      // 색 글자가 번지지 않게 색 정보를 줄이지 않는 쪽(smartSubsample)으로, 품질 90 — 82일 때 작은 글자 둘레가 뭉개졌다 (12/21)
+      .webp({ quality: 90, smartSubsample: true, effort: 5 })
       .toBuffer()
       .catch(() => undefined);
     if (!out) return new Response("not found", { status: 404 });
