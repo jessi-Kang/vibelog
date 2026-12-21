@@ -324,7 +324,8 @@ const Inner: React.FC<MotionSheetProps> = ({ script, timing, full }) => {
         {scene === 6 && <S6 th={th} a={a} />}
       </AbsoluteFill>
       {scene === 7 && <S78 th={th} a={a} />}
-      {scene === 9 && <S9 th={th} a={a} />}
+      {/* 표가 사라지는 동안 문서가 들어와 빈 화면이 끼지 않게 겹쳐 그린다 */}
+      {a >= 46.85 && <S9 th={th} a={a} />}
       {full ? <Chrome th={th} script={script} t={frame / fps} /> : <Tag th={th} text={tags[scene] ?? ""} o={tagO} />}
       <Captions script={script} timing={timing} lang="ko" th={th} offsetSec={OFF} />
     </AbsoluteFill>
@@ -913,7 +914,7 @@ const S78: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
 
 /** ⑨ 다음에(47.44) 디자인 문서가(48.24) 고쳐지면(48.64) 갱신일이(49.6) 10분(50.36) 안에 바뀌는지(51.04) 탭을 열어(51.76) */
 const S9: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
-  const docIn = P(a, 47.1, 0.4);
+  const docIn = P(a, 46.95, 0.4);
   const pen = P(a, 48.64, 0.9);
   const web = P(a, 49.4, 0.45);
   const arrow = P(a, 50.2, 0.5);
