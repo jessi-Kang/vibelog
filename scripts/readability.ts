@@ -31,6 +31,10 @@ export interface Readability {
 // 앞 것이 안 되면(모델 이름이 바뀌는 등) 다음 것으로 한다.
 const READER_MODELS = ["claude-sonnet-5-5", "claude-haiku-5-5", "claude-haiku-4-5-20251001"];
 const MAX_UNCLEAR = 6;
+// 검사 모델은 답 앞에 생각을 쓰고 그것도 출력 토큰으로 센다. 2,000으로 두던 때는 Sonnet 5.5와
+// Haiku 5.5의 답이 상한에서 잘려 JSON을 못 읽고 마지막 모델(Haiku 4.5)까지 내려갔다 (12/18–12/20 밤 실행).
+// 비용은 실제로 쓴 토큰만큼 들어 상한을 올려도 늘지 않고, 잘린 답을 버리고 다시 부르는 호출이 줄어든다.
+const READER_MAX_TOKENS = 8000;
 
 export function parseUnclear(text: string): Unclear[] {
   const start = text.indexOf("[");
@@ -63,11 +67,14 @@ export async function askReader(
     try {
       const response = await client.messages.create({
         model,
-        max_tokens: 2000,
+        max_tokens: READER_MAX_TOKENS,
         system,
         messages: [{ role: "user", content }],
       });
       noteUsage(stage, response.usage);
+      if (response.stop_reason === "max_tokens") {
+        throw new Error(`답이 ${READER_MAX_TOKENS} 토큰 상한에서 잘렸습니다`);
+      }
       return parseUnclear(
         response.content
           .filter((b): b is Anthropic.TextBlock => b.type === "text")
