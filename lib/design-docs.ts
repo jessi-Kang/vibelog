@@ -43,8 +43,7 @@ export const designCanonical = (channel: string) => Object.keys(DESIGN_DOCS).fin
 
 /** 그림을 받을 수 있는 폴더 — 그림 라우트(app/api/design-docs/img)가 이 밖의 경로를 거절한다 */
 export const IMAGE_DIRS = ["design-system/gallery", "longform/design-system/gallery/png"] as const;
-/** 본문 그림의 줄인 사본 폭 — 그림 라우트가 이 폭만 받는다 */
-export const FIGURE_WIDTHS = [720, 1440] as const;
+export { FIGURE_WIDTHS } from "./design-figure-widths";
 /** 문서 본문이 `![](경로)`로 넣은 그림의 폴더 (12/21) — 경로는 그 md 파일 자리에서 센다. 아래 폴더까지 받는다:
  * 바로 아래만 받던 때 원칙 문서가 principles/concepts/에 넣은 개념 그림 5장이 빈칸으로 나갔다 */
 export const FIGURE_DIRS = ["design-system/principles", "design-system/figures", "longform/design-system/figures"] as const;
