@@ -286,14 +286,22 @@ function mdComponents(strips: DocImage[][], figures: Record<string, DocImage>, p
       ) : (
         <span>{children}</span>
       ),
-    // 본문 그림 (12/21) — 원문이 문단 사이에 넣은 그림. 레포에 있는 것만 그림 라우트로 받아 칸 폭에 맞춰 그리고, 누르면 원본을 연다
+    // 본문 그림 (12/21) — 원문이 문단 사이에 넣은 그림. 레포에 있는 것만 그림 라우트로 받아 칸 폭에 맞춘 줄인 사본을 그리고, 누르면 원본을 연다
     img: ({ src, alt }) => {
       const im = typeof src === "string" ? figures[figureKey(src)] : undefined;
       if (!im) return null;
       return (
         <a href={imgSrc(im)} target="_blank" rel="noopener" className="mt-1 block">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={imgSrc(im)} alt={alt ?? ""} loading="lazy" decoding="async" className="block h-auto w-full rounded-lg border border-line bg-panel2" />
+          <img
+            src={`${imgSrc(im)}&w=1440`}
+            srcSet={`${imgSrc(im)}&w=720 720w, ${imgSrc(im)}&w=1440 1440w`}
+            sizes="(min-width: 1024px) 720px, 100vw"
+            alt={alt ?? ""}
+            loading="lazy"
+            decoding="async"
+            className="block h-auto w-full rounded-lg border border-line bg-panel2"
+          />
         </a>
       );
     },
