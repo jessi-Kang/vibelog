@@ -37,7 +37,52 @@ export type MotionSheetProps = {
   timing: ShortsTiming;
   /** 한 편 전체 — 앞(콜드오픈·훅)과 끝 카드는 발행본 영상을 그대로 쓰고, 그 사이를 이 연출로 그린다 */
   full?: boolean;
+  /** 자막·화면 글자·박자의 언어. 박자는 한국어 단어 시각으로 적어 두고 영어판은 EN_ANCHORS로 옮긴다 */
+  lang?: "ko" | "en";
+  /** 전체판 끝 시각(초) — 발행본 영상 길이 */
+  fullEnd?: number;
 };
+
+/**
+ * 한국어 오디오 시각 ↔ 영어 오디오 시각 짝 (12/20 편). 연출 박자는 한국어 단어 시각으로 적혀 있어서,
+ * 영어판은 지금 시각을 이 짝 사이에서 선형으로 옮겨 한국어 시각으로 바꾼 뒤 같은 장면을 그린다.
+ * 두 말의 어순이 다른 문장은 순서가 뒤집히지 않는 단어만 짝지었다 (문장 시작·끝은 모두 넣는다).
+ */
+const EN_ANCHORS: [number, number][] = [
+  [0, 0], [3.2, 2.64],
+  [4.2, 3.64], [4.96, 4.84], [6.44, 6.76], [7.72, 7.0],
+  [8.44, 7.56], [10.12, 9.4], [10.6, 9.8], [11.64, 10.96], [12.36, 11.48], [13.24, 11.8],
+  [13.96, 12.36], [14.92, 12.96], [15.6, 14.12], [18.36, 15.32], [19.0, 16.36],
+  [19.8, 16.96], [20.52, 17.48], [22.0, 18.44], [22.92, 19.36], [23.48, 19.56], [23.96, 20.36], [24.8, 21.08], [25.72, 21.72],
+  [26.56, 22.28], [26.92, 22.92], [28.24, 23.68], [28.52, 24.44], [28.92, 24.84],
+  [29.64, 25.39], [30.24, 26.23], [31.64, 26.79],
+  [32.64, 28.39], [33.08, 28.79], [33.8, 30.23], [35.84, 31.79], [35.9, 32.07], [37.04, 32.87], [37.84, 33.39], [38.72, 34.63], [38.96, 35.11], [40.32, 35.83],
+  [41.04, 36.47], [42.24, 37.35], [43.36, 38.55], [45.44, 39.27], [46.64, 41.03],
+  [47.44, 41.58], [48.24, 42.14], [48.64, 42.58], [49.6, 42.94], [51.04, 44.62], [52.56, 46.38],
+  [53.28, 46.93], [57.52, 50.66],
+];
+/** 영어 오디오 시각 → 한국어 오디오 시각 */
+function koTime(t: number, lang: "ko" | "en"): number {
+  if (lang === "ko") return t;
+  const A = EN_ANCHORS;
+  if (t <= A[0][1]) return A[0][0] + (t - A[0][1]);
+  for (let i = 1; i < A.length; i++) {
+    const [k0, e0] = A[i - 1];
+    const [k1, e1] = A[i];
+    if (t <= e1) return k0 + ((t - e0) / (e1 - e0)) * (k1 - k0);
+  }
+  const [kl, el] = A[A.length - 1];
+  return kl + (t - el);
+}
+
+/** 화면 글자 — 언어마다 */
+const TEXT = {
+  ko: { principles: "디자인 원칙", system: "디자인 시스템", version: "버전", updated: "갱신일", min: "분", rows: "줄+", cols: ["이름", "크기", "색"] },
+  en: { principles: "Principles", system: "System", version: "Version", updated: "Updated", min: " min", rows: " rows+", cols: ["Name", "Size", "Color"] },
+};
+type Words = (typeof TEXT)["ko"];
+const WordsCtx = React.createContext<Words>(TEXT.ko);
+const useWords = () => React.useContext(WordsCtx);
 /** 전체판에서 발행본으로 넘기는 화면 시각 — 훅이 끝난 뒤, 끝 카드가 들어오기 직전 */
 export const FULL_HEAD = 6.2;
 export const FULL_TAIL = 55.4;
@@ -202,9 +247,10 @@ function liftOf(scene: number, a: number): number {
   }
 }
 
-export const MotionSheet: React.FC<MotionSheetProps> = ({ script, timing, full }) => {
+export const MotionSheet: React.FC<MotionSheetProps> = (props) => {
+  const { script, timing, full } = props;
   const { fps } = useVideoConfig();
-  if (full) return <Full script={script} timing={timing} />;
+  if (full) return <Full {...props} />;
   return (
     <AbsoluteFill>
       <Sequence from={-Math.round(MOTION_START * fps)}>
@@ -214,24 +260,29 @@ export const MotionSheet: React.FC<MotionSheetProps> = ({ script, timing, full }
   );
 };
 
-const Full: React.FC<MotionSheetProps> = ({ script, timing }) => {
+const Full: React.FC<MotionSheetProps> = ({ script, timing, lang = "ko", fullEnd = FULL_END }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const head = Math.round(FULL_HEAD * fps);
-  const tail = Math.round(FULL_TAIL * fps);
+  // 앞은 훅 문장이 끝나고 첫 본문 문장 0.5초 전까지, 뒤는 마지막 문장(끝 카드) 0.38초 전부터 발행본을 쓴다
+  const S = timing.sentences;
+  const headSec = S[1].start + OFF - 0.5;
+  const tailSec = S[S.length - 1].start + OFF - 0.38;
+  const head = Math.round(headSec * fps);
+  const tail = Math.round(tailSec * fps);
   const X = 0.3; // 이어 붙이는 곳은 0.3초 겹쳐 흐려 넘긴다
+  const src = staticFile(`bm-orig.${lang}.mp4`);
   return (
     <AbsoluteFill>
-      <Inner script={script} timing={timing} full />
+      <Inner script={script} timing={timing} lang={lang} fullEnd={fullEnd} full />
       <Sequence durationInFrames={head + Math.round(X * fps)}>
-        <AbsoluteFill style={{ opacity: 1 - c01((t - FULL_HEAD) / X) }}>
-          <OffthreadVideo src={staticFile("bm-orig.ko.mp4")} muted />
+        <AbsoluteFill style={{ opacity: 1 - c01((t - headSec) / X) }}>
+          <OffthreadVideo src={src} muted />
         </AbsoluteFill>
       </Sequence>
       <Sequence from={tail}>
-        <AbsoluteFill style={{ opacity: c01((t - FULL_TAIL) / X) }}>
-          <OffthreadVideo src={staticFile("bm-orig.ko.mp4")} startFrom={tail} muted />
+        <AbsoluteFill style={{ opacity: c01((t - tailSec) / X) }}>
+          <OffthreadVideo src={src} startFrom={tail} muted />
         </AbsoluteFill>
       </Sequence>
     </AbsoluteFill>
@@ -241,7 +292,7 @@ const Full: React.FC<MotionSheetProps> = ({ script, timing }) => {
 const fmtT = (sec: number) => `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
 
 /** 발행본과 같은 머리글·진행 막대·바닥글 (ShipIt과 같은 자리·크기) */
-const Chrome: React.FC<{ th: ShortsTheme; script: ShortsScript; t: number }> = ({ th, script, t }) => (
+const Chrome: React.FC<{ th: ShortsTheme; script: ShortsScript; t: number; end: number }> = ({ th, script, t, end }) => (
   <>
     <div
       style={{
@@ -266,7 +317,7 @@ const Chrome: React.FC<{ th: ShortsTheme; script: ShortsScript; t: number }> = (
       <span style={{ border: `2px solid ${th.line}`, borderRadius: th.badgeRadius, padding: "10px 24px", color: th.ink }}>ship it</span>
     </div>
     <div style={{ position: "absolute", left: 80, right: 80, bottom: 110, height: 8, background: th.line, borderRadius: 99, overflow: "hidden" }}>
-      <div style={{ height: "100%", width: `${Math.min(100, (t / FULL_END) * 100)}%`, background: th.accent }} />
+      <div style={{ height: "100%", width: `${Math.min(100, (t / end) * 100)}%`, background: th.accent }} />
     </div>
     <div
       style={{
@@ -284,17 +335,17 @@ const Chrome: React.FC<{ th: ShortsTheme; script: ShortsScript; t: number }> = (
     >
       <span>© {script.date.slice(0, 4)} vibelog · Jessi</span>
       <span>
-        {fmtT(t)} / {fmtT(FULL_END)}
+        {fmtT(t)} / {fmtT(end)}
       </span>
     </div>
   </>
 );
 
-const Inner: React.FC<MotionSheetProps> = ({ script, timing, full }) => {
+const Inner: React.FC<MotionSheetProps> = ({ script, timing, full, lang = "ko", fullEnd = FULL_END }) => {
   const th = getTheme(script.theme);
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const a = frame / fps - OFF; // 오디오 시각
+  const a = koTime(frame / fps - OFF, lang); // 오디오 시각 (한국어 박자 기준)
   const scene =
     a < 8.3 ? 1 : a < 13.8 ? 2 : a < 19.7 ? 3 : a < 26.4 ? 4 : a < 29.5 ? 5 : a < 32.3 ? 6 : a < 47.1 ? 7 : 9;
   const tags = ["", "① 말 따라 컷", "② 물건이 움직인다", "③ 이어지는 여정", "④ 같은 물건 확대", "⑤ 질문 장면 전환", "⑥ 숫자와 시간"];
@@ -302,6 +353,7 @@ const Inner: React.FC<MotionSheetProps> = ({ script, timing, full }) => {
   const tagO = P(a, starts[scene], 0.3);
 
   return (
+    <WordsCtx.Provider value={TEXT[lang]}>
     <AbsoluteFill style={{ background: th.bg }}>
       <Background th={th} />
       {/* 장면마다 그림 묶음을 위 알약 아래(231)와 자막 위(1607) 사이 가운데보다 30px 위(시각 중심)에 둔다 —
@@ -326,9 +378,10 @@ const Inner: React.FC<MotionSheetProps> = ({ script, timing, full }) => {
       {scene === 7 && <S78 th={th} a={a} />}
       {/* 표가 사라지는 동안 문서가 들어와 빈 화면이 끼지 않게 겹쳐 그린다 */}
       {a >= 46.85 && <S9 th={th} a={a} />}
-      {full ? <Chrome th={th} script={script} t={frame / fps} /> : <Tag th={th} text={tags[scene] ?? ""} o={tagO} />}
-      <Captions script={script} timing={timing} lang="ko" th={th} offsetSec={OFF} />
+      {full ? <Chrome th={th} script={script} t={frame / fps} end={fullEnd} /> : <Tag th={th} text={tags[scene] ?? ""} o={tagO} />}
+      <Captions script={script} timing={timing} lang={lang} th={th} offsetSec={OFF} />
     </AbsoluteFill>
+    </WordsCtx.Provider>
   );
 };
 
@@ -564,6 +617,7 @@ const S3: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
 
 /** ④ 탭에서(19.8) 두 문서 중 하나를(21.12) 고르면 / 오른쪽 위에(22.92) 버전과(23.96) 갱신일이(24.8) */
 const S4: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
+  const W = useWords();
   const grow = P(a, 19.7, 0.7);
   const pick = P(a, 21.12, 0.35);
   const doc = P(a, 21.4, 0.5);
@@ -590,7 +644,7 @@ const S4: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   return (
     <Browser th={th} x={L + W2 / 2} y={T + H2 / 2} w={W2} h={H2} lit={1} k={S}>
       <div style={{ display: "flex", gap: 20 * S, padding: 32 * S }}>
-        {["디자인 원칙", "디자인 시스템"].map((t, i) => (
+        {[W.principles, W.system].map((t, i) => (
           <div
             key={t}
             style={{
@@ -618,8 +672,8 @@ const S4: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
       </div>
       <div style={{ position: "absolute", right: 28 * S, top: 30 * S, display: "flex", gap: 12 * S }}>
         {[
-          ["버전", v1],
-          ["갱신일", v2],
+          [W.version, v1],
+          [W.updated, v2],
         ].map(([t, p]) => {
           const z = S * (0.6 + 0.4 * (p as number));
           return (
@@ -689,6 +743,7 @@ const S5: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
 
 /** ⑥ 늦어도(29.64) 10분(30.24) 안에 — 물음표의 원이 시계 고리가 된다 */
 const S6: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
+  const W = useWords();
   const move = P(a, 29.5, 0.6);
   const sweep = c01((a - 30.0) / 1.4);
   const sw = glide(sweep);
@@ -739,7 +794,7 @@ const S6: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
         }}
       >
         {/* 숫자와 "분"을 같은 글꼴로 — 고정폭 숫자는 같은 크기에서도 한글보다 작고 가늘어 보였다. 셀 때 폭이 흔들리지 않게 고른 폭 숫자 */}
-        <span style={{ color: th.accent, fontVariantNumeric: "tabular-nums" }}>{n}</span>분
+        <span style={{ color: th.accent, fontVariantNumeric: "tabular-nums" }}>{n}</span>{W.min}
       </div>
     </>
   );
@@ -747,7 +802,7 @@ const S6: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
 
 /* ---------- 전체판의 뒷부분 (문장 7–9) — 화면 좌표 그대로 (올리기 없음), 묶음 가운데 860 ---------- */
 
-const COLS = ["이름", "크기", "색"];
+
 const ROW_H = 56;
 const HEAD_H = 68;
 
@@ -770,7 +825,7 @@ const TableRow: React.FC<{ th: ShortsTheme; head?: boolean; i?: number; o?: numb
       opacity: o,
     }}
   >
-    {COLS.map((c, k) =>
+    {useWords().cols.map((c, k) =>
       head ? (
         <div key={c} style={{ fontFamily: FONT_SANS, fontSize: 30, fontWeight: 800, color: th.accentInk, transform: "translateY(-2px)" }}>
           {c}
@@ -785,6 +840,7 @@ const TableRow: React.FC<{ th: ShortsTheme; head?: boolean; i?: number; o?: numb
 /** ⑦ 100줄이(33.8) 넘는 표 — 페이지를(35.84) 내리면 헤더가(37.04) 올라가(37.84) 무슨 칸인지(38.72) 모른다
  *  ⑧ 그래서(41.04) 머리글과 똑같은 줄을(42.24) 하나 더 만들어서(43.36) 내리는 동안(44.32) 메뉴 아래에(45.44) */
 const S78: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
+  const Wd = useWords();
   const inB = P(a, 32.3, 0.6);
   // 문서에는(33.08) 헤더가 먼저, 100줄이(33.8) 줄들이 차례로
   const rowsIn = (i: number) => (i === 0 ? P(a, 33.08, 0.35) : P(a, 33.8 + i * 0.03, 0.3));
@@ -840,7 +896,7 @@ const S78: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
               fontVariantNumeric: "tabular-nums",
             }}
           >
-            {Math.round(100 * count)}줄+
+            {Math.round(100 * count)}{Wd.rows}
           </div>
         </div>
         {/* 표 — 메뉴 줄 아래에서 위로 내려간다 */}
@@ -865,7 +921,7 @@ const S78: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
                 padding: "0 28px",
               }}
             >
-              {COLS.map((c, k) => {
+              {Wd.cols.map((c, k) => {
                 const q = P(a, 38.72 + k * 0.2, 0.3) * (1 - P(a, 41.04, 0.3));
                 return (
                   <div
@@ -914,6 +970,7 @@ const S78: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
 
 /** ⑨ 다음에(47.44) 디자인 문서가(48.24) 고쳐지면(48.64) 갱신일이(49.6) 10분(50.36) 안에 바뀌는지(51.04) 탭을 열어(51.76) */
 const S9: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
+  const W = useWords();
   const docIn = P(a, 46.95, 0.4);
   const pen = P(a, 48.64, 0.9);
   const web = P(a, 49.4, 0.45);
@@ -956,7 +1013,7 @@ const S9: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
           transform: `translateY(${(1 - ten) * 12}px)`,
         }}
       >
-        <span style={{ color: th.accent }}>10</span>분
+        <span style={{ color: th.accent }}>10</span>{W.min}
       </div>
       <div style={{ opacity: web }}>
         <Browser th={th} x={WX} y={Y + (1 - web) * 30} w={WW} h={WH} lit={tab}>
@@ -973,7 +1030,7 @@ const S9: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
                 background: tab > 0.5 ? th.accent : th.panel2,
               }}
             >
-              디자인 원칙
+              {W.principles}
             </div>
           </div>
           <div
@@ -993,7 +1050,7 @@ const S9: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
               fontVariantNumeric: "tabular-nums",
             }}
           >
-            갱신일 {flip > 0.5 ? "12/22" : "12/20"}
+            {W.updated} {flip > 0.5 ? "12/22" : "12/20"}
           </div>
           {[0.9, 0.7, 0.8].map((q, i) => (
             <div key={i} style={{ margin: "18px 20px 0", height: 12, borderRadius: 99, width: `${q * 80}%`, background: th.line }} />

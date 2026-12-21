@@ -69,6 +69,7 @@ export const RemotionRoot: React.FC = () => {
       fps={FPS}
       durationInFrames={Math.round(FULL_END * FPS)}
       defaultProps={{ script: defaults.script, timing: defaults.timing, full: true }}
+      calculateMetadata={({ props }) => ({ durationInFrames: Math.round((props.fullEnd ?? FULL_END) * FPS) })}
     />
     {/* 검수용 — 어휘 전체를 실제 규격으로 돌려 본다. 발행에는 안 쓴다.
         개수를 문장에 적어 두면 어휘가 늘 때마다 갈라지므로 MOTIFS에서 센다 */}
