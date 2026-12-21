@@ -1,0 +1,34 @@
+# 화면 코드를 고친 PR마다 모든 주소가 폰 화면보다 넓어지지 않는지 잰다 (.claude/skills/qa/scripts/check-overflow.mjs).
+# 관리자에게만 나오는 아이콘이 화면 밖으로 나가 글마다 좌우로 흔들린 적이 있어 관리자 화면도 잰다 (12/22). 비밀값을 쓰지 않고 비용 없음
+name: mobile-overflow
+
+on:
+  pull_request:
+    paths: ["app/**", "components/**", "package-lock.json", ".claude/skills/qa/scripts/check-overflow.mjs", ".github/workflows/mobile-overflow.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-overflow-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: 띄워서 잰다
+        run: |
+          npx next start -p 3210 > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:3210/ && break; sleep 1; done
+          node .claude/skills/qa/scripts/check-overflow.mjs http://localhost:3210
