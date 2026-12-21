@@ -602,6 +602,36 @@ export function overflowCaptions(lines: ShortsLine[]): { index: number; lang: "k
  * 쪽은 되도록 둘로 끝나게, 쪽마다 한 줄의 3분의 1 넘게 담는다("또," 하나만 뜨는 쪽을 막는다).
  * 돌려주는 값은 쪽마다 첫 낱말의 순번(0부터). 두 줄에 들면 [0] 하나다.
  */
+/** 이 단어 뒤가 끊기 좋은 자리인가 — 쉼표 뒤 2, "~는데·~고·~서·~면" 같은 이음 끝 뒤 1 */
+function breakMark(end: string): number {
+  return /[,，、]$/.test(end) ? 2 : /(는데요?|지만|고|서|면|니|며|어도|아도|니까|거나)$/.test(end) ? 1 : 0;
+}
+
+/**
+ * 이 단어이 뒤 단어을 꾸며 같이 붙어 다니는가 — 그 뒤에서는 끊지 않는다("준비될 / 때까지", "매일 / 밤",
+ * "for each / letter"). 받침 ㄴ·ㄹ로 끝난 한글 단어(이음 끝 "~면·~는데"는 빼고)과 뒤 단어에 딸린 말
+ */
+function bindsNext(end: string): boolean {
+  const last = end.charCodeAt(end.length - 1) - 0xac00;
+  const joins = /(면|는데요?|지만|니까|거나|든지)[,，]?$/.test(end);
+  return (
+    (!joins && last >= 0 && last < 11172 && [4, 8].includes(last % 28)) ||
+    /^(그|이|저|새|각|몇|매|한|두|세|네|다른|모든|이런|그런)$/.test(end) ||
+    /^(the|a|an|each|every|of|to|for|from|at|in|on|by|with|that|this|my|your|its|their|and|or|but|so)$/i.test(end)
+  );
+}
+
+/**
+ * 뒤 단어이 앞 단어에 기대는가 — 줄 첫머리에 두지 않는다. 의존 명사("할 / 수", "끝날 / 때")와
+ * 도움 동사("정해 / 둔", "알려 / 주는", "지워지지 / 않는"), 한국어 문장 속 영어 이름
+ */
+function leansBack(prev: string, next: string): boolean {
+  if (/^(수|것|거|때|줄|중|뿐|데|만큼|대로|듯|채|적)([을를이가은는에도만]|$)/.test(next)) return true;
+  // 한국어 문장 속 영어 이름 두 단어("Eleven / v2에서")
+  if (/^[A-Za-z0-9.]+$/.test(prev) && /^[A-Za-z0-9]/.test(next) && /[가-힯]/.test(next)) return true;
+  return /(아|어|여|해|려|워|와|져|쳐|게|지|고)$/.test(prev) && /^(주|준|줄|두|둔|둘|놓|보|본|버리|버린|있|없|싶|않|못|말)/.test(next);
+}
+
 /** 쪽을 나눌 때 쓰는 한 줄 폭 — 940px 칸에 52px 한글이 18자 든다. 검사용 17은 넘친 줄을 다 잡으려고 낮춘 값이라
  * 여기에 쓰면 두 줄에 드는 문장까지 나뉜다 */
 export const CAPTION_PAGE_LINE = 18;
@@ -628,17 +658,9 @@ export function captionPages(words: string[], max = CAPTION_PAGE_LINE): number[]
     for (let k = from + 1; k < words.length; k++) {
       if (!fits(from, k)) break;
       const end = words[k - 1];
-      const mark = /[,，、]$/.test(end) ? 2 : /(는데요?|지만|고|서|면|니|며|어도|아도|니까|거나)$/.test(end) ? 1 : 0;
+      const mark = breakMark(end);
       const balance = -Math.abs(span(from, k) - Math.min(span(k, words.length), max * 2)) / (max * 2);
-      // 꾸미는 말 뒤("준비될 / 때까지", "매일 / 밤", "for each / letter")에서는 끊지 않는다 —
-      // 받침 ㄴ·ㄹ로 끝난 한글 낱말과 뒤 낱말에 딸린 영어 낱말
-      const last = end.charCodeAt(end.length - 1) - 0xac00;
-      const joins = /(면|는데요?|지만|니까|거나|든지)[,，]?$/.test(end);
-      const binds =
-        (!joins && last >= 0 && last < 11172 && [4, 8].includes(last % 28)) ||
-        /^(그|이|저|새|각|몇|매|한|두|세|네|다른|모든|이런|그런)$/.test(end) ||
-        /^(the|a|an|each|every|of|to|for|from|at|in|on|by|with|that|this|my|your|its|their|and|or|but|so)$/i.test(end);
-      const rest = (fits(k, words.length) ? 3 : 0) + (binds ? -2 : 0);
+      const rest = (fits(k, words.length) ? 3 : 0) + (bindsNext(end) ? -2 : 0);
       const thin = span(from, k) < max / 3 || span(k, words.length) < max / 3 ? -5 : 0;
       const score = rest + thin + mark + balance;
       if (score > bestScore) {
@@ -651,6 +673,44 @@ export function captionPages(words: string[], max = CAPTION_PAGE_LINE): number[]
     from = best;
   }
   return pages;
+}
+
+/**
+ * 자막 한 쪽이 두 줄이 될 때 둘째 줄이 시작하는 단어 순번 (12/22). 한 줄에 들면 null.
+ * 앞에서부터 폭을 채우고 꺾던 때는 "홈 화면 줄이 프로젝트 6개만큼 있는지 / 지켜볼게요."처럼 둘째 줄에
+ * 단어 하나만 떨어졌다. 두 줄 길이를 고르게 두되, 끊는 자리는 뜻 덩어리 사이에서 고른다:
+ * 두 줄이 모두 한 줄 폭에 드는 자리 중에서 길이 차이가 작은 곳을 먼저 보고, 쉼표·이음 끝 뒤를 조금 더
+ * 쳐 주고, 꾸미는 말 뒤("안 쓴 / 까닭을")는 피한다. 두 줄 차이가 한 줄의 절반을 넘는 자리는 쉼표 뒤라도
+ * 고르지 않는다 — 고를 자리가 없을 때만 쓴다.
+ */
+export function captionLineBreak(words: string[], max = CAPTION_PAGE_LINE): number | null {
+  const span = (from: number, to: number) => captionWidth(words.slice(from, to).join(" "));
+  const total = span(0, words.length);
+  if (words.length < 2 || total <= max) return null;
+  let best: number | null = null;
+  let bestScore = -Infinity;
+  for (let k = 1; k < words.length; k++) {
+    const a = span(0, k);
+    const b = span(k, words.length);
+    const overflow = a > max || b > max ? -10 : 0;
+    const diff = Math.abs(a - b) / Math.max(a, b);
+    const lopsided = diff > 0.5 ? -4 : 0;
+    const glued = bindsNext(words[k - 1]) || leansBack(words[k - 1], words[k]) ? -3 : 0;
+    const score = overflow + lopsided + glued + breakMark(words[k - 1]) * 1.5 - diff * 1.5;
+    if (score > bestScore) {
+      bestScore = score;
+      best = k;
+    }
+  }
+  return best;
+}
+
+/** 대본의 줄 나눔이 고른가 — 짧은 줄이 긴 줄의 절반 아래면 쓰지 않고 captionLineBreak로 다시 고른다 */
+export function evenLines(words: string[], starts: number[] | null): boolean {
+  if (!starts || starts.length !== 1) return false;
+  const a = captionWidth(words.slice(0, starts[0]).join(" "));
+  const b = captionWidth(words.slice(starts[0]).join(" "));
+  return Math.min(a, b) >= Math.max(a, b) * 0.5 && Math.max(a, b) <= CAPTION_PAGE_LINE;
 }
 
 export function lineStarts(words: string[], lines: string[] | undefined): number[] | null {

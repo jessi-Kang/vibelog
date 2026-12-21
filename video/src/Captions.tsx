@@ -1,7 +1,7 @@
 /**
  * 자막 — docs/03-shorts-spec.md "자막 규칙" 6개 항목 구현.
  *
- * 1. 문장 단위 한 덩어리, 최대 두 줄 (keep-all + pretty, 줄 나눔은 대본의 koLines).
+ * 1. 문장 단위 한 덩어리, 최대 두 줄 (keep-all, 두 줄은 길이를 고르게 — captionLineBreak, 고른 koLines만 그대로).
  *    두 줄에 안 드는 문장은 쪽으로 나눠 말하는 자리에 맞춰 넘긴다 (captionPages, 12/21)
  * 2. 단어는 흐림(.3) → 또렷(1), 단어별 타임스탬프에 맞춰 페이드 ~0.28s
  * 3. 키워드는 켜지는 순간 민트색이 들어가 문장 끝까지 유지 (단어별 색 반전 금지)
@@ -15,6 +15,8 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 import {
   captionPages,
   lineStarts,
+  captionLineBreak,
+  evenLines,
   type ShortsScript,
   type ShortsTiming,
   type TimedSentence,
@@ -82,7 +84,11 @@ export const Captions: React.FC<{
   const first = pages[page];
   const last = page + 1 < pages.length ? pages[page + 1] : texts.length;
   // 대본의 줄 나눔은 한 쪽에 다 들 때만 쓴다 — 쪽으로 나뉘면 쪽 안에서 폭으로 꺾인다
-  const breaks = pages.length === 1 ? lineStarts(texts, lang === "ko" ? line.koLines : line.enLines) : null;
+  // 대본의 줄 나눔은 고를 때만 쓰고, 아니면 두 줄 길이가 고르게 끊을 자리를 고른다 (captionLineBreak)
+  const pageWords = texts.slice(first, last);
+  const scripted = pages.length === 1 ? lineStarts(texts, lang === "ko" ? line.koLines : line.enLines) : null;
+  const even = captionLineBreak(pageWords);
+  const breaks = evenLines(pageWords, scripted) ? scripted : even === null ? null : [first + even];
   const kwOn = keywordIndices(
     win.sentence.words.map((w) => w.text),
     lang === "ko" ? line.keywords : line.keywordsEn,
@@ -113,8 +119,7 @@ export const Captions: React.FC<{
           // 마커칠 테마는 상자 겹침 방지로 줄간을 조금 더 (훅과 같은 이유)
           lineHeight: th.keyword === "marker" ? 1.42 : 1.3,
           wordBreak: "keep-all",
-          // 줄 나눔(koLines)이 없는 옛 대본만 여기서 꺾인다. balance는 두 줄을 같은 길이로
-          // 맞추느라 한 덩어리 말을 갈랐다 — 훅과 같이 앞에서부터 채우고 단어 하나만 남는 것만 막는다
+          // 줄은 위에서 정한 자리(breaks)에서만 바꾼다. 폭을 넘는 줄만 브라우저가 앞에서부터 채우고 접는다
           textWrap: "pretty",
           // 글자 그림자(다크 검은 그림자·라이트 흰 글로우)는 하이라이트 상자
           // 주변이 뿌옇게 번져 보여 제거. 자막은 폰 프레임 아래
