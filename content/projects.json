@@ -23,12 +23,13 @@
     ],
     "repoUrl": "https://github.com/jessi-Kang/vibelog",
     "private": false,
+    "branch": "claude/project-thread-tl16ul",
     "homepage": "https://vibelog.space",
     "language": "TypeScript",
     "lastActivity": "2026-12-22",
-    "weekCommits": 592,
-    "todayCommits": 16,
-    "totalCommits": 1607,
+    "weekCommits": 599,
+    "todayCommits": 23,
+    "totalCommits": 1614,
     "countsDate": "2026-12-22"
   },
   {
