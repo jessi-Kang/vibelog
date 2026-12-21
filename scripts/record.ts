@@ -219,7 +219,7 @@ export async function focusOn(
   page: Page,
   find: string,
   kind: string,
-): Promise<number | undefined> {
+): Promise<{ y: number; link?: boolean } | undefined> {
   const esc = find.replace(/"/g, '\\"');
   const target =
     kind === "text"
@@ -256,7 +256,7 @@ export async function focusOn(
       const box = best.getBoundingClientRect();
       return (box.top + box.bottom) / 2 / window.innerHeight;
     });
-    return biggest ?? undefined;
+    return biggest == null ? undefined : { y: biggest };
   }
   await target.scrollIntoViewIfNeeded({ timeout: 4000 });
   return target
@@ -270,7 +270,10 @@ export async function focusOn(
         if ((ox === "hidden" || ox === "clip") && a.scrollLeft) a.scrollLeft = 0;
       }
       const box = el.getBoundingClientRect();
-      return (box.top + box.bottom) / 2 / window.innerHeight;
+      return {
+        y: (box.top + box.bottom) / 2 / window.innerHeight,
+        link: !!el.closest("a, button, nav, footer, [role=button], [role=link], [role=tab]"),
+      };
     })
     .catch(() => undefined);
 }
@@ -799,6 +802,8 @@ export async function record(
       // 지정 화면에서 못 찾으면 그 화면에 머물고 가리키기만 포기한다.
       let path = stop.path ?? "/";
       let kind: string | null = null;
+      // 이 화면을 문장의 화면으로 믿을 수 없는 이유 — 렌더가 이 화면 대신 그림을 띄운다 (DemoSegment.missed)
+      let missed: string | undefined;
       if (stop.find && stop.path) {
         // 지정된 화면에서만 찾는다 (글자·이름 → 그림)
         if (await go(stop.path)) {
@@ -806,7 +811,10 @@ export async function record(
             (await locateStop(stop)) ?? (await locateOnPage(page, stop.find, true));
           if (hit) {
             kind = hit.kind;
-            if (hit.ambiguous) stop.point = false;
+            if (hit.ambiguous) {
+              stop.point = false;
+              missed = "여러 곳";
+            }
           }
         }
       } else if (stop.find) {
@@ -819,7 +827,10 @@ export async function record(
           if (hit) {
             path = cand;
             kind = hit.kind;
-            if (hit.ambiguous) stop.point = false;
+            if (hit.ambiguous) {
+              stop.point = false;
+              missed = "여러 곳";
+            }
             break;
           }
         }
@@ -829,12 +840,17 @@ export async function record(
           if (hit) {
             path = "/";
             kind = hit.kind;
-            if (hit.ambiguous) stop.point = false;
+            if (hit.ambiguous) {
+              stop.point = false;
+              missed = "여러 곳";
+            }
           }
         }
       } else {
         await go(path);
       }
+
+      if (kind === "graphic") missed = "그림으로 짐작";
 
       // **그림 한 장짜리 화면인가.** 링크 미리보기 카드(og:image) 같은 것은
       // 앱 화면이 아니라 가로로 긴 그림이다. 폰 프레임에 cover로 넣으면 억지로
@@ -886,6 +902,7 @@ export async function record(
         })
         .catch(() => null);
       if (picture) {
+        missed = undefined;
         aspect = Number(picture.aspect.toFixed(4));
         focusY = Number(picture.focusY.toFixed(3));
         kind = null; // 가리킬 것도, 훑을 것도 없다 — 아래에서 멈춰 있게 한다
@@ -898,10 +915,16 @@ export async function record(
         await page.evaluate(() => window.scrollTo({ top: 0 }));
         await page.waitForTimeout(200);
       } else if (kind && stop.find) {
-        focusY = await focusOn(page, stop.text ?? stop.find, kind).catch(() => {
+        const at = await focusOn(page, stop.text ?? stop.find, kind).catch(() => {
           kind = null;
           return undefined;
         });
+        focusY = at?.y;
+        // 찾은 글자가 링크·버튼·메뉴 안이면 그 말을 하는 화면이 아니라 그 화면으로 가는 길이다 — 누르지
+        // 않는 한 쓰지 않는다. 화면 가운데로 올리지 못하고 끝에 붙어 있어도(페이지 맨 아래 바닥글 등) 같다.
+        // 12/10 apart 편은 바닥글 "버그 제보" 링크를 찾아(0.96) 문장과 관계없는 게임 목록이 나갔다
+        if (at?.link && !stop.tap) missed ??= "링크 글자";
+        else if (at && (at.y < 0.12 || at.y > 0.88)) missed ??= "화면 끝";
         await page.waitForTimeout(300);
       } else {
         await page.evaluate(() => window.scrollTo({ top: 0 }));
@@ -951,8 +974,13 @@ export async function record(
           await page.waitForTimeout(400);
         }
       }
+      if (stop.find && !kind && !picture && !tapped) missed ??= "못 찾음";
+      if (tapped) missed = undefined;
+      if (missed) console.log(`[record] 이 화면은 쓰지 않습니다 [${stop.find}] — ${missed}`);
       segs.push({
         path,
+        checked: true,
+        ...(missed ? { missed } : {}),
         ...(stop.find ? { find: stop.find } : {}),
         ...(focusY != null ? { focusY: Number(focusY.toFixed(3)) } : {}),
         ...(aspect != null ? { aspect } : {}),

@@ -151,6 +151,12 @@ export interface ShortsLine {
    * 세트에 실제로 있는 것만 좌표로 바꿔 여기 담는다 (scripts/icons.ts).
    */
   icon?: ProjectIcon;
+  /**
+   * 이 문장이 말하는 판의 단계 (ShortsScript.board.steps의 순번, 0부터).
+   * 있으면 그림·아이콘·모티프 대신 판을 띄우고 이 칸을 밝힌다 — 다이어그램과 찾은 화면은 판보다 앞선다.
+   * 문장마다 다른 그림이 떴다 사라지면 이야기가 어디까지 왔는지 보이지 않았다 (12/21 시안 C안)
+   */
+  step?: number;
 }
 
 /**
@@ -346,6 +352,14 @@ export interface DemoSegment {
     /** 누른 뒤의 경로 — 화면 안 버튼이면 누르기 전과 같을 수 있다 */
     to: string;
   };
+  /**
+   * 녹화기가 이 정류장을 믿을 만하게 잡았는가 (12/21부터 적는다).
+   * `checked`가 있는 녹화에서 `missed`면 렌더는 이 화면을 쓰지 않고 그 문장의 그림(판·아이콘·모티프)을
+   * 대신 띄운다 — 글자를 못 찾았거나, 여러 곳에 있었거나, 찾은 글자가 화면 끝에 붙은 링크·메뉴였던 때다.
+   * 12/10 apart 편은 "버그 제보" 링크를 화면 맨 아래에서 찾아 문장과 관계없는 게임 목록이 나갔다.
+   */
+  checked?: boolean;
+  missed?: string;
 }
 
 /** 구간 매칭 키 — 렌더와 녹화가 같은 식을 써야 짝이 맞는다 */
@@ -364,6 +378,10 @@ export interface ShortsFailCard {
   afterEn?: string;
 }
 
+export interface ShortsBoard {
+  steps: { label: string; labelEn?: string; icon?: ProjectIcon }[];
+}
+
 export interface ShortsScript {
   template: ShortsTemplate;
   /** 대본이 고른 배경음악 톤 — 없으면 template 트랙 → 아무 트랙 순 폴백 */
@@ -378,6 +396,8 @@ export interface ShortsScript {
   demo: { url: string; steps: string[] };
   /** 삽질 장면 카드. fail 장면이 있을 때만 */
   failCard?: ShortsFailCard;
+  /** 한 판에 이어 그리는 단계 — 이 편 이야기를 3–5칸으로 줄인 것. 문장의 step이 칸을 밝힌다 (video/src/Board.tsx) */
+  board?: ShortsBoard;
   /** 엔드카드 하단 핸들에 표시할 URL */
   handle: string;
   captions: { ko: string; en: string };

@@ -11,6 +11,7 @@ import { MotifSheet, type MotifSheetProps, SHEET_SLOT_SEC } from "./MotifSheet";
 import { CaptionSheet } from "./CaptionSheet";
 import { RemocnSheet, type RemocnSheetProps, REMOCN_SHEET_FRAMES } from "./RemocnSheet";
 import { ShipIt, type ShipItProps } from "./ShipIt";
+import { MotionSheet, MOTION_START, MOTION_END, FULL_END } from "./MotionSheet";
 import {
   TransitionSheet,
   type TransitionSheetProps,
@@ -48,6 +49,27 @@ export const RemotionRoot: React.FC = () => {
           ) * FPS,
         ),
       })}
+    />
+    {/* 검수용 — 한 문장 안에서 말에 맞춰 바뀌는 연출 시안 (12/22). props는 ShipIt과 같은 파일 */}
+    <Composition
+      id="MotionSheet"
+      component={MotionSheet}
+      width={1080}
+      height={1920}
+      fps={FPS}
+      durationInFrames={Math.ceil((MOTION_END - MOTION_START) * FPS)}
+      defaultProps={{ script: defaults.script, timing: defaults.timing }}
+    />
+    {/* 검수용 — 12/20 한 편 전체를 움직임 연출로 (앞뒤는 발행본 영상, video/public/bm-orig.ko.mp4) */}
+    <Composition
+      id="MotionFull"
+      component={MotionSheet}
+      width={1080}
+      height={1920}
+      fps={FPS}
+      durationInFrames={Math.round(FULL_END * FPS)}
+      defaultProps={{ script: defaults.script, timing: defaults.timing, full: true }}
+      calculateMetadata={({ props }) => ({ durationInFrames: Math.round((props.fullEnd ?? FULL_END) * FPS) })}
     />
     {/* 검수용 — 어휘 전체를 실제 규격으로 돌려 본다. 발행에는 안 쓴다.
         개수를 문장에 적어 두면 어휘가 늘 때마다 갈라지므로 MOTIFS에서 센다 */}

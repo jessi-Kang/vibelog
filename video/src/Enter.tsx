@@ -28,7 +28,7 @@ export type EnterEffect =
   | "split" // 가운데 가로 틈이 위아래로 열린다
   | "mask-up"; // 아래 선에서부터 위로 드러난다 (remocn mask-reveal-up)
 
-type SceneKind = "cold" | "hook" | "phone" | "fail" | "end" | "art" | "diagram" | "plain";
+type SceneKind = "cold" | "hook" | "phone" | "fail" | "end" | "art" | "diagram" | "plain" | "board";
 
 /** 장면 종류마다 어울리는 효과들 — 이 안에서 고른다 */
 const POOL: Record<SceneKind, EnterEffect[]> = {
@@ -37,6 +37,8 @@ const POOL: Record<SceneKind, EnterEffect[]> = {
   phone: ["push-right", "push-left", "rise", "mask-up", "zoom-out"],
   diagram: ["zoom-in", "iris", "rise", "split", "mask-up"],
   plain: ["zoom-in", "iris", "rise", "zoom-out", "drop"],
+  // 판은 칸이 제 움직임으로 들어온다 — 판 전체에는 옅게 나타나기만
+  board: ["fade"],
   art: ["drop", "iris", "zoom-out", "rise"],
   fail: ["stamp", "split", "zoom-out"],
   end: ["fade"],
