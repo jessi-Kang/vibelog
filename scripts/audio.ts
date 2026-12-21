@@ -31,13 +31,16 @@ const API = "https://api.elevenlabs.io/v1";
  * 목소리 모델 — Eleven v4로 만들고, 실패하면(크레딧을 다 쓴 경우 등) 예전 모델 v2로 다시 만든다 (12/10).
  * 10/11에도 v4를 먼저 쓰게 했다가 같은 날 v2로 되돌렸는데, 12/10 v4를 설정값과 함께 다시 쓰기로 했다.
  * 값은 ElevenLabs 앱의 v4 설정 화면과 같게 둔다 (12/21): 안정성 Robust(1.0), 유사성 최대, 복제 강도 0.
- * 언어는 한국어판 ko, 영어판 en으로 고른다 — 앱에서 영어 대본을 언어 자동으로 만들면 영어로 고른 것보다 못했다. 앱 화면에 없는 값(speaker boost·style·speed)은 보내지 않는다. 같은 문장을 앱에서 만들면 고르게
+ * 언어는 영어판만 en으로 고르고 한국어판은 고르지 않는다(자동) — 앱에서 영어 대본을 언어 자동으로 만들면 영어로 고른 것보다
+ * 못했고, 한국어 대본에는 GitHub·README 같은 영어 낱말이 섞여 ko로 고정하면 그 낱말까지 한국어 소리로 읽을 수 있다. 앱 화면에 없는 값(speaker boost·style·speed)은 보내지 않는다. 같은 문장을 앱에서 만들면 고르게
  * 들리는데 파이프라인 녹음만 들뜨고 끝을 끌어서, 앱과 다른 값과 읽는 방식을 모두 걷어냈다.
  */
 const MODEL_V4 = "eleven_v4";
 const MODEL_V2 = "eleven_multilingual_v2";
 const VOICE_SETTINGS_V4 = { stability: 1, similarity_boost: 1 };
 const CLONE_STRENGTH = { ko: 0, en: 0 } as const;
+/** 고르는 언어 — 한국어판은 비워 둬 자동으로 둔다 */
+const LANGUAGE: Record<"ko" | "en", string | undefined> = { ko: undefined, en: "en" };
 // v2 대비용 — docs/03-shorts-spec.md 승인 샘플 기준값 (2026-09-09 갱신). v4가 실패할 때만 쓴다
 const VOICE_SETTINGS = {
   stability: 0.5,
@@ -49,7 +52,7 @@ const VOICE_SETTINGS = {
 type Model = { id: string; settings: Record<string, number | boolean>; language?: string };
 function modelsFor(lang: "ko" | "en"): Model[] {
   return [
-    { id: MODEL_V4, settings: { ...VOICE_SETTINGS_V4, clone_strength: CLONE_STRENGTH[lang] }, language: lang },
+    { id: MODEL_V4, settings: { ...VOICE_SETTINGS_V4, clone_strength: CLONE_STRENGTH[lang] }, language: LANGUAGE[lang] },
     { id: MODEL_V2, settings: VOICE_SETTINGS },
   ];
 }
