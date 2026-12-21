@@ -95,7 +95,7 @@ export function ChannelView({
       <section className="flex flex-col items-start gap-4 md:grid md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-x-10 md:gap-y-4 lg:flex lg:flex-col">
         <div className="flex flex-col gap-3 self-stretch">
           <NameRow className="relative flex flex-wrap items-start justify-between gap-x-3 gap-y-2 pr-[35px]">
-            <h1 className="relative -top-0.5 max-[359px]:-top-px m-0 min-w-0 flex-[1_1_auto] text-xl font-bold tracking-[-.01em] [overflow-wrap:anywhere] text-ink">
+            <h1 className="relative -top-0.5 max-[359px]:-top-px m-0 min-w-0 flex-[1_1_auto] text-xl font-bold tracking-[-.01em] [overflow-wrap:anywhere]" style={{ color }}>
               <T ko={channel.name} en={channel.nameEn ?? channel.name} />
             </h1>
             <div data-name-buttons className="ml-auto flex h-[1lh] flex-none items-center gap-0.5 hit-pair text-xl group-data-[wrapped]:translate-x-[35px]">
