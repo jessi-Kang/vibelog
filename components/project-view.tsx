@@ -70,7 +70,7 @@ export function ProjectView({
       <div className="flex flex-col gap-3 self-stretch">
         {/* 아이콘은 오른쪽 위, 이름 첫 줄과 높이를 맞춘다 (시안 docs/project-icons.html B안) */}
         <NameRow className="relative flex flex-wrap items-start justify-between gap-x-3 gap-y-2 pr-[35px]">
-          <h1 className="relative -top-0.5 max-[359px]:-top-px m-0 min-w-0 flex-[1_1_auto] text-xl font-bold tracking-[-.01em] [overflow-wrap:anywhere] text-accent">
+          <h1 className="relative -top-0.5 max-[359px]:-top-px m-0 min-w-0 flex-[1_1_auto] text-xl font-bold tracking-[-.01em] [overflow-wrap:anywhere] text-ink">
             <T ko={project.name} en={project.nameEn ?? project.name} />
           </h1>
           <div data-name-buttons className="ml-auto flex h-[1lh] flex-none items-center gap-0.5 hit-pair text-xl group-data-[wrapped]:translate-x-[35px]">
@@ -103,7 +103,7 @@ export function ProjectView({
         <LinkRows
           links={[
             ...(intro ? [{ href: postHref(intro), label: <T ko="소개 글 읽기" en="Read the intro" />, color: project.color ?? projectColor(project.slug) }] : []),
-            ...(homepage ? [{ href: homepage, label: homepage.replace(/^https?:\/\//, "").replace(/\/$/, ""), external: true }] : []),
+            ...(homepage ? [{ href: homepage, label: homepage.replace(/^https?:\/\//, "").replace(/\/$/, ""), external: true, color: project.color ?? projectColor(project.slug) }] : []),
             // 비공개 레포는 방문자에게 404라 걸지 않는다 — 관리자 화면(hidden)에는 둔다
             ...(project.private === false || hidden ? [{ href: project.repoUrl, label: "GitHub", external: true, tone: "muted" as const }] : []),
           ]}
