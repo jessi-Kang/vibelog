@@ -171,7 +171,7 @@ export function LabResearchView({
           <VisibilityToggle kind="research" id={`${topic.slug}/${r.id}`} hidden={hidden} name={{ ko: r.title, en: r.titleEn }} />
         </span>
       </span>
-      <h1 className="m-0 text-xl font-bold leading-snug tracking-[-.01em] lg:text-[28px]">{en ? (r.titleEn ?? r.title) : r.title}</h1>
+      <h1 className="m-0 text-xl font-bold leading-snug tracking-[-.01em]">{en ? (r.titleEn ?? r.title) : r.title}</h1>
       <span className="font-mono text-xs tabular-nums text-muted">
         {fmtDate(kstDay(r.at), en ? "en" : "ko")} · {en ? `${r.sources.length} source${r.sources.length === 1 ? "" : "s"} · ${minutes} min` : `출처 ${r.sources.length}곳 · ${minutes}분`}
       </span>
