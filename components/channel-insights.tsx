@@ -1822,13 +1822,13 @@ export function ChannelInsights({ channel, data: raw, known }: { channel: string
           </button>
         ))}
       </div>
-      {/* 좁은 화면은 5칸을 2+3으로 — 마지막 칸 하나만 다음 줄에 남지 않게. 넓은 화면은 한 줄 */}
-      <div className="grid grid-cols-6 gap-2 sm:gap-3 md:grid-cols-5">
+      {/* 좁은 화면은 두 칸씩, 칸 수가 홀수면 마지막 칸은 한 줄 전체 — 세 칸씩 두던 때는 "지난 7일보다" 줄이 두 줄로 꺾였다. 넓은 화면은 한 줄 */}
+      <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-5">
         {kpis.map(([ko, enL, n, d, prev], i) => {
           // 7일 전에 읽은 7일 합과 견준다 — 값이 쌓이기 전에는 그리지 않는다
           const diff = n !== undefined && prev ? Math.round(((n - prev) / prev) * 100) : undefined;
           return (
-            <div key={ko} className={`flex min-w-0 flex-col gap-1 rounded-lg border border-line bg-panel px-3 py-3 sm:px-4 sm:py-3.5 md:col-span-1 ${i < 2 ? "col-span-3" : "col-span-2"}`}>
+            <div key={ko} className={`flex min-w-0 flex-col gap-1 rounded-lg border border-line bg-panel px-3 py-3 sm:px-4 sm:py-3.5 ${kpis.length % 2 === 1 && i === kpis.length - 1 ? "col-span-2" : "col-span-1"} md:col-span-1`}>
               <span className="text-sm text-muted">
                 <span data-tip={kpiNote(i)} className={TIP_LABEL}>
                   {en ? enL : ko}
