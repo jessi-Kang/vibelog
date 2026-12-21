@@ -259,7 +259,7 @@ function KpiRow({ items, all }: { items: Kpi[]; all?: string }) {
           className={`min-w-0 border-line p-3 md:p-[18px] ${i % 2 ? "border-l" : ""} ${i >= 2 ? "border-t" : ""} md:border-l md:border-t-0 md:[&:nth-child(3n+1)]:border-l-0 md:[&:nth-child(n+4)]:border-t lg:border-t-0 lg:[&:nth-child(n)]:border-l lg:[&:nth-child(1)]:border-l-0 lg:[&:nth-child(n+4)]:border-t-0`}
         >
           <span className="block text-sm text-ink-soft">{k.name}</span>
-          <b className="mt-1 block text-[22px] font-bold tabular-nums text-ink md:text-[28px]">{k.value}</b>
+          <b className="mt-1 block text-xl font-bold tabular-nums text-ink">{k.value}</b>
           <span className={`block text-xs ${k.delta == null ? "text-muted" : k.good ? "text-accent" : "text-warn"}`}>{k.delta ?? all ?? "앞 기간 기록 없음"}</span>
           <div className="mt-2">
             <Measured minH={30}>{(w) => <Spark data={k.series} w={w} color={k.good || k.delta == null ? "var(--color-accent)" : "var(--color-warn)"} />}</Measured>
