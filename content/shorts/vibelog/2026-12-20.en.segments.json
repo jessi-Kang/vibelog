@@ -3,13 +3,13 @@
     {
       "path": "/channels",
       "find": "design guide",
-      "start": 0.89,
-      "end": 29.94
+      "start": 0.97,
+      "end": 28.57
     },
     {
       "path": "/",
-      "start": 30.85,
-      "end": 59.12
+      "start": 29.57,
+      "end": 56.99
     }
   ]
 }

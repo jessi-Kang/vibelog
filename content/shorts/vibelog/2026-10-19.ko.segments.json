@@ -4,20 +4,13 @@
       "path": "/projects/lie-detective",
       "find": "거짓말 탐정",
       "focusY": 0.12,
-      "start": 1.08,
-      "end": 23.13
-    },
-    {
-      "path": "/",
-      "find": "최근 로그",
-      "focusY": 0.5,
-      "start": 24.19,
-      "end": 46.24
+      "start": 1.07,
+      "end": 28.14
     },
     {
       "path": "/projects",
-      "start": 47.12,
-      "end": 70.19
+      "start": 29,
+      "end": 57.08
     }
   ]
 }

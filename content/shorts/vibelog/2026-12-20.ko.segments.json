@@ -3,13 +3,13 @@
     {
       "path": "/channels",
       "find": "디자인 가이드",
-      "start": 0.81,
-      "end": 39.26
+      "start": 0.9,
+      "end": 31.76
     },
     {
       "path": "/",
-      "start": 40.09,
-      "end": 77.66
+      "start": 32.66,
+      "end": 63.73
     }
   ]
 }

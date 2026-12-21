@@ -4,13 +4,13 @@
       "path": "/",
       "find": "Bug report",
       "focusY": 0.959,
-      "start": 1.15,
-      "end": 22.21
+      "start": 1.14,
+      "end": 22.19
     },
     {
       "path": "/me",
-      "start": 23.08,
-      "end": 44.19
+      "start": 23.12,
+      "end": 44.88
     }
   ]
 }

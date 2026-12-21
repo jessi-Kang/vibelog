@@ -2,8 +2,8 @@
   "screens": [
     {
       "path": "/projects",
-      "start": 0.85,
-      "end": 100.42
+      "start": 0.95,
+      "end": 75.25
     }
   ]
 }

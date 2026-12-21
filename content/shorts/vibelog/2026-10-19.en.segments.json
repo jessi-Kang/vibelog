@@ -4,20 +4,13 @@
       "path": "/projects/lie-detective",
       "find": "Lie Detective",
       "focusY": 0.12,
-      "start": 1.1,
-      "end": 21.16
-    },
-    {
-      "path": "/",
-      "find": "Recent logs",
-      "focusY": 0.5,
-      "start": 22.29,
-      "end": 42.34
+      "start": 1.14,
+      "end": 24.7
     },
     {
       "path": "/projects",
-      "start": 43.44,
-      "end": 63.86
+      "start": 25.66,
+      "end": 49.86
     }
   ]
 }
