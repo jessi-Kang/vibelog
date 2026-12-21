@@ -39,6 +39,8 @@ export type MotionSheetProps = {
 
 /* ---------- 부품 ---------- */
 
+// 크기는 transform으로 줄이지 않고 치수를 직접 계산한다 — 통째로 줄이면 테두리와 줄이 머리카락처럼 가늘어졌다.
+// 테두리는 3px 그대로, 줄은 6px 아래로 내려가지 않고, 작아지면 줄 수를 줄인다
 const Doc: React.FC<{ th: ShortsTheme; x: number; y: number; s?: number; o?: number; pen?: number }> = ({
   th,
   x,
@@ -46,39 +48,48 @@ const Doc: React.FC<{ th: ShortsTheme; x: number; y: number; s?: number; o?: num
   s = 1,
   o = 1,
   pen = 0,
-}) => (
-  <div
-    style={{
-      position: "absolute",
-      left: x - 110,
-      top: y - 140,
-      width: 220,
-      height: 280,
-      opacity: o,
-      transform: `scale(${s})`,
-      borderRadius: 22,
-      background: th.panel2,
-      border: `3px solid ${th.accent}`,
-      padding: "34px 28px",
-      boxSizing: "border-box",
-    }}
-  >
-    <div style={{ height: 22, width: "70%", borderRadius: 11, background: th.accent }} />
-    {[0.95, 0.8, 0.9, 0.6].map((w, i) => (
-      <div
-        key={i}
-        style={{
-          marginTop: 33,
-          height: 14,
-          borderRadius: 7,
-          width: `${w * 100 * (i === 3 ? Math.max(0.0001, 1 - pen) + pen * 1.4 : 1)}%`,
-          maxWidth: "100%",
-          background: i === 3 && pen > 0 ? th.accent : th.line,
-        }}
-      />
-    ))}
-  </div>
-);
+}) => {
+  const w = 220 * s;
+  const h = 280 * s;
+  const rows = s < 0.6 ? [0.9, 0.6] : [0.95, 0.8, 0.9, 0.6];
+  const last = rows.length - 1;
+  const padX = Math.max(14, 28 * s);
+  const padY = Math.max(16, 34 * s);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: x - w / 2,
+        top: y - h / 2,
+        width: w,
+        height: h,
+        opacity: o,
+        borderRadius: Math.max(12, 22 * s),
+        background: th.panel2,
+        border: `3px solid ${th.accent}`,
+        padding: `${padY}px ${padX}px`,
+        boxSizing: "border-box",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+      }}
+    >
+      <div style={{ height: Math.max(10, 22 * s), width: "70%", borderRadius: 99, background: th.accent }} />
+      {rows.map((rw, i) => (
+        <div
+          key={i}
+          style={{
+            height: Math.max(6, 14 * s),
+            borderRadius: 99,
+            width: `${rw * 100 * (i === last ? Math.max(0.0001, 1 - pen) + pen * 1.4 : 1)}%`,
+            maxWidth: "100%",
+            background: i === last && pen > 0 ? th.accent : th.line,
+          }}
+        />
+      ))}
+    </div>
+  );
+};
 
 const Tag: React.FC<{ th: ShortsTheme; text: string; o: number }> = ({ th, text, o }) => (
   <div
@@ -117,7 +128,9 @@ const Browser: React.FC<{
   h: number;
   children?: React.ReactNode;
   lit?: number;
-}> = ({ th, x, y, w, h, children, lit = 0 }) => (
+  /** 안쪽 치수 배율 — 키울 때 transform 대신 치수를 곱한다. 테두리는 늘 3px */
+  k?: number;
+}> = ({ th, x, y, w, h, children, lit = 0, k = 1 }) => (
   <div
     style={{
       position: "absolute",
@@ -125,18 +138,18 @@ const Browser: React.FC<{
       top: y - h / 2,
       width: w,
       height: h,
-      borderRadius: 28,
+      borderRadius: 28 * k,
       background: th.panel,
       border: `3px solid ${lit > 0.5 ? th.accent : th.line}`,
       overflow: "hidden",
     }}
   >
-    <div style={{ height: 58, borderBottom: `3px solid ${th.line}`, display: "flex", alignItems: "center", gap: 14, paddingLeft: 21 }}>
+    <div style={{ height: 58 * k, borderBottom: `3px solid ${th.line}`, display: "flex", alignItems: "center", gap: 14 * k, paddingLeft: 21 * k }}>
       {[0, 1, 2].map((i) => (
-        <div key={i} style={{ width: 16, height: 16, borderRadius: 8, background: th.line }} />
+        <div key={i} style={{ width: 16 * k, height: 16 * k, borderRadius: 8 * k, background: th.line }} />
       ))}
     </div>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 61, bottom: 0 }}>{children}</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 58 * k + 3, bottom: 0 }}>{children}</div>
   </div>
 );
 
@@ -149,12 +162,13 @@ const LockMark: React.FC<{ th: ShortsTheme; x: number; y: number; s: number; col
 }) => (
   <svg
     viewBox="0 0 24 24"
-    width={120}
-    height={120}
-    style={{ position: "absolute", left: x - 60, top: y - 60, transform: `scale(${s})` }}
+    width={120 * s}
+    height={120 * s}
+    style={{ position: "absolute", left: x - 60 * s, top: y - 60 * s }}
     fill="none"
     stroke={color ?? th.accent}
-    strokeWidth={2}
+    // 키우고 줄여도 화면에서 같은 굵기(10px)
+    strokeWidth={2 / s}
     strokeLinecap="round"
     strokeLinejoin="round"
   >
@@ -219,8 +233,7 @@ const Inner: React.FC<MotionSheetProps> = ({ script, timing }) => {
           </AbsoluteFill>
         )}
         {scene === 4 && (
-          // 다가간 브라우저가 자막 자리를 덮지 않게 아래를 흐리게 지운다 — 곧은 선으로 자르면 화면 중간에서 잘린 물건처럼 보였다
-          <AbsoluteFill style={{ maskImage: "linear-gradient(to bottom, #000 0, #000 1250px, transparent 1450px)", WebkitMaskImage: "linear-gradient(to bottom, #000 0, #000 1250px, transparent 1450px)" }}>
+          <AbsoluteFill>
             <S4 th={th} a={a} />
           </AbsoluteFill>
         )}
@@ -284,6 +297,7 @@ const S1: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
 const S2: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   const toCenter = P(a, 8.44, 0.6);
   const box = P(a, 9.5, 0.45);
+  const bz = 0.85 + 0.15 * box;
   const sink = P(a, 10.3, 0.55);
   const lock = P(a, 10.85, 0.35);
   const pan = P(a, 11.55, 0.7);
@@ -299,18 +313,18 @@ const S2: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
       <div
         style={{
           position: "absolute",
-          left: 540 - 220,
-          top: 1030,
-          width: 440,
-          height: 240,
-          borderRadius: 30,
+          // 커지는 동안 테두리 4px 그대로 — transform으로 키우면 테두리도 같이 변했다
+          left: 540 - 220 * bz,
+          top: 1150 - 120 * bz,
+          width: 440 * bz,
+          height: 240 * bz,
+          borderRadius: 30 * bz,
           background: th.panel2,
           border: `4px solid ${th.line}`,
           opacity: box,
-          transform: `scale(${0.85 + 0.15 * box})`,
         }}
       >
-        <div style={{ position: "absolute", left: 150, right: 150, top: 26, height: 14, borderRadius: 7, background: th.line }} />
+        <div style={{ position: "absolute", left: 150 * bz, right: 150 * bz, top: 26 * bz, height: 14 * bz, borderRadius: 99, background: th.line }} />
       </div>
       {/* 손잡이 줄 아래와 서랍 아래 끝 사이 가운데에서 3px 위 — 자물쇠는 아래 몸통이 무겁다 */}
       {lock > 0 && <LockMark th={th} x={540} y={1167} s={0.7 + 0.3 * lock} />}
@@ -332,21 +346,51 @@ const BOX = { x: 250, y: 600 };
 const SRV = { x: 760, y: 820 };
 const WEB = { x: 380, y: 1230, w: 600, h: 420 };
 type Pt = { x: number; y: number };
-function cub(p: number, a: Pt, c1: Pt, c2: Pt, b: Pt) {
-  const q = 1 - p;
-  const k = (u: number, v: number, w: number, z: number) => q * q * q * u + 3 * q * q * p * v + 3 * q * p * p * w + p * p * p * z;
-  return { x: k(a.x, c1.x, c2.x, b.x), y: k(a.y, c1.y, c2.y, b.y) };
+// 연결선은 draw.io의 직각 연결선처럼 — 가로·세로 토막만 쓰고 꺾이는 곳만 반지름 24로 둥글게, 같은 굵기의 실선, 끝은 선 꺾쇠.
+// 시작과 끝은 상자 테두리에서 16px 떨어진 곳
+const L1: Pt[] = [{ x: 398, y: 600 }, { x: 500, y: 600 }, { x: 500, y: 758 }, { x: 594, y: 758 }];
+const L2: Pt[] = [{ x: 594, y: 878 }, { x: 540, y: 878 }, { x: 540, y: 1004 }];
+const R = 24;
+function elbow(l: Pt[]) {
+  let d = `M${l[0].x} ${l[0].y}`;
+  for (let i = 1; i < l.length - 1; i++) {
+    const [p, c, n] = [l[i - 1], l[i], l[i + 1]];
+    const u = (q: Pt, len: number) => {
+      const dx = q.x - c.x, dy = q.y - c.y, m = Math.hypot(dx, dy);
+      return { x: c.x + (dx / m) * len, y: c.y + (dy / m) * len };
+    };
+    const a = u(p, R), b = u(n, R);
+    d += ` L${a.x} ${a.y} Q${c.x} ${c.y} ${b.x} ${b.y}`;
+  }
+  const e = l[l.length - 1];
+  return d + ` L${e.x} ${e.y}`;
 }
-// 길은 상자 테두리에서 16px 떨어진 곳에서 시작하고 끝난다 — 상자 안으로 들어가거나 상자 사이로 삐져나오지 않게.
-// 서랍 오른쪽(398) → 서버 윗칸 왼쪽(594), 서버 아랫칸 왼쪽 → 브라우저 위쪽(1004). 접선이 수평·수직으로 들어가는 3차 곡선
-const L1 = [{ x: 398, y: 600 }, { x: 500, y: 600 }, { x: 500, y: 758 }, { x: 594, y: 758 }] as const;
-const L2 = [{ x: 594, y: 878 }, { x: 550, y: 878 }, { x: 540, y: 960 }, { x: 540, y: 1004 }] as const;
-const dOf = (l: readonly Pt[]) => `M${l[0].x} ${l[0].y} C${l[1].x} ${l[1].y} ${l[2].x} ${l[2].y} ${l[3].x} ${l[3].y}`;
+/** 끝 꺾쇠 — 마지막 토막 방향으로 */
+function head(l: Pt[]) {
+  const e = l[l.length - 1], p = l[l.length - 2];
+  const m = Math.hypot(e.x - p.x, e.y - p.y), ux = (e.x - p.x) / m, uy = (e.y - p.y) / m;
+  const k = 14;
+  return `M${e.x - ux * k - uy * k} ${e.y - uy * k + ux * k} L${e.x} ${e.y} L${e.x - ux * k + uy * k} ${e.y - uy * k - ux * k}`;
+}
+/** 꺾인 길 위의 한 점 — 길이 비율로 */
+function along(l: Pt[], t: number) {
+  const seg = l.slice(1).map((q, i) => Math.hypot(q.x - l[i].x, q.y - l[i].y));
+  let left = seg.reduce((x, y) => x + y, 0) * t;
+  for (let i = 0; i < seg.length; i++) {
+    if (left <= seg[i] || i === seg.length - 1) {
+      const f = Math.min(1, left / seg[i]);
+      return { x: l[i].x + (l[i + 1].x - l[i].x) * f, y: l[i].y + (l[i + 1].y - l[i].y) * f };
+    }
+    left -= seg[i];
+  }
+  return l[l.length - 1];
+}
 
 /** ③ 이제는(13.96) 사이트 서버가(14.52) GitHub에서(15.6) 그 문서를(16.56) 받아 와 / 채널 페이지(17.72) 탭에 띄워요(18.68) */
 const S3: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   const zoom = P(a, 13.8, 0.8); // 앞 장면의 서랍이 작아지며 왼쪽 위로
   const srv = P(a, 14.52, 0.45);
+  const sz = 0.8 + 0.2 * srv;
   const gh = P(a, 15.6, 0.4);
   const leg1 = P(a, 16.5, 0.8);
   const web = P(a, 17.5, 0.45);
@@ -357,25 +401,17 @@ const S3: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   const bs = lerp(1, 0.6, zoom);
   const at =
     leg2 > 0
-      ? cub(leg2, L2[0], L2[1], L2[2], L2[3])
-      : cub(leg1, L1[0], L1[1], L1[2], L1[3]);
+      ? along(L2, leg2)
+      : along(L1, leg1);
   const docS = leg2 > 0 ? lerp(0.45, 0.32, leg2) : 0.45;
   return (
     <>
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         {[L1, L2].map((l, i) => (
-          <path
-            key={i}
-            d={dOf(l)}
-            fill="none"
-            stroke={th.line}
-            strokeWidth={6}
-            // 점 간격을 길 길이에 맞춰 양 끝이 점으로 끝나게 (pathLength 100, 점 0 + 간격 100/12)
-            pathLength={100}
-            strokeDasharray={`0 ${100 / 12}`}
-            strokeLinecap="round"
-            opacity={i === 0 ? srv : web}
-          />
+          <g key={i} fill="none" stroke={th.muted} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" opacity={i === 0 ? srv : web}>
+            <path d={elbow(l)} />
+            <path d={head(l)} />
+          </g>
         ))}
       </svg>
       <div
@@ -392,24 +428,24 @@ const S3: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
       />
       <LockMark th={th} x={boxX} y={boxY} s={bs} />
       {/* 서버 */}
-      <div style={{ position: "absolute", left: SRV.x - 150, top: SRV.y - 110, width: 300, height: 220, opacity: c01(srv * 2), transform: `scale(${0.8 + 0.2 * srv})` }}>
+      <div style={{ position: "absolute", left: SRV.x - 150 * sz, top: SRV.y - 110 * sz, width: 300 * sz, height: 220 * sz, opacity: c01(srv * 2) }}>
         {[0, 1].map((i) => (
           <div
             key={i}
             style={{
-              height: 96,
-              marginBottom: 24,
-              borderRadius: 22,
+              height: 96 * sz,
+              marginBottom: 24 * sz,
+              borderRadius: 22 * sz,
               background: th.panel2,
               border: `4px solid ${leg1 > 0.98 && leg2 < 0.1 ? th.accent : th.line}`,
               display: "flex",
               alignItems: "center",
-              paddingLeft: 30,
-              gap: 16,
+              paddingLeft: 30 * sz,
+              gap: 16 * sz,
             }}
           >
-            <div style={{ width: 18, height: 18, borderRadius: 9, background: th.accent }} />
-            <div style={{ width: 120, height: 14, borderRadius: 7, background: th.line }} />
+            <div style={{ width: 18 * sz, height: 18 * sz, borderRadius: 99, background: th.accent }} />
+            <div style={{ width: 120 * sz, height: 14 * sz, borderRadius: 99, background: th.line }} />
           </div>
         ))}
       </div>
@@ -451,66 +487,77 @@ const S4: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   const x = lerp(WEB.x + 45, 540, grow);
   const y = lerp(WEB.y, 1000, grow);
   const w = lerp(WEB.w, 920, grow);
-  const h = lerp(WEB.h, 820, grow);
+  const h0 = lerp(WEB.h, 820, grow);
   // 오른쪽 위로 다가간다 — 그 모서리가 화면 가운데 위로 오게 1.7배
   const S = lerp(1, 1.9, corner);
   const ox = x + w / 2 - 60;
-  const oy = y - h / 2 + 120;
+  const oy = y - h0 / 2 + 120;
+  // transform으로 키우면 테두리가 같이 굵어지거나 1px 단위로 끊겨 가늘어졌다 — 화면 좌표를 직접 계산하고 안쪽 치수에 S를 곱한다
+  const top = y - h0 / 2;
+  const mx = (X: number) => ox + (X - ox) * S + (540 - ox) * corner;
+  const my = (Y: number) => oy + (Y - oy) * S + (900 - oy) * corner;
+  const L = mx(x - w / 2);
+  const T = my(top);
+  const W2 = w * S;
+  // 아래 테두리는 1450을 넘지 않는다 — 자막 자리를 덮지 않게
+  const H2 = Math.min(h0 * S, 1450 - T);
   return (
-    <div style={{ position: "absolute", inset: 0, transformOrigin: `${ox}px ${oy}px`, transform: `translate(${(540 - ox) * corner}px, ${(900 - oy) * corner}px) scale(${S})` }}>
-      <Browser th={th} x={x} y={y} w={w} h={h} lit={1}>
-        <div style={{ display: "flex", gap: 20, padding: 32 }}>
-          {["디자인 원칙", "디자인 시스템"].map((t, i) => (
-            <div
-              key={t}
-              style={{
-                fontFamily: FONT_SANS,
-                fontSize: 32,
-                fontWeight: 700,
-                padding: "10px 26px 14px",
-                borderRadius: 30,
-                color: i === 0 && pick > 0.5 ? th.accentInk : th.muted,
-                background: i === 0 ? (pick > 0.5 ? th.accent : th.panel2) : th.panel2,
-                opacity: grow,
-              }}
-            >
-              {t}
-            </div>
-          ))}
-        </div>
-        {/* 고른 문서가 아래에서 올라온다 */}
-        <div style={{ position: "absolute", left: 32, right: 32, top: 130, opacity: doc, transform: `translateY(${(1 - doc) * 60}px)` }}>
-          <div style={{ height: 30, width: "55%", borderRadius: 15, background: th.ink }} />
-          {[1, 0.9, 0.95, 0.7, 0.85, 0.6].map((q, i) => (
-            <div key={i} style={{ marginTop: 26, height: 18, borderRadius: 9, width: `${q * 100}%`, background: th.line }} />
-          ))}
-        </div>
-        <div style={{ position: "absolute", right: 28, top: 30, display: "flex", gap: 12 }}>
-          {[
-            ["버전", v1],
-            ["갱신일", v2],
-          ].map(([t, p]) => (
+    <Browser th={th} x={L + W2 / 2} y={T + H2 / 2} w={W2} h={H2} lit={1} k={S}>
+      <div style={{ display: "flex", gap: 20 * S, padding: 32 * S }}>
+        {["디자인 원칙", "디자인 시스템"].map((t, i) => (
+          <div
+            key={t}
+            style={{
+              fontFamily: FONT_SANS,
+              fontSize: 32 * S,
+              fontWeight: 700,
+              padding: `${10 * S}px ${26 * S}px ${14 * S}px`,
+              borderRadius: 30 * S,
+              whiteSpace: "nowrap",
+              color: i === 0 && pick > 0.5 ? th.accentInk : th.muted,
+              background: i === 0 ? (pick > 0.5 ? th.accent : th.panel2) : th.panel2,
+              opacity: grow,
+            }}
+          >
+            {t}
+          </div>
+        ))}
+      </div>
+      {/* 고른 문서가 아래에서 올라온다 */}
+      <div style={{ position: "absolute", left: 32 * S, right: 32 * S, top: 130 * S, opacity: doc, transform: `translateY(${(1 - doc) * 60}px)` }}>
+        <div style={{ height: 30 * S, width: "55%", borderRadius: 99, background: th.ink }} />
+        {[1, 0.9, 0.95, 0.7, 0.85, 0.6].map((q, i) => (
+          <div key={i} style={{ marginTop: 26 * S, height: 18 * S, borderRadius: 99, width: `${q * 100}%`, background: th.line }} />
+        ))}
+      </div>
+      <div style={{ position: "absolute", right: 28 * S, top: 30 * S, display: "flex", gap: 12 * S }}>
+        {[
+          ["버전", v1],
+          ["갱신일", v2],
+        ].map(([t, p]) => {
+          const z = S * (0.6 + 0.4 * (p as number));
+          return (
             <div
               key={t as string}
               style={{
                 fontFamily: FONT_SANS,
-                fontSize: 26,
+                fontSize: 26 * z,
                 fontWeight: 700,
-                padding: "7px 18px 9px",
-                borderRadius: 12,
+                padding: `${7 * z}px ${18 * z}px ${9 * z}px`,
+                borderRadius: 12 * z,
+                whiteSpace: "nowrap",
                 border: `3px solid ${th.accent}`,
                 color: th.ink,
                 background: th.panel2,
                 opacity: p as number,
-                transform: `scale(${0.6 + 0.4 * (p as number)})`,
               }}
             >
               {t as string}
             </div>
-          ))}
-        </div>
-      </Browser>
-    </div>
+          );
+        })}
+      </div>
+    </Browser>
   );
 };
 
@@ -519,6 +566,7 @@ const S5: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   const iris = P(a, 26.4, 0.6);
   const pen = P(a, 26.92, 0.9);
   const q = P(a, 28.2, 0.4);
+  const rz = 0.7 + 0.3 * q;
   const r = lerp(0, 1500, iris);
   return (
     <>
@@ -529,25 +577,25 @@ const S5: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
       <div
         style={{
           position: "absolute",
-          left: 580,
-          top: 1020 - 160,
-          width: 320,
-          height: 320,
-          borderRadius: 160,
+          // 커지는 동안 고리 굵기 8px 그대로 — 치수를 직접 키운다 (가운데 748, 1020)
+          left: 748 - (320 * rz + 16) / 2,
+          top: 1020 - (320 * rz + 16) / 2,
+          width: 320 * rz,
+          height: 320 * rz,
+          borderRadius: 999,
           border: `8px solid ${th.accent}`,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           fontFamily: FONT_SANS,
           fontWeight: 800,
-          fontSize: 200,
+          fontSize: 200 * rz,
           color: th.accent,
           opacity: q,
-          transform: `scale(${0.7 + 0.3 * q})`,
         }}
       >
         {/* 물음표 잉크가 고리 가운데보다 10px 아래였다 (잰 값) */}
-        <span style={{ transform: "translateY(-10px)", display: "block" }}>?</span>
+        <span style={{ transform: `translateY(${-10 * rz}px)`, display: "block" }}>?</span>
       </div>
     </>
   );
