@@ -26,7 +26,7 @@ import { usePrivate } from "./private-data";
 import { useLiveHidden } from "./live-hidden";
 import { VisibilityToggle } from "./visibility-toggle";
 import { ShareButton, useOpenParam } from "./share";
-import { codeParts, paragraphs } from "@/lib/paragraphs";
+import { codeParts, labeledSections, paragraphs, type SectionTone } from "@/lib/paragraphs";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { Arrow, ChevronDown, ChevronRight, EmptyState } from "./ui";
 import { byOrder, useSourceView } from "./source-view";
@@ -93,20 +93,72 @@ const TYPE_TONE: Record<WorklogType, string> = {
   flow: "bg-line-strong/70 text-ink-soft",
 };
 
-/** 문단 안 파일 이름·코드 값은 줄 끝에서 갈라지지 않게 한 덩어리로 (lib/paragraphs.ts codeParts) */
+/** 문단 안 파일 이름·코드 값은 고정폭 글자 판으로 — 줄 끝에서 갈라지지 않고 문장 낱말과 갈려 보인다 (lib/paragraphs.ts codeParts) */
 function Prose({ text }: { text: string }) {
   return (
     <>
       {codeParts(text).map((p, i) =>
         p.code ? (
-          <span key={i} className="whitespace-nowrap">
+          <code
+            key={i}
+            className="whitespace-nowrap rounded-sm bg-line px-1 py-px font-mono text-xs text-ink"
+          >
             {p.text}
-          </span>
+          </code>
         ) : (
           p.text
         ),
       )}
     </>
+  );
+}
+
+/** 증상·원인·해결 라벨 색 — 증상은 고침 뱃지와 같은 주황, 해결은 민트, 원인은 본문 보조색 */
+const SECTION_TONE: Record<SectionTone, string> = {
+  symptom: "text-warn",
+  cause: "text-ink-soft",
+  fix: "text-accent",
+};
+
+/**
+ * 펼친 기록 본문. 증상·원인·해결 머리말이 있으면 왼쪽 라벨 칸 + 묶음마다 가는 선으로 나누고(12/21 시안 B안),
+ * 없으면 문단만 나눈다. 라벨 칸 폭은 가장 긴 라벨에 맞춰 묶음끼리 같은 세로줄에서 시작한다.
+ */
+function WorklogBody({ text, en }: { text: string; en: boolean }) {
+  const sections = labeledSections(text);
+  if (!sections) {
+    return (
+      <div className="flex flex-col gap-2.5 font-sans text-sm leading-relaxed text-ink">
+        {paragraphs(text, en).map((t, i) => (
+          <p key={i} className="m-0">
+            <Prose text={t} />
+          </p>
+        ))}
+      </div>
+    );
+  }
+  return (
+    <div className="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-3 font-sans text-sm leading-relaxed text-ink md:gap-x-4">
+      {sections.map((sec, i) => (
+        <div
+          key={i}
+          className={`col-span-2 grid grid-cols-subgrid ${i > 0 ? "mt-3 border-t border-line pt-3" : ""}`}
+        >
+          <span
+            className={`min-w-8 pt-[3px] text-xs font-bold leading-snug md:min-w-10 ${sec.tone ? SECTION_TONE[sec.tone] : ""}`}
+          >
+            {sec.label}
+          </span>
+          <div className="flex flex-col gap-2.5">
+            {paragraphs(sec.text, en).map((t, j) => (
+              <p key={j} className="m-0">
+                <Prose text={t} />
+              </p>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -653,13 +705,7 @@ export function WorklogList({
                       </span>
                     </div>
                     {/* 받은 기록은 줄바꿈 없이 와서 화면에서만 문장 두세 개씩 문단으로 나눈다 (lib/paragraphs.ts) */}
-                    <div className="flex flex-col gap-2.5 font-sans text-sm leading-relaxed text-ink">
-                      {paragraphs(text, Boolean(en && w.textEn)).map((t, i) => (
-                        <p key={i} className="m-0">
-                          <Prose text={t} />
-                        </p>
-                      ))}
-                    </div>
+                    <WorklogBody text={text} en={Boolean(en && w.textEn)} />
                     {why && (
                       <div className="flex flex-col gap-2.5 border-l-2 border-line-strong pl-3 font-sans text-sm leading-relaxed text-ink-soft">
                         {paragraphs(why, Boolean(en && w.whyEn)).map((t, i) => (
