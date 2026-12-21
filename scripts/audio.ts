@@ -32,7 +32,7 @@ const API = "https://api.elevenlabs.io/v1";
  * 10/11에도 v4를 먼저 쓰게 했다가 같은 날 v2로 되돌렸는데, 12/10 v4를 설정값과 함께 다시 쓰기로 했다.
  * 값은 ElevenLabs 앱의 v4 설정 화면과 같게 둔다 (12/21): 안정성 Robust(1.0), 유사성 최대, 복제 강도 0.
  * 언어는 영어판만 en으로 고르고 한국어판은 고르지 않는다(자동) — 앱에서 영어 대본을 언어 자동으로 만들면 영어로 고른 것보다
- * 못했고, 한국어 대본에는 GitHub·README 같은 영어 낱말이 섞여 ko로 고정하면 그 낱말까지 한국어 소리로 읽을 수 있다. 앱 화면에 없는 값(speaker boost·style·speed)은 보내지 않는다. 같은 문장을 앱에서 만들면 고르게
+ * 못했고, 한국어 대본에는 GitHub·README 같은 영어 단어가 섞여 ko로 고정하면 그 단어까지 한국어 소리로 읽을 수 있다. 앱 화면에 없는 값(speaker boost·style·speed)은 보내지 않는다. 같은 문장을 앱에서 만들면 고르게
  * 들리는데 파이프라인 녹음만 들뜨고 끝을 끌어서, 앱과 다른 값과 읽는 방식을 모두 걷어냈다.
  */
 const MODEL_V4 = "eleven_v4";
@@ -76,8 +76,8 @@ interface Alignment {
 
 /**
  * TTS로 보내는 글 — 자막과 같은 원문 그대로다 (12/21).
- * 예전 목소리 모델이 숫자를 뭉개고 몇 낱말을 잘못 읽어 숫자를 소리 나는 대로 풀고("222건이"→"이백이십이꺼니")
- * 잘못 읽은 낱말을 고쳐 적어 보냈다. Eleven v4는 원문을 바로 읽고, 고쳐 적은 글은 오히려 말을 끊어 읽게 해서 뺐다.
+ * 예전 목소리 모델이 숫자를 뭉개고 몇 단어를 잘못 읽어 숫자를 소리 나는 대로 풀고("222건이"→"이백이십이꺼니")
+ * 잘못 읽은 단어를 고쳐 적어 보냈다. Eleven v4는 원문을 바로 읽고, 고쳐 적은 글은 오히려 말을 끊어 읽게 해서 뺐다.
  */
 function speakable(sentence: string, _lang: "ko" | "en"): string {
   return sentence;
@@ -158,7 +158,7 @@ function toTiming(
         cursor++;
       }
       let wEndIdx = Math.max(wStartIdx, cursor - 1);
-      // 낱말 끝의 문장부호는 빼고 마지막 글자에서 끝낸다 (12/21). 한 번에 읽힌 녹음은 마침표 한 글자가 문장 사이
+      // 단어 끝의 문장부호는 빼고 마지막 글자에서 끝낸다 (12/21). 한 번에 읽힌 녹음은 마침표 한 글자가 문장 사이
       // 쉼(0.4–0.7초)을 통째로 차지해, 그것까지 넣으면 문장 사이가 0.1초로 재여 숨 쉴 틈 0.55초를 쉼 위에 또 넣었다
       while (wEndIdx > wStartIdx && /[\p{P}]/u.test(chars[wEndIdx])) wEndIdx--;
       words.push({
@@ -351,9 +351,9 @@ const MIN_PAUSE_FRAMES = 20;
 /**
  * 글자 시각 t 가까이에서 말이 멎은 자리(초). 그 근처에 말이 멎은 곳이 없으면 null.
  * QUIET_DB 아래가 0.2초 넘게 이어진 구간 중 찾아볼 거리에 걸친 가장 긴 구간의 가운데를 고른다 (12/21).
- * 소리가 가장 작은 10ms 한 칸을 고르던 때, 한국어 녹음은 문장 사이 쉼(-55dB 안팎)보다 다음 문장 첫 낱말의
+ * 소리가 가장 작은 10ms 한 칸을 고르던 때, 한국어 녹음은 문장 사이 쉼(-55dB 안팎)보다 다음 문장 첫 단어의
  * 막힌 소리("댓글", "하얗게", "확대"의 ㄷ·ㄱ 앞에서 입을 막는 0.05초, -65–-71dB)가 더 조용해 거기서 잘렸다.
- * 낱말 한가운데에 0.55초 무음이 끼어 말을 더듬는 것처럼 들렸다(12/21 다시 만든 한국어 녹음 10개 중 5개).
+ * 단어 한가운데에 0.55초 무음이 끼어 말을 더듬는 것처럼 들렸다(12/21 다시 만든 한국어 녹음 10개 중 5개).
  */
 export function quietPoint(db: number[], t: number): number | null {
   const c = Math.round(t * 100);
@@ -417,10 +417,10 @@ export function padNarration(mp3: string, timing: ShortsTiming, gaps: number[]):
 }
 
 /**
- * 낱말 사이가 뚝뚝 끊겨 들리는 문장 (12/11). vibelog 12/10 영어 녹음은 뒤쪽 다섯 문장에서 낱말마다
+ * 단어 사이가 뚝뚝 끊겨 들리는 문장 (12/11). vibelog 12/10 영어 녹음은 뒤쪽 다섯 문장에서 단어마다
  * 0.3–0.4초씩 멎어, 문장 시간 가운데 말하는 몫이 45–55%였다(앞 문장들은 73–76%). 그때까지 쌓인 녹음
  * 939문장을 재 보니 이 다섯 문장만 60% 아래였고, 나머지는 가장 낮은 1%가 68%였다.
- * 낱말 넷 이상인 문장에서 말하는 몫이 60% 아래면 끊긴 문장으로 본다.
+ * 단어 넷 이상인 문장에서 말하는 몫이 60% 아래면 끊긴 문장으로 본다.
  */
 export function choppySentences(timing: ShortsTiming): { index: number; share: number }[] {
   const out: { index: number; share: number }[] = [];
@@ -445,7 +445,7 @@ export function choppySentences(timing: ShortsTiming): { index: number; share: n
  * 문장마다 따로 읽힐 때 넘기는 맥락 — 한국어 v4만 (12/11).
  * 문장 하나씩 읽히자 문장마다 첫머리에 힘이 들어가고 끝을 이야기가 끝나는 억양으로 맺어 한국어가 들떠 들렸다.
  * 바로 다음 문장(next_text)을 넘기면 이어지는 말로 읽고, language_code는 한국어 억양으로 고정한다.
- * 영어도 같은 날부터 같은 방식(language_code=en + 다음 문장)으로 읽힌다 — 같은 까닭으로 들뜰 수 있는데 한국어만
+ * 영어도 같은 날부터 같은 방식(language_code=en + 다음 문장)으로 읽힌다 — 같은 이유로 들뜰 수 있는데 한국어만
  * 귀로 확인할 수 있어서, 영어는 들어서 판단하지 않고 한국어와 같게 맞춘다. v2는 language_code를 받지 않는다.
  */
 function sentenceContext(lang: "ko" | "en", model: Model, nextText?: string): { languageCode?: string; nextText?: string } {
@@ -629,7 +629,7 @@ function wholeTakeTiming(
   let timing = toTiming(sentences, lineIndexes, take.alignment, lang);
   const choppy = choppySentences(timing);
   if (choppy.length > 0) {
-    console.warn(`[audio] ${lang} 글자 시각으로 보면 낱말 사이가 벌어진 문장 ${choppy.length}개 — 다시 녹음하지 않습니다`);
+    console.warn(`[audio] ${lang} 글자 시각으로 보면 단어 사이가 벌어진 문장 ${choppy.length}개 — 다시 녹음하지 않습니다`);
   }
   fs.writeFileSync(mp3, take.audio);
   trimTail(mp3, lastLetterEnd(take.alignment) ?? timing.duration);

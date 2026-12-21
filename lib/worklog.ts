@@ -21,7 +21,7 @@ export const worklogParent = (slug: string) => (isWorklogChannel(slug) ? slug.sl
 export const WORKLOG_TYPES = ["fix", "check", "flow", "feat"] as const;
 export type WorklogType = (typeof WORKLOG_TYPES)[number];
 /**
- * 작업 기록에 그림을 넣지 않아도 되는 까닭 (12/21) — 고친 것 대부분이 화면이라 그림이 빠진 기록이 화면 일을 설명하지 못했다
+ * 작업 기록에 그림을 넣지 않아도 되는 이유 (12/21) — 고친 것 대부분이 화면이라 그림이 빠진 기록이 화면 일을 설명하지 못했다
  * (12/15–12/19 화면을 고친 기록 9건이 그림 없이 들어왔다). 받는 주소는 그림이 없으면 이 셋 중 하나를 `noImage`로 받아야 저장한다:
  * sound 소리만 바뀜, code 화면에 보이지 않는 코드·검사, process 만들고 올리는 순서·예약
  */

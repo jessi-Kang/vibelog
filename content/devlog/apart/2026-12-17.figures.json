@@ -440,7 +440,7 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "예전 도전장은 가장 긴 연속 기록을 보내고 받는 쪽이 한 번 틀리면 끝나 승률이 4~13%였고, 지금은 판 전체를 같은 순서로 풀어 맞힌 수로 겨루는 것을 나란히 견준 그림입니다.",
+  "alt": "예전 도전장은 가장 긴 연속 기록을 보내고 받는 쪽이 한 번 틀리면 끝나 승률이 4~13%였고, 지금은 판 전체를 같은 순서로 풀어 맞힌 수로 겨루는 것을 나란히 비교한 그림입니다.",
   "altEn": "A side-by-side comparison: the old challenge sent the longest streak and ended the receiver after one miss, giving a 4 to 13% chance to win, while the new one sends the whole round in the same order and compares correct answers.",
   "caption": "",
   "captionEn": "",

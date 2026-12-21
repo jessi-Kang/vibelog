@@ -73,5 +73,5 @@ export function plainExamples(): string {
   const items = plainPatterns().filter((p) => p.pairs.length);
   if (!items.length) throw new Error("AI 문장 패턴 사전에 고쳐 쓴 예가 없습니다");
   const lines = items.flatMap((p) => p.pairs.map((x) => `- [${p.name}] ✗ ${x.bad} → ○ ${x.good}`));
-  return `아래는 이 블로그에서 실제로 나갔던 AI 티 나는 문장(✗)과 고쳐 쓴 문장(○)입니다. 낱말만 바꾼 같은 틀(✗와 모양이 같은 문장)도 쓰지 않습니다.\n${lines.join("\n")}`;
+  return `아래는 이 블로그에서 실제로 나갔던 AI 티 나는 문장(✗)과 고쳐 쓴 문장(○)입니다. 단어만 바꾼 같은 틀(✗와 모양이 같은 문장)도 쓰지 않습니다.\n${lines.join("\n")}`;
 }

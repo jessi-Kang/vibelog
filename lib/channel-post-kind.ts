@@ -1,6 +1,6 @@
 /**
  * 채널 게시물의 형식 이름과 재생 방법 — 플랫폼마다 부르는 이름이 다르다. 인스타의 세로 영상은 릴스, 유튜브는
- * 쇼츠와 일반 영상이다. 형식 값(type)은 둘 다 reel·post로 받고(lib/channel-record.ts), 이름은 주소로 가른다.
+ * 쇼츠와 일반 영상이다. 형식 값(type)은 둘 다 reel·post로 받고(lib/channel-record.ts), 이름은 주소로 구분한다.
  * 브라우저와 서버가 같이 쓴다 (순수 함수).
  */
 import { youtubeId } from "./channel-insights";

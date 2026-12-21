@@ -2,7 +2,7 @@
  {
   "section": "did",
   "after": 0,
-  "alt": "1280px 화면에서 성과 탭 길이가 4,534px에서 2,354px로 줄어든 것을 막대 두 개로 견준 그림.",
+  "alt": "1280px 화면에서 성과 탭 길이가 4,534px에서 2,354px로 줄어든 것을 막대 두 개로 비교한 그림.",
   "altEn": "Two bars comparing the performance tab height on a 1280px screen: 4,534px before and 2,354px after.",
   "caption": "막대 그래프 3개와 카드를 표 하나로 합쳐 탭이 4,534px에서 2,354px로 줄었어요",
   "captionEn": "Merging the 3 bar charts and the cards into one table took the tab from 4,534px to 2,354px",

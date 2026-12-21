@@ -4,7 +4,7 @@
  * (lib/design-docs.ts). 문서는 탭 주소(/channels/<채널>/design)에서는 서버가 미리 넣어 주고, 다른 탭에서 넘어오면
  * 이 칸이 처음 보일 때 /api/design-docs/<채널>에서 받는다 — 문서가 130KB라 채널 페이지마다 실으면 무겁다.
  * 표가 칸 폭에 들어가지 않으면(좁은 칸에서는 3열 넘는 표도) 줄마다 묶음 하나로 풀어 칸 이름(머리글)을 값 왼쪽에
- * 붙인다 (12/21). 칸을 3.75em까지 좁혀 욱여넣던 때는 낱말이 글자마다 끊겨 읽을 수 없었다.
+ * 붙인다 (12/21). 칸을 3.75em까지 좁혀 욱여넣던 때는 단어가 글자마다 끊겨 읽을 수 없었다.
  */
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -247,7 +247,7 @@ function DocTable({ children }: { children?: ReactNode }) {
     const table = wrap?.querySelector("table");
     const head = table?.querySelector("thead");
     if (!wrap || !float || !table || !head) return;
-    // 표가 칸 폭에 들어가는지 잰다. 칸이 좁으면(600px 미만 — 폰, 옆 칸이 있는 태블릿) 3열 이하이고 낱말을 끊지 않고
+    // 표가 칸 폭에 들어가는지 잰다. 칸이 좁으면(600px 미만 — 폰, 옆 칸이 있는 태블릿) 3열 이하이고 단어를 끊지 않고
     // 들어갈 때만 표로 두고, 넓으면 칸 안에서 줄을 바꿔 들어가면 표로 둔다. 나머지는 줄마다 묶음으로 푼다
     const measure = () => {
       const prev = wrap.dataset.view ?? "pending";

@@ -138,7 +138,7 @@
     "name": "Anchor",
     "serviceName": "Anchor",
     "serviceNameEn": "Anchor",
-    "about": "정해진 커리큘럼 대신, 이미 아는 말로 모르는 낱말의 뜻을 짐작하는 제 공부 방식으로 언어를 익히는 앱입니다.",
+    "about": "정해진 커리큘럼 대신, 이미 아는 말로 모르는 단어의 뜻을 짐작하는 제 공부 방식으로 언어를 익히는 앱입니다.",
     "aboutEn": "An app for learning languages my own way: instead of a fixed curriculum, you guess unfamiliar words from the ones you already know.",
     "icon": {
       "name": "tabler:anchor",

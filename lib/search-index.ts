@@ -114,7 +114,7 @@ export function noteDoc(topic: string, note: { id?: string; at: string; text: st
   });
 }
 
-/** 방문자 색인 — 공개된 것만. all이면 숨긴 프로젝트·채널·주제·글까지(관리자 색인이 공개 색인과 견줘 쓴다) */
+/** 방문자 색인 — 공개된 것만. all이면 숨긴 프로젝트·채널·주제·글까지(관리자 색인이 공개 색인과 비교해 쓴다) */
 export function buildSearchIndex(opts: { all?: boolean } = {}): SearchDoc[] {
   const o = opts.all ? { all: true } : {};
   const posts = getDevlogs(undefined, o);

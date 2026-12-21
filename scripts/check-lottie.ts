@@ -97,7 +97,7 @@ export function checkLottie(name: string, json: unknown): LottieVerdict {
   };
 }
 
-/** #rrggbb → HSL의 S, L (0~1). 포인트 색과 무채색을 가르는 데 쓴다 */
+/** #rrggbb → HSL의 S, L (0~1). 포인트 색과 무채색을 구분하는 데 쓴다 */
 function sl(h: string): { s: number; l: number } {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   const max = Math.max(r, g, b);
@@ -123,7 +123,7 @@ export interface Palette {
  * 회색 선이 제일 많고 포인트는 한 번만 찍히는 경우가 흔하다. 그러면 회색이
  * 민트가 되고 포인트가 회색이 된다. 뒤집힌다.
  *
- * 그래서 **채도로 가른다**: 채도가 있는 색이 포인트 색이고, 무채색은 선·배경이다.
+ * 그래서 **채도로 구분한다**: 채도가 있는 색이 포인트 색이고, 무채색은 선·배경이다.
  *
  * 무채색도 그냥 두면 안 된다. 테마 다섯 중 `paper`는 밝은 테마라(ink #171A1F)
  * 흰 선 그림은 거기서 사라진다. 밝기로 ink/muted에 나눠 옮긴다 — 어느 테마에

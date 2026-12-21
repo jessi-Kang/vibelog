@@ -1,6 +1,6 @@
 /**
  * 새 페이지가 사이트맵·llms.txt에서 빠지지 않게 — app/ 아래 page.tsx를 모두 찾아, 아래 표에 없는 페이지가 있으면 멈춘다.
- * 표의 값은 그 페이지를 싣는 자리(사이트맵에 실을 주소 꼴) 또는 싣지 않는 까닭이다.
+ * 표의 값은 그 페이지를 싣는 자리(사이트맵에 실을 주소 꼴) 또는 싣지 않는 이유다.
  * 실는다고 적은 페이지는 app/sitemap.ts에 그 주소 꼴이 실제로 있는지도 본다.
  * prebuild와 pre-commit(page.tsx를 더하거나 지울 때)이 부른다. 새 페이지를 만들면 여기 한 줄, 실을 거면 sitemap.ts에도 한 줄.
  */
@@ -61,7 +61,7 @@ const sitemap = readFileSync("app/sitemap.ts", "utf8");
 const problems: string[] = [];
 for (const r of found) {
   const rule = ROUTES[r];
-  if (!rule) problems.push(`${r} — scripts/check-seo-routes.ts 표에 없습니다. 사이트맵에 실을지, 싣지 않을 까닭을 적어 주세요`);
+  if (!rule) problems.push(`${r} — scripts/check-seo-routes.ts 표에 없습니다. 사이트맵에 실을지, 싣지 않을 이유를 적어 주세요`);
   else if ("sitemap" in rule && !sitemap.includes(rule.sitemap)) problems.push(`${r} — app/sitemap.ts에 ${rule.sitemap} 가 없습니다`);
 }
 for (const r of Object.keys(ROUTES)) if (!found.includes(r)) problems.push(`${r} — 표에는 있는데 페이지가 없습니다. 표에서 지워 주세요`);

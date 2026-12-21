@@ -404,7 +404,7 @@ export async function writeIntro(m: CodeMaterial): Promise<IntroResult> {
   const reviewed = await askReader(REVIEW_SYSTEM, `# ${draft.title}\n\n${plainTerms(draft.ko)}`, "review").catch(() => [] as Unclear[]);
   const unclear = mergeUnclear(reviewed, styleUnclear(`${draft.title}\n${draft.about}\n${plainTerms(draft.ko)}`));
   // 표현 목록에만 걸린 글은 모델로 다시 쓰지 않는다 — 다시 쓰기는 Opus 비용이 든다. 걸린 채로 두면
-  // run.ts가 글을 숨긴 채 쓰고 세션이 고쳐 공개한다(scripts/style-hold.ts). 다른 까닭으로 다시 쓸 때는 같이 고친다
+  // run.ts가 글을 숨긴 채 쓰고 세션이 고쳐 공개한다(scripts/style-hold.ts). 다른 이유로 다시 쓸 때는 같이 고친다
   if (reviewed.length === 0) return { status: "written", intro: draft, reviewed: { before: 0, rewritten: false } };
   // 문장은 로그에 적지 않는다 — 공개 로그이고 안전 검사 전의 원고다
   console.log(`[intro] 막힌 문장 ${unclear.length}개 — 다시 쓴다`);

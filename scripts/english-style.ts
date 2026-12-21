@@ -4,7 +4,7 @@
  * 한국어 목록(scripts/korean-style.ts)과 같은 꼴·같은 찾기 함수를 쓴다. 영어판은 한국어 원문을 모델이
  * 옮긴 것이라 한국어 검사에 들어가지 않았고, 만든 사람이 영어 문체를 직접 판단하기 어렵다.
  * 목록은 위키백과 편집자들이 모은 "Signs of AI writing"
- * (https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)의 낱말·틀에서 이 사이트 글에 맞는 것을 골랐다.
+ * (https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)의 단어·틀에서 이 사이트 글에 맞는 것을 골랐다.
  * 강 = 거의 늘 AI 티라 막는다, 약 = 맞게 쓰일 때도 있어 문맥을 보고 판단한다.
  *
  * 순수 모듈 — 파일·네트워크 없음.
@@ -14,7 +14,7 @@ import { findRuleHits, type StyleHit, type StyleRule } from "./korean-style";
 const w = (words: string) => new RegExp(`\\b(?:${words})\\b`, "gi");
 
 export const EN_STYLE_RULES: StyleRule[] = [
-  // ── 낱말: 사람이 잘 쓰지 않는데 모델이 즐겨 쓰는 말 ──
+  // ── 단어: 사람이 잘 쓰지 않는데 모델이 즐겨 쓰는 말 ──
   {
     id: "delve",
     re: w("delv(?:e|es|ed|ing)"),
@@ -148,7 +148,7 @@ export const EN_STYLE_RULES: StyleRule[] = [
     id: "AI vocabulary",
     re: w("additionally|crucial|pivotal|robust|leverag(?:e|es|ed|ing)|vibrant|showcas(?:e|es|ed|ing)|foster(?:s|ed|ing)?|garner(?:s|ed)?|enhanc(?:e|es|ed|ing)|bolster(?:s|ed)?|streamlin(?:e|es|ed|ing)|empower(?:s|ed|ing)?|align(?:s)? with|resonat(?:e|es|ed|ing)"),
     level: "weak",
-    why: "모델이 자주 쓰는 낱말입니다. 한 글에 몇 번씩 나오면 쉬운 말로 바꿉니다: add·important·solid·use·show·improve.",
+    why: "모델이 자주 쓰는 단어입니다. 한 글에 몇 번씩 나오면 쉬운 말로 바꿉니다: add·important·solid·use·show·improve.",
     prompt: true,
   },
   {

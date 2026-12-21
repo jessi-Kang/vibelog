@@ -93,7 +93,7 @@ const TYPE_TONE: Record<WorklogType, string> = {
   flow: "bg-line-strong/70 text-ink-soft",
 };
 
-/** 문단 안 파일 이름·코드 값은 고정폭 글자 판으로 — 줄 끝에서 갈라지지 않고 문장 낱말과 갈려 보인다 (lib/paragraphs.ts codeParts) */
+/** 문단 안 파일 이름·코드 값은 고정폭 글자 판으로 — 줄 끝에서 갈라지지 않고 문장 단어와 갈려 보인다 (lib/paragraphs.ts codeParts) */
 function Prose({ text }: { text: string }) {
   return (
     <>

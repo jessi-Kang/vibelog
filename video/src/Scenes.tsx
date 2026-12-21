@@ -41,8 +41,8 @@ export const HookCard: React.FC<{
   th: ShortsTheme;
   /** 화면 시간 → 오디오 시간 변환 오프셋 (콜드오픈 포함) */
   offsetSec?: number;
-  /** 낱말이 켜지는 방식 — fade(제자리에서 옅게→또렷, 기본) / rise(떠오르며·키워드 팝) / still(처음부터 다).
-   *  예전 기본이던 rise는 글씨가 튀어 오르며 바뀌는 게 이상했다 (10/11, 세 가지를 견줘 fade로) */
+  /** 단어가 켜지는 방식 — fade(제자리에서 옅게→또렷, 기본) / rise(떠오르며·키워드 팝) / still(처음부터 다).
+   *  예전 기본이던 rise는 글씨가 튀어 오르며 바뀌는 게 이상했다 (10/11, 세 가지를 비교해 fade로) */
   motion?: "rise" | "fade" | "still";
 }> = ({ script, lang, timing, th, offsetSec = NARRATION_DELAY, motion = "fade" }) => {
   const frame = useCurrentFrame();
@@ -72,7 +72,7 @@ export const HookCard: React.FC<{
   );
   // 크기와 줄은 실제 글꼴 폭으로 한 번 정하고, 렌더는 그 줄대로만 쓴다 (fit-label.tsx의 hookLayout).
   // 대본이 뜻으로 끊은 자리는 되도록 지키고, 한 줄에 드는 짧은 줄은 합친다.
-  // 마커 테마는 강조 낱말 좌우 여백(12px)을 처음부터 자리 잡아 둔다 — 켜지는 순간 여백이 붙어 줄이 다시 접혔다
+  // 마커 테마는 강조 단어 좌우 여백(12px)을 처음부터 자리 잡아 둔다 — 켜지는 순간 여백이 붙어 줄이 다시 접혔다
   const pad = th.keyword === "marker" ? 12 : 0;
   const layout = hookLayout({
     words,
@@ -108,7 +108,7 @@ export const HookCard: React.FC<{
           // 대본 규칙은 24자 안팎(26자까지)이지만 렌더도 방어한다.
           // 기준은 시각 폭(한글 1·영문 0.5) — 영어가 억울하게 줄지 않게.
           // 줄 나눔이 있어도 글자 크기는 줄이지 않는다 — 가장 긴 줄에 맞춰 줄였더니 영어 훅이 68px까지
-          // 작아졌다 (10/11). 폭을 넘는 줄은 그 줄 안에서 낱말 단위로 접힌다
+          // 작아졌다 (10/11). 폭을 넘는 줄은 그 줄 안에서 단어 단위로 접힌다
           fontSize: hookSize,
           // 마커칠 키워드는 배경 상자가 글자 박스만큼 높다 — 줄간이 좁으면
           // 이웃 줄 글자를 덮는다. 마커 테마만 줄간을 벌린다.
@@ -127,8 +127,8 @@ export const HookCard: React.FC<{
           const at = starts && motion !== "still" ? starts[i] : -Infinity;
           const p = Math.min(1, Math.max(0, (t - at) / 0.3));
           const isKw = kwOn.has(i);
-          // 여러 낱말 강조("둘 다")는 한 덩어리로 칠한다 — 낱말마다 따로 칠하던 때는 "둘"과 "다"가 떨어진 상자 둘로 나왔다.
-          // 같은 줄의 다음 낱말도 강조면 사이 띄어쓰기를 이 낱말 칠 안에 넣고 맞닿는 쪽 여백·모서리를 없앤다
+          // 여러 단어 강조("둘 다")는 한 덩어리로 칠한다 — 단어마다 따로 칠하던 때는 "둘"과 "다"가 떨어진 상자 둘로 나왔다.
+          // 같은 줄의 다음 단어도 강조면 사이 띄어쓰기를 이 단어 칠 안에 넣고 맞닿는 쪽 여백·모서리를 없앤다
           const joinNext = isKw && kwOn.has(i + 1) && row.includes(i + 1);
           const joinPrev = isKw && kwOn.has(i - 1) && row.includes(i - 1);
           // 키워드 점화 팝 — 켜지는 순간 살짝 튀었다 자리잡는다.
@@ -639,7 +639,7 @@ export const FailCard: React.FC<{
           lineHeight: 1.08,
           margin: "20px 0 60px",
           wordBreak: "keep-all",
-          // 훅과 같다 — balance는 줄 길이를 고르게 맞추느라 한 덩어리 말을 가른다
+          // 훅과 같다 — balance는 줄 길이를 고르게 맞추느라 한 덩어리 말을 둘로 나눈다
           textWrap: "pretty",
           color: th.ink,
         }}

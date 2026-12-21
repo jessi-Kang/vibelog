@@ -2,9 +2,9 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "마침표가 붙은 started.는 강조할 낱말 started와 달라 색이 안 칠해졌고, 문장부호를 무시하자 같아져 색이 칠해지는 전후 비교",
+  "alt": "마침표가 붙은 started.는 강조할 단어 started와 달라 색이 안 칠해졌고, 문장부호를 무시하자 같아져 색이 칠해지는 전후 비교",
   "altEn": "Before the fix, started. with a period didn't match the key word started; after ignoring punctuation they match and get colored",
-  "caption": "마침표 하나 때문에 같은 낱말을 다른 말로 봤어요",
+  "caption": "마침표 하나 때문에 같은 단어를 다른 말로 봤어요",
   "captionEn": "One period made the same word look like a different one",
   "node": {
    "tag": "svg",

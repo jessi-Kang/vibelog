@@ -102,7 +102,7 @@ export interface ShortsLine {
    *
    * - `focus`  화면의 한 곳을 이야기할 때 — 베젤 없이 크게 (find와 함께 쓴다)
    * - `whole`  화면 전체의 인상·흐름을 이야기할 때 — 폰 프레임 그대로
-   * - `compare` 두 화면을 견주는 문장일 때 — 폰 두 대. 서로 다른 화면이 실제로
+   * - `compare` 두 화면을 비교하는 문장일 때 — 폰 두 대. 서로 다른 화면이 실제로
    *   녹화돼 있을 때만 쓰이고, 없으면 focus로 내려간다
    *
    * 없으면 find가 있으면 focus, 없으면 whole로 본다.
@@ -483,10 +483,10 @@ export function templateBadge(template: string): string {
 }
 
 /**
- * 줄 나눔(koLines·enLines)을 낱말 번호로 바꾼다 — 새 줄이 시작되는 낱말들의 번호.
- * 낱말은 자막·헤드라인이 그리는 단위(공백으로 나눈 낱말, 또는 음성 타이밍의 낱말)다.
+ * 줄 나눔(koLines·enLines)을 단어 번호로 바꾼다 — 새 줄이 시작되는 단어들의 번호.
+ * 단어는 자막·헤드라인이 그리는 단위(공백으로 나눈 단어, 또는 음성 타이밍의 단어)다.
  * 띄어쓰기를 뺀 글자를 이어 맞춰 보므로 문장부호·공백 차이에 흔들리지 않는다.
- * 줄을 이어 붙인 것이 문장과 다르거나 줄 경계가 낱말 한가운데에 떨어지면 null — 폭으로 자른다.
+ * 줄을 이어 붙인 것이 문장과 다르거나 줄 경계가 단어 한가운데에 떨어지면 null — 폭으로 자른다.
  */
 /** 한글·한자 1, 그 밖 0.5 — video/src/theme.ts의 visualLen과 같은 셈 (theme.ts는 글꼴을 불러와 여기서 못 쓴다) */
 function hookLen(text: string): number {
@@ -496,7 +496,7 @@ function hookLen(text: string): number {
 }
 
 /**
- * 훅의 뜻으로 끊은 줄 중 한 줄에 안 드는 줄을 낱말 경계에서 둘로 나눈다 — 두 쪽이 모두 한 줄에
+ * 훅의 뜻으로 끊은 줄 중 한 줄에 안 드는 줄을 단어 경계에서 둘로 나눈다 — 두 쪽이 모두 한 줄에
  * 들 때만. 넘치는 줄 하나 때문에 훅 전체를 132px에서 104px로 줄이던 때는 "AI와 나눈 말이 /
  * 커밋에 실렸습니다"처럼 두 줄짜리 훅이 다른 편보다 눈에 띄게 작았다 (apart 10/15). 나눌 곳은
  * 두 쪽 중 긴 쪽이 가장 짧아지는 자리다. 나눠서도 안 들거나 줄이 maxLines를 넘으면 그대로 돌려준다 — 영어 훅을 네 줄로 잘게 쪼개면 104px 두 줄보다 읽기 어렵다.
@@ -531,7 +531,7 @@ export function fitHookLines(lines: string[] | undefined, max: number, maxLines 
  * 글자 크기가 정해진 뒤, 이어 붙여도 한 줄에 드는 이웃 줄을 합친다. 대본이 "검사에 막힌 / 댓글은 /
  * 제한 …"처럼 짧은 줄 둘 뒤에 긴 줄을 두면, 긴 줄 때문에 104px로 내려간 뒤에도 짧은 줄이 그대로
  * 남아 줄 길이가 들쭉날쭉했다 (12/10 vibelog). 104px면 한 줄에 드는 "검사에 막힌 댓글은"을 굳이
- * 끊을 까닭이 없다. 합친 줄이 가장 짧아지는 쌍부터 하나씩 합친다.
+ * 끊을 이유가 없다. 합친 줄이 가장 짧아지는 쌍부터 하나씩 합친다.
  */
 export function mergeHookLines(lines: string[] | undefined, max: number): string[] | undefined {
   if (!lines || lines.length < 2) return lines;

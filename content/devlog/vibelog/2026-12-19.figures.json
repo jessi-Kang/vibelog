@@ -448,7 +448,7 @@
  {
   "section": "next",
   "after": 0,
-  "alt": "방문 기록이 다른 주소라서 버려졌을 수도 있고 DB에 저장하다 실패했을 수도 있는데, 어느 쪽이든 Vercel 함수 로그에 까닭이 적힙니다.",
+  "alt": "방문 기록이 다른 주소라서 버려졌을 수도 있고 DB에 저장하다 실패했을 수도 있는데, 어느 쪽이든 Vercel 함수 로그에 이유가 적힙니다.",
   "altEn": "A visit record may have been dropped as coming from another address, or saving it to the DB may have failed. Either way, the reason is written to the Vercel function log.",
   "caption": "",
   "captionEn": "",
@@ -629,7 +629,7 @@
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "어느 쪽이든 까닭을 적음"
+     "text": "어느 쪽이든 이유를 적음"
     }
    ]
   },

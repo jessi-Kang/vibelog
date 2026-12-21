@@ -56,7 +56,7 @@ function Fact({ n, label }: { n: number | string; label: ReactNode }) {
         {typeof n === "number" ? fmtNum(n) : n}
       </b>
       {/* 통계 줄만 영문·숫자를 고정폭으로 그린다(--font-alnum, 한글은 Noto Sans KR) (12/11).
-          font-mono로 두면 띄어쓰기까지 고정폭이라 한글 이름의 낱말 사이가 벌어졌다.
+          font-mono로 두면 띄어쓰기까지 고정폭이라 한글 이름의 단어 사이가 벌어졌다.
           데스크톱은 숫자를 키운 만큼 이름도 키운다 */}
       <span className="font-alnum md:text-2xs lg:text-sm">{label}</span>
     </span>

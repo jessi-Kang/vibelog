@@ -263,7 +263,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
     };
   }, [onClose]);
   return (
-    // 찾기 전에는 칸만 화면 가운데에 두고, 결과가 나오면 위로 올려 아래로 펼친다 — 빈 결과 칸을 미리 두던 때는 칸 아래가 까닭 없이 비어 있었다
+    // 찾기 전에는 칸만 화면 가운데에 두고, 결과가 나오면 위로 올려 아래로 펼친다 — 빈 결과 칸을 미리 두던 때는 칸 아래가 이유 없이 비어 있었다
     // 폰은 찾기 전엔 위쪽 칸만 두어 아래 어두운 자리를 누르면 닫히고, 결과가 나오면 화면을 다 덮는다(그때는 입력칸 왼쪽 뒤로 가기 화살표로 닫는다)
     <div className={`fixed inset-0 z-50 flex items-start justify-center bg-bg-deep/80 ${typed ? "md:pt-[10vh]" : "md:items-center"}`} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div

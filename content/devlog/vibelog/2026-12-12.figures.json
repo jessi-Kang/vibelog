@@ -446,7 +446,7 @@
  {
   "section": "why",
   "after": 0,
-  "alt": "위쪽 메뉴가 로그와 쇼츠만 있어 채널 칸이 없던 모습과, 홈·프로젝트·채널·소개로 나눠 채널 칸이 생긴 모습을 위아래로 견준 그림입니다.",
+  "alt": "위쪽 메뉴가 로그와 쇼츠만 있어 채널 칸이 없던 모습과, 홈·프로젝트·채널·소개로 나눠 채널 칸이 생긴 모습을 위아래로 비교한 그림입니다.",
   "altEn": "A comparison of the top menu with only Logs and Shorts and no channel item, above the new menu split into Home, Projects, Channels, and About.",
   "caption": "메뉴를 홈, 프로젝트, 채널, 소개로 나누니 채널 칸이 생겼어요",
   "captionEn": "Splitting the menu into Home, Projects, Channels, and About added a place for channels",
@@ -858,7 +858,7 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "600자가 넘는 그림 주소를 300자에서 잘라 열리지 않던 모습과, 자르지 않고 끝까지 받아 열리는 모습을 막대로 견준 그림입니다.",
+  "alt": "600자가 넘는 그림 주소를 300자에서 잘라 열리지 않던 모습과, 자르지 않고 끝까지 받아 열리는 모습을 막대로 비교한 그림입니다.",
   "altEn": "Bars comparing an image link over 600 characters cut at 300 so it wouldn't open, with the same link kept whole so it opens.",
   "caption": "600자 넘는 그림 주소를 300자에서 잘라서 열리지 않았어요",
   "captionEn": "Image links over 600 characters were cut at 300 and wouldn't open",

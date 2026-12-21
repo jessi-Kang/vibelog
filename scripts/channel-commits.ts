@@ -122,7 +122,7 @@ async function main() {
       console.log(`channel-commits: ${label} — 레포를 읽지 못했습니다`);
       continue;
     }
-    // 레포 크기(size)는 GitHub가 늦게 고쳐서 커밋이 있어도 0으로 나온다 — 빈 레포는 커밋 목록의 409로 가른다
+    // 레포 크기(size)는 GitHub가 늦게 고쳐서 커밋이 있어도 0으로 나온다 — 빈 레포는 커밋 목록의 409로 구분한다
     let listed;
     try {
       const branch = await getWorkBranch(octokit, owner, cfg.repo, repoInfo.default_branch);

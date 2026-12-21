@@ -2,7 +2,7 @@
  * 글의 용어 설명 표시 — `[[용어|설명]]`.
  *
  * 괄호로 붙이던 용어 설명("빌드(배포 전에 코드를 묶는 단계)")이 문장 가운데를 끊어서,
- * 글 화면에서는 점선 밑줄만 긋고 누르면 낱말 위에 말풍선으로 띄운다 (시안
+ * 글 화면에서는 점선 밑줄만 긋고 누르면 단어 위에 말풍선으로 띄운다 (시안
  * docs/post-term-tooltip.html, 10/11). 괄호를 글자로 찾아내지 않는다 — 지난 글에는
  * "열었고(로그인 없이도 낼 수 있습니다)"처럼 용어 설명이 아닌 괄호가 많다. 그래서 글 모델이
  * 용어 설명만 이 표시로 쓰고, 화면은 이 표시만 말풍선으로 그린다.
@@ -40,7 +40,7 @@ export function plainTerms(s: string): string {
   return stripHighlights(s).replace(TERM_RE, (_, term: string, note: string) => {
     const t = term.trim();
     const n = note.trim();
-    // 영어 낱말 뒤에 영어 설명이면 띄어 쓴다. 한국어는 붙여 쓴다
+    // 영어 단어 뒤에 영어 설명이면 띄어 쓴다. 한국어는 붙여 쓴다
     const space = /[A-Za-z0-9]$/.test(t) && /^[A-Za-z]/.test(n) ? " " : "";
     return `${t}${space}(${n})`;
   });

@@ -218,14 +218,14 @@ function emphasizeRepo(text: string): ReactNode {
   );
 }
 
-/** 줄 끝 낱말을 앞 낱말과 붙인다 — 넘친 줄에 "B"·"배포" 같은 짧은 조각만 혼자 떨어지지 않게 */
+/** 줄 끝 단어를 앞 단어와 붙인다 — 넘친 줄에 "B"·"배포" 같은 짧은 조각만 혼자 떨어지지 않게 */
 const glueTail = (t: string) => t.replace(/ (\S+)$/, "\u00a0$1");
 
 /** 모바일 실행 기록 — 처음 보이는 줄 수와 "더 보기" 한 번에 더 펴는 줄 수 */
 const RUN_FIRST = 6;
 const RUN_STEP = 8;
 
-/* 실행 기록의 단계 이름 색 — 에디터의 구문 색처럼 단계 종류만 가른다 (12/11 B안).
+/* 실행 기록의 단계 이름 색 — 에디터의 구문 색처럼 단계 종류만 구분한다 (12/11 B안).
    눈이 피곤하지 않게 사이트 상태색을 한 단계 눌러 쓴다. 없는 단계는 본문색 그대로 */
 const STEP_COLOR: Record<string, string> = {
   generate: "text-accent/80",
@@ -527,7 +527,7 @@ export function DevlogCompactEntry({
   title: ReactNode;
   meta: (string | { text: ReactNode; tone?: "warn" | "accent" | "soft"; className?: string })[];
   last?: boolean;
-  /** 방문 행동 기록의 자리 이름 (lib/track.ts) — 홈 목록과 글 끝 목록을 가른다 */
+  /** 방문 행동 기록의 자리 이름 (lib/track.ts) — 홈 목록과 글 끝 목록을 구분한다 */
   evAt?: string;
 }) {
   return (

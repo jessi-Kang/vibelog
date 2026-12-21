@@ -36,7 +36,7 @@ console.log(
       week: view.week,
       prevWeek: view.prevWeek,
       posts: view.posts.map((p) => ({ n: p.n, type: p.type, postedAt: p.postedAt, daysSincePost: days(p.postedAt), caption: p.caption, latest: p.latest, reach7: p.reach7 })),
-      // 올린 주별 릴스 누적 재생 — 성과 탭 "올린 주별" 표와 같다. 올린 때가 다른 게시물을 같은 날째끼리 견줄 때 쓴다
+      // 올린 주별 릴스 누적 재생 — 성과 탭 "올린 주별" 표와 같다. 올린 때가 다른 게시물을 같은 날째끼리 비교할 때 쓴다
       // (later: 아직 그날째가 안 됨, missed: 기록을 시작하기 전). 셀 hours는 올린 뒤 몇 시간째에 읽었나(12/16부터)
       cohorts: cohortSummary(buildCohorts(view)),
       ruleNotes: insightNotes(view).notes.map((x) => ({ kind: x.kind, ko: x.ko })),

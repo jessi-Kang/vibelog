@@ -2,9 +2,9 @@
  * 봇이 남긴 커밋인가 — 글 재료를 고르는 수집(scripts/collect.ts)과 홈·프로젝트의
  * 커밋 수(app/api/commits·repo-stats)가 같이 쓴다.
  *
- * 로그인·이름·메일 로컬파트에 "bot"이 낱말로 들어 있으면 봇이다 —
+ * 로그인·이름·메일 로컬파트에 "bot"이 단어로 들어 있으면 봇이다 —
  * github-actions[bot], dependabot[bot], apt-gam-bot, vibelog-bot,
- * bot@users.noreply.github.com. "Botond" 같은 이름은 낱말 경계로 비껴간다.
+ * bot@users.noreply.github.com. "Botond" 같은 이름은 단어 경계로 비껴간다.
  *
  * 사이트별 목록을 두지 않는다 — 어느 레포의 자동 커밋이든 같은 규칙으로 걸러야
  * 새 프로젝트에서 또 새지 않는다.

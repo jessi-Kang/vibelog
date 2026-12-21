@@ -2,9 +2,9 @@
  {
   "section": "fail",
   "after": 1,
-  "alt": "ElevenLabs가 알려 준 문장 끝 시각에 그은 자르는 선이 실제 소리에서는 아직 읽고 있는 낱말 가운데를 지나는 그림.",
+  "alt": "ElevenLabs가 알려 준 문장 끝 시각에 그은 자르는 선이 실제 소리에서는 아직 읽고 있는 단어 가운데를 지나는 그림.",
   "altEn": "A cut line drawn at the sentence-end time reported by ElevenLabs passes through the middle of a word that is still being spoken in the actual sound.",
-  "caption": "ElevenLabs가 알려 준 문장 끝에서 잘랐는데, 아직 낱말을 읽는 중이었어요",
+  "caption": "ElevenLabs가 알려 준 문장 끝에서 잘랐는데, 아직 단어를 읽는 중이었어요",
   "captionEn": "I cut at the sentence end ElevenLabs reported, but a word was still being spoken",
   "node": {
    "tag": "svg",
@@ -16,7 +16,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "알려 준 문장 끝 시각에 자른 선이 실제 소리에서는 읽고 있는 낱말 가운데를 지납니다."
+     "text": "알려 준 문장 끝 시각에 자른 선이 실제 소리에서는 읽고 있는 단어 가운데를 지납니다."
     },
     {
      "tag": "text",
@@ -111,7 +111,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "낱말 중간에서 끊김"
+     "text": "단어 중간에서 끊김"
     },
     {
      "tag": "text",

@@ -42,7 +42,7 @@ const files = ["app", "components", "lib", "scripts"].flatMap((d) => walk(d));
 //
 //    **정규식 말고 타입스크립트 파서로 읽는다.** 처음엔 정규식으로 떴는데
 //    200자 상한 때문에 정작 뚫린 자리를 놓치고, 문자열을 걷어내다 엉긴 조각을
-//    변수 이름이라고 보고했다. 파서는 상수와 바깥에서 온 값을 정확히 가른다.
+//    변수 이름이라고 보고했다. 파서는 상수와 바깥에서 온 값을 정확히 구분한다.
 {
   const escapes = JSON.stringify({ a: "x</script>y" }).includes("</script>");
   for (const f of files) {
