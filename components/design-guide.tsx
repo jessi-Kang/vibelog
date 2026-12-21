@@ -3,7 +3,8 @@
  * 채널 "디자인 가이드" 탭 (12/20) — 콘텐츠를 만드는 레포의 디자인 원칙·디자인 시스템 문서를 고치지 않고 통째로 그린다
  * (lib/design-docs.ts). 문서는 탭 주소(/channels/<채널>/design)에서는 서버가 미리 넣어 주고, 다른 탭에서 넘어오면
  * 이 칸이 처음 보일 때 /api/design-docs/<채널>에서 받는다 — 문서가 130KB라 채널 페이지마다 실으면 무겁다.
- * 표는 칸 폭에 맞춰 칸 안에서 줄을 바꾸고, 칸마다 가장 좁은 폭(3.75em)을 지켜도 들어가지 않는 표만 가로로 밀어 본다.
+ * 표는 3열 이하이고 낱말을 끊지 않고 칸 폭에 들어갈 때만 표로 그리고, 아니면 폰(640px 미만)에서 줄마다 묶음 하나로 풀어
+ * 칸 이름(머리글)을 값 왼쪽에 붙인다 (12/21). 칸을 3.75em까지 좁혀 욱여넣던 때는 낱말이 글자마다 끊겨 읽을 수 없었다.
  */
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -13,6 +14,29 @@ import { ChevronDown, InfoIcon } from "@/components/ui";
 import type { DesignDoc, DocImage } from "@/lib/design-docs";
 
 const REMARK = [[remarkGfm, { singleTilde: false }]] as never;
+
+type HNode = { type: string; tagName?: string; value?: string; properties?: Record<string, unknown>; children?: HNode[] };
+const hText = (n: HNode): string => (n.type === "text" ? n.value ?? "" : (n.children ?? []).map(hText).join(""));
+const kids = (n: HNode, tag: string) => (n.children ?? []).filter((c) => c.type === "element" && c.tagName === tag);
+
+/** 표 칸마다 그 열의 머리글을 data-label로 단다 — 폰에서 줄을 묶음으로 풀 때 칸 이름으로 쓴다 */
+function rehypeCellLabels() {
+  const walk = (n: HNode) => {
+    if (n.type === "element" && n.tagName === "table") {
+      const head = kids(n, "thead")[0];
+      const labels = head ? kids(kids(head, "tr")[0] ?? { type: "x" }, "th").map((th) => hText(th).trim()) : [];
+      for (const body of kids(n, "tbody"))
+        for (const tr of kids(body, "tr"))
+          kids(tr, "td").forEach((td, i) => {
+            td.properties = { ...td.properties, dataLabel: labels[i] ?? "" };
+          });
+      return;
+    }
+    (n.children ?? []).forEach(walk);
+  };
+  return (tree: HNode) => walk(tree);
+}
+const REHYPE = [rehypeCellLabels] as never;
 
 const imgSrc = (im: DocImage) => `/api/design-docs/img?p=${encodeURIComponent(im.path)}${im.v !== "local" ? `&v=${im.v}` : ""}`;
 
@@ -178,6 +202,8 @@ const slug = (prefix: string, c: ReactNode) => `${prefix}-${textOf(c).trim().rep
  * 사본은 원래 머리글을 복제하고 칸 폭을 원래 칸에 맞추며, 가로 위치는 원래 표의 가로 스크롤을 따른다.
  */
 function DocTable({ children }: { children?: ReactNode }) {
+  const [fits, setFits] = useState(false);
+  const view = fits ? "table" : "rows";
   const wrapRef = useRef<HTMLDivElement>(null);
   const floatRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -186,6 +212,17 @@ function DocTable({ children }: { children?: ReactNode }) {
     const table = wrap?.querySelector("table");
     const head = table?.querySelector("thead");
     if (!wrap || !float || !table || !head) return;
+    // 낱말을 끊지 않고도 표가 칸 폭에 들어가는지 잰다 — 들어가면 표 그대로, 아니면 줄을 묶음으로 푼다
+    const measure = () => {
+      const prev = wrap.dataset.view;
+      wrap.dataset.view = "measure";
+      const ok = table.scrollWidth <= wrap.clientWidth + 1 && head.querySelectorAll("th").length <= 3;
+      wrap.dataset.view = prev;
+      setFits(ok);
+    };
+    measure();
+    void document.fonts?.ready.then(measure);
+    window.addEventListener("resize", measure);
     const copy = document.createElement("table");
     copy.className = table.className;
     const headCopy = head.cloneNode(true) as HTMLElement;
@@ -205,7 +242,7 @@ function DocTable({ children }: { children?: ReactNode }) {
       const top = siteHeader();
       const t = table.getBoundingClientRect();
       const h = head.getBoundingClientRect().height;
-      const on = table.offsetParent !== null && t.top < top && t.bottom > top + h;
+      const on = head.offsetParent !== null && table.offsetParent !== null && t.top < top && t.bottom > top + h;
       float.style.display = on ? "block" : "none";
       if (!on) return;
       const r = wrap.getBoundingClientRect();
@@ -228,12 +265,13 @@ function DocTable({ children }: { children?: ReactNode }) {
       ro.disconnect();
       window.removeEventListener("scroll", place);
       window.removeEventListener("resize", sync);
+      window.removeEventListener("resize", measure);
       wrap.removeEventListener("scroll", place);
     };
   }, []);
   return (
     <>
-      <div ref={wrapRef} className="mt-3 overflow-x-auto rounded-lg border border-line">
+      <div ref={wrapRef} data-view={view} className="doc-table mt-3 overflow-x-auto rounded-lg border border-line">
         <table className="w-full border-separate border-spacing-0 text-sm leading-[1.6]">{children}</table>
       </div>
       <div ref={floatRef} aria-hidden className="fixed z-20 hidden shadow-[0_6px_12px_rgba(5,8,12,0.5)]">
@@ -311,7 +349,15 @@ function mdComponents(strips: DocImage[][], figures: Record<string, DocImage>, p
     hr: () => <hr className="my-6 border-line" />,
     table: ({ children }) => <DocTable>{children}</DocTable>,
     th: ({ children }) => <th className="border-b border-r border-line bg-panel2 px-2 py-2 [overflow-wrap:break-word] [word-break:normal] sm:px-3 text-center align-middle font-bold text-ink first:sticky first:left-0 first:z-[2] last:border-r-0">{children}</th>,
-    td: ({ children }) => <td className="min-w-[3.75em] border-r border-t border-line px-2 py-2 [overflow-wrap:break-word] [word-break:normal] sm:px-3 align-top text-ink-soft first:sticky first:left-0 first:z-[1] first:bg-bg last:border-r-0 [tr:first-child>&]:border-t-0">{children}</td>,
+    td: ({ children, node }) => {
+      const label = String((node?.properties as Record<string, unknown> | undefined)?.dataLabel ?? "");
+      const empty = textOf(children).trim() === "";
+      return (
+        <td data-label={label} className="min-w-[3.75em] border-r border-t border-line px-2 py-2 [overflow-wrap:break-word] [word-break:normal] sm:px-3 align-top text-ink-soft first:sticky first:left-0 first:z-[1] first:bg-bg last:border-r-0 [tr:first-child>&]:border-t-0">
+          {empty ? null : <span>{children}</span>}
+        </td>
+      );
+    },
   } as Components;
 }
 
@@ -320,7 +366,7 @@ function Part({ md, images, figures, prefix, first }: { md: string; images: Reco
   return (
     <div data-part className="contents">
       {/* 원문 속 HTML 주석(<!-- 값 표 시작 … -->)은 GitHub 화면처럼 그리지 않는다 — 원문에 다른 HTML 태그는 없다 */}
-      <ReactMarkdown skipHtml remarkPlugins={REMARK} components={mdComponents(strips, figures ?? {}, prefix, first)}>
+      <ReactMarkdown skipHtml remarkPlugins={REMARK} rehypePlugins={REHYPE} components={mdComponents(strips, figures ?? {}, prefix, first)}>
         {marked}
       </ReactMarkdown>
     </div>

@@ -328,3 +328,66 @@ video {
   -webkit-touch-callout: none;
   -webkit-user-drag: none;
 }
+
+/* 디자인 가이드 표 (12/21) — 표가 칸 폭에 들어가지 않으면(components/design-guide.tsx가 잰다) 폰에서는 줄 하나를
+   묶음 하나로 풀고, 칸 이름을 값 왼쪽 열에 붙인다. 넓은 화면은 표 그대로다 */
+@media (max-width: 639px) {
+  .doc-table[data-view="rows"] {
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .doc-table[data-view="rows"] :is(table, tbody, tr, td) {
+    display: block;
+  }
+  .doc-table[data-view="rows"] thead {
+    display: none;
+  }
+  .doc-table[data-view="rows"] td {
+    position: static;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+  .doc-table[data-view="rows"] td:empty {
+    display: none;
+  }
+  .doc-table[data-view="rows"] td:first-child {
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .doc-table[data-view="rows"] tbody {
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .doc-table[data-view="rows"] tr {
+    padding: 12px 0;
+  }
+  .doc-table[data-view="rows"] tr + tr {
+    border-top: 1px solid var(--color-line);
+  }
+  /* 칸 이름과 값은 두 열 — 칸 이름이 두 줄이 되어도 값과 겹치지 않고, 첫 줄끼리 기준선을 맞춘다 */
+  .doc-table[data-view="rows"] td + td {
+    display: grid;
+    grid-template-columns: 5.5em minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: baseline;
+    margin-top: 6px;
+  }
+  .doc-table[data-view="rows"] td + td::before {
+    content: attr(data-label);
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+  }
+  /* 표로 남긴 것은 잴 때와 같이 낱말을 끊지 않는다 — 끊어도 되면 표가 칸을 잰 폭보다 좁혀 다시 글자마다 꺾인다 */
+  .doc-table[data-view="table"] :is(th, td, th *, td *) {
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+  }
+}
+/* 표가 들어가는지 잴 때만 잠깐 붙는다 — 낱말을 끊지 않은 폭 */
+.doc-table[data-view="measure"] :is(th, td, th *, td *) {
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+}
