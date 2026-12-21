@@ -25,6 +25,7 @@ import type { ProjectIcon } from "../../lib/project-icon";
 import { DiagramScene } from "./Diagram";
 import { MotifScene } from "./Motif";
 import { IconScene } from "./IconScene";
+import { StageScene, type StageBlock } from "./Stage";
 import { BoardScene, type BoardEvent } from "./Board";
 import { Enter, enterEffects } from "./Enter";
 import { TapPhone } from "./TapPhone";
@@ -93,7 +94,8 @@ type Kind =
   | "art"
   | "diagram"
   | "plain"
-  | "board";
+  | "board"
+  | "stage";
 
 interface Seg {
   kind: Kind;
@@ -132,6 +134,13 @@ interface Seg {
   art?: string;
   /** board 장면 — 이 블록 동안 문장마다 밝히는 칸 (화면 시각) */
   steps?: BoardEvent[];
+  /** stage 장면 — 이 블록에 든 문장 번호 (이어진 무대 문장은 한 블록이 되어 부품이 이어진다) */
+  stageLines?: number[];
+}
+
+/** 무대 블록 — 문장 번호와 끝나는 오디오 시각 */
+function stageBlockOf(seg: Seg, offset: number): StageBlock {
+  return { lines: seg.stageLines ?? [], end: seg.to - offset };
 }
 
 /** 이 문장이 가리킨 글자 (en은 findEn 우선) */
@@ -252,6 +261,7 @@ export function buildSegments(
     icon?: ProjectIcon;
     art?: string;
     steps?: BoardEvent[];
+    stageLines?: number[];
   }[] = [];
   // **녹화기가 확인한 정류장만 쓴다** (12/21). 녹화가 정류장마다 checked를 적기 시작한 뒤의 편은, 글자를 못
   // 찾았거나 여러 곳에 있었거나 화면 끝의 링크 글자를 잡은 정류장(missed)을 쓰지 않고 그 문장의 판·그림을
@@ -314,7 +324,14 @@ export function buildSegments(
     // 똑같은 다이어그램이 두 번 나온 것처럼 보였다 (10/16 vibelog 편)
     const dia = line?.diagram;
     const prevRaw = raw[raw.length - 1];
-    if (dia && prevRaw?.kind === "diagram" && sameDiagram(prevRaw.diagram, dia)) {
+    // 무대(움직임 연출)가 있는 문장은 녹화·다이어그램·그림보다 무대를 그린다 — 훅·삽질 카드·끝 카드는 제 장면 그대로.
+    // 이어진 무대 문장은 한 블록이 되어 같은 부품이 다시 들어오지 않고 이어진다
+    const stageLine = !!line?.stage?.items?.length && kind !== "hook" && kind !== "end";
+    if (stageLine && prevRaw?.kind === "stage") {
+      prevRaw.stageLines!.push(s.index);
+    } else if (stageLine) {
+      raw.push({ kind: "stage", from: raw.length === 0 ? 0 : from, stageLines: [s.index] });
+    } else if (dia && prevRaw?.kind === "diagram" && sameDiagram(prevRaw.diagram, dia)) {
       // 앞 블록이 이 문장 끝까지 이어진다
     } else if (dia) {
       raw.push({
@@ -653,6 +670,16 @@ export const ShipIt: React.FC<ShipItProps> = ({
                 th={th}
                 offsetSec={offset}
                 motion={hookMotion}
+              />
+            )}
+            {seg.kind === "stage" && seg.stageLines && (
+              <StageScene
+                script={script}
+                timing={timing}
+                lang={lang}
+                th={th}
+                offset={offset}
+                block={stageBlockOf(seg, offset)}
               />
             )}
             {/* 그림 장면(다이어그램·아이콘·모티프)은 화면 가운데(1020)보다 위에 둔다 —

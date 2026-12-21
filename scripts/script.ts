@@ -22,6 +22,7 @@ import { recentShortsShapes, REPEAT_TAG, repeatReviewBlock, repeatWriteBlock } f
 import matter from "gray-matter";
 import { plainTerms } from "../lib/term-marker";
 import { pickIcon } from "./icons";
+import { previewProblems, STAGE_ACTIONS, STAGE_KINDS, validStage, type ShortsStage } from "./stage-plan";
 import type { ProjectIcon } from "../lib/project-icon";
 import {
   type DiagramSpec,
@@ -240,6 +241,22 @@ ${englishRulesForPrompt()}
   "글이 사라졌다"처럼 짧아도 자연스러운 구로). 각각의 영어판 beforeEn·afterEn·titleEn도 반드시 채운다 — 영문 영상에 그대로 표시된다.
 - captions: 유튜브/인스타 설명문 (ko/en 각 1~2문장 + 줄바꿈 없이).
 - hashtags: 5~8개, # 포함, 한국어·영어 섞어서.
+- **stage: 본문 문장(build·demo·fail·next)은 모두 움직임 연출(무대)로 그린다.** hook·end에는 넣지 않는다.
+  한 문장(4–6초) 동안 그림 하나를 띄워 두면 심심하다. 문장이 단어를 말하는 순간에 맞춰 부품이 들어오고,
+  보내고, 커지고, 잠기고, 숫자가 올라가야 한다. 배치·크기·가운데 맞춤은 코드가 정한다 — 좌표는 쓰지 않는다.
+  items: 이 문장 동안 보일 부품 1–4개 {"id","kind","label","labelEn"}.
+    kind는 ${STAGE_KINDS.join(", ")} 중 하나다 (card는 글자 카드 — label을 크게 쓴다).
+    label은 부품 아래 붙는 이름, 한글 7자 안팎·영어 14자 안팎. 문장에 나온 말로 쓴다. 숫자를 셀 부품은 #이 숫자 자리("#분", "# min").
+    **같은 물건은 다음 문장에서도 같은 id를 쓴다** — 그대로 이어져 다시 들어오지 않는다. 앞 문장 부품 중 이 문장 items에 없는 것은 문장이 시작할 때 나간다.
+  beats: 부품이 무엇을 할지 [{"at","atEn","do","item","to","value"}]. at은 ko 문장에 있는 단어 그대로, atEn은 en 문장에 있는 단어 그대로 —
+    그 단어를 말하는 순간 일어난다. 한 문장에 동작 2–4개, 문장 앞부분에 몰지 말고 말하는 순서대로 퍼뜨린다.
+    do는 ${STAGE_ACTIONS.join(", ")} 중 하나다:
+    enter(그 단어에서 들어온다 — enter가 없는 부품은 문장 시작에 이미 있다), exit(나간다), send(item에서 to로 문서가 연결선을 따라 간다),
+    focus(item이 화면을 채울 만큼 커지고 나머지는 물러난다 — 그 화면의 한 곳을 말할 때), mark(테두리가 강조색으로),
+    count(clock·card의 숫자가 value까지 올라간다), lock(box가 잠긴다), fill(문서 마지막 줄이 그어짐, 표·차트가 차오름), scroll(browser·table·phone 안이 내려간다).
+  문장이 말하는 것을 그대로 옮긴다: "서버가 GitHub에서 문서를 받아 와 탭에 띄워요" → repo(box)·server·tab(browser),
+  beats: 서버가→server enter, GitHub에서→repo에서 server로 send, 탭에→tab enter, 띄워요→server에서 tab으로 send.
+  화면(screen/find)·diagram·art·icon·motif는 무대가 못 그려질 때 대신 나갈 것으로 하나 같이 넣어 둔다.
 - **art: 화면도 그림(diagram)도 없는 문장이 무언가 하나를 크게 보여 줘야 할 때.** 그 문장을 은유하는
   일러스트를 영어 한 문장으로 묘사한다 (예: "a tiny robot stacking building blocks into a tower").
   구체적 사물 하나 중심, 은유는 문장 내용에서. 글자·로고·UI 스크린샷 묘사 금지. **색·재질(금빛, 나무, 벨벳)·빛(조명,
@@ -294,7 +311,7 @@ ${MOTIF_MENU}
   (그럼 그 문장은 다시 쓰게 된다).
 
 반드시 아래 JSON 하나만 출력 (코드펜스 없이):
-{"template":"ship-it","music":"ship-it","lines":[{"scene":"hook","ko":"...","en":"...","keywords":["..."],"keywordsEn":["..."],"koLines":["...","..."],"enLines":["...","..."],"stat":"16개","art":"...","screen":"/","find":"오늘 커밋","findEn":"commits today","shot":"focus","tap":"","tapEn":"","icon":["...","..."],"motif":"loop","diagram":{"kind":"fork","labels":["...","...","..."],"labelsEn":["...","...","..."],"pick":2,"icons":["...",null,"..."]}}],
+{"template":"ship-it","music":"ship-it","lines":[{"scene":"hook","ko":"...","en":"...","keywords":["..."],"keywordsEn":["..."],"koLines":["...","..."],"enLines":["...","..."],"stat":"16개","art":"...","screen":"/","find":"오늘 커밋","findEn":"commits today","shot":"focus","tap":"","tapEn":"","icon":["...","..."],"motif":"loop","diagram":{"kind":"fork","labels":["...","...","..."],"labelsEn":["...","...","..."],"pick":2,"icons":["...",null,"..."]},"stage":{"items":[{"id":"doc","kind":"doc","label":"...","labelEn":"..."}],"beats":[{"at":"...","atEn":"...","do":"enter","item":"doc"}]}}],
  "failCard":{"title":"...","titleEn":"...","before":"...","after":"...","beforeEn":"...","afterEn":"..."},
  "captions":{"ko":"...","en":"..."},"hashtags":["#..."]}`;
 
@@ -329,7 +346,7 @@ export function applyReplace(original: unknown, answer: Record<string, unknown>)
 }
 
 /** 화면·그림을 정하는 필드 — 이 중 하나라도 있으면 빈 화면이 아니다 (blankScenes와 같은 기준) */
-const VISUAL_KEYS = ["screen", "find", "findEn", "shot", "tap", "tapEn", "diagram", "icon", "motif", "art"] as const;
+const VISUAL_KEYS = ["screen", "find", "findEn", "shot", "tap", "tapEn", "diagram", "icon", "motif", "art", "stage"] as const;
 
 /**
  * 문장을 고쳐 받을 때 화면·그림 지정을 빠뜨리면 원래 문장의 것을 이어받는다.
@@ -608,6 +625,12 @@ function validateLines(raw: unknown, screenPaths: Set<string>, screens = true): 
         && typeof l.screen === "string" && resolveScreen(l.screen, screenPaths)
         ? { tapEn: l.tapEn.trim().slice(0, 40) }
         : {}),
+      // 무대(움직임 연출) — 계약에 맞는 부품·동작만. 훅·끝 카드는 제 장면이 있어 받지 않는다
+      ...((): { stage?: ShortsStage } => {
+        if (HAS_OWN_CARD.has(l.scene)) return {};
+        const st = validStage(l.stage);
+        return st ? { stage: st } : {};
+      })(),
       // 다이어그램 — 어휘에 있고 라벨 수가 맞는 것만 (자유 작도 금지)
       ...((): { diagram?: DiagramSpec } => {
         // 칸마다 낸 아이콘 이름 후보를 세트에 있는 좌표로 바꾼다 — 없는 이름은 null(그 칸은 아이콘 없이)
@@ -715,7 +738,7 @@ const MOTIF_SCENES = new Set(["build", "demo", "next"]);
 
 /** 화면·다이어그램·그림 없이 아이콘·모티프만 있는 문장 */
 const graphicOnly = (l: ShortsLine) =>
-  !HAS_OWN_CARD.has(l.scene) && !l.screen && !l.find && !l.diagram && !l.art && !!(l.icon || l.motif);
+  !HAS_OWN_CARD.has(l.scene) && !l.stage && !l.screen && !l.find && !l.diagram && !l.art && !!(l.icon || l.motif);
 
 /** 바로 앞 문장도 아이콘·모티프만 있는 문장들 (둘째부터) */
 export function graphicRuns(lines: ShortsLine[]): ShortsLine[] {
@@ -761,6 +784,7 @@ export function blankScenes(lines: ShortsLine[]): ShortsLine[] {
   return lines.filter(
     (l) =>
       !HAS_OWN_CARD.has(l.scene) &&
+      !l.stage &&
       !l.screen &&
       !l.find &&
       !l.diagram &&
@@ -768,6 +792,24 @@ export function blankScenes(lines: ShortsLine[]): ShortsLine[] {
       !l.motif &&
       !l.art,
   );
+}
+
+/**
+ * 무대(움직임 연출)가 빠졌거나 화면 규칙을 어기는 본문 문장 (12/22).
+ * 본문 문장은 모두 무대를 그린다 — 화면 녹화가 문장과 맞지 않는 화면을 잡고, 그림 한 장을 띄워 둔 채 오래 말해
+ * 심심했다. 단어 시각 없이 대본만 보고 미리 세워 보며, 렌더 전 검사(stageProblems)와 같은 계산이다
+ */
+export function stageIssues(lines: ShortsLine[]): { line: ShortsLine; problems: string[] }[] {
+  const out: { line: ShortsLine; problems: string[] }[] = [];
+  for (const l of lines) {
+    if (HAS_OWN_CARD.has(l.scene)) continue;
+    if (!l.stage) out.push({ line: l, problems: ["무대(stage)가 없음"] });
+    else {
+      const p = previewProblems(l.stage, l.ko, l.en);
+      if (p.length) out.push({ line: l, problems: p });
+    }
+  }
+  return out;
 }
 
 /**
@@ -1130,6 +1172,8 @@ export async function generateScript(
   let repeats = live ? repeatedScreens(lines) : [];
   // 자막이 두 줄에 안 드는 문장 (overflowCaptions) — 같은 한 번의 다시 쓰기에 합친다
   let wides = overflowCaptions(lines);
+  // 무대가 빠졌거나 화면 규칙(잘림·가운데·자막 자리·겹침)을 어기는 본문 문장 — 같은 한 번의 다시 쓰기에 합친다
+  let stageBad = stageIssues(lines);
   // 듣기 검사가 고른 문장이 대본의 몇 번째인지 — 검사 모델이 문장을 조금 다르게 옮겨 올 수 있다
   const lineOf = (sentence: string): number => {
     const t = sentence.trim();
@@ -1165,7 +1209,8 @@ export async function generateScript(
     console.warn(`[listen] 영어 듣기 검사 실패 — 영상은 막지 않는다:`, (err as Error).message);
   }
   if (wides.length > 0) console.warn(`[script] 자막이 두 줄에 안 드는 문장 ${wides.length}개 — 다시 씁니다`);
-  if (blanks.length > 0 || unclear.length > 0 || unclearEn.length > 0 || wides.length > 0 || longs.length > 0 || runs.length > 0 || extras.length > 0 || repeats.length > 0) {
+  if (blanks.length > 0 || unclear.length > 0 || unclearEn.length > 0 || wides.length > 0 || longs.length > 0 || runs.length > 0 || extras.length > 0 || repeats.length > 0 || stageBad.length > 0) {
+    if (stageBad.length > 0) console.warn(`[script] 무대를 다시 쓸 문장 ${stageBad.length}개: ${stageBad.map((b) => `#${lines.indexOf(b.line)}`).join(", ")}`);
     if (blanks.length > 0) {
       // 문장은 적지 않는다 — 공개 로그이고 안전 검사 전의 대본이다
       console.warn(`[script] 빈 화면 ${blanks.length}문장 — 다시 씁니다: ${blanks.map((l) => `#${lines.indexOf(l)} ${l.scene}`).join(", ")}`);
@@ -1193,6 +1238,13 @@ export async function generateScript(
         MOTIF_MENU,
         "④ 셋 다 정말 아니라면 그 문장 자체를 바꾸거나 빼세요 — 보여줄 것이",
         "   없는 문장은 영상에 자리가 없습니다.",
+        "",
+      );
+    }
+    if (stageBad.length > 0) {
+      ask.push(
+        "아래 본문 문장의 무대(stage)가 없거나 규칙에 맞지 않습니다. 문장마다 stage를 고쳐서 냅니다 (문장 글은 그대로 둬도 됩니다).",
+        ...stageBad.map((b) => `  - #${lines.indexOf(b.line)} [${b.line.scene}] ${b.line.ko} — ${b.problems.join(" / ")}`),
         "",
       );
     }
@@ -1321,6 +1373,14 @@ export async function generateScript(
     runs = graphicRuns(lines);
     extras = extraHooks(lines);
     repeats = live ? repeatedScreens(lines) : [];
+    stageBad = stageIssues(lines);
+    // 그래도 규칙을 어기는 무대는 다른 그림(화면·다이어그램·그림·아이콘)이 있으면 그쪽으로 내려간다 — 잘리거나
+    // 자막 자리를 덮는 무대보다 낫다. 다른 그림도 없으면 무대를 그대로 둔다 (빈 화면보다 낫다)
+    for (const b of stageBad) {
+      const l = b.line;
+      if (l.stage && (l.screen || l.find || l.diagram || l.art || l.icon || l.motif)) delete l.stage;
+    }
+    if (stageBad.length > 0) console.warn(`[script] 무대가 아직 규칙에 안 맞는 문장 ${stageBad.length}개`);
     wides = overflowCaptions(lines);
     if (wides.length > 0) console.warn(`[script] 자막이 아직 두 줄에 안 드는 문장 ${wides.length}개 (${wides.map((w) => `#${w.index} ${w.lang}`).join(", ")})`);
     if (repeats.length > 0) console.warn(`[script] 같은 화면 반복이 아직 ${repeats.length}문장입니다 — 녹화 뒤 검사가 실행 기록에 남긴다`);

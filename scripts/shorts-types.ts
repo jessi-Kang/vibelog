@@ -15,6 +15,7 @@
  */
 
 import { safeIcon, type ProjectIcon } from "../lib/project-icon";
+import type { ShortsStage } from "./stage-plan";
 
 export type ShortsTemplate = "ship-it" | "fail" | "before-after";
 
@@ -157,6 +158,12 @@ export interface ShortsLine {
    * 문장마다 다른 그림이 떴다 사라지면 이야기가 어디까지 왔는지 보이지 않았다 (12/21 시안 C안)
    */
   step?: number;
+  /**
+   * 움직임 연출(무대) — 이 문장 동안 그릴 부품과, 부품이 무엇을 할지 묶은 단어 (scripts/stage-plan.ts).
+   * 있으면 화면 녹화·다이어그램·그림 대신 무대를 그린다. 이어진 문장의 같은 id 부품은 그대로 이어진다.
+   * 화면 녹화가 문장과 맞지 않는 화면을 잡고, 그림 한 장을 띄워 둔 채 말하는 시간이 길어 심심했다 (12/22)
+   */
+  stage?: ShortsStage;
 }
 
 /**

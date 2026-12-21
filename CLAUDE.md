@@ -82,6 +82,7 @@ scripts/motion-check.ts     완성 쇼츠의 폰 화면 자리가 프레임마�
 scripts/art-preview.ts      그림 시안을 발행된 쇼츠의 그림 장면에 끼워 한 장씩 찍는다 — 투명 PNG를 영상 바탕 위에서 고르려고 (art-preview.yml, 새로 그리지 않아 비용 없음)
 video/assets/commit/        커밋 장면 그림(연필이 놓인 메모) 테마별 한 장 — git 아이콘 하나만 뜨던 장면을 대신한다 (art-try의 commit 모드로 다시 그린다)
 scripts/small-video.ts      데스크톱 팝업용 540×960 사본 (Run workflow의 `small` 입력은 scripts/small-backfill.ts)
+scripts/stage-plan.ts       쇼츠 무대(말에 맞춰 움직이는 연출, 12/22) — 대본의 stage(부품·단어별 동작) 계약, 배치·움직임 계산, 대본 뒤·렌더 전 검사(잘림·가운데·자막 자리·겹침). 렌더는 video/src/Stage.tsx. 본문 문장의 주 그림이고 다이어그램·화면·그림은 걸렸을 때 대신 나간다 (docs/03 "무대")
 video/src/Enter.tsx         장면이 들어오는 효과 — 장면마다 다르게, 흐림 없음, 훅·마무리 카드는 제자리에서 나타나기만
 video/src/TapPhone.tsx      링크·버튼을 누르는 장면 (12/12) — 대본의 `tap`을 녹화기가 누르며 적은 자리·시각으로, 손가락 점이 들어와 누르고 다음 화면이 올라온다. 누르기 기록은 segments.json에 들어가 화면 녹화와 함께 Blob에 저장·재사용된다 (docs/03 "링크·버튼 누르기")
 lib/hidden-projects.ts      미공개 프로젝트 — 레포 topic `vibelog-hidden`. 방문자에게는 이름 없는 "미공개 프로젝트 A" 카드(누를 수 없음)만, 글·쇼츠는 빠지고, 잔디·커밋 수는 세고, 지난 실행은 별칭으로 바꾼다. 별칭 글자는 projects.json에 한 번 적으면 그대로다. 파이프라인은 그대로 돈다 (스크립트는 includeHiddenProjects())
