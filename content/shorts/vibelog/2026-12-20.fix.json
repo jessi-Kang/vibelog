@@ -1,0 +1,219 @@
+{
+  "lines": {
+    "0": [
+      {
+        "ko": "채널 페이지에서 디자인 가이드를 바로 읽을 수 있습니다.",
+        "en": "You can read my design guide right on the channel page.",
+        "keywords": [
+          "디자인 가이드를"
+        ],
+        "keywordsEn": [
+          "design guide"
+        ],
+        "koLines": [
+          "채널 페이지에서",
+          "디자인 가이드를",
+          "바로 읽을 수 있습니다."
+        ],
+        "enLines": [
+          "You can read",
+          "my design guide right",
+          "on the channel page."
+        ]
+      }
+    ],
+    "1": [
+      {
+        "ko": "스터디노트 영상을 만들 때 따르는 디자인 문서가 있거든요.",
+        "en": "I follow design docs when I make my Studynote videos.",
+        "keywords": [
+          "디자인 문서가"
+        ],
+        "keywordsEn": [
+          "design docs"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "ko": "그 문서는 비공개 레포에 있어서 사이트에서는 볼 수 없었습니다.",
+        "en": "They live in a private repo, so the site couldn't show them.",
+        "keywords": [
+          "비공개 레포에"
+        ],
+        "keywordsEn": [
+          "private repo"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "ko": "사이트 서버가 GitHub에서 그 문서를 직접 받아 옵니다.",
+        "en": "The site's server pulls them straight from GitHub.",
+        "keywords": [
+          "GitHub에서"
+        ],
+        "keywordsEn": [
+          "from GitHub."
+        ]
+      }
+    ],
+    "4": [
+      {
+        "ko": "받아 온 문서는 채널 페이지의 탭에 나와요.",
+        "en": "They show up in a tab on the channel page.",
+        "keywords": [
+          "채널 페이지의 탭에"
+        ],
+        "keywordsEn": [
+          "a tab"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "ko": "탭에서 두 문서 중 하나를 골라 읽습니다.",
+        "en": "Pick either of the two docs in that tab.",
+        "keywords": [
+          "두 문서 중"
+        ],
+        "keywordsEn": [
+          "two docs"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "ko": "오른쪽 위에는 그 문서의 버전과 갱신일이 붙어 있습니다.",
+        "en": "The top right shows each doc's version and last update.",
+        "keywords": [
+          "버전과 갱신일이"
+        ],
+        "keywordsEn": [
+          "version",
+          "last update."
+        ]
+      }
+    ],
+    "7": [
+      {
+        "ko": "문서를 고치면 화면에는 언제 나올까요?",
+        "en": "How fast do edits show up?",
+        "keywords": [
+          "언제 나올까요?"
+        ],
+        "keywordsEn": [
+          "How fast"
+        ]
+      },
+      {
+        "ko": "늦어도 10분 안이에요.",
+        "en": "Within 10 minutes.",
+        "keywords": [
+          "10분 안이에요."
+        ],
+        "keywordsEn": [
+          "10 minutes."
+        ],
+        "stat": "10분",
+        "statEn": "10 minutes"
+      }
+    ],
+    "8": [
+      {
+        "ko": "디자인 문서에는 100줄이 넘는 표도 있습니다.",
+        "en": "Some tables in these docs run past 100 rows.",
+        "keywords": [
+          "100줄이 넘는 표도"
+        ],
+        "keywordsEn": [
+          "past 100 rows."
+        ]
+      }
+    ],
+    "9": [
+      {
+        "ko": "페이지를 내리면 표 맨 위 머리글이 같이 올라가 사라졌어요.",
+        "en": "Scroll down, and the header row slid off the top.",
+        "keywords": [
+          "머리글이",
+          "사라졌어요."
+        ],
+        "keywordsEn": [
+          "header row",
+          "slid off"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "ko": "표 머리글과 똑같은 줄을 하나 더 만들었습니다.",
+        "en": "I added a copy of that header row.",
+        "keywords": [
+          "똑같은 줄을"
+        ],
+        "keywordsEn": [
+          "a copy"
+        ]
+      }
+    ],
+    "11": [
+      {
+        "ko": "표를 내려 읽는 동안 그 줄은 메뉴 바로 아래에 떠 있습니다.",
+        "en": "It stays under the site menu as you scroll.",
+        "keywords": [
+          "메뉴 바로 아래에"
+        ],
+        "keywordsEn": [
+          "under the site menu"
+        ]
+      },
+      {
+        "ko": "100줄 끝까지요.",
+        "en": "All 100 rows.",
+        "keywords": [
+          "끝까지요."
+        ],
+        "keywordsEn": [
+          "All 100 rows."
+        ]
+      }
+    ],
+    "12": [
+      {
+        "ko": "다음에 디자인 문서가 고쳐지면 탭을 다시 열어 보려고 합니다.",
+        "en": "Next time the docs change, I'll open the tab again.",
+        "keywords": [
+          "탭을 다시 열어"
+        ],
+        "keywordsEn": [
+          "open the tab"
+        ]
+      }
+    ],
+    "13": [
+      {
+        "ko": "갱신일이 10분 안에 바뀌는지 확인하려고요.",
+        "en": "I want to see the date update within 10 minutes.",
+        "keywords": [
+          "10분 안에"
+        ],
+        "keywordsEn": [
+          "within 10 minutes."
+        ]
+      }
+    ],
+    "14": [
+      {
+        "ko": "디자인 원칙과 디자인 시스템이 채널 페이지 탭에 있습니다.",
+        "en": "Both design docs are on the channel page now.",
+        "keywords": [
+          "디자인 원칙과 디자인 시스템이"
+        ],
+        "keywordsEn": [
+          "Both design docs"
+        ]
+      }
+    ]
+  }
+}
