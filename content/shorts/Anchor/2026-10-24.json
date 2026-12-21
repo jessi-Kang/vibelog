@@ -8,43 +8,41 @@
   "lines": [
     {
       "scene": "hook",
-      "ko": "문서를 읽는데 제 말이 따옴표째 있었어요.",
-      "en": "Reading the docs, I found my words in quotes.",
+      "ko": "Vibelog 글을 읽는데 제 말이 따옴표째 적혀 있더라고요.",
+      "en": "Reading a Vibelog post, I found my own words in quotes.",
       "keywords": [
         "따옴표째"
       ],
       "keywordsEn": [
-        "in quotes"
-      ],
-      "koLines": [
-        "문서를 읽는데",
-        "제 말이 따옴표째",
-        "있었어요."
-      ],
-      "enLines": [
-        "Reading the docs,",
-        "I found my words",
         "in quotes."
       ]
     },
     {
       "scene": "fail",
+      "diagram": {
+        "kind": "sets",
+        "labels": [
+          "Claude와 나눈 말",
+          "문서 3개",
+          "8군데"
+        ],
+        "labelsEn": [
+          "My words to Claude",
+          "3 docs",
+          "8 places"
+        ]
+      },
       "ko": "이 앱은 Claude와 대화하면서 같이 만들어요.",
-      "en": "I build this app by chatting with an AI called Claude.",
+      "en": "I build this app by chatting with Claude.",
       "keywords": [
-        "Claude와"
+        "Claude와 대화하면서"
       ],
       "keywordsEn": [
-        "Claude"
-      ],
-      "koLines": [
-        "이 앱은 Claude와 대화하면서",
-        "같이 만들어요."
-      ],
-      "enLines": [
-        "I build this app by chatting",
-        "with an AI called Claude."
-      ],
+        "chatting with Claude."
+      ]
+    },
+    {
+      "scene": "fail",
       "diagram": {
         "kind": "sets",
         "labels": [
@@ -57,58 +55,18 @@
           "3 docs",
           "8 places"
         ]
-      }
+      },
+      "ko": "찾아 보니 그 대화에서 제가 한 말이 문서 3개에 8군데나 적혀 있었어요.",
+      "en": "I looked, and my words from those chats were in 3 docs, in 8 places.",
+      "keywords": [
+        "8군데나"
+      ],
+      "keywordsEn": [
+        "in 8 places."
+      ]
     },
     {
       "scene": "fail",
-      "ko": "그 대화에서 한 제 말이 문서 3개에 8군데 적혀 있었습니다.",
-      "en": "My words from those chats were in 3 docs, in 8 places.",
-      "keywords": [
-        "8군데"
-      ],
-      "keywordsEn": [
-        "8 places"
-      ],
-      "koLines": [
-        "그 대화에서 한 제 말이",
-        "문서 3개에 8군데 적혀 있었습니다."
-      ],
-      "enLines": [
-        "My words from those chats",
-        "were in 3 docs, in 8 places."
-      ],
-      "diagram": {
-        "kind": "sets",
-        "labels": [
-          "Claude와 나눈 말",
-          "문서 3개",
-          "8군데"
-        ],
-        "labelsEn": [
-          "My words to Claude",
-          "3 docs",
-          "8 places"
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "작업을 저장할 때마다 커밋 메시지를 적어요.",
-      "en": "Each time I save work, I write a commit message.",
-      "keywords": [
-        "커밋 메시지를"
-      ],
-      "keywordsEn": [
-        "commit message"
-      ],
-      "koLines": [
-        "작업을 저장할 때마다",
-        "커밋 메시지를 적어요."
-      ],
-      "enLines": [
-        "Each time I save work,",
-        "I write a commit message."
-      ],
       "diagram": {
         "kind": "pipeline",
         "labels": [
@@ -153,156 +111,74 @@
             ]
           }
         ]
-      }
+      },
+      "ko": "작업할 때마다 쓰는 커밋 메시지는 매일 밤 데브로그 글로 공개되는데요.",
+      "en": "The commit messages I write as I work go public every night as a devlog post.",
+      "keywords": [
+        "데브로그 글로"
+      ],
+      "keywordsEn": [
+        "devlog post."
+      ]
     },
     {
       "scene": "fail",
-      "ko": "그 메시지는 매일 밤 데브로그 글로 공개됩니다.",
-      "en": "Every night, those messages go public as a devlog post.",
+      "diagram": {
+        "kind": "pipeline",
+        "labels": [
+          "Claude와 대화",
+          "문서와 커밋",
+          "바깥에 공개"
+        ],
+        "labelsEn": [
+          "Chat with Claude",
+          "Docs and commits",
+          "Visible outside"
+        ],
+        "icons": [
+          {
+            "name": "tabler:message-circle",
+            "paths": [
+              {
+                "d": "m3 20l1.3-3.9C1.976 12.663 2.874 8.228 6.4 5.726c3.526-2.501 8.59-2.296 11.845.48c3.255 2.777 3.695 7.266 1.029 10.501S11.659 20.922 7.7 19z"
+              }
+            ]
+          },
+          {
+            "name": "tabler:file-text",
+            "paths": [
+              {
+                "d": "M14 3v4a1 1 0 0 0 1 1h4"
+              },
+              {
+                "d": "M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2M9 9h1m-1 4h6m-6 4h6"
+              }
+            ]
+          },
+          {
+            "name": "tabler:world",
+            "paths": [
+              {
+                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0m.6-3h16.8M3.6 15h16.8"
+              },
+              {
+                "d": "M11.5 3a17 17 0 0 0 0 18m1-18a17 17 0 0 1 0 18"
+              }
+            ]
+          }
+        ]
+      },
+      "ko": "그러니 문서나 커밋에 대화가 적혀 있으면 그 말도 같이 공개될 수 있었습니다.",
+      "en": "So any chat lines in docs or commits could go public with them.",
       "keywords": [
-        "매일 밤",
-        "공개됩니다."
+        "같이 공개될 수"
       ],
       "keywordsEn": [
-        "Every night",
         "go public"
-      ],
-      "koLines": [
-        "그 메시지는 매일 밤",
-        "데브로그 글로 공개됩니다."
-      ],
-      "enLines": [
-        "Every night, those messages",
-        "go public as a devlog post."
-      ],
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "Claude와 대화",
-          "문서와 커밋",
-          "바깥에 공개"
-        ],
-        "labelsEn": [
-          "Chat with Claude",
-          "Docs and commits",
-          "Visible outside"
-        ],
-        "icons": [
-          {
-            "name": "tabler:message-circle",
-            "paths": [
-              {
-                "d": "m3 20l1.3-3.9C1.976 12.663 2.874 8.228 6.4 5.726c3.526-2.501 8.59-2.296 11.845.48c3.255 2.777 3.695 7.266 1.029 10.501S11.659 20.922 7.7 19z"
-              }
-            ]
-          },
-          {
-            "name": "tabler:file-text",
-            "paths": [
-              {
-                "d": "M14 3v4a1 1 0 0 0 1 1h4"
-              },
-              {
-                "d": "M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2M9 9h1m-1 4h6m-6 4h6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:world",
-            "paths": [
-              {
-                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0m.6-3h16.8M3.6 15h16.8"
-              },
-              {
-                "d": "M11.5 3a17 17 0 0 0 0 18m1-18a17 17 0 0 1 0 18"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "문서와 커밋에 대화가 적히면 그 말도 같이 공개될 수 있었거든요.",
-      "en": "Chat lines in docs or commits could go public too.",
-      "keywords": [
-        "같이 공개될"
-      ],
-      "keywordsEn": [
-        "go public too"
-      ],
-      "koLines": [
-        "문서와 커밋에 대화가 적히면",
-        "그 말도 같이 공개될 수 있었거든요."
-      ],
-      "enLines": [
-        "Chat lines in docs or commits",
-        "could go public too."
-      ],
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "Claude와 대화",
-          "문서와 커밋",
-          "바깥에 공개"
-        ],
-        "labelsEn": [
-          "Chat with Claude",
-          "Docs and commits",
-          "Visible outside"
-        ],
-        "icons": [
-          {
-            "name": "tabler:message-circle",
-            "paths": [
-              {
-                "d": "m3 20l1.3-3.9C1.976 12.663 2.874 8.228 6.4 5.726c3.526-2.501 8.59-2.296 11.845.48c3.255 2.777 3.695 7.266 1.029 10.501S11.659 20.922 7.7 19z"
-              }
-            ]
-          },
-          {
-            "name": "tabler:file-text",
-            "paths": [
-              {
-                "d": "M14 3v4a1 1 0 0 0 1 1h4"
-              },
-              {
-                "d": "M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2M9 9h1m-1 4h6m-6 4h6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:world",
-            "paths": [
-              {
-                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0m.6-3h16.8M3.6 15h16.8"
-              },
-              {
-                "d": "M11.5 3a17 17 0 0 0 0 18m1-18a17 17 0 0 1 0 18"
-              }
-            ]
-          }
-        ]
-      }
+      ]
     },
     {
       "scene": "build",
-      "ko": "8군데 모두에서 따옴표와 말한 사람을 뺐습니다.",
-      "en": "In all 8 places, I took out the quotes and the speakers.",
-      "keywords": [
-        "따옴표와 말한 사람을"
-      ],
-      "keywordsEn": [
-        "the quotes and the speakers"
-      ],
-      "koLines": [
-        "8군데 모두에서",
-        "따옴표와 말한 사람을 뺐습니다."
-      ],
-      "enLines": [
-        "In all 8 places, I took out",
-        "the quotes and the speakers."
-      ],
       "diagram": {
         "kind": "beforeafter",
         "labels": [
@@ -354,97 +230,18 @@
             ]
           }
         ]
-      }
-    },
-    {
-      "scene": "build",
-      "ko": "그 자리에는 정한 내용과 정한 때만 적었어요.",
-      "en": "In their place, I wrote only what was decided and when.",
+      },
+      "ko": "그래서 8군데 모두 따옴표와 말한 사람을 빼고 뜻만 풀어서 다시 썼어요.",
+      "en": "So in all 8 places, I removed the quotes and the speaker and rewrote just the meaning.",
       "keywords": [
-        "정한 내용과"
+        "뜻만 풀어서"
       ],
       "keywordsEn": [
-        "what was decided and when"
-      ],
-      "koLines": [
-        "그 자리에는 정한 내용과",
-        "정한 때만 적었어요."
-      ],
-      "enLines": [
-        "In their place, I wrote only",
-        "what was decided and when."
-      ],
-      "diagram": {
-        "kind": "beforeafter",
-        "labels": [
-          "대화 원문",
-          "따옴표째 적음",
-          "정한 내용",
-          "정한 때와 함께"
-        ],
-        "labelsEn": [
-          "Chat wording",
-          "Quoted as is",
-          "The decision",
-          "With the date"
-        ],
-        "icons": [
-          {
-            "name": "tabler:quote",
-            "paths": [
-              {
-                "d": "M10 11H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6q0 4-4 5m13-7h-4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6q0 4-4 5"
-              }
-            ]
-          },
-          {
-            "name": "tabler:file-text",
-            "paths": [
-              {
-                "d": "M14 3v4a1 1 0 0 0 1 1h4"
-              },
-              {
-                "d": "M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2M9 9h1m-1 4h6m-6 4h6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:checklist",
-            "paths": [
-              {
-                "d": "M9.615 20H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8m-3 5l2 2l4-4M9 8h4m-4 4h2"
-              }
-            ]
-          },
-          {
-            "name": "tabler:calendar",
-            "paths": [
-              {
-                "d": "M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm12-4v4M8 3v4m-4 4h16m-9 4h1m0 0v3"
-              }
-            ]
-          }
-        ]
-      }
+        "just the meaning."
+      ]
     },
     {
       "scene": "demo",
-      "ko": "커밋을 쓸 때 따르는 규칙도 고쳤습니다.",
-      "en": "I also changed the rules for writing commits.",
-      "keywords": [
-        "규칙도"
-      ],
-      "keywordsEn": [
-        "the rules"
-      ],
-      "koLines": [
-        "커밋을 쓸 때 따르는",
-        "규칙도 고쳤습니다."
-      ],
-      "enLines": [
-        "I also changed the rules",
-        "for writing commits."
-      ],
       "art": "a notebook page with a single short checklist and an empty speech bubble set aside next to it",
       "icon": {
         "name": "tabler:git-commit",
@@ -453,54 +250,46 @@
             "d": "M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0m3-9v6m0 6v6"
           }
         ]
-      }
-    },
-    {
-      "scene": "demo",
-      "ko": "대화에서 나온 말은 옮기지 않고, 무엇을 왜 정했는지만 적어요.",
-      "en": "No chat lines get copied, only what was decided and why.",
+      },
+      "ko": "커밋 규칙도 고쳐서 대화에서 나온 말은 옮기지 않고 무엇을 왜 정했는지만 적도록 했어요.",
+      "en": "I also changed the commit rules: no chat lines, only what was decided and why.",
       "keywords": [
         "무엇을 왜 정했는지만"
       ],
       "keywordsEn": [
-        "only what was decided and why"
-      ],
-      "koLines": [
-        "대화에서 나온 말은 옮기지 않고,",
-        "무엇을 왜 정했는지만 적어요."
-      ],
-      "enLines": [
-        "No chat lines get copied,",
-        "only what was decided and why."
-      ],
-      "art": "a notebook page with a single short checklist and an empty speech bubble set aside next to it",
-      "icon": {
-        "name": "tabler:git-commit",
-        "paths": [
-          {
-            "d": "M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0m3-9v6m0 6v6"
-          }
-        ]
-      }
+        "what was decided and why."
+      ]
     },
     {
       "scene": "demo",
-      "ko": "처음 쓴 규칙은 레포가 공개라서 조심하자는 말로 시작했어요.",
-      "en": "My first rule said: take care, the repo is public.",
+      "diagram": {
+        "kind": "fork",
+        "labels": [
+          "커밋 메시지",
+          "레포 안",
+          "매일 밤 공개 글",
+          "비공개 레포",
+          "데브로그"
+        ],
+        "labelsEn": [
+          "Commit message",
+          "Inside the repo",
+          "Public every night",
+          "Private repo",
+          "Devlog"
+        ]
+      },
+      "ko": "그런데 처음 쓴 규칙은 레포가 공개라서 조심하자는 말로 시작했어요.",
+      "en": "But my first rule opened with: be careful, the repo is public.",
       "keywords": [
         "레포가 공개라서"
       ],
       "keywordsEn": [
-        "the repo is public"
-      ],
-      "koLines": [
-        "처음 쓴 규칙은 레포가 공개라서",
-        "조심하자는 말로 시작했어요."
-      ],
-      "enLines": [
-        "My first rule said:",
-        "take care, the repo is public."
-      ],
+        "the repo is public."
+      ]
+    },
+    {
+      "scene": "demo",
       "diagram": {
         "kind": "fork",
         "labels": [
@@ -517,26 +306,18 @@
           "Private repo",
           "Devlog"
         ]
-      }
-    },
-    {
-      "scene": "demo",
+      },
       "ko": "레포가 비공개면 대화를 적어도 될까요?",
-      "en": "If the repo is private, can chat lines go in?",
+      "en": "So if the repo is private, can chat lines go in?",
       "keywords": [
         "비공개면"
       ],
       "keywordsEn": [
-        "private"
-      ],
-      "koLines": [
-        "레포가 비공개면",
-        "대화를 적어도 될까요?"
-      ],
-      "enLines": [
-        "If the repo is private,",
-        "can chat lines go in?"
-      ],
+        "private,"
+      ]
+    },
+    {
+      "scene": "demo",
       "diagram": {
         "kind": "fork",
         "labels": [
@@ -553,62 +334,18 @@
           "Private repo",
           "Devlog"
         ]
-      }
-    },
-    {
-      "scene": "demo",
+      },
       "ko": "아니요, 커밋 메시지는 그래도 매일 밤 공개 글로 나가요.",
-      "en": "No. Commit messages still go public every night.",
+      "en": "No. Commit messages still go out as public posts every night.",
       "keywords": [
-        "매일 밤 공개 글로"
+        "그래도"
       ],
       "keywordsEn": [
-        "go public every night"
-      ],
-      "koLines": [
-        "아니요, 커밋 메시지는",
-        "그래도 매일 밤 공개 글로 나가요."
-      ],
-      "enLines": [
-        "No. Commit messages",
-        "still go public every night."
-      ],
-      "diagram": {
-        "kind": "fork",
-        "labels": [
-          "커밋 메시지",
-          "레포 안",
-          "매일 밤 공개 글",
-          "비공개 레포",
-          "데브로그"
-        ],
-        "labelsEn": [
-          "Commit message",
-          "Inside the repo",
-          "Public every night",
-          "Private repo",
-          "Devlog"
-        ]
-      }
+        "still go out"
+      ]
     },
     {
       "scene": "demo",
-      "ko": "규칙 첫 문장은 그 이유로 고쳤습니다.",
-      "en": "The rule's first line now gives that reason.",
-      "keywords": [
-        "그 이유로"
-      ],
-      "keywordsEn": [
-        "that reason"
-      ],
-      "koLines": [
-        "규칙 첫 문장은",
-        "그 이유로 고쳤습니다."
-      ],
-      "enLines": [
-        "The rule's first line",
-        "now gives that reason."
-      ],
       "diagram": {
         "kind": "fork",
         "labels": [
@@ -625,93 +362,51 @@
           "Private repo",
           "Devlog"
         ]
-      }
+      },
+      "ko": "그래서 규칙 첫 문장을 커밋 메시지가 매일 밤 공개 글로 나간다는 이유로 바꿨어요.",
+      "en": "So I rewrote the rule's first line around that: commit messages become public posts every night.",
+      "keywords": [
+        "규칙 첫 문장을"
+      ],
+      "keywordsEn": [
+        "the rule's first line"
+      ]
     },
     {
       "scene": "next",
-      "ko": "규칙 옆에는 문서에 적힌 대화 원문을 찾아내는 방법도 적어 뒀어요.",
-      "en": "Next to the rule, I noted how to find chat lines in docs.",
+      "icon": {
+        "name": "tabler:file-search",
+        "paths": [
+          {
+            "d": "M14 3v4a1 1 0 0 0 1 1h4"
+          },
+          {
+            "d": "M12 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v4.5"
+          },
+          {
+            "d": "M14 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0m4.5 2L21 22"
+          }
+        ]
+      },
+      "motif": "scan",
+      "ko": "규칙 옆에 문서 속 대화 원문을 찾는 방법을 적어 뒀으니 새 문서도 그걸로 확인할게요.",
+      "en": "Next to the rule, I noted how to find chat lines in docs, and I'll check new docs that way.",
       "keywords": [
-        "찾아내는 방법도"
+        "찾는 방법을"
       ],
       "keywordsEn": [
         "how to find chat lines"
-      ],
-      "koLines": [
-        "규칙 옆에는 문서에 적힌 대화 원문을",
-        "찾아내는 방법도 적어 뒀어요."
-      ],
-      "enLines": [
-        "Next to the rule, I noted",
-        "how to find chat lines in docs."
-      ],
-      "icon": {
-        "name": "tabler:file-search",
-        "paths": [
-          {
-            "d": "M14 3v4a1 1 0 0 0 1 1h4"
-          },
-          {
-            "d": "M12 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v4.5"
-          },
-          {
-            "d": "M14 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0m4.5 2L21 22"
-          }
-        ]
-      },
-      "motif": "scan"
-    },
-    {
-      "scene": "next",
-      "ko": "새로 쓰는 문서도 그 방법으로 확인하겠습니다.",
-      "en": "Every new doc will be checked that way.",
-      "keywords": [
-        "새로 쓰는 문서도"
-      ],
-      "keywordsEn": [
-        "Every new doc"
-      ],
-      "koLines": [
-        "새로 쓰는 문서도",
-        "그 방법으로 확인하겠습니다."
-      ],
-      "enLines": [
-        "Every new doc",
-        "will be checked that way."
-      ],
-      "icon": {
-        "name": "tabler:file-search",
-        "paths": [
-          {
-            "d": "M14 3v4a1 1 0 0 0 1 1h4"
-          },
-          {
-            "d": "M12 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v4.5"
-          },
-          {
-            "d": "M14 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0m4.5 2L21 22"
-          }
-        ]
-      },
-      "motif": "scan"
+      ]
     },
     {
       "scene": "end",
-      "ko": "지금은 커밋 메시지에도 문서에도 제 말이 따옴표째 적히지 않습니다.",
-      "en": "Now neither commits nor docs quote what I said to Claude.",
+      "ko": "이제는 커밋 메시지에도 문서에도 제 말이 적혀 있지 않아요.",
+      "en": "My words aren't in the commit messages or the docs anymore.",
       "keywords": [
-        "따옴표째"
+        "제 말이"
       ],
       "keywordsEn": [
-        "quote"
-      ],
-      "koLines": [
-        "지금은 커밋 메시지에도 문서에도",
-        "제 말이 따옴표째 적히지 않습니다."
-      ],
-      "enLines": [
-        "Now neither commits nor docs",
-        "quote what I said to Claude."
+        "My words"
       ]
     }
   ],
@@ -793,5 +488,6 @@
     "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/Anchor/2026-10-24.mxx1lnz8.en.poster.jpg?v=mxx1v92a",
     "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/Anchor/2026-10-24.mxx1lnz8.en.mp4?v=mxx1vd36",
     "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/Anchor/2026-10-24.mxx1lnz8.en.sm.mp4?v=mxx1vrjn"
-  }
+  },
+  "edited": true
 }
