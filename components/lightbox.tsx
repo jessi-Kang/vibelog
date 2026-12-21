@@ -34,8 +34,11 @@ export type LightboxMedia = (
       kind: "image";
       src: string;
       label: string;
-      /** screen: 화면 안에 통째로 맞춘다(가로 캡처). 없으면 폰 캡처처럼 390 폭에 세로로 스크롤 */
+      /** screen: 화면 안에 통째로 맞춘다(가로 캡처). 없으면 폰 캡처처럼 390 폭에 세로로 스크롤.
+       * screen은 원본이 화면보다 크면 확대 단추·그림 누르기로 크게 보고 끌어서(밀어서) 옮긴다 (12/21) */
       fit?: "screen";
+      /** 원본을 받는 동안 먼저 띄울 작은 사본 — 원본이 크면 빈 화면이 길었다 */
+      preview?: string;
       /** 글이 가리키는 자리 — 크게 봐도 같은 곳에 테두리 (components/mark-boxes.tsx) */
       marks?: PostMark[];
       width?: number;
@@ -115,6 +118,38 @@ export function MediaLightbox({
   }, []);
   // 마우스로 밀어 넘긴 뒤 떨어지는 클릭이 바탕 클릭(닫기)으로 읽히지 않게 한 번 삼킨다
   const swiped = useRef(false);
+
+  // 확대 (fit screen) — 원본이 맞춘 크기보다 충분히 크면 단추를 둔다. 누른 자리를 화면 가운데에 둔다
+  const screenFit = media.kind === "image" && media.fit === "screen" && !pages;
+  const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
+  const [fitW, setFitW] = useState(0);
+  const [zoomed, setZoomed] = useState(false);
+  const zoomAt = useRef<{ x: number; y: number }>({ x: 0.5, y: 0.5 });
+  const zoomBox = useRef<HTMLDivElement>(null);
+  const zoomW = natural && fitW ? Math.min(natural.w, Math.max(fitW * 3, (typeof window !== "undefined" ? window.innerWidth : 0) * 1.5)) : 0;
+  const canZoom = screenFit && zoomW > fitW * 1.3;
+  const [srcReady, setSrcReady] = useState(!(media.kind === "image" && media.preview));
+  useEffect(() => {
+    if (media.kind !== "image" || !media.preview || srcReady) return;
+    const im = new Image();
+    im.onload = () => setSrcReady(true);
+    im.src = media.src;
+  }, []);
+  const toggleZoom = (e?: { clientX: number; clientY: number; currentTarget: Element }) => {
+    if (!canZoom && !zoomed) return;
+    if (!zoomed && e) {
+      const r = e.currentTarget.getBoundingClientRect();
+      zoomAt.current = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+    } else if (!zoomed) zoomAt.current = { x: 0.5, y: 0.5 };
+    setZoomed((z) => !z);
+  };
+  useEffect(() => {
+    const el = zoomBox.current;
+    if (!zoomed || !el || !natural) return;
+    const h = (zoomW * natural.h) / natural.w;
+    el.scrollLeft = zoomAt.current.x * zoomW - el.clientWidth / 2;
+    el.scrollTop = zoomAt.current.y * h - el.clientHeight / 2;
+  }, [zoomed]);
 
   // 방문 행동 기록 (lib/track.ts) — 무엇을 열었는지, 영상을 어디까지 봤는지, 몇 장째까지 넘겼는지
   const evKind = media.kind === "video" ? "short" : media.kind === "youtube" ? "youtube" : pages ? "post" : "image";
@@ -273,6 +308,23 @@ export function MediaLightbox({
             </svg>
           </a>
         )}
+        {canZoom && (
+          <button
+            type="button"
+            aria-label={zoomed ? (site.lang === "en" ? "Fit to screen" : "화면에 맞추기") : site.lang === "en" ? "Zoom in" : "크게 보기"}
+            aria-pressed={zoomed}
+            onClick={() => toggleZoom()}
+            className="grid h-9 w-9 cursor-pointer place-items-center rounded-md border border-line bg-panel/95 text-ink-soft transition-colors duration-150 hover:bg-panel2 md:h-13 md:w-13 md:rounded-lg"
+          >
+            {/* Tabler zoom-in / zoom-out */}
+            <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+              <path d="M7 10l6 0" />
+              {!zoomed && <path d="M10 7l0 6" />}
+              <path d="M21 21l-6 -6" />
+            </svg>
+          </button>
+        )}
         {media.share && !hiddenNow && <ShareButton path={media.share} size="lg" />}
         {vis && <VisibilityToggle kind={vis.kind} id={vis.id} hidden={hiddenNow} size="lg" name={{ ko: media.label.replace(/^Short: | 쇼츠$/g, "") }} />}
         <button
@@ -427,6 +479,50 @@ export function MediaLightbox({
             </>
           )}
         </div>
+      ) : media.fit === "screen" && zoomed && natural ? (
+        // 크게 본 그림 — 화면보다 큰 그림을 끌어서(폰은 밀어서) 옮긴다. 그림을 다시 누르면 화면에 맞춘다
+        <div
+          ref={zoomBox}
+          onClick={(e) => e.stopPropagation()}
+          className="h-full w-full overflow-auto overscroll-contain bg-bg-deep"
+          onPointerDown={(e) => {
+            if (e.pointerType !== "mouse") return;
+            const el = e.currentTarget;
+            drag.current = { x: e.clientX + el.scrollLeft, y: e.clientY + el.scrollTop, locked: false };
+          }}
+          onPointerMove={(e) => {
+            const d = drag.current;
+            if (!d || e.pointerType !== "mouse" || !(e.buttons & 1)) return;
+            const el = e.currentTarget;
+            if (Math.abs(d.x - el.scrollLeft - e.clientX) + Math.abs(d.y - el.scrollTop - e.clientY) > 4) d.locked = true;
+            el.scrollLeft = d.x - e.clientX;
+            el.scrollTop = d.y - e.clientY;
+          }}
+          onPointerUp={() => {
+            swiped.current = Boolean(drag.current?.locked);
+            drag.current = null;
+          }}
+        >
+          <div className="flex min-h-full w-max min-w-full items-center justify-center">
+          <div className="relative shrink-0" style={{ width: zoomW }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={media.src}
+              alt={media.label}
+              draggable={false}
+              onClick={() => {
+                if (swiped.current) {
+                  swiped.current = false;
+                  return;
+                }
+                setZoomed(false);
+              }}
+              className="block h-auto w-full cursor-zoom-out select-none bg-bg"
+            />
+            {media.marks && <MarkBoxes marks={media.marks} />}
+          </div>
+          </div>
+        </div>
       ) : media.fit === "screen" ? (
         // 글에 끼운 가로 캡처 — 화면 안에 통째로 맞춰 띄운다. 테두리가 그림과 같이 줄도록
         // 그림 크기에 딱 맞는 상자 안에 그린다
@@ -434,11 +530,22 @@ export function MediaLightbox({
           <div onClick={(e) => e.stopPropagation()} className="relative max-h-full max-w-full">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={media.src}
+              src={srcReady ? media.src : (media.preview ?? media.src)}
               alt={media.label}
               width={media.width}
               height={media.height}
-              className="block h-auto max-h-[calc(100dvh-2rem)] w-auto max-w-[calc(100vw-2rem)] rounded-md bg-bg md:max-h-[85dvh] md:max-w-[calc(100vw-14rem)] md:rounded-lg"
+              draggable={false}
+              ref={(el) => {
+                if (el && el.complete && el.naturalWidth && srcReady && !natural) setNatural({ w: el.naturalWidth, h: el.naturalHeight });
+                if (el && el.clientWidth && el.clientWidth !== fitW) setFitW(el.clientWidth);
+              }}
+              onLoad={(e) => {
+                const el = e.currentTarget;
+                if (srcReady) setNatural({ w: el.naturalWidth, h: el.naturalHeight });
+                setFitW(el.clientWidth);
+              }}
+              onClick={(e) => toggleZoom(e)}
+              className={`block h-auto max-h-[calc(100dvh-2rem)] w-auto max-w-[calc(100vw-2rem)] rounded-md bg-bg md:max-h-[85dvh] md:max-w-[calc(100vw-14rem)] md:rounded-lg ${canZoom ? "cursor-zoom-in" : ""}`}
               style={media.width && media.height ? { aspectRatio: `${media.width} / ${media.height}` } : undefined}
             />
             {media.marks && <MarkBoxes marks={media.marks} />}
