@@ -43,9 +43,10 @@ export const designCanonical = (channel: string) => Object.keys(DESIGN_DOCS).fin
 
 /** 그림을 받을 수 있는 폴더 — 그림 라우트(app/api/design-docs/img)가 이 밖의 경로를 거절한다 */
 export const IMAGE_DIRS = ["design-system/gallery", "longform/design-system/gallery/png"] as const;
-/** 문서 본문이 `![](경로)`로 넣은 그림의 폴더 (12/21) — 경로는 그 md 파일 자리에서 센다 */
 /** 본문 그림의 줄인 사본 폭 — 그림 라우트가 이 폭만 받는다 */
 export const FIGURE_WIDTHS = [720, 1440] as const;
+/** 문서 본문이 `![](경로)`로 넣은 그림의 폴더 (12/21) — 경로는 그 md 파일 자리에서 센다. 아래 폴더까지 받는다:
+ * 바로 아래만 받던 때 원칙 문서가 principles/concepts/에 넣은 개념 그림 5장이 빈칸으로 나갔다 */
 export const FIGURE_DIRS = ["design-system/principles", "design-system/figures", "longform/design-system/figures"] as const;
 export const IMAGE_FILES = ["design-system/catalog.jpg"] as const;
 
@@ -132,6 +133,31 @@ async function fileImage(path: string): Promise<DocImage | undefined> {
   }
 }
 
+/** 본문 그림 폴더 아래의 그림 전부(아래 폴더 포함) — 레포 트리를 한 번에 받는다 */
+async function listFigures(): Promise<DocImage[]> {
+  const under = (path: string) => FIGURE_DIRS.some((d) => path.startsWith(`${d}/`)) && /\.(png|jpe?g)$/i.test(path);
+  if (LOCAL) {
+    const out: DocImage[] = [];
+    const walk = (dir: string) => {
+      let names: import("node:fs").Dirent[] = [];
+      try {
+        names = readdirSync(join(LOCAL, dir), { withFileTypes: true });
+      } catch {
+        return;
+      }
+      for (const n of names) {
+        const p = `${dir}/${n.name}`;
+        if (n.isDirectory()) walk(p);
+        else if (under(p)) out.push({ path: p, v: "local", name: n.name });
+      }
+    };
+    for (const d of FIGURE_DIRS) walk(d);
+    return out;
+  }
+  const tree = (await (await gh(`/repos/${DESIGN_REPO}/git/trees/${REF}?recursive=1`)).json()) as { tree: { path: string; sha: string; type: string }[] };
+  return tree.tree.filter((x) => x.type === "blob" && under(x.path)).map((x) => ({ path: x.path, v: x.sha.slice(0, 12), name: x.path.split("/").pop()! }));
+}
+
 /** 파일들을 바꾼 커밋 수와 마지막 커밋 시각 */
 async function history(files: string[]): Promise<{ version: number; updatedAt: string }> {
   if (LOCAL) {
@@ -185,7 +211,7 @@ export async function getDesignDocs(channel: string): Promise<DesignDoc[] | unde
     for (const d of IMAGE_DIRS) gallery[d] = await listImages(d).catch(() => []);
     const catalog = await fileImage(IMAGE_FILES[0]);
     const figures: Record<string, string> = {};
-    for (const d of FIGURE_DIRS) for (const im of await listImages(d).catch(() => [])) figures[im.path] = im.v;
+    for (const im of await listFigures().catch(() => [])) figures[im.path] = im.v;
     return await Promise.all(
       defs.map(async (d) => {
         const parts = await Promise.all(
@@ -209,11 +235,13 @@ export async function getDesignDocs(channel: string): Promise<DesignDoc[] | unde
   }
 }
 
-/** 그림 라우트가 받는 경로인가 — 정해 둔 폴더 바로 아래의 png·jpg만 */
+/** 그림 라우트가 받는 경로인가 — 갤러리 폴더는 바로 아래, 본문 그림 폴더는 그 아래 폴더까지의 png·jpg만 */
 export function allowedImagePath(p: string): boolean {
   if (!/^[\p{L}\p{N}_./-]{1,200}$/u.test(p) || p.includes("..")) return false;
   if ((IMAGE_FILES as readonly string[]).includes(p)) return true;
-  return [...IMAGE_DIRS, ...FIGURE_DIRS].some((d) => p.startsWith(`${d}/`) && !p.slice(d.length + 1).includes("/") && /\.(png|jpe?g)$/i.test(p));
+  if (!/\.(png|jpe?g)$/i.test(p)) return false;
+  if (FIGURE_DIRS.some((d) => p.startsWith(`${d}/`))) return true;
+  return IMAGE_DIRS.some((d) => p.startsWith(`${d}/`) && !p.slice(d.length + 1).includes("/"));
 }
 
 export async function fetchImage(p: string): Promise<Response> {
