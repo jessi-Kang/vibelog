@@ -1,7 +1,8 @@
 /**
  * 자막 — docs/03-shorts-spec.md "자막 규칙" 6개 항목 구현.
  *
- * 1. 문장 단위 한 덩어리, 최대 두 줄 (keep-all + pretty, 줄 나눔은 대본의 koLines)
+ * 1. 문장 단위 한 덩어리, 최대 두 줄 (keep-all + pretty, 줄 나눔은 대본의 koLines).
+ *    두 줄에 안 드는 문장은 쪽으로 나눠 말하는 자리에 맞춰 넘긴다 (captionPages, 12/21)
  * 2. 단어는 흐림(.3) → 또렷(1), 단어별 타임스탬프에 맞춰 페이드 ~0.28s
  * 3. 키워드는 켜지는 순간 민트색이 들어가 문장 끝까지 유지 (단어별 색 반전 금지)
  * 4. 음성이 끝나도 다음 문장 시작 −0.15s까지 잔류, 최소 0.4초 보장,
@@ -12,6 +13,7 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import {
+  captionPages,
   lineStarts,
   type ShortsScript,
   type ShortsTiming,
@@ -29,6 +31,8 @@ const WORD_FADE = 0.28;
 const LINGER_BEFORE_NEXT = 0.15;
 const MIN_DISPLAY = 0.4;
 const LAST_LINGER = 2.0;
+/** 다음 쪽으로 넘기는 때 — 다음 쪽 첫 낱말 소리보다 이만큼 먼저 */
+const PAGE_LEAD = 0.1;
 
 interface Window {
   sentence: TimedSentence;
@@ -69,7 +73,16 @@ export const Captions: React.FC<{
   // "두 번" 같은 여러 단어 구 키워드도 통째로 켜진다
   // 대본이 뜻 덩어리로 끊어 둔 줄 — 있으면 그 자리에서 끊는다. 없으면 폭으로 고르게 나눈다
   const texts = win.sentence.words.map((w) => w.text);
-  const breaks = lineStarts(texts, lang === "ko" ? line.koLines : line.enLines);
+  // 두 줄에 안 드는 문장은 쪽으로 나눈다 — 다음 쪽 첫 낱말을 말하기 직전에 넘긴다
+  const pages = captionPages(texts);
+  let page = 0;
+  for (let p = 1; p < pages.length; p++) {
+    if (t >= win.sentence.words[pages[p]].start - PAGE_LEAD) page = p;
+  }
+  const first = pages[page];
+  const last = page + 1 < pages.length ? pages[page + 1] : texts.length;
+  // 대본의 줄 나눔은 한 쪽에 다 들 때만 쓴다 — 쪽으로 나뉘면 쪽 안에서 폭으로 꺾인다
+  const breaks = pages.length === 1 ? lineStarts(texts, lang === "ko" ? line.koLines : line.enLines) : null;
   const kwOn = keywordIndices(
     win.sentence.words.map((w) => w.text),
     lang === "ko" ? line.keywords : line.keywordsEn,
@@ -110,6 +123,7 @@ export const Captions: React.FC<{
         }}
       >
         {win.sentence.words.map((w, i) => {
+          if (i < first || i >= last) return null;
           // 켜진 뒤에는 꺼지지 않는다 — 문장이 끝날 때까지 유지 (규칙 3)
           const progress = Math.min(1, Math.max(0, (t - w.start) / WORD_FADE));
           const on = progress > 0;
@@ -127,7 +141,7 @@ export const Captions: React.FC<{
               >
                 {w.text}
               </span>
-              {i < win.sentence.words.length - 1 ? (breaks?.includes(i + 1) ? <br /> : " ") : null}
+              {i < last - 1 ? (breaks?.includes(i + 1) ? <br /> : " ") : null}
             </React.Fragment>
           );
         })}

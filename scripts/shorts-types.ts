@@ -594,6 +594,65 @@ export function overflowCaptions(lines: ShortsLine[]): { index: number; lang: "k
   return out;
 }
 
+/**
+ * 두 줄에 안 드는 자막을 화면에서 나눠 띄울 자리 (12/21). 세 줄짜리 자막은 데모 화면 아래 안전 구역을 넘어
+ * 폰 화면을 가렸다 — 사람이 손으로 고친 대본은 문장을 합쳐 두 줄을 넘는 것이 있고, 목소리는 한 문장으로
+ * 읽혀야 해서 대본을 둘로 자를 수 없다. 그래서 자막만 쪽으로 나눈다: 쪽마다 두 줄(CAPTION_LINE_MAX 폭)에
+ * 들고, 끊는 자리는 쉼표 뒤, 그다음 "~는데·~고·~서·~면" 같은 이음 끝 뒤, 그다음 두 쪽 폭이 비슷한 곳.
+ * 쪽은 되도록 둘로 끝나게, 쪽마다 한 줄의 3분의 1 넘게 담는다("또," 하나만 뜨는 쪽을 막는다).
+ * 돌려주는 값은 쪽마다 첫 낱말의 순번(0부터). 두 줄에 들면 [0] 하나다.
+ */
+/** 쪽을 나눌 때 쓰는 한 줄 폭 — 940px 칸에 52px 한글이 18자 든다. 검사용 17은 넘친 줄을 다 잡으려고 낮춘 값이라
+ * 여기에 쓰면 두 줄에 드는 문장까지 나뉜다 */
+export const CAPTION_PAGE_LINE = 18;
+export function captionPages(words: string[], max = CAPTION_PAGE_LINE): number[] {
+  const fits = (from: number, to: number) => {
+    let lines = 1;
+    let width = 0;
+    for (let i = from; i < to; i++) {
+      const w = captionWidth(words[i]);
+      const next = width === 0 ? w : width + 0.22 + w;
+      if (next > max && width > 0) {
+        lines++;
+        width = w;
+      } else width = next;
+    }
+    return lines <= 2;
+  };
+  const span = (from: number, to: number) => captionWidth(words.slice(from, to).join(" "));
+  const pages = [0];
+  let from = 0;
+  while (!fits(from, words.length)) {
+    let best = -1;
+    let bestScore = -Infinity;
+    for (let k = from + 1; k < words.length; k++) {
+      if (!fits(from, k)) break;
+      const end = words[k - 1];
+      const mark = /[,，、]$/.test(end) ? 2 : /(는데요?|지만|고|서|면|니|며|어도|아도|니까|거나)$/.test(end) ? 1 : 0;
+      const balance = -Math.abs(span(from, k) - Math.min(span(k, words.length), max * 2)) / (max * 2);
+      // 꾸미는 말 뒤("준비될 / 때까지", "매일 / 밤", "for each / letter")에서는 끊지 않는다 —
+      // 받침 ㄴ·ㄹ로 끝난 한글 낱말과 뒤 낱말에 딸린 영어 낱말
+      const last = end.charCodeAt(end.length - 1) - 0xac00;
+      const joins = /(면|는데요?|지만|니까|거나|든지)[,，]?$/.test(end);
+      const binds =
+        (!joins && last >= 0 && last < 11172 && [4, 8].includes(last % 28)) ||
+        /^(그|이|저|새|각|몇|매|한|두|세|네|다른|모든|이런|그런)$/.test(end) ||
+        /^(the|a|an|each|every|of|to|for|from|at|in|on|by|with|that|this|my|your|its|their|and|or|but|so)$/i.test(end);
+      const rest = (fits(k, words.length) ? 3 : 0) + (binds ? -2 : 0);
+      const thin = span(from, k) < max / 3 || span(k, words.length) < max / 3 ? -5 : 0;
+      const score = rest + thin + mark + balance;
+      if (score > bestScore) {
+        bestScore = score;
+        best = k;
+      }
+    }
+    if (best < 0) best = from + 1;
+    pages.push(best);
+    from = best;
+  }
+  return pages;
+}
+
 export function lineStarts(words: string[], lines: string[] | undefined): number[] | null {
   if (!lines || lines.length < 2) return null;
   const squash = (x: string) => x.replace(/\s+/g, "");
