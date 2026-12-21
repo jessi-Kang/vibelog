@@ -18,7 +18,7 @@ import { postPath } from "@/lib/post-id";
 import { VisibilityToggle } from "@/components/visibility-toggle";
 import { ShareButton } from "@/components/share";
 import { PrivateRepoLogs } from "@/components/private-repo-logs";
-import { ChannelInsights, InsightsAsOf } from "@/components/channel-insights";
+import { ChannelInsights } from "@/components/channel-insights";
 import { LiveNow } from "@/components/channel-live-now";
 import { buildInsightsView, insightsPending } from "@/lib/channel-insights";
 import { readChannelInsights, readChannelPlan, readChannelSearch } from "@/lib/channel-insights-file";
@@ -232,7 +232,7 @@ export function ChannelView({
                             <EmptyState fill title={<T ko="집계 중" en="Counting" />} />
                           ),
                       }
-                    : { key: "insights", ko: "성과", en: "Insights", body: <ChannelInsights channel={channel.slug} data={insights} known={known} />, aside: <InsightsAsOf updatedAt={insights.updatedAt} platform={insights.platform} /> },
+                    : { key: "insights", ko: "성과", en: "Insights", body: <ChannelInsights channel={channel.slug} data={insights} known={known} /> },
                 ]
               : []),
             ...(hasDesignDocs(channel.slug) && !hidden

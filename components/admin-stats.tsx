@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { DayRow, Stats, StatRange } from "@/lib/stats";
 import { fmtNum } from "@/lib/format";
-import { ChevronDown, InfoIcon } from "./ui";
+import { ChevronDown, InfoIcon, SEG_WRAP, segBtn } from "./ui";
 
 const RANGES: StatRange[] = [7, 30, 90, 0];
 const MIN_READ = 20; // 읽은 문장을 쓰는 최소 방문 수
@@ -955,16 +955,14 @@ export function AdminStats() {
     <div className="flex flex-1 flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="m-0 text-2xl font-bold text-ink">방문 기록</h1>
-        <div role="group" aria-label="기간" className="flex overflow-hidden rounded-lg border border-line">
+        <div role="group" aria-label="기간" className={SEG_WRAP}>
           {RANGES.map((r) => (
             <button
               key={r}
               type="button"
               aria-pressed={days === r}
               onClick={() => setDays(r)}
-              className={`min-h-[44px] cursor-pointer px-4 text-sm transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
-                days === r ? "bg-panel2 font-bold text-ink" : "text-muted hover:text-ink"
-              }`}
+              className={segBtn(days === r)}
             >
               {r === 0 ? "전체" : `${r}일`}
             </button>
