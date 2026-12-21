@@ -8,10 +8,12 @@
  */
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { MediaLightbox, type LightboxMedia } from "@/components/lightbox";
 import { T, useLang } from "@/components/lang";
 import { ChevronDown, SEG_WRAP, SubBar, segBtn } from "@/components/ui";
 import type { DesignDoc, DocImage } from "@/lib/design-docs";
+import { FIGURE_WIDTHS } from "@/lib/design-figure-widths";
 
 const REMARK = [[remarkGfm, { singleTilde: false }]] as never;
 
@@ -54,6 +56,25 @@ const REHYPE = [rehypeCellLabels] as never;
 
 const imgSrc = (im: DocImage) => `/api/design-docs/img?p=${encodeURIComponent(im.path)}${im.v !== "local" ? `&v=${im.v}` : ""}`;
 
+// 그림을 누르면 새 창이 아니라 이 페이지 위 레이어(components/lightbox.tsx)로 원본을 연다 (12/21) — 새 창으로 열던 때는 원본을 보고 돌아오려면 탭을 닫아야 했다
+const OpenImage = createContext<(im: DocImage, label: string) => void>(() => {});
+const figSrcSet = (im: DocImage) => FIGURE_WIDTHS.map((w) => `${imgSrc(im)}&w=${w} ${w}w`).join(", ");
+
+function ImageButton({ im, label, className, children }: { im: DocImage; label: string; className: string; children: ReactNode }) {
+  const open = useContext(OpenImage);
+  const { lang } = useLang();
+  return (
+    <button
+      type="button"
+      onClick={() => open(im, label)}
+      aria-label={lang === "en" ? `View ${label} larger` : `${label} 크게 보기`}
+      className={`cursor-zoom-in border-0 bg-transparent p-0 text-left ${className}`}
+    >
+      {children}
+    </button>
+  );
+}
+
 function textOf(n: ReactNode): string {
   if (typeof n === "string" || typeof n === "number") return String(n);
   if (Array.isArray(n)) return n.map(textOf).join("");
@@ -68,11 +89,13 @@ function Strip({ images, kind }: { images: DocImage[]; kind: "crop" | "wide" | "
     return (
       <div className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3" role="list">
         {images.map((im) => (
-          <a key={im.path} role="listitem" href={imgSrc(im)} target="_blank" rel="noopener" className="flex min-w-0 flex-col gap-1.5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={imgSrc(im)} alt={label(im)} loading="lazy" decoding="async" className="aspect-video w-full rounded-md border border-line bg-panel2 object-cover" />
-            <span className="text-xs text-muted">{label(im)}</span>
-          </a>
+          <div key={im.path} role="listitem" className="min-w-0">
+            <ImageButton im={im} label={label(im)} className="flex w-full min-w-0 flex-col gap-1.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${imgSrc(im)}&w=${FIGURE_WIDTHS[0]}`} alt={label(im)} loading="lazy" decoding="async" className="aspect-video w-full rounded-md border border-line bg-panel2 object-cover" />
+              <span className="text-xs text-muted">{label(im)}</span>
+            </ImageButton>
+          </div>
         ))}
       </div>
     );
@@ -80,12 +103,10 @@ function Strip({ images, kind }: { images: DocImage[]; kind: "crop" | "wide" | "
   return (
     <div className="mt-4 flex flex-wrap items-start gap-3" role="list">
       {images.map((im) => (
-        <a
-          key={im.path}
-          role="listitem"
-          href={imgSrc(im)}
-          target="_blank"
-          rel="noopener"
+        <div key={im.path} role="listitem" className="max-w-full">
+        <ImageButton
+          im={im}
+          label={label(im)}
           className={`flex max-w-full flex-col gap-2 rounded-lg border border-line bg-panel p-3 ${kind === "catalog" ? "w-[260px]" : ""}`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -97,7 +118,8 @@ function Strip({ images, kind }: { images: DocImage[]; kind: "crop" | "wide" | "
             className={kind === "catalog" ? "h-[360px] w-full rounded object-cover object-top" : "h-auto max-h-[64px] w-auto max-w-full rounded md:max-h-[84px]"}
           />
           <span className="font-mono text-xs text-muted">{label(im)}</span>
-        </a>
+        </ImageButton>
+        </div>
       ))}
     </div>
   );
@@ -344,18 +366,18 @@ function mdComponents(strips: DocImage[][], figures: Record<string, DocImage>, p
       const im = typeof src === "string" ? figures[figureKey(src)] : undefined;
       if (!im) return null;
       return (
-        <a href={imgSrc(im)} target="_blank" rel="noopener" className="mt-1 block">
+        <ImageButton im={im} label={alt || im.name} className="mt-1 block w-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`${imgSrc(im)}&w=1440`}
-            srcSet={`${imgSrc(im)}&w=720 720w, ${imgSrc(im)}&w=1440 1440w`}
-            sizes="(min-width: 1024px) 720px, 100vw"
+            src={`${imgSrc(im)}&w=${FIGURE_WIDTHS[1]}`}
+            srcSet={figSrcSet(im)}
+            sizes="(min-width: 1024px) 760px, 100vw"
             alt={alt ?? ""}
             loading="lazy"
             decoding="async"
             className="block h-auto w-full rounded-lg border border-line bg-panel2"
           />
-        </a>
+        </ImageButton>
       );
     },
     code: ({ children }) => <code className="rounded-sm bg-panel2 px-1 py-px font-mono text-[0.88em] text-ink [overflow-wrap:anywhere]">{children}</code>,
@@ -442,6 +464,12 @@ export function DesignGuide({
 
   const doc = docs?.find((d) => d.key === cur) ?? docs?.[0];
   const en = lang === "en";
+  const [media, setMedia] = useState<LightboxMedia | null>(null);
+  // 레이어에는 원본을 띄우고, 원본을 받는 동안은 화면에 쓰던 큰 사본을 먼저 보인다
+  const openImage = useMemo(
+    () => (im: DocImage, label: string) => setMedia({ kind: "image", fit: "screen", src: imgSrc(im), preview: `${imgSrc(im)}&w=${FIGURE_WIDTHS[1]}`, label }),
+    [],
+  );
 
   return (
     // 문서 안의 무엇이든 칸 오른쪽 밖으로 나가 페이지를 옆으로 넓히지 않게 자른다 — 폰에서 위아래로 밀 때 화면이 좌우로 흔들렸다 (12/21).
@@ -470,13 +498,16 @@ export function DesignGuide({
             actions={actions}
           />
           {en && <p className="m-0 mt-3 text-xs text-muted">This document is in Korean.</p>}
-          <article lang="ko" className="post-body mt-6 flex flex-col [overflow-wrap:anywhere]">
-            {doc.parts.map((p, i) => (
-              <Part key={p.file} md={p.md} images={p.images} figures={p.figures} prefix={`${doc.key}-${i}`} first={i === 0} />
-            ))}
-          </article>
+          <OpenImage.Provider value={openImage}>
+            <article lang="ko" className="post-body mt-6 flex flex-col [overflow-wrap:anywhere]">
+              {doc.parts.map((p, i) => (
+                <Part key={p.file} md={p.md} images={p.images} figures={p.figures} prefix={`${doc.key}-${i}`} first={i === 0} />
+              ))}
+            </article>
+          </OpenImage.Provider>
         </>
       )}
+      {media && <MediaLightbox media={media} onClose={() => setMedia(null)} />}
     </div>
   );
 }
