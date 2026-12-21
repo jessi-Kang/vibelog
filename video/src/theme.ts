@@ -110,6 +110,14 @@ export function keywordStyle(th: ShortsTheme, scale = 1): CSSProperties {
 }
 
 /**
+ * 키워드가 켜지기 전에도 자리를 잡아 두는 여백 (12/22). 마커칠은 켜질 때 좌우 여백이 붙어, 자막 줄 폭이
+ * 그 순간 넓어지며 글자가 옆으로 밀렸다(훅 헤드라인과 같은 이유). 켜지기 전에는 같은 여백만 두고 칠하지 않는다.
+ */
+export function keywordReserve(th: ShortsTheme, scale = 1): CSSProperties {
+  return th.keyword === "marker" ? { padding: `0 ${12 * scale}px`, borderRadius: 8 * scale } : {};
+}
+
+/**
  * 토큰 비교용 정규화 — 양끝 문장부호를 뗀다. "never started"를 강조하려는데
  * 문장 토큰이 "started."라서 못 켜지던 문제 (영문 훅 하이라이트 누락). scripts/script.ts의 검증과 같은 규칙이어야 한다.
  */

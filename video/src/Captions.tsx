@@ -25,6 +25,7 @@ import {
   FONT_SANS,
   keywordIndices,
   keywordStyle,
+  keywordReserve,
   NARRATION_DELAY,
   type ShortsTheme,
 } from "./theme";
@@ -141,7 +142,7 @@ export const Captions: React.FC<{
                 style={{
                   opacity: 0.3 + 0.7 * progress,
                   // 켜지는 순간부터 테마의 키워드 규칙(컬러/밑줄/마커) 적용
-                  ...(isKeyword && on ? keywordStyle(th, 0.5) : {}),
+                  ...(isKeyword ? (on ? keywordStyle(th, 0.5) : keywordReserve(th, 0.5)) : {}),
                 }}
               >
                 {w.text}
