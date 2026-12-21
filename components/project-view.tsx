@@ -102,7 +102,7 @@ export function ProjectView({
         </p>
         <LinkRows
           links={[
-            ...(intro ? [{ href: postHref(intro), label: <T ko="소개 글 읽기" en="Read the intro" />, color: project.color ?? projectColor(project.slug) }] : []),
+            ...(intro ? [{ href: postHref(intro), label: <T ko="소개 글 읽기" en="Read the intro" /> }] : []),
             ...(homepage ? [{ href: homepage, label: homepage.replace(/^https?:\/\//, "").replace(/\/$/, ""), external: true }] : []),
             // 비공개 레포는 방문자에게 404라 걸지 않는다 — 관리자 화면(hidden)에는 둔다
             ...(project.private === false || hidden ? [{ href: project.repoUrl, label: "GitHub", external: true, tone: "muted" as const }] : []),
