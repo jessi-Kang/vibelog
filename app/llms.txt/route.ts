@@ -21,7 +21,7 @@ const line = (s: string) =>
     .replace(/[\u0000-\u001F\u007F\u2028\u2029]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-// 대괄호를 지운다 — 모델이 쓴 제목·요약의 [글자](주소)가 이 파일에서 링크로 읽히지 않게 (lib/md-links.ts와 같은 까닭)
+// 대괄호를 지운다 — 모델이 쓴 제목·요약의 [글자](주소)가 이 파일에서 링크로 읽히지 않게 (lib/md-links.ts와 같은 이유)
 const bare = (s: string) => line(s).replace(/[[\]]/g, "");
 const link = (name: string, url: string, note?: string) => `- [${bare(name)}](${url})${note ? `: ${bare(note)}` : ""}`;
 /** 탭 주소 — 이름 줄 아래 들여 쓴 줄로 (lib/view-tab-routes.ts) */

@@ -66,7 +66,7 @@ export function withLang(url: string, lang: "ko" | "en") {
   return u.toString();
 }
 
-/** 공유한 것이 무엇인지 — 주소 꼴로 가른다 (lib/track.ts) */
+/** 공유한 것이 무엇인지 — 주소 꼴로 구분한다 (lib/track.ts) */
 function shareKind(path: string): string {
   const p = path.replace(/^https?:\/\/[^/]+/, "");
   if (p.includes("open=short")) return "short";

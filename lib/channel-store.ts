@@ -134,7 +134,7 @@ export async function copyRecordMedia(r: ChannelRecord, key: string): Promise<{ 
   return { images: copied.filter((u): u is string => Boolean(u)), video };
 }
 
-/** 그림 주소의 짧은 해시 — 다시 보낸 그림이 이미 붙은 것인지 가른다 (`imageSources`) */
+/** 그림 주소의 짧은 해시 — 다시 보낸 그림이 이미 붙은 것인지 구분한다 (`imageSources`) */
 export function sourceHash(src: string): string {
   return createHash("sha256").update(src).digest("hex").slice(0, 16);
 }
@@ -145,7 +145,7 @@ async function storedBlob(channel: string, key: string): Promise<{ url: string }
   return blobs[0];
 }
 
-/** 이 기록이 이미 저장돼 있나 — 작업 기록에 그림만 더하러 다시 보낸 것인지 받는 라우트가 먼저 가른다 */
+/** 이 기록이 이미 저장돼 있나 — 작업 기록에 그림만 더하러 다시 보낸 것인지 받는 라우트가 먼저 구분한다 */
 export async function isStoredRecord(r: ChannelRecord): Promise<boolean> {
   return Boolean(await storedBlob(r.channel, recordKey(r)));
 }

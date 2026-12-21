@@ -101,7 +101,7 @@ export function styleFor(
   // 위에 회색 물건이 놓여 칙칙하고 면끼리 명도가 비슷해 구분되지 않았다. 흰 면 + 옅은 회색 그림자도
   // 같았다. 흰 면에 옅은 초록 그림자를 붙이자 바탕에서 떠오르고 면도 갈렸다 (시안 docs/shorts-commit-art.html).
   // 이 색은 paper의 강조색(#0F7B5F)을 푼 것이라, 밝은 테마를 더하면 그 강조색으로 다시 정한다.
-  // 색 후보는 그림을 만들기 전에 바탕 위에서 먼저 견준다
+  // 색 후보는 그림을 만들기 전에 바탕 위에서 먼저 비교한다
   const neutrals = neutralsOverride ?? (t.light
     ? "pure white (#FFFFFF) main surfaces, darker side faces in a medium gray-green (#9FB5AD), " +
       "small details in a deeper gray-green (#6F8780)"
@@ -386,7 +386,7 @@ export async function generateArt(repo: string, date: string): Promise<void> {
       prevDone = { lineIndex, art, file: `${name}${ext}` };
       continue;
     }
-    // 비슷한 그림을 이미 만들었으면 그것을 다시 쓴다 — 같은 테마·그림체에서 묘사의 낱말이 많이 겹치면
+    // 비슷한 그림을 이미 만들었으면 그것을 다시 쓴다 — 같은 테마·그림체에서 묘사의 단어가 많이 겹치면
     const hit = findSimilarArt(index.filter((e) => !usedHere.has(e.id)), theme, style, art);
     if (hit) {
       const data = await blobGet(`${ART_DIR}/${hit.entry.id}.${hit.entry.ext}`);
@@ -404,7 +404,7 @@ export async function generateArt(repo: string, date: string): Promise<void> {
         fs.writeFileSync(path.join(dir, `${name}.${hit.entry.ext}`), data);
         usedHere.add(hit.entry.id);
         prevDone = { lineIndex, art, file: `${name}.${hit.entry.ext}` };
-        console.log(`[art] ${name}.${hit.entry.ext} 비슷한 그림을 다시 씀 (낱말 겹침 ${hit.score.toFixed(2)}${hazeNote(data, hit.entry.ext)})`);
+        console.log(`[art] ${name}.${hit.entry.ext} 비슷한 그림을 다시 씀 (단어 겹침 ${hit.score.toFixed(2)}${hazeNote(data, hit.entry.ext)})`);
         continue;
       }
     }
@@ -487,7 +487,7 @@ async function loadArtIndex(): Promise<ArtEntry[]> {
   }
 }
 
-/** 뜻이 없는 낱말은 빼고 센다 — "a", "the", "on"이 겹친다고 비슷한 그림이 아니다 */
+/** 뜻이 없는 단어는 빼고 센다 — "a", "the", "on"이 겹친다고 비슷한 그림이 아니다 */
 const STOP = new Set(
   "a an the of on in at to by for from with and or its their his her into onto over under beside next small single one two three side".split(" "),
 );
@@ -502,7 +502,7 @@ export function artWords(art: string): Set<string> {
   );
 }
 
-/** 낱말 겹침(자카드) 이 값 이상이면 같은 그림으로 친다 */
+/** 단어 겹침(자카드) 이 값 이상이면 같은 그림으로 친다 */
 const SIMILAR_AT = 0.6;
 
 export function findSimilarArt(

@@ -1,19 +1,19 @@
 /**
  * post-shape.ts — 글 한 편의 제목·소제목이 최근 글들과 같은 꼴인지 본다 (12/17). 모델을 부르지 않는다.
  *
- * 표현 검사(korean-style.ts)는 문장 하나를 낱말 목록과 견준다. 그래서 12/10–12/16 제목 7편이
- * "~를 달았습니다"·"~를 열었습니다"처럼 같은 꼴로 나가도, 낱말 하나만 보면 틀린 데가 없어 걸리지 않았다.
+ * 표현 검사(korean-style.ts)는 문장 하나를 단어 목록과 비교한다. 그래서 12/10–12/16 제목 7편이
+ * "~를 달았습니다"·"~를 열었습니다"처럼 같은 꼴로 나가도, 단어 하나만 보면 틀린 데가 없어 걸리지 않았다.
  * 읽기 검사도 글 한 편만 읽는다. 이 검사는 발행 전에 새 글의 제목·소제목을 앞선 글들과 나란히 놓고 본다:
  *
  *  - 제목이 TITLE_RULE(scripts/generate.ts)에서 막은 꼴인가 — 부품을 "달았다·붙였다", 만든 것을 "열었다"
- *  - 제목의 끝맺음(마지막 낱말)이나 틀("~게 했습니다", "~던 것을 고쳤습니다")이 최근 제목 8편 중 2편 이상과 같은가
+ *  - 제목의 끝맺음(마지막 단어)이나 틀("~게 했습니다", "~던 것을 고쳤습니다")이 최근 제목 8편 중 2편 이상과 같은가
  *    — 방문자는 홈에서 모든 프로젝트·채널·실험실의 글을 한 줄로 보므로 갈래를 가리지 않는다
- *  - 한 글의 소제목 셋 이상이 같은 낱말로 끝나는가
+ *  - 한 글의 소제목 셋 이상이 같은 단어로 끝나는가
  *
  * 밤 실행은 걸린 글을 표현 검사와 같이 숨긴 채 쓰고(scripts/style-hold.ts), 세션이 올리는 랩로그·리서치와
  * 손으로 새로 올리는 content/ 글(pre-commit)은 거절한다. 글을 쓰기 전에는 많이 쓴 끝맺음을 지시문에 넣는다.
  *
- *   npx tsx scripts/post-shape.ts <글.md>…     # 그 글들을 검사 (앞선 글과 견준다)
+ *   npx tsx scripts/post-shape.ts <글.md>…     # 그 글들을 검사 (앞선 글과 비교한다)
  *   npx tsx scripts/post-shape.ts --history    # 지난 글 전체에 돌려 본다 (기준을 고칠 때)
  */
 import fs from "node:fs";
@@ -22,7 +22,7 @@ import matter from "gray-matter";
 import type { StyleHit } from "./korean-style";
 
 const CONTENT = path.join(process.cwd(), "content");
-/** 견주는 최근 제목 수와, 같은 꼴이 이만큼 있으면 걸린다 (새 글까지 치면 9편 중 3편) */
+/** 비교하는 최근 제목 수와, 같은 꼴이 이만큼 있으면 걸린다 (새 글까지 치면 9편 중 3편) */
 export const RECENT_TITLES = 8;
 export const SAME_LIMIT = 2;
 
@@ -37,7 +37,7 @@ export interface PostEntry {
   headings: string[];
 }
 
-/** 제목·소제목 틀 — 끝맺음 낱말만으로는 갈리지 않는 문장 모양 */
+/** 제목·소제목 틀 — 끝맺음 단어만으로는 갈리지 않는 문장 모양 */
 const FRAMES: { id: string; re: RegExp; name: string }[] = [
   { id: "게-했다", re: /게\s+(했|만들었|바꿨|고쳤)습니다$/, name: "~게 했습니다" },
   { id: "던-것을", re: /던\s+(것|일)을\s+\S+습니다$/, name: "~던 것을 ~했습니다" },
@@ -47,7 +47,7 @@ const FRAMES: { id: string; re: RegExp; name: string }[] = [
 
 /**
  * 영어 제목 틀 (12/17) — 영어판은 한국어 제목을 옮기면서 "~ now ~"(한국어 "이제"), "I started/stopped ~"가
- * 81편 중 20편 넘게 되풀이됐다. 첫머리 낱말(I는 둘째 낱말까지)도 같이 본다.
+ * 81편 중 20편 넘게 되풀이됐다. 첫머리 단어(I는 둘째 단어까지)도 같이 본다.
  */
 const EN_FRAMES: { id: string; re: RegExp; name: string }[] = [
   { id: "en-now", re: /\bnow\b/i, name: "~ now ~" },
@@ -80,7 +80,7 @@ const clean = (t: string) =>
     .replace(/[.!?。]+$/, "")
     .trim();
 
-/** 마지막 낱말 — "올렸습니다", "고쳤습니다" */
+/** 마지막 단어 — "올렸습니다", "고쳤습니다" */
 export function lastWord(t: string): string {
   return clean(t).split(/\s+/).at(-1) ?? "";
 }
@@ -161,7 +161,7 @@ export function enTitleHits(titleEn: string | undefined, recentEn: string[]): St
   const op = enOpener(titleEn);
   const sameOp = recentEn.filter((t) => enOpener(t) === op);
   if (op && sameOp.length >= SAME_LIMIT)
-    out.push(hit("영어제목-같은-첫머리", op, titleEn, `최근 영어 제목 ${recentEn.length}편 중 ${sameOp.length}편이 「${op}」로 시작했습니다(${sameOp.map((t) => `「${t}」`).join(", ")}) — 다른 낱말로 시작합니다`));
+    out.push(hit("영어제목-같은-첫머리", op, titleEn, `최근 영어 제목 ${recentEn.length}편 중 ${sameOp.length}편이 「${op}」로 시작했습니다(${sameOp.map((t) => `「${t}」`).join(", ")}) — 다른 단어로 시작합니다`));
   return out;
 }
 
@@ -209,7 +209,7 @@ export function postShapeHits(post: { title: string; titleEn?: string; headings?
   return out;
 }
 
-/** 파일 하나 검사 — 앞선 글과 견준다 */
+/** 파일 하나 검사 — 앞선 글과 비교한다 */
 export function fileShapeHits(file: string): StyleHit[] {
   const p = readPost(file);
   if (!p) return [];

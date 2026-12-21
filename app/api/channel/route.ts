@@ -85,7 +85,7 @@ export async function POST(req: Request) {
     if (!isWorklogType(record.type)) return json({ error: `type은 ${WORKLOG_TYPES.join(", ")} 가운데 하나여야 합니다` }, 422);
     // 캡처는 https 주소만 사본을 뜬다 — 파일 경로나 data: 주소를 보내면 말없이 빠져 그림 없는 기록이 된다
     if (record.imagesRejected) return json({ error: `images에 https 주소가 아닌 값이 ${record.imagesRejected}개 있습니다 — 캡처를 https 주소로 올려 다시 보내 주세요` }, 422);
-    // 고친 것 대부분이 화면이라 그림이 없으면 무엇이 바뀌었는지 보이지 않는다 — 그림이 없으면 까닭을 골라야 받는다 (12/21).
+    // 고친 것 대부분이 화면이라 그림이 없으면 무엇이 바뀌었는지 보이지 않는다 — 그림이 없으면 이유를 골라야 받는다 (12/21).
     // 이미 저장한 기록에는 그림을 붙일 수 없어서, 빠뜨린 채 들어오면 고칠 길이 없었다
     if (!record.images.length && !isWorklogNoImage(record.noImage)) {
       return json({ error: `images에 고치기 전·후 캡처를 넣어 주세요. 화면이 바뀌지 않은 일이면 noImage에 ${WORKLOG_NO_IMAGE.join(", ")} 가운데 하나를 넣습니다` }, 422);

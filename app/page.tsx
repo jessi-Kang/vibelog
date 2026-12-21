@@ -154,7 +154,7 @@ export default function Home() {
               }
               en={
                 <>
-                  {/* 좁은 화면에서 접힐 때 낱말 하나만 다음 줄에 남지 않게 끝 두 낱말을 붙인다 */}
+                  {/* 좁은 화면에서 접힐 때 단어 하나만 다음 줄에 남지 않게 끝 두 단어를 붙인다 */}
                   A <span className="text-accent">record</span> of things
                   being{"\u00a0"}built
                 </>

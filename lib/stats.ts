@@ -2,7 +2,7 @@
  * 방문 기록 집계 (12/19) — 관리자 화면 /private/stats가 쓴다. 서버에서만 부른다.
  *
  * events 표(lib/track-db.ts)를 그 자리에서 묶어 센다. 날짜·요일·시각은 모두 한국 시간이다.
- * 방문은 탭 하나의 번호(sid)로 가른다 — 같은 사람이 탭을 새로 열면 새 방문이 된다.
+ * 방문은 탭 하나의 번호(sid)로 구분한다 — 같은 사람이 탭을 새로 열면 새 방문이 된다.
  * 머문 시간은 페이지마다 화면을 보고 있던 초를 30분에서 자른다(탭을 켜 둔 채 자리를 비운 것을 빼려고).
  */
 import { db, hasDb } from "@/lib/db";
@@ -198,7 +198,7 @@ export async function getStats(range: StatRange): Promise<Stats | null> {
   if (!hasDb()) return null;
   const s = await db();
   const to = kstDate(0);
-  // 전체는 첫 기록 날부터 센다. 견줄 앞 기간이 없으므로 앞 기간은 비운다
+  // 전체는 첫 기록 날부터 센다. 비교할 앞 기간이 없으므로 앞 기간은 비운다
   let days: number = range;
   if (range === 0) {
     const [first] = await s`select (min(at) at time zone ${TZ})::date::text d from events`.catch(() => [] as { d?: string }[]);

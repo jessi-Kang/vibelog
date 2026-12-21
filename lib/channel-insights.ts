@@ -61,7 +61,7 @@ export interface ChannelInsights {
     days: Record<string, { reach?: number; views?: number; followers?: number }>;
     /** 최근 7일 합 — 읽은 날의 값 */
     week?: WeekSums;
-    /** 읽은 날(KST)별 7일 합 — week는 밤마다 덮이므로 지난 주와 견주려고 날짜째 쌓는다 (12/14부터) */
+    /** 읽은 날(KST)별 7일 합 — week는 밤마다 덮이므로 지난 주와 비교하려고 날짜째 쌓는다 (12/14부터) */
     weeks?: Record<string, WeekSums>;
     /** 최근 30일 합 — 읽은 날의 값 (12/19부터). 성과 탭의 기간 단추가 고른다 */
     month?: WeekSums;
@@ -168,7 +168,7 @@ export interface InsightsView {
   total: WeekSums;
   /** 누적 합에 든 게시물 수 — 표에 잇지 못한 게시물도 센다 */
   totalPosts: number;
-  /** 7일 전에 읽은 7일 합 — 있으면 숫자 칸이 지난 주와 견준다 */
+  /** 7일 전에 읽은 7일 합 — 있으면 숫자 칸이 지난 주와 비교한다 */
   prevWeek?: WeekSums;
   /** reach는 그 채널의 날짜별 대표 값 — 인스타는 도달한 계정, 유튜브는 조회 */
   days: { date: string; reach?: number; followers?: number }[];
@@ -294,7 +294,7 @@ function prevWeekOf(store: ChannelInsights): { prevWeek?: WeekSums } {
 // 재생이 2,784와 165처럼 벌어져 평균은 한 개에 끌려간다. 같은 형식이 5개 모이기 전에는 값만 적는다.
 // 기준값보다 10% 넘게 좋으면 잘됨, 10% 넘게 나쁘면 빗나감, 그 사이는 비슷함.
 // 유튜브(12/15)는 지난 날의 날짜별 값을 받을 수 있어 올린 날부터 6일째까지 쌓은 값이 7일 값이다 — 값이 굳은 뒤에만 적으므로
-// (scripts/channel-insights-youtube.ts, 사흘 전까지) 실제로는 9–10일째 밤에 판정된다. 저장 수는 유튜브가 주지 않아 구독으로 견준다.
+// (scripts/channel-insights-youtube.ts, 사흘 전까지) 실제로는 9–10일째 밤에 판정된다. 저장 수는 유튜브가 주지 않아 구독으로 비교한다.
 
 /** 7일 값으로 치는 읽은 날 — 올린 날이 0일째 */
 export const DAY7_READ_AGE = 9;

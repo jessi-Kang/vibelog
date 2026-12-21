@@ -168,7 +168,7 @@ export async function ogCard({
             fontSize: head.length > 34 ? 60 : 72,
             lineHeight: 1.22,
             letterSpacing: "-0.015em",
-            // 한글은 낱말 안에서 끊으면 안 된다 ("이유 / 를"처럼 조사가 떨어진다)
+            // 한글은 단어 안에서 끊으면 안 된다 ("이유 / 를"처럼 조사가 떨어진다)
             wordBreak: "keep-all",
             color: INK,
           }}

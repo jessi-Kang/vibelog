@@ -90,7 +90,7 @@ const SECTIONS: Section[] = [
         en: "Records come in three ways. Projects that build code send commit messages, changed files, PRs and work-session summaries. Social channels I run with AI, without GitHub, send a record with every post: the caption, the format, what I meant to do with it, and the instructions I gave the AI that made it; the post itself shows up on the channel page right away. Records that are neither go to the lab, sorted by topic. The first topic is what I've learned working and playing with AI, and it gets the one-line notes and screenshots I leave in the AI chat I work in, plus research that starts from those notes.",
       },
       {
-        ko: "AI가 그 기록을 읽고 한국어와 영어로 글을 씁니다. [[devlog]]는 매일 새벽 4시에 하루치 커밋으로 쓰고, [[channellog]]와 [[lablog]]는 게시물이나 메모가 한 이야기로 묶이면 그때 씁니다. 채널로그에는 올린 지 일주일이 지난 게시물의 반응을 같은 형식의 앞 게시물들과 견준 결과도 들어갑니다.",
+        ko: "AI가 그 기록을 읽고 한국어와 영어로 글을 씁니다. [[devlog]]는 매일 새벽 4시에 하루치 커밋으로 쓰고, [[channellog]]와 [[lablog]]는 게시물이나 메모가 한 이야기로 묶이면 그때 씁니다. 채널로그에는 올린 지 일주일이 지난 게시물의 반응을 같은 형식의 앞 게시물들과 비교한 결과도 들어갑니다.",
         en: "AI reads those records and writes posts in Korean and English: the [[devlog]] every day at 4am from the day's commits, and the [[channellog]] and [[lablog]] once the posts or notes tell one story. A channel log also reports how posts did after their first week, compared with earlier posts of the same format.",
       },
       {

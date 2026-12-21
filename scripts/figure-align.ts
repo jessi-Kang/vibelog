@@ -88,7 +88,7 @@ function innermost(rects: Box[], x: number, y: number): Box | null {
   return best;
 }
 
-/** 글자가 실제로 차지하는 가로 범위의 어림 — 끝 맞춤 묶음에서 시작 글자를 가르는 데만 쓴다 */
+/** 글자가 실제로 차지하는 가로 범위의 어림 — 끝 맞춤 묶음에서 시작 글자를 구분하는 데만 쓴다 */
 function startEdge(t: Txt): number {
   if (t.anchor === "start") return t.x;
   return t.x - (t.anchor === "middle" ? 0.5 : 1) * 0.9 * t.f * [...(t.node.text ?? "")].length;

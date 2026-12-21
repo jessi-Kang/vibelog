@@ -45,7 +45,7 @@ export function fixJosa(rest: string, n: number): string {
     for (const cand of [withCoda, without]) {
       if (!rest.startsWith(cand)) continue;
       const after = rest.slice(cand.length);
-      // 조사 뒤가 한글이면 조사가 아니라 낱말의 일부일 수 있다 ("게시물 2이었다") — 이·가만 조심한다
+      // 조사 뒤가 한글이면 조사가 아니라 단어의 일부일 수 있다 ("게시물 2이었다") — 이·가만 조심한다
       if ((cand === "이" || cand === "가") && /^[가-힣]/.test(after)) return rest;
       const pick = withCoda === "으로" ? (c === "other" ? "으로" : "로") : c === "none" ? without : withCoda;
       return pick + after;

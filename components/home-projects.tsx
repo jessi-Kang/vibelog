@@ -45,7 +45,7 @@ export function HomeProjects({
     projects = projects.map((p) => (p.anon && p.alias && real.get(p.alias)) || p);
   }
   // 페이지는 빌드 때 만들어진다. 며칠 빌드가 없으면 그사이 7일을 넘긴 프로젝트가
-  // 펼쳐진 채 남으므로, 화면이 뜬 뒤 방문자의 오늘로 다시 가른다
+  // 펼쳐진 채 남으므로, 화면이 뜬 뒤 방문자의 오늘로 다시 구분한다
   const [today, setToday] = useState(buildDate);
   useEffect(() => setToday(todayKst()), []);
   const { shown, rest, collapse } = splitResting(projects, (p) => p.lastActivity, today);

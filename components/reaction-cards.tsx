@@ -2,7 +2,7 @@
  * 채널로그 "반응" 섹션 아래 판정 카드 — 게시물마다 올린 뒤 7일 값과 같은 형식 앞 게시물의 중앙값,
  * 코드가 낸 판정(잘됨·비슷함·빗나감)을 그대로 보여 준다 (frontmatter reactions, scripts/channel-log.ts).
  * 글 모델의 문장은 위 본문에 있고, 여기 숫자는 모델을 거치지 않는다.
- * 같은 형식 게시물이 5개가 안 된 동안은 판정 없이 값만 보이고, 카드 아래 한 줄로 까닭을 적는다.
+ * 같은 형식 게시물이 5개가 안 된 동안은 판정 없이 값만 보이고, 카드 아래 한 줄로 이유를 적는다.
  */
 import { captionTitle } from "@/lib/caption-title";
 import { PhraseText } from "./phrase-text";

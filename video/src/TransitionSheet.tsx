@@ -67,7 +67,7 @@ const NOTEBOOK: ProjectIcon = {
   paths: [{ d: "M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m3 0v18m4-14h2m-2 4h2" }],
 };
 
-/** 자막 — 실제 쇼츠와 같은 자리·크기. 비교용이라 낱말별 흐림 없이 장면과 같이 나타난다 */
+/** 자막 — 실제 쇼츠와 같은 자리·크기. 비교용이라 단어별 흐림 없이 장면과 같이 나타난다 */
 const Caption: React.FC<{ th: ShortsTheme; before: string; key_: string; after: string }> = ({
   th,
   before,

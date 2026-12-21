@@ -136,7 +136,7 @@ async function collectAccount(ig: Json, store: ChannelInsights, day: string, now
     period: "day", metric_type: "total_value", since: String(sec - 7 * 86400), until: String(sec),
   });
   store.account.week = { views: week.views, reach: week.reach, interactions: week.total_interactions, engaged: week.accounts_engaged, likes: week.likes, shares: week.shares, saves: week.saves };
-  // week는 밤마다 덮이므로 읽은 날짜째도 남긴다 — 성과 탭이 지난 주와 견준다
+  // week는 밤마다 덮이므로 읽은 날짜째도 남긴다 — 성과 탭이 지난 주와 비교한다
   store.account.weeks = { ...store.account.weeks, [day]: store.account.week };
   // 30일 합 (12/19) — 성과 탭의 기간 단추가 고른다. Meta는 since·until 사이를 30일까지만 받아서 1분 줄여 묻는다.
   // 거절돼도 7일 값은 그대로 쓴다

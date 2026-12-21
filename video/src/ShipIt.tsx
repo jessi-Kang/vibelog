@@ -57,7 +57,7 @@ export type ShipItProps = {
   videoStartSec?: number;
   /** +알파 그래픽 — {scene: public/ 밑 파일명} (art.ts 산출물, 없으면 미사용) */
   artFiles?: Record<string, string> | null;
-  /** 훅 헤드라인 낱말 움직임 — 검수·시안용. 없으면 기본(HookCard) */
+  /** 훅 헤드라인 단어 움직임 — 검수·시안용. 없으면 기본(HookCard) */
   hookMotion?: "rise" | "fade" | "still";
   /** 레포가 고른 테마 이름 (vibelog.json "theme") — 없으면 terminal */
   theme?: string | null;
@@ -517,7 +517,7 @@ export const ShipIt: React.FC<ShipItProps> = ({
   const shotOf = (i: number): "phone" | "band" | "duo" | "card" => {
     const seg = segs[i];
     const want = seg?.shot ?? (seg?.find ? "focus" : "whole");
-    // 견주려면 다른 화면이 실제로 녹화돼 있어야 한다 — 없으면 크게 보여준다
+    // 비교하려면 다른 화면이 실제로 녹화돼 있어야 한다 — 없으면 크게 보여준다
     // **그림 한 장짜리 화면은 폰이 아니다.** 링크 미리보기 카드처럼 가로로 긴
     // 그림을 세로 폰 프레임에 cover로 넣으면 억지로 늘어나고 잘린다. 녹화가
     // 남긴 비율(aspect)이 있으면 그 비율의 카드로 보여 준다 — 대본이 고른

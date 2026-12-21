@@ -242,7 +242,7 @@ AI로 콘텐츠를 만들고 올리는 일을 기록합니다.
 ## 문장
 - 한국어 존댓말("~습니다"를 바탕으로 해요체를 섞습니다 — 아래 "말맛"). 구체적으로. 과장·이모지·홍보 문구·느낌표·해시태그 금지.
 - 소리 내어 읽어 자연스러운 입말로. 문장은 짧게, 한 문장에 정보 하나.
-  앞 문장에 덧붙이거나(그리고·또), 맞대거나(반면·그와 달리), 까닭·결과로 이어지는(그래서·~했는데)
+  앞 문장에 덧붙이거나(그리고·또), 맞대거나(반면·그와 달리), 이유·결과로 이어지는(그래서·~했는데)
   문장은 그 관계를 이음말로 드러냅니다. 같은 꼴 문장을 이음말 없이 나란히 쓰면 글이 끊겨 읽힙니다.
 ${CORE_TERMS_RULE}
 - 누가 누구에게 무엇을 했는지 밝힙니다. 게시물을 주어로 두고 사람이 한 일을 시키지 않습니다
@@ -374,7 +374,7 @@ export async function writeChannelPost(name: string, platform: string, records: 
   const reviewed = await reviewReadability(draft, shapes).catch(() => []);
   const unclear = mergeUnclear(reviewed, styleUnclear(`${draft.title}\n${draft.summary ?? ""}\n${plainTerms(draft.ko)}`));
   // 표현 목록에만 걸린 글은 모델로 다시 쓰지 않는다 — 다시 쓰기는 Opus 비용이 든다. 걸린 채로 두면
-  // run.ts가 글을 숨긴 채 쓰고 세션이 고쳐 공개한다(scripts/style-hold.ts). 다른 까닭으로 다시 쓸 때는 같이 고친다
+  // run.ts가 글을 숨긴 채 쓰고 세션이 고쳐 공개한다(scripts/style-hold.ts). 다른 이유로 다시 쓸 때는 같이 고친다
   if (!reviewed.length) return { ...draft, reviewed: 0, rewritten: false };
   try {
     const second = await createMessage(client, {

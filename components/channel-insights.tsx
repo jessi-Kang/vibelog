@@ -470,7 +470,7 @@ function ReactionMultiples({ posts, en }: { posts: InsightPostView[]; en: boolea
 }
 
 // ---- 올린 주별로 보기 (12/16) ----
-// 올린 때가 다른 릴스를 같은 날째끼리 견준다 (lib/channel-cohort.ts). 값이 없는 칸은 비운다 — 짐작해 채우지 않는다.
+// 올린 때가 다른 릴스를 같은 날째끼리 비교한다 (lib/channel-cohort.ts). 값이 없는 칸은 비운다 — 짐작해 채우지 않는다.
 const shortDay = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
 const ageLabel = (a: number, en: boolean) => (en ? `Day ${a}` : `${a}일째`);
 
@@ -478,7 +478,7 @@ function CohortTable({ cohorts, en, onOpen }: { cohorts: Cohort[]; en: boolean; 
   const t = useTerms();
   const all = cohorts.flatMap((c) => c.rows.flatMap((r) => r.cells.flatMap((x) => (x.kind === "value" ? [x.v] : []))));
   const max = Math.max(1, ...all);
-  // 칸 색은 이 표에서 가장 큰 값에 견준 진하기 — 큰 값이 한눈에 보이게. 값이 0이면 칠하지 않는다
+  // 칸 색은 이 표에서 가장 큰 값에 비교한 진하기 — 큰 값이 한눈에 보이게. 값이 0이면 칠하지 않는다
   const tint = (v: number) => `rgba(94, 225, 195, ${(0.06 + 0.34 * Math.sqrt(v / max)).toFixed(3)})`;
   const cell = "border-l border-line px-1.5 py-2 text-center font-mono text-xs sm:px-2.5 sm:text-sm";
   return (
@@ -669,7 +669,7 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
   const sec = en ? "s" : "초";
   const title = (p: InsightPostView) => captionTitle(en ? (p.captionEn ?? p.caption) : p.caption);
   // 칸 안의 순서 — 좋음은 좋은 것부터, 약한 칸은 약한 것부터 (12/16, 번호 역순이라 기준이 읽히지 않았다).
-  // 훅 약함은 초반에 많이 넘긴 순, 전개 약함은 짧게 본 순, 좋음·둘 다 약함은 두 축을 그래프 폭에 견줘 더한 값으로
+  // 훅 약함은 초반에 많이 넘긴 순, 전개 약함은 짧게 본 순, 좋음·둘 다 약함은 두 축을 그래프 폭에 맞춰 더한 값으로
   const score = (d: { sx: number; wy: number }) => (ax - d.sx) / Math.max(1, x1 - x0) + (d.wy - ay) / Math.max(1, y1);
   const rank: Record<Quad, (a: (typeof pts)[number], b: (typeof pts)[number]) => number> = {
     good: (a, b) => score(b) - score(a),
@@ -1078,7 +1078,7 @@ function PostTable({ posts: all, tone, en, onOpen, rates = true }: { posts: Insi
                 </td>
                 <td className={`${TD} relative text-ink`}>
                   {v(p.latest.views)}
-                  {/* 재생 수끼리 견주는 막대 — 게시물별 재생 그래프를 대신한다. 숫자 줄 높이를 늘리지 않게 숫자 아래에 띄운다 (옆 칸 숫자와 가운데가 어긋났다) */}
+                  {/* 재생 수끼리 비교하는 막대 — 게시물별 재생 그래프를 대신한다. 숫자 줄 높이를 늘리지 않게 숫자 아래에 띄운다 (옆 칸 숫자와 가운데가 어긋났다) */}
                   <span className="absolute inset-x-2.5 top-[calc(50%+13px)] block h-1 rounded-full bg-panel2" aria-hidden>
                     <span className="block h-1 rounded-full" style={{ width: `${Math.max(4, ((p.latest.views ?? 0) / maxViews) * 100)}%`, background: colorOf(p) }} />
                   </span>
@@ -1150,7 +1150,7 @@ function PostTable({ posts: all, tone, en, onOpen, rates = true }: { posts: Insi
 // ---- 왼쪽 칸의 게시물 번호 목록 ----
 //
 // 그래프는 게시물을 #번호로만 부른다. 넓은 화면에서는 채널 카드 아래 빈 칸에 번호별 표지·캡션을 붙여 두어
-// 그래프를 읽으면서 어느 게시물인지 옆에서 견준다 (12/14). 좁은 화면은 왼쪽 칸이 없어 표가 그 일을 한다.
+// 그래프를 읽으면서 어느 게시물인지 옆에서 비교한다 (12/14). 좁은 화면은 왼쪽 칸이 없어 표가 그 일을 한다.
 
 function PostKey({ posts, en, onOpen, hot }: { posts: InsightPostView[]; en: boolean; onOpen: (p: InsightPostView) => void; hot?: string | null }) {
   const t = useTerms();
@@ -1365,7 +1365,7 @@ const HIGHLIGHT_TEST = new RegExp(HIGHLIGHT_RE.source);
 function NoteText({ text, posts, onOpen }: { text: string; posts: InsightPostView[]; onOpen: (p: InsightPostView) => void }) {
   // 형광펜(==…==)이 있으면 칠한 조각마다 칩을 그린다 — 번호 칩이 칠 안에 있어도 된다
   if (HIGHLIGHT_TEST.test(text)) return <HighlightText text={text} render={(s) => <NoteText text={s} posts={posts} onOpen={onOpen} />} />;
-  // 잇따른 번호("#4·#5·#7")는 "·" 대신 칩 사이 간격으로 가르고, 한 덩어리로 묶어 줄 끝에서 갈리지 않게 한다.
+  // 잇따른 번호("#4·#5·#7")는 "·" 대신 칩 사이 간격으로 구분하고, 한 덩어리로 묶어 줄 끝에서 갈리지 않게 한다.
   // 칩 사이 12px에 칩 폭 32px로 칩마다 누르는 자리 44px가 서로 겹치지 않는다
   const runs: (string | InsightPostView[])[] = [];
   for (const part of text.split(/(#\d+)/)) {
@@ -1828,7 +1828,7 @@ export function ChannelInsights({ channel, data: raw, known }: { channel: string
       {/* 좁은 화면은 두 칸씩, 칸 수가 홀수면 마지막 칸은 한 줄 전체. 넓은 화면은 다섯 칸이면 위 셋·아래 둘 — 한 줄에 다섯을 두던 때는 칸이 128px라 설명과 "지난 7일보다" 줄이 두 줄로 꺾였다 */}
       <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-6">
         {kpis.map(([ko, enL, n, d, prev], i) => {
-          // 7일 전에 읽은 7일 합과 견준다 — 값이 쌓이기 전에는 그리지 않는다
+          // 7일 전에 읽은 7일 합과 비교한다 — 값이 쌓이기 전에는 그리지 않는다
           const diff = n !== undefined && prev ? Math.round(((n - prev) / prev) * 100) : undefined;
           return (
             <div key={ko} className={`flex min-w-0 flex-col gap-1 rounded-lg border border-line bg-panel px-3 py-3 sm:px-4 sm:py-3.5 ${kpis.length % 2 === 1 && i === kpis.length - 1 ? "col-span-2" : "col-span-1"} ${kpis.length === 5 && i >= 3 ? "md:col-span-3" : kpis.length === 4 ? "md:col-span-3" : "md:col-span-2"}`}>

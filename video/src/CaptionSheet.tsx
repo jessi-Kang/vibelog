@@ -1,14 +1,14 @@
 /**
  * CaptionSheet — **검수용** 컴포지션. 발행 파이프라인은 쓰지 않는다.
  *
- * 자막 표시 방식 시안 (10/11). 실제 쇼츠의 대본·낱말 타이밍으로 자막만 그려 견준다.
+ * 자막 표시 방식 시안 (10/11). 실제 쇼츠의 대본·단어 타이밍으로 자막만 그려 비교한다.
  * 흐림은 쓰지 않는다. remocn의 자막 효과들에서 가져왔다:
- *   now        지금 — 낱말이 옅게(0.3) 있다가 말할 때 또렷해진다, 키워드는 켜지면 강조색 유지
+ *   now        지금 — 단어가 옅게(0.3) 있다가 말할 때 또렷해진다, 키워드는 켜지면 강조색 유지
  *   marker     문장이 통째로 뜨고, 키워드를 말하는 순간 형광펜이 칠해진다 (caption-marker)
- *   rise       낱말이 말하는 순간 바닥선 아래에서 올라온다 (caption-rise)
- *   pop        문장이 통째로 뜨고, 말하는 낱말이 강조색으로 살짝 커졌다 돌아온다 (caption-active-pop)
- *   underline  말하는 낱말 밑으로 막대가 따라간다 (caption-underline)
- *   word       한 번에 낱말 하나만 크게, 말할 때마다 튀어나온다 (caption-word-pop)
+ *   rise       단어가 말하는 순간 바닥선 아래에서 올라온다 (caption-rise)
+ *   pop        문장이 통째로 뜨고, 말하는 단어가 강조색으로 살짝 커졌다 돌아온다 (caption-active-pop)
+ *   underline  말하는 단어 밑으로 막대가 따라간다 (caption-underline)
+ *   word       한 번에 단어 하나만 크게, 말할 때마다 튀어나온다 (caption-word-pop)
  * 렌더: cd video && npx remotion render CaptionSheet out.mp4 --props=props.json
  */
 import React from "react";
@@ -33,9 +33,9 @@ const LABEL: Record<CaptionStyle, string> = {
   now: "지금",
   marker: "형광펜",
   rise: "아래에서 올라오기",
-  pop: "말하는 낱말 강조",
+  pop: "말하는 단어 강조",
   underline: "밑줄 따라가기",
-  word: "낱말 하나씩",
+  word: "단어 하나씩",
 };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;

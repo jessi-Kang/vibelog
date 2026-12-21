@@ -1,9 +1,9 @@
 /**
- * 목소리 설정 비교 (12/11) — 같은 영어 문장을 설정별로 녹음해 낱말 사이 쉼을 잰다.
- * 12/10 Eleven v4 설정(안정성 1·유사성 1·복제 강도 0)으로 바꾼 뒤 세 편의 영어 음성에서 낱말 사이 쉼이
+ * 목소리 설정 비교 (12/11) — 같은 영어 문장을 설정별로 녹음해 단어 사이 쉼을 잰다.
+ * 12/10 Eleven v4 설정(안정성 1·유사성 1·복제 강도 0)으로 바꾼 뒤 세 편의 영어 음성에서 단어 사이 쉼이
  * 지난 40편(45–65ms)의 2–3배(98–151ms)로 늘어 뚝뚝 끊겨 들렸다. 어느 설정이 원인인지 가린다.
- * 두 가지를 같이 잰다: ① ElevenLabs가 돌려준 글자 시각으로 낸 낱말 사이 쉼 ② 실제 소리의 무음 구간
- * (ffmpeg silencedetect) — 시각 기록만 어긋난 것인지, 소리에도 멎음이 있는지 가른다.
+ * 두 가지를 같이 잰다: ① ElevenLabs가 돌려준 글자 시각으로 낸 단어 사이 쉼 ② 실제 소리의 무음 구간
+ * (ffmpeg silencedetect) — 시각 기록만 어긋난 것인지, 소리에도 멎음이 있는지 구분한다.
  * 녹음 파일은 out/voice-try/에 남기고 워크플로가 아티팩트로 올린다. 커밋하지 않는다.
  */
 import fs from "node:fs";
@@ -30,7 +30,7 @@ const CONFIGS: { name: string; model: string; settings: Record<string, number | 
 type Alignment = { characters: string[]; character_start_times_seconds: number[]; character_end_times_seconds: number[] };
 
 function wordGaps(a: Alignment): { gapMs: number; share: number } {
-  // 문장마다 낱말로 묶어 낱말 사이 쉼과 말하는 몫을 잰다 (문장 사이 쉼은 빼고)
+  // 문장마다 단어로 묶어 단어 사이 쉼과 말하는 몫을 잰다 (문장 사이 쉼은 빼고)
   const words: { s: number; e: number; sent: number }[] = [];
   let sent = 0;
   let cur: { s: number; e: number } | null = null;
@@ -104,7 +104,7 @@ async function main() {
     const dur = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3]).toString());
     const sil = silences(mp3);
     console.log(
-      `${c.name.padEnd(18)} 길이 ${dur.toFixed(2)}초 · 낱말 사이 쉼(시각 기록) ${g.gapMs.toFixed(0)}ms · 말하는 몫 ${(g.share * 100).toFixed(0)}% · 실제 무음 ${sil.count}곳 ${sil.totalSec.toFixed(2)}초`,
+      `${c.name.padEnd(18)} 길이 ${dur.toFixed(2)}초 · 단어 사이 쉼(시각 기록) ${g.gapMs.toFixed(0)}ms · 말하는 몫 ${(g.share * 100).toFixed(0)}% · 실제 무음 ${sil.count}곳 ${sil.totalSec.toFixed(2)}초`,
     );
   }
 }

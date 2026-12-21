@@ -60,8 +60,8 @@ export interface PublishPost {
 
 /**
  * 발행 전 검사 전부 — 표현 검사("강")와 제목·소제목 꼴 검사(scripts/post-shape.ts, 12/17).
- * 꼴 검사는 앞선 글의 제목과 견주므로 날짜와 이 글의 파일(자기 자신은 빼고 견준다)을 받는다.
- * intro 글은 꼴 검사에서 TITLE_RULE 꼴만 본다(소개 글 제목은 형식이 달라 최근 제목과 견주지 않는다).
+ * 꼴 검사는 앞선 글의 제목과 견주므로 날짜와 이 글의 파일(자기 자신은 빼고 비교한다)을 받는다.
+ * intro 글은 꼴 검사에서 TITLE_RULE 꼴만 본다(소개 글 제목은 형식이 달라 최근 제목과 비교하지 않는다).
  */
 export function publishHits(date: string, file: string, p: PublishPost, ...more: (string | undefined)[]): StyleHit[] {
   const intro = file.includes("/devlog/") && /^intro:\s*true/m.test(safeRead(file));

@@ -1,12 +1,12 @@
 /**
  * 성과 탭의 읽을거리 — 그래프에 그린 값에서 잘된 게시물·약한 게시물·달라진 흐름을 찾아 문장으로 쓴다 (12/16).
  * 모델을 부르지 않고 규칙으로 쓴다(밤 실행 비용이 들지 않는다). 판정 기준은 채널로그 반응 판정과 같다 —
- * 이 채널 릴스의 중앙값과 견주고, 10% 넘게 차이 날 때만 다르다고 말한다 (lib/channel-insights.ts `VERDICT_BAND`).
+ * 이 채널 릴스의 중앙값과 비교하고, 10% 넘게 차이 날 때만 다르다고 말한다 (lib/channel-insights.ts `VERDICT_BAND`).
  * 문장 속 "#번호"는 화면이 게시물을 여는 단추로 바꾼다.
  *
  * 짧은 기간·적은 편수로 단정하지 않는다 (12/16). 게시물 반응은 몇 편이 크게 튀는 꼬리가 긴 분포라 한 편의 값이
  * 다음 편에서 평균 쪽으로 돌아오기 쉽고, 3편 대 3편은 순위 검정(Mann-Whitney)으로 완전히 갈려도 양쪽 p가 0.10이라
- * 차이라고 말할 수 없다. 그래서 묶음끼리 견주는 문장(달라진 것)은 묶음마다 4편 이상일 때만 쓰고, 릴스가 10편이 안 되면
+ * 차이라고 말할 수 없다. 그래서 묶음끼리 비교하는 문장(달라진 것)은 묶음마다 4편 이상일 때만 쓰고, 릴스가 10편이 안 되면
  * 몇 편·언제 올린 값인지와 달라질 수 있다는 말을 같이 둔다(`basis`). 기준과 출처는 .claude/skills/channel-plan/SKILL.md "기준".
  */
 import { VERDICT_BAND, type InsightPostView, type InsightsView } from "./channel-insights";
@@ -33,9 +33,9 @@ const MIN_PLAYS = 100;
 /** 이만큼 길면 "다른 릴스보다 길다"고 따로 말한다 */
 const STANDOUT = 1.5;
 const YOUNG_DAYS = 3;
-/** 묶음끼리 견줄 때 묶음마다 이만큼 — 4편 대 4편부터 순위 검정의 양쪽 p가 0.05 아래로 내려갈 수 있다 */
+/** 묶음끼리 비교할 때 묶음마다 이만큼 — 4편 대 4편부터 순위 검정의 양쪽 p가 0.05 아래로 내려갈 수 있다 */
 const MIN_GROUP = 4;
-/** 이보다 적으면 문장이 몇 편의 값인지 밝힌다 — 채널로그 반응 판정이 견주는 최근 같은 형식 편수와 같다 */
+/** 이보다 적으면 문장이 몇 편의 값인지 밝힌다 — 채널로그 반응 판정이 비교하는 최근 같은 형식 편수와 같다 */
 const TENTATIVE_UNDER = 10;
 const mdKST = (iso: string) => {
   const d = new Date(Date.parse(iso) + 9 * 3600_000);
@@ -115,7 +115,7 @@ export function insightNotes(view: InsightsView, now = Date.now()): InsightNotes
       en: `${joinEn(both)} had high skip rates (${span(both.map(skip))}% ${skipEn}) and short watch times (${span(both.map(watch))}s).`,
     });
 
-  // 달라진 것 — 최근 4편과 그 전 4편의 평균 시청 중앙값을 견준다 (묶음마다 MIN_GROUP편)
+  // 달라진 것 — 최근 4편과 그 전 4편의 평균 시청 중앙값을 비교한다 (묶음마다 MIN_GROUP편)
   const byTime = [...reels].sort((a, b) => a.postedAt.localeCompare(b.postedAt));
   const recent = byTime.slice(-MIN_GROUP);
   const before = byTime.slice(0, -MIN_GROUP).slice(-MIN_GROUP);
@@ -131,7 +131,7 @@ export function insightNotes(view: InsightsView, now = Date.now()): InsightNotes
       });
   }
 
-  // 해 볼 것 — 최근 3편 중 둘 넘게 약한 칸이면, 그 칸에서 가장 잘된 릴스와 견줘 볼 곳을 짚는다
+  // 해 볼 것 — 최근 3편 중 둘 넘게 약한 칸이면, 그 칸에서 가장 잘된 릴스와 비교해 볼 곳을 짚는다
   const last3 = byTime.slice(-3);
   const recentBoth = last3.filter((p) => both.includes(p));
   const recentBody = last3.filter((p) => skip(p) <= ms && watch(p) < mw);
@@ -139,14 +139,14 @@ export function insightNotes(view: InsightsView, now = Date.now()): InsightNotes
     const ref = [...reels].sort((a, b) => skip(a) - skip(b))[0];
     notes.push({
       kind: "try",
-      ko: `${skipKo}이 가장 낮은 #${ref.n}(${skip(ref)}%)과 ${join(recentBoth)}의 첫 장면을 견줘 보세요.`,
+      ko: `${skipKo}이 가장 낮은 #${ref.n}(${skip(ref)}%)과 ${join(recentBoth)}의 첫 장면을 비교해 보세요.`,
       en: `Compare the opening of ${joinEn(recentBoth)} with #${ref.n}, which had the lowest skip rate (${skip(ref)}%).`,
     });
   } else if (recentBody.length >= 2) {
     const ref = [...reels].sort((a, b) => watch(b) - watch(a))[0];
     notes.push({
       kind: "try",
-      ko: `가장 오래 본 #${ref.n}(${watch(ref)}초)과 ${join(recentBody)}의 중간 전개를 견줘 보세요.`,
+      ko: `가장 오래 본 #${ref.n}(${watch(ref)}초)과 ${join(recentBody)}의 중간 전개를 비교해 보세요.`,
       en: `Compare the middle of ${joinEn(recentBody)} with #${ref.n}, which held viewers the longest (${watch(ref)}s).`,
     });
   }

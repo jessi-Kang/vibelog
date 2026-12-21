@@ -21,7 +21,7 @@ export function englishPart(file: string, raw: string): string {
     const texts: string[] = [];
     const walk = (v: unknown, key = "") => {
       if (typeof v === "string") {
-        // 영어 값: 한글이 없고 낱말이 셋 이상인 문장 (id·주소·날짜는 빼고)
+        // 영어 값: 한글이 없고 단어가 셋 이상인 문장 (id·주소·날짜는 빼고)
         if (!/[가-힣]/.test(v) && /[a-z]{2,}(?:\s+\S+){2,}/i.test(v) && !/^https?:/.test(v) && key !== "id") texts.push(v);
       } else if (Array.isArray(v)) v.forEach((x) => walk(x, key));
       else if (v && typeof v === "object") Object.entries(v).forEach(([k, x]) => walk(x, k));

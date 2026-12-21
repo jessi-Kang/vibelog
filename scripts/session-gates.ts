@@ -14,7 +14,7 @@ export function styleGate(what: string, ...texts: (string | undefined)[]) {
     throw new Error(`${what} 문장이 표현 검사(한국어·영어)에 걸렸습니다 — 고쳐서 다시 올린다\n${hits.map((h) => `「${h.match}」 ${h.sentence}\n  → ${h.rule.why}`).join("\n")}`);
 }
 
-/** 제목·소제목 꼴 검사(scripts/post-shape.ts) — 글은 앞선 글 제목과 견주고, 리서치는 TITLE_RULE 꼴만 본다 (12/17) */
+/** 제목·소제목 꼴 검사(scripts/post-shape.ts) — 글은 앞선 글 제목과 비교하고, 리서치는 TITLE_RULE 꼴만 본다 (12/17) */
 export function shapeGate(what: string, hits: ReturnType<typeof postShapeHits>) {
   if (hits.length) throw new Error(`${what} 제목·소제목이 꼴 검사에 걸렸습니다 — 고쳐서 다시 올린다\n${hits.map((h) => `「${h.match}」 ${h.sentence}\n  → ${h.rule.why}`).join("\n")}`);
 }

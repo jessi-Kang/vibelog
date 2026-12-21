@@ -75,7 +75,7 @@ async function svgSamples(dir: string): Promise<string[]> {
 
 /**
  * 밝은 테마(paper) 그림 색 후보 (12/11). 흰 면 + 아주 옅은 초록 옆면은 거의 흰 영상 바탕(#EFF1F4)에 묻혀
- * 옅은 초록 조각만 떠 그림이 빛바래 보였다. 그 전의 회색은 칙칙했다. 그 사이 밝기를 견준다.
+ * 옅은 초록 조각만 떠 그림이 빛바래 보였다. 그 전의 회색은 칙칙했다. 그 사이 밝기를 비교한다.
  */
 const PAPER_TONES: Record<string, string> = {
   now: "pure white (#FFFFFF) main surfaces, darker side faces in a very pale tint of the accent color (#D6EDE6), small details in a soft tint (#A8D5C7); no gray areas at all",

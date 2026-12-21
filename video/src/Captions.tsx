@@ -101,7 +101,7 @@ export const Captions: React.FC<{
           lineHeight: th.keyword === "marker" ? 1.42 : 1.3,
           wordBreak: "keep-all",
           // 줄 나눔(koLines)이 없는 옛 대본만 여기서 꺾인다. balance는 두 줄을 같은 길이로
-          // 맞추느라 한 덩어리 말을 갈랐다 — 훅과 같이 앞에서부터 채우고 낱말 하나만 남는 것만 막는다
+          // 맞추느라 한 덩어리 말을 갈랐다 — 훅과 같이 앞에서부터 채우고 단어 하나만 남는 것만 막는다
           textWrap: "pretty",
           // 글자 그림자(다크 검은 그림자·라이트 흰 글로우)는 하이라이트 상자
           // 주변이 뿌옇게 번져 보여 제거. 자막은 폰 프레임 아래

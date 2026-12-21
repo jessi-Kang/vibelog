@@ -117,7 +117,7 @@ export function FeedClient({
   for (const d of items) counts[d.repo] = (counts[d.repo] ?? 0) + 1;
   const groupOf = new Map(projects.map((p) => [p.slug, p.group]));
   // 제목·요약으로 찾기 (12/15) — 67편을 출처로만 거를 수 있어 글을 찾으려면 끝까지 훑어야 했다.
-  // 한국어·영어 둘 다에서 찾는다(화면 언어와 다른 말로 기억할 수 있다). 띄어 쓴 낱말은 모두 들어 있어야 한다
+  // 한국어·영어 둘 다에서 찾는다(화면 언어와 다른 말로 기억할 수 있다). 띄어 쓴 단어는 모두 들어 있어야 한다
   const [q, setQ] = useState("");
   const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matches = (d: FeedItem) => {

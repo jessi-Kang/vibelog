@@ -38,13 +38,13 @@ export interface ChannelRecord {
   video?: string;
   /**
    * images 가운데 https 주소가 아니어서 받지 않은 개수 — 사본을 뜨기 전에 버려져 imageFailures에 세지 않는다.
-   * 작업 기록은 라우트가 이 값이 있으면 거절한다: 그림 없는 기록 25건을 볼 때 보낸 쪽이 안 붙인 것인지 여기서 버린 것인지 가를 수 없었다 (12/20)
+   * 작업 기록은 라우트가 이 값이 있으면 거절한다: 그림 없는 기록 25건을 볼 때 보낸 쪽이 안 붙인 것인지 여기서 버린 것인지 구분할 수 없었다 (12/20)
    */
   imagesRejected?: number;
   /** 작업 기록 종류 (lib/worklog.ts WORKLOG_TYPES) — 작업 기록 채널만 보낸다. 모르는 값은 그대로 두고 라우트가 거절한다 */
   type?: string;
   /**
-   * 작업 기록에 그림이 없는 까닭 (lib/worklog.ts WORKLOG_NO_IMAGE) — 작업 기록은 그림이 있거나 이 칸이 있어야 받는다(12/21).
+   * 작업 기록에 그림이 없는 이유 (lib/worklog.ts WORKLOG_NO_IMAGE) — 작업 기록은 그림이 있거나 이 칸이 있어야 받는다(12/21).
    * 모르는 값은 그대로 두고 라우트가 거절한다
    */
   noImage?: string;

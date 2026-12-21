@@ -68,7 +68,7 @@ const SAMPLES: { spec: DiagramSpec; said: string }[] = [
     said: "AI와 나눈 말이 84곳에 남아 있었습니다.",
   },
   {
-    // 겹친 값이 한글 낱말이면 원 아래로 — 안에 욱여넣던 자리 (10/11 vibelog)
+    // 겹친 값이 한글 단어면 원 아래로 — 안에 욱여넣던 자리 (10/11 vibelog)
     spec: {
       kind: "sets",
       labels: ["소개 글에 쓴 것", "숨겨야 할 정답", "파일 위치"],
