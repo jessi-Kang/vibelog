@@ -328,7 +328,7 @@ function mdComponents(strips: DocImage[][], figures: Record<string, DocImage>, p
       }
       return <p className="m-0 mt-3 text-md leading-[1.75] text-ink-soft">{children}</p>;
     },
-    ul: ({ children }) => <ul className="m-0 mt-3 flex list-disc flex-col gap-1.5 pl-5 text-md leading-[1.7] text-ink-soft marker:text-muted">{children}</ul>,
+    ul: ({ children, className }) => <ul className={`m-0 mt-3 flex list-disc flex-col gap-1.5 pl-5 text-md leading-[1.7] text-ink-soft marker:text-muted ${className ?? ""}`}>{children}</ul>,
     ol: ({ children }) => <ol className="m-0 mt-3 flex list-decimal flex-col gap-1.5 pl-5 text-md leading-[1.7] text-ink-soft marker:text-muted">{children}</ol>,
     strong: ({ children }) => <strong className="font-bold text-ink">{children}</strong>,
     a: ({ href, children }) =>
