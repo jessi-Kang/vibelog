@@ -212,10 +212,15 @@ const Inner: React.FC<MotionSheetProps> = ({ script, timing }) => {
       <AbsoluteFill style={{ transform: `translateY(${liftOf(scene, a)}px)` }}>
         {scene === 1 && <S1 th={th} a={a} />}
         {scene === 2 && <S2 th={th} a={a} />}
-        {scene === 3 && <S3 th={th} a={a} />}
+        {scene === 3 && (
+          // 서랍·서버·브라우저 묶음 잉크가 80–909로 가운데보다 45px 왼쪽이라, 서랍이 물러나는 동안 오른쪽으로 옮긴다
+          <AbsoluteFill style={{ transform: `translateX(${45 * P(a, 13.8, 0.8)}px)` }}>
+            <S3 th={th} a={a} />
+          </AbsoluteFill>
+        )}
         {scene === 4 && (
-          // 다가간 브라우저가 자막 자리를 덮지 않게 무대 아래를 자른다
-          <AbsoluteFill style={{ clipPath: "inset(0 0 470px 0)" }}>
+          // 다가간 브라우저가 자막 자리를 덮지 않게 아래를 흐리게 지운다 — 곧은 선으로 자르면 화면 중간에서 잘린 물건처럼 보였다
+          <AbsoluteFill style={{ maskImage: "linear-gradient(to bottom, #000 0, #000 1250px, transparent 1450px)", WebkitMaskImage: "linear-gradient(to bottom, #000 0, #000 1250px, transparent 1450px)" }}>
             <S4 th={th} a={a} />
           </AbsoluteFill>
         )}
@@ -233,7 +238,8 @@ const S1: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   const v = P(a, 4.2, 0.55);
   const d = P(a, 6.04, 0.5);
   const line = P(a, 6.84, 0.45);
-  const vx = lerp(1300, 330, v);
+  // 혼자 있을 땐 가운데, 문서가 들어오면 왼쪽으로 비켜 둘이 한 묶음으로 가운데에 선다
+  const vx = d > 0 ? lerp(540, 330, d) : lerp(1300, 540, v);
   return (
     <>
       <div
@@ -286,7 +292,7 @@ const S2: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   return (
     <div style={{ position: "absolute", inset: 0, transform: `translateX(${dx}px)` }}>
       {/* 서랍 앞판이 문서보다 위에 그려져 문서가 안으로 들어간다 */}
-      <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 ${1920 - 1030}px 0)` }}>
+      <div style={{ position: "absolute", inset: 0, clipPath: sink > 0 ? `inset(0 0 ${1920 - 1030}px 0)` : undefined }}>
         <Doc th={th} x={lerp(780, 540, toCenter)} y={sink > 0 ? lerp(890, 1150, sink) : lerp(1020, 890, toCenter)} />
       </div>
       {/* 서랍 — 아래에서 밀려 올라오지 않고 제자리에서 커지며 나타난다 (자막 밑을 지나가면 엉성했다) */}
@@ -430,7 +436,7 @@ const S4: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   const corner = P(a, 22.85, 0.8);
   const v1 = P(a, 23.96, 0.35);
   const v2 = P(a, 24.8, 0.35);
-  const x = lerp(WEB.x, 540, grow);
+  const x = lerp(WEB.x + 45, 540, grow);
   const y = lerp(WEB.y, 1000, grow);
   const w = lerp(WEB.w, 920, grow);
   const h = lerp(WEB.h, 820, grow);
@@ -505,11 +511,12 @@ const S5: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   return (
     <>
       <div style={{ position: "absolute", inset: 0, background: th.panel, clipPath: `circle(${r}px at 540px 1020px)` }} />
-      <Doc th={th} x={lerp(540, 380, q)} y={1020} s={1.3} pen={pen} o={iris} />
+      {/* 문서(폭 283)·틈 118·고리(320)를 한 묶음으로 화면 가운데에 둔다 — 문서 380·고리 800일 때 묶음이 60px 오른쪽이었다 */}
+      <Doc th={th} x={lerp(540, 320, q)} y={1020} s={1.3} pen={pen} o={iris} />
       <div
         style={{
           position: "absolute",
-          left: 640,
+          left: 580,
           top: 1020 - 160,
           width: 320,
           height: 320,
@@ -539,7 +546,7 @@ const S6: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   const sweep = c01((a - 30.0) / 1.4);
   const sw = glide(sweep);
   const n = Math.round(10 * sw);
-  const cx = lerp(800, 540, move);
+  const cx = lerp(740, 540, move);
   const R = lerp(160, 300, move);
   const C = 2 * Math.PI * (R - 10);
   return (
