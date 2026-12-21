@@ -12,6 +12,7 @@
  */
 import React from "react";
 import { FONT_SANS } from "./theme";
+import { breakAfter, gluedBreak } from "../../scripts/shorts-types";
 
 let ctx: CanvasRenderingContext2D | null = null;
 
@@ -94,11 +95,61 @@ export const Fitted: React.FC<{ fit: Fit }> = ({ fit }) => (
  */
 export type HookLayout = { size: number; rows: number[][] };
 
+/**
+ * 크기를 바꾸지 않고 줄 수와 끊는 자리만 고른다 (12/22) — 콜드오픈 사고 한 줄, 삽질 카드 제목처럼 브라우저가
+ * 앞에서부터 채워 접던 제목은 "확인 한 번으로 10분 동안 제보가 계속 / 들어감"처럼 끝 줄에 한 단어만 떨어졌다.
+ * 줄 수를 가장 적게, 그 안에서 한 덩어리 말을 가르지 않고(gluedBreak), 끝 줄에 한 단어만 두지 않고,
+ * 줄 길이 차이가 가장 작은 나눔을 고른다. 폭에 드는 나눔이 없으면 null(브라우저가 접는다).
+ */
+export function evenRows(
+  text: string,
+  opts: { size: number; width: number; weight?: number; family?: string; maxLines?: number; tracking?: number },
+): string[] | null {
+  const { size, width, weight = 700, family = FONT_SANS, maxLines = 3, tracking = 0 } = opts;
+  const words = text.split(/\s+/).filter(Boolean);
+  const n = words.length;
+  if (n < 2) return null;
+  // tracking은 letter-spacing(em) — 캔버스 폭에는 들어가지 않아 글자 수만큼 더한다
+  const w = (from: number, to: number) => {
+    const s = words.slice(from, to).join(" ");
+    return textWidth(s, size, weight, family) + [...s].length * tracking * size;
+  };
+  const splits: number[][] = [];
+  const walk = (start: number, acc: number[]) => {
+    splits.push(acc);
+    if (acc.length + 1 >= maxLines) return;
+    for (let i = start; i < n; i++) walk(i + 1, [...acc, i]);
+  };
+  walk(1, []);
+  let best: { cuts: number[]; score: number[] } | null = null;
+  for (const cuts of splits) {
+    const bounds = [0, ...cuts, n];
+    const widths = bounds.slice(0, -1).map((b, k) => w(b, bounds[k + 1]));
+    if (Math.max(...widths) > width) continue;
+    const glued = cuts.filter((c) => gluedBreak(words[c - 1], words[c])).length;
+    // 한 단어만 든 줄 수 — 끝 줄뿐 아니라 첫 줄("Taps / did nothing")도 센다
+    const lastAlone = bounds.slice(0, -1).filter((b, k) => bounds[k + 1] - b === 1).length;
+    const ragged = Math.max(...widths) - Math.min(...widths);
+    // 쉼표 뒤에서 끊으면 줄 길이 차이를 글자 여섯 개만큼, 이음 끝("~면", "~어도") 뒤는 세 개만큼 봐준다
+    const marks = cuts.reduce((a, c) => a + breakAfter(words[c - 1]) * 1.5, 0);
+    const score = [cuts.length, glued, lastAlone, Math.round(ragged / (size * 2)) - marks, ragged];
+    if (!best || better(score, best.score)) best = { cuts, score };
+  }
+  if (!best) return null;
+  const bounds = [0, ...best.cuts, n];
+  return bounds.slice(0, -1).map((b, k) => words.slice(b, bounds[k + 1]).join(" "));
+}
+
 /** 앞 항목부터 비교해 작은 쪽이 낫다 */
 function better(a: number[], b: number[]): boolean {
   for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) return a[k] < b[k];
   return false;
 }
+
+/** 훅 줄 중 가장 짧은 줄이 가장 긴 줄의 이 비율 이상이면 고르다고 본다 */
+const HOOK_EVEN = 0.72;
+/** 고른 줄을 찾느라 줄이는 글자 크기의 바닥 — 편마다 훅 크기가 크게 달라지지 않게 */
+const EVEN_MIN = 104;
 
 export function hookLayout(opts: {
   words: string[];
@@ -133,7 +184,7 @@ export function hookLayout(opts: {
     // 수 다음 단어와 떼지 않는다 — "두 / 번", "둘 / 다"처럼 수와 세는 말이 갈리면 뜻이 끊긴다
     /^(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|몇|둘|셋|넷|[\d,]+)$/.test(words[i - 1] ?? "");
   const bestAt = (size: number) => {
-    let best: { cuts: number[]; score: number[] } | null = null;
+    let best: { cuts: number[]; score: number[]; even: number } | null = null;
     for (const cuts of splits) {
       const bounds = [0, ...cuts, n];
       const widths = bounds.slice(0, -1).map((b, k) => rowWidth(b, bounds[k + 1], size));
@@ -144,8 +195,11 @@ export function hookLayout(opts: {
       const ragged = Math.max(...widths) - Math.min(...widths);
       // 줄 길이 차이는 글자 두 개 폭 단위로 먼저 본다 — 대본이 끊은 자리를 지키느라 "끝없이" 한 단어만 가운데 줄에
       // 남는 것보다 고른 줄이 낫다. 차이가 비슷하면 대본이 끊은 자리를 따른다
-      const score = [cuts.length, badCut, lastAlone, Math.round(ragged / (size * 2)), offMeaning, ragged];
-      if (!best || better(score, best.score)) best = { cuts, score };
+      // 꾸미는 말 뒤("토큰을 안 / 넣었는데")에서 끊은 자리 — 크기를 줄일 이유로는 치지 않고 나눔을 고를 때만 본다
+      // 한국어만 본다 — 영어 훅은 "Open / my portfolio,"처럼 짧은 줄이 생겨 앞보다 나빠졌다
+      const glued = cuts.filter((c) => /[가-힯]/.test(words[c - 1]) && gluedBreak(words[c - 1], words[c])).length;
+      const score = [cuts.length, badCut, glued, lastAlone, Math.round(ragged / (size * 2)), offMeaning, ragged];
+      if (!best || better(score, best.score)) best = { cuts, score, even: Math.min(...widths) / Math.max(...widths) };
     }
     return best;
   };
@@ -153,7 +207,17 @@ export function hookLayout(opts: {
   // 줄이지 않는다 — 편마다 글자 크기가 달라 보이는 것이 이 일을 시작한 이유다.
   // 끝내 없으면 들어가는 가장 큰 크기의 가장 나은 나눔을 쓴다
   let fallback: { size: number; cuts: number[] } | null = null;
-  for (let size = base; size >= min; size -= 4) {
+  // 줄 길이가 고른 나눔을 먼저 찾는다 — 가장 짧은 줄이 가장 긴 줄의 HOOK_EVEN 이상이면 고르다고 본다.
+  // 132px에서는 "토큰을 안 / 넣었는데 경력이 / 보였어요."처럼 가운데 줄만 길게 나와, 글자를 조금 줄여서라도
+  // 고른 줄을 쓴다. EVEN_MIN 아래로는 줄이지 않는다
+  for (let size = base; size >= EVEN_MIN; size -= 4) {
+    const best = bestAt(size);
+    if (best && best.score[1] === 0 && best.even >= HOOK_EVEN) {
+      fallback = { size, cuts: best.cuts };
+      break;
+    }
+  }
+  if (!fallback) for (let size = base; size >= min; size -= 4) {
     const best = bestAt(size);
     if (!best) continue;
     fallback ??= { size, cuts: best.cuts };
@@ -176,6 +240,16 @@ export function hookLayout(opts: {
   if (wider) {
     const bounds = [0, ...wider.cuts, n];
     return { size: min, rows: bounds.slice(0, -1).map((b, k) => Array.from({ length: bounds[k + 1] - b }, (_, j) => b + j)) };
+  }
+  // 네 줄에도 안 들면 줄을 더 늘려 고르게 나눈다 — 앞에서부터 채우던 때는 "cut / out"처럼 한 단어 줄이 생겼다
+  for (let lines = maxLines + 2; lines <= n; lines++) {
+    splits = [];
+    walk(1, [], lines);
+    const more = bestAt(min);
+    if (more) {
+      const bounds = [0, ...more.cuts, n];
+      return { size: min, rows: bounds.slice(0, -1).map((b, k) => Array.from({ length: bounds[k + 1] - b }, (_, j) => b + j)) };
+    }
   }
   // 그래도 안 되면 — 앞에서부터 채운다 (대본 검사가 26자를 넘으면 다시 쓰게 하므로 드물다)
   const rows: number[][] = [[]];
