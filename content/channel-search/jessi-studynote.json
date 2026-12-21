@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-20T00:22:33.419Z",
+  "updatedAt": "2026-12-21T00:54:07.331Z",
   "property": "sc-creator-profile:instagram.com/jessi_studynote",
   "window": {
-    "from": "2026-11-21",
-    "to": "2026-12-18",
+    "from": "2026-11-22",
+    "to": "2026-12-19",
     "clicks": 0,
-    "impressions": 30,
-    "position": 9
+    "impressions": 33,
+    "position": 9.3
   },
   "types": {
     "web": {
       "clicks": 0,
-      "impressions": 30,
-      "position": 9
+      "impressions": 33,
+      "position": 9.3
     },
     "image": {
       "clicks": 0,
@@ -61,6 +61,12 @@
       "clicks": 0,
       "impressions": 6,
       "position": 7.3
+    },
+    {
+      "date": "2026-12-19",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 11.7
     }
   ],
   "queries": [
@@ -69,6 +75,12 @@
       "clicks": 0,
       "impressions": 7,
       "position": 10.9
+    },
+    {
+      "query": "とぅしごかるけよ",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 19
     },
     {
       "query": "エイン 韓国語",
@@ -81,6 +93,12 @@
       "clicks": 0,
       "impressions": 1,
       "position": 13
+    },
+    {
+      "query": "トゥシゴカセヨ",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 5
     },
     {
       "query": "今から食べるよ 韓国語",
@@ -105,6 +123,13 @@
       "position": 9.6
     },
     {
+      "url": "https://www.instagram.com/p/DgxwfGZCM1T/",
+      "code": "DgxwfGZCM1T",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 9.5
+    },
+    {
       "url": "https://www.instagram.com/reel/Dg2hiQiBs2A/",
       "code": "Dg2hiQiBs2A",
       "clicks": 0,
@@ -116,13 +141,6 @@
       "clicks": 0,
       "impressions": 1,
       "position": 1
-    },
-    {
-      "url": "https://www.instagram.com/p/DgxwfGZCM1T/",
-      "code": "DgxwfGZCM1T",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 3
     },
     {
       "url": "https://www.instagram.com/reel/Dg28OW7MScd/",
