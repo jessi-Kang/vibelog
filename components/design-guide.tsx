@@ -243,7 +243,18 @@ function DocTable({ children }: { children?: ReactNode }) {
   );
 }
 
-function mdComponents(strips: DocImage[][], prefix: string, first: boolean): Components {
+/** md 그림 주소를 figures 열쇠로 — 화면의 src는 한글이 퍼센트 인코딩되어 온다 */
+function figureKey(src: string): string {
+  let p = src.replace(/^\.\//, "");
+  try {
+    p = decodeURIComponent(p);
+  } catch {
+    /* 그대로 */
+  }
+  return p;
+}
+
+function mdComponents(strips: DocImage[][], figures: Record<string, DocImage>, prefix: string, first: boolean): Components {
   const hid = (c: ReactNode) => slug(prefix, c);
   return {
     h1: ({ children }) => (
@@ -275,7 +286,17 @@ function mdComponents(strips: DocImage[][], prefix: string, first: boolean): Com
       ) : (
         <span>{children}</span>
       ),
-    img: () => null,
+    // 본문 그림 (12/21) — 원문이 문단 사이에 넣은 그림. 레포에 있는 것만 그림 라우트로 받아 칸 폭에 맞춰 그리고, 누르면 원본을 연다
+    img: ({ src, alt }) => {
+      const im = typeof src === "string" ? figures[figureKey(src)] : undefined;
+      if (!im) return null;
+      return (
+        <a href={imgSrc(im)} target="_blank" rel="noopener" className="mt-1 block">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={imgSrc(im)} alt={alt ?? ""} loading="lazy" decoding="async" className="block h-auto w-full rounded-lg border border-line bg-panel2" />
+        </a>
+      );
+    },
     code: ({ children }) => <code className="rounded-sm bg-panel2 px-1 py-px font-mono text-[0.88em] text-ink [overflow-wrap:anywhere]">{children}</code>,
     pre: ({ children }) => <pre className="m-0 mt-3 overflow-x-auto rounded-lg border border-line bg-bg p-3 text-sm">{children}</pre>,
     blockquote: ({ children }) => <blockquote className="m-0 mt-3 border-l-2 border-line-strong pl-4">{children}</blockquote>,
@@ -286,12 +307,12 @@ function mdComponents(strips: DocImage[][], prefix: string, first: boolean): Com
   } as Components;
 }
 
-function Part({ md, images, prefix, first }: { md: string; images: Record<string, DocImage[]>; prefix: string; first: boolean }) {
+function Part({ md, images, figures, prefix, first }: { md: string; images: Record<string, DocImage[]>; figures: Record<string, DocImage>; prefix: string; first: boolean }) {
   const { md: marked, strips } = useMemo(() => withMarkers(dropPointers(md), images), [md, images]);
   return (
     <div data-part className="contents">
       {/* 원문 속 HTML 주석(<!-- 값 표 시작 … -->)은 GitHub 화면처럼 그리지 않는다 — 원문에 다른 HTML 태그는 없다 */}
-      <ReactMarkdown skipHtml remarkPlugins={REMARK} components={mdComponents(strips, prefix, first)}>
+      <ReactMarkdown skipHtml remarkPlugins={REMARK} components={mdComponents(strips, figures ?? {}, prefix, first)}>
         {marked}
       </ReactMarkdown>
     </div>
@@ -387,7 +408,7 @@ export function DesignGuide({
           {en && <p className="m-0 mt-3 text-xs text-muted">This document is in Korean.</p>}
           <article lang="ko" className="post-body mt-6 flex flex-col [overflow-wrap:anywhere]">
             {doc.parts.map((p, i) => (
-              <Part key={p.file} md={p.md} images={p.images} prefix={`${doc.key}-${i}`} first={i === 0} />
+              <Part key={p.file} md={p.md} images={p.images} figures={p.figures} prefix={`${doc.key}-${i}`} first={i === 0} />
             ))}
           </article>
         </>

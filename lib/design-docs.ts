@@ -43,6 +43,8 @@ export const designCanonical = (channel: string) => Object.keys(DESIGN_DOCS).fin
 
 /** 그림을 받을 수 있는 폴더 — 그림 라우트(app/api/design-docs/img)가 이 밖의 경로를 거절한다 */
 export const IMAGE_DIRS = ["design-system/gallery", "longform/design-system/gallery/png"] as const;
+/** 문서 본문이 `![](경로)`로 넣은 그림의 폴더 (12/21) — 경로는 그 md 파일 자리에서 센다 */
+export const FIGURE_DIRS = ["design-system/principles", "design-system/figures", "longform/design-system/figures"] as const;
 export const IMAGE_FILES = ["design-system/catalog.jpg"] as const;
 
 export interface DocImage {
@@ -57,6 +59,21 @@ export interface DesignDocPart {
   md: string;
   /** 제목 줄(그대로) → 그 절 끝에 붙일 그림 */
   images: Record<string, DocImage[]>;
+  /** 본문 그림 — md에 적힌 주소(퍼센트 인코딩을 푼 것) → 레포 안 그림. 여기 없는 그림은 그리지 않는다 */
+  figures: Record<string, DocImage>;
+}
+
+/** md 속 그림 주소를 레포 안 경로로 — md 파일이 있는 폴더에서 센다. 바깥 주소·위로 올라가는 경로는 버린다 */
+export function figurePath(file: string, src: string): string | undefined {
+  if (!src || /^[a-z]+:|^\/|\.\./i.test(src)) return undefined;
+  const dir = file.includes("/") ? file.slice(0, file.lastIndexOf("/") + 1) : "";
+  let p = src.replace(/^\.\//, "");
+  try {
+    p = decodeURIComponent(p);
+  } catch {
+    return undefined;
+  }
+  return dir + p;
 }
 
 export interface DesignDoc {
@@ -165,12 +182,20 @@ export async function getDesignDocs(channel: string): Promise<DesignDoc[] | unde
     const gallery: Record<string, DocImage[]> = {};
     for (const d of IMAGE_DIRS) gallery[d] = await listImages(d).catch(() => []);
     const catalog = await fileImage(IMAGE_FILES[0]);
+    const figures: Record<string, string> = {};
+    for (const d of FIGURE_DIRS) for (const im of await listImages(d).catch(() => [])) figures[im.path] = im.v;
     return await Promise.all(
       defs.map(async (d) => {
         const parts = await Promise.all(
           d.files.map(async (file) => {
             const md = await readText(file);
-            return { file, md, images: placeImages(file, md, gallery, catalog) };
+            // 이 파일이 넣은 그림만 넘긴다
+            const mine: Record<string, DocImage> = {};
+            for (const m of md.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)) {
+              const p = figurePath(file, m[1]);
+              if (p && figures[p]) mine[figurePath("", m[1])!] = { path: p, v: figures[p], name: p.split("/").pop()! };
+            }
+            return { file, md, images: placeImages(file, md, gallery, catalog), figures: mine };
           }),
         );
         return { key: d.key, ko: d.ko, en: d.en, parts, ...(await history(d.files)) };
@@ -186,7 +211,7 @@ export async function getDesignDocs(channel: string): Promise<DesignDoc[] | unde
 export function allowedImagePath(p: string): boolean {
   if (!/^[\p{L}\p{N}_./-]{1,200}$/u.test(p) || p.includes("..")) return false;
   if ((IMAGE_FILES as readonly string[]).includes(p)) return true;
-  return IMAGE_DIRS.some((d) => p.startsWith(`${d}/`) && !p.slice(d.length + 1).includes("/") && /\.(png|jpe?g)$/i.test(p));
+  return [...IMAGE_DIRS, ...FIGURE_DIRS].some((d) => p.startsWith(`${d}/`) && !p.slice(d.length + 1).includes("/") && /\.(png|jpe?g)$/i.test(p));
 }
 
 export async function fetchImage(p: string): Promise<Response> {
