@@ -65,7 +65,7 @@ export function AsideToggle() {
       aria-label={label}
       aria-expanded={!ctx.closed}
       title={label}
-      className="hit relative -ml-2 hidden h-11 w-9 flex-none items-center justify-center rounded-md text-muted transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent lg:flex"
+      className="hit relative -ml-2 hidden h-11 w-9 flex-none items-center justify-center rounded-md text-accent transition-colors hover:bg-panel2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent lg:flex"
     >
       <svg viewBox="0 0 24 24" width={20} height={20} aria-hidden fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
