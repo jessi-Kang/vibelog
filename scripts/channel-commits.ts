@@ -45,8 +45,8 @@ export function channelsForFiles(cfg: Pick<ChannelRepo, "channel" | "paths">, fi
 const TYPE_OF: Record<string, WorklogType> = { feat: "feat", design: "feat", asset: "feat", fix: "fix", docs: "flow", chore: "flow", test: "check" };
 
 /**
- * 커밋 메시지를 작업 기록으로. 작업 기록 탭은 받은 문장을 줄글로 그리고 명사로 맺은 문장을 받지 않는데(lib/worklog-check.ts),
- * 커밋 제목은 "~옮김"처럼 명사로 맺는 꼴이라 caption에 넣지 않는다 — 본문(무엇을 왜 했나)이 caption이고 제목은 title에만 둔다.
+ * 커밋 메시지를 작업 기록으로. 작업 기록 탭은 받은 문장을 줄글로 그리는데,
+ * 커밋 제목은 "~옮김"처럼 짧게 줄인 꼴이라 caption에 넣지 않는다 — 본문(무엇을 왜 했나)이 caption이고 제목은 title에만 둔다.
  * 본문은 72자 안팎에서 접어 쓰므로 빈 줄로 나뉜 문단 안의 줄은 띄어쓰기로 잇고, 목록의 `- `는 떼어 한 줄씩 둔다.
  */
 export function commitToWorklog(message: string): { type: WorklogType; title: string; caption: string } {

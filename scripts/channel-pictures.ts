@@ -12,11 +12,10 @@
  *    나란히 둔 새 그림 기준이다 — 먼저 `split` 명령으로 새 그림을 만들어 보고 marks를 정한다.
  *  - figures: 화면이 없는 일(렌더 순서, 판단 갈래)을 그린 다이어그램. 데브로그 삽화와 같은 검증기(scripts/figure-types.ts)를 지난다.
  *    [{section, after, alt, altEn, svg, svgEn, caption?, captionEn?}] — 라벨의 숫자는 그 섹션 본문에 있어야 한다.
- * caption은 scripts/flavor-rule.ts CAPTION_FLAVOR_RULE(그림 설명의 말맛)을 따른다 — 명사로 맺으면 거절한다.
+ * caption은 scripts/flavor-rule.ts CAPTION_FLAVOR_RULE(그림 설명의 말맛)을 따른다.
  * 둘 다 API를 부르지 않는다. 그림이 이해를 돕는 자리에만 넣고, 넣을 자리가 없으면 넣지 않는다.
  */
 import { parseSections } from "../lib/content";
-import { nounEnding } from "./flavor-rule";
 import { isBlobMedia, type PostVideo } from "../lib/post-video";
 import { captionEchoesBody, FigError, splitParas, toFigure, type PostFigure } from "./figure-types";
 
@@ -106,7 +105,6 @@ export async function channelImages(draft: unknown, records: { key: string; imag
     const caption = str(x.caption);
     const captionEn = str(x.captionEn);
     if (!caption || !captionEn) throw new Error(`${what}: caption·captionEn을 쓴다`);
-    if (nounEnding(caption)) throw new Error(`${what}: 캡션이 명사로 맺는다 ("${caption.slice(-12)}") — 말하듯 맺는다 (CAPTION_FLAVOR_RULE)`);
     if (captionEchoesBody(caption, koText) || captionEchoesBody(captionEn, enText)) throw new Error(`${what}: 설명이 본문 문장을 되풀이한다 — 그림에서 보이는 것을 쓴다`);
     let width = Number(x.width);
     let height = Number(x.height);
@@ -138,7 +136,6 @@ export function channelFigures(draft: unknown, ko: string, en: string): PostFigu
     if (!alt || !altEn) throw new Error(`${what}: alt·altEn(그림을 못 보는 사람이 읽을 설명)을 쓴다`);
     const caption = str(x.caption);
     const captionEn = str(x.captionEn);
-    if (caption && nounEnding(caption)) throw new Error(`${what}: 캡션이 명사로 맺는다 — 말하듯 맺거나 비워 둔다 (CAPTION_FLAVOR_RULE)`);
     if ((caption && captionEchoesBody(caption, koText)) || (captionEn && captionEchoesBody(captionEn, enText))) throw new Error(`${what}: 설명이 본문 문장을 되풀이한다 — 비워 두거나 그림에서 보이는 것을 쓴다`);
     try {
       const node = toFigure(str(x.svg), koText);
