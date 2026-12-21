@@ -8,6 +8,7 @@
  *
  * 사용: npx tsx scripts/render.ts <repo> <date> [ko|en|both]
  */
+import { renderStageProblems } from "./stage-plan";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -124,6 +125,15 @@ export async function renderShort(
   if (fs.existsSync(commitSrc)) {
     fs.copyFileSync(commitSrc, path.join(publicDir, "commit-art.png"));
     artFiles.commit = "commit-art.png";
+  }
+
+  // 무대(움직임 연출) 렌더 전 검사 — 실제 단어 시각으로 배치를 다시 계산해, 부품이 화면 밖으로 잘리거나 자막 자리를
+  // 덮거나 묶음이 가운데에서 밀리는 문장은 대본이 같이 낸 다른 그림으로 그린다. 다른 그림이 없으면 무대를 그대로 둔다
+  for (const [i, probs] of renderStageProblems(script, timing, lang)) {
+    const l = script.lines[i];
+    const alt = !!(l.screen || l.find || l.diagram || l.art || l.icon || l.motif);
+    console.warn(`[render] ${lang} #${i} 무대 검사: ${probs.join(" / ")}${alt ? " — 다른 그림으로 그린다" : ""}`);
+    if (alt) delete l.stage;
   }
 
   const propsFile = path.join(publicDir, `props.${lang}.json`);
