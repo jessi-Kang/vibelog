@@ -4,7 +4,7 @@
   "after": 0,
   "alt": "글 맨 아래에 있는 링크 주소에 꼬리표를 붙여 다른 글로 보내고, 통계에서 꼬리표 붙은 방문만 골라 다른 글로 넘어간 방문이 몇 번인지 보는 흐름",
   "altEn": "The end-of-post link carries a tag to another post, and filtering the stats to tagged visits gives the number of people who moved on.",
-  "caption": "누른 횟수는 안 쌓여서 링크에 꼬리표를 달고 그 방문만 골라 봐요",
+  "caption": "누른 횟수는 볼 수 없어서 링크에 꼬리표를 달고 그 방문만 골라 봐요",
   "captionEn": "Clicks aren't counted, so the link carries a tag and only tagged visits are counted",
   "node": {
    "tag": "svg",
