@@ -25,6 +25,7 @@ import type { ProjectIcon } from "../../lib/project-icon";
 import { DiagramScene } from "./Diagram";
 import { MotifScene } from "./Motif";
 import { IconScene } from "./IconScene";
+import { BoardScene, type BoardEvent } from "./Board";
 import { Enter, enterEffects } from "./Enter";
 import { TapPhone } from "./TapPhone";
 import {
@@ -59,6 +60,8 @@ export type ShipItProps = {
   artFiles?: Record<string, string> | null;
   /** 훅 헤드라인 단어 움직임 — 검수·시안용. 없으면 기본(HookCard) */
   hookMotion?: "rise" | "fade" | "still";
+  /** 판 움직임 — 검수·시안용 (Board.tsx) */
+  boardMotion?: "camera" | "expand";
   /** 레포가 고른 테마 이름 (vibelog.json "theme") — 없으면 terminal */
   theme?: string | null;
   /** 화면별 녹화 구간 (readyAt 기준 초) — 문장의 screen과 매칭. 없으면 시간순 */
@@ -74,6 +77,9 @@ export type ShipItProps = {
         aspect?: number;
         /** 이 정류장에서 링크를 눌렀다 — 누른 자리·시각 (scripts/record.ts) */
         tap?: { x: number; y: number; at: number; after: number; to: string };
+        /** 녹화기가 확인했다 — missed면 이 화면을 쓰지 않는다 (scripts/record.ts) */
+        checked?: boolean;
+        missed?: string;
       }[]
     | null;
 };
@@ -86,7 +92,8 @@ type Kind =
   | "end"
   | "art"
   | "diagram"
-  | "plain";
+  | "plain"
+  | "board";
 
 interface Seg {
   kind: Kind;
@@ -123,6 +130,8 @@ interface Seg {
   icon?: ProjectIcon;
   /** art 장면이 보여 줄 생성 그림 파일 (public/ 안) */
   art?: string;
+  /** board 장면 — 이 블록 동안 문장마다 밝히는 칸 (화면 시각) */
+  steps?: BoardEvent[];
 }
 
 /** 이 문장이 가리킨 글자 (en은 findEn 우선) */
@@ -224,6 +233,8 @@ export function buildSegments(
       focusY?: number;
       aspect?: number;
       tap?: { x: number; y: number; at: number; after: number; to: string };
+      checked?: boolean;
+      missed?: string;
     }
   >,
   /** 커밋 장면 그림 (public/ 밑 파일명) — git 아이콘 하나만 뜨던 장면을 대신한다 */
@@ -240,7 +251,29 @@ export function buildSegments(
     motif?: MotifName;
     icon?: ProjectIcon;
     art?: string;
+    steps?: BoardEvent[];
   }[] = [];
+  // **녹화기가 확인한 정류장만 쓴다** (12/21). 녹화가 정류장마다 checked를 적기 시작한 뒤의 편은, 글자를 못
+  // 찾았거나 여러 곳에 있었거나 화면 끝의 링크 글자를 잡은 정류장(missed)을 쓰지 않고 그 문장의 판·그림을
+  // 띄운다. 짝이 없는 블록에 아무 녹화나 붙이던 것도 그만둔다 — 문장과 관계없는 화면이 나갔다(12/10 apart).
+  // 그 전 녹화는 표시가 없어 예전대로 그린다
+  const strict = !!segMap && [...segMap.values()].some((m) => m.checked);
+  const matchOf = (line: ShortsScript["lines"][number] | undefined) => {
+    if (!segMap) return undefined;
+    const scr = line?.screen;
+    const f = findOf(line, lang);
+    const tp = tapOf(line, lang);
+    if (scr) {
+      return (
+        (tp ? segMap.get(tapKey(scr, f)) : undefined) ??
+        (f ? segMap.get(`${scr}\u0000${f}`) : undefined) ??
+        segMap.get(scr)
+      );
+    }
+    if (f) for (const [k, m] of segMap) if (k.split("\u0000")[1] === f) return m;
+    return undefined;
+  };
+  const steps = script.board?.steps.length ?? 0;
   // 커밋 콜드오픈 — 내레이션 전 무음 구간을 터미널 장면이 채운다
   if (coldOpen > 0) raw.push({ kind: "cold", from: 0 });
   /** 마지막 그림 블록이 그린 그림 묘사 — 같은 묘사를 이어 고른 문장은 그 블록을 잇는다 */
@@ -250,12 +283,18 @@ export function buildSegments(
     const art = line?.diagram ? undefined : artFor(s.index);
     // 다른 종류의 장면이 끼면 같은 그림이라도 새로 들어온다
     if (raw[raw.length - 1]?.kind !== "art") prevArtDesc = undefined;
-    const kind = kindOf(
-      line?.scene ?? "build",
-      !!art,
-      !!(line?.screen || findOf(line, lang)),
-      !!(line?.motif || line?.icon),
-    );
+    const wantsScreen = !!(line?.screen || findOf(line, lang));
+    const usable = wantsScreen && (!strict || !!(matchOf(line) && !matchOf(line)!.missed));
+    let kind = kindOf(line?.scene ?? "build", !!art, usable, !!(line?.motif || line?.icon));
+    // 판 칸이 있는 문장은 그림·아이콘·모티프·못 찾은 화면 대신 판을 띄운다 — 다이어그램과 찾은 화면이 앞선다
+    const step = line?.step != null && line.step >= 0 && line.step < steps ? line.step : undefined;
+    if (step != null && !line?.diagram && !usable && (kind === "phone" || kind === "art" || kind === "plain"))
+      kind = "board";
+    if (strict && kind === "phone" && !usable) kind = "plain";
+    // 쓰지 않을 화면은 블록에 싣지 않는다
+    const lineScreen = usable ? line?.screen : undefined;
+    const lineFind = usable ? findOf(line, lang) : undefined;
+    const lineTap = usable ? tapOf(line, lang) : undefined;
     let from = s.start + offset;
     // end 문장에 stat이 있으면 카운터가 먼저 박히고, 엔드카드는 그 뒤에
     // 들어온다 — 겹치면 마무리 화면이 어색하다
@@ -283,6 +322,10 @@ export function buildSegments(
         from: raw.length === 0 ? 0 : from,
         diagram: dia,
       });
+    } else if (kind === "board") {
+      // 판은 이어진 문장들이 한 블록을 쓴다 — 문장마다 다시 들어오지 않고 칸만 밝힌다
+      if (prevRaw?.kind === "board") prevRaw.steps!.push({ at: from, step: step! });
+      else raw.push({ kind: "board", from: raw.length === 0 ? 0 : from, steps: [{ at: from, step: step! }] });
     } else if (kind === "art" && art && prevRaw?.kind === "art" && !!line?.art && prevArtDesc === line.art) {
       // 바로 앞 문장과 같은 그림이면 앞 블록을 이어 둔다 — 같은 그림이 다시 들어오며 두 번 나온 것처럼
       // 보였다 (apart 12/10 편, 한 문장을 둘로 나누자 두 문장이 같은 그림을 이어받았다)
@@ -320,9 +363,9 @@ export function buildSegments(
       raw.push({
         kind,
         from: 0,
-        screen: line?.screen,
-        find: findOf(line, lang),
-        tap: tapOf(line, lang),
+        screen: lineScreen,
+        find: lineFind,
+        tap: lineTap,
       });
     } else if (
       raw[raw.length - 1].kind !== kind ||
@@ -332,32 +375,32 @@ export function buildSegments(
       // 문장("첫 화면의 숫자" → /, "글 주소도 7자리" → /log)이 한 블록으로
       // 합쳐져 둘 다 홈만 돌았다. 대본이 문장마다 화면을 고르는 의미가 없어진다
       (kind === "phone" &&
-        !!(line?.screen || findOf(line, lang)) &&
+        !!(lineScreen || lineFind) &&
         !!(raw[raw.length - 1].screen || raw[raw.length - 1].find) &&
-        (line?.screen !== raw[raw.length - 1].screen ||
-          findOf(line, lang) !== raw[raw.length - 1].find)) ||
+        (lineScreen !== raw[raw.length - 1].screen ||
+          lineFind !== raw[raw.length - 1].find)) ||
       // 링크를 누르는 문장은 제 블록에서 시작한다 — 앞 블록에 합치면 누르는 순간이 앞 문장에 걸린다.
       // 뒤 문장이 화면을 따로 고르지 않았으면 그대로 이어져 열린 화면을 더 보여 준다
-      (kind === "phone" && !!tapOf(line, lang))
+      (kind === "phone" && !!lineTap)
     ) {
       raw.push({
         kind,
         from,
-        screen: line?.screen,
-        find: findOf(line, lang),
+        screen: lineScreen,
+        find: lineFind,
         shot: line?.shot,
-        tap: tapOf(line, lang),
+        tap: lineTap,
       });
     } else if (
       !raw[raw.length - 1].screen &&
       !raw[raw.length - 1].find &&
-      (line?.screen || findOf(line, lang))
+      (lineScreen || lineFind)
     ) {
       // 화면 지정이 없던 블록은 뒤 문장의 지정을 받아 쓴다
-      raw[raw.length - 1].screen = line?.screen;
-      raw[raw.length - 1].find = findOf(line, lang);
+      raw[raw.length - 1].screen = lineScreen;
+      raw[raw.length - 1].find = lineFind;
       raw[raw.length - 1].shot = line?.shot;
-      raw[raw.length - 1].tap = tapOf(line, lang);
+      raw[raw.length - 1].tap = lineTap;
     }
   }
   if (raw.length === 0) raw.push({ kind: "end", from: 0 });
@@ -403,7 +446,7 @@ export function buildSegments(
         key = seg.screen;
         m = segMap.get(seg.screen);
       }
-      if (!m && segMap?.size) {
+      if (!m && segMap?.size && !strict) {
         // 화면 미지정 블록: 아직 가장 덜 쓴 녹화 화면을 골라 앞 블록과
         // 같은 화면만 반복되는 것을 피한다
         for (const [p, cand] of segMap) {
@@ -470,6 +513,7 @@ export const ShipIt: React.FC<ShipItProps> = ({
   videoStartSec = 0,
   artFiles = null,
   hookMotion,
+  boardMotion,
   theme = null,
   segments = null,
 }) => {
@@ -484,7 +528,7 @@ export const ShipIt: React.FC<ShipItProps> = ({
   const segMap = new Map(
     (segments ?? []).map((s) => [
       s.tap ? tapKey(s.path, s.find) : s.find ? `${s.path}\u0000${s.find}` : s.path,
-      { start: s.start, end: s.end, focusY: s.focusY, aspect: s.aspect, tap: s.tap },
+      { start: s.start, end: s.end, focusY: s.focusY, aspect: s.aspect, tap: s.tap, checked: s.checked, missed: s.missed },
     ]),
   );
   const segs = buildSegments(
@@ -621,6 +665,15 @@ export const ShipIt: React.FC<ShipItProps> = ({
                 th={th}
                 lang={lang}
                 fromSec={seg.from}
+              />
+            )}
+            {seg.kind === "board" && script.board && (
+              <BoardScene
+                board={script.board}
+                events={segs.flatMap((g) => g.steps ?? [])}
+                th={th}
+                lang={lang}
+                motion={boardMotion}
               />
             )}
             {seg.kind === "plain" && seg.icon && (
