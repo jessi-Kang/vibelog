@@ -68,7 +68,7 @@ const Doc: React.FC<{ th: ShortsTheme; x: number; y: number; s?: number; o?: num
       <div
         key={i}
         style={{
-          marginTop: 22,
+          marginTop: 33,
           height: 14,
           borderRadius: 7,
           width: `${w * 100 * (i === 3 ? Math.max(0.0001, 1 - pen) + pen * 1.4 : 1)}%`,
@@ -99,7 +99,8 @@ const Tag: React.FC<{ th: ShortsTheme; text: string; o: number }> = ({ th, text,
         fontWeight: 700,
         color: th.accentInk,
         background: th.accent,
-        padding: "10px 26px",
+        // 한글 잉크가 줄 상자 가운데보다 2px 아래 앉아(잰 값 위 20·아래 16) 위아래 안쪽 여백을 2px씩 바꾼다
+        padding: "8px 26px 12px",
         borderRadius: 30,
       }}
     >
@@ -130,7 +131,7 @@ const Browser: React.FC<{
       overflow: "hidden",
     }}
   >
-    <div style={{ height: 58, borderBottom: `3px solid ${th.line}`, display: "flex", alignItems: "center", gap: 14, paddingLeft: 24 }}>
+    <div style={{ height: 58, borderBottom: `3px solid ${th.line}`, display: "flex", alignItems: "center", gap: 14, paddingLeft: 21 }}>
       {[0, 1, 2].map((i) => (
         <div key={i} style={{ width: 16, height: 16, borderRadius: 8, background: th.line }} />
       ))}
@@ -164,6 +165,23 @@ const LockMark: React.FC<{ th: ShortsTheme; x: number; y: number; s: number; col
 
 /* ---------- 장면 ---------- */
 
+/** 장면 묶음을 올리는 거리 — 렌더한 화면의 잉크 범위를 재서 정했다 (12/22) */
+function liftOf(scene: number, a: number): number {
+  switch (scene) {
+    case 1:
+    case 2:
+      return -130;
+    case 3:
+      return lerp(-130, -72, P(a, 13.8, 0.8));
+    case 4:
+      return lerp(-72, -110, P(a, 19.7, 0.7));
+    case 5:
+      return -130;
+    default:
+      return lerp(-130, -203, P(a, 29.5, 0.6));
+  }
+}
+
 export const MotionSheet: React.FC<MotionSheetProps> = ({ script, timing }) => {
   const { fps } = useVideoConfig();
   return (
@@ -189,7 +207,9 @@ const Inner: React.FC<MotionSheetProps> = ({ script, timing }) => {
   return (
     <AbsoluteFill style={{ background: th.bg }}>
       <Background th={th} />
-      <AbsoluteFill style={{ transform: "translateY(-60px)" }}>
+      {/* 장면마다 그림 묶음을 위 알약 아래(231)와 자막 위(1607) 사이 가운데보다 30px 위(시각 중심)에 둔다 —
+          잉크 범위를 재서 정한 값. 이어지는 장면은 앞 장면 값에서 옮겨 가 같은 물건이 튀지 않는다 */}
+      <AbsoluteFill style={{ transform: `translateY(${liftOf(scene, a)}px)` }}>
         {scene === 1 && <S1 th={th} a={a} />}
         {scene === 2 && <S2 th={th} a={a} />}
         {scene === 3 && <S3 th={th} a={a} />}
@@ -240,14 +260,14 @@ const S1: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
         <line
           x1={640}
           y1={1020}
-          x2={lerp(640, 500, line)}
+          x2={lerp(640, 524, line)}
           y2={1020}
           stroke={th.accent}
           strokeWidth={6}
           strokeLinecap="round"
           opacity={line > 0 ? 1 : 0}
         />
-        {line > 0.95 && <path d="M512 996 L490 1020 L512 1044" fill="none" stroke={th.accent} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />}
+        {line > 0.95 && <path d="M542 996 L520 1020 L542 1044" fill="none" stroke={th.accent} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />}
       </svg>
       <Doc th={th} x={780} y={lerp(700, 1020, d)} o={c01(d * 2)} />
     </>
@@ -257,7 +277,7 @@ const S1: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
 /** ② 그 문서가(9.52) 비공개(10.12) 레포에 있어서 / 사이트에서는(11.64) 볼 수 없었습니다(12.6) */
 const S2: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   const toCenter = P(a, 8.44, 0.6);
-  const box = P(a, 9.9, 0.5);
+  const box = P(a, 9.5, 0.45);
   const sink = P(a, 10.3, 0.55);
   const lock = P(a, 10.85, 0.35);
   const pan = P(a, 11.55, 0.7);
@@ -266,22 +286,28 @@ const S2: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   return (
     <div style={{ position: "absolute", inset: 0, transform: `translateX(${dx}px)` }}>
       {/* 서랍 앞판이 문서보다 위에 그려져 문서가 안으로 들어간다 */}
-      <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 ${1920 - 1100}px 0)` }}>
-        <Doc th={th} x={lerp(780, 540, toCenter)} y={lerp(1020, 1240, sink)} />
+      <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 ${1920 - 1030}px 0)` }}>
+        <Doc th={th} x={lerp(780, 540, toCenter)} y={sink > 0 ? lerp(890, 1150, sink) : lerp(1020, 890, toCenter)} />
       </div>
+      {/* 서랍 — 아래에서 밀려 올라오지 않고 제자리에서 커지며 나타난다 (자막 밑을 지나가면 엉성했다) */}
       <div
         style={{
           position: "absolute",
           left: 540 - 220,
-          top: lerp(1700, 1100, box),
+          top: 1030,
           width: 440,
           height: 240,
           borderRadius: 30,
           background: th.panel2,
           border: `4px solid ${th.line}`,
+          opacity: box,
+          transform: `scale(${0.85 + 0.15 * box})`,
         }}
-      />
-      <LockMark th={th} x={540} y={lerp(1700, 1100, box) + 120} s={0.6 + 0.4 * lock} color={lock > 0 ? th.accent : th.panel2} />
+      >
+        <div style={{ position: "absolute", left: 150, right: 150, top: 26, height: 14, borderRadius: 7, background: th.line }} />
+      </div>
+      {/* 손잡이 줄 아래와 서랍 아래 끝 사이 가운데에서 3px 위 — 자물쇠는 아래 몸통이 무겁다 */}
+      {lock > 0 && <LockMark th={th} x={540} y={1167} s={0.7 + 0.3 * lock} />}
       {/* 옆 화면: 사이트 — 문서가 없다 */}
       <Browser th={th} x={540 + 1080} y={1020} w={760} h={620}>
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -314,7 +340,7 @@ const S3: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   const leg2 = P(a, 17.75, 0.85);
   const land = P(a, 18.6, 0.3);
   const boxX = lerp(540, BOX.x, zoom);
-  const boxY = lerp(1100 + 120, BOX.y, zoom);
+  const boxY = lerp(1092, BOX.y, zoom);
   const bs = lerp(1, 0.6, zoom);
   const at =
     leg2 > 0
@@ -423,7 +449,7 @@ const S4: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
                 fontFamily: FONT_SANS,
                 fontSize: 32,
                 fontWeight: 700,
-                padding: "12px 26px",
+                padding: "10px 26px 14px",
                 borderRadius: 30,
                 color: i === 0 && pick > 0.5 ? th.accentInk : th.muted,
                 background: i === 0 ? (pick > 0.5 ? th.accent : th.panel2) : th.panel2,
@@ -452,7 +478,7 @@ const S4: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
                 fontFamily: FONT_SANS,
                 fontSize: 26,
                 fontWeight: 700,
-                padding: "8px 18px",
+                padding: "7px 18px 9px",
                 borderRadius: 12,
                 border: `3px solid ${th.accent}`,
                 color: th.ink,
@@ -500,7 +526,8 @@ const S5: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
           transform: `scale(${0.7 + 0.3 * q})`,
         }}
       >
-        ?
+        {/* 물음표 잉크가 고리 가운데보다 10px 아래였다 (잰 값) */}
+        <span style={{ transform: "translateY(-10px)", display: "block" }}>?</span>
       </div>
     </>
   );
@@ -548,7 +575,7 @@ const S6: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
           position: "absolute",
           left: 0,
           right: 0,
-          top: 1020 + R + 30,
+          top: 1020 + R + 8,
           textAlign: "center",
           fontFamily: FONT_SANS,
           fontWeight: 800,
