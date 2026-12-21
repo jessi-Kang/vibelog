@@ -30,13 +30,14 @@ const API = "https://api.elevenlabs.io/v1";
 /**
  * 목소리 모델 — Eleven v4로 만들고, 실패하면(크레딧을 다 쓴 경우 등) 예전 모델 v2로 다시 만든다 (12/10).
  * 10/11에도 v4를 먼저 쓰게 했다가 같은 날 v2로 되돌렸는데, 12/10 v4를 설정값과 함께 다시 쓰기로 했다.
- * v4에는 style·speed가 없어 보내지 않는다. 대신 clone_strength(복제 강도, 0–1)가 있다 —
- * 전문가 복제 목소리(PVC)에만 먹는다. 한국어는 0.5, 영어는 0으로 둔다(ElevenLabs 문서도 0부터 시작하라고 한다).
+ * 값은 ElevenLabs 앱의 v4 설정 화면과 같게 둔다 (12/21): 안정성 Robust(1.0), 유사성 최대, 복제 강도 0,
+ * 언어 자동. 앱 화면에 없는 값(speaker boost·style·speed)은 보내지 않는다. 같은 문장을 앱에서 만들면 고르게
+ * 들리는데 파이프라인 녹음만 들뜨고 끝을 끌어서, 앱과 다른 값과 읽는 방식을 모두 걷어냈다.
  */
 const MODEL_V4 = "eleven_v4";
 const MODEL_V2 = "eleven_multilingual_v2";
-const VOICE_SETTINGS_V4 = { stability: 1, similarity_boost: 1, use_speaker_boost: true };
-const CLONE_STRENGTH = { ko: 0.5, en: 0 } as const;
+const VOICE_SETTINGS_V4 = { stability: 1, similarity_boost: 1 };
+const CLONE_STRENGTH = { ko: 0, en: 0 } as const;
 // v2 대비용 — docs/03-shorts-spec.md 승인 샘플 기준값 (2026-09-09 갱신). v4가 실패할 때만 쓴다
 const VOICE_SETTINGS = {
   stability: 0.5,
@@ -771,15 +772,15 @@ async function generateNarration(
   const mp3 = path.join(process.cwd(), narrationPath(script.repo, script.date, lang));
   fs.mkdirSync(path.dirname(mp3), { recursive: true });
 
-  // 12/11 전에 한 번에 읽혀 둔 녹음이 있으면 그대로 쓴다(예전 방식: 소리가 멎은 자리를 찾아 자른다)
-  const whole = await savedWholeTake(script, lang, spokenEach.join(SENTENCE_GAP));
-  let timing: ShortsTiming;
-  if (whole) {
-    timing = wholeTakeTiming(script, lang, sentences, lineIndexes, whole, mp3);
-  } else {
-    const clips = await sentenceClips(script, lang, spokenEach.map(endStop));
-    timing = joinClips(script, lang, sentences, clips, mp3);
-  }
+  // 내레이션 전체를 한 번에 읽힌다 (12/21) — ElevenLabs 앱에서 만들 때와 같은 방식이다.
+  // 12/11–12/20에는 문장마다 따로 읽혀 이어 붙였는데, 문장마다 첫머리에 힘이 들어가고 끝을 끌어
+  // 목소리가 들떠 들렸다. 앞뒤 문장·언어를 덧붙여도 고르게 되지 않았다. 쉼은 글자 시각 근처에서
+  // 소리가 실제로 멎은 자리를 찾아 넣고, 그런 자리가 없으면 넣지 않는다(말 도중을 자르지 않는다).
+  // 12/11 전에 한 번에 읽혀 저장해 둔 녹음이 있으면 그것을 먼저 쓴다.
+  const take =
+    (await savedWholeTake(script, lang, spokenEach.join(SENTENCE_GAP))) ??
+    (await cachedTts(script, lang, spokenEach.map(endStop).join(SENTENCE_GAP)));
+  const timing = wholeTakeTiming(script, lang, sentences, lineIndexes, take, mp3);
   fs.writeFileSync(
     path.join(process.cwd(), timingJsonPath(script.repo, script.date, lang)),
     JSON.stringify(timing, null, 2) + "\n",
