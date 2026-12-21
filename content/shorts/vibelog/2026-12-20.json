@@ -8,23 +8,13 @@
   "lines": [
     {
       "scene": "hook",
-      "ko": "채널 페이지에서 디자인 가이드를 바로 읽을 수 있습니다.",
+      "ko": "채널 페이지에서 디자인 가이드를 바로 읽을 수 있어요.",
       "en": "You can read my design guide right on the channel page.",
       "keywords": [
         "디자인 가이드를"
       ],
       "keywordsEn": [
         "design guide"
-      ],
-      "koLines": [
-        "채널 페이지에서",
-        "디자인 가이드를",
-        "바로 읽을 수 있습니다."
-      ],
-      "enLines": [
-        "You can read",
-        "my design guide right",
-        "on the channel page."
       ]
     },
     {
@@ -41,13 +31,13 @@
           }
         ]
       },
-      "ko": "스터디노트 영상을 만들 때 따르는 디자인 문서가 있거든요.",
-      "en": "I follow design docs when I make my Studynote videos.",
+      "ko": "스터디노트 영상은 정해 둔 디자인 문서를 따라 만들거든요.",
+      "en": "I make my Studynote videos by following a set of design docs.",
       "keywords": [
-        "디자인 문서가"
+        "디자인 문서를"
       ],
       "keywordsEn": [
-        "design docs"
+        "design docs."
       ]
     },
     {
@@ -64,13 +54,13 @@
           }
         ]
       },
-      "ko": "그 문서는 비공개 레포에 있어서 사이트에서는 볼 수 없었습니다.",
-      "en": "They live in a private repo, so the site couldn't show them.",
+      "ko": "지금까지는 그 문서가 비공개 레포에 있어서 사이트에서는 볼 수 없었습니다.",
+      "en": "Until now, those docs sat in a private repo, so the site couldn't show them.",
       "keywords": [
         "비공개 레포에"
       ],
       "keywordsEn": [
-        "private repo"
+        "private repo,"
       ]
     },
     {
@@ -130,79 +120,13 @@
           }
         ]
       },
-      "ko": "사이트 서버가 GitHub에서 그 문서를 직접 받아 옵니다.",
-      "en": "The site's server pulls them straight from GitHub.",
+      "ko": "이제는 사이트 서버가 GitHub에서 그 문서를 받아 와 채널 페이지 탭에 띄워요.",
+      "en": "The site's server pulls them from GitHub and shows them in a tab on the channel page.",
       "keywords": [
         "GitHub에서"
       ],
       "keywordsEn": [
-        "from GitHub."
-      ]
-    },
-    {
-      "scene": "build",
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "비공개 레포 원본",
-          "서버가 받기",
-          "10분 저장",
-          "채널 페이지"
-        ],
-        "labelsEn": [
-          "Private repo",
-          "Server fetches",
-          "Kept 10 min",
-          "Channel page"
-        ],
-        "icons": [
-          {
-            "name": "tabler:lock",
-            "paths": [
-              {
-                "d": "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"
-              },
-              {
-                "d": "M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4"
-              }
-            ]
-          },
-          {
-            "name": "tabler:server",
-            "paths": [
-              {
-                "d": "M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm0 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm4-7v.01M7 16v.01"
-              }
-            ]
-          },
-          {
-            "name": "tabler:clock",
-            "paths": [
-              {
-                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"
-              },
-              {
-                "d": "M12 7v5l3 3"
-              }
-            ]
-          },
-          {
-            "name": "tabler:layout",
-            "paths": [
-              {
-                "d": "M4 6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm0 9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm10-9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"
-              }
-            ]
-          }
-        ]
-      },
-      "ko": "받아 온 문서는 채널 페이지의 탭에 나와요.",
-      "en": "They show up in a tab on the channel page.",
-      "keywords": [
-        "채널 페이지의 탭에"
-      ],
-      "keywordsEn": [
-        "a tab"
+        "from GitHub"
       ]
     },
     {
@@ -211,34 +135,17 @@
       "find": "디자인 가이드",
       "findEn": "design guide",
       "shot": "focus",
-      "ko": "탭에서 두 문서 중 하나를 골라 읽습니다.",
-      "en": "Pick either of the two docs in that tab.",
-      "keywords": [
-        "두 문서 중"
-      ],
-      "keywordsEn": [
-        "two docs"
-      ]
-    },
-    {
-      "scene": "demo",
-      "screen": "/channels",
-      "find": "디자인 가이드",
-      "findEn": "design guide",
-      "shot": "focus",
-      "ko": "오른쪽 위에는 그 문서의 버전과 갱신일이 붙어 있습니다.",
-      "en": "The top right shows each doc's version and last update.",
+      "ko": "탭에서 두 문서 중 하나를 고르면 볼 수 있고, 오른쪽 위에 버전과 갱신일이 나옵니다.",
+      "en": "Pick either doc in the tab to read it, and the top right shows its version and last update.",
       "keywords": [
         "버전과 갱신일이"
       ],
       "keywordsEn": [
-        "version",
-        "last update."
+        "version and last update."
       ]
     },
     {
       "scene": "demo",
-      "statEn": "10 minutes",
       "icon": {
         "name": "tabler:clock",
         "paths": [
@@ -252,17 +159,16 @@
       },
       "motif": "late",
       "ko": "문서를 고치면 화면에는 언제 나올까요?",
-      "en": "How fast do edits show up?",
+      "en": "When I edit a doc, how soon does it show up?",
       "keywords": [
-        "언제 나올까요?"
+        "언제"
       ],
       "keywordsEn": [
-        "How fast"
+        "how soon"
       ]
     },
     {
       "scene": "demo",
-      "statEn": "10 minutes",
       "icon": {
         "name": "tabler:clock",
         "paths": [
@@ -275,43 +181,15 @@
         ]
       },
       "motif": "late",
-      "ko": "늦어도 10분 안이에요.",
-      "en": "Within 10 minutes.",
+      "stat": "10분",
+      "statEn": "10 minutes",
+      "ko": "늦어도 10분 안에 볼 수 있습니다.",
+      "en": "You'll see it within 10 minutes.",
       "keywords": [
-        "10분 안이에요."
+        "10분 안에"
       ],
       "keywordsEn": [
         "10 minutes."
-      ],
-      "stat": "10분"
-    },
-    {
-      "scene": "fail",
-      "diagram": {
-        "kind": "fork",
-        "labels": [
-          "표 머리글",
-          "위에 붙음",
-          "사라짐",
-          "표 안에서 내림",
-          "페이지를 내림"
-        ],
-        "labelsEn": [
-          "Table header",
-          "Stays on top",
-          "Disappears",
-          "Scroll the table",
-          "Scroll the page"
-        ],
-        "pick": 2
-      },
-      "ko": "디자인 문서에는 100줄이 넘는 표도 있습니다.",
-      "en": "Some tables in these docs run past 100 rows.",
-      "keywords": [
-        "100줄이 넘는 표도"
-      ],
-      "keywordsEn": [
-        "past 100 rows."
       ]
     },
     {
@@ -334,15 +212,13 @@
         ],
         "pick": 2
       },
-      "ko": "페이지를 내리면 표 맨 위 머리글이 같이 올라가 사라졌어요.",
-      "en": "Scroll down, and the header row slid off the top.",
+      "ko": "디자인 문서에는 100줄이 넘는 표도 있는데요, 페이지를 내리면 표 머리글이 같이 올라가서 무슨 칸인지 알 수 없었습니다.",
+      "en": "Some tables in the docs run past 100 rows, and when you scrolled, the header row slid away, so you couldn't tell the columns apart.",
       "keywords": [
-        "머리글이",
-        "사라졌어요."
+        "표 머리글이"
       ],
       "keywordsEn": [
-        "header row",
-        "slid off"
+        "header row"
       ]
     },
     {
@@ -402,145 +278,13 @@
           }
         ]
       },
-      "ko": "표 머리글과 똑같은 줄을 하나 더 만들었습니다.",
-      "en": "I added a copy of that header row.",
+      "ko": "그래서 머리글과 똑같은 줄을 하나 더 만들어서 표를 내리는 동안 메뉴 아래에 띄워 둡니다.",
+      "en": "So I made a copy of the header row that stays under the menu while you scroll the table.",
       "keywords": [
         "똑같은 줄을"
       ],
       "keywordsEn": [
-        "a copy"
-      ]
-    },
-    {
-      "scene": "fail",
-      "diagram": {
-        "kind": "beforeafter",
-        "labels": [
-          "페이지 내리기",
-          "머리글 사라짐",
-          "머리글 사본",
-          "화면 위에 붙음"
-        ],
-        "labelsEn": [
-          "Scroll page",
-          "Header gone",
-          "Header copy",
-          "Stays on top"
-        ],
-        "icons": [
-          {
-            "name": "tabler:arrow-down",
-            "paths": [
-              {
-                "d": "M12 5v14m6-6l-6 6m-6-6l6 6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:eye-off",
-            "paths": [
-              {
-                "d": "M10.585 10.587a2 2 0 0 0 2.829 2.828"
-              },
-              {
-                "d": "M16.681 16.673A8.7 8.7 0 0 1 12 18q-5.4 0-9-6q1.908-3.18 4.32-4.674m2.86-1.146A9 9 0 0 1 12 6q5.4 0 9 6q-1 1.665-2.138 2.87M3 3l18 18"
-              }
-            ]
-          },
-          {
-            "name": "tabler:copy",
-            "paths": [
-              {
-                "d": "M7 9.667A2.667 2.667 0 0 1 9.667 7h8.666A2.667 2.667 0 0 1 21 9.667v8.666A2.667 2.667 0 0 1 18.333 21H9.667A2.667 2.667 0 0 1 7 18.333z"
-              },
-              {
-                "d": "M4.012 16.737A2 2 0 0 1 3 15V5c0-1.1.9-2 2-2h10c.75 0 1.158.385 1.5 1"
-              }
-            ]
-          },
-          {
-            "name": "tabler:pin",
-            "paths": [
-              {
-                "d": "m15 4.5l-4 4L7 10l-1.5 1.5l7 7L14 17l1.5-4l4-4M9 15l-4.5 4.5M14.5 4L20 9.5"
-              }
-            ]
-          }
-        ]
-      },
-      "ko": "표를 내려 읽는 동안 그 줄은 메뉴 바로 아래에 떠 있습니다.",
-      "en": "It stays under the site menu as you scroll.",
-      "keywords": [
-        "메뉴 바로 아래에"
-      ],
-      "keywordsEn": [
-        "under the site menu"
-      ]
-    },
-    {
-      "scene": "fail",
-      "diagram": {
-        "kind": "beforeafter",
-        "labels": [
-          "페이지 내리기",
-          "머리글 사라짐",
-          "머리글 사본",
-          "화면 위에 붙음"
-        ],
-        "labelsEn": [
-          "Scroll page",
-          "Header gone",
-          "Header copy",
-          "Stays on top"
-        ],
-        "icons": [
-          {
-            "name": "tabler:arrow-down",
-            "paths": [
-              {
-                "d": "M12 5v14m6-6l-6 6m-6-6l6 6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:eye-off",
-            "paths": [
-              {
-                "d": "M10.585 10.587a2 2 0 0 0 2.829 2.828"
-              },
-              {
-                "d": "M16.681 16.673A8.7 8.7 0 0 1 12 18q-5.4 0-9-6q1.908-3.18 4.32-4.674m2.86-1.146A9 9 0 0 1 12 6q5.4 0 9 6q-1 1.665-2.138 2.87M3 3l18 18"
-              }
-            ]
-          },
-          {
-            "name": "tabler:copy",
-            "paths": [
-              {
-                "d": "M7 9.667A2.667 2.667 0 0 1 9.667 7h8.666A2.667 2.667 0 0 1 21 9.667v8.666A2.667 2.667 0 0 1 18.333 21H9.667A2.667 2.667 0 0 1 7 18.333z"
-              },
-              {
-                "d": "M4.012 16.737A2 2 0 0 1 3 15V5c0-1.1.9-2 2-2h10c.75 0 1.158.385 1.5 1"
-              }
-            ]
-          },
-          {
-            "name": "tabler:pin",
-            "paths": [
-              {
-                "d": "m15 4.5l-4 4L7 10l-1.5 1.5l7 7L14 17l1.5-4l4-4M9 15l-4.5 4.5M14.5 4L20 9.5"
-              }
-            ]
-          }
-        ]
-      },
-      "ko": "100줄 끝까지요.",
-      "en": "All 100 rows.",
-      "keywords": [
-        "끝까지요."
-      ],
-      "keywordsEn": [
-        "All 100 rows."
+        "copy of the header row"
       ]
     },
     {
@@ -560,34 +304,8 @@
         ]
       },
       "motif": "watch",
-      "ko": "다음에 디자인 문서가 고쳐지면 탭을 다시 열어 보려고 합니다.",
-      "en": "Next time the docs change, I'll open the tab again.",
-      "keywords": [
-        "탭을 다시 열어"
-      ],
-      "keywordsEn": [
-        "open the tab"
-      ]
-    },
-    {
-      "scene": "next",
-      "icon": {
-        "name": "tabler:calendar-time",
-        "paths": [
-          {
-            "d": "M11.795 21H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"
-          },
-          {
-            "d": "M14 18a4 4 0 1 0 8 0a4 4 0 1 0-8 0m1-15v4M7 3v4m-4 4h16"
-          },
-          {
-            "d": "M18 16.496V18l1 1"
-          }
-        ]
-      },
-      "motif": "watch",
-      "ko": "갱신일이 10분 안에 바뀌는지 확인하려고요.",
-      "en": "I want to see the date update within 10 minutes.",
+      "ko": "다음에 디자인 문서가 고쳐지면 갱신일이 10분 안에 바뀌는지 탭을 열어 볼게요.",
+      "en": "Next time the docs change, I'll open the tab to see if the date updates within 10 minutes.",
       "keywords": [
         "10분 안에"
       ],
@@ -597,13 +315,13 @@
     },
     {
       "scene": "end",
-      "ko": "디자인 원칙과 디자인 시스템이 채널 페이지 탭에 있습니다.",
-      "en": "Both design docs are on the channel page now.",
+      "ko": "디자인 원칙과 디자인 시스템은 채널 페이지 탭에서 볼 수 있습니다.",
+      "en": "You can read the design principles and the design system in the channel page tab.",
       "keywords": [
-        "디자인 원칙과 디자인 시스템이"
+        "채널 페이지 탭에서"
       ],
       "keywordsEn": [
-        "Both design docs"
+        "channel page tab."
       ]
     }
   ],
@@ -1989,5 +1707,6 @@
         "are on the channel page now."
       ]
     }
-  ]
+  ],
+  "edited": true
 }
