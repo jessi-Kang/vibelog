@@ -444,7 +444,9 @@ export function DesignGuide({
   const en = lang === "en";
 
   return (
-    <div ref={ref} className="flex min-h-[200px] flex-1 flex-col">
+    // 문서 안의 무엇이든 칸 오른쪽 밖으로 나가 페이지를 옆으로 넓히지 않게 자른다 — 폰에서 위아래로 밀 때 화면이 좌우로 흔들렸다 (12/21).
+    // clip은 스크롤 칸을 만들지 않아 안쪽 sticky·fixed(표 머리 복제본)는 그대로 움직인다
+    <div ref={ref} className="flex min-h-[200px] flex-1 flex-col [overflow-x:clip]">
       {!docs && !failed && <p className="m-0 text-sm text-muted"><T ko="문서를 불러오는 중" en="Loading" /></p>}
       {failed && <p className="m-0 text-sm text-muted"><T ko="문서를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요." en="Couldn't load the documents. Try again shortly." /></p>}
       {docs && doc && (
