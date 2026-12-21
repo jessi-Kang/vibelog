@@ -320,7 +320,7 @@ async function buildShorts(
   // 손으로 고친 문장(fix.json·edited)은 대본 검사를 거치지 않는다 — 자막이 두 줄을 넘는 문장을 알린다
   const wide = overflowCaptions(script.lines);
   if (wide.length > 0) {
-    console.warn(`[shorts] 자막이 두 줄에 안 드는 문장 ${wide.length}개: ${wide.map((w) => `#${w.index} ${w.lang}`).join(", ")} — 세 줄로 나갑니다`);
+    console.warn(`[shorts] 자막이 두 줄에 안 드는 문장 ${wide.length}개: ${wide.map((w) => `#${w.index} ${w.lang}`).join(", ")} — 영상에서는 두 줄씩 나눠 띄웁니다`);
   }
 
   // 생성 그림 — 하나를 크게 보여 줄 문장마다 (10/11, 둥근 평면 · 강조색 한 가지, 투명 배경).
