@@ -640,10 +640,11 @@ function breakMark(end: string): number {
  */
 function bindsNext(end: string): boolean {
   const last = end.charCodeAt(end.length - 1) - 0xac00;
-  const joins = /(면|는데요?|지만|니까|거나|든지)[,，]?$/.test(end);
+  // 목적격 조사 을·를도 받침 ㄹ로 끝나지만 꾸미는 말이 아니다("미니맵을 / 누르면")
+  const joins = /(면|는데요?|지만|니까|거나|든지|을|를)[,，]?$/.test(end);
   return (
     (!joins && last >= 0 && last < 11172 && [4, 8].includes(last % 28)) ||
-    /^(그|이|저|새|각|몇|매|한|두|세|네|다른|모든|이런|그런)$/.test(end) ||
+    /^(그|이|저|새|각|몇|매|한|두|세|네|다른|모든|이런|그런|안|못|잘|더|또|꼭|다시|바로|먼저|계속|아직|이미|같이)$/.test(end) ||
     /^(the|a|an|each|every|of|to|for|from|at|in|on|by|with|that|this|my|your|its|their|and|or|but|so)$/i.test(end)
   );
 }
@@ -657,6 +658,16 @@ function leansBack(prev: string, next: string): boolean {
   // 한국어 문장 속 영어 이름 두 단어("Eleven / v2에서")
   if (/^[A-Za-z0-9.]+$/.test(prev) && /^[A-Za-z0-9]/.test(next) && /[가-힯]/.test(next)) return true;
   return /(아|어|여|해|려|워|와|져|쳐|게|지|고)$/.test(prev) && /^(주|준|줄|두|둔|둘|놓|보|본|버리|버린|있|없|싶|않|못|말)/.test(next);
+}
+
+/** 두 단어 사이에서 줄을 끊으면 한 덩어리 말이 갈리는가 — 자막·훅·삽질 카드 제목이 같이 쓴다 */
+/** 이 단어 뒤가 끊기 좋은 자리인가 (쉼표 2, 이음 끝 1) — 제목 줄 나눔이 같이 쓴다 */
+export function breakAfter(end: string): number {
+  return breakMark(end);
+}
+
+export function gluedBreak(prev: string, next: string): boolean {
+  return bindsNext(prev) || leansBack(prev, next);
 }
 
 /** 쪽을 나눌 때 쓰는 한 줄 폭 — 940px 칸에 52px 한글이 18자 든다. 검사용 17은 넘친 줄을 다 잡으려고 낮춘 값이라

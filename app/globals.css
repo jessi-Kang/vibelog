@@ -137,9 +137,13 @@ html {
   color: var(--color-ink);
   word-break: keep-all;
   font-size: 14px;
+  /* 화면 밖으로 나간 것이 하나라도 있으면 폰 브라우저가 페이지를 그만큼 넓혀 헤더까지 좌우로 흔들린다 (12/22).
+     둘 다 있어야 막힌다 — body에만 두면 넓어진 폭이 그대로다. 원인은 .claude/skills/qa/scripts/check-overflow.mjs가 찾는다 */
+  overflow-x: hidden;
 }
 
 body {
+  overflow-x: clip;
   min-height: 100dvh;
   font-size: var(--text-base);
 }
@@ -195,14 +199,16 @@ html {
 }
 /* 아이콘 버튼 둘을 2px 사이로 붙여 둘 때(.hit-pair — 공유·눈) 가운데로 넓힌 44px 칸은 서로 12px 겹친다.
    두 버튼 사이 한가운데를 경계로, 앞 버튼은 왼쪽으로, 뒤 버튼은 오른쪽으로 44px을 넓혀 겹치지 않게 한다.
-   버튼이 하나만 있으면(숨긴 것에는 공유가 없다) 그대로 가운데 (12/18) */
+   버튼이 하나만 있으면(숨긴 것에는 공유가 없다) 그대로 가운데 (12/18).
+   화면 끝에 붙는 자리(글 제목 옆)는 뒤 버튼을 오른쪽으로 14px 넓힐 여백이 없어 페이지가 3–6px 넓어지고
+   폰에서 좌우로 흔들렸다 — --pair-shift만큼 경계를 왼쪽으로 옮겨 44px을 화면 안에 둔다 (12/22) */
 .hit-pair > :first-child:not(:only-child) .hit::after {
   left: auto;
-  right: calc(var(--pair-gap, 2px) / -2);
+  right: calc(var(--pair-gap, 2px) / -2 + var(--pair-shift, 0px));
   translate: 0 -50%;
 }
 .hit-pair > :last-child:not(:only-child) .hit::after {
-  left: calc(var(--pair-gap, 2px) / -2);
+  left: calc(var(--pair-gap, 2px) / -2 - var(--pair-shift, 0px));
   translate: 0 -50%;
 }
 

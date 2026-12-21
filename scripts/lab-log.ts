@@ -564,7 +564,7 @@ export async function runLabLogs(date: string, runLines: RunLine[]): Promise<num
       const styleLeft = publishHits(date, path.join("content", "lab", topic.slug, `${date}.md`), d, ...d.images.map((x) => x.caption));
       if (styleLeft.length) {
         runLines.push({
-          text: `block    · ${topic.slug}/${date} 표현·제목 꼴 검사에 걸린 문장 ${styleLeft.length}개 — 랩로그를 내지 않았습니다`,
+          text: `block    · ${topic.slug}/${date} 표현·제목 꼴 검사에 걸린 문장 ${styleLeft.length}개 — 랩로그를 올리지 않았습니다`,
           textEn: `block    · ${topic.slug}/${date} withheld — ${styleLeft.length} sentence(s) failed the Korean style check`,
           kind: "fail",
         });

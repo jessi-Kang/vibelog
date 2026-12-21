@@ -2,9 +2,9 @@
  {
   "section": "did",
   "after": 1,
-  "alt": "AI가 쓴 글을 다른 AI가 커밋 메시지와 대조하고, 더 많이 말했으면 다시 쓰게 하며, 그래도 남으면 그날은 글을 내지 않는 흐름도.",
+  "alt": "AI가 쓴 글을 다른 AI가 커밋 메시지와 대조하고, 더 많이 말했으면 다시 쓰게 하며, 그래도 남으면 그날은 글을 올리지 않는 흐름도.",
   "altEn": "Flowchart: a second AI checks the post against the commit messages, sends it back for a rewrite if it says more, and if such a sentence still remains, no post goes out that day.",
-  "caption": "커밋보다 더 말한 문장은 다시 쓰고, 비공개 레포는 그래도 걸리면 안 내요",
+  "caption": "커밋보다 더 말한 문장은 다시 쓰고, 비공개 레포는 그래도 걸리면 안 올려요",
   "captionEn": "Sentences that say more than the commits are rewritten; a private repo skips the day if one remains",
   "node": {
    "tag": "svg",
@@ -16,7 +16,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "AI가 쓴 글을 다른 AI가 커밋 메시지와 대조해, 더 말했으면 다시 쓰고 그래도 남으면 그날은 내지 않는 흐름"
+     "text": "AI가 쓴 글을 다른 AI가 커밋 메시지와 대조해, 더 말했으면 다시 쓰고 그래도 남으면 그날은 올리지 않는 흐름"
     },
     {
      "tag": "rect",

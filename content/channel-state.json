@@ -1,12 +1,31 @@
 {
   "jessi-studynote": {
-    "lastReceivedAt": "2026-12-19T02:10:57.576Z",
-    "lastDate": "2026-12-20",
-    "daySince": "2026-12-17T04:53:00.526Z",
-    "lastRun": "2026-12-19T20:22:28.379Z",
-    "worklogReceivedAt": "2026-12-18T18:21:50.056Z",
-    "worklogDaySince": "2026-12-16T08:43:55.037Z",
+    "lastReceivedAt": "2026-12-21T01:48:39.262Z",
+    "lastDate": "2026-12-22",
+    "daySince": "2026-12-19T02:10:57.576Z",
+    "lastRun": "2026-12-21T20:21:54.532Z",
+    "judged": {
+      "Dgxpkq-R8A4": "2026-12-22",
+      "DgxwfGZCM1T": "2026-12-22",
+      "DgzI96TKg9w": "2026-12-22",
+      "DgzkHmwhGid": "2026-12-22"
+    },
+    "worklogReceivedAt": "2026-12-20T07:32:49.058Z",
+    "worklogDaySince": "2026-12-18T18:21:50.056Z",
     "worklogHeld": [
+      "j9psfzrh1lpt",
+      "ptwtpdxclwbi",
+      "1r0l55xkks4y8",
+      "14a1pb9kl8uk1",
+      "2xy5arx3tcbc6",
+      "114el30wsrshh",
+      "3kbh9uw8v8xoc",
+      "1nw7y4wxcjfe5",
+      "gt1ehmezqcez",
+      "3nycqkf027qfw",
+      "cvrp3i9j2ldk"
+    ],
+    "worklogHeldSince": [
       "j9psfzrh1lpt",
       "ptwtpdxclwbi",
       "1r0l55xkks4y8"

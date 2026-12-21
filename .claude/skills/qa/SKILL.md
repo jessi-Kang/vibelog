@@ -95,6 +95,16 @@ node .claude/skills/qa/scripts/qa-render.mjs http://localhost:3210
 스크린샷은 `--out` 폴더(기본 `.qa/`)에 떨어진다 — **지적 0건이어도 눈으로
 본다.** 아래 3번은 기계가 못 잡는다.
 
+**폰 가로 넘침은 따로 한 번 더 잰다.** 위 검사는 로그인하지 않은 화면 몇 개만 본다.
+아래 검사는 사이트맵의 모든 주소를 관리자 화면(로그인 응답을 흉내 낸다)과 방문자 화면으로
+열어 320–412 다섯 폭에서 잰다. 관리자 눈 아이콘의 누르는 영역이 화면 밖으로 3–6px 나가
+글 81편이 좌우로 흔들렸는데 방문자 화면만 재서 찾지 못했다 (12/22). 화면 코드를 고친 PR에서는
+`.github/workflows/mobile-overflow.yml`이 같은 검사를 돌린다.
+
+```
+node .claude/skills/qa/scripts/check-overflow.mjs http://localhost:3210
+```
+
 ### 3. 눈으로 보는 것
 
 기계가 못 잡는 것들. 실제로 되돌아온 것만 적는다.

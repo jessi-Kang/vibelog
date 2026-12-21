@@ -85,7 +85,7 @@ export interface RepoActivity {
   pushedAt: string;
   /** 읽은 브랜치 — 기본 브랜치가 아닐 때만 (lib/work-branch.ts) */
   branch?: string;
-  /** 비공개 레포인가 — 파일 경로를 글 재료로 넘기지 않고, 재료보다 구체적인 글은 내지 않는다 */
+  /** 비공개 레포인가 — 파일 경로를 글 재료로 넘기지 않고, 재료보다 구체적인 글은 올리지 않는다 */
   private?: boolean;
   vibelogJson: VibelogJson | null;
   readme: string;

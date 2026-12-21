@@ -34,6 +34,12 @@ export const EN_STYLE_RULES: StyleRule[] = [
     why: "의미를 부풀리는 말입니다. 무엇이 무엇을 보여 줬는지 그대로 씁니다: 'This shows that …'.",
   },
   {
+    id: "saves collected",
+    re: w("(?:collect(?:s|ed|ing)?|gather(?:s|ed|ing)?|rack(?:s|ed|ing)? up|pil(?:e|es|ed|ing) up|accumulat(?:e|es|ed|ing)|garner(?:s|ed|ing)?) (?:\\w+ )?(?:saves|likes|views|plays|comments|followers|reactions|clicks)"),
+    level: "strong",
+    why: "반응을 물건이 모이는 것에 빗대고 몇 개인지 뺀 말입니다. 숫자를 씁니다: 'The café reel got 65 saves'.",
+  },
+  {
     id: "pivotal role",
     re: w("plays? an? (?:crucial|pivotal|vital|key|significant) role|(?:crucial|pivotal) (?:moment|step|turning point)"),
     level: "strong",
