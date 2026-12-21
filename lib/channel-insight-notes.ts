@@ -91,7 +91,7 @@ export function insightNotes(view: InsightsView, now = Date.now()): InsightNotes
       const topSet = top.slice(0, strong.length);
       if (topSet.length === strong.length && topSet.every((p) => strong.includes(p)) && (saves1k(topSet[0]) ?? 0) > 0) {
         const vals = [...strong].sort((a, b) => a.n - b.n).map((p) => saves1k(p));
-        ko = ko.replace(/깁니다\.$/, `길고, 1,000 재생당 저장도 ${vals.join(", ")}개로 가장 많습니다.`);
+        ko = ko.replace(/깁니다\.$/, `길고, 1,000 재생당 저장 횟수도 ${vals.join(", ")}번으로 가장 많습니다.`);
         en = en.replace(/\.$/, `, and saved the most per 1,000 plays (${vals.join(", ")}).`);
       }
     }

@@ -1003,19 +1003,19 @@ async function main(): Promise<void> {
         runLines.push(input.line);
         if (!input.material) continue; // 걸러 내고 나니 글을 쓸 만큼 안 남았다 — 다음 밤에 다시 본다
         const devlog = await generateDevlog(input.material, date, postContext(recentPosts(a.repo, date), date));
-        // 안전 검사 ② — 완성된 글을 발행하기 전에 본다. 걸리면 그날 글을 내지 않는다
+        // 안전 검사 ② — 완성된 글을 발행하기 전에 본다. 걸리면 그날 글을 올리지 않는다
         const out = await checkSafety([devlog.title, devlog.titleEn, devlog.summary ?? "", devlog.summaryEn ?? "", devlog.ko, devlog.en].join("\n\n"));
         if (out.flags.length > 0) throw new SafetyBlockError("글", out.flags);
         // 재료(커밋·PR·세션 요약)가 밝히지 않은 것을 구체적으로 밝힌 문장이 다시 쓴 뒤에도 남았거나,
-        // 그 검사를 못 했으면 비공개 레포의 글은 내지 않는다 — 공개 레포는 파일까지 누구나 보지만,
+        // 그 검사를 못 했으면 비공개 레포의 글은 올리지 않는다 — 공개 레포는 파일까지 누구나 보지만,
         // 비공개 레포에서 새는 길은 이 글뿐이다 (10/23 게임 증거물이 글 제목에 나갔다)
         if (a.private && devlog.grounding.before !== 0 && devlog.grounding.after !== 0) {
           const why = devlog.grounding.after == null ? "커밋 메시지보다 구체적인지 검사하지 못해" : `커밋 메시지보다 구체적인 문장이 ${devlog.grounding.after}개 남아`;
-          console.warn(`- ${a.repo}/${date} ${why} 글을 내지 않음`);
+          console.warn(`- ${a.repo}/${date} ${why} 글을 올리지 않음`);
           takeUsage("generate");
           takeUsage("ground");
           runLines.push({
-            text: `block    · ${a.repo}/${date} ${why} 글을 내지 않았습니다 (비공개 레포)`,
+            text: `block    · ${a.repo}/${date} ${why} 글을 올리지 않았습니다 (비공개 레포)`,
             textEn: `block    · ${a.repo}/${date} withheld — the post named more than the commits did (private repo)`,
             kind: "fail",
           });

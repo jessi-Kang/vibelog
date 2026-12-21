@@ -51,7 +51,7 @@ async function main(): Promise<void> {
   const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...captionsEn].join("\n\n"));
   if (out.flags.length > 0) {
     // 걸린 원고는 로그에 적지 않는다 — 종류만 남긴다
-    summary(`안전 검사에 걸려 글을 내지 않습니다: ${out.flags.join(", ")}`);
+    summary(`안전 검사에 걸려 글을 올리지 않습니다: ${out.flags.join(", ")}`);
     process.exitCode = 1;
     return;
   }

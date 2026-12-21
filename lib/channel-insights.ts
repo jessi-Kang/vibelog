@@ -405,7 +405,7 @@ export function judgeReactions(store: ChannelInsights, refs: ReactionRef[], judg
 export const METRIC_NAME: Record<ReactionMetric["key"], { ko: string; en: string; unit: string; unitEn: string }> = {
   skipRate: { ko: "3초 안에 넘긴 비율", en: "skipped within 3 seconds", unit: "%", unitEn: "%" },
   avgWatch: { ko: "평균 시청", en: "average watch", unit: "초", unitEn: "s" },
-  saves1k: { ko: "1,000 재생당 저장", en: "saves per 1,000 plays", unit: "개", unitEn: "" },
+  saves1k: { ko: "1,000 재생당 저장", en: "saves per 1,000 plays", unit: "번", unitEn: "" },
   reach: { ko: "도달한 계정", en: "accounts reached", unit: "", unitEn: "" },
   profileVisits: { ko: "프로필 방문", en: "profile visits", unit: "", unitEn: "" },
   subs1k: { ko: "1,000 조회당 구독", en: "subscribers per 1,000 views", unit: "명", unitEn: "" },
