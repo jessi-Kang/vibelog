@@ -41,6 +41,8 @@ export type MotionSheetProps = {
   lang?: "ko" | "en";
   /** 전체판 끝 시각(초) — 발행본 영상 길이 */
   fullEnd?: number;
+  /** 전체판에서 끝 카드(발행본)로 넘기는 화면 시각 — 그 전에 연출 장면이 다 흐려진다 */
+  tailSec?: number;
 };
 
 /**
@@ -264,17 +266,18 @@ const Full: React.FC<MotionSheetProps> = ({ script, timing, lang = "ko", fullEnd
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  // 앞은 훅 문장이 끝나고 첫 본문 문장 0.5초 전까지, 뒤는 마지막 문장(끝 카드) 0.38초 전부터 발행본을 쓴다
+  // 앞은 훅 문장이 끝나고 첫 본문 문장 0.5초 전까지, 뒤는 마지막 문장(끝 카드)이 시작하는 때부터 발행본을 쓴다.
+  // 그보다 일찍 넘기면 발행본의 앞 장면(달력 아이콘)이 흐려지며 비쳤다 — 그 장면은 끝 문장 시작에 다 사라진다
   const S = timing.sentences;
   const headSec = S[1].start + OFF - 0.5;
-  const tailSec = S[S.length - 1].start + OFF - 0.38;
+  const tailSec = S[S.length - 1].start + OFF + 0.02;
   const head = Math.round(headSec * fps);
   const tail = Math.round(tailSec * fps);
   const X = 0.3; // 이어 붙이는 곳은 0.3초 겹쳐 흐려 넘긴다
   const src = staticFile(`bm-orig.${lang}.mp4`);
   return (
     <AbsoluteFill>
-      <Inner script={script} timing={timing} lang={lang} fullEnd={fullEnd} full />
+      <Inner script={script} timing={timing} lang={lang} fullEnd={fullEnd} full tailSec={tailSec} />
       <Sequence durationInFrames={head + Math.round(X * fps)}>
         <AbsoluteFill style={{ opacity: 1 - c01((t - headSec) / X) }}>
           <OffthreadVideo src={src} muted />
@@ -341,7 +344,7 @@ const Chrome: React.FC<{ th: ShortsTheme; script: ShortsScript; t: number; end: 
   </>
 );
 
-const Inner: React.FC<MotionSheetProps> = ({ script, timing, full, lang = "ko", fullEnd = FULL_END }) => {
+const Inner: React.FC<MotionSheetProps> = ({ script, timing, full, lang = "ko", fullEnd = FULL_END, tailSec }) => {
   const th = getTheme(script.theme);
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -377,7 +380,11 @@ const Inner: React.FC<MotionSheetProps> = ({ script, timing, full, lang = "ko", 
       </AbsoluteFill>
       {scene === 7 && <S78 th={th} a={a} />}
       {/* 표가 사라지는 동안 문서가 들어와 빈 화면이 끼지 않게 겹쳐 그린다 */}
-      {a >= 46.85 && <S9 th={th} a={a} />}
+      {a >= 46.85 && (
+        <AbsoluteFill style={{ opacity: tailSec ? 1 - c01((frame / fps - (tailSec - 0.45)) / 0.45) : 1 }}>
+          <S9 th={th} a={a} />
+        </AbsoluteFill>
+      )}
       {full ? <Chrome th={th} script={script} t={frame / fps} end={fullEnd} /> : <Tag th={th} text={tags[scene] ?? ""} o={tagO} />}
       <Captions script={script} timing={timing} lang={lang} th={th} offsetSec={OFF} />
     </AbsoluteFill>
