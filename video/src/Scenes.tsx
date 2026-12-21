@@ -10,7 +10,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { hookLayout } from "./fit-label";
+import { evenRows, hookLayout } from "./fit-label";
 import {
   lineStarts,
   templateBadge,
@@ -515,6 +515,28 @@ export const PhoneFrame: React.FC<{
   );
 };
 
+/** 제목 한 덩어리를 고른 줄로 나눠 그린다 — 나눔이 없으면(폭에 안 들면) 브라우저가 접는다 (fit-label.tsx evenRows) */
+const Rows: React.FC<{ text: string; size: number; weight: number; width: number; family?: string; tracking?: number }> = ({
+  text,
+  size,
+  weight,
+  width,
+  family,
+  tracking,
+}) => {
+  const rows = evenRows(text, { size, weight, width, family, tracking });
+  if (!rows) return <>{text}</>;
+  return (
+    <>
+      {rows.map((r, i) => (
+        <span key={i} style={{ display: "block" }}>
+          {r}
+        </span>
+      ))}
+    </>
+  );
+};
+
 /** 삽질 카드 — before/after 비교. 테마별 변형 5종. 장면 시작 후 순차 등장 */
 export const FailCard: React.FC<{
   script: ShortsScript;
@@ -644,7 +666,7 @@ export const FailCard: React.FC<{
           color: th.ink,
         }}
       >
-        {title}
+        <Rows text={title} size={visualLen(title) > 10 ? 88 : 110} weight={900} width={920} tracking={-0.02} />
       </h2>
       <div
         style={{
@@ -977,7 +999,7 @@ export const ColdOpen: React.FC<{
               ...appearAt(0.55),
             }}
           >
-            {before}
+            <Rows text={before} size={44} weight={700} width={680} />
           </span>
         </div>
       </div>
@@ -1000,7 +1022,9 @@ export const ColdOpen: React.FC<{
           }}
         >
           <span style={{ fontWeight: 700 }}>-</span>{" "}
-          <span style={{ opacity: 0.75 }}>{before}</span>
+          <span style={{ opacity: 0.75, display: "inline-block", verticalAlign: "top" }}>
+            <Rows text={before} size={33} weight={400} width={720} family={FONT_MONO} />
+          </span>
         </div>
         <div
           style={{
@@ -1011,7 +1035,10 @@ export const ColdOpen: React.FC<{
             ...appearAt(1.15),
           }}
         >
-          + {after}
+          <span style={{ display: "inline-block", verticalAlign: "top" }}>+</span>{" "}
+          <span style={{ display: "inline-block", verticalAlign: "top" }}>
+            <Rows text={after} size={33} weight={700} width={720} family={FONT_MONO} />
+          </span>
         </div>
       </div>
     );
