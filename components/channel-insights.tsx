@@ -26,7 +26,7 @@ import { useLiveHidden } from "./live-hidden";
 import { LiveNow } from "./channel-live-now";
 import type { ChannelPostRef } from "@/lib/content";
 import { usePrivate } from "./private-data";
-import { InfoNote } from "./ui";
+import { InfoNote, SEG_WRAP, SubBar, segBtn } from "./ui";
 import { HighlightText } from "@/components/highlight-text";
 import { HIGHLIGHT_RE } from "@/lib/term-marker";
 import { insightNotes, type InsightNote, type InsightNoteKind } from "@/lib/channel-insight-notes";
@@ -1615,12 +1615,12 @@ export function InsightsAsOf({ updatedAt, platform }: { updatedAt: string; platf
   return lang === "en" ? (
     <>
       As of {d}
-      <span className="hidden sm:inline">{yt ? " · values up to 3 days ago" : " · last 2 days still counting"}</span>
+      <span>{yt ? " · values up to 3 days ago" : " · last 2 days still counting"}</span>
     </>
   ) : (
     <>
       {d} 기준
-      <span className="hidden sm:inline">{yt ? " · 사흘 전까지의 값" : " · 최근 2일은 집계 중"}</span>
+      <span>{yt ? " · 사흘 전까지의 값" : " · 최근 2일은 집계 중"}</span>
     </>
   );
 }
@@ -1804,24 +1804,27 @@ export function ChannelInsights({ channel, data: raw, known }: { channel: string
     >
       <HoverBubble tip={hover.tip} />
       {slot && rootW > 0 && data.posts.length > 0 && createPortal(<PostKey posts={data.posts} en={en} onOpen={open} hot={hot} />, slot)}
-      <div role="group" aria-label={en ? "Period" : "기간"} className="flex self-start overflow-hidden rounded-lg border border-line">
-        {INSIGHT_PERIODS.map((k) => (
-          <button
-            key={k}
-            type="button"
-            aria-pressed={period === k}
-            onClick={() => {
-              setPeriod(k);
-              track("sort", { tab: "insights", value: `period:${k}` });
-            }}
-            className={`min-h-[44px] cursor-pointer border-0 border-l border-line px-4 font-sans text-sm transition-colors duration-150 first:border-l-0 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
-              period === k ? "bg-panel2 font-bold text-ink" : "bg-transparent text-muted hover:text-ink"
-            }`}
-          >
-            {periodName(k)}
-          </button>
-        ))}
-      </div>
+      <SubBar
+        control={
+          <div role="group" aria-label={en ? "Period" : "기간"} className={SEG_WRAP}>
+            {INSIGHT_PERIODS.map((k) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={period === k}
+                onClick={() => {
+                  setPeriod(k);
+                  track("sort", { tab: "insights", value: `period:${k}` });
+                }}
+                className={segBtn(period === k)}
+              >
+                {periodName(k)}
+              </button>
+            ))}
+          </div>
+        }
+        info={<InsightsAsOf updatedAt={data.updatedAt} platform={data.platform} />}
+      />
       {/* 좁은 화면은 두 칸씩, 칸 수가 홀수면 마지막 칸은 한 줄 전체. 넓은 화면은 다섯 칸이면 위 셋·아래 둘 — 한 줄에 다섯을 두던 때는 칸이 128px라 설명과 "지난 7일보다" 줄이 두 줄로 꺾였다 */}
       <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-6">
         {kpis.map(([ko, enL, n, d, prev], i) => {

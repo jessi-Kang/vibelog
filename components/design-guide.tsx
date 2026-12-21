@@ -10,7 +10,7 @@ import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { T, useLang } from "@/components/lang";
-import { ChevronDown, InfoIcon } from "@/components/ui";
+import { ChevronDown, SEG_WRAP, SubBar, segBtn } from "@/components/ui";
 import type { DesignDoc, DocImage } from "@/lib/design-docs";
 
 const REMARK = [[remarkGfm, { singleTilde: false }]] as never;
@@ -449,32 +449,24 @@ export function DesignGuide({
       {failed && <p className="m-0 text-sm text-muted"><T ko="문서를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요." en="Couldn't load the documents. Try again shortly." /></p>}
       {docs && doc && (
         <>
-          {/* 1024 미만은 공유·눈 아이콘을 문서 탭 줄 오른쪽 끝에, 정보 줄은 그 아래 줄에 둔다.
-              넓은 화면에서는 빈 칸이 남는 폭을 먹어 정보 줄과 아이콘이 함께 오른쪽에 붙는다 (12/21 — 한 덩어리로 꺾여 아이콘이 글 바로 뒤에 떠 있었다) */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-            <div role="tablist" aria-label={en ? "Document" : "문서"} className="inline-flex rounded-lg border border-line p-1">
-              {docs.map((d) => (
-                <button
-                  key={d.key}
-                  role="tab"
-                  aria-selected={d.key === doc.key}
-                  onClick={() => pick(d.key)}
-                  className={`min-h-[36px] rounded-md px-3.5 text-sm font-bold transition-colors ${d.key === doc.key ? "bg-panel2 text-ink" : "text-muted hover:text-ink"}`}
-                >
-                  <T ko={d.ko} en={d.en} />
-                </button>
-              ))}
-            </div>
-            <span aria-hidden className="flex-1 max-lg:hidden" />
-            <p className="m-0 flex items-center gap-1.5 text-xs text-muted max-lg:order-2 max-lg:w-full">
-              <InfoIcon size={14} />
-                <span>
-                  <span className="font-mono">v{doc.version}</span>
-                  {doc.updatedAt && <> · <T ko={`${fmtDay(doc.updatedAt, false)} 갱신`} en={`Updated ${fmtDay(doc.updatedAt, true)}`} /></>}
-                </span>
-            </p>
-            {actions && <span className="ml-auto flex max-lg:order-1">{actions}</span>}
-          </div>
+          <SubBar
+            control={
+              <div role="tablist" aria-label={en ? "Document" : "문서"} className={SEG_WRAP}>
+                {docs.map((d) => (
+                  <button key={d.key} role="tab" aria-selected={d.key === doc.key} onClick={() => pick(d.key)} className={segBtn(d.key === doc.key)}>
+                    <T ko={d.ko} en={d.en} />
+                  </button>
+                ))}
+              </div>
+            }
+            info={
+              <>
+                <span className="font-mono">v{doc.version}</span>
+                {doc.updatedAt && <> · <T ko={`${fmtDay(doc.updatedAt, false)} 갱신`} en={`Updated ${fmtDay(doc.updatedAt, true)}`} /></>}
+              </>
+            }
+            actions={actions}
+          />
           {en && <p className="m-0 mt-3 text-xs text-muted">This document is in Korean.</p>}
           <article lang="ko" className="post-body mt-6 flex flex-col [overflow-wrap:anywhere]">
             {doc.parts.map((p, i) => (

@@ -531,3 +531,30 @@ export function InfoNote({ children, divided = false, className = "" }: { childr
     </p>
   );
 }
+
+/**
+ * 탭 안의 하위 고르기 줄 (12/21) — 성과 탭의 기간 단추와 디자인 가이드의 문서 고르기가 같은 짜임을 쓴다.
+ * 왼쪽에 고르기 단추 묶음, 오른쪽에 안내 줄(기준일·버전)과 공유·눈 아이콘.
+ * 1024 미만은 고르기와 아이콘이 첫 줄, 안내 줄은 그 아래 줄. 넓은 화면은 한 줄이고 안내 줄과 아이콘이 오른쪽에 붙는다
+ */
+export const SEG_WRAP = "inline-flex self-start rounded-lg border border-line p-1";
+export function segBtn(on: boolean): string {
+  return `min-h-[36px] cursor-pointer rounded-md border-0 px-3.5 font-sans text-sm font-bold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
+    on ? "bg-panel2 text-ink" : "bg-transparent text-muted hover:text-ink"
+  }`;
+}
+export function SubBar({ control, info, actions }: { control: ReactNode; info?: ReactNode; actions?: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+      {control}
+      <span aria-hidden className="flex-1 max-lg:hidden" />
+      {info && (
+        <p className="m-0 flex items-center gap-1.5 font-sans text-xs text-muted max-lg:order-2 max-lg:w-full">
+          <InfoIcon size={14} />
+          <span className="min-w-0">{info}</span>
+        </p>
+      )}
+      {actions && <span className="ml-auto flex max-lg:order-1">{actions}</span>}
+    </div>
+  );
+}
