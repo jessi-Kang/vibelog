@@ -53,7 +53,7 @@ export function worklogProblems(texts: (string | undefined)[]): WorklogProblem[]
       out.push({ sentence: q.text.slice(0, 200), why: "대화에서 한 말을 따옴표째 옮기거나 이름을 출처로 달았습니다. 무엇이 깨졌고 무엇을 정했는지만 씁니다." });
     }
     for (const h of findStyleHits(t, { quoted: true })) {
-      if (h.rule.level !== "strong") continue;
+      if (h.rule.level !== "strong" || h.rule.postsOnly) continue;
       out.push({ sentence: h.sentence.slice(0, 200), why: `${h.rule.id} — ${h.rule.why}` });
     }
     out.push(...proseProblems(t));
