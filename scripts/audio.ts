@@ -543,23 +543,38 @@ function loudness(mp3: string): number[] {
   return db;
 }
 
-/** 말이 멎은 자리로 치는 크기와, 글자 시각에서 그 자리를 찾아볼 거리 */
+/** 말이 멎은 자리로 치는 크기, 글자 시각에서 그 자리를 찾아볼 거리, 문장 사이 쉼으로 치는 가장 짧은 길이 */
 const QUIET_DB = -40;
 const SEARCH_SEC = 0.4;
+const MIN_PAUSE_FRAMES = 20;
 
 /**
- * 글자 시각 t 가까이에서 실제로 소리가 가장 작은 곳(초). 그 근처에 말이 멎은 곳이 없으면 null.
- * 가장 작은 곳이 여럿이면 t에 가까운 쪽.
+ * 글자 시각 t 가까이에서 말이 멎은 자리(초). 그 근처에 말이 멎은 곳이 없으면 null.
+ * QUIET_DB 아래가 0.2초 넘게 이어진 구간 중 찾아볼 거리에 걸친 가장 긴 구간의 가운데를 고른다 (12/21).
+ * 소리가 가장 작은 10ms 한 칸을 고르던 때, 한국어 녹음은 문장 사이 쉼(-55dB 안팎)보다 다음 문장 첫 낱말의
+ * 막힌 소리("댓글", "하얗게", "확대"의 ㄷ·ㄱ 앞에서 입을 막는 0.05초, -65–-71dB)가 더 조용해 거기서 잘렸다.
+ * 낱말 한가운데에 0.55초 무음이 끼어 말을 더듬는 것처럼 들렸다(12/21 다시 만든 한국어 녹음 10개 중 5개).
  */
 export function quietPoint(db: number[], t: number): number | null {
   const c = Math.round(t * 100);
   const lo = Math.max(0, c - SEARCH_SEC * 100);
   const hi = Math.min(db.length - 1, c + SEARCH_SEC * 100);
-  let best = -1;
-  for (let f = lo; f <= hi; f++) {
-    if (best < 0 || db[f] < db[best] - 0.5 || (Math.abs(db[f] - db[best]) <= 0.5 && Math.abs(f - c) < Math.abs(best - c))) best = f;
+  let best: [number, number] | null = null;
+  // 찾아볼 거리에 걸친 조용한 구간을 앞뒤로 끝까지 따라가 길이를 잰다
+  let f = lo;
+  while (f <= hi) {
+    if (!(db[f] < QUIET_DB)) {
+      f++;
+      continue;
+    }
+    let a = f;
+    while (a > 0 && db[a - 1] < QUIET_DB) a--;
+    let b = f;
+    while (b + 1 < db.length && db[b + 1] < QUIET_DB) b++;
+    if (b - a + 1 >= MIN_PAUSE_FRAMES && (!best || b - a > best[1] - best[0])) best = [a, b];
+    f = b + 1;
   }
-  return best >= 0 && db[best] < QUIET_DB ? (best + 0.5) / 100 : null;
+  return best ? ((best[0] + best[1]) / 2 + 0.5) / 100 : null;
 }
 
 /**
