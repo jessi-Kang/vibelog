@@ -75,214 +75,12 @@ interface Alignment {
 }
 
 /**
- * ── 발음용 텍스트의 원칙 (여러 번 헛짚고 정리된 것) ──
- *
- * **맞춤법이 아니라 소리 나는 대로 적는다.** TTS에 아라비아 숫자를 맡기면
- * 음절을 뭉개고("222개"→"22엉개"), 맞춤법대로 적으면 읽기가 뻣뻣해진다
- * ("이백이십이 건"). 그래서 발음용 텍스트는 한글 받아쓰기처럼 쓴다 —
- * 숫자는 자릿수 가리지 않고 전부 풀고, 단위는 붙여 쓰고, 된소리와
- * 연음까지 미리 반영한다.
- *
- *   222건이  → 이백이십이꺼니     3.5초  → 삼쩜오초
- *   0건이    → 영꺼니             3점을  → 삼쩌믈
- *
- * 표기(자막·카드·글)는 아라비아 숫자 그대로다 — 바뀌는 건 TTS로 가는
- * 텍스트뿐이다. 음절 수는 보존되므로 자막 정렬(alignment)에도 영향이 없다.
+ * TTS로 보내는 글 — 자막과 같은 원문 그대로다 (12/21).
+ * 예전 목소리 모델이 숫자를 뭉개고 몇 낱말을 잘못 읽어 숫자를 소리 나는 대로 풀고("222건이"→"이백이십이꺼니")
+ * 잘못 읽은 낱말을 고쳐 적어 보냈다. Eleven v4는 원문을 바로 읽고, 고쳐 적은 글은 오히려 말을 끊어 읽게 해서 뺐다.
  */
-const NATIVE_NUM = [
-  "", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열",
-  "열한", "열두", "열세", "열네", "열다섯", "열여섯", "열일곱", "열여덟",
-  "열아홉", "스무",
-];
-/** 시각의 "시"는 고유어 — "11시"는 [열한시]. 24시까지 (스물네시) */
-function hourRead(n: number): string | null {
-  if (n >= 1 && n <= 20) return NATIVE_NUM[n] || null;
-  if (n >= 21 && n <= 24) return `스물${NATIVE_NUM[n - 20]}`;
-  return null;
-}
-
-const NATIVE_UNIT =
-  /^(\d+)(시간|개(?!월)|대|명|번(?!지|호)|편|줄|장|가지|마리|권|벌|곳|칸|살|군데|문제|판|곡|잔|자리|차례|마디|배(?!포|송|열|치))(.*)$/u;
-
-/** 한자어 수사 풀어쓰기 — "222" → "이백이십이", "0" → "영" */
-const SINO_DIGIT = ["", "일", "이", "삼", "사", "오", "육", "칠", "팔", "구"];
-export function sinoRead(n: number): string {
-  if (n === 0) return "영";
-  if (!Number.isInteger(n) || n < 0 || n >= 1e12) return String(n);
-  // 만·억은 재귀로 — 예전엔 10만부터 포기하고 숫자를 그대로 돌려줘
-  // 뭉갬이 재발할 지점이었다 ("123,456건" 등)
-  if (n >= 1e8) {
-    const rest = n % 1e8;
-    return sinoRead(Math.floor(n / 1e8)) + "억" + (rest ? sinoRead(rest) : "");
-  }
-  if (n >= 10000) {
-    const head = Math.floor(n / 10000);
-    const rest = n % 10000;
-    return (head === 1 ? "만" : sinoRead(head) + "만") + (rest ? sinoRead(rest) : "");
-  }
-  let s = "";
-  let rest = n;
-  for (const [u, name] of [[1000, "천"], [100, "백"], [10, "십"]] as const) {
-    const d = Math.floor(rest / u);
-    if (d > 0) s += (d === 1 ? "" : SINO_DIGIT[d]) + name;
-    rest %= u;
-  }
-  return s + SINO_DIGIT[rest];
-}
-
-/**
- * 수사 뒤에서 된소리로 굳는 한자어 단위 — 소리대로 적는다.
- * 件은 [껀](사건[사껀]과 같은 이치), 點은 [쩜](초점[초쩜]).
- * 여기 없는 단위는 표기 그대로가 곧 소리다.
- */
-const TENSE: Record<string, string> = { 건: "껀", 점: "쩜" };
-
-/**
- * 단위와 그 뒤 조사를 소리대로 — 된소리를 적고, 그 안에서 연음까지 잇는다.
- *   건이 → 껀이 → 꺼니   ·   점을 → 쩜을 → 쩌믈   ·   곳에 → 고세
- *
- * 연음은 여기(단위+조사)에만 건다. 숫자 읽기 안쪽까지 이으면
- * "이백이십이"가 "이배기시비"가 되어 낱말 꼴이 사라지고, 고유어에서는
- * ㄴ첨가를 놓쳐 "열여섯"이 "여려섯"으로 틀리기까지 한다. 받은
- * 예시("삼쩜오", "이백이십이껀")도 숫자 읽기는 그대로 둔 형태다.
- */
-function unitSay(unit: string): string {
-  const t = TENSE[unit[0]];
-  return liaise(t ? t + unit.slice(1) : unit);
-}
-
-/**
- * 연음 — 받침이 뒤 음절의 빈 초성(ㅇ)으로 넘어가는 것을 미리 적는다.
- * "이백이십이껀이"를 그대로 보내면 TTS가 음절을 또박또박 끊어 읽는다.
- * "이백이십이꺼니"로 적어 보낸다.
- *
- * 홑받침만 옮긴다. 겹받침은 앞뒤를 쪼개야 해서 규칙이 커지고, 숫자+단위
- * 조합에서는 나오지 않는다. ㅇ 받침은 넘어가지 않고(영이→영이), ㄷ·ㅌ은
- * 구개음화까지 얽혀 있어 건드리지 않는다.
- */
-const BASE = 0xac00;
-const T_TO_L: Record<number, number> = {
-  1: 0, 2: 1, 4: 2, 8: 5, 16: 6, 17: 7, 19: 9, 20: 10, 22: 12, 23: 14,
-  24: 15, 26: 17, 27: 18,
-};
-export function liaise(text: string): string {
-  const ch = [...text];
-  for (let i = 0; i < ch.length - 1; i++) {
-    const a = ch[i].codePointAt(0)! - BASE;
-    const b = ch[i + 1].codePointAt(0)! - BASE;
-    if (a < 0 || a > 11171 || b < 0 || b > 11171) continue;
-    const t = a % 28;
-    const nextL = Math.floor(b / 588);
-    if (!t || nextL !== 11) continue; // 받침이 없거나, 뒤가 빈 초성이 아니다
-    const L = T_TO_L[t];
-    if (L === undefined) continue; // 겹받침·ㅇ·ㄷ·ㅌ — 그대로 둔다
-    ch[i] = String.fromCodePoint(BASE + (a - t));
-    ch[i + 1] = String.fromCodePoint(BASE + L * 588 + (b % 588));
-  }
-  return ch.join("");
-}
-
-/** "3.5" 같은 소수 표기까지 읽는 숫자 독음 — "삼쩜오". 정수면 sinoRead 그대로 */
-function readNum(s: string): string {
-  const [int, frac] = s.split(".");
-  const head = sinoRead(Number(int));
-  if (frac == null || frac === "") return head;
-  // 소수부는 자릿수를 하나씩 읽는다 — "3.14" → "삼점일사"
-  const tail = [...frac]
-    .map((c) => (c === "0" ? "영" : SINO_DIGIT[Number(c)]))
-    .join("");
-  return `${head}쩜${tail}`;
-}
-
-export function speakToken(tok: string): string {
-  // 0) 천 단위 콤마 제거 — "2,889곳"은 콤마 때문에 아래 규칙이 하나도 안
-  //    걸려 원문이 그대로 TTS로 가 뭉개졌다. 표기(자막·카드)는 콤마를
-  //    유지하고 발음용 토큰만 편다.
-  tok = tok.replace(/(\d),(?=\d{3})/g, "$1");
-  // 0.45) 시각·시간 — "시"는 고유어, "분·초"는 한자어라 한 토큰 안에서
-  //       읽는 법이 갈린다. 통째로 쪼개지 않으면 앞만 풀리고 뒤는 아라비아
-  //       숫자로 남는다 ("11시30분에" → "십일시30부네"). 시는 [열한시].
-  const hm = tok.match(/^(\d{1,2})시(?!간)(?:(\d{1,2})분)?(?:(\d{1,2})초)?([가-힣].*)?$/u);
-  if (hm && hourRead(Number(hm[1]))) {
-    const parts = [`${hourRead(Number(hm[1]))}시`];
-    if (hm[2]) parts.push(`${sinoRead(Number(hm[2]))}분`);
-    if (hm[3]) parts.push(`${sinoRead(Number(hm[3]))}초`);
-    return parts.join("") + unitSay(hm[4] ?? "");
-  }
-  // 0.46) "2시간30분" — 시간은 고유어, 뒤의 분·초는 한자어
-  const hs = tok.match(/^(\d{1,2})시간(?:(\d{1,2})분)?(?:(\d{1,2})초)?([가-힣].*)?$/u);
-  if (hs) {
-    const n = Number(hs[1]);
-    const parts = [`${n >= 1 && n <= 20 ? NATIVE_NUM[n] : sinoRead(n)}시간`];
-    if (hs[2]) parts.push(`${sinoRead(Number(hs[2]))}분`);
-    if (hs[3]) parts.push(`${sinoRead(Number(hs[3]))}초`);
-    return parts.join("") + unitSay(hs[4] ?? "");
-  }
-  // 0.5) 범위 "30~45초" — 물결표는 TTS가 아예 못 읽는다. 왼쪽은 숫자 독음,
-  //      오른쪽은 단위까지 통째로 재귀 처리한 뒤 여전히 숫자로 시작하면
-  //      ("45초"처럼 평소엔 안 건드리는 꼴) 강제로 풀어 좌우 읽기를 맞춘다
-  const r = tok.match(/^(\d+(?:\.\d+)?)[~∼–](\d.*)$/u);
-  if (r) {
-    let right = speakToken(r[2]);
-    const rd = right.match(/^(\d+(?:\.\d+)?)(.*)$/u);
-    if (rd) right = `${readNum(rd[1])}${rd[2].replace(/^\s+/, "")}`;
-    return `${readNum(r[1])}에서 ${right}`;
-  }
-  // 0.6) 퍼센트 — "%" 기호 해석을 TTS에 맡기지 않는다. "50%" → "오십퍼센트"
-  const p = tok.match(/^(\d+(?:\.\d+)?)%(p\b|포인트)?(.*)$/iu);
-  if (p) return `${readNum(p[1])}퍼센트${p[2] ? "포인트" : ""}${unitSay(p[3])}`;
-  // 0.7) 만·억 접미 — "3만개" → "삼만개" (뒤에 또 숫자가 오는 "3만5천" 꼴은
-  //      섣불리 쪼개면 더 이상해지니 건드리지 않는다)
-  //      "3만5천"처럼 뒤에 자릿수가 더 붙는 꼴도 합쳐서 푼다 — 앞만 풀면
-  //      "삼만5천"이 되어 아라비아 숫자가 그대로 남는다
-  const wm = tok.match(/^(\d{1,4})만(\d{1,4})(천|백|십)?([가-힣].*)?$/u);
-  if (wm) {
-    const mul = wm[3] === "천" ? 1e3 : wm[3] === "백" ? 100 : wm[3] === "십" ? 10 : 1;
-    const v = Number(wm[1]) * 1e4 + Number(wm[2]) * mul;
-    return `${sinoRead(v)}${unitSay(wm[4] ?? "")}`;
-  }
-  const w = tok.match(/^(\d{1,4})(만|억)(?!\d)(.*)$/u);
-  if (w) {
-    const v = Number(w[1]) * (w[2] === "만" ? 1e4 : 1e8);
-    return `${sinoRead(v)}${unitSay(w[3])}`;
-  }
-  // 0.8) 소수점 — "3.5초"는 정수 규칙 어디에도 안 걸린다. "삼점오초"
-  const d = tok.match(/^(\d+\.\d+)([가-힣].*)?$/u);
-  if (d) return `${readNum(d[1])}${unitSay(d[2] ?? "")}`;
-  // 2) 고유어 단위: 20까지는 고유어 수사 — "10문제" → "열문제"
-  const m = tok.match(NATIVE_UNIT);
-  if (m) {
-    const n = Number(m[1]);
-    const head = n >= 1 && n <= 20 ? NATIVE_NUM[n] : sinoRead(n);
-    return `${head}${unitSay(m[2] + m[3])}`;
-  }
-  // 3) 그 외 숫자+한글 단위 — 자릿수를 가리지 않고 전부 푼다.
-  //    한때 "두 자리 이하는 TTS가 알아서 읽는다"고 뒀는데, 실제로 들어 보니
-  //    아라비아 숫자는 자릿수와 무관하게 읽기가 불안했다 (들어 보고 확인).
-  //    "222건" → "이백이십이껀", "0건" → "영껀", "3점" → "삼쩜".
-  const big = tok.match(/^(\d+)([가-힣].*)$/u);
-  if (big) return `${sinoRead(Number(big[1]))}${unitSay(big[2])}`;
-  // 4) 단위 없이 홀로 선 숫자 (뒤는 문장부호만). 연도 "2026"도
-  //    "이천이십육"으로 맞다. 숫자·한글이 더 붙은 꼴(1080×1920 등)은 제외
-  const bare = tok.match(/^(\d+)([^\d가-힣a-zA-Z]*)$/u);
-  if (bare) return `${sinoRead(Number(bare[1]))}${bare[2]}`;
-  return tok;
-}
-
-/** 문장 전체의 발음용 변환 — 토큰 순서·공백 구분은 유지된다 (타이밍 정렬용) */
-/**
- * 목소리가 잘못 읽은 낱말 — 들어 보고 찾은 것만 적는다. 소리 나는 대로 고쳐 보내고, 음절 수는 그대로라
- * 자막 정렬이 어긋나지 않는다. ㅚ는 [웨]로도 읽는 것이 표준 발음이라 "웨"로 적는다.
- *   외운 → 웨운 (apart 10/11 훅 "외운 답으로"를 "오운 답으로"로 읽었다)
- */
-const MISREAD: [RegExp, string][] = [[/^외(우|운|워|울|웠|움)/u, "웨$1"]];
-function respell(tok: string): string {
-  return MISREAD.reduce((t, [re, to]) => t.replace(re, to), tok);
-}
-
-function speakable(sentence: string, lang: "ko" | "en"): string {
-  if (lang !== "ko") return sentence;
-  return sentence.split(/\s+/).filter(Boolean).map((w) => respell(speakToken(w))).join(" ");
+function speakable(sentence: string, _lang: "ko" | "en"): string {
+  return sentence;
 }
 
 async function tts(
@@ -351,8 +149,7 @@ function toTiming(
       // 단어의 첫 문자에 도달할 때까지 공백을 소비
       while (cursor < chars.length && /\s/.test(chars[cursor])) cursor++;
       const wStartIdx = cursor;
-      // TTS에는 발음 교정된 텍스트가 갔다("2대"→"두 대") — alignment의 문자
-      // 소비 길이는 표시 단어가 아니라 발음 형태 기준이어야 정렬이 안 밀린다
+      // TTS로 보낸 글의 길이만큼 alignment 문자를 소비한다 (지금은 원문과 같다)
       const spokenLen = speakable(word, lang).replace(/\s/g, "").length;
       let consumed = 0;
       while (cursor < chars.length && consumed < spokenLen) {
@@ -360,7 +157,10 @@ function toTiming(
         if (!/\s/.test(chars[cursor])) consumed++;
         cursor++;
       }
-      const wEndIdx = Math.max(wStartIdx, cursor - 1);
+      let wEndIdx = Math.max(wStartIdx, cursor - 1);
+      // 낱말 끝의 문장부호는 빼고 마지막 글자에서 끝낸다 (12/21). 한 번에 읽힌 녹음은 마침표 한 글자가 문장 사이
+      // 쉼(0.4–0.7초)을 통째로 차지해, 그것까지 넣으면 문장 사이가 0.1초로 재여 숨 쉴 틈 0.55초를 쉼 위에 또 넣었다
+      while (wEndIdx > wStartIdx && /[\p{P}]/u.test(chars[wEndIdx])) wEndIdx--;
       words.push({
         text: word,
         start: starts[wStartIdx] ?? 0,
@@ -543,23 +343,38 @@ function loudness(mp3: string): number[] {
   return db;
 }
 
-/** 말이 멎은 자리로 치는 크기와, 글자 시각에서 그 자리를 찾아볼 거리 */
+/** 말이 멎은 자리로 치는 크기, 글자 시각에서 그 자리를 찾아볼 거리, 문장 사이 쉼으로 치는 가장 짧은 길이 */
 const QUIET_DB = -40;
 const SEARCH_SEC = 0.4;
+const MIN_PAUSE_FRAMES = 20;
 
 /**
- * 글자 시각 t 가까이에서 실제로 소리가 가장 작은 곳(초). 그 근처에 말이 멎은 곳이 없으면 null.
- * 가장 작은 곳이 여럿이면 t에 가까운 쪽.
+ * 글자 시각 t 가까이에서 말이 멎은 자리(초). 그 근처에 말이 멎은 곳이 없으면 null.
+ * QUIET_DB 아래가 0.2초 넘게 이어진 구간 중 찾아볼 거리에 걸친 가장 긴 구간의 가운데를 고른다 (12/21).
+ * 소리가 가장 작은 10ms 한 칸을 고르던 때, 한국어 녹음은 문장 사이 쉼(-55dB 안팎)보다 다음 문장 첫 낱말의
+ * 막힌 소리("댓글", "하얗게", "확대"의 ㄷ·ㄱ 앞에서 입을 막는 0.05초, -65–-71dB)가 더 조용해 거기서 잘렸다.
+ * 낱말 한가운데에 0.55초 무음이 끼어 말을 더듬는 것처럼 들렸다(12/21 다시 만든 한국어 녹음 10개 중 5개).
  */
 export function quietPoint(db: number[], t: number): number | null {
   const c = Math.round(t * 100);
   const lo = Math.max(0, c - SEARCH_SEC * 100);
   const hi = Math.min(db.length - 1, c + SEARCH_SEC * 100);
-  let best = -1;
-  for (let f = lo; f <= hi; f++) {
-    if (best < 0 || db[f] < db[best] - 0.5 || (Math.abs(db[f] - db[best]) <= 0.5 && Math.abs(f - c) < Math.abs(best - c))) best = f;
+  let best: [number, number] | null = null;
+  // 찾아볼 거리에 걸친 조용한 구간을 앞뒤로 끝까지 따라가 길이를 잰다
+  let f = lo;
+  while (f <= hi) {
+    if (!(db[f] < QUIET_DB)) {
+      f++;
+      continue;
+    }
+    let a = f;
+    while (a > 0 && db[a - 1] < QUIET_DB) a--;
+    let b = f;
+    while (b + 1 < db.length && db[b + 1] < QUIET_DB) b++;
+    if (b - a + 1 >= MIN_PAUSE_FRAMES && (!best || b - a > best[1] - best[0])) best = [a, b];
+    f = b + 1;
   }
-  return best >= 0 && db[best] < QUIET_DB ? (best + 0.5) / 100 : null;
+  return best ? ((best[0] + best[1]) / 2 + 0.5) / 100 : null;
 }
 
 /**
