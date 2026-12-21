@@ -99,7 +99,7 @@ const worker = async () => {
     await page.addStyleTag({ content: "html,body{overflow-x:visible!important}" });
     // 관리자 화면은 로그인 응답을 받은 뒤에 눈 아이콘이 붙는다
     if (job.admin && job.path.startsWith("/p/")) {
-      await page.locator("h1").first().locator("xpath=..").locator("button[title]").first().waitFor({ timeout: 10000 });
+      await page.locator('dialog[aria-labelledby^="vis-q-"]').first().waitFor({ state: "attached", timeout: 10000 });
       eyes++;
     } else await page.waitForTimeout(500);
     for (const width of WIDTHS) {
