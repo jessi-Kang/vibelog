@@ -522,7 +522,8 @@ const S5: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   const r = lerp(0, 1500, iris);
   return (
     <>
-      <div style={{ position: "absolute", inset: 0, background: th.panel, clipPath: `circle(${r}px at 540px 1020px)` }} />
+      {/* 바탕은 장면을 올린 만큼(최대 203px) 아래가 비지 않게 위아래로 400px 넓게 깐다 — 자막 밑이 옛 바탕색으로 남았다 */}
+      <div style={{ position: "absolute", left: 0, right: 0, top: -400, bottom: -400, background: th.panel, clipPath: `circle(${r}px at 540px 1420px)` }} />
       {/* 문서(폭 283)·틈 118·고리(320)를 한 묶음으로 화면 가운데에 둔다 — 문서 380·고리 800일 때 묶음이 60px 오른쪽이었다 */}
       <Doc th={th} x={lerp(540, 320, q)} y={1020} s={1.3} pen={pen} o={iris} />
       <div
@@ -563,7 +564,7 @@ const S6: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   const C = 2 * Math.PI * (R - 10);
   return (
     <>
-      <div style={{ position: "absolute", inset: 0, background: th.panel, opacity: 1 - move }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: -400, bottom: -400, background: th.panel, opacity: 1 - move }} />
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         <circle cx={cx} cy={1020} r={R - 10} fill="none" stroke={th.line} strokeWidth={16} />
         <circle
