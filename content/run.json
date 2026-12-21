@@ -1,78 +1,19 @@
 {
-  "at": "2026-12-20T19:19:36.788Z",
+  "at": "2026-12-21T09:28:07.159Z",
   "lines": [
     {
-      "text": "npx tsx scripts/run.ts",
+      "text": "npx tsx scripts/shorts.ts vibelog/2026-10-19",
       "kind": "cmd",
       "log": "devlog"
     },
     {
-      "text": "collect  · 6 repos, 1 active",
+      "text": "shorts   · vibelog/2026-10-19 다시 만듦 (ko, en) — 대본 그대로",
+      "textEn": "shorts   · vibelog/2026-10-19 remade (ko, en) — same script",
       "log": "devlog"
     },
     {
-      "text": "skip     · portfolio-tmp 본문을 쓴 커밋이 아직 4개 (전체 4개) — 5개가 모이면 글을 씁니다",
-      "textEn": "skip     · portfolio-tmp only 4 of 4 commits have a body — a post comes at 5",
-      "log": "devlog"
-    },
-    {
-      "text": "skip     · apart 본문을 쓴 커밋이 아직 1개 (전체 1개) — 5개가 모이면 글을 씁니다",
-      "textEn": "skip     · apart only 1 of 1 commit have a body — a post comes at 5",
-      "log": "devlog"
-    },
-    {
-      "text": "skip     · lie-detective 지난 실행 뒤 새 커밋이 없습니다",
-      "textEn": "skip     · lie-detective no new commits since the last run",
-      "log": "devlog"
-    },
-    {
-      "text": "skip     · Anchor 지난 실행 뒤 새 커밋이 없습니다",
-      "textEn": "skip     · Anchor no new commits since the last run",
-      "log": "devlog"
-    },
-    {
-      "text": "skip     · agency 본문을 쓴 커밋이 아직 2개 (전체 2개) — 5개가 모이면 글을 씁니다",
-      "textEn": "skip     · agency only 2 of 2 commits have a body — a post comes at 5",
-      "log": "devlog"
-    },
-    {
-      "text": "safety   · vibelog 재료 154개 통과 · Jev 토큰 143,107",
-      "textEn": "safety   · vibelog 154 inputs passed · Jev tokens 143,107",
-      "log": "devlog"
-    },
-    {
-      "text": "generate · vibelog/2026-12-20.md (ko, en) · 토큰 in 101,283 · out 20,961 · cache 27,628",
-      "textEn": "generate · vibelog/2026-12-20.md (ko, en) · tokens in 101,283 · out 20,961 · cache 27,628",
-      "log": "devlog"
-    },
-    {
-      "text": "review   · vibelog/2026-12-20 막힌 문장 6개, 다시 쓴 뒤 남은 것 6개 · 토큰 in 45,710 · out 10,125",
-      "textEn": "review   · vibelog/2026-12-20 6 unclear, after rewrite 6 left · tokens in 45,710 · out 10,125",
-      "log": "devlog"
-    },
-    {
-      "text": "ground   · vibelog/2026-12-20 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 37,534 · out 476",
-      "textEn": "ground   · vibelog/2026-12-20 nothing beyond the commits · tokens in 37,534 · out 476",
-      "log": "devlog"
-    },
-    {
-      "text": "figures  · vibelog/2026-12-20 3장 · 토큰 in 3,250 · out 6,423",
-      "textEn": "figures  · vibelog/2026-12-20 3 figures · tokens in 3,250 · out 6,423",
-      "log": "devlog"
-    },
-    {
-      "text": "shorts   · vibelog/2026-12-20 (ko, en) · 대본 토큰 in 19,687 · out 14,750 · cache 26,422",
-      "textEn": "shorts   · vibelog/2026-12-20 (ko, en) · script tokens in 19,687 · out 14,750 · cache 26,422",
-      "log": "devlog"
-    },
-    {
-      "text": "listen   · vibelog/2026-12-20 막힌 문장 4개, 다시 쓴 뒤 남은 것 4개 · 토큰 in 7,984 · out 1,403",
-      "textEn": "listen   · vibelog/2026-12-20 4 unclear, after rewrite 4 left · tokens in 7,984 · out 1,403",
-      "log": "devlog"
-    },
-    {
-      "text": "publish  · content 커밋 뒤 vercel 자동 배포",
-      "textEn": "publish  · commit content, then vercel auto-deploy",
+      "text": "publish  · content 커밋 → vercel 자동 배포",
+      "textEn": "publish  · commit content → vercel auto-deploy",
       "log": "devlog"
     },
     {
@@ -92,7 +33,7 @@
     }
   ],
   "sections": {
-    "devlog": "2026-12-20T19:19:36.788Z",
+    "devlog": "2026-12-21T09:28:07.159Z",
     "channel": "2026-12-20T19:19:36.788Z",
     "lab": "2026-12-14T15:11:20.560Z"
   }

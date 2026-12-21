@@ -1,6 +1,6 @@
 {
-  "template": "ship-it",
-  "music": "ship-it",
+  "template": "fail",
+  "music": "tense",
   "theme": "highlighter",
   "repo": "lie-detective",
   "date": "2026-10-23",
@@ -8,203 +8,94 @@
   "lines": [
     {
       "scene": "hook",
-      "ko": "휴대폰에서 물건을 손으로 돌려 볼 수 있어요.",
-      "en": "You can turn objects by hand on your phone.",
+      "ko": "소품을 돌릴 때마다 화면이 하얗게 번쩍였어요.",
+      "en": "Turning objects in my game made the screen flash white.",
       "keywords": [
-        "돌려 볼 수"
+        "하얗게"
       ],
       "keywordsEn": [
-        "turn objects"
+        "flash white"
       ],
       "koLines": [
-        "휴대폰에서 물건을",
-        "손으로 돌려 볼 수 있어요."
+        "소품을 돌릴 때마다",
+        "화면이 하얗게",
+        "번쩍였어요."
       ],
       "enLines": [
-        "You can turn objects",
-        "by hand on your phone."
+        "Turning objects",
+        "in my game made",
+        "the screen flash white."
       ]
-    },
-    {
-      "scene": "build",
-      "art": "a magnifying glass hovering over a small object lying on a table",
-      "icon": {
-        "name": "tabler:zoom-in",
-        "paths": [
-          {
-            "d": "M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m4 0h6m-3-3v6m11 8l-6-6"
-          }
-        ]
-      },
-      "ko": "사건 현장에서 조사 소품을 집어 살펴봐요.",
-      "en": "At the scene, you pick up props and look them over.",
-      "keywords": [
-        "조사 소품을"
-      ],
-      "keywordsEn": [
-        "props"
-      ],
-      "koLines": [
-        "사건 현장에서 조사 소품을",
-        "집어 살펴봐요."
-      ],
-      "enLines": [
-        "At the scene, you pick up",
-        "props and look them over."
-      ]
-    },
-    {
-      "scene": "build",
-      "ko": "각도마다 그림이 한 장씩 있습니다.",
-      "en": "There is one picture for each angle.",
-      "keywords": [
-        "각도마다"
-      ],
-      "keywordsEn": [
-        "each angle"
-      ],
-      "koLines": [
-        "각도마다 그림이",
-        "한 장씩 있습니다."
-      ],
-      "enLines": [
-        "There is one picture",
-        "for each angle."
-      ],
-      "art": "a fan of cards, each showing the same small cup drawn from a different angle",
-      "icon": {
-        "name": "tabler:photo",
-        "paths": [
-          {
-            "d": "M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"
-          },
-          {
-            "d": "m3 16l5-5c.928-.893 2.072-.893 3 0l5 5"
-          },
-          {
-            "d": "m14 14l1-1c.928-.893 2.072-.893 3 0l3 3"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "demo",
-      "ko": "손가락으로 끌면 다음 각도로 바뀝니다.",
-      "en": "Drag a finger and it switches to the next angle.",
-      "keywords": [
-        "끌면"
-      ],
-      "keywordsEn": [
-        "Drag",
-        "next angle"
-      ],
-      "koLines": [
-        "손가락으로 끌면",
-        "다음 각도로 바뀝니다."
-      ],
-      "enLines": [
-        "Drag a finger and it switches",
-        "to the next angle."
-      ],
-      "art": "a fingertip dragging sideways across a phone, turning a small object on it",
-      "icon": {
-        "name": "tabler:hand-finger",
-        "paths": [
-          {
-            "d": "M8 13V4.5a1.5 1.5 0 0 1 3 0V12m0-.5v-2a1.5 1.5 0 1 1 3 0V12m0-1.5a1.5 1.5 0 0 1 3 0V12"
-          },
-          {
-            "d": "M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7L7 19q-.468-.718-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.87 1.87 0 0 1 2.28.28L8 13"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "demo",
-      "ko": "두 손가락으로 벌리면 확대됩니다.",
-      "en": "Spread two fingers and it zooms in.",
-      "keywords": [
-        "확대됩니다"
-      ],
-      "keywordsEn": [
-        "zooms in"
-      ],
-      "koLines": [
-        "두 손가락으로",
-        "벌리면 확대됩니다."
-      ],
-      "enLines": [
-        "Spread two fingers",
-        "and it zooms in."
-      ],
-      "art": "two fingertips spreading apart on a phone as a small object grows larger",
-      "icon": {
-        "name": "tabler:zoom-in",
-        "paths": [
-          {
-            "d": "M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m4 0h6m-3-3v6m11 8l-6-6"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "demo",
-      "ko": "계속 끌면 뒷면까지 거꾸로 넘어갑니다.",
-      "en": "Keep dragging and it rolls upside down to the back.",
-      "keywords": [
-        "뒷면까지",
-        "거꾸로"
-      ],
-      "keywordsEn": [
-        "upside down"
-      ],
-      "koLines": [
-        "계속 끌면 뒷면까지",
-        "거꾸로 넘어갑니다."
-      ],
-      "enLines": [
-        "Keep dragging and it rolls",
-        "upside down to the back."
-      ],
-      "art": "a small object flipping over in mid-air so its upside-down back side faces forward",
-      "icon": {
-        "name": "tabler:flip-vertical",
-        "paths": [
-          {
-            "d": "M3 12h18M7 16h10L7 21zm0-8h10L7 3z"
-          }
-        ]
-      }
     },
     {
       "scene": "fail",
-      "ko": "각도를 바꾸면 화면이 하얗게 번쩍였습니다.",
-      "en": "Every time the angle changed, the screen flashed white.",
+      "ko": "소품 그림은 각도마다 한 장씩 있습니다.",
+      "en": "Each clue object in the game has a drawing for every angle.",
       "keywords": [
-        "하얗게 번쩍였습니다."
+        "각도마다 한 장씩"
       ],
       "keywordsEn": [
-        "flashed white."
+        "every angle"
       ],
       "koLines": [
-        "각도를 바꾸면",
-        "화면이 하얗게 번쩍였습니다."
+        "소품 그림은",
+        "각도마다 한 장씩 있습니다."
       ],
       "enLines": [
-        "Every time the angle changed,",
-        "the screen flashed white."
+        "Each clue object in the game",
+        "has a drawing for every angle."
+      ],
+      "art": "a small object drawn from several different angles side by side"
+    },
+    {
+      "scene": "fail",
+      "ko": "손가락으로 끌면 다음 각도의 그림으로 바뀌어요.",
+      "en": "Drag a finger, and it switches to the next angle's drawing.",
+      "keywords": [
+        "다음 각도의 그림으로"
+      ],
+      "keywordsEn": [
+        "next angle's drawing"
+      ],
+      "koLines": [
+        "손가락으로 끌면",
+        "다음 각도의 그림으로 바뀌어요."
+      ],
+      "enLines": [
+        "Drag a finger, and it switches",
+        "to the next angle's drawing."
+      ],
+      "art": "a finger dragging sideways across a phone as a small object turns"
+    },
+    {
+      "scene": "fail",
+      "ko": "다음 각도의 그림이 준비되기 전에 지금 그림을 먼저 지우고 있었습니다.",
+      "en": "The old drawing was erased before the next one was ready.",
+      "keywords": [
+        "먼저 지우고"
+      ],
+      "keywordsEn": [
+        "erased"
+      ],
+      "koLines": [
+        "다음 각도의 그림이 준비되기 전에",
+        "지금 그림을 먼저 지우고 있었습니다."
+      ],
+      "enLines": [
+        "The old drawing was erased",
+        "before the next one was ready."
       ],
       "diagram": {
         "kind": "pipeline",
         "labels": [
-          "보던 그림 지움",
-          "하얀 화면",
-          "새 그림 뜸"
+          "지금 그림 지움",
+          "하얀 빈 화면",
+          "다음 그림 뜸"
         ],
         "labelsEn": [
-          "Erase current",
-          "Blank screen",
-          "New one shows"
+          "Clear current",
+          "Blank white",
+          "Next appears"
         ],
         "icons": [
           {
@@ -223,38 +114,41 @@
               }
             ]
           },
-          {
-            "name": "tabler:photo",
-            "paths": [
-              {
-                "d": "M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"
-              },
-              {
-                "d": "m3 16l5-5c.928-.893 2.072-.893 3 0l5 5"
-              },
-              {
-                "d": "m14 14l1-1c.928-.893 2.072-.893 3 0l3 3"
-              }
-            ]
-          }
+          null
         ]
       }
     },
     {
-      "scene": "fail",
+      "scene": "build",
+      "ko": "다음 그림이 다 준비될 때까지 지금 그림을 화면에 둡니다.",
+      "en": "The old drawing stays up until the next one is ready.",
+      "keywords": [
+        "다 준비될 때까지"
+      ],
+      "keywordsEn": [
+        "stays up"
+      ],
+      "koLines": [
+        "다음 그림이 다 준비될 때까지",
+        "지금 그림을 화면에 둡니다."
+      ],
+      "enLines": [
+        "The old drawing stays up",
+        "until the next one is ready."
+      ],
       "diagram": {
         "kind": "beforeafter",
         "labels": [
-          "먼저 지움",
-          "번쩍임",
-          "그대로 둠",
-          "바로 바뀜"
+          "지우고 기다림",
+          "하얀 화면",
+          "받은 뒤 바꿈",
+          "빈틈 없음"
         ],
         "labelsEn": [
-          "Erase first",
-          "Flash",
-          "Keep it",
-          "Smooth switch"
+          "Clear, then wait",
+          "White flash",
+          "Swap when ready",
+          "No gap"
         ],
         "icons": [
           {
@@ -274,6 +168,88 @@
             ]
           },
           {
+            "name": "tabler:photo-check",
+            "paths": [
+              {
+                "d": "M15 8h.01M11.5 21H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v7"
+              },
+              {
+                "d": "m3 16l5-5c.928-.893 2.072-.893 3 0l4 4"
+              },
+              {
+                "d": "m14 14l1-1c.928-.893 2.072-.893 3 0l.5.5M15 19l2 2l4-4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:check",
+            "paths": [
+              {
+                "d": "m5 12l5 5L20 7"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "바로 옆 각도의 그림은 넘기기 전에 미리 받아 둡니다.",
+      "en": "Drawings one angle away load before you swipe there.",
+      "keywords": [
+        "미리 받아"
+      ],
+      "keywordsEn": [
+        "before you swipe"
+      ],
+      "koLines": [
+        "바로 옆 각도의 그림은",
+        "넘기기 전에 미리 받아 둡니다."
+      ],
+      "enLines": [
+        "Drawings one angle away",
+        "load before you swipe there."
+      ],
+      "icon": {
+        "name": "tabler:download",
+        "paths": [
+          {
+            "d": "M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5l5-5m-5-7v12"
+          }
+        ]
+      },
+      "motif": "stack"
+    },
+    {
+      "scene": "build",
+      "ko": "같은 그림이 두 번 필요해져도 한 번만 내려받아요.",
+      "en": "If the same drawing is needed twice, it downloads only once.",
+      "keywords": [
+        "한 번만"
+      ],
+      "keywordsEn": [
+        "only once"
+      ],
+      "koLines": [
+        "같은 그림이 두 번 필요해져도",
+        "한 번만 내려받아요."
+      ],
+      "enLines": [
+        "If the same drawing is needed",
+        "twice, it downloads only once."
+      ],
+      "diagram": {
+        "kind": "pipeline",
+        "labels": [
+          "같은 그림 2번 필요",
+          "내려받기 1번"
+        ],
+        "labelsEn": [
+          "Needed twice",
+          "Downloaded once"
+        ],
+        "icons": [
+          {
             "name": "tabler:photo",
             "paths": [
               {
@@ -288,51 +264,58 @@
             ]
           },
           {
-            "name": "tabler:check",
+            "name": "tabler:download",
             "paths": [
               {
-                "d": "m5 12l5 5L20 7"
+                "d": "M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5l5-5m-5-7v12"
               }
             ]
           }
         ]
-      },
-      "ko": "새 그림이 뜰 때까지 보던 그림을 그대로 둬요.",
-      "en": "The old picture stays until the new one loads.",
-      "keywords": [
-        "그대로 둬요."
-      ],
-      "keywordsEn": [
-        "The old picture stays"
-      ],
-      "koLines": [
-        "새 그림이 뜰 때까지",
-        "보던 그림을 그대로 둬요."
-      ],
-      "enLines": [
-        "The old picture stays",
-        "until the new one loads."
-      ]
+      }
     },
     {
-      "scene": "next",
-      "ko": "돌리는 느낌이 자연스러운지 더 보겠습니다.",
-      "en": "Next, I'll check if turning it feels natural.",
+      "scene": "demo",
+      "ko": "일부러 그림을 늦게 받거나 받기에 실패하게 해 봤습니다.",
+      "en": "I made the drawings load slowly or fail on purpose.",
       "keywords": [
-        "자연스러운지"
+        "늦게",
+        "실패하게"
       ],
       "keywordsEn": [
-        "feels natural."
+        "slowly",
+        "fail"
       ],
       "koLines": [
-        "돌리는 느낌이",
-        "자연스러운지 더 보겠습니다."
+        "일부러 그림을 늦게 받거나",
+        "받기에 실패하게 해 봤습니다."
       ],
       "enLines": [
-        "Next, I'll check if",
-        "turning it feels natural."
+        "I made the drawings load",
+        "slowly or fail on purpose."
       ],
-      "art": "a hand holding a phone and slowly tilting it while a small object turns on the screen",
+      "art": "an hourglass standing next to a phone that shows a small object",
+      "motif": "late"
+    },
+    {
+      "scene": "demo",
+      "ko": "손가락을 연달아 빠르게 끌어도 봤어요.",
+      "en": "I also dragged my finger fast, again and again.",
+      "keywords": [
+        "연달아 빠르게"
+      ],
+      "keywordsEn": [
+        "again and again"
+      ],
+      "koLines": [
+        "손가락을 연달아",
+        "빠르게 끌어도 봤어요."
+      ],
+      "enLines": [
+        "I also dragged my finger",
+        "fast, again and again."
+      ],
+      "art": "a finger swiping quickly across a phone that shows a small object turning",
       "icon": {
         "name": "tabler:device-mobile",
         "paths": [
@@ -343,22 +326,143 @@
       }
     },
     {
-      "scene": "end",
-      "ko": "뒷면을 찍으면 사진도 거꾸로 찍혀요.",
-      "en": "Snap the back, and the photo comes out upside down too.",
+      "scene": "demo",
+      "ko": "그때마다 화면 픽셀의 색을 직접 읽어 확인했어요.",
+      "en": "Each time, I read the color of the actual screen pixels.",
       "keywords": [
-        "거꾸로"
+        "픽셀의 색을"
       ],
       "keywordsEn": [
-        "upside down"
+        "color"
       ],
       "koLines": [
-        "뒷면을 찍으면",
-        "사진도 거꾸로 찍혀요."
+        "그때마다 화면 픽셀의 색을",
+        "직접 읽어 확인했어요."
       ],
       "enLines": [
-        "Snap the back, and the photo",
-        "comes out upside down too."
+        "Each time, I read the color",
+        "of the actual screen pixels."
+      ],
+      "art": "a magnifying glass held over a grid of tiny squares",
+      "icon": {
+        "name": "tabler:zoom-check",
+        "paths": [
+          {
+            "d": "M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m18 11l-6-6"
+          },
+          {
+            "d": "m7 10l2 2l4-4"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "하얗게 빈 화면은 한 번도 나오지 않았습니다.",
+      "en": "Not once did the screen go blank and white.",
+      "keywords": [
+        "한 번도"
+      ],
+      "keywordsEn": [
+        "Not once"
+      ],
+      "koLines": [
+        "하얗게 빈 화면은",
+        "한 번도 나오지 않았습니다."
+      ],
+      "enLines": [
+        "Not once did the screen",
+        "go blank and white."
+      ],
+      "icon": {
+        "name": "tabler:circle-check",
+        "paths": [
+          {
+            "d": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"
+          },
+          {
+            "d": "m9 12l2 2l4-4"
+          }
+        ]
+      },
+      "motif": "watch"
+    },
+    {
+      "scene": "next",
+      "ko": "다음에는 휴대폰에서 직접 더 돌려 보겠습니다.",
+      "en": "Next, I'll turn the objects more on a real phone.",
+      "keywords": [
+        "휴대폰에서 직접"
+      ],
+      "keywordsEn": [
+        "real phone"
+      ],
+      "koLines": [
+        "다음에는 휴대폰에서",
+        "직접 더 돌려 보겠습니다."
+      ],
+      "enLines": [
+        "Next, I'll turn the objects",
+        "more on a real phone."
+      ],
+      "art": "a hand holding a phone while a small object turns on it",
+      "icon": {
+        "name": "tabler:device-mobile",
+        "paths": [
+          {
+            "d": "M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zm5-1h2m-1 13v.01"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "next",
+      "ko": "돌리는 방향을 바꿀 때 느낌이 자연스러운지 살펴볼게요.",
+      "en": "I want to see if reversing the turn feels natural.",
+      "keywords": [
+        "돌리는 방향을"
+      ],
+      "keywordsEn": [
+        "reversing the turn"
+      ],
+      "koLines": [
+        "돌리는 방향을 바꿀 때",
+        "느낌이 자연스러운지 살펴볼게요."
+      ],
+      "enLines": [
+        "I want to see if reversing",
+        "the turn feels natural."
+      ],
+      "art": "a small object being turned one way and then back the other way",
+      "icon": {
+        "name": "tabler:rotate-360",
+        "paths": [
+          {
+            "d": "M12 16h4v4"
+          },
+          {
+            "d": "M19.458 11.042c.86-2.366.722-4.58-.6-5.9c-2.272-2.274-7.185-1.045-10.973 2.743s-5.017 8.701-2.744 10.974c2.227 2.226 6.987 1.093 10.74-2.515"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "end",
+      "ko": "각도를 몇 번 바꿔도 화면이 하얗게 비지 않아요.",
+      "en": "Turn it as often as you like; the screen never goes white.",
+      "keywords": [
+        "비지 않아요"
+      ],
+      "keywordsEn": [
+        "never goes white"
+      ],
+      "koLines": [
+        "각도를 몇 번 바꿔도",
+        "화면이 하얗게 비지 않아요."
+      ],
+      "enLines": [
+        "Turn it as often as you like;",
+        "the screen never goes white."
       ]
     }
   ],
@@ -367,12 +471,12 @@
     "steps": []
   },
   "failCard": {
-    "title": "화면이 번쩍였다",
-    "titleEn": "The screen flashed",
-    "before": "각도를 바꿀 때마다 화면이 하얗게 번쩍임",
-    "after": "새 그림이 올 때까지 지금 그림을 둠",
-    "beforeEn": "The screen flashed white on every angle change",
-    "afterEn": "The current picture stays until the new one arrives"
+    "title": "화면이 하얗게 번쩍였다",
+    "titleEn": "The screen flashed white",
+    "before": "다음 그림이 오기 전에 지금 그림을 지웠다",
+    "after": "다음 그림이 준비될 때까지 지금 그림을 둔다",
+    "beforeEn": "The current image was cleared before the next one arrived",
+    "afterEn": "The current image stays until the next one is ready"
   },
   "commits": [
     [
@@ -509,381 +613,25 @@
   "commitCount": 16,
   "handle": "lie-detective",
   "captions": {
-    "ko": "조사 소품 그림을 휴대폰에서 손가락으로 돌리고, 키우고, 찍을 수 있게 했습니다. 각도를 바꿀 때마다 화면이 번쩍이던 문제도 고쳤습니다.",
-    "en": "You can now turn, zoom, and photograph a prop's picture on your phone with your fingers. I also fixed the white flash on every angle change."
+    "ko": "휴대폰에서 조사 소품을 돌릴 때마다 화면이 하얗게 번쩍였습니다. 다음 그림이 준비될 때까지 지금 그림을 두고, 옆 각도 그림은 미리 받아 두도록 고쳤어요.",
+    "en": "Every time I turned an investigation prop on a phone, the screen flashed white. Now the current image stays until the next one is ready, and neighboring angles are fetched ahead of time."
   },
   "hashtags": [
     "#vibelog",
     "#데브로그",
     "#게임개발",
-    "#추리게임",
+    "#lie-detective",
     "#indiedev",
     "#gamedev",
-    "#mobilegame"
+    "#버그수정",
+    "#mobile"
   ],
   "media": {
-    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-23.mxj2cmrr.poster.jpg?v=mxj2dlro",
-    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-23.mxj2cmrr.ko.mp4?v=mxj2dngr",
-    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-23.mxj2cmrr.ko.sm.mp4?v=mxj2dt5s",
-    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-23.mxj2cmrr.en.poster.jpg?v=mxj2etp1",
-    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-23.mxj2cmrr.en.mp4?v=mxj2ew27",
-    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-23.mxj2cmrr.en.sm.mp4?v=mxj2f0qt"
-  },
-  "fixBase": [
-    {
-      "scene": "hook",
-      "ko": "이제 휴대폰으로 물건을 돌려 봅니다",
-      "en": "Now you can turn objects on your phone.",
-      "keywords": [
-        "돌려"
-      ],
-      "keywordsEn": [
-        "turn"
-      ],
-      "koLines": [
-        "이제 휴대폰으로",
-        "물건을 돌려 봅니다"
-      ],
-      "enLines": [
-        "Now you can turn",
-        "objects on your phone."
-      ]
-    },
-    {
-      "scene": "build",
-      "ko": "조사 소품은 현장에서 살펴보는 물건입니다.",
-      "en": "A prop is an object you examine at the scene.",
-      "keywords": [
-        "조사 소품은"
-      ],
-      "keywordsEn": [
-        "A prop"
-      ],
-      "koLines": [
-        "조사 소품은",
-        "현장에서 살펴보는 물건입니다."
-      ],
-      "enLines": [
-        "A prop is an object",
-        "you examine at the scene."
-      ],
-      "art": "a magnifying glass hovering over a small object lying on a table",
-      "icon": {
-        "name": "tabler:zoom-in",
-        "paths": [
-          {
-            "d": "M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m4 0h6m-3-3v6m11 8l-6-6"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "build",
-      "ko": "각도마다 그림이 한 장씩 있습니다.",
-      "en": "There is one picture for each angle.",
-      "keywords": [
-        "각도마다"
-      ],
-      "keywordsEn": [
-        "each angle"
-      ],
-      "koLines": [
-        "각도마다 그림이",
-        "한 장씩 있습니다."
-      ],
-      "enLines": [
-        "There is one picture",
-        "for each angle."
-      ],
-      "art": "a fan of cards, each showing the same small cup drawn from a different angle",
-      "icon": {
-        "name": "tabler:photo",
-        "paths": [
-          {
-            "d": "M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"
-          },
-          {
-            "d": "m3 16l5-5c.928-.893 2.072-.893 3 0l5 5"
-          },
-          {
-            "d": "m14 14l1-1c.928-.893 2.072-.893 3 0l3 3"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "demo",
-      "ko": "손가락으로 끌면 다음 각도로 바뀝니다.",
-      "en": "Drag a finger and it switches to the next angle.",
-      "keywords": [
-        "끌면"
-      ],
-      "keywordsEn": [
-        "Drag",
-        "next angle"
-      ],
-      "koLines": [
-        "손가락으로 끌면",
-        "다음 각도로 바뀝니다."
-      ],
-      "enLines": [
-        "Drag a finger and it switches",
-        "to the next angle."
-      ],
-      "art": "a fingertip dragging sideways across a phone, turning a small object on it",
-      "icon": {
-        "name": "tabler:hand-finger",
-        "paths": [
-          {
-            "d": "M8 13V4.5a1.5 1.5 0 0 1 3 0V12m0-.5v-2a1.5 1.5 0 1 1 3 0V12m0-1.5a1.5 1.5 0 0 1 3 0V12"
-          },
-          {
-            "d": "M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7L7 19q-.468-.718-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.87 1.87 0 0 1 2.28.28L8 13"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "demo",
-      "ko": "두 손가락으로 벌리면 확대됩니다.",
-      "en": "Spread two fingers and it zooms in.",
-      "keywords": [
-        "확대됩니다"
-      ],
-      "keywordsEn": [
-        "zooms in"
-      ],
-      "koLines": [
-        "두 손가락으로",
-        "벌리면 확대됩니다."
-      ],
-      "enLines": [
-        "Spread two fingers",
-        "and it zooms in."
-      ],
-      "art": "two fingertips spreading apart on a phone as a small object grows larger",
-      "icon": {
-        "name": "tabler:zoom-in",
-        "paths": [
-          {
-            "d": "M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m4 0h6m-3-3v6m11 8l-6-6"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "demo",
-      "ko": "계속 끌면 뒷면까지 거꾸로 넘어갑니다.",
-      "en": "Keep dragging and it rolls upside down to the back.",
-      "keywords": [
-        "뒷면까지",
-        "거꾸로"
-      ],
-      "keywordsEn": [
-        "upside down"
-      ],
-      "koLines": [
-        "계속 끌면 뒷면까지",
-        "거꾸로 넘어갑니다."
-      ],
-      "enLines": [
-        "Keep dragging and it rolls",
-        "upside down to the back."
-      ],
-      "art": "a small object flipping over in mid-air so its upside-down back side faces forward",
-      "icon": {
-        "name": "tabler:flip-vertical",
-        "paths": [
-          {
-            "d": "M3 12h18M7 16h10L7 21zm0-8h10L7 3z"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "각도를 바꾸면 화면이 하얗게 번쩍였습니다.",
-      "en": "Every time the angle changed, the screen flashed white.",
-      "keywords": [
-        "하얗게 번쩍였습니다."
-      ],
-      "keywordsEn": [
-        "flashed white."
-      ],
-      "koLines": [
-        "각도를 바꾸면",
-        "화면이 하얗게 번쩍였습니다."
-      ],
-      "enLines": [
-        "Every time the angle changed,",
-        "the screen flashed white."
-      ],
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "보던 그림 지움",
-          "하얀 화면",
-          "새 그림 뜸"
-        ],
-        "labelsEn": [
-          "Erase current",
-          "Blank screen",
-          "New one shows"
-        ],
-        "icons": [
-          {
-            "name": "tabler:eraser",
-            "paths": [
-              {
-                "d": "M19 20H8.5l-4.21-4.3a1 1 0 0 1 0-1.41l10-10a1 1 0 0 1 1.41 0l5 5a1 1 0 0 1 0 1.41L11.5 20m6.5-6.7L11.7 7"
-              }
-            ]
-          },
-          {
-            "name": "tabler:square",
-            "paths": [
-              {
-                "d": "M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
-              }
-            ]
-          },
-          {
-            "name": "tabler:photo",
-            "paths": [
-              {
-                "d": "M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"
-              },
-              {
-                "d": "m3 16l5-5c.928-.893 2.072-.893 3 0l5 5"
-              },
-              {
-                "d": "m14 14l1-1c.928-.893 2.072-.893 3 0l3 3"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "이제 새 그림이 뜰 때까지 보던 그림을 둡니다.",
-      "en": "Now the old picture stays until the new one shows.",
-      "keywords": [
-        "보던 그림을 둡니다."
-      ],
-      "keywordsEn": [
-        "the old picture stays"
-      ],
-      "koLines": [
-        "이제 새 그림이 뜰 때까지",
-        "보던 그림을 둡니다."
-      ],
-      "enLines": [
-        "Now the old picture stays",
-        "until the new one shows."
-      ],
-      "diagram": {
-        "kind": "beforeafter",
-        "labels": [
-          "먼저 지움",
-          "번쩍임",
-          "그대로 둠",
-          "바로 바뀜"
-        ],
-        "labelsEn": [
-          "Erase first",
-          "Flash",
-          "Keep it",
-          "Smooth switch"
-        ],
-        "icons": [
-          {
-            "name": "tabler:eraser",
-            "paths": [
-              {
-                "d": "M19 20H8.5l-4.21-4.3a1 1 0 0 1 0-1.41l10-10a1 1 0 0 1 1.41 0l5 5a1 1 0 0 1 0 1.41L11.5 20m6.5-6.7L11.7 7"
-              }
-            ]
-          },
-          {
-            "name": "tabler:bolt",
-            "paths": [
-              {
-                "d": "M13 3v7h6l-8 11v-7H5z"
-              }
-            ]
-          },
-          {
-            "name": "tabler:photo",
-            "paths": [
-              {
-                "d": "M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"
-              },
-              {
-                "d": "m3 16l5-5c.928-.893 2.072-.893 3 0l5 5"
-              },
-              {
-                "d": "m14 14l1-1c.928-.893 2.072-.893 3 0l3 3"
-              }
-            ]
-          },
-          {
-            "name": "tabler:check",
-            "paths": [
-              {
-                "d": "m5 12l5 5L20 7"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "scene": "next",
-      "ko": "돌리는 느낌이 자연스러운지 더 보겠습니다.",
-      "en": "Next, I'll check if turning it feels natural.",
-      "keywords": [
-        "자연스러운지"
-      ],
-      "keywordsEn": [
-        "feels natural."
-      ],
-      "koLines": [
-        "돌리는 느낌이",
-        "자연스러운지 더 보겠습니다."
-      ],
-      "enLines": [
-        "Next, I'll check if",
-        "turning it feels natural."
-      ],
-      "art": "a hand holding a phone and slowly tilting it while a small object turns on the screen",
-      "icon": {
-        "name": "tabler:device-mobile",
-        "paths": [
-          {
-            "d": "M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zm5-1h2m-1 13v.01"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "end",
-      "ko": "뒷면을 찍으면 사진에도 거꾸로 남습니다.",
-      "en": "Snap the back, and the photo stays upside down too.",
-      "keywords": [
-        "거꾸로"
-      ],
-      "keywordsEn": [
-        "upside down"
-      ],
-      "koLines": [
-        "뒷면을 찍으면",
-        "사진에도 거꾸로 남습니다."
-      ],
-      "enLines": [
-        "Snap the back, and the photo",
-        "stays upside down too."
-      ]
-    }
-  ]
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-23.mxx1y824.poster.jpg?v=mxx20daq",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-23.mxx1y824.ko.mp4?v=mxx20fik",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-23.mxx1y824.ko.sm.mp4?v=mxx20o8n",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-23.mxx1y824.en.poster.jpg?v=mxx22n77",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-23.mxx1y824.en.mp4?v=mxx22pcp",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-23.mxx1y824.en.sm.mp4?v=mxx22xkh"
+  }
 }

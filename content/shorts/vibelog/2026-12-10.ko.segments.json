@@ -1,9 +1,9 @@
 {
   "screens": [
     {
-      "path": "/log",
-      "start": 0.84,
-      "end": 50.31
+      "path": "/projects",
+      "start": 0.86,
+      "end": 65.7
     }
   ]
 }

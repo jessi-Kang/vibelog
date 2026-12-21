@@ -1,21 +1,23 @@
 {
   "screens": [
     {
-      "path": "/",
-      "start": 0.88,
-      "end": 13.25
+      "path": "/projects/lie-detective",
+      "find": "거짓말 탐정",
+      "focusY": 0.12,
+      "start": 1.08,
+      "end": 23.13
     },
     {
       "path": "/",
-      "find": "지난 실행",
+      "find": "최근 로그",
       "focusY": 0.5,
-      "start": 13.75,
-      "end": 25.77
+      "start": 24.19,
+      "end": 46.24
     },
     {
-      "path": "/log",
-      "start": 26.69,
-      "end": 39.16
+      "path": "/projects",
+      "start": 47.12,
+      "end": 70.19
     }
   ]
 }

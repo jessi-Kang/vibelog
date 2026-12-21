@@ -8,265 +8,218 @@
   "lines": [
     {
       "scene": "hook",
-      "ko": "어제 나간 영어 쇼츠를 보니 목소리가 끊겼어요",
-      "en": "The voice in my English shorts kept cutting out",
+      "ko": "영어 쇼츠를 들어 보니 말이 중간에 끊겼어요.",
+      "en": "I played my English short and words broke off.",
       "keywords": [
-        "끊겼어요"
+        "중간에"
       ],
       "keywordsEn": [
-        "cutting out"
+        "broke off"
       ],
       "koLines": [
-        "어제 나간",
-        "영어 쇼츠를 보니",
-        "목소리가 끊겼어요"
+        "영어 쇼츠를",
+        "들어 보니 말이",
+        "중간에 끊겼어요."
       ],
       "enLines": [
-        "The voice in my",
-        "English shorts",
-        "kept cutting out"
+        "I played my",
+        "English short and",
+        "words broke off."
       ]
     },
     {
       "scene": "fail",
-      "ko": "ElevenLabs가 대본을 소리 내 읽어 녹음해 줘요.",
-      "en": "ElevenLabs reads my script aloud and records it.",
+      "ko": "12/10에 쇼츠 목소리를 Eleven v4로 바꿨습니다.",
+      "en": "On 12/10, I switched my shorts voice to a new model, Eleven v4.",
       "keywords": [
-        "ElevenLabs가"
+        "Eleven v4로"
       ],
       "keywordsEn": [
-        "ElevenLabs"
+        "a new model"
       ],
       "koLines": [
-        "ElevenLabs가 대본을",
-        "소리 내 읽어 녹음해 줘요."
+        "12/10에 쇼츠 목소리를",
+        "Eleven v4로 바꿨습니다."
       ],
       "enLines": [
-        "ElevenLabs reads my script",
-        "aloud and records it."
-      ],
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "녹음 하나",
-          "글자마다 시각",
-          "문장 끝에서 자름",
-          "쉬는 틈 넣기"
-        ],
-        "labelsEn": [
-          "One recording",
-          "Timing per character",
-          "Cut at sentence end",
-          "Insert a pause"
-        ],
-        "icons": [
-          {
-            "name": "tabler:microphone",
-            "paths": [
-              {
-                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
-              },
-              {
-                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
-              }
-            ]
-          },
-          {
-            "name": "tabler:clock",
-            "paths": [
-              {
-                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"
-              },
-              {
-                "d": "M12 7v5l3 3"
-              }
-            ]
-          },
-          {
-            "name": "tabler:scissors",
-            "paths": [
-              {
-                "d": "M3 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0m0 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.6-8.4L19 19M8.6 15.4L19 5"
-              }
-            ]
-          },
-          null
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "글자마다 읽은 시각을 받아서 문장 끝에서 녹음을 잘랐거든요.",
-      "en": "It reports each letter's time, and I cut where sentences end.",
-      "keywords": [
-        "글자마다",
-        "문장 끝에서"
-      ],
-      "keywordsEn": [
-        "each letter's time"
-      ],
-      "koLines": [
-        "글자마다 읽은 시각을 받아서",
-        "문장 끝에서 녹음을 잘랐거든요."
-      ],
-      "enLines": [
-        "It reports each letter's time,",
-        "and I cut where sentences end."
-      ],
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "녹음 하나",
-          "글자마다 시각",
-          "문장 끝에서 자름",
-          "쉬는 틈 넣기"
-        ],
-        "labelsEn": [
-          "One recording",
-          "Timing per character",
-          "Cut at sentence end",
-          "Insert a pause"
-        ],
-        "icons": [
-          {
-            "name": "tabler:microphone",
-            "paths": [
-              {
-                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
-              },
-              {
-                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
-              }
-            ]
-          },
-          {
-            "name": "tabler:clock",
-            "paths": [
-              {
-                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"
-              },
-              {
-                "d": "M12 7v5l3 3"
-              }
-            ]
-          },
-          {
-            "name": "tabler:scissors",
-            "paths": [
-              {
-                "d": "M3 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0m0 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.6-8.4L19 19M8.6 15.4L19 5"
-              }
-            ]
-          },
-          null
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "새 모델 Eleven v4에서는 그 시각이 소리와 어긋났어요.",
-      "en": "But with its new model, v4, the times didn't match speech.",
-      "keywords": [
-        "어긋났어요"
-      ],
-      "keywordsEn": [
-        "didn't match"
-      ],
-      "koLines": [
-        "새 모델 Eleven v4에서는",
-        "그 시각이 소리와 어긋났어요."
-      ],
-      "enLines": [
-        "But with its new model, v4,",
-        "the times didn't match speech."
-      ],
-      "diagram": {
-        "kind": "fork",
-        "labels": [
-          "같은 시각",
-          "문장 끝",
-          "말하는 중",
-          "알려 준 시각",
-          "실제 소리"
-        ],
-        "labelsEn": [
-          "Same moment",
-          "Sentence end",
-          "Still talking",
-          "Reported timing",
-          "Actual sound"
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "말하는 도중에 녹음이 잘려서 낱말 중간에서 소리가 멎었어요.",
-      "en": "So cuts landed mid-word, and the voice stopped dead.",
-      "keywords": [
-        "낱말 중간에서"
-      ],
-      "keywordsEn": [
-        "mid-word"
-      ],
-      "koLines": [
-        "말하는 도중에 녹음이 잘려서",
-        "낱말 중간에서 소리가 멎었어요."
-      ],
-      "enLines": [
-        "So cuts landed mid-word, and",
-        "the voice stopped dead."
-      ],
-      "diagram": {
-        "kind": "fork",
-        "labels": [
-          "같은 시각",
-          "문장 끝",
-          "말하는 중",
-          "알려 준 시각",
-          "실제 소리"
-        ],
-        "labelsEn": [
-          "Same moment",
-          "Sentence end",
-          "Still talking",
-          "Reported timing",
-          "Actual sound"
-        ]
-      }
-    },
-    {
-      "scene": "build",
-      "ko": "그래서 문장마다 녹음을 따로 받아서 이어 붙였어요.",
-      "en": "So I recorded each sentence separately and joined them.",
-      "keywords": [
-        "문장마다",
-        "이어 붙였어요"
-      ],
-      "keywordsEn": [
-        "each sentence",
-        "joined them"
-      ],
-      "koLines": [
-        "그래서 문장마다 녹음을",
-        "따로 받아서 이어 붙였어요."
-      ],
-      "enLines": [
-        "So I recorded each sentence",
-        "separately and joined them."
+        "On 12/10, I switched my shorts",
+        "voice to a new model, Eleven v4."
       ],
       "diagram": {
         "kind": "beforeafter",
         "labels": [
+          "Eleven v2",
+          "12/10 전",
+          "Eleven v4",
+          "12/10부터"
+        ],
+        "labelsEn": [
+          "Eleven v2",
+          "Before 12/10",
+          "Eleven v4",
+          "From 12/10"
+        ],
+        "icons": [
+          {
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          null,
+          {
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          null
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "그날 나간 영어 쇼츠 세 편이 모두 문장 중간에 끊겼어요.",
+      "en": "All three English shorts that day broke off mid-sentence.",
+      "keywords": [
+        "세 편이"
+      ],
+      "keywordsEn": [
+        "All three"
+      ],
+      "koLines": [
+        "그날 나간 영어 쇼츠 세 편이",
+        "모두 문장 중간에 끊겼어요."
+      ],
+      "enLines": [
+        "All three English shorts",
+        "that day broke off mid-sentence."
+      ],
+      "diagram": {
+        "kind": "sets",
+        "labels": [
+          "그날 나간 영어 쇼츠",
+          "끊긴 쇼츠",
+          "3편 모두"
+        ],
+        "labelsEn": [
+          "English shorts that day",
+          "Shorts that cut out",
+          "All 3"
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "받은 원본 녹음에는 끊긴 곳이 없었어요.",
+      "en": "The original recordings had no gaps.",
+      "keywords": [
+        "원본 녹음에는"
+      ],
+      "keywordsEn": [
+        "original recordings"
+      ],
+      "koLines": [
+        "받은 원본 녹음에는",
+        "끊긴 곳이 없었어요."
+      ],
+      "enLines": [
+        "The original recordings",
+        "had no gaps."
+      ],
+      "diagram": {
+        "kind": "fork",
+        "labels": [
+          "같은 소리 검사",
+          "0곳",
+          "7곳",
+          "원본 녹음",
+          "완성 영상"
+        ],
+        "labelsEn": [
+          "Same sound check",
+          "0 spots",
+          "7 spots",
+          "Original",
+          "Finished video"
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "끊긴 7곳은 모두 완성 영상에만 있었습니다.",
+      "en": "All 7 drops were only in the finished videos.",
+      "keywords": [
+        "완성 영상에만"
+      ],
+      "keywordsEn": [
+        "All 7 drops"
+      ],
+      "koLines": [
+        "끊긴 7곳은 모두",
+        "완성 영상에만 있었습니다."
+      ],
+      "enLines": [
+        "All 7 drops were only",
+        "in the finished videos."
+      ],
+      "diagram": {
+        "kind": "fork",
+        "labels": [
+          "같은 소리 검사",
+          "0곳",
+          "7곳",
+          "원본 녹음",
+          "완성 영상"
+        ],
+        "labelsEn": [
+          "Same sound check",
+          "0 spots",
+          "7 spots",
+          "Original",
+          "Finished video"
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "완성 영상을 만들 때는 녹음을 문장 끝마다 잘라요.",
+      "en": "To make the finished video, I cut the audio at sentence ends.",
+      "keywords": [
+        "문장 끝마다"
+      ],
+      "keywordsEn": [
+        "I cut the audio"
+      ],
+      "koLines": [
+        "완성 영상을 만들 때는",
+        "녹음을 문장 끝마다 잘라요."
+      ],
+      "enLines": [
+        "To make the finished video,",
+        "I cut the audio at sentence ends."
+      ],
+      "diagram": {
+        "kind": "pipeline",
+        "labels": [
           "녹음 하나",
-          "중간이 잘림",
-          "문장마다 녹음",
-          "끊김 없음"
+          "시각 보고 자르기",
+          "쉬는 틈 넣기"
         ],
         "labelsEn": [
           "One recording",
-          "Cut mid-word",
-          "One per sentence",
-          "No gaps"
+          "Cut by timestamp",
+          "Add a pause"
         ],
         "icons": [
           {
@@ -288,6 +241,107 @@
               }
             ]
           },
+          {
+            "name": "tabler:player-pause",
+            "paths": [
+              {
+                "d": "M6 6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "자른 자리에는 쉬는 틈을 넣습니다.",
+      "en": "Then I add a short pause at each cut.",
+      "keywords": [
+        "쉬는 틈을"
+      ],
+      "keywordsEn": [
+        "short pause"
+      ],
+      "enLines": [
+        "Then I add a short pause",
+        "at each cut."
+      ],
+      "diagram": {
+        "kind": "pipeline",
+        "labels": [
+          "녹음 하나",
+          "시각 보고 자르기",
+          "쉬는 틈 넣기"
+        ],
+        "labelsEn": [
+          "One recording",
+          "Cut by timestamp",
+          "Add a pause"
+        ],
+        "icons": [
+          {
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:scissors",
+            "paths": [
+              {
+                "d": "M3 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0m0 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.6-8.4L19 19M8.6 15.4L19 5"
+              }
+            ]
+          },
+          {
+            "name": "tabler:player-pause",
+            "paths": [
+              {
+                "d": "M6 6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "ElevenLabs는 글자마다 몇 초에 읽었는지 알려 줘요.",
+      "en": "ElevenLabs tells me the second each letter was spoken.",
+      "keywords": [
+        "몇 초에"
+      ],
+      "keywordsEn": [
+        "each letter"
+      ],
+      "koLines": [
+        "ElevenLabs는 글자마다",
+        "몇 초에 읽었는지 알려 줘요."
+      ],
+      "enLines": [
+        "ElevenLabs tells me the second",
+        "each letter was spoken."
+      ],
+      "diagram": {
+        "kind": "beforeafter",
+        "labels": [
+          "v2 녹음",
+          "시각과 소리 맞음",
+          "v4 녹음",
+          "시각과 소리 어긋남"
+        ],
+        "labelsEn": [
+          "v2 audio",
+          "Times match",
+          "v4 audio",
+          "Times drift"
+        ],
+        "icons": [
           {
             "name": "tabler:microphone",
             "paths": [
@@ -306,155 +360,388 @@
                 "d": "m5 12l5 5L20 7"
               }
             ]
+          },
+          {
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:alert-triangle",
+            "paths": [
+              {
+                "d": "M12 9v4m-1.637-9.409L2.257 17.125a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636-2.87L13.637 3.59a1.914 1.914 0 0 0-3.274 0M12 16h.01"
+              }
+            ]
           }
         ]
       }
     },
     {
-      "scene": "build",
-      "ko": "따로 녹음하니 한국어 억양이 문장마다 끝맺듯 들떴어요.",
-      "en": "Recorded alone, Korean lines ended on a rising tone.",
+      "scene": "fail",
+      "ko": "그 시각대로 잘랐는데 v4 녹음은 시각과 실제 소리가 어긋났습니다.",
+      "en": "I cut by those times, but with v4 they didn't match the sound.",
       "keywords": [
-        "들떴어요"
+        "어긋났습니다."
       ],
       "keywordsEn": [
-        "a rising tone"
+        "didn't match"
       ],
       "koLines": [
-        "따로 녹음하니 한국어 억양이",
-        "문장마다 끝맺듯 들떴어요."
+        "그 시각대로 잘랐는데 v4 녹음은",
+        "시각과 실제 소리가 어긋났습니다."
       ],
       "enLines": [
-        "Recorded alone, Korean lines",
-        "ended on a rising tone."
+        "I cut by those times, but with v4",
+        "they didn't match the sound."
       ],
-      "art": "a microphone recording one speech bubble while the next speech bubble waits right beside it",
-      "icon": {
-        "name": "tabler:language",
-        "paths": [
+      "diagram": {
+        "kind": "beforeafter",
+        "labels": [
+          "v2 녹음",
+          "시각과 소리 맞음",
+          "v4 녹음",
+          "시각과 소리 어긋남"
+        ],
+        "labelsEn": [
+          "v2 audio",
+          "Times match",
+          "v4 audio",
+          "Times drift"
+        ],
+        "icons": [
           {
-            "d": "M9 6.371C9 10.789 6.761 13 4 13m0-6.629h7"
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
           },
           {
-            "d": "M5 9c0 2.144 2.252 3.908 6 4m1 7l4-9l4 9m-.9-2h-6.2M6.694 3l.793.582"
+            "name": "tabler:check",
+            "paths": [
+              {
+                "d": "m5 12l5 5L20 7"
+              }
+            ]
+          },
+          {
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:alert-triangle",
+            "paths": [
+              {
+                "d": "M12 9v4m-1.637-9.409L2.257 17.125a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636-2.87L13.637 3.59a1.914 1.914 0 0 0-3.274 0M12 16h.01"
+              }
+            ]
           }
         ]
       }
     },
     {
-      "scene": "build",
-      "ko": "녹음할 때 다음 문장도 보내서 억양이 이어지게 맞췄어요.",
-      "en": "So each request also sends the next sentence for context.",
+      "scene": "fail",
+      "ko": "자를 자리 여러 곳이 아직 말하는 중이었어요.",
+      "en": "Many cut points landed while the voice was still talking.",
       "keywords": [
-        "다음 문장도"
+        "아직 말하는"
       ],
       "keywordsEn": [
-        "the next sentence"
+        "Many cut points"
       ],
       "koLines": [
-        "녹음할 때 다음 문장도 보내서",
-        "억양이 이어지게 맞췄어요."
+        "자를 자리 여러 곳이",
+        "아직 말하는 중이었어요."
       ],
       "enLines": [
-        "So each request also sends",
-        "the next sentence for context."
+        "Many cut points landed while",
+        "the voice was still talking."
       ],
-      "art": "a microphone recording one speech bubble while the next speech bubble waits right beside it",
-      "icon": {
-        "name": "tabler:language",
-        "paths": [
-          {
-            "d": "M9 6.371C9 10.789 6.761 13 4 13m0-6.629h7"
-          },
-          {
-            "d": "M5 9c0 2.144 2.252 3.908 6 4m1 7l4-9l4 9m-.9-2h-6.2M6.694 3l.793.582"
-          }
+      "diagram": {
+        "kind": "sets",
+        "labels": [
+          "자를 자리",
+          "말하는 구간",
+          "4~9곳"
+        ],
+        "labelsEn": [
+          "Cut points",
+          "Speech",
+          "4–9"
         ]
       }
+    },
+    {
+      "scene": "fail",
+      "ko": "녹음마다 4곳에서 9곳까지요.",
+      "en": "4 to 9 of them in each recording.",
+      "keywords": [
+        "4곳에서 9곳까지요."
+      ],
+      "keywordsEn": [
+        "4 to 9"
+      ],
+      "diagram": {
+        "kind": "sets",
+        "labels": [
+          "자를 자리",
+          "말하는 구간",
+          "4~9곳"
+        ],
+        "labelsEn": [
+          "Cut points",
+          "Speech",
+          "4–9"
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "녹음을 문장마다 따로 받아 이어 붙이는 방식으로 바꿨습니다.",
+      "en": "I now record each sentence alone and join the pieces.",
+      "keywords": [
+        "문장마다 따로"
+      ],
+      "keywordsEn": [
+        "each sentence alone"
+      ],
+      "koLines": [
+        "녹음을 문장마다 따로 받아",
+        "이어 붙이는 방식으로 바꿨습니다."
+      ],
+      "enLines": [
+        "I now record each sentence",
+        "alone and join the pieces."
+      ],
+      "art": "a row of separate speech bubbles lined up end to end with small gaps between them",
+      "icon": {
+        "name": "tabler:layout-columns",
+        "paths": [
+          {
+            "d": "M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm8-2v16"
+          }
+        ]
+      },
+      "motif": "tile"
+    },
+    {
+      "scene": "build",
+      "ko": "따로 읽힌 한국어는 문장마다 이야기가 끝나는 것처럼 들렸어요.",
+      "en": "In the Korean version, each line sounded like the story's end.",
+      "keywords": [
+        "이야기가 끝나는"
+      ],
+      "keywordsEn": [
+        "story's end."
+      ],
+      "koLines": [
+        "따로 읽힌 한국어는 문장마다",
+        "이야기가 끝나는 것처럼 들렸어요."
+      ],
+      "enLines": [
+        "In the Korean version, each line",
+        "sounded like the story's end."
+      ],
+      "icon": {
+        "name": "tabler:message-plus",
+        "paths": [
+          {
+            "d": "M8 9h8m-8 4h6m-1.99 5.594L8 21v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5.5M16 19h6m-3-3v6"
+          }
+        ]
+      },
+      "motif": "merge"
+    },
+    {
+      "scene": "build",
+      "ko": "요청마다 바로 다음 문장을 같이 보내서 억양을 맞췄습니다.",
+      "en": "Sending ElevenLabs the next line along with each one fixed it.",
+      "keywords": [
+        "다음 문장을"
+      ],
+      "keywordsEn": [
+        "the next line"
+      ],
+      "koLines": [
+        "요청마다 바로 다음 문장을",
+        "같이 보내서 억양을 맞췄습니다."
+      ],
+      "enLines": [
+        "Sending ElevenLabs the next line",
+        "along with each one fixed it."
+      ],
+      "icon": {
+        "name": "tabler:message-plus",
+        "paths": [
+          {
+            "d": "M8 9h8m-8 4h6m-1.99 5.594L8 21v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5.5M16 19h6m-3-3v6"
+          }
+        ]
+      },
+      "motif": "merge"
     },
     {
       "scene": "demo",
-      "ko": "목소리는 큰 제목을 읽고 나서 1초 쉬고 다음 장면으로 가요.",
-      "en": "The voice reads the big title, pauses 1 second, and goes on.",
+      "art": "a pair of headphones resting beside a smartphone playing a vertical video",
+      "icon": {
+        "name": "tabler:headphones",
+        "paths": [
+          {
+            "d": "M4 15a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm11 0a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z"
+          },
+          {
+            "d": "M4 15v-3a8 8 0 0 1 16 0v3"
+          }
+        ]
+      },
+      "ko": "그날부터 쇼츠 목소리는 문장마다 따로 받아 이었습니다.",
+      "en": "From that day, my shorts voice was recorded line by line and joined.",
+      "keywords": [
+        "문장마다 따로"
+      ],
+      "keywordsEn": [
+        "line by line"
+      ]
+    },
+    {
+      "scene": "demo",
+      "ko": "이어 붙인 문장 사이마다 쉬는 틈이 들어가요.",
+      "en": "A short pause goes between the joined lines.",
+      "keywords": [
+        "쉬는 틈이"
+      ],
+      "keywordsEn": [
+        "short pause"
+      ],
+      "koLines": [
+        "이어 붙인 문장 사이마다",
+        "쉬는 틈이 들어가요."
+      ],
+      "enLines": [
+        "A short pause goes",
+        "between the joined lines."
+      ],
+      "icon": {
+        "name": "tabler:player-pause",
+        "paths": [
+          {
+            "d": "M6 6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"
+          }
+        ]
+      },
+      "motif": "late"
+    },
+    {
+      "scene": "demo",
+      "ko": "첫 화면의 큰 제목을 읽고 나면 1초 쉬고 다음 장면으로 갑니다.",
+      "en": "After the big opening title, it waits 1 second, then moves on.",
       "keywords": [
         "1초 쉬고"
       ],
       "keywordsEn": [
-        "pauses 1 second"
+        "waits 1 second,"
       ],
       "koLines": [
-        "목소리는 큰 제목을 읽고 나서",
-        "1초 쉬고 다음 장면으로 가요."
+        "첫 화면의 큰 제목을 읽고 나면",
+        "1초 쉬고 다음 장면으로 갑니다."
       ],
       "enLines": [
-        "The voice reads the big title,",
-        "pauses 1 second, and goes on."
+        "After the big opening title,",
+        "it waits 1 second, then moves on."
       ],
       "stat": "1초",
       "statEn": "1 second",
-      "screen": "/shorts",
-      "shot": "whole"
+      "icon": {
+        "name": "tabler:player-pause",
+        "paths": [
+          {
+            "d": "M6 6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"
+          }
+        ]
+      },
+      "motif": "late"
     },
     {
       "scene": "next",
-      "ko": "쇼츠에는 문장마다 그림이 들어가는데요.",
-      "en": "Each sentence in a short comes with a drawing.",
+      "ko": "다음으로 고칠 건 쇼츠에 문장마다 들어가는 그림의 색이에요.",
+      "en": "Next, I'm fixing the colors of the art in each scene.",
       "keywords": [
-        "그림이"
+        "그림의 색이에요."
       ],
       "keywordsEn": [
-        "a drawing"
+        "the colors"
       ],
       "koLines": [
-        "쇼츠에는 문장마다",
-        "그림이 들어가는데요."
+        "다음으로 고칠 건 쇼츠에",
+        "문장마다 들어가는 그림의 색이에요."
       ],
       "enLines": [
-        "Each sentence in a short",
-        "comes with a drawing."
+        "Next, I'm fixing the colors",
+        "of the art in each scene."
       ],
-      "art": "a cube on a blank page whose top faces fade into the page so only its side faces show",
+      "art": "a white cube sitting on a white table so its edges are hard to see",
       "icon": {
-        "name": "tabler:cube",
+        "name": "tabler:palette",
         "paths": [
           {
-            "d": "M21 16.008V7.99a1.98 1.98 0 0 0-1-1.717l-7-4.008a2.02 2.02 0 0 0-2 0L4 6.273c-.619.355-1 1.01-1 1.718v8.018c0 .709.381 1.363 1 1.717l7 4.008a2.02 2.02 0 0 0 2 0l7-4.008c.619-.355 1-1.01 1-1.718M12 22V12m0 0l8.73-5.04m-17.46 0L12 12"
+            "d": "M12 21a9 9 0 0 1 0-18c4.97 0 9 3.582 9 8c0 1.06-.474 2.078-1.318 2.828S17.693 15 16.5 15H14a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"
+          },
+          {
+            "d": "M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4-3a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4 3a1 1 0 1 0 2 0a1 1 0 1 0-2 0"
           }
         ]
       }
     },
     {
       "scene": "next",
-      "ko": "밝은 테마에선 그림의 흰 면이 바탕과 거의 구분이 안 돼요.",
-      "en": "On the light theme, the white parts almost disappear.",
+      "ko": "밝은 테마에서는 그림의 흰 면이 흰 바탕과 잘 구분되지 않거든요.",
+      "en": "In the light theme, white faces fade into the white background.",
       "keywords": [
-        "흰 면이"
+        "밝은 테마에서는"
       ],
       "keywordsEn": [
-        "white parts"
+        "light theme,"
       ],
       "koLines": [
-        "밝은 테마에선 그림의 흰 면이",
-        "바탕과 거의 구분이 안 돼요."
+        "밝은 테마에서는 그림의 흰 면이",
+        "흰 바탕과 잘 구분되지 않거든요."
       ],
       "enLines": [
-        "On the light theme, the white",
-        "parts almost disappear."
+        "In the light theme, white faces",
+        "fade into the white background."
       ],
-      "art": "a cube on a blank page whose top faces fade into the page so only its side faces show",
+      "art": "a white cube sitting on a white table so its edges are hard to see",
       "icon": {
-        "name": "tabler:cube",
+        "name": "tabler:sun",
         "paths": [
           {
-            "d": "M21 16.008V7.99a1.98 1.98 0 0 0-1-1.717l-7-4.008a2.02 2.02 0 0 0-2 0L4 6.273c-.619.355-1 1.01-1 1.718v8.018c0 .709.381 1.363 1 1.717l7 4.008a2.02 2.02 0 0 0 2 0l7-4.008c.619-.355 1-1.01 1-1.718M12 22V12m0 0l8.73-5.04m-17.46 0L12 12"
+            "d": "M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0m-5 0h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"
           }
         ]
       }
     },
     {
       "scene": "next",
-      "ko": "그래서 그림에 쓸 색 후보를 쇼츠 장면에 넣어 찍어 뒀어요.",
-      "en": "I've filmed real short scenes with a few color options.",
+      "ko": "색 후보를 실제 쇼츠 장면에 넣어 찍어 뒀습니다.",
+      "en": "I put color options into real short scenes and recorded them.",
       "keywords": [
         "색 후보를"
       ],
@@ -462,12 +749,12 @@
         "color options"
       ],
       "koLines": [
-        "그래서 그림에 쓸 색 후보를",
-        "쇼츠 장면에 넣어 찍어 뒀어요."
+        "색 후보를 실제 쇼츠 장면에",
+        "넣어 찍어 뒀습니다."
       ],
       "enLines": [
-        "I've filmed real short scenes",
-        "with a few color options."
+        "I put color options into real",
+        "short scenes and recorded them."
       ],
       "icon": {
         "name": "tabler:palette",
@@ -483,13 +770,17 @@
     },
     {
       "scene": "next",
-      "ko": "그 영상을 보고 색을 고를게요.",
-      "en": "I'll pick a color from those.",
+      "ko": "그 장면을 보고 그림 색을 정할게요.",
+      "en": "I'll pick the art color from those.",
       "keywords": [
-        "고를게요"
+        "그림 색을"
       ],
       "keywordsEn": [
-        "pick a color"
+        "art color"
+      ],
+      "enLines": [
+        "I'll pick the art color",
+        "from those."
       ],
       "icon": {
         "name": "tabler:palette",
@@ -505,32 +796,21 @@
     },
     {
       "scene": "end",
-      "ko": "지금 쇼츠 목소리는 낱말 중간에서 멎지 않아요.",
-      "en": "The shorts' voice no longer stops in the middle of a word.",
+      "ko": "문장 사이에 쉬는 틈이 들어가도 낱말은 끝까지 들립니다.",
+      "en": "Even with pauses between lines, every word plays to the end.",
       "keywords": [
-        "멎지 않아요"
+        "끝까지"
       ],
       "keywordsEn": [
-        "no longer stops"
+        "every word"
       ],
       "koLines": [
-        "지금 쇼츠 목소리는",
-        "낱말 중간에서 멎지 않아요."
+        "문장 사이에 쉬는 틈이 들어가도",
+        "낱말은 끝까지 들립니다."
       ],
       "enLines": [
-        "The shorts' voice no longer",
-        "stops in the middle of a word."
-      ]
-    },
-    {
-      "scene": "end",
-      "ko": "문장 끝까지 이어서 읽어요.",
-      "en": "Each sentence plays to the end.",
-      "keywords": [
-        "문장 끝까지"
-      ],
-      "keywordsEn": [
-        "to the end"
+        "Even with pauses between lines,",
+        "every word plays to the end."
       ]
     }
   ],
@@ -539,12 +819,12 @@
     "steps": []
   },
   "failCard": {
-    "title": "목소리가 낱말 중간에서 끊겼다",
+    "title": "목소리가 낱말 중간에 끊겼다",
     "titleEn": "The voice cut out mid-word",
-    "before": "알려 준 시각에 맞춰 잘랐더니 말하는 중에 잘림",
-    "after": "문장마다 녹음을 따로 받아 이어 붙임",
-    "beforeEn": "Cutting at the reported timings sliced through words",
-    "afterEn": "Each sentence recorded separately, then joined"
+    "before": "문장 끝을 자르다 낱말까지 잘림",
+    "after": "문장마다 녹음을 따로 받아 이음",
+    "beforeEn": "Cuts at sentence ends sliced into words",
+    "afterEn": "Each sentence recorded separately and joined"
   },
   "commits": [
     [
@@ -895,8 +1175,8 @@
   "commitCount": 86,
   "handle": "vibelog.space",
   "captions": {
-    "ko": "어제 나간 영어 쇼츠에서 목소리가 낱말 중간에 끊겼어요. 녹음 하나를 자르던 방식을 버리고 문장마다 따로 받아 이어 붙였습니다.",
-    "en": "Yesterday's English shorts cut out mid-word. I stopped slicing one recording and now generate each sentence separately, then join them."
+    "ko": "Eleven v4로 바꾼 날, 영어 쇼츠 목소리가 낱말 중간에 끊겼습니다. 알려 준 시각이 실제 소리와 어긋나서, 문장마다 녹음을 따로 받아 이어 붙이도록 바꿨어요.",
+    "en": "After switching to Eleven v4, my English shorts cut out mid-word because the timestamps didn't match the sound, so each sentence is now recorded separately and joined."
   },
   "hashtags": [
     "#vibelog",
@@ -905,15 +1185,832 @@
     "#ElevenLabs",
     "#TTS",
     "#devlog",
-    "#삽질기록",
+    "#삽질",
     "#buildinpublic"
   ],
+  "fixBase": [
+    {
+      "scene": "hook",
+      "ko": "영어 쇼츠를 들어 보니 말이 중간에 끊겼어요.",
+      "en": "I played my English short and words broke off.",
+      "keywords": [
+        "중간에"
+      ],
+      "keywordsEn": [
+        "broke off"
+      ],
+      "koLines": [
+        "영어 쇼츠를",
+        "들어 보니 말이",
+        "중간에 끊겼어요."
+      ],
+      "enLines": [
+        "I played my",
+        "English short and",
+        "words broke off."
+      ]
+    },
+    {
+      "scene": "fail",
+      "ko": "12/10에 쇼츠 목소리를 Eleven v4로 바꿨습니다.",
+      "en": "On 12/10, I switched my shorts voice to a new model, Eleven v4.",
+      "keywords": [
+        "Eleven v4로"
+      ],
+      "keywordsEn": [
+        "a new model"
+      ],
+      "koLines": [
+        "12/10에 쇼츠 목소리를",
+        "Eleven v4로 바꿨습니다."
+      ],
+      "enLines": [
+        "On 12/10, I switched my shorts",
+        "voice to a new model, Eleven v4."
+      ],
+      "diagram": {
+        "kind": "beforeafter",
+        "labels": [
+          "Eleven v2",
+          "12/10 전",
+          "Eleven v4",
+          "12/10부터"
+        ],
+        "labelsEn": [
+          "Eleven v2",
+          "Before 12/10",
+          "Eleven v4",
+          "From 12/10"
+        ],
+        "icons": [
+          {
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          null,
+          {
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          null
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "그날 나간 영어 쇼츠 세 편이 모두 문장 중간에 끊겼어요.",
+      "en": "All three English shorts that day broke off mid-sentence.",
+      "keywords": [
+        "세 편이"
+      ],
+      "keywordsEn": [
+        "All three"
+      ],
+      "koLines": [
+        "그날 나간 영어 쇼츠 세 편이",
+        "모두 문장 중간에 끊겼어요."
+      ],
+      "enLines": [
+        "All three English shorts",
+        "that day broke off mid-sentence."
+      ],
+      "diagram": {
+        "kind": "sets",
+        "labels": [
+          "그날 나간 영어 쇼츠",
+          "끊긴 쇼츠",
+          "3편 모두"
+        ],
+        "labelsEn": [
+          "English shorts that day",
+          "Shorts that cut out",
+          "All 3"
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "받은 원본 녹음에는 끊긴 곳이 없었어요.",
+      "en": "The original recordings had no gaps.",
+      "keywords": [
+        "원본 녹음에는"
+      ],
+      "keywordsEn": [
+        "original recordings"
+      ],
+      "koLines": [
+        "받은 원본 녹음에는",
+        "끊긴 곳이 없었어요."
+      ],
+      "enLines": [
+        "The original recordings",
+        "had no gaps."
+      ],
+      "diagram": {
+        "kind": "fork",
+        "labels": [
+          "같은 소리 검사",
+          "0곳",
+          "7곳",
+          "원본 녹음",
+          "완성 영상"
+        ],
+        "labelsEn": [
+          "Same sound check",
+          "0 spots",
+          "7 spots",
+          "Original",
+          "Finished video"
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "끊긴 7곳은 모두 완성 영상에만 있었습니다.",
+      "en": "All 7 drops were only in the finished videos.",
+      "keywords": [
+        "완성 영상에만"
+      ],
+      "keywordsEn": [
+        "All 7 drops"
+      ],
+      "koLines": [
+        "끊긴 7곳은 모두",
+        "완성 영상에만 있었습니다."
+      ],
+      "enLines": [
+        "All 7 drops were only",
+        "in the finished videos."
+      ],
+      "diagram": {
+        "kind": "fork",
+        "labels": [
+          "같은 소리 검사",
+          "0곳",
+          "7곳",
+          "원본 녹음",
+          "완성 영상"
+        ],
+        "labelsEn": [
+          "Same sound check",
+          "0 spots",
+          "7 spots",
+          "Original",
+          "Finished video"
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "완성 영상을 만들 때는 녹음을 문장 끝마다 잘라요.",
+      "en": "To make the finished video, I cut the audio at sentence ends.",
+      "keywords": [
+        "문장 끝마다"
+      ],
+      "keywordsEn": [
+        "I cut the audio"
+      ],
+      "koLines": [
+        "완성 영상을 만들 때는",
+        "녹음을 문장 끝마다 잘라요."
+      ],
+      "enLines": [
+        "To make the finished video,",
+        "I cut the audio at sentence ends."
+      ],
+      "diagram": {
+        "kind": "pipeline",
+        "labels": [
+          "녹음 하나",
+          "시각 보고 자르기",
+          "쉬는 틈 넣기"
+        ],
+        "labelsEn": [
+          "One recording",
+          "Cut by timestamp",
+          "Add a pause"
+        ],
+        "icons": [
+          {
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:scissors",
+            "paths": [
+              {
+                "d": "M3 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0m0 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.6-8.4L19 19M8.6 15.4L19 5"
+              }
+            ]
+          },
+          {
+            "name": "tabler:player-pause",
+            "paths": [
+              {
+                "d": "M6 6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "자른 자리에는 쉬는 틈을 넣습니다.",
+      "en": "Then I add a short pause at each cut.",
+      "keywords": [
+        "쉬는 틈을"
+      ],
+      "keywordsEn": [
+        "short pause"
+      ],
+      "enLines": [
+        "Then I add a short pause",
+        "at each cut."
+      ],
+      "diagram": {
+        "kind": "pipeline",
+        "labels": [
+          "녹음 하나",
+          "시각 보고 자르기",
+          "쉬는 틈 넣기"
+        ],
+        "labelsEn": [
+          "One recording",
+          "Cut by timestamp",
+          "Add a pause"
+        ],
+        "icons": [
+          {
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:scissors",
+            "paths": [
+              {
+                "d": "M3 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0m0 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.6-8.4L19 19M8.6 15.4L19 5"
+              }
+            ]
+          },
+          {
+            "name": "tabler:player-pause",
+            "paths": [
+              {
+                "d": "M6 6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "ElevenLabs는 글자마다 몇 초에 읽었는지 알려 줘요.",
+      "en": "ElevenLabs tells me the second each letter was spoken.",
+      "keywords": [
+        "몇 초에"
+      ],
+      "keywordsEn": [
+        "each letter"
+      ],
+      "koLines": [
+        "ElevenLabs는 글자마다",
+        "몇 초에 읽었는지 알려 줘요."
+      ],
+      "enLines": [
+        "ElevenLabs tells me the second",
+        "each letter was spoken."
+      ],
+      "diagram": {
+        "kind": "beforeafter",
+        "labels": [
+          "v2 녹음",
+          "시각과 소리 맞음",
+          "v4 녹음",
+          "시각과 소리 어긋남"
+        ],
+        "labelsEn": [
+          "v2 audio",
+          "Times match",
+          "v4 audio",
+          "Times drift"
+        ],
+        "icons": [
+          {
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:check",
+            "paths": [
+              {
+                "d": "m5 12l5 5L20 7"
+              }
+            ]
+          },
+          {
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:alert-triangle",
+            "paths": [
+              {
+                "d": "M12 9v4m-1.637-9.409L2.257 17.125a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636-2.87L13.637 3.59a1.914 1.914 0 0 0-3.274 0M12 16h.01"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "그 시각대로 잘랐는데 v4 녹음은 시각과 실제 소리가 어긋났습니다.",
+      "en": "I cut by those times, but with v4 they didn't match the sound.",
+      "keywords": [
+        "어긋났습니다."
+      ],
+      "keywordsEn": [
+        "didn't match"
+      ],
+      "koLines": [
+        "그 시각대로 잘랐는데 v4 녹음은",
+        "시각과 실제 소리가 어긋났습니다."
+      ],
+      "enLines": [
+        "I cut by those times, but with v4",
+        "they didn't match the sound."
+      ],
+      "diagram": {
+        "kind": "beforeafter",
+        "labels": [
+          "v2 녹음",
+          "시각과 소리 맞음",
+          "v4 녹음",
+          "시각과 소리 어긋남"
+        ],
+        "labelsEn": [
+          "v2 audio",
+          "Times match",
+          "v4 audio",
+          "Times drift"
+        ],
+        "icons": [
+          {
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:check",
+            "paths": [
+              {
+                "d": "m5 12l5 5L20 7"
+              }
+            ]
+          },
+          {
+            "name": "tabler:microphone",
+            "paths": [
+              {
+                "d": "M9 5a3 3 0 0 1 3-3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "M5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:alert-triangle",
+            "paths": [
+              {
+                "d": "M12 9v4m-1.637-9.409L2.257 17.125a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636-2.87L13.637 3.59a1.914 1.914 0 0 0-3.274 0M12 16h.01"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "자를 자리 여러 곳이 아직 말하는 중이었어요.",
+      "en": "Many cut points landed while the voice was still talking.",
+      "keywords": [
+        "아직 말하는"
+      ],
+      "keywordsEn": [
+        "Many cut points"
+      ],
+      "koLines": [
+        "자를 자리 여러 곳이",
+        "아직 말하는 중이었어요."
+      ],
+      "enLines": [
+        "Many cut points landed while",
+        "the voice was still talking."
+      ],
+      "diagram": {
+        "kind": "sets",
+        "labels": [
+          "자를 자리",
+          "말하는 구간",
+          "4~9곳"
+        ],
+        "labelsEn": [
+          "Cut points",
+          "Speech",
+          "4–9"
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "녹음마다 4곳에서 9곳까지요.",
+      "en": "4 to 9 of them in each recording.",
+      "keywords": [
+        "4곳에서 9곳까지요."
+      ],
+      "keywordsEn": [
+        "4 to 9"
+      ],
+      "diagram": {
+        "kind": "sets",
+        "labels": [
+          "자를 자리",
+          "말하는 구간",
+          "4~9곳"
+        ],
+        "labelsEn": [
+          "Cut points",
+          "Speech",
+          "4–9"
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "녹음을 문장마다 따로 받아 이어 붙이는 방식으로 바꿨습니다.",
+      "en": "I now record each sentence alone and join the pieces.",
+      "keywords": [
+        "문장마다 따로"
+      ],
+      "keywordsEn": [
+        "each sentence alone"
+      ],
+      "koLines": [
+        "녹음을 문장마다 따로 받아",
+        "이어 붙이는 방식으로 바꿨습니다."
+      ],
+      "enLines": [
+        "I now record each sentence",
+        "alone and join the pieces."
+      ],
+      "art": "a row of separate speech bubbles lined up end to end with small gaps between them",
+      "icon": {
+        "name": "tabler:layout-columns",
+        "paths": [
+          {
+            "d": "M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm8-2v16"
+          }
+        ]
+      },
+      "motif": "tile"
+    },
+    {
+      "scene": "build",
+      "ko": "따로 읽힌 한국어는 문장마다 이야기가 끝나는 것처럼 들렸어요.",
+      "en": "In the Korean version, each line sounded like the story's end.",
+      "keywords": [
+        "이야기가 끝나는"
+      ],
+      "keywordsEn": [
+        "story's end."
+      ],
+      "koLines": [
+        "따로 읽힌 한국어는 문장마다",
+        "이야기가 끝나는 것처럼 들렸어요."
+      ],
+      "enLines": [
+        "In the Korean version, each line",
+        "sounded like the story's end."
+      ],
+      "icon": {
+        "name": "tabler:message-plus",
+        "paths": [
+          {
+            "d": "M8 9h8m-8 4h6m-1.99 5.594L8 21v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5.5M16 19h6m-3-3v6"
+          }
+        ]
+      },
+      "motif": "merge"
+    },
+    {
+      "scene": "build",
+      "ko": "요청마다 바로 다음 문장을 같이 보내서 억양을 맞췄습니다.",
+      "en": "Sending ElevenLabs the next line along with each one fixed it.",
+      "keywords": [
+        "다음 문장을"
+      ],
+      "keywordsEn": [
+        "the next line"
+      ],
+      "koLines": [
+        "요청마다 바로 다음 문장을",
+        "같이 보내서 억양을 맞췄습니다."
+      ],
+      "enLines": [
+        "Sending ElevenLabs the next line",
+        "along with each one fixed it."
+      ],
+      "icon": {
+        "name": "tabler:message-plus",
+        "paths": [
+          {
+            "d": "M8 9h8m-8 4h6m-1.99 5.594L8 21v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5.5M16 19h6m-3-3v6"
+          }
+        ]
+      },
+      "motif": "merge"
+    },
+    {
+      "scene": "demo",
+      "ko": "지금 들리는 이 목소리도 문장마다 따로 받아 이었습니다.",
+      "en": "This voice was also recorded line by line and joined.",
+      "keywords": [
+        "지금 들리는"
+      ],
+      "keywordsEn": [
+        "This voice"
+      ],
+      "koLines": [
+        "지금 들리는 이 목소리도",
+        "문장마다 따로 받아 이었습니다."
+      ],
+      "enLines": [
+        "This voice was also recorded",
+        "line by line and joined."
+      ],
+      "art": "a pair of headphones resting beside a smartphone playing a vertical video",
+      "icon": {
+        "name": "tabler:headphones",
+        "paths": [
+          {
+            "d": "M4 15a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm11 0a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z"
+          },
+          {
+            "d": "M4 15v-3a8 8 0 0 1 16 0v3"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "이어 붙인 문장 사이마다 쉬는 틈이 들어가요.",
+      "en": "A short pause goes between the joined lines.",
+      "keywords": [
+        "쉬는 틈이"
+      ],
+      "keywordsEn": [
+        "short pause"
+      ],
+      "koLines": [
+        "이어 붙인 문장 사이마다",
+        "쉬는 틈이 들어가요."
+      ],
+      "enLines": [
+        "A short pause goes",
+        "between the joined lines."
+      ],
+      "icon": {
+        "name": "tabler:player-pause",
+        "paths": [
+          {
+            "d": "M6 6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"
+          }
+        ]
+      },
+      "motif": "late"
+    },
+    {
+      "scene": "demo",
+      "ko": "첫 화면의 큰 제목을 읽고 나면 1초 쉬고 다음 장면으로 갑니다.",
+      "en": "After the big opening title, it waits 1 second, then moves on.",
+      "keywords": [
+        "1초 쉬고"
+      ],
+      "keywordsEn": [
+        "waits 1 second,"
+      ],
+      "koLines": [
+        "첫 화면의 큰 제목을 읽고 나면",
+        "1초 쉬고 다음 장면으로 갑니다."
+      ],
+      "enLines": [
+        "After the big opening title,",
+        "it waits 1 second, then moves on."
+      ],
+      "stat": "1초",
+      "statEn": "1 second",
+      "icon": {
+        "name": "tabler:player-pause",
+        "paths": [
+          {
+            "d": "M6 6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"
+          }
+        ]
+      },
+      "motif": "late"
+    },
+    {
+      "scene": "next",
+      "ko": "다음으로 고칠 건 쇼츠에 문장마다 들어가는 그림의 색이에요.",
+      "en": "Next, I'm fixing the colors of the art in each scene.",
+      "keywords": [
+        "그림의 색이에요."
+      ],
+      "keywordsEn": [
+        "the colors"
+      ],
+      "koLines": [
+        "다음으로 고칠 건 쇼츠에",
+        "문장마다 들어가는 그림의 색이에요."
+      ],
+      "enLines": [
+        "Next, I'm fixing the colors",
+        "of the art in each scene."
+      ],
+      "art": "a white cube sitting on a white table so its edges are hard to see",
+      "icon": {
+        "name": "tabler:palette",
+        "paths": [
+          {
+            "d": "M12 21a9 9 0 0 1 0-18c4.97 0 9 3.582 9 8c0 1.06-.474 2.078-1.318 2.828S17.693 15 16.5 15H14a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"
+          },
+          {
+            "d": "M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4-3a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4 3a1 1 0 1 0 2 0a1 1 0 1 0-2 0"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "next",
+      "ko": "밝은 테마에서는 그림의 흰 면이 흰 바탕과 잘 구분되지 않거든요.",
+      "en": "In the light theme, white faces fade into the white background.",
+      "keywords": [
+        "밝은 테마에서는"
+      ],
+      "keywordsEn": [
+        "light theme,"
+      ],
+      "koLines": [
+        "밝은 테마에서는 그림의 흰 면이",
+        "흰 바탕과 잘 구분되지 않거든요."
+      ],
+      "enLines": [
+        "In the light theme, white faces",
+        "fade into the white background."
+      ],
+      "art": "a white cube sitting on a white table so its edges are hard to see",
+      "icon": {
+        "name": "tabler:sun",
+        "paths": [
+          {
+            "d": "M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0m-5 0h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "next",
+      "ko": "색 후보를 실제 쇼츠 장면에 넣어 찍어 뒀습니다.",
+      "en": "I put color options into real short scenes and recorded them.",
+      "keywords": [
+        "색 후보를"
+      ],
+      "keywordsEn": [
+        "color options"
+      ],
+      "koLines": [
+        "색 후보를 실제 쇼츠 장면에",
+        "넣어 찍어 뒀습니다."
+      ],
+      "enLines": [
+        "I put color options into real",
+        "short scenes and recorded them."
+      ],
+      "icon": {
+        "name": "tabler:palette",
+        "paths": [
+          {
+            "d": "M12 21a9 9 0 0 1 0-18c4.97 0 9 3.582 9 8c0 1.06-.474 2.078-1.318 2.828S17.693 15 16.5 15H14a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"
+          },
+          {
+            "d": "M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4-3a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4 3a1 1 0 1 0 2 0a1 1 0 1 0-2 0"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "next",
+      "ko": "그 장면을 보고 그림 색을 정할게요.",
+      "en": "I'll pick the art color from those.",
+      "keywords": [
+        "그림 색을"
+      ],
+      "keywordsEn": [
+        "art color"
+      ],
+      "enLines": [
+        "I'll pick the art color",
+        "from those."
+      ],
+      "icon": {
+        "name": "tabler:palette",
+        "paths": [
+          {
+            "d": "M12 21a9 9 0 0 1 0-18c4.97 0 9 3.582 9 8c0 1.06-.474 2.078-1.318 2.828S17.693 15 16.5 15H14a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"
+          },
+          {
+            "d": "M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4-3a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4 3a1 1 0 1 0 2 0a1 1 0 1 0-2 0"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "end",
+      "ko": "문장 사이에 쉬는 틈이 들어가도 낱말은 끝까지 들립니다.",
+      "en": "Even with pauses between lines, every word plays to the end.",
+      "keywords": [
+        "끝까지"
+      ],
+      "keywordsEn": [
+        "every word"
+      ],
+      "koLines": [
+        "문장 사이에 쉬는 틈이 들어가도",
+        "낱말은 끝까지 들립니다."
+      ],
+      "enLines": [
+        "Even with pauses between lines,",
+        "every word plays to the end."
+      ]
+    }
+  ],
   "media": {
-    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxixmts3.poster.jpg?v=mxixp391",
-    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxixmts3.ko.mp4?v=mxixp6f1",
-    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxixmts3.ko.sm.mp4?v=mxixpefb",
-    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxixmts3.en.poster.jpg?v=mxixrjuw",
-    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxixmts3.en.mp4?v=mxixrnvj",
-    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxixmts3.en.sm.mp4?v=mxixrvgo"
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxx1cj6r.poster.jpg?v=mxx1g6b5",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxx1cj6r.ko.mp4?v=mxx1ga06",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxx1cj6r.ko.sm.mp4?v=mxx1gnje",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxx1cj6r.en.poster.jpg?v=mxx1jul0",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxx1cj6r.en.mp4?v=mxx1jx8h",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-11.mxx1cj6r.en.sm.mp4?v=mxx1k96j"
   }
 }

@@ -1,6 +1,6 @@
 {
-  "template": "fail",
-  "music": "tense",
+  "template": "before-after",
+  "music": "calm",
   "theme": "terminal",
   "repo": "vibelog",
   "date": "2026-12-10",
@@ -8,260 +8,261 @@
   "lines": [
     {
       "scene": "hook",
-      "ko": "검사에 걸린 댓글은 끝없이 보낼 수 있었어요.",
-      "koLines": [
-        "검사에 걸린 댓글은",
-        "끝없이 보낼 수 있었어요."
-      ],
+      "ko": "댓글 내용 검사는 1분에 3번까지만 해요.",
+      "en": "Comments get checked at most 3 times a minute.",
       "keywords": [
-        "끝없이"
-      ],
-      "en": "Comments my safety check blocked had no per-minute limit.",
-      "enLines": [
-        "Comments my safety check blocked",
-        "had no per-minute limit."
+        "3번까지만"
       ],
       "keywordsEn": [
-        "no per-minute limit"
-      ]
-    },
-    {
-      "scene": "fail",
-      "ko": "바깥 서비스가 댓글마다 내용이 안전한지 검사해요.",
-      "en": "An outside service checks that each comment is safe.",
-      "keywords": [
-        "안전한지"
-      ],
-      "keywordsEn": [
-        "is safe."
+        "at most 3 times"
       ],
       "koLines": [
-        "바깥 서비스가 댓글마다",
-        "내용이 안전한지 검사해요."
+        "댓글 내용",
+        "검사는 1분에",
+        "3번까지만 해요."
       ],
       "enLines": [
-        "An outside service checks",
-        "that each comment is safe."
-      ],
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "댓글 보내기",
-          "바깥 서비스 검사",
-          "막힘",
-          "다시 보내기"
-        ],
-        "labelsEn": [
-          "Send comment",
-          "Outside check",
-          "Blocked",
-          "Send again"
-        ],
-        "icons": [
-          {
-            "name": "tabler:send",
-            "paths": [
-              {
-                "d": "M10 14L21 3m0 0l-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1z"
-              }
-            ]
-          },
-          {
-            "name": "tabler:shield-search",
-            "paths": [
-              {
-                "d": "M12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3c.539 1.832.627 3.747.283 5.588"
-              },
-              {
-                "d": "M15 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.2 2.2L22 22"
-              }
-            ]
-          },
-          {
-            "name": "tabler:ban",
-            "paths": [
-              {
-                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0m2.7-6.3l12.6 12.6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:repeat",
-            "paths": [
-              {
-                "d": "M4 12V9a3 3 0 0 1 3-3h13m-3-3l3 3l-3 3m3 3v3a3 3 0 0 1-3 3H4m3 3l-3-3l3-3"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "댓글 보내기",
-          "바깥 서비스 검사",
-          "막힘",
-          "다시 보내기"
-        ],
-        "labelsEn": [
-          "Send comment",
-          "Outside check",
-          "Blocked",
-          "Send again"
-        ],
-        "icons": [
-          {
-            "name": "tabler:send",
-            "paths": [
-              {
-                "d": "M10 14L21 3m0 0l-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1z"
-              }
-            ]
-          },
-          {
-            "name": "tabler:shield-search",
-            "paths": [
-              {
-                "d": "M12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3c.539 1.832.627 3.747.283 5.588"
-              },
-              {
-                "d": "M15 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.2 2.2L22 22"
-              }
-            ]
-          },
-          {
-            "name": "tabler:ban",
-            "paths": [
-              {
-                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0m2.7-6.3l12.6 12.6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:repeat",
-            "paths": [
-              {
-                "d": "M4 12V9a3 3 0 0 1 3-3h13m-3-3l3 3l-3 3m3 3v3a3 3 0 0 1-3 3H4m3 3l-3-3l3-3"
-              }
-            ]
-          }
-        ]
-      },
-      "ko": "검사에 걸린 댓글을 또 보내면 검사를 매번 다시 했거든요.",
-      "koLines": [
-        "검사에 걸린 댓글을 또 보내면",
-        "검사를 매번 다시 했거든요."
-      ],
-      "keywords": [
-        "매번"
-      ],
-      "en": "Resend a blocked comment, and the check ran again.",
-      "enLines": [
-        "Resend a blocked comment,",
-        "and the check ran again."
-      ],
-      "keywordsEn": [
-        "ran again"
-      ]
-    },
-    {
-      "scene": "fail",
-      "ko": "댓글은 1분에 3개까지만 올릴 수 있어요.",
-      "en": "Comments are limited to 3 per minute.",
-      "keywords": [
-        "3개까지만"
-      ],
-      "keywordsEn": [
-        "3 per minute."
-      ],
-      "koLines": [
-        "댓글은 1분에 3개까지만",
-        "올릴 수 있어요."
-      ],
-      "enLines": [
-        "Comments are limited",
-        "to 3 per minute."
-      ],
-      "diagram": {
-        "kind": "numberline",
-        "labels": [
-          "1분에 3개 제한",
-          "올라간 것만",
-          "막힌 것도"
-        ],
-        "labelsEn": [
-          "3 per minute limit",
-          "Posted only",
-          "Blocked too"
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "diagram": {
-        "kind": "numberline",
-        "labels": [
-          "1분에 3개 제한",
-          "올라간 것만",
-          "막힌 것도"
-        ],
-        "labelsEn": [
-          "3 per minute limit",
-          "Posted only",
-          "Blocked too"
-        ]
-      },
-      "ko": "검사에 걸려 못 올라간 댓글은 3개에 들어가지 않았어요.",
-      "koLines": [
-        "검사에 걸려 못 올라간 댓글은",
-        "3개에 들어가지 않았어요."
-      ],
-      "keywords": [
-        "들어가지 않았어요"
-      ],
-      "en": "Blocked comments weren't counted toward those 3.",
-      "enLines": [
-        "Blocked comments weren't",
-        "counted toward those 3."
-      ],
-      "keywordsEn": [
-        "weren't counted"
+        "Comments get checked",
+        "at most 3 times",
+        "a minute."
       ]
     },
     {
       "scene": "build",
-      "ko": "전에는 내용 검사를 먼저 하고 개수는 그 뒤에 봤어요.",
-      "en": "The safety check ran first, and the comment count after.",
+      "ko": "이 블로그 댓글은 올라가기 전에 검사를 받습니다.",
+      "en": "Comments on this blog get checked before they go up.",
       "keywords": [
-        "내용 검사를 먼저"
+        "올라가기 전에"
       ],
       "keywordsEn": [
-        "ran first,"
+        "before they go up"
       ],
       "koLines": [
-        "전에는 내용 검사를 먼저 하고",
-        "개수는 그 뒤에 봤어요."
+        "이 블로그 댓글은",
+        "올라가기 전에 검사를 받습니다."
+      ],
+      "enLines": [
+        "Comments on this blog get",
+        "checked before they go up."
+      ],
+      "art": "a magnifying glass inspecting a speech bubble",
+      "icon": {
+        "name": "tabler:shield-check",
+        "paths": [
+          {
+            "d": "M11.46 20.846A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3a12 12 0 0 1-.09 7.06M15 19l2 2l4-4"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "바깥 서비스가 내용이 안전한지 살펴봐요.",
+      "en": "An outside service makes sure the content is safe.",
+      "keywords": [
+        "바깥 서비스가"
+      ],
+      "keywordsEn": [
+        "outside service"
+      ],
+      "koLines": [
+        "바깥 서비스가",
+        "내용이 안전한지 살펴봐요."
+      ],
+      "enLines": [
+        "An outside service makes sure",
+        "the content is safe."
+      ],
+      "art": "a magnifying glass inspecting a speech bubble",
+      "icon": {
+        "name": "tabler:shield-check",
+        "paths": [
+          {
+            "d": "M11.46 20.846A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3a12 12 0 0 1-.09 7.06M15 19l2 2l4-4"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "검사는 한 번 할 때마다 비용이 듭니다.",
+      "en": "Each check costs money.",
+      "keywords": [
+        "비용이"
+      ],
+      "keywordsEn": [
+        "costs money"
+      ],
+      "koLines": [
+        "검사는 한 번 할 때마다",
+        "비용이 듭니다."
+      ],
+      "icon": {
+        "name": "tabler:coin",
+        "paths": [
+          {
+            "d": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"
+          },
+          {
+            "d": "M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1M12 7v10"
+          }
+        ]
+      },
+      "motif": "loop"
+    },
+    {
+      "scene": "build",
+      "ko": "전에는 검사에서 막힌 댓글을 계속 보내면 매번 검사했어요.",
+      "en": "Before, a blocked comment sent again got checked again.",
+      "keywords": [
+        "매번 검사했어요."
+      ],
+      "keywordsEn": [
+        "got checked again"
+      ],
+      "koLines": [
+        "전에는 검사에서 막힌 댓글을",
+        "계속 보내면 매번 검사했어요."
+      ],
+      "enLines": [
+        "Before, a blocked comment",
+        "sent again got checked again."
+      ],
+      "icon": {
+        "name": "tabler:repeat",
+        "paths": [
+          {
+            "d": "M4 12V9a3 3 0 0 1 3-3h13m-3-3l3 3l-3 3m3 3v3a3 3 0 0 1-3 3H4m3 3l-3-3l3-3"
+          }
+        ]
+      },
+      "motif": "loop"
+    },
+    {
+      "scene": "demo",
+      "ko": "막힌 댓글도 1분에 3개를 넘으면 검사를 더 부르지 않습니다.",
+      "en": "Even blocked ones stop being checked after 3 a minute.",
+      "keywords": [
+        "1분에 3개를",
+        "부르지 않습니다."
+      ],
+      "keywordsEn": [
+        "after 3 a minute"
+      ],
+      "koLines": [
+        "막힌 댓글도 1분에 3개를 넘으면",
+        "검사를 더 부르지 않습니다."
+      ],
+      "enLines": [
+        "Even blocked ones stop being",
+        "checked after 3 a minute."
+      ],
+      "diagram": {
+        "kind": "numberline",
+        "labels": [
+          "1분에 부르는 검사",
+          "끝없이",
+          "3개까지"
+        ],
+        "labelsEn": [
+          "Checks per minute",
+          "Unlimited",
+          "Up to 3"
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "1시간 동안 막힌 횟수도 따로 봐요.",
+      "en": "There's a separate hourly rule for blocked comments too.",
+      "keywords": [
+        "1시간 동안"
+      ],
+      "keywordsEn": [
+        "separate hourly rule"
+      ],
+      "koLines": [
+        "1시간 동안",
+        "막힌 횟수도 따로 봐요."
+      ],
+      "enLines": [
+        "There's a separate hourly",
+        "rule for blocked comments too."
+      ],
+      "icon": {
+        "name": "tabler:clock-pause",
+        "paths": [
+          {
+            "d": "M20.942 13.018a9 9 0 1 0-7.909 7.922"
+          },
+          {
+            "d": "M12 7v5l2 2m3 3v5m4-5v5"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "한 사람의 댓글이 10번 막히면 그 시간에는 검사하지 않습니다.",
+      "en": "If one person gets blocked 10 times, their comments go unchecked for that hour.",
+      "keywords": [
+        "10번 막히면",
+        "검사하지 않습니다."
+      ],
+      "keywordsEn": [
+        "10 times",
+        "go unchecked"
+      ],
+      "koLines": [
+        "한 사람의 댓글이 10번 막히면",
+        "그 시간에는 검사하지 않습니다."
+      ],
+      "enLines": [
+        "If one person gets blocked 10 times,",
+        "their comments go unchecked for that hour."
+      ],
+      "icon": {
+        "name": "tabler:clock-pause",
+        "paths": [
+          {
+            "d": "M20.942 13.018a9 9 0 1 0-7.909 7.922"
+          },
+          {
+            "d": "M12 7v5l2 2m3 3v5m4-5v5"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "내용 검사를 먼저 하고 개수는 그 뒤에 확인했거든요.",
+      "en": "The safety check ran first, then the 3-a-minute limit.",
+      "keywords": [
+        "먼저",
+        "그 뒤에"
+      ],
+      "keywordsEn": [
+        "ran first"
+      ],
+      "koLines": [
+        "내용 검사를 먼저 하고",
+        "개수는 그 뒤에 확인했거든요."
       ],
       "enLines": [
         "The safety check ran first,",
-        "and the comment count after."
+        "then the 3-a-minute limit."
       ],
       "diagram": {
-        "kind": "beforeafter",
+        "kind": "pipeline",
         "labels": [
-          "내용 검사 먼저",
-          "개수는 뒤에",
-          "개수 먼저",
-          "검사는 뒤에"
+          "내용 검사",
+          "개수 확인",
+          "댓글 올리기"
         ],
         "labelsEn": [
-          "Check first",
-          "Count after",
-          "Count first",
-          "Check after"
+          "Content check",
+          "Count check",
+          "Post comment"
         ],
         "icons": [
           {
@@ -284,21 +285,10 @@
             ]
           },
           {
-            "name": "tabler:list-numbers",
+            "name": "tabler:message-plus",
             "paths": [
               {
-                "d": "M11 6h9m-9 6h9m-8 6h8M4 16a2 2 0 1 1 4 0c0 .591-.5 1-1 1.5L4 20h4M6 10V4L4 6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:shield-search",
-            "paths": [
-              {
-                "d": "M12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3c.539 1.832.627 3.747.283 5.588"
-              },
-              {
-                "d": "M15 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.2 2.2L22 22"
+                "d": "M8 9h8m-8 4h6m-1.99 5.594L8 21v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5.5M16 19h6m-3-3v6"
               }
             ]
           }
@@ -306,185 +296,124 @@
       }
     },
     {
-      "scene": "build",
-      "ko": "이 순서를 바꿔 개수를 먼저 봐요.",
-      "en": "I swapped them, so the count comes first.",
+      "scene": "fail",
+      "ko": "1분에 3개 제한에는 실제로 올라간 댓글만 들어갔어요.",
+      "en": "The 3-a-minute limit only counted comments that went up.",
       "keywords": [
-        "개수를 먼저"
+        "올라간 댓글만"
       ],
       "keywordsEn": [
-        "count comes first."
+        "comments that went up"
       ],
       "koLines": [
-        "이 순서를 바꿔",
-        "개수를 먼저 봐요."
+        "1분에 3개 제한에는",
+        "실제로 올라간 댓글만 들어갔어요."
       ],
       "enLines": [
-        "I swapped them,",
-        "so the count comes first."
+        "The 3-a-minute limit only",
+        "counted comments that went up."
       ],
       "diagram": {
-        "kind": "beforeafter",
+        "kind": "sets",
         "labels": [
-          "내용 검사 먼저",
-          "개수는 뒤에",
-          "개수 먼저",
-          "검사는 뒤에"
+          "개수에 든 댓글",
+          "막힌 댓글",
+          "0개"
         ],
         "labelsEn": [
-          "Check first",
-          "Count after",
-          "Count first",
-          "Check after"
-        ],
-        "icons": [
-          {
-            "name": "tabler:shield-search",
-            "paths": [
-              {
-                "d": "M12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3c.539 1.832.627 3.747.283 5.588"
-              },
-              {
-                "d": "M15 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.2 2.2L22 22"
-              }
-            ]
-          },
-          {
-            "name": "tabler:list-numbers",
-            "paths": [
-              {
-                "d": "M11 6h9m-9 6h9m-8 6h8M4 16a2 2 0 1 1 4 0c0 .591-.5 1-1 1.5L4 20h4M6 10V4L4 6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:list-numbers",
-            "paths": [
-              {
-                "d": "M11 6h9m-9 6h9m-8 6h8M4 16a2 2 0 1 1 4 0c0 .591-.5 1-1 1.5L4 20h4M6 10V4L4 6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:shield-search",
-            "paths": [
-              {
-                "d": "M12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3c.539 1.832.627 3.747.283 5.588"
-              },
-              {
-                "d": "M15 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.2 2.2L22 22"
-              }
-            ]
-          }
+          "Counted",
+          "Blocked",
+          "0"
         ]
       }
     },
     {
-      "scene": "build",
-      "statEn": "3 comments",
-      "icon": {
-        "name": "tabler:notebook",
-        "paths": [
-          {
-            "d": "M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m3 0v18m4-14h2m-2 4h2"
-          }
-        ]
-      },
-      "motif": "stack",
-      "ko": "검사에 걸린 댓글도 기록해 두고, 1분에 3개 안에 같이 넣어요.",
-      "koLines": [
-        "검사에 걸린 댓글도 기록해 두고,",
-        "1분에 3개 안에 같이 넣어요."
-      ],
+      "scene": "fail",
+      "ko": "막힌 댓글은 몇 번을 보내도 제한에 걸리지 않았습니다.",
+      "en": "Blocked ones, however many, never hit the limit.",
       "keywords": [
-        "같이"
-      ],
-      "en": "I log blocked comments too, so they count toward the 3.",
-      "enLines": [
-        "I log blocked comments too,",
-        "so they count toward the 3."
+        "몇 번을 보내도"
       ],
       "keywordsEn": [
-        "count toward the 3"
-      ]
-    },
-    {
-      "scene": "demo",
-      "ko": "1분에 3개를 넘기면 내용 검사 전에 바로 막혀요.",
-      "en": "A 4th comment in a minute stops before the safety check.",
-      "keywords": [
-        "내용 검사 전에"
-      ],
-      "keywordsEn": [
-        "before the safety check."
+        "never hit the limit"
       ],
       "koLines": [
-        "1분에 3개를 넘기면",
-        "내용 검사 전에 바로 막혀요."
+        "막힌 댓글은 몇 번을 보내도",
+        "제한에 걸리지 않았습니다."
       ],
       "enLines": [
-        "A 4th comment in a minute",
-        "stops before the safety check."
+        "Blocked ones, however many,",
+        "never hit the limit."
       ],
-      "art": "a raised hand stopping a small paper note in front of a closed checkpoint gate",
-      "icon": {
-        "name": "tabler:hand-stop",
-        "paths": [
-          {
-            "d": "M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-6.5v-2a1.5 1.5 0 1 1 3 0V12m0-6.5a1.5 1.5 0 0 1 3 0V12"
-          },
-          {
-            "d": "M17 7.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7L7 19q-.468-.718-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.87 1.87 0 0 1 2.28.28L8 13"
-          }
-        ]
-      },
-      "motif": "limit"
-    },
-    {
-      "scene": "demo",
-      "ko": "기록에는 누가 언제 보냈는지만 적고, 댓글 내용은 적지 않습니다.",
-      "en": "That log keeps only the sender and the time, not the comment.",
-      "keywords": [
-        "누가 언제"
-      ],
-      "keywordsEn": [
-        "the sender",
-        "not the comment."
-      ],
-      "koLines": [
-        "기록에는 누가 언제 보냈는지만 적고,",
-        "댓글 내용은 적지 않습니다."
-      ],
-      "enLines": [
-        "That log keeps only the sender",
-        "and the time, not the comment."
-      ],
-      "icon": {
-        "name": "tabler:user",
-        "paths": [
-          {
-            "d": "M8 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"
-          }
+      "diagram": {
+        "kind": "sets",
+        "labels": [
+          "개수에 든 댓글",
+          "막힌 댓글",
+          "0개"
+        ],
+        "labelsEn": [
+          "Counted",
+          "Blocked",
+          "0"
         ]
       }
     },
     {
       "scene": "end",
-      "ko": "같은 댓글을 계속 보내도 검사는 1분에 3번까지만 돌아요.",
-      "koLines": [
-        "같은 댓글을 계속 보내도",
-        "검사는 1분에 3번까지만 돌아요."
-      ],
+      "ko": "댓글이 오면 1분에 몇 개째인지 보고 검사해요.",
+      "en": "Each comment hits the limit first, then the safety check.",
       "keywords": [
-        "3번까지만"
-      ],
-      "en": "Resend it all you like: still 3 checks a minute.",
-      "enLines": [
-        "Resend it all you like:",
-        "still 3 checks a minute."
+        "몇 개째인지"
       ],
       "keywordsEn": [
-        "3 checks a minute"
+        "hits the limit first"
+      ],
+      "koLines": [
+        "댓글이 오면 1분에",
+        "몇 개째인지 보고 검사해요."
+      ],
+      "enLines": [
+        "Each comment hits the limit first,",
+        "then the safety check."
+      ]
+    },
+    {
+      "scene": "end",
+      "ko": "막힌 댓글도 따로 기록해서 1분 제한에 넣습니다.",
+      "en": "I log blocked comments too, so they count toward the limit.",
+      "keywords": [
+        "따로 기록해서"
+      ],
+      "keywordsEn": [
+        "log blocked comments"
+      ],
+      "koLines": [
+        "막힌 댓글도 따로 기록해서",
+        "1분 제한에 넣습니다."
+      ],
+      "enLines": [
+        "I log blocked comments too,",
+        "so they count toward the limit."
+      ]
+    },
+    {
+      "scene": "end",
+      "ko": "기록에는 누가 언제 보냈는지만 적고, 내용은 적지 않아요.",
+      "en": "The log keeps only who sent it and when, never the text.",
+      "keywords": [
+        "누가 언제"
+      ],
+      "keywordsEn": [
+        "who sent it and when"
+      ],
+      "koLines": [
+        "기록에는 누가 언제 보냈는지만",
+        "적고, 내용은 적지 않아요."
+      ],
+      "enLines": [
+        "The log keeps only who sent it",
+        "and when, never the text."
       ]
     }
   ],
@@ -493,12 +422,12 @@
     "steps": []
   },
   "failCard": {
-    "title": "막힌 댓글이 개수에서 빠졌다",
-    "titleEn": "Blocked comments weren't counted",
-    "before": "검사에 막힌 댓글은 1분에 3개 제한에 들어가지 않았다",
-    "after": "개수를 먼저 보고, 막힌 댓글도 3개 안에 넣는다",
-    "beforeEn": "Blocked comments didn't count toward the 3-per-minute limit",
-    "afterEn": "The count comes first, and blocked comments count too"
+    "title": "막힌 댓글은 개수에 안 들어갔다",
+    "titleEn": "Blocked comments didn't count",
+    "before": "검사에 막힌 댓글은 보낼 때마다 검사를 불렀다",
+    "after": "개수를 먼저 확인해 1분에 3개까지만 검사한다",
+    "beforeEn": "Every blocked comment triggered another check",
+    "afterEn": "The count comes first, so only 3 checks a minute"
   },
   "commits": [
     [
@@ -555,512 +484,24 @@
   "commitCount": 6,
   "handle": "vibelog.space",
   "captions": {
-    "ko": "검사에 막힌 댓글은 1분에 3개 제한에 들어가지 않아서, 보낼 때마다 바깥 서비스가 내용을 다시 검사했어요. 개수를 먼저 보도록 순서를 바꾼 이야기입니다.",
-    "en": "Comments blocked by the content check didn't count toward the 3-per-minute limit, so the outside service ran every time. Here's how flipping the order fixed it."
+    "ko": "검사에 막힌 댓글이 1분에 3개 제한에 들어가지 않아 보낼 때마다 비용이 드는 검사를 불렀습니다. 개수를 먼저 확인하도록 순서를 바꿨어요.",
+    "en": "Blocked comments didn't count toward the 3-a-minute limit, so each one called a paid check. The count now comes before the check."
   },
   "hashtags": [
     "#vibelog",
     "#데브로그",
     "#개발일지",
     "#댓글",
-    "#rate limit",
+    "#ratelimit",
     "#devlog",
-    "#webdev",
-    "#삽질"
-  ],
-  "fixBase": [
-    {
-      "scene": "hook",
-      "ko": "막힌 댓글은 1분에 몇 개든 보낼 수 있었어요.",
-      "en": "Comments my safety check blocked had no per-minute limit.",
-      "keywords": [
-        "몇 개든"
-      ],
-      "keywordsEn": [
-        "no per-minute limit."
-      ],
-      "koLines": [
-        "막힌 댓글은",
-        "1분에 몇 개든",
-        "보낼 수 있었어요."
-      ],
-      "enLines": [
-        "Comments my safety",
-        "check blocked had",
-        "no per-minute limit."
-      ]
-    },
-    {
-      "scene": "fail",
-      "ko": "바깥 서비스가 댓글마다 내용이 안전한지 검사해요.",
-      "en": "An outside service checks that each comment is safe.",
-      "keywords": [
-        "안전한지"
-      ],
-      "keywordsEn": [
-        "is safe."
-      ],
-      "koLines": [
-        "바깥 서비스가 댓글마다",
-        "내용이 안전한지 검사해요."
-      ],
-      "enLines": [
-        "An outside service checks",
-        "that each comment is safe."
-      ],
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "댓글 보내기",
-          "바깥 서비스 검사",
-          "막힘",
-          "다시 보내기"
-        ],
-        "labelsEn": [
-          "Send comment",
-          "Outside check",
-          "Blocked",
-          "Send again"
-        ],
-        "icons": [
-          {
-            "name": "tabler:send",
-            "paths": [
-              {
-                "d": "M10 14L21 3m0 0l-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1z"
-              }
-            ]
-          },
-          {
-            "name": "tabler:shield-search",
-            "paths": [
-              {
-                "d": "M12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3c.539 1.832.627 3.747.283 5.588"
-              },
-              {
-                "d": "M15 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.2 2.2L22 22"
-              }
-            ]
-          },
-          {
-            "name": "tabler:ban",
-            "paths": [
-              {
-                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0m2.7-6.3l12.6 12.6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:repeat",
-            "paths": [
-              {
-                "d": "M4 12V9a3 3 0 0 1 3-3h13m-3-3l3 3l-3 3m3 3v3a3 3 0 0 1-3 3H4m3 3l-3-3l3-3"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "막힌 댓글을 또 보내면 그 검사를 매번 다시 했거든요.",
-      "en": "Resend a blocked comment, and the check ran again.",
-      "keywords": [
-        "매번"
-      ],
-      "keywordsEn": [
-        "ran again."
-      ],
-      "koLines": [
-        "막힌 댓글을 또 보내면",
-        "그 검사를 매번 다시 했거든요."
-      ],
-      "enLines": [
-        "Resend a blocked comment,",
-        "and the check ran again."
-      ],
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "댓글 보내기",
-          "바깥 서비스 검사",
-          "막힘",
-          "다시 보내기"
-        ],
-        "labelsEn": [
-          "Send comment",
-          "Outside check",
-          "Blocked",
-          "Send again"
-        ],
-        "icons": [
-          {
-            "name": "tabler:send",
-            "paths": [
-              {
-                "d": "M10 14L21 3m0 0l-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1z"
-              }
-            ]
-          },
-          {
-            "name": "tabler:shield-search",
-            "paths": [
-              {
-                "d": "M12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3c.539 1.832.627 3.747.283 5.588"
-              },
-              {
-                "d": "M15 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.2 2.2L22 22"
-              }
-            ]
-          },
-          {
-            "name": "tabler:ban",
-            "paths": [
-              {
-                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0m2.7-6.3l12.6 12.6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:repeat",
-            "paths": [
-              {
-                "d": "M4 12V9a3 3 0 0 1 3-3h13m-3-3l3 3l-3 3m3 3v3a3 3 0 0 1-3 3H4m3 3l-3-3l3-3"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "댓글은 1분에 3개까지만 올릴 수 있어요.",
-      "en": "Comments are limited to 3 per minute.",
-      "keywords": [
-        "3개까지만"
-      ],
-      "keywordsEn": [
-        "3 per minute."
-      ],
-      "koLines": [
-        "댓글은 1분에 3개까지만",
-        "올릴 수 있어요."
-      ],
-      "enLines": [
-        "Comments are limited",
-        "to 3 per minute."
-      ],
-      "diagram": {
-        "kind": "numberline",
-        "labels": [
-          "1분에 3개 제한",
-          "올라간 것만",
-          "막힌 것도"
-        ],
-        "labelsEn": [
-          "3 per minute limit",
-          "Posted only",
-          "Blocked too"
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "막혀서 못 올라간 댓글은 개수에 하나도 안 잡혔어요.",
-      "en": "Blocked comments weren't counted toward those 3 at all.",
-      "keywords": [
-        "하나도 안 잡혔어요."
-      ],
-      "keywordsEn": [
-        "weren't counted"
-      ],
-      "koLines": [
-        "막혀서 못 올라간 댓글은",
-        "개수에 하나도 안 잡혔어요."
-      ],
-      "enLines": [
-        "Blocked comments weren't",
-        "counted toward those 3 at all."
-      ],
-      "diagram": {
-        "kind": "numberline",
-        "labels": [
-          "1분에 3개 제한",
-          "올라간 것만",
-          "막힌 것도"
-        ],
-        "labelsEn": [
-          "3 per minute limit",
-          "Posted only",
-          "Blocked too"
-        ]
-      }
-    },
-    {
-      "scene": "build",
-      "ko": "전에는 내용 검사를 먼저 하고 개수는 그 뒤에 봤어요.",
-      "en": "The safety check ran first, and the comment count after.",
-      "keywords": [
-        "내용 검사를 먼저"
-      ],
-      "keywordsEn": [
-        "ran first,"
-      ],
-      "koLines": [
-        "전에는 내용 검사를 먼저 하고",
-        "개수는 그 뒤에 봤어요."
-      ],
-      "enLines": [
-        "The safety check ran first,",
-        "and the comment count after."
-      ],
-      "diagram": {
-        "kind": "beforeafter",
-        "labels": [
-          "내용 검사 먼저",
-          "개수는 뒤에",
-          "개수 먼저",
-          "검사는 뒤에"
-        ],
-        "labelsEn": [
-          "Check first",
-          "Count after",
-          "Count first",
-          "Check after"
-        ],
-        "icons": [
-          {
-            "name": "tabler:shield-search",
-            "paths": [
-              {
-                "d": "M12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3c.539 1.832.627 3.747.283 5.588"
-              },
-              {
-                "d": "M15 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.2 2.2L22 22"
-              }
-            ]
-          },
-          {
-            "name": "tabler:list-numbers",
-            "paths": [
-              {
-                "d": "M11 6h9m-9 6h9m-8 6h8M4 16a2 2 0 1 1 4 0c0 .591-.5 1-1 1.5L4 20h4M6 10V4L4 6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:list-numbers",
-            "paths": [
-              {
-                "d": "M11 6h9m-9 6h9m-8 6h8M4 16a2 2 0 1 1 4 0c0 .591-.5 1-1 1.5L4 20h4M6 10V4L4 6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:shield-search",
-            "paths": [
-              {
-                "d": "M12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3c.539 1.832.627 3.747.283 5.588"
-              },
-              {
-                "d": "M15 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.2 2.2L22 22"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "scene": "build",
-      "ko": "이 순서를 바꿔 개수를 먼저 봐요.",
-      "en": "I swapped them, so the count comes first.",
-      "keywords": [
-        "개수를 먼저"
-      ],
-      "keywordsEn": [
-        "count comes first."
-      ],
-      "koLines": [
-        "이 순서를 바꿔",
-        "개수를 먼저 봐요."
-      ],
-      "enLines": [
-        "I swapped them,",
-        "so the count comes first."
-      ],
-      "diagram": {
-        "kind": "beforeafter",
-        "labels": [
-          "내용 검사 먼저",
-          "개수는 뒤에",
-          "개수 먼저",
-          "검사는 뒤에"
-        ],
-        "labelsEn": [
-          "Check first",
-          "Count after",
-          "Count first",
-          "Check after"
-        ],
-        "icons": [
-          {
-            "name": "tabler:shield-search",
-            "paths": [
-              {
-                "d": "M12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3c.539 1.832.627 3.747.283 5.588"
-              },
-              {
-                "d": "M15 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.2 2.2L22 22"
-              }
-            ]
-          },
-          {
-            "name": "tabler:list-numbers",
-            "paths": [
-              {
-                "d": "M11 6h9m-9 6h9m-8 6h8M4 16a2 2 0 1 1 4 0c0 .591-.5 1-1 1.5L4 20h4M6 10V4L4 6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:list-numbers",
-            "paths": [
-              {
-                "d": "M11 6h9m-9 6h9m-8 6h8M4 16a2 2 0 1 1 4 0c0 .591-.5 1-1 1.5L4 20h4M6 10V4L4 6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:shield-search",
-            "paths": [
-              {
-                "d": "M12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3c.539 1.832.627 3.747.283 5.588"
-              },
-              {
-                "d": "M15 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0m5.2 2.2L22 22"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "scene": "build",
-      "ko": "막힌 댓글도 따로 기록해 두고, 1분에 3개 안에 같이 넣어요.",
-      "en": "I log blocked comments too, so they count toward the 3.",
-      "keywords": [
-        "따로 기록해",
-        "3개 안에"
-      ],
-      "keywordsEn": [
-        "count toward the 3."
-      ],
-      "koLines": [
-        "막힌 댓글도 따로 기록해 두고,",
-        "1분에 3개 안에 같이 넣어요."
-      ],
-      "enLines": [
-        "I log blocked comments too,",
-        "so they count toward the 3."
-      ],
-      "stat": "3개",
-      "statEn": "3 comments",
-      "icon": {
-        "name": "tabler:notebook",
-        "paths": [
-          {
-            "d": "M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m3 0v18m4-14h2m-2 4h2"
-          }
-        ]
-      },
-      "motif": "stack"
-    },
-    {
-      "scene": "demo",
-      "ko": "1분에 3개를 넘기면 내용 검사 전에 바로 막혀요.",
-      "en": "A 4th comment in a minute stops before the safety check.",
-      "keywords": [
-        "내용 검사 전에"
-      ],
-      "keywordsEn": [
-        "before the safety check."
-      ],
-      "koLines": [
-        "1분에 3개를 넘기면",
-        "내용 검사 전에 바로 막혀요."
-      ],
-      "enLines": [
-        "A 4th comment in a minute",
-        "stops before the safety check."
-      ],
-      "art": "a raised hand stopping a small paper note in front of a closed checkpoint gate",
-      "icon": {
-        "name": "tabler:hand-stop",
-        "paths": [
-          {
-            "d": "M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-6.5v-2a1.5 1.5 0 1 1 3 0V12m0-6.5a1.5 1.5 0 0 1 3 0V12"
-          },
-          {
-            "d": "M17 7.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7L7 19q-.468-.718-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.87 1.87 0 0 1 2.28.28L8 13"
-          }
-        ]
-      },
-      "motif": "limit"
-    },
-    {
-      "scene": "demo",
-      "ko": "기록에는 누가 언제 보냈는지만 적고, 댓글 내용은 적지 않습니다.",
-      "en": "That log keeps only the sender and the time, not the comment.",
-      "keywords": [
-        "누가 언제"
-      ],
-      "keywordsEn": [
-        "the sender",
-        "not the comment."
-      ],
-      "koLines": [
-        "기록에는 누가 언제 보냈는지만 적고,",
-        "댓글 내용은 적지 않습니다."
-      ],
-      "enLines": [
-        "That log keeps only the sender",
-        "and the time, not the comment."
-      ],
-      "icon": {
-        "name": "tabler:user",
-        "paths": [
-          {
-            "d": "M8 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "end",
-      "ko": "막힌 댓글을 계속 보내도 검사는 1분에 3번까지만 돌아요.",
-      "en": "However many blocked comments, the check runs 3 times a minute.",
-      "keywords": [
-        "3번까지만"
-      ],
-      "keywordsEn": [
-        "3 times a minute."
-      ],
-      "koLines": [
-        "막힌 댓글을 계속 보내도",
-        "검사는 1분에 3번까지만 돌아요."
-      ],
-      "enLines": [
-        "However many blocked comments,",
-        "the check runs 3 times a minute."
-      ]
-    }
+    "#webdev"
   ],
   "media": {
-    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.mxix6o7n.poster.jpg?v=mxix85pb",
-    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.mxix6o7n.ko.mp4?v=mxix88ei",
-    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.mxix6o7n.ko.sm.mp4?v=mxix8e16",
-    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.mxix6o7n.en.poster.jpg?v=mxix9qw7",
-    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.mxix6o7n.en.mp4?v=mxix9sum",
-    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.mxix6o7n.en.sm.mp4?v=mxix9zpq"
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.mxx0o7c2.poster.jpg?v=mxx0qlr8",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.mxx0o7c2.ko.mp4?v=mxx0qopp",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.mxx0o7c2.ko.sm.mp4?v=mxx0qy10",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.mxx0o7c2.en.poster.jpg?v=mxx0t23q",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.mxx0o7c2.en.mp4?v=mxx0t3rp",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-10.mxx0o7c2.en.sm.mp4?v=mxx0tcnu"
   }
 }

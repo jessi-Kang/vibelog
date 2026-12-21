@@ -8,29 +8,28 @@
   "lines": [
     {
       "scene": "hook",
-      "ko": "다른 방에 다녀와서 보던 자리부터 이어 보세요.",
-      "en": "Visit another room, then pick up where you left off.",
+      "ko": "미니맵을 누르면 옆방으로 건너가요.",
+      "en": "Tap the small map to walk into the next room.",
       "keywords": [
-        "이어 보세요."
+        "옆방으로"
       ],
       "keywordsEn": [
-        "where you left off."
+        "next room."
       ],
       "koLines": [
-        "다른 방에 다녀와서",
-        "보던 자리부터",
-        "이어 보세요."
+        "미니맵을 누르면",
+        "옆방으로 건너가요."
       ],
       "enLines": [
-        "Visit another room,",
-        "then pick up",
-        "where you left off."
+        "Tap the small map",
+        "to walk into",
+        "the next room."
       ]
     },
     {
       "scene": "build",
-      "ko": "게임 속 사건 현장을 손가락으로 둘러봅니다.",
-      "en": "In my game, you swipe around a crime scene.",
+      "ko": "이 게임에는 사건 현장을 둘러보는 화면이 있어요.",
+      "en": "This game has a screen for looking around a crime scene.",
       "keywords": [
         "사건 현장을"
       ],
@@ -38,29 +37,66 @@
         "crime scene."
       ],
       "koLines": [
-        "게임 속 사건 현장을",
-        "손가락으로 둘러봅니다."
+        "이 게임에는 사건 현장을",
+        "둘러보는 화면이 있어요."
       ],
       "enLines": [
-        "In my game, you swipe",
-        "around a crime scene."
+        "This game has a screen for",
+        "looking around a crime scene."
       ],
-      "art": "a single fingertip swiping across a tiny room seen from above",
+      "art": "a hand swiping across a small model of a room seen from above, with a magnifying glass over one corner",
       "icon": {
-        "name": "tabler:hand-finger",
+        "name": "tabler:zoom-in",
         "paths": [
           {
-            "d": "M8 13V4.5a1.5 1.5 0 0 1 3 0V12m0-.5v-2a1.5 1.5 0 1 1 3 0V12m0-1.5a1.5 1.5 0 0 1 3 0V12"
-          },
-          {
-            "d": "M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7L7 19q-.468-.718-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.87 1.87 0 0 1 2.28.28L8 13"
+            "d": "M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m4 0h6m-3-3v6m11 8l-6-6"
           }
         ]
       }
     },
     {
       "scene": "build",
-      "art": "a small figure stepping through a doorway into the next room",
+      "ko": "손가락으로 밀고 확대하면서 현장 구석구석을 봅니다.",
+      "en": "You swipe and zoom to see every corner of it.",
+      "keywords": [
+        "밀고 확대하면서"
+      ],
+      "keywordsEn": [
+        "swipe and zoom"
+      ],
+      "koLines": [
+        "손가락으로 밀고 확대하면서",
+        "현장 구석구석을 봅니다."
+      ],
+      "enLines": [
+        "You swipe and zoom",
+        "to see every corner of it."
+      ],
+      "art": "a hand swiping across a small model of a room seen from above, with a magnifying glass over one corner",
+      "icon": {
+        "name": "tabler:zoom-in",
+        "paths": [
+          {
+            "d": "M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m4 0h6m-3-3v6m11 8l-6-6"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "방과 방은 출입구로 이어집니다.",
+      "en": "Rooms are joined by doorways.",
+      "keywords": [
+        "출입구로"
+      ],
+      "keywordsEn": [
+        "doorways."
+      ],
+      "koLines": [
+        "방과 방은 출입구로",
+        "이어집니다."
+      ],
+      "art": "a small floor plan of several rooms joined by open doorways, with a tiny pin marking one room",
       "icon": {
         "name": "tabler:door",
         "paths": [
@@ -68,36 +104,12 @@
             "d": "M14 12v.01M3 21h18M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"
           }
         ]
-      },
-      "ko": "오늘부터 다른 방으로 건너갈 수 있어요.",
-      "en": "From today you can walk into another room.",
-      "keywords": [
-        "다른 방으로"
-      ],
-      "keywordsEn": [
-        "another room."
-      ],
-      "koLines": [
-        "오늘부터 다른 방으로",
-        "건너갈 수 있어요."
-      ],
-      "enLines": [
-        "From today you can walk",
-        "into another room."
-      ]
+      }
     },
     {
-      "scene": "demo",
-      "icon": {
-        "name": "tabler:map",
-        "paths": [
-          {
-            "d": "m3 7l6-3l6 3l6-3v13l-6 3l-6-3l-6 3zm6-3v13m6-10v13"
-          }
-        ]
-      },
-      "ko": "미니맵을 눌러서 건너가도 돼요.",
-      "en": "You can also tap the minimap to move.",
+      "scene": "build",
+      "ko": "화면 위쪽의 미니맵을 눌러도 옆방으로 옮겨 가요.",
+      "en": "Tapping the minimap at the top also takes you there.",
       "keywords": [
         "미니맵을"
       ],
@@ -105,221 +117,332 @@
         "minimap"
       ],
       "koLines": [
-        "미니맵을 눌러서",
-        "건너가도 돼요."
+        "화면 위쪽의 미니맵을 눌러도",
+        "옆방으로 옮겨 가요."
       ],
       "enLines": [
-        "You can also tap",
-        "the minimap to move."
-      ]
+        "Tapping the minimap at the top",
+        "also takes you there."
+      ],
+      "art": "a small floor plan of several rooms joined by open doorways, with a tiny pin marking one room",
+      "icon": {
+        "name": "tabler:door",
+        "paths": [
+          {
+            "d": "M14 12v.01M3 21h18M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"
+          }
+        ]
+      }
     },
     {
       "scene": "demo",
-      "ko": "돌아오면 보던 방향과 확대가 그대로입니다.",
-      "en": "Come back, and your angle and zoom are still there.",
+      "ko": "다른 방에 갔다가 돌아오면 보던 방향 그대로예요.",
+      "en": "Leave a room and come back, and you face the same way.",
       "keywords": [
-        "그대로입니다."
+        "보던 방향"
       ],
       "keywordsEn": [
-        "still there."
+        "the same way."
       ],
       "koLines": [
-        "돌아오면 보던 방향과",
-        "확대가 그대로입니다."
+        "다른 방에 갔다가 돌아오면",
+        "보던 방향 그대로예요."
       ],
       "enLines": [
-        "Come back, and your angle",
-        "and zoom are still there."
+        "Leave a room and come back,",
+        "and you face the same way."
       ],
-      "art": "a bookmark tucked between the pages of an open book",
+      "art": "a camera on a tripod still pointed at the same spot in a room while a doorway stands open behind it",
       "icon": {
-        "name": "tabler:bookmark",
+        "name": "tabler:focus-2",
         "paths": [
           {
-            "d": "M18 7v14l-6-4l-6 4V7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4"
+            "d": "M11.5 12a.5.5 0 1 0 1 0a.5.5 0 1 0-1 0",
+            "filled": true
+          },
+          {
+            "d": "M5 12a7 7 0 1 0 14 0a7 7 0 1 0-14 0m7-9v2m-9 7h2m7 7v2m7-9h2"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "확대한 정도도 떠나기 전과 같습니다.",
+      "en": "The zoom is the same as when you left.",
+      "keywords": [
+        "확대한 정도도"
+      ],
+      "keywordsEn": [
+        "zoom"
+      ],
+      "koLines": [
+        "확대한 정도도",
+        "떠나기 전과 같습니다."
+      ],
+      "enLines": [
+        "The zoom is the same",
+        "as when you left."
+      ],
+      "art": "a camera on a tripod still pointed at the same spot in a room while a doorway stands open behind it",
+      "icon": {
+        "name": "tabler:focus-2",
+        "paths": [
+          {
+            "d": "M11.5 12a.5.5 0 1 0 1 0a.5.5 0 1 0-1 0",
+            "filled": true
+          },
+          {
+            "d": "M5 12a7 7 0 1 0 14 0a7 7 0 1 0-14 0m7-9v2m-9 7h2m7 7v2m7-9h2"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "어디까지 봤는지 놓치지 않고 이어서 둘러볼 수 있어요.",
+      "en": "So you keep looking around without losing your place.",
+      "keywords": [
+        "놓치지 않고"
+      ],
+      "keywordsEn": [
+        "without losing your place."
+      ],
+      "koLines": [
+        "어디까지 봤는지 놓치지 않고",
+        "이어서 둘러볼 수 있어요."
+      ],
+      "enLines": [
+        "So you keep looking around",
+        "without losing your place."
+      ],
+      "icon": {
+        "name": "tabler:eye",
+        "paths": [
+          {
+            "d": "M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0"
+          },
+          {
+            "d": "M21 12q-3.6 6-9 6t-9-6q3.6-6 9-6t9 6"
           }
         ]
       }
     },
     {
       "scene": "fail",
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "메뉴를 누름",
-          "손가락을 뗌",
-          "반응 없음"
-        ],
-        "labelsEn": [
-          "Tap the menu",
-          "Lift finger",
-          "Nothing happens"
-        ],
-        "icons": [
-          {
-            "name": "tabler:hand-finger",
-            "paths": [
-              {
-                "d": "M8 13V4.5a1.5 1.5 0 0 1 3 0V12m0-.5v-2a1.5 1.5 0 1 1 3 0V12m0-1.5a1.5 1.5 0 0 1 3 0V12"
-              },
-              {
-                "d": "M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7L7 19q-.468-.718-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.87 1.87 0 0 1 2.28.28L8 13"
-              }
-            ]
-          },
-          {
-            "name": "tabler:hand-stop",
-            "paths": [
-              {
-                "d": "M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-6.5v-2a1.5 1.5 0 1 1 3 0V12m0-6.5a1.5 1.5 0 0 1 3 0V12"
-              },
-              {
-                "d": "M17 7.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7L7 19q-.468-.718-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.87 1.87 0 0 1 2.28.28L8 13"
-              }
-            ]
-          },
-          {
-            "name": "tabler:ban",
-            "paths": [
-              {
-                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0m2.7-6.3l12.6 12.6"
-              }
-            ]
-          }
-        ]
-      },
-      "ko": "휴대폰에선 눌러도 반응이 없었어요.",
-      "en": "On a phone, tapping did nothing.",
+      "ko": "휴대폰에서 메뉴나 방을 눌러 보니 아무 반응이 없었습니다.",
+      "en": "On a phone, tapping the menu or a room did nothing at all.",
       "keywords": [
-        "반응이 없었어요."
+        "아무 반응이"
       ],
       "keywordsEn": [
-        "did nothing."
+        "did nothing"
       ],
       "koLines": [
-        "휴대폰에선 눌러도",
-        "반응이 없었어요."
+        "휴대폰에서 메뉴나 방을 눌러 보니",
+        "아무 반응이 없었습니다."
       ],
       "enLines": [
-        "On a phone,",
-        "tapping did nothing."
-      ]
+        "On a phone, tapping the menu",
+        "or a room did nothing at all."
+      ],
+      "art": "a finger pressing down on a phone while the phone stays exactly the same"
     },
     {
       "scene": "fail",
-      "ko": "게임은 손을 떼면 누르다 만 걸로 봤습니다.",
-      "en": "The game read lifting your finger as giving up.",
+      "ko": "손가락을 떼면 누르다 그만둔 것으로 처리했어요.",
+      "en": "Lifting a finger always counted as canceling the press.",
       "keywords": [
-        "누르다 만 걸로"
+        "누르다 그만둔"
       ],
       "keywordsEn": [
-        "giving up."
+        "canceling the press."
       ],
       "koLines": [
-        "게임은 손을 떼면",
-        "누르다 만 걸로 봤습니다."
+        "손가락을 떼면",
+        "누르다 그만둔 것으로 처리했어요."
       ],
       "enLines": [
-        "The game read lifting",
-        "your finger as giving up."
+        "Lifting a finger always counted",
+        "as canceling the press."
       ],
       "diagram": {
         "kind": "fork",
         "labels": [
-          "손을 뗌",
-          "누름",
-          "누르다 맒",
-          "원래 뜻",
-          "게임이 읽은 뜻"
+          "손가락을 뗌",
+          "무시",
+          "누름 처리",
+          "끌어서 빠짐",
+          "제자리에서 뗌"
         ],
         "labelsEn": [
-          "Finger lifted",
-          "Tap",
-          "Gave up",
-          "Meant",
-          "Game read"
+          "Finger lifts",
+          "Ignored",
+          "Counts as tap",
+          "Slid away",
+          "Lifted in place"
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "제대로 누르고 뗀 것까지 무시됐습니다.",
+      "en": "So even real taps were ignored.",
+      "keywords": [
+        "무시됐습니다."
+      ],
+      "keywordsEn": [
+        "ignored."
+      ],
+      "koLines": [
+        "제대로 누르고 뗀 것까지",
+        "무시됐습니다."
+      ],
+      "diagram": {
+        "kind": "fork",
+        "labels": [
+          "손가락을 뗌",
+          "무시",
+          "누름 처리",
+          "끌어서 빠짐",
+          "제자리에서 뗌"
+        ],
+        "labelsEn": [
+          "Finger lifts",
+          "Ignored",
+          "Counts as tap",
+          "Slid away",
+          "Lifted in place"
         ]
       }
     },
     {
       "scene": "next",
-      "ko": "지금 배경은 방 구조만 있는 임시 모형입니다.",
-      "en": "For now, the backgrounds are just a temporary model.",
+      "ko": "지금 배경은 방 구조만 보여 주는 임시 모형이에요.",
+      "en": "For now, the rooms are just bare shapes showing the layout.",
       "keywords": [
-        "임시 모형입니다."
+        "임시 모형이에요."
       ],
       "keywordsEn": [
-        "temporary model."
+        "bare shapes"
       ],
       "koLines": [
-        "지금 배경은 방 구조만 있는",
-        "임시 모형입니다."
+        "지금 배경은 방 구조만",
+        "보여 주는 임시 모형이에요."
       ],
       "enLines": [
-        "For now, the backgrounds",
-        "are just a temporary model."
+        "For now, the rooms are just",
+        "bare shapes showing the layout."
       ],
-      "art": "a bare model of a small room with empty walls and an open doorway",
+      "art": "a plain box model of a room with a painted backdrop being lowered onto it",
       "icon": {
-        "name": "tabler:box",
+        "name": "tabler:photo",
         "paths": [
           {
-            "d": "m12 3l8 4.5v9L12 21l-8-4.5v-9zm0 9l8-4.5M12 12v9m0-9L4 7.5"
+            "d": "M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"
+          },
+          {
+            "d": "m3 16l5-5c.928-.893 2.072-.893 3 0l5 5"
+          },
+          {
+            "d": "m14 14l1-1c.928-.893 2.072-.893 3 0l3 3"
           }
         ]
       }
     },
     {
       "scene": "next",
-      "ko": "다음엔 실제 배경 그림을 입히겠습니다.",
-      "en": "Next, I'll put real background art on it.",
+      "ko": "다음에는 여기에 실제 배경 그림을 입힙니다.",
+      "en": "Next, they get real background art.",
       "keywords": [
         "실제 배경 그림을"
       ],
       "keywordsEn": [
-        "real background art"
+        "real background art."
       ],
       "koLines": [
-        "다음엔 실제",
-        "배경 그림을 입히겠습니다."
+        "다음에는 여기에",
+        "실제 배경 그림을 입힙니다."
       ],
-      "enLines": [
-        "Next, I'll put",
-        "real background art on it."
-      ],
-      "art": "a paintbrush painting walls onto a bare model of a small room",
+      "art": "a plain box model of a room with a painted backdrop being lowered onto it",
       "icon": {
-        "name": "tabler:brush",
+        "name": "tabler:photo",
         "paths": [
           {
-            "d": "M3 21v-4a4 4 0 1 1 4 4z"
+            "d": "M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"
           },
           {
-            "d": "M21 3A16 16 0 0 0 8.2 13.2M21 3a16 16 0 0 1-10.2 12.8"
+            "d": "m3 16l5-5c.928-.893 2.072-.893 3 0l5 5"
           },
           {
-            "d": "M10.6 9a9 9 0 0 1 4.4 4.4"
+            "d": "m14 14l1-1c.928-.893 2.072-.893 3 0l3 3"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "next",
+      "ko": "그다음 실제 휴대폰에서 방을 직접 돌아다녀 보겠습니다.",
+      "en": "After that, I'll walk through the rooms on an actual phone.",
+      "keywords": [
+        "실제 휴대폰에서"
+      ],
+      "keywordsEn": [
+        "actual phone"
+      ],
+      "koLines": [
+        "그다음 실제 휴대폰에서",
+        "방을 직접 돌아다녀 보겠습니다."
+      ],
+      "enLines": [
+        "After that, I'll walk through",
+        "the rooms on an actual phone."
+      ],
+      "icon": {
+        "name": "tabler:device-mobile",
+        "paths": [
+          {
+            "d": "M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zm5-1h2m-1 13v.01"
           }
         ]
       }
     },
     {
       "scene": "end",
-      "ko": "그다음엔 휴대폰으로 직접 돌아다녀 볼게요.",
-      "en": "Then I'll walk the rooms myself on a phone.",
+      "ko": "손가락을 끌어 빠져나간 것만 누르다 그만둔 것으로 봐요.",
+      "en": "Now only a finger that slides away counts as canceling.",
       "keywords": [
-        "직접 돌아다녀"
+        "끌어 빠져나간"
       ],
       "keywordsEn": [
-        "myself"
+        "slides away"
       ],
       "koLines": [
-        "그다음엔 휴대폰으로",
-        "직접 돌아다녀 볼게요."
+        "손가락을 끌어 빠져나간 것만",
+        "누르다 그만둔 것으로 봐요."
       ],
       "enLines": [
-        "Then I'll walk the rooms",
-        "myself on a phone."
+        "Now only a finger that slides",
+        "away counts as canceling."
+      ]
+    },
+    {
+      "scene": "end",
+      "ko": "제대로 누르고 떼면 메뉴도 방도 반응합니다.",
+      "en": "Tap and lift in place, and the menu and rooms respond.",
+      "keywords": [
+        "반응합니다."
+      ],
+      "keywordsEn": [
+        "respond."
+      ],
+      "koLines": [
+        "제대로 누르고 떼면",
+        "메뉴도 방도 반응합니다."
+      ],
+      "enLines": [
+        "Tap and lift in place, and",
+        "the menu and rooms respond."
       ]
     }
   ],
@@ -330,10 +453,10 @@
   "failCard": {
     "title": "눌러도 반응이 없었다",
     "titleEn": "Taps did nothing",
-    "before": "손을 떼면 누르다 만 걸로 읽었다",
-    "after": "끝까지 누른 것과 끌어 나간 것을 나눴다",
-    "beforeEn": "Lifting a finger read as giving up",
-    "afterEn": "Full taps and slide-offs are now told apart"
+    "before": "휴대폰에서 메뉴나 방을 눌러도 반응이 없음",
+    "after": "제자리에서 손가락을 떼면 누른 것으로 처리",
+    "beforeEn": "Tapping the menu or a room on the phone did nothing",
+    "afterEn": "Lifting a finger in place counts as a tap"
   },
   "commits": [
     [
@@ -398,8 +521,8 @@
   "commitCount": 7,
   "handle": "lie-detective",
   "captions": {
-    "ko": "추리 게임에서 방을 오가도 보던 방향과 확대가 그대로 남게 했습니다. 휴대폰에서 눌러도 반응이 없던 문제도 고쳤습니다.",
-    "en": "In my mystery game, your view and zoom now stay put when you move between rooms. I also fixed taps doing nothing on phones."
+    "ko": "추리 게임의 사건 현장 화면에서 다른 방으로 건너갈 수 있게 됐고, 돌아오면 보던 방향과 확대한 정도에서 다시 시작합니다. 휴대폰에서 눌러도 반응이 없던 문제도 고쳤어요.",
+    "en": "In my mystery game's crime scene view, you can now cross into other rooms and come back to the same direction and zoom. I also fixed taps doing nothing on phones."
   },
   "hashtags": [
     "#vibelog",
@@ -411,329 +534,11 @@
     "#devlog"
   ],
   "media": {
-    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-25.mxj2hgha.poster.jpg?v=mxj2ievc",
-    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-25.mxj2hgha.ko.mp4?v=mxj2igw7",
-    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-25.mxj2hgha.ko.sm.mp4?v=mxj2iler",
-    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-25.mxj2hgha.en.poster.jpg?v=mxj2jkq1",
-    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-25.mxj2hgha.en.mp4?v=mxj2jmz7",
-    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-25.mxj2hgha.en.sm.mp4?v=mxj2jrjw"
-  },
-  "fixBase": [
-    {
-      "scene": "hook",
-      "ko": "방을 오가도 보던 자리가 남습니다.",
-      "en": "Switch rooms, and your view stays put.",
-      "keywords": [
-        "남습니다."
-      ],
-      "keywordsEn": [
-        "stays put."
-      ],
-      "koLines": [
-        "방을 오가도",
-        "보던 자리가",
-        "남습니다."
-      ],
-      "enLines": [
-        "Switch rooms,",
-        "and your view",
-        "stays put."
-      ]
-    },
-    {
-      "scene": "build",
-      "ko": "게임 속 사건 현장을 손가락으로 둘러봅니다.",
-      "en": "In my game, you swipe around a crime scene.",
-      "keywords": [
-        "사건 현장을"
-      ],
-      "keywordsEn": [
-        "crime scene."
-      ],
-      "koLines": [
-        "게임 속 사건 현장을",
-        "손가락으로 둘러봅니다."
-      ],
-      "enLines": [
-        "In my game, you swipe",
-        "around a crime scene."
-      ],
-      "art": "a single fingertip swiping across a tiny room seen from above",
-      "icon": {
-        "name": "tabler:hand-finger",
-        "paths": [
-          {
-            "d": "M8 13V4.5a1.5 1.5 0 0 1 3 0V12m0-.5v-2a1.5 1.5 0 1 1 3 0V12m0-1.5a1.5 1.5 0 0 1 3 0V12"
-          },
-          {
-            "d": "M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7L7 19q-.468-.718-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.87 1.87 0 0 1 2.28.28L8 13"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "build",
-      "ko": "오늘은 다른 방으로 건너가게 했습니다.",
-      "en": "Today you can walk into another room.",
-      "keywords": [
-        "다른 방으로"
-      ],
-      "keywordsEn": [
-        "another room."
-      ],
-      "koLines": [
-        "오늘은 다른 방으로",
-        "건너가게 했습니다."
-      ],
-      "enLines": [
-        "Today you can walk",
-        "into another room."
-      ],
-      "art": "a small figure stepping through a doorway into the next room",
-      "icon": {
-        "name": "tabler:door",
-        "paths": [
-          {
-            "d": "M14 12v.01M3 21h18M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "demo",
-      "ko": "미니맵, 그러니까 작은 지도를 눌러도 됩니다.",
-      "en": "Tapping the minimap, a small map, works too.",
-      "keywords": [
-        "미니맵,"
-      ],
-      "keywordsEn": [
-        "minimap,"
-      ],
-      "koLines": [
-        "미니맵, 그러니까 작은 지도를",
-        "눌러도 됩니다."
-      ],
-      "enLines": [
-        "Tapping the minimap,",
-        "a small map, works too."
-      ],
-      "icon": {
-        "name": "tabler:map",
-        "paths": [
-          {
-            "d": "m3 7l6-3l6 3l6-3v13l-6 3l-6-3l-6 3zm6-3v13m6-10v13"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "demo",
-      "ko": "돌아오면 보던 방향과 확대가 그대로입니다.",
-      "en": "Come back, and your angle and zoom are still there.",
-      "keywords": [
-        "그대로입니다."
-      ],
-      "keywordsEn": [
-        "still there."
-      ],
-      "koLines": [
-        "돌아오면 보던 방향과",
-        "확대가 그대로입니다."
-      ],
-      "enLines": [
-        "Come back, and your angle",
-        "and zoom are still there."
-      ],
-      "art": "a bookmark tucked between the pages of an open book",
-      "icon": {
-        "name": "tabler:bookmark",
-        "paths": [
-          {
-            "d": "M18 7v14l-6-4l-6 4V7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "그런데 휴대폰에선 눌러도 반응이 없었습니다.",
-      "en": "But on a phone, tapping did nothing.",
-      "keywords": [
-        "반응이 없었습니다."
-      ],
-      "keywordsEn": [
-        "did nothing."
-      ],
-      "koLines": [
-        "그런데 휴대폰에선 눌러도",
-        "반응이 없었습니다."
-      ],
-      "enLines": [
-        "But on a phone,",
-        "tapping did nothing."
-      ],
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "메뉴를 누름",
-          "손가락을 뗌",
-          "반응 없음"
-        ],
-        "labelsEn": [
-          "Tap the menu",
-          "Lift finger",
-          "Nothing happens"
-        ],
-        "icons": [
-          {
-            "name": "tabler:hand-finger",
-            "paths": [
-              {
-                "d": "M8 13V4.5a1.5 1.5 0 0 1 3 0V12m0-.5v-2a1.5 1.5 0 1 1 3 0V12m0-1.5a1.5 1.5 0 0 1 3 0V12"
-              },
-              {
-                "d": "M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7L7 19q-.468-.718-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.87 1.87 0 0 1 2.28.28L8 13"
-              }
-            ]
-          },
-          {
-            "name": "tabler:hand-stop",
-            "paths": [
-              {
-                "d": "M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-6.5v-2a1.5 1.5 0 1 1 3 0V12m0-6.5a1.5 1.5 0 0 1 3 0V12"
-              },
-              {
-                "d": "M17 7.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7L7 19q-.468-.718-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.87 1.87 0 0 1 2.28.28L8 13"
-              }
-            ]
-          },
-          {
-            "name": "tabler:ban",
-            "paths": [
-              {
-                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0m2.7-6.3l12.6 12.6"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "게임은 손을 떼면 누르다 만 걸로 봤습니다.",
-      "en": "The game read lifting your finger as giving up.",
-      "keywords": [
-        "누르다 만 걸로"
-      ],
-      "keywordsEn": [
-        "giving up."
-      ],
-      "koLines": [
-        "게임은 손을 떼면",
-        "누르다 만 걸로 봤습니다."
-      ],
-      "enLines": [
-        "The game read lifting",
-        "your finger as giving up."
-      ],
-      "diagram": {
-        "kind": "fork",
-        "labels": [
-          "손을 뗌",
-          "누름",
-          "누르다 맒",
-          "원래 뜻",
-          "게임이 읽은 뜻"
-        ],
-        "labelsEn": [
-          "Finger lifted",
-          "Tap",
-          "Gave up",
-          "Meant",
-          "Game read"
-        ]
-      }
-    },
-    {
-      "scene": "next",
-      "ko": "지금 배경은 방 구조만 있는 임시 모형입니다.",
-      "en": "For now, the backgrounds are just a temporary model.",
-      "keywords": [
-        "임시 모형입니다."
-      ],
-      "keywordsEn": [
-        "temporary model."
-      ],
-      "koLines": [
-        "지금 배경은 방 구조만 있는",
-        "임시 모형입니다."
-      ],
-      "enLines": [
-        "For now, the backgrounds",
-        "are just a temporary model."
-      ],
-      "art": "a bare model of a small room with empty walls and an open doorway",
-      "icon": {
-        "name": "tabler:box",
-        "paths": [
-          {
-            "d": "m12 3l8 4.5v9L12 21l-8-4.5v-9zm0 9l8-4.5M12 12v9m0-9L4 7.5"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "next",
-      "ko": "다음엔 실제 배경 그림을 입히겠습니다.",
-      "en": "Next, I'll put real background art on it.",
-      "keywords": [
-        "실제 배경 그림을"
-      ],
-      "keywordsEn": [
-        "real background art"
-      ],
-      "koLines": [
-        "다음엔 실제",
-        "배경 그림을 입히겠습니다."
-      ],
-      "enLines": [
-        "Next, I'll put",
-        "real background art on it."
-      ],
-      "art": "a paintbrush painting walls onto a bare model of a small room",
-      "icon": {
-        "name": "tabler:brush",
-        "paths": [
-          {
-            "d": "M3 21v-4a4 4 0 1 1 4 4z"
-          },
-          {
-            "d": "M21 3A16 16 0 0 0 8.2 13.2M21 3a16 16 0 0 1-10.2 12.8"
-          },
-          {
-            "d": "M10.6 9a9 9 0 0 1 4.4 4.4"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "end",
-      "ko": "그다음엔 휴대폰으로 직접 돌아다녀 볼게요.",
-      "en": "Then I'll walk the rooms myself on a phone.",
-      "keywords": [
-        "직접 돌아다녀"
-      ],
-      "keywordsEn": [
-        "myself"
-      ],
-      "koLines": [
-        "그다음엔 휴대폰으로",
-        "직접 돌아다녀 볼게요."
-      ],
-      "enLines": [
-        "Then I'll walk the rooms",
-        "myself on a phone."
-      ]
-    }
-  ]
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-25.mxx255iz.poster.jpg?v=mxx27jlf",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-25.mxx255iz.ko.mp4?v=mxx27lni",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-25.mxx255iz.ko.sm.mp4?v=mxx27v84",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-25.mxx255iz.en.poster.jpg?v=mxx29xqx",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-25.mxx255iz.en.mp4?v=mxx29zq5",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/lie-detective/2026-10-25.mxx255iz.en.sm.mp4?v=mxx2a8lb"
+  }
 }

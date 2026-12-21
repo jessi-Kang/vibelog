@@ -1,504 +1,881 @@
 {
   "lang": "en",
-  "duration": 32.93,
+  "duration": 57.150000000000006,
   "sentences": [
     {
       "index": 0,
       "start": 0,
-      "end": 3.24,
+      "end": 2.56,
       "words": [
         {
-          "text": "Visit",
+          "text": "Tap",
           "start": 0,
+          "end": 0.24
+        },
+        {
+          "text": "the",
+          "start": 0.28,
           "end": 0.32
         },
         {
-          "text": "another",
+          "text": "small",
           "start": 0.4,
-          "end": 0.72
+          "end": 0.64
         },
         {
-          "text": "room,",
-          "start": 0.8,
+          "text": "map",
+          "start": 0.72,
+          "end": 1.04
+        },
+        {
+          "text": "to",
+          "start": 1.12,
+          "end": 1.2
+        },
+        {
+          "text": "walk",
+          "start": 1.28,
           "end": 1.44
         },
         {
-          "text": "then",
-          "start": 1.56,
+          "text": "into",
+          "start": 1.52,
           "end": 1.68
         },
         {
-          "text": "pick",
+          "text": "the",
+          "start": 1.72,
+          "end": 1.76
+        },
+        {
+          "text": "next",
           "start": 1.84,
-          "end": 2
+          "end": 2.08
         },
         {
-          "text": "up",
-          "start": 2.08,
-          "end": 2.16
-        },
-        {
-          "text": "where",
-          "start": 2.24,
-          "end": 2.32
-        },
-        {
-          "text": "you",
-          "start": 2.36,
-          "end": 2.4
-        },
-        {
-          "text": "left",
-          "start": 2.48,
-          "end": 2.72
-        },
-        {
-          "text": "off.",
-          "start": 2.92,
-          "end": 3.24
+          "text": "room.",
+          "start": 2.16,
+          "end": 2.56
         }
       ]
     },
     {
       "index": 1,
-      "start": 4.24,
-      "end": 7,
+      "start": 3.56,
+      "end": 6.359999999999999,
       "words": [
         {
-          "text": "In",
-          "start": 4.24,
-          "end": 4.4
+          "text": "This",
+          "start": 3.56,
+          "end": 3.7199999999999998
         },
         {
-          "text": "my",
-          "start": 4.5200000000000005,
-          "end": 4.640000000000001
+          "text": "game",
+          "start": 3.8,
+          "end": 4.04
         },
         {
-          "text": "game,",
-          "start": 4.800000000000001,
-          "end": 5.2
-        },
-        {
-          "text": "you",
-          "start": 5.28,
-          "end": 5.44
-        },
-        {
-          "text": "swipe",
-          "start": 5.5200000000000005,
-          "end": 5.76
-        },
-        {
-          "text": "around",
-          "start": 5.88,
-          "end": 6
+          "text": "has",
+          "start": 4.119999999999999,
+          "end": 4.199999999999999
         },
         {
           "text": "a",
-          "start": 6.08,
-          "end": 6.16
+          "start": 4.24,
+          "end": 4.279999999999999
+        },
+        {
+          "text": "screen",
+          "start": 4.359999999999999,
+          "end": 4.76
+        },
+        {
+          "text": "for",
+          "start": 4.84,
+          "end": 4.92
+        },
+        {
+          "text": "looking",
+          "start": 5.039999999999999,
+          "end": 5.16
+        },
+        {
+          "text": "around",
+          "start": 5.24,
+          "end": 5.48
+        },
+        {
+          "text": "a",
+          "start": 5.52,
+          "end": 5.5600000000000005
         },
         {
           "text": "crime",
-          "start": 6.32,
-          "end": 6.48
+          "start": 5.640000000000001,
+          "end": 5.879999999999999
         },
         {
           "text": "scene.",
-          "start": 6.5600000000000005,
-          "end": 7
+          "start": 5.959999999999999,
+          "end": 6.359999999999999
         }
       ]
     },
     {
       "index": 2,
-      "start": 7.55,
-      "end": 10.15,
+      "start": 6.91,
+      "end": 9.91,
       "words": [
         {
-          "text": "From",
-          "start": 7.55,
-          "end": 7.79
+          "text": "You",
+          "start": 6.91,
+          "end": 7.069999999999999
         },
         {
-          "text": "today",
-          "start": 7.87,
+          "text": "swipe",
+          "start": 7.1499999999999995,
+          "end": 7.47
+        },
+        {
+          "text": "and",
+          "start": 7.55,
+          "end": 7.63
+        },
+        {
+          "text": "zoom",
+          "start": 7.79,
+          "end": 8.11
+        },
+        {
+          "text": "to",
+          "start": 8.19,
           "end": 8.27
         },
         {
-          "text": "you",
-          "start": 8.51,
-          "end": 8.59
+          "text": "see",
+          "start": 8.389999999999999,
+          "end": 8.51
         },
         {
-          "text": "can",
-          "start": 8.67,
-          "end": 8.75
+          "text": "every",
+          "start": 8.59,
+          "end": 8.91
         },
         {
-          "text": "walk",
-          "start": 8.83,
-          "end": 8.99
-        },
-        {
-          "text": "into",
+          "text": "corner",
           "start": 9.07,
-          "end": 9.31
+          "end": 9.23
         },
         {
-          "text": "another",
-          "start": 9.47,
-          "end": 9.63
+          "text": "of",
+          "start": 9.31,
+          "end": 9.39
         },
         {
-          "text": "room.",
-          "start": 9.71,
-          "end": 10.15
+          "text": "it.",
+          "start": 9.51,
+          "end": 9.91
         }
       ]
     },
     {
       "index": 3,
-      "start": 10.7,
-      "end": 12.9,
+      "start": 10.46,
+      "end": 12.46,
       "words": [
         {
-          "text": "You",
-          "start": 10.7,
-          "end": 10.86
+          "text": "Rooms",
+          "start": 10.46,
+          "end": 10.780000000000001
         },
         {
-          "text": "can",
-          "start": 10.899999999999999,
-          "end": 10.94
+          "text": "are",
+          "start": 10.86,
+          "end": 10.940000000000001
         },
         {
-          "text": "also",
-          "start": 11.02,
-          "end": 11.26
+          "text": "joined",
+          "start": 11.100000000000001,
+          "end": 11.260000000000002
         },
         {
-          "text": "tap",
+          "text": "by",
           "start": 11.34,
-          "end": 11.5
+          "end": 11.420000000000002
         },
         {
-          "text": "the",
-          "start": 11.58,
-          "end": 11.659999999999998
-        },
-        {
-          "text": "minimap",
-          "start": 11.74,
-          "end": 12.219999999999999
-        },
-        {
-          "text": "to",
-          "start": 12.26,
-          "end": 12.299999999999999
-        },
-        {
-          "text": "move.",
-          "start": 12.379999999999999,
-          "end": 12.9
+          "text": "doorways.",
+          "start": 11.580000000000002,
+          "end": 12.46
         }
       ]
     },
     {
       "index": 4,
-      "start": 13.450000000000001,
-      "end": 16.37,
+      "start": 13.01,
+      "end": 15.57,
       "words": [
         {
-          "text": "Come",
-          "start": 13.450000000000001,
-          "end": 13.690000000000001
+          "text": "Tapping",
+          "start": 13.01,
+          "end": 13.25
         },
         {
-          "text": "back,",
-          "start": 13.89,
-          "end": 14.250000000000002
+          "text": "the",
+          "start": 13.33,
+          "end": 13.37
         },
         {
-          "text": "and",
-          "start": 14.370000000000001,
-          "end": 14.49
+          "text": "minimap",
+          "start": 13.41,
+          "end": 13.89
         },
         {
-          "text": "your",
-          "start": 14.570000000000002,
-          "end": 14.73
+          "text": "at",
+          "start": 13.93,
+          "end": 13.97
         },
         {
-          "text": "angle",
-          "start": 14.81,
-          "end": 15.05
+          "text": "the",
+          "start": 14.049999999999999,
+          "end": 14.129999999999999
         },
         {
-          "text": "and",
-          "start": 15.13,
-          "end": 15.21
+          "text": "top",
+          "start": 14.29,
+          "end": 14.45
         },
         {
-          "text": "zoom",
-          "start": 15.290000000000001,
-          "end": 15.530000000000001
+          "text": "also",
+          "start": 14.53,
+          "end": 14.85
         },
         {
-          "text": "are",
-          "start": 15.610000000000001,
-          "end": 15.690000000000001
+          "text": "takes",
+          "start": 15.01,
+          "end": 15.17
         },
         {
-          "text": "still",
-          "start": 15.81,
-          "end": 15.930000000000001
+          "text": "you",
+          "start": 15.209999999999999,
+          "end": 15.25
         },
         {
           "text": "there.",
-          "start": 16.090000000000003,
-          "end": 16.37
+          "start": 15.37,
+          "end": 15.57
         }
       ]
     },
     {
       "index": 5,
-      "start": 16.92,
-      "end": 19.28,
+      "start": 16.12,
+      "end": 19.32,
       "words": [
         {
-          "text": "On",
+          "text": "Leave",
+          "start": 16.12,
+          "end": 16.28
+        },
+        {
+          "text": "a",
+          "start": 16.32,
+          "end": 16.36
+        },
+        {
+          "text": "room",
+          "start": 16.44,
+          "end": 16.68
+        },
+        {
+          "text": "and",
+          "start": 16.76,
+          "end": 16.84
+        },
+        {
+          "text": "come",
           "start": 16.92,
           "end": 17.080000000000002
         },
         {
-          "text": "a",
-          "start": 17.12,
-          "end": 17.16
+          "text": "back,",
+          "start": 17.16,
+          "end": 17.64
         },
         {
-          "text": "phone,",
-          "start": 17.240000000000002,
-          "end": 17.88
+          "text": "and",
+          "start": 17.680000000000003,
+          "end": 17.720000000000002
         },
         {
-          "text": "tapping",
-          "start": 17.96,
-          "end": 18.36
+          "text": "you",
+          "start": 17.8,
+          "end": 17.880000000000003
         },
         {
-          "text": "did",
-          "start": 18.48,
-          "end": 18.6
+          "text": "face",
+          "start": 18.000000000000004,
+          "end": 18.12
         },
         {
-          "text": "nothing.",
-          "start": 18.68,
-          "end": 19.28
+          "text": "the",
+          "start": 18.200000000000003,
+          "end": 18.28
+        },
+        {
+          "text": "same",
+          "start": 18.400000000000002,
+          "end": 18.520000000000003
+        },
+        {
+          "text": "way.",
+          "start": 18.6,
+          "end": 19.32
         }
       ]
     },
     {
       "index": 6,
       "start": 19.87,
-      "end": 22.630000000000003,
+      "end": 22.23,
       "words": [
         {
           "text": "The",
           "start": 19.87,
-          "end": 20.03
+          "end": 19.91
         },
         {
-          "text": "game",
-          "start": 20.19,
-          "end": 20.35
+          "text": "zoom",
+          "start": 20.07,
+          "end": 20.39
         },
         {
-          "text": "read",
-          "start": 20.470000000000002,
-          "end": 20.59
+          "text": "is",
+          "start": 20.47,
+          "end": 20.55
         },
         {
-          "text": "lifting",
-          "start": 20.67,
-          "end": 20.990000000000002
+          "text": "the",
+          "start": 20.63,
+          "end": 20.79
         },
         {
-          "text": "your",
-          "start": 21.11,
-          "end": 21.23
-        },
-        {
-          "text": "finger",
-          "start": 21.43,
-          "end": 21.630000000000003
+          "text": "same",
+          "start": 20.91,
+          "end": 21.03
         },
         {
           "text": "as",
-          "start": 21.75,
-          "end": 21.87
+          "start": 21.11,
+          "end": 21.19
         },
         {
-          "text": "giving",
-          "start": 21.950000000000003,
-          "end": 22.19
+          "text": "when",
+          "start": 21.27,
+          "end": 21.35
         },
         {
-          "text": "up.",
-          "start": 22.27,
-          "end": 22.630000000000003
+          "text": "you",
+          "start": 21.39,
+          "end": 21.43
+        },
+        {
+          "text": "left.",
+          "start": 21.51,
+          "end": 22.23
         }
       ]
     },
     {
       "index": 7,
-      "start": 23.47,
-      "end": 26.47,
+      "start": 22.78,
+      "end": 25.939999999999998,
       "words": [
         {
-          "text": "For",
-          "start": 23.47,
-          "end": 23.630000000000003
+          "text": "So",
+          "start": 22.78,
+          "end": 22.9
         },
         {
-          "text": "now,",
-          "start": 23.71,
-          "end": 24.189999999999998
+          "text": "you",
+          "start": 22.979999999999997,
+          "end": 23.14
         },
         {
-          "text": "the",
-          "start": 24.270000000000003,
-          "end": 24.35
+          "text": "keep",
+          "start": 23.22,
+          "end": 23.379999999999995
         },
         {
-          "text": "backgrounds",
-          "start": 24.590000000000003,
-          "end": 24.910000000000004
+          "text": "looking",
+          "start": 23.5,
+          "end": 23.619999999999997
         },
         {
-          "text": "are",
-          "start": 24.990000000000002,
-          "end": 25.07
+          "text": "around",
+          "start": 23.699999999999996,
+          "end": 24.099999999999994
         },
         {
-          "text": "just",
-          "start": 25.15,
-          "end": 25.310000000000002
+          "text": "without",
+          "start": 24.299999999999997,
+          "end": 24.5
         },
         {
-          "text": "a",
-          "start": 25.35,
-          "end": 25.39
+          "text": "losing",
+          "start": 24.659999999999997,
+          "end": 24.82
         },
         {
-          "text": "temporary",
-          "start": 25.47,
-          "end": 25.950000000000003
+          "text": "your",
+          "start": 24.9,
+          "end": 24.979999999999997
         },
         {
-          "text": "model.",
-          "start": 26.03,
-          "end": 26.47
+          "text": "place.",
+          "start": 25.22,
+          "end": 25.939999999999998
         }
       ]
     },
     {
       "index": 8,
-      "start": 27.02,
-      "end": 29.7,
+      "start": 26.49,
+      "end": 30.529999999999998,
       "words": [
         {
-          "text": "Next,",
-          "start": 27.02,
-          "end": 27.66
+          "text": "On",
+          "start": 26.49,
+          "end": 26.529999999999998
         },
         {
-          "text": "I'll",
-          "start": 27.7,
-          "end": 27.82
+          "text": "a",
+          "start": 26.609999999999996,
+          "end": 26.689999999999998
         },
         {
-          "text": "put",
-          "start": 27.9,
-          "end": 28.06
+          "text": "phone,",
+          "start": 26.769999999999996,
+          "end": 27.409999999999997
         },
         {
-          "text": "real",
-          "start": 28.22,
-          "end": 28.46
+          "text": "tapping",
+          "start": 27.45,
+          "end": 27.729999999999997
         },
         {
-          "text": "background",
-          "start": 28.54,
-          "end": 28.94
+          "text": "the",
+          "start": 27.81,
+          "end": 27.889999999999997
         },
         {
-          "text": "art",
-          "start": 29.02,
-          "end": 29.18
+          "text": "menu",
+          "start": 28.089999999999996,
+          "end": 28.29
         },
         {
-          "text": "on",
-          "start": 29.26,
-          "end": 29.34
+          "text": "or",
+          "start": 28.33,
+          "end": 28.369999999999997
         },
         {
-          "text": "it.",
-          "start": 29.46,
-          "end": 29.7
+          "text": "a",
+          "start": 28.45,
+          "end": 28.529999999999998
+        },
+        {
+          "text": "room",
+          "start": 28.609999999999996,
+          "end": 28.929999999999996
+        },
+        {
+          "text": "did",
+          "start": 29.049999999999997,
+          "end": 29.169999999999998
+        },
+        {
+          "text": "nothing",
+          "start": 29.33,
+          "end": 29.49
+        },
+        {
+          "text": "at",
+          "start": 29.569999999999997,
+          "end": 29.65
+        },
+        {
+          "text": "all.",
+          "start": 29.81,
+          "end": 30.529999999999998
         }
       ]
     },
     {
       "index": 9,
-      "start": 30.25,
-      "end": 32.93,
+      "start": 31.08,
+      "end": 34.4,
       "words": [
         {
-          "text": "Then",
-          "start": 30.25,
-          "end": 30.65
-        },
-        {
-          "text": "I'll",
-          "start": 30.81,
-          "end": 30.97
-        },
-        {
-          "text": "walk",
-          "start": 31.09,
-          "end": 31.21
-        },
-        {
-          "text": "the",
-          "start": 31.25,
-          "end": 31.29
-        },
-        {
-          "text": "rooms",
-          "start": 31.37,
-          "end": 31.61
-        },
-        {
-          "text": "myself",
-          "start": 31.69,
-          "end": 32.17
-        },
-        {
-          "text": "on",
-          "start": 32.25,
-          "end": 32.33
+          "text": "Lifting",
+          "start": 31.08,
+          "end": 31.36
         },
         {
           "text": "a",
-          "start": 32.370000000000005,
-          "end": 32.41
+          "start": 31.439999999999998,
+          "end": 31.52
+        },
+        {
+          "text": "finger",
+          "start": 31.72,
+          "end": 31.919999999999998
+        },
+        {
+          "text": "always",
+          "start": 32,
+          "end": 32.4
+        },
+        {
+          "text": "counted",
+          "start": 32.519999999999996,
+          "end": 32.8
+        },
+        {
+          "text": "as",
+          "start": 32.879999999999995,
+          "end": 32.96
+        },
+        {
+          "text": "canceling",
+          "start": 33.04,
+          "end": 33.44
+        },
+        {
+          "text": "the",
+          "start": 33.519999999999996,
+          "end": 33.599999999999994
+        },
+        {
+          "text": "press.",
+          "start": 33.8,
+          "end": 34.4
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 34.949999999999996,
+      "end": 37.19,
+      "words": [
+        {
+          "text": "So",
+          "start": 34.949999999999996,
+          "end": 35.11
+        },
+        {
+          "text": "even",
+          "start": 35.19,
+          "end": 35.43
+        },
+        {
+          "text": "real",
+          "start": 35.51,
+          "end": 35.75
+        },
+        {
+          "text": "taps",
+          "start": 35.79,
+          "end": 36.07
+        },
+        {
+          "text": "were",
+          "start": 36.15,
+          "end": 36.23
+        },
+        {
+          "text": "ignored.",
+          "start": 36.47,
+          "end": 37.19
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 38.55,
+      "end": 41.989999999999995,
+      "words": [
+        {
+          "text": "For",
+          "start": 38.55,
+          "end": 38.629999999999995
+        },
+        {
+          "text": "now,",
+          "start": 38.709999999999994,
+          "end": 39.14999999999999
+        },
+        {
+          "text": "the",
+          "start": 39.18999999999999,
+          "end": 39.23
+        },
+        {
+          "text": "rooms",
+          "start": 39.269999999999996,
+          "end": 39.50999999999999
+        },
+        {
+          "text": "are",
+          "start": 39.589999999999996,
+          "end": 39.669999999999995
+        },
+        {
+          "text": "just",
+          "start": 39.78999999999999,
+          "end": 39.91
+        },
+        {
+          "text": "bare",
+          "start": 40.06999999999999,
+          "end": 40.23
+        },
+        {
+          "text": "shapes",
+          "start": 40.42999999999999,
+          "end": 40.629999999999995
+        },
+        {
+          "text": "showing",
+          "start": 40.709999999999994,
+          "end": 40.949999999999996
+        },
+        {
+          "text": "the",
+          "start": 40.989999999999995,
+          "end": 41.029999999999994
+        },
+        {
+          "text": "layout.",
+          "start": 41.269999999999996,
+          "end": 41.989999999999995
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 42.54,
+      "end": 45.02,
+      "words": [
+        {
+          "text": "Next,",
+          "start": 42.54,
+          "end": 43.02
+        },
+        {
+          "text": "they",
+          "start": 43.1,
+          "end": 43.18
+        },
+        {
+          "text": "get",
+          "start": 43.3,
+          "end": 43.42
+        },
+        {
+          "text": "real",
+          "start": 43.58,
+          "end": 43.74
+        },
+        {
+          "text": "background",
+          "start": 43.98,
+          "end": 44.22
+        },
+        {
+          "text": "art.",
+          "start": 44.38,
+          "end": 45.02
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 45.57,
+      "end": 48.93,
+      "words": [
+        {
+          "text": "After",
+          "start": 45.57,
+          "end": 45.73
+        },
+        {
+          "text": "that,",
+          "start": 45.89,
+          "end": 46.21
+        },
+        {
+          "text": "I'll",
+          "start": 46.29,
+          "end": 46.45
+        },
+        {
+          "text": "walk",
+          "start": 46.57,
+          "end": 46.69
+        },
+        {
+          "text": "through",
+          "start": 46.77,
+          "end": 46.85
+        },
+        {
+          "text": "the",
+          "start": 46.89,
+          "end": 46.93
+        },
+        {
+          "text": "rooms",
+          "start": 47.01,
+          "end": 47.33
+        },
+        {
+          "text": "on",
+          "start": 47.37,
+          "end": 47.410000000000004
+        },
+        {
+          "text": "an",
+          "start": 47.49,
+          "end": 47.57
+        },
+        {
+          "text": "actual",
+          "start": 47.65,
+          "end": 48.05
         },
         {
           "text": "phone.",
-          "start": 32.49,
-          "end": 32.93
+          "start": 48.13,
+          "end": 48.93
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 49.48,
+      "end": 53.32,
+      "words": [
+        {
+          "text": "Now",
+          "start": 49.48,
+          "end": 49.8
+        },
+        {
+          "text": "only",
+          "start": 49.96,
+          "end": 50.199999999999996
+        },
+        {
+          "text": "a",
+          "start": 50.28,
+          "end": 50.36
+        },
+        {
+          "text": "finger",
+          "start": 50.44,
+          "end": 50.68
+        },
+        {
+          "text": "that",
+          "start": 50.76,
+          "end": 50.839999999999996
+        },
+        {
+          "text": "slides",
+          "start": 50.92,
+          "end": 51.32
+        },
+        {
+          "text": "away",
+          "start": 51.519999999999996,
+          "end": 51.72
+        },
+        {
+          "text": "counts",
+          "start": 51.8,
+          "end": 52.04
+        },
+        {
+          "text": "as",
+          "start": 52.12,
+          "end": 52.199999999999996
+        },
+        {
+          "text": "canceling.",
+          "start": 52.4,
+          "end": 53.32
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 53.870000000000005,
+      "end": 57.150000000000006,
+      "words": [
+        {
+          "text": "Tap",
+          "start": 53.870000000000005,
+          "end": 54.03000000000001
+        },
+        {
+          "text": "and",
+          "start": 54.11000000000001,
+          "end": 54.190000000000005
+        },
+        {
+          "text": "lift",
+          "start": 54.27000000000001,
+          "end": 54.43000000000001
+        },
+        {
+          "text": "in",
+          "start": 54.510000000000005,
+          "end": 54.59
+        },
+        {
+          "text": "place,",
+          "start": 54.67000000000001,
+          "end": 55.150000000000006
+        },
+        {
+          "text": "and",
+          "start": 55.190000000000005,
+          "end": 55.230000000000004
+        },
+        {
+          "text": "the",
+          "start": 55.31000000000001,
+          "end": 55.39000000000001
+        },
+        {
+          "text": "menu",
+          "start": 55.470000000000006,
+          "end": 55.790000000000006
+        },
+        {
+          "text": "and",
+          "start": 55.830000000000005,
+          "end": 55.870000000000005
+        },
+        {
+          "text": "rooms",
+          "start": 55.95000000000001,
+          "end": 56.27000000000001
+        },
+        {
+          "text": "respond.",
+          "start": 56.35000000000001,
+          "end": 57.150000000000006
         }
       ]
     }

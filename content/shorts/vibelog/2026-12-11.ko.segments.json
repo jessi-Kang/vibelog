@@ -1,14 +1,9 @@
 {
   "screens": [
     {
-      "path": "/shorts",
-      "start": 0.87,
-      "end": 33
-    },
-    {
-      "path": "/",
-      "start": 33.8,
-      "end": 66.32
+      "path": "/projects",
+      "start": 0.85,
+      "end": 100.42
     }
   ]
 }

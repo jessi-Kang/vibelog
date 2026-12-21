@@ -1,6 +1,6 @@
 {
   "template": "fail",
-  "music": "tense",
+  "music": "ship-it",
   "theme": "terminal",
   "repo": "vibelog",
   "date": "2026-10-19",
@@ -8,129 +8,212 @@
   "lines": [
     {
       "scene": "hook",
-      "ko": "실행 기록에 프로젝트 하나가 안 보였어요.",
-      "en": "One project was missing from the run log.",
+      "ko": "홈 화면을 보니 프로젝트 한 줄이 없었어요.",
+      "en": "A project was missing from my blog's home page.",
       "keywords": [
-        "안 보였어요."
+        "없었어요."
       ],
       "keywordsEn": [
-        "was missing"
+        "missing"
       ],
       "koLines": [
-        "실행 기록에",
-        "프로젝트 하나가",
-        "안 보였어요."
+        "홈 화면을 보니",
+        "프로젝트 한 줄이",
+        "없었어요."
       ],
       "enLines": [
-        "One project",
-        "was missing",
-        "from the run log."
+        "A project was",
+        "missing from my",
+        "blog's home page."
       ]
     },
     {
       "scene": "fail",
-      "screen": "/",
-      "shot": "whole",
-      "ko": "홈 실행 기록엔 프로젝트마다 한 줄씩 적혀요.",
-      "en": "The run log on my home page has one line per project.",
+      "ko": "빠진 건 제가 만들고 있는 거짓말 탐정이었어요.",
+      "en": "It was Lie Detective, a project I'm building.",
       "keywords": [
-        "한 줄씩"
+        "거짓말 탐정이었어요."
       ],
       "keywordsEn": [
-        "one line"
+        "Lie Detective,"
       ],
       "koLines": [
-        "홈 실행 기록엔",
-        "프로젝트마다 한 줄씩 적혀요."
+        "빠진 건 제가 만들고 있는",
+        "거짓말 탐정이었어요."
       ],
       "enLines": [
-        "The run log on my home page",
-        "has one line per project."
-      ]
+        "It was Lie Detective,",
+        "a project I'm building."
+      ],
+      "screen": "/projects/lie-detective",
+      "find": "거짓말 탐정",
+      "findEn": "Lie Detective",
+      "shot": "focus"
     },
     {
       "scene": "fail",
-      "ko": "거짓말 탐정이라는 제 프로젝트만 빠졌습니다.",
-      "en": "Only my project, Lie Detective, was missing.",
+      "ko": "그날 커밋 103개를 올렸는데 글이 나오지 않았습니다.",
+      "en": "That day I pushed 103 commits, yet no blog post came out.",
       "keywords": [
-        "빠졌습니다."
+        "커밋 103개를"
       ],
       "keywordsEn": [
-        "missing."
+        "103 commits,"
       ],
       "koLines": [
-        "거짓말 탐정이라는",
-        "제 프로젝트만 빠졌습니다."
+        "그날 커밋 103개를 올렸는데",
+        "글이 나오지 않았습니다."
       ],
       "enLines": [
-        "Only my project, Lie Detective,",
-        "was missing."
+        "That day I pushed 103 commits,",
+        "yet no blog post came out."
+      ],
+      "stat": "103개",
+      "statEn": "103 commits",
+      "screen": "/projects/lie-detective",
+      "find": "거짓말 탐정",
+      "findEn": "Lie Detective",
+      "shot": "focus"
+    },
+    {
+      "scene": "fail",
+      "ko": "커밋을 모을 때 레포의 기본 브랜치 하나만 읽었어요.",
+      "en": "To gather commits, the blog read only the default branch.",
+      "keywords": [
+        "기본 브랜치 하나만"
+      ],
+      "keywordsEn": [
+        "only the default branch."
+      ],
+      "koLines": [
+        "커밋을 모을 때 레포의",
+        "기본 브랜치 하나만 읽었어요."
+      ],
+      "enLines": [
+        "To gather commits, the blog",
+        "read only the default branch."
       ],
       "diagram": {
-        "kind": "sets",
+        "kind": "fork",
         "labels": [
-          "프로젝트 6개",
-          "홈의 줄 5개",
-          "5"
+          "거짓말 탐정 레포",
+          "0개",
+          "103개",
+          "기본 브랜치",
+          "preview"
         ],
         "labelsEn": [
-          "6 projects",
-          "5 lines",
-          "5"
+          "Lie Detective repo",
+          "0",
+          "103",
+          "default branch",
+          "preview"
         ]
       }
     },
     {
       "scene": "fail",
+      "ko": "거짓말 탐정은 preview 브랜치에서만 작업했거든요.",
+      "en": "Lie Detective's work was all on a branch called preview.",
+      "keywords": [
+        "preview"
+      ],
+      "keywordsEn": [
+        "preview."
+      ],
+      "koLines": [
+        "거짓말 탐정은 preview",
+        "브랜치에서만 작업했거든요."
+      ],
+      "enLines": [
+        "Lie Detective's work was all",
+        "on a branch called preview."
+      ],
       "diagram": {
         "kind": "fork",
         "labels": [
-          "거짓말 탐정",
-          "103개",
+          "거짓말 탐정 레포",
           "0개",
-          "올린 커밋",
-          "세어진 커밋"
+          "103개",
+          "기본 브랜치",
+          "preview"
         ],
         "labelsEn": [
-          "Lie Detective",
-          "103",
+          "Lie Detective repo",
           "0",
-          "Pushed",
-          "Counted"
+          "103",
+          "default branch",
+          "preview"
         ]
-      },
-      "ko": "커밋을 103개나 했는데요.",
-      "en": "It had 103 commits.",
-      "keywords": [
-        "103개나"
-      ],
-      "keywordsEn": [
-        "103 commits."
-      ],
-      "koLines": [
-        "커밋을",
-        "103개나 했는데요."
-      ],
-      "enLines": [
-        "It had",
-        "103 commits."
-      ]
+      }
     },
     {
       "scene": "fail",
+      "ko": "기본 브랜치에서는 새 커밋이 0개로 나왔습니다.",
+      "en": "The default branch showed 0 new commits.",
+      "keywords": [
+        "0개로"
+      ],
+      "keywordsEn": [
+        "0 new commits."
+      ],
+      "koLines": [
+        "기본 브랜치에서는",
+        "새 커밋이 0개로 나왔습니다."
+      ],
+      "enLines": [
+        "The default branch showed",
+        "0 new commits."
+      ],
+      "diagram": {
+        "kind": "fork",
+        "labels": [
+          "거짓말 탐정 레포",
+          "0개",
+          "103개",
+          "기본 브랜치",
+          "preview"
+        ],
+        "labelsEn": [
+          "Lie Detective repo",
+          "0",
+          "103",
+          "default branch",
+          "preview"
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "브랜치마다 마지막으로 커밋한 시각을 봐요.",
+      "en": "Now the blog checks when each branch last got a commit.",
+      "keywords": [
+        "마지막으로 커밋한 시각을"
+      ],
+      "keywordsEn": [
+        "last got a commit."
+      ],
+      "koLines": [
+        "브랜치마다 마지막으로",
+        "커밋한 시각을 봐요."
+      ],
+      "enLines": [
+        "Now the blog checks when",
+        "each branch last got a commit."
+      ],
       "diagram": {
         "kind": "pipeline",
         "labels": [
-          "기본 브랜치만 읽음",
-          "커밋 0개",
-          "줄이 안 남음",
-          "이름이 사라짐"
+          "브랜치마다",
+          "마지막 커밋 시각",
+          "가장 최근 것",
+          "커밋 읽기"
         ],
         "labelsEn": [
-          "Default branch only",
-          "0 commits",
-          "No line logged",
-          "Name vanishes"
+          "Each branch",
+          "Last commit time",
+          "Most recent",
+          "Read commits"
         ],
         "icons": [
           {
@@ -145,143 +228,255 @@
             ]
           },
           {
+            "name": "tabler:clock",
+            "paths": [
+              {
+                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"
+              },
+              {
+                "d": "M12 7v5l3 3"
+              }
+            ]
+          },
+          {
+            "name": "tabler:sort-descending",
+            "paths": [
+              {
+                "d": "M4 6h9m-9 6h7m-7 6h7m4-3l3 3l3-3m-3-9v12"
+              }
+            ]
+          },
+          {
             "name": "tabler:git-commit",
             "paths": [
               {
                 "d": "M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0m3-9v6m0 6v6"
               }
             ]
-          },
-          {
-            "name": "tabler:list",
-            "paths": [
-              {
-                "d": "M9 6h11M9 12h11M9 18h11M5 6v.01M5 12v.01M5 18v.01"
-              }
-            ]
-          },
-          {
-            "name": "tabler:ghost",
-            "paths": [
-              {
-                "d": "M5 11a7 7 0 0 1 14 0v7a1.78 1.78 0 0 1-3.1 1.4a1.65 1.65 0 0 0-2.6 0a1.65 1.65 0 0 1-2.6 0a1.65 1.65 0 0 0-2.6 0A1.78 1.78 0 0 1 5 18zm5-1h.01M14 10h.01"
-              },
-              {
-                "d": "M10 14a3.5 3.5 0 0 0 4 0"
-              }
-            ]
           }
         ]
-      },
-      "ko": "저는 기본 브랜치만 읽고 있었어요.",
-      "en": "I was only reading the default branch.",
-      "keywords": [
-        "기본 브랜치만"
-      ],
-      "keywordsEn": [
-        "default branch."
-      ],
-      "koLines": [
-        "저는 기본 브랜치만",
-        "읽고 있었어요."
-      ],
-      "enLines": [
-        "I was only reading",
-        "the default branch."
-      ]
+      }
     },
     {
       "scene": "build",
-      "art": "a hand reaching past bare branches to pick the newest sprouting twig on a tree",
-      "icon": {
-        "name": "tabler:git-branch",
-        "paths": [
-          {
-            "d": "M5 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0m10 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 8v8m2 2h6a2 2 0 0 0 2-2v-5"
-          },
-          {
-            "d": "m14 14l3-3l3 3"
-          }
-        ]
-      },
-      "ko": "고친 뒤로는 가장 최근에 커밋한 브랜치를 읽어요.",
-      "en": "After the fix, it reads the branch with the latest commit.",
+      "ko": "그중 가장 최근에 커밋한 브랜치에서 커밋을 모읍니다.",
+      "en": "It gathers commits from the most recently used branch.",
       "keywords": [
         "가장 최근에"
       ],
       "keywordsEn": [
-        "latest commit."
+        "most recently used branch."
       ],
       "koLines": [
-        "고친 뒤로는 가장 최근에",
-        "커밋한 브랜치를 읽어요."
+        "그중 가장 최근에 커밋한",
+        "브랜치에서 커밋을 모읍니다."
       ],
       "enLines": [
-        "After the fix, it reads",
-        "the branch with the latest commit."
-      ]
+        "It gathers commits from",
+        "the most recently used branch."
+      ],
+      "diagram": {
+        "kind": "pipeline",
+        "labels": [
+          "브랜치마다",
+          "마지막 커밋 시각",
+          "가장 최근 것",
+          "커밋 읽기"
+        ],
+        "labelsEn": [
+          "Each branch",
+          "Last commit time",
+          "Most recent",
+          "Read commits"
+        ],
+        "icons": [
+          {
+            "name": "tabler:git-branch",
+            "paths": [
+              {
+                "d": "M5 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0m10 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 8v8m2 2h6a2 2 0 0 0 2-2v-5"
+              },
+              {
+                "d": "m14 14l3-3l3 3"
+              }
+            ]
+          },
+          {
+            "name": "tabler:clock",
+            "paths": [
+              {
+                "d": "M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"
+              },
+              {
+                "d": "M12 7v5l3 3"
+              }
+            ]
+          },
+          {
+            "name": "tabler:sort-descending",
+            "paths": [
+              {
+                "d": "M4 6h9m-9 6h7m-7 6h7m4-3l3 3l3-3m-3-9v12"
+              }
+            ]
+          },
+          {
+            "name": "tabler:git-commit",
+            "paths": [
+              {
+                "d": "M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0m3-9v6m0 6v6"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "새 커밋이 없는 프로젝트는 홈 화면에 줄이 안 생겼습니다.",
+      "en": "A project with no new commits got no line on the home page.",
+      "keywords": [
+        "줄이 안 생겼습니다."
+      ],
+      "keywordsEn": [
+        "got no line"
+      ],
+      "koLines": [
+        "새 커밋이 없는 프로젝트는",
+        "홈 화면에 줄이 안 생겼습니다."
+      ],
+      "enLines": [
+        "A project with no new commits",
+        "got no line on the home page."
+      ],
+      "icon": {
+        "name": "tabler:list-details",
+        "paths": [
+          {
+            "d": "M13 5h8m-8 4h5m-5 6h8m-8 4h5M3 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm0 10a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"
+          }
+        ]
+      },
+      "motif": "missing"
+    },
+    {
+      "scene": "build",
+      "ko": "지금은 글을 안 쓴 프로젝트도 왜 안 썼는지 한 줄 적어요.",
+      "en": "Now a project without a post still gets a line saying why.",
+      "keywords": [
+        "왜 안 썼는지"
+      ],
+      "keywordsEn": [
+        "saying why."
+      ],
+      "koLines": [
+        "지금은 글을 안 쓴 프로젝트도",
+        "왜 안 썼는지 한 줄 적어요."
+      ],
+      "enLines": [
+        "Now a project without a post",
+        "still gets a line saying why."
+      ],
+      "icon": {
+        "name": "tabler:list-details",
+        "paths": [
+          {
+            "d": "M13 5h8m-8 4h5m-5 6h8m-8 4h5M3 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm0 10a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"
+          }
+        ]
+      },
+      "motif": "stack"
     },
     {
       "scene": "demo",
-      "ko": "글을 안 쓴 프로젝트도 줄에 이유를 씁니다.",
-      "en": "Projects without a post now write why on their line.",
+      "ko": "그 줄에는 지난밤 이후 새 커밋이 없다고 나와요.",
+      "en": "The line says no new commits have come in since last night.",
       "keywords": [
-        "이유를"
+        "새 커밋이 없다고"
       ],
       "keywordsEn": [
-        "write why"
+        "no new commits"
       ],
       "koLines": [
-        "글을 안 쓴 프로젝트도",
-        "줄에 이유를 씁니다."
+        "그 줄에는 지난밤 이후",
+        "새 커밋이 없다고 나와요."
       ],
       "enLines": [
-        "Projects without a post",
-        "now write why on their line."
+        "The line says no new commits",
+        "have come in since last night."
       ],
       "screen": "/",
-      "find": "지난 실행",
-      "findEn": "last run",
+      "find": "최근 로그",
+      "findEn": "Recent logs",
       "shot": "focus"
     },
     {
-      "scene": "next",
-      "ko": "오늘 밤 거짓말 탐정 글이 나오는지 보겠습니다.",
-      "en": "Tonight I'll see if a Lie Detective post comes out.",
+      "scene": "demo",
+      "ko": "프로젝트 목록의 커밋 수도 가장 최근 브랜치에서 가져옵니다.",
+      "en": "The project list now counts commits on the newest branch.",
       "keywords": [
-        "거짓말 탐정 글이"
+        "가장 최근 브랜치에서"
       ],
       "keywordsEn": [
+        "the newest branch."
+      ],
+      "koLines": [
+        "프로젝트 목록의 커밋 수도",
+        "가장 최근 브랜치에서 가져옵니다."
+      ],
+      "enLines": [
+        "The project list now counts",
+        "commits on the newest branch."
+      ],
+      "screen": "/projects",
+      "shot": "whole"
+    },
+    {
+      "scene": "next",
+      "ko": "오늘 밤 거짓말 탐정 글이 나오는지 지켜보겠습니다.",
+      "en": "Tonight I'll check whether a Lie Detective post appears.",
+      "keywords": [
+        "오늘 밤"
+      ],
+      "keywordsEn": [
+        "Tonight",
         "Lie Detective post"
       ],
       "koLines": [
         "오늘 밤 거짓말 탐정 글이",
-        "나오는지 보겠습니다."
+        "나오는지 지켜보겠습니다."
       ],
       "enLines": [
-        "Tonight I'll see if",
-        "a Lie Detective post comes out."
+        "Tonight I'll check whether",
+        "a Lie Detective post appears."
       ],
-      "screen": "/log",
-      "shot": "whole"
+      "art": "an open notebook with an empty page and a pen resting beside it, waiting for a new entry",
+      "icon": {
+        "name": "tabler:notebook",
+        "paths": [
+          {
+            "d": "M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m3 0v18m4-14h2m-2 4h2"
+          }
+        ]
+      }
     },
     {
       "scene": "end",
-      "ko": "새 커밋이 없는 밤에도 줄은 생겨요.",
-      "en": "Even on nights with no new commits, the line shows up.",
+      "ko": "홈 화면의 줄이 프로젝트 6개만큼 있는지도 볼게요.",
+      "en": "I'll also check the home page has a line for all 6 projects.",
       "keywords": [
-        "줄은 생겨요."
+        "프로젝트 6개만큼"
       ],
       "keywordsEn": [
-        "the line shows up."
+        "all 6 projects."
       ],
       "koLines": [
-        "새 커밋이 없는 밤에도",
-        "줄은 생겨요."
+        "홈 화면의 줄이",
+        "프로젝트 6개만큼 있는지도 볼게요."
       ],
       "enLines": [
-        "Even on nights with no new commits,",
-        "the line shows up."
+        "I'll also check the home page",
+        "has a line for all 6 projects."
       ]
     }
   ],
@@ -290,12 +485,12 @@
     "steps": []
   },
   "failCard": {
-    "title": "프로젝트가 기록에서 빠졌다",
-    "titleEn": "A project went missing",
-    "before": "커밋 103개가 0개로 세어짐",
-    "after": "가장 최근 브랜치를 읽음",
-    "beforeEn": "103 commits counted as zero",
-    "afterEn": "Reads the latest branch"
+    "title": "한 프로젝트가 기록에서 빠졌다",
+    "titleEn": "One project went missing",
+    "before": "기본 브랜치만 읽어 preview 작업이 0개",
+    "after": "가장 최근에 커밋한 브랜치를 읽는다",
+    "beforeEn": "Only the default branch was read, so preview showed 0",
+    "afterEn": "The most recently committed branch is read"
   },
   "commits": [
     [
@@ -344,304 +539,24 @@
   "commitCount": 5,
   "handle": "vibelog.space",
   "captions": {
-    "ko": "커밋 103개를 올린 프로젝트가 실행 기록에서 통째로 빠졌습니다. 기본 브랜치만 읽던 탓이었고, 이제 가장 최근에 커밋한 브랜치를 읽습니다.",
-    "en": "A project with 103 commits vanished from the run log. I was only reading the default branch, so now it reads the most recently committed one."
+    "ko": "커밋 103개를 올린 날, 거짓말 탐정이 홈 화면에서 빠져 있었어요. 기본 브랜치만 읽던 것을 가장 최근 브랜치를 읽게 고쳤습니다.",
+    "en": "Lie Detective pushed 103 commits and still went missing from the home screen. The nightly run now reads the most recently committed branch instead of only the default one."
   },
   "hashtags": [
     "#vibelog",
     "#데브로그",
     "#브랜치",
-    "#버그수정",
-    "#devlog",
     "#git",
+    "#개발일지",
+    "#devlog",
     "#buildinpublic"
   ],
   "media": {
-    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-10-19.mxj2mk4c.poster.jpg?v=mxj2npli",
-    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-10-19.mxj2mk4c.ko.mp4?v=mxj2nr72",
-    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-10-19.mxj2mk4c.ko.sm.mp4?v=mxj2nx9e",
-    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-10-19.mxj2mk4c.en.poster.jpg?v=mxj2pjkr",
-    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-10-19.mxj2mk4c.en.mp4?v=mxj2plms",
-    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-10-19.mxj2mk4c.en.sm.mp4?v=mxj2ps7e"
-  },
-  "fixBase": [
-    {
-      "scene": "hook",
-      "ko": "프로젝트 하나가 기록에서 사라졌습니다",
-      "en": "One project vanished from the log",
-      "keywords": [
-        "사라졌습니다"
-      ],
-      "keywordsEn": [
-        "vanished"
-      ],
-      "koLines": [
-        "프로젝트 하나가",
-        "기록에서",
-        "사라졌습니다"
-      ],
-      "enLines": [
-        "One project",
-        "vanished",
-        "from the log"
-      ]
-    },
-    {
-      "scene": "fail",
-      "ko": "홈 화면엔 프로젝트마다 한 줄씩 남습니다.",
-      "en": "The home page shows one line per project.",
-      "keywords": [
-        "한 줄씩"
-      ],
-      "keywordsEn": [
-        "one line"
-      ],
-      "koLines": [
-        "홈 화면엔 프로젝트마다",
-        "한 줄씩 남습니다."
-      ],
-      "enLines": [
-        "The home page shows",
-        "one line per project."
-      ],
-      "screen": "/",
-      "shot": "whole"
-    },
-    {
-      "scene": "fail",
-      "ko": "거짓말 탐정이라는 제 프로젝트만 빠졌습니다.",
-      "en": "Only my project, Lie Detective, was missing.",
-      "keywords": [
-        "빠졌습니다."
-      ],
-      "keywordsEn": [
-        "missing."
-      ],
-      "koLines": [
-        "거짓말 탐정이라는",
-        "제 프로젝트만 빠졌습니다."
-      ],
-      "enLines": [
-        "Only my project, Lie Detective,",
-        "was missing."
-      ],
-      "diagram": {
-        "kind": "sets",
-        "labels": [
-          "프로젝트 6개",
-          "홈의 줄 5개",
-          "5"
-        ],
-        "labelsEn": [
-          "6 projects",
-          "5 lines",
-          "5"
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "커밋, 즉 작업 저장을 103개나 했는데요.",
-      "en": "It had saved 103 commits of work.",
-      "keywords": [
-        "103개나"
-      ],
-      "keywordsEn": [
-        "103 commits"
-      ],
-      "koLines": [
-        "커밋, 즉 작업 저장을",
-        "103개나 했는데요."
-      ],
-      "enLines": [
-        "It had saved",
-        "103 commits of work."
-      ],
-      "diagram": {
-        "kind": "fork",
-        "labels": [
-          "거짓말 탐정",
-          "103개",
-          "0개",
-          "올린 커밋",
-          "세어진 커밋"
-        ],
-        "labelsEn": [
-          "Lie Detective",
-          "103",
-          "0",
-          "Pushed",
-          "Counted"
-        ]
-      }
-    },
-    {
-      "scene": "fail",
-      "ko": "저는 기본 브랜치, 즉 첫 갈래만 셌습니다.",
-      "en": "I only counted the default branch, the main line.",
-      "keywords": [
-        "기본 브랜치,"
-      ],
-      "keywordsEn": [
-        "default branch,"
-      ],
-      "koLines": [
-        "저는 기본 브랜치,",
-        "즉 첫 갈래만 셌습니다."
-      ],
-      "enLines": [
-        "I only counted the default branch,",
-        "the main line."
-      ],
-      "diagram": {
-        "kind": "pipeline",
-        "labels": [
-          "기본 브랜치만 읽음",
-          "커밋 0개",
-          "줄이 안 남음",
-          "이름이 사라짐"
-        ],
-        "labelsEn": [
-          "Default branch only",
-          "0 commits",
-          "No line logged",
-          "Name vanishes"
-        ],
-        "icons": [
-          {
-            "name": "tabler:git-branch",
-            "paths": [
-              {
-                "d": "M5 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0m10 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 8v8m2 2h6a2 2 0 0 0 2-2v-5"
-              },
-              {
-                "d": "m14 14l3-3l3 3"
-              }
-            ]
-          },
-          {
-            "name": "tabler:git-commit",
-            "paths": [
-              {
-                "d": "M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0m3-9v6m0 6v6"
-              }
-            ]
-          },
-          {
-            "name": "tabler:list",
-            "paths": [
-              {
-                "d": "M9 6h11M9 12h11M9 18h11M5 6v.01M5 12v.01M5 18v.01"
-              }
-            ]
-          },
-          {
-            "name": "tabler:ghost",
-            "paths": [
-              {
-                "d": "M5 11a7 7 0 0 1 14 0v7a1.78 1.78 0 0 1-3.1 1.4a1.65 1.65 0 0 0-2.6 0a1.65 1.65 0 0 1-2.6 0a1.65 1.65 0 0 0-2.6 0A1.78 1.78 0 0 1 5 18zm5-1h.01M14 10h.01"
-              },
-              {
-                "d": "M10 14a3.5 3.5 0 0 0 4 0"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "scene": "build",
-      "ko": "이제 가장 최근에 커밋한 브랜치를 읽습니다.",
-      "en": "Now it reads the branch with the latest commit.",
-      "keywords": [
-        "가장 최근에"
-      ],
-      "keywordsEn": [
-        "latest commit"
-      ],
-      "koLines": [
-        "이제 가장 최근에",
-        "커밋한 브랜치를 읽습니다."
-      ],
-      "enLines": [
-        "Now it reads the branch",
-        "with the latest commit."
-      ],
-      "art": "a hand reaching past bare branches to pick the newest sprouting twig on a tree",
-      "icon": {
-        "name": "tabler:git-branch",
-        "paths": [
-          {
-            "d": "M5 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0m10 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 8v8m2 2h6a2 2 0 0 0 2-2v-5"
-          },
-          {
-            "d": "m14 14l3-3l3 3"
-          }
-        ]
-      }
-    },
-    {
-      "scene": "demo",
-      "ko": "글을 안 쓴 프로젝트도 줄에 이유를 씁니다.",
-      "en": "Projects without a post now write why on their line.",
-      "keywords": [
-        "이유를"
-      ],
-      "keywordsEn": [
-        "write why"
-      ],
-      "koLines": [
-        "글을 안 쓴 프로젝트도",
-        "줄에 이유를 씁니다."
-      ],
-      "enLines": [
-        "Projects without a post",
-        "now write why on their line."
-      ],
-      "screen": "/",
-      "find": "지난 실행",
-      "findEn": "last run",
-      "shot": "focus"
-    },
-    {
-      "scene": "next",
-      "ko": "오늘 밤 거짓말 탐정 글이 나오는지 보겠습니다.",
-      "en": "Tonight I'll see if a Lie Detective post comes out.",
-      "keywords": [
-        "거짓말 탐정 글이"
-      ],
-      "keywordsEn": [
-        "Lie Detective post"
-      ],
-      "koLines": [
-        "오늘 밤 거짓말 탐정 글이",
-        "나오는지 보겠습니다."
-      ],
-      "enLines": [
-        "Tonight I'll see if",
-        "a Lie Detective post comes out."
-      ],
-      "screen": "/log",
-      "shot": "whole"
-    },
-    {
-      "scene": "end",
-      "ko": "빠진 한 줄이 문제를 알려 줬습니다.",
-      "en": "One missing line gave the problem away.",
-      "keywords": [
-        "빠진 한 줄이"
-      ],
-      "keywordsEn": [
-        "One missing line"
-      ],
-      "koLines": [
-        "빠진 한 줄이",
-        "문제를 알려 줬습니다."
-      ],
-      "enLines": [
-        "One missing line",
-        "gave the problem away."
-      ]
-    }
-  ]
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-10-19.mxx2frhj.poster.jpg?v=mxx2jm5x",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-10-19.mxx2frhj.ko.mp4?v=mxx2jo1w",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-10-19.mxx2frhj.ko.sm.mp4?v=mxx2jzxi",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-10-19.mxx2frhj.en.poster.jpg?v=mxx2nkp1",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-10-19.mxx2frhj.en.mp4?v=mxx2nmrk",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-10-19.mxx2frhj.en.sm.mp4?v=mxx2nx7l"
+  }
 }
