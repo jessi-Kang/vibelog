@@ -187,22 +187,57 @@ const Server: React.FC<PartProps> = ({ th, r, it, t, plan }) => {
   );
 };
 
-const Lock: React.FC<{ th: ShortsTheme; size: number; o: number }> = ({ th, size, o }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke={th.accent} strokeWidth={(LINE * 24) / size} strokeLinecap="round" strokeLinejoin="round" style={{ opacity: o }}>
-    <path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" />
-    <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4" />
-  </svg>
-);
+/** 자물쇠 — 선 굵기는 크기에 따라 부품 테두리와 같은 결로: 작으면 연결선 굵기(4), 크면 테두리 굵기(7) */
+const Lock: React.FC<{ th: ShortsTheme; size: number; o: number; open?: number; color?: string }> = ({ th, size, o, open = 0, color }) => {
+  const sw = Math.min(BORDER, Math.max(LINE, size * 0.055));
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke={color ?? th.accent} strokeWidth={(sw * 24) / size} strokeLinecap="round" strokeLinejoin="round" style={{ opacity: o, overflow: "visible" }}>
+      <path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" />
+      <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0" />
+      {/* 고리는 풀리면 위로 들리고 오른쪽 다리가 몸통에서 빠진다 */}
+      <path d="M8 11V7a4 4 0 1 1 8 0v4" transform={`translate(0 ${-3 * open})`} />
+    </svg>
+  );
+};
+
+/** 풀기 — 체크가 그어지고(0–0.45) 자물쇠 고리가 들린다(0.45–1) */
+const SOLVE_SEC = 1.3;
+
+/** 지금 보이는 동안(들어온 뒤)의 풀기 동작 — 나갔다 다시 들어온 상자는 앞에서 푼 것을 잇지 않고 다시 잠긴다 */
+function solveEvent(plan: StagePlan, id: string, t: number) {
+  const span = (plan.spans.get(id) ?? []).filter(([a]) => a <= t + 1e-6).pop();
+  const from = span ? span[0] : -Infinity;
+  return plan.events.find((e) => e.beat.item === id && e.beat.do === "solve" && e.t >= from - 0.2);
+}
 
 const Box: React.FC<PartProps> = ({ th, r, it, t, plan }) => {
   const k = r.w / 300;
   const lock = actionAt(plan, it.id, "lock", t, 0.35);
+  const solveE = solveEvent(plan, it.id, t);
+  const sv = solveE ? c01((t - solveE.t) / SOLVE_SEC) : 0;
+  const check = glide(sv / 0.45);
+  const open = glide((sv - 0.45) / 0.55);
+  // 풀 문제가 있는 상자는 자물쇠가 처음부터 잠겨 있다
+  const lockO = solveE ? Math.max(lock, 1) : lock;
+  const cb = 64 * k;
   return (
-    <div style={{ position: "absolute", inset: 0, background: th.panel2, display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <div style={{ position: "absolute", top: 34 * k, left: "50%", width: 110 * k, height: 18 * k, marginLeft: -55 * k, borderRadius: 99, background: th.line }} />
-      <div style={{ marginTop: 30 * k }}>
-        <Lock th={th} size={96 * k} o={lock} />
-      </div>
+    <div style={{ position: "absolute", inset: 0, background: th.panel2, display: "flex", alignItems: "center", justifyContent: "center", gap: 36 * k }}>
+      {solveE ? (
+        <>
+          <svg width={cb} height={cb} viewBox="0 0 64 64" style={{ overflow: "visible" }}>
+            <rect x={2} y={2} width={60} height={60} rx={14} fill={check > 0 ? th.accent : th.panel} stroke={check > 0 ? th.accent : edge(th)} strokeWidth={(BORDER * 64) / cb} opacity={1} />
+            <path d="M18 33 L28 43 L47 22" fill="none" stroke={th.panel} strokeWidth={(BORDER * 64) / cb} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 2" strokeDashoffset={1.06 - 1.06 * check} />
+          </svg>
+          <Lock th={th} size={96 * k} o={lockO} open={open} color={sv > 0.45 ? th.accent : th.muted} />
+        </>
+      ) : (
+        <>
+          <div style={{ position: "absolute", top: 34 * k, left: "50%", width: 110 * k, height: 18 * k, marginLeft: -55 * k, borderRadius: 99, background: th.line }} />
+          <div style={{ marginTop: 30 * k }}>
+            <Lock th={th} size={96 * k} o={lock} />
+          </div>
+        </>
+      )}
     </div>
   );
 };
@@ -392,6 +427,7 @@ export const StageScene: React.FC<{
         const Part = PARTS[it.kind];
         const lit =
           actionAt(plan, it.id, "mark", t, 0.3) > 0.5 ||
+          (solveEvent(plan, it.id, t)?.t ?? Infinity) + SOLVE_SEC * 0.45 <= t ||
           plan.events.some((e) => e.beat.do === "send" && e.beat.to === it.id && t >= e.t + TOKEN_DELAY + TRAVEL_SEC);
         // 받지 않은 쪽은 문서가 멈춘 뒤 잠깐 경고색 테두리
         const refused = plan.events.some(
