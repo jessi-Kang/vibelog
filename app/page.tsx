@@ -132,6 +132,7 @@ export default function Home() {
             ...(d.titleEn ? { titleEn: d.titleEn } : {}),
             ...(d.commits ? { commits: d.commits } : {}),
             ...(d.intro ? { intro: true } : {}),
+            ...(d.short ? { short: true } : {}),
             ...(d.hasFail ? { hasFail: true } : {}),
           }))}
         />

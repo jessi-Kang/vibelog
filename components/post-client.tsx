@@ -63,6 +63,7 @@ export interface NearbyPost {
   titleEn?: string;
   commits?: number;
   intro?: boolean;
+  hasShort?: boolean;
   hasFail?: boolean;
   /** 채널로그면 원료 게시물 수 — 커밋 수 자리에 쓴다 */
   channelPosts?: number;
@@ -1080,6 +1081,7 @@ export function PostClient({
                           : `커밋 ${d.commits}`,
                       ]
                     : []),
+                  ...(d.hasShort ? [{ text: <ShortMark label={en ? "has short" : "쇼츠 있음"} inRow /> }] : []),
                   ...(d.hasFail ? [{ text: <FailMark label={en ? "rabbit hole" : "삽질"} inRow /> }] : []),
                 ]}
               />

@@ -119,7 +119,7 @@ export function JumpRail() {
     <nav
       aria-label={lang === "en" ? "Jump to section" : "섹션으로 이동"}
       // 판은 마우스를 올리거나 키보드로 들어왔을 때만 펼친다. 접혀 있을 때는 점만 보여 본문을 가리지 않는다
-      className="group/jr fixed right-1 top-1/2 z-30 hidden max-h-[calc(100dvh-180px)] -translate-y-1/2 overflow-y-auto overscroll-contain rounded-xl border border-transparent py-2 [scrollbar-width:none] hover:border-line-strong hover:bg-panel/95 hover:shadow-[0_10px_28px_rgba(5,8,12,0.55)] hover:backdrop-blur-md focus-within:border-line-strong focus-within:bg-panel/95 focus-within:shadow-[0_10px_28px_rgba(5,8,12,0.55)] focus-within:backdrop-blur-md lg:[@media(pointer:fine)]:block"
+      className="group/jr fixed right-1 top-1/2 z-30 hidden max-h-[calc(100dvh-180px)] -translate-y-1/2 overflow-y-auto rounded-xl border border-transparent py-2 [scrollbar-width:none] hover:border-line-strong hover:bg-panel/95 hover:shadow-[0_10px_28px_rgba(5,8,12,0.55)] hover:backdrop-blur-md focus-within:border-line-strong focus-within:bg-panel/95 focus-within:shadow-[0_10px_28px_rgba(5,8,12,0.55)] focus-within:backdrop-blur-md lg:[@media(pointer:fine)]:block"
     >
       <ol className="m-0 flex list-none flex-col p-0">
         {secs.map((s, i) => {

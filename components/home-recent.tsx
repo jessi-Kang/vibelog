@@ -5,7 +5,7 @@
  */
 import { T } from "./lang";
 import { HiddenChip, usePrivate, type HiddenBy } from "./private-data";
-import { Card, FailMark } from "./ui";
+import { Card, FailMark, ShortMark } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
 
 export interface RecentItem {
@@ -17,6 +17,7 @@ export interface RecentItem {
   titleEn?: string;
   commits?: number;
   intro?: boolean;
+  short?: boolean;
   hasFail?: boolean;
   hiddenBy?: HiddenBy;
   until?: string;
@@ -54,6 +55,7 @@ export function HomeRecent({ items, max }: { items: RecentItem[]; max: number })
                   },
                 ]
               : []),
+            ...(d.short ? [{ text: <T ko={<ShortMark label="쇼츠 있음" inRow />} en={<ShortMark label="has short" inRow />} /> }] : []),
             ...(d.hasFail ? [{ text: <T ko={<FailMark label="삽질" inRow />} en={<FailMark label="rabbit hole" inRow />} /> }] : []),
           ]}
         />

@@ -322,6 +322,8 @@ export function RunLog({
     // 판은 테두리만, 줄은 안쪽에서 스크롤한다 — 높이가 줄어도 테두리와 탭 줄은 제자리에 남는다.
     // 코드 에디터처럼 위에 파일 탭, 왼쪽에 줄 번호 (12/11, 시안 B안). 실행 시각은 제목 줄에
     // 이미 있어 탭 줄에는 줄 수만 둔다. 스크롤 영역은 키보드로도 내릴 수 있게 포커스를 받는다
+    // overscroll-contain은 페이지 안의 칸에 쓰지 않는다 — 크롬 144부터 내용이 넘치지 않는 칸에도 걸려, 그 위에서는
+    // 페이지가 스크롤되지 않았다 (12/22). 뒤 페이지를 멈춰야 하는 팝업에만 쓴다
     <Card
       inset
       className={`flex min-h-0 flex-col overflow-hidden ${className}`}
@@ -342,7 +344,7 @@ export function RunLog({
         tabIndex={0}
         role="region"
         aria-label={lang === "en" ? "Last run log" : "지난 실행 기록"}
-        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain py-2.5 font-mono text-xs leading-[1.9] text-muted focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+        className="flex min-h-0 flex-1 flex-col lg:overflow-y-auto py-2.5 font-mono text-xs leading-[1.9] text-muted focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
       >
         <div ref={bodyRef}>
         {rows.map((row, i) => {
