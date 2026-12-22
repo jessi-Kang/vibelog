@@ -100,17 +100,18 @@ export const BASE: Record<StageKind, { w: number; h: number }> = {
 export const LABEL_H = 48;
 export const LABEL_GAP = 22;
 /** 묶음 사이 간격 — 연결선이 지나갈 자리 */
-export const GAP_ROW = 110;
+export const GAP_ROW = 150;
 export const GAP = GAP_ROW;
 /** 둘만 있을 때는 사이를 넓혀 오가는 문서·X가 들어갈 자리를 둔다 */
-const GAP_PAIR = 180;
+const GAP_PAIR = 220;
 /** 개수마다 키울 수 있는 상한 — 하나면 크게, 넷이면 작게 */
 const MAX_SCALE = [0, 1.9, 1.6, 1.25, 1.05];
 /** 테두리가 머리카락처럼 보이지 않게 부품은 이보다 작아지지 않는다 */
 export const MIN_SCALE = 0.55;
 /** 움직임 길이(초) — 빠르게 붙고 천천히 멈춘다 */
 export const MOVE_SEC = 0.55;
-export const SEND_SEC = 0.9;
+/** 보낸 문서가 도착하는 때(선 그리기 0.3초 + 가는 시간 1.1초) */
+export const SEND_SEC = 1.4;
 export const COUNT_SEC = 0.9;
 
 export interface Rect {
@@ -203,7 +204,7 @@ export function layoutRow(items: StageItem[], lang: "ko" | "en"): Map<string, Re
 
 /** 세로로 늘어놓기 — 같은 구성이 가로로만 되풀이되지 않게 문장마다 방향을 바꾼다 */
 const MAX_SCALE_COL = [0, 1.9, 1.5, 1.0, 1.05];
-const COL_GAP = 140;
+const COL_GAP = 240;
 export function layoutColumn(items: StageItem[], lang: "ko" | "en"): Map<string, Rect> {
   const n = items.length;
   if (n < 2 || n > 3) return layoutRow(items, lang);
@@ -313,8 +314,9 @@ export function planStage(
   let order: string[] = []; // 보이는 부품, 들어온 순서
   let focus: string | undefined;
   let dir: "row" | "column" = "row";
+  let pairs: [string, string][] = [];
   const push = (t: number) => {
-    const vis = order.map((id) => items.get(id)!);
+    const vis = adjacentFirst(order, pairs).map((id) => items.get(id)!);
     layouts.push({ t, rects: dir === "column" ? layoutColumn(vis, lang) : layoutRow(vis, lang), visible: new Set(order), focus });
   };
   const open = (id: string, t: number) => {
@@ -332,6 +334,8 @@ export function planStage(
     const clk = clocks.get(index);
     if (!clk) continue;
     const prevDir: "row" | "column" = dir;
+    // 이 문장에서 문서를 주고받는 두 부품은 이웃하게 둔다 — 사이에 다른 부품이 끼면 선과 문서가 그 부품을 지나간다
+    pairs = (stage.beats ?? []).filter((b) => SENDS.has(b.do) && b.to).map((b) => [b.item, b.to!] as [string, string]);
     dir = stage.layout ?? (lineNo++ % 2 ? "column" : "row");
     const t0 = Math.max(0, clk.start - 0.15);
     from = Math.min(from, t0);
@@ -372,6 +376,21 @@ export function planStage(
   const to = blockEnd ?? Math.max(...[...clocks.values()].map((c) => c.end));
   for (const id of order) close(id, to);
   return { lang, from: from === Infinity ? 0 : from, to, items, layouts, spans, events };
+}
+
+/** 주고받는 두 부품이 이웃하도록 순서를 바꾼다(배치에만 쓰고 들어온 순서는 그대로) */
+export function adjacentFirst(order: string[], pairs: [string, string][]): string[] {
+  const out = [...order];
+  for (const [a, b] of pairs) {
+    const ia = out.indexOf(a);
+    const ib = out.indexOf(b);
+    if (ia < 0 || ib < 0 || Math.abs(ia - ib) === 1) continue;
+    // 4개(2×2)에서는 대각선만 아니면 이웃이다
+    if (out.length === 4 && (ia % 2 === ib % 2 || Math.floor(ia / 2) === Math.floor(ib / 2))) continue;
+    const [m] = out.splice(ib, 1);
+    out.splice(out.indexOf(a) + (ib > ia ? 1 : 0), 0, m);
+  }
+  return out;
 }
 
 /** 계획의 시각 t에서 부품 자리 — 배치가 바뀔 때마다 그 순간의 자리에서 새 목표로 미끄러진다 */
@@ -431,6 +450,20 @@ export interface StageLink {
 /** 두 부품 사이 직각 경로 — 같은 줄이면 곧은 선, 다르면 가운데에서 한 번 꺾는다 */
 export function linkPath(a: Rect, b: Rect, aBelow = 0, bBelow = 0): [number, number][] {
   const pad = 18;
+  // 두 부품이 겹치는 높이(또는 폭)가 있으면 그 가운데로 곧게 잇는다 — 곧게 이을 수 있는데 꺾으면 어설퍼 보인다
+  const ovY: [number, number] = [Math.max(a.y - a.h / 2, b.y - b.h / 2) + 24, Math.min(a.y + a.h / 2, b.y + b.h / 2) - 24];
+  const ovX: [number, number] = [Math.max(a.x - a.w / 2, b.x - b.w / 2) + 24, Math.min(a.x + a.w / 2, b.x + b.w / 2) - 24];
+  const apartX = Math.abs(a.x - b.x) > (a.w + b.w) / 2;
+  if (apartX && ovY[0] <= ovY[1]) {
+    const y = (ovY[0] + ovY[1]) / 2;
+    const dir = b.x > a.x ? 1 : -1;
+    return [[a.x + (dir * a.w) / 2 + dir * pad, y], [b.x - (dir * b.w) / 2 - dir * pad, y]];
+  }
+  if (!apartX && ovX[0] <= ovX[1]) {
+    const x = (ovX[0] + ovX[1]) / 2;
+    const dir = b.y > a.y ? 1 : -1;
+    return [[x, a.y + (dir * a.h) / 2 + dir * pad + (dir > 0 ? aBelow : 0)], [x, b.y - (dir * b.h) / 2 - dir * pad + (dir < 0 ? bBelow : 0)]];
+  }
   if (Math.abs(a.y - b.y) < 4 || Math.abs(a.x - b.x) > (a.w + b.w) / 2) {
     const dir = b.x > a.x ? 1 : -1;
     const x1 = a.x + (dir * a.w) / 2 + dir * pad;
@@ -447,8 +480,8 @@ export function linkPath(a: Rect, b: Rect, aBelow = 0, bBelow = 0): [number, num
   return [[a.x, y1], [a.x, my], [b.x, my], [b.x, y2]];
 }
 
-export function linksAt(plan: StagePlan, t: number): (StageLink & { draw: number; o: number; reject: boolean })[] {
-  const out: (StageLink & { draw: number; o: number; reject: boolean })[] = [];
+export function linksAt(plan: StagePlan, t: number): (StageLink & { draw: number; o: number; reject: boolean; count: number })[] {
+  const out: (StageLink & { draw: number; o: number; reject: boolean; count: number })[] = [];
   const below = (id: string) => {
     const it = plan.items.get(id);
     return it && it.kind !== "card" && itemLabel(it, plan.lang) ? LABEL_GAP + LABEL_H : 0;
@@ -460,7 +493,7 @@ export function linksAt(plan: StagePlan, t: number): (StageLink & { draw: number
     if (!a || !b) continue;
     const o = Math.min(opacityAt(plan, e.beat.item, t), opacityAt(plan, e.beat.to, t));
     if (o <= 0.01) continue;
-    out.push({ from: e.beat.item, to: e.beat.to, t: e.t, pts: linkPath(a, b, below(e.beat.item), below(e.beat.to)), draw: glide((t - e.t) / 0.4), o, reject: e.beat.do === "reject" });
+    out.push({ from: e.beat.item, to: e.beat.to, t: e.t, pts: linkPath(a, b, below(e.beat.item), below(e.beat.to)), draw: glide((t - e.t) / 0.4), o, reject: e.beat.do === "reject", count: e.beat.value ?? 1 });
   }
   return out;
 }
