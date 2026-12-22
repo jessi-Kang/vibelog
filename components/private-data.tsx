@@ -26,6 +26,8 @@ export interface PrivateDevlog {
   summary?: string;
   summaryEn?: string;
   commits?: number;
+  /** 채널로그·랩로그의 원료 수 — 커밋 수 자리에 "소스 N" (lib/source-count.ts) */
+  sources?: number;
   intro?: boolean;
   hasFail?: boolean;
   short?: boolean;

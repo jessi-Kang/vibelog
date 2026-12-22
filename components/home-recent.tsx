@@ -5,7 +5,7 @@
  */
 import { T } from "./lang";
 import { HiddenChip, usePrivate, type HiddenBy } from "./private-data";
-import { Card, FailMark, ShortMark } from "./ui";
+import { Card, FailMark, ShortMark, materialMeta } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
 
 export interface RecentItem {
@@ -16,6 +16,8 @@ export interface RecentItem {
   title: string;
   titleEn?: string;
   commits?: number;
+  /** 채널로그·랩로그의 원료 수 — 커밋 수 자리에 "소스 N" (lib/source-count.ts) */
+  sources?: number;
   intro?: boolean;
   short?: boolean;
   hasFail?: boolean;
@@ -43,18 +45,7 @@ export function HomeRecent({ items, max }: { items: RecentItem[]; max: number })
           meta={[
             ...(d.hiddenBy ? [{ text: <HiddenChip by={d.hiddenBy} until={d.until} /> }] : []),
             ...(d.intro ? [{ text: <T ko="프로젝트 소개" en="project intro" />, tone: "soft" as const }] : []),
-            ...(d.commits
-              ? [
-                  {
-                    text: (
-                      <T
-                        ko={`커밋 ${d.commits}`}
-                        en={`${d.commits} commit${d.commits === 1 ? "" : "s"}`}
-                      />
-                    ),
-                  },
-                ]
-              : []),
+            ...materialMeta(d),
             ...(d.short ? [{ text: <T ko={<ShortMark label="쇼츠 있음" inRow />} en={<ShortMark label="has short" inRow />} /> }] : []),
             ...(d.hasFail ? [{ text: <T ko={<FailMark label="삽질" inRow />} en={<FailMark label="rabbit hole" inRow />} /> }] : []),
           ]}

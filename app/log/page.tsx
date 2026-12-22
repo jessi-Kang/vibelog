@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageContainer } from "@/components/page-container";
 import { FeedClient } from "@/components/feed-client";
+import { sourceCount } from "@/lib/source-count";
 import {
   fmtDate,
   getChannelCards,
@@ -27,6 +28,7 @@ export default function LogPage() {
     summary: d.summary,
     summaryEn: d.summaryEn,
     commits: d.commits,
+    sources: sourceCount(d),
     hasFail: d.hasFail,
     hasShort: Boolean(d.short),
     intro: Boolean(d.intro),

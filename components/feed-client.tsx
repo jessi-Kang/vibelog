@@ -10,7 +10,7 @@ import { useState } from "react";
 import { useProjectFilter } from "@/lib/use-project-filter";
 import { useLang } from "./lang";
 import { SourceFilter, GROUP_ORDER, groupValue, type SourceGroup } from "./source-filter";
-import { EmptyState, FailMark, SectionHeader, ShortMark, XMark } from "./ui";
+import { EmptyState, FailMark, SectionHeader, ShortMark, XMark, materialMeta } from "./ui";
 
 function SearchIcon() {
   return (
@@ -35,6 +35,8 @@ export interface FeedItem {
   summary?: string;
   summaryEn?: string;
   commits?: number;
+  /** 채널로그·랩로그의 원료 수 — 커밋 수 자리에 "소스 N" (lib/source-count.ts) */
+  sources?: number;
   hasFail: boolean;
   hasShort: boolean;
   intro?: boolean;
@@ -79,6 +81,7 @@ export function FeedClient({
           summary: d.summary,
           summaryEn: d.summaryEn,
           commits: d.commits,
+          sources: d.sources,
           hasFail: Boolean(d.hasFail),
           hasShort: Boolean(d.short),
           intro: d.intro,
@@ -239,13 +242,7 @@ export function FeedClient({
                 ...(d.hiddenBy ? [{ text: <HiddenChip by={d.hiddenBy} until={d.until} /> }] : []),
                 // 소개 글은 커밋 수가 없다 — 대신 무슨 글인지 붙인다
                 ...(d.intro ? [{ text: en ? "project intro" : "프로젝트 소개", tone: "soft" as const }] : []),
-                ...(d.commits
-                  ? [
-                      en
-                        ? `${d.commits} commit${d.commits === 1 ? "" : "s"}`
-                        : `커밋 ${d.commits}`,
-                    ]
-                  : []),
+                ...materialMeta(d),
                 ...(d.hasShort
                   ? [{ text: <ShortMark label={en ? "has short" : "쇼츠 있음"} inRow /> }]
                   : []),

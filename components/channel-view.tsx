@@ -10,7 +10,8 @@ import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
 import { AsideLayout } from "@/components/aside-layout";
 import { T } from "@/components/lang";
-import { Card, EmptyState, CardFacts, LinkRows } from "@/components/ui";
+import { Card, EmptyState, CardFacts, LinkRows, materialMeta } from "@/components/ui";
+import { sourceCount } from "@/lib/source-count";
 import { ChannelPostsFact, EmptyUnlessHidden, HiddenAwareChannelGrid, HiddenAwareCount, HiddenAwareDate, HiddenAwareTabs } from "@/components/hidden-aware";
 import { DevlogTimelineEntry } from "@/components/vibelog";
 import { isWidePost } from "@/lib/channel-post-kind";
@@ -180,16 +181,7 @@ export function ChannelView({
               .filter((p) => p.image)
               .sort((a, b) => a.postedAt.localeCompare(b.postedAt))
               .map((p) => ({ src: p.image!, shape: isWidePost(p) ? ("wide" as const) : ("cover" as const) }))}
-            meta={[
-              {
-                text: (
-                  <T
-                    ko={`게시물 ${d.channel?.posts.length ?? 0}개`}
-                    en={`${d.channel?.posts.length ?? 0} posts`}
-                  />
-                ),
-              },
-            ]}
+            meta={materialMeta({ sources: sourceCount(d) })}
           />
         ))}
       </div>
