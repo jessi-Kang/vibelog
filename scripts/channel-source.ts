@@ -55,7 +55,7 @@ import {
 import { recentDevlogShapes } from "./recent-shapes";
 import { headingsOf, postShapeHits, titlesBefore } from "./post-shape";
 import { checkSafety } from "./safety";
-import { shapeGate, styleGate } from "./session-gates";
+import { highlightGate, shapeGate, styleGate } from "./session-gates";
 import { writeRunSection } from "./run-log";
 import { channelFigures, channelImages, splitStacked } from "./channel-pictures";
 
@@ -167,6 +167,7 @@ async function post(slug: string, file: string) {
   const figures = channelFigures(draft.figures, d.ko, d.en);
   const picTexts = [...images.flatMap((x) => [x.caption, x.captionEn ?? ""]), ...figures.flatMap((f) => [f.caption, f.captionEn, f.alt, f.altEn])].filter(Boolean);
   styleGate("채널로그", d.title, d.summary, d.ko, d.titleEn, d.summaryEn, d.en, ...captionsEn, ...reactionCaptionsEn, ...worklogEn, ...picTexts);
+  highlightGate("채널로그", d.ko, d.en);
   shapeGate("채널로그", postShapeHits({ title: d.title, titleEn: d.titleEn, headings: headingsOf(d.ko) }, titlesBefore(date), titlesBefore(date, { en: true })));
   const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...captionsEn, ...m.reactions.map((r) => r.intent ?? ""), ...reactionCaptionsEn, ...worklogEn, ...picTexts].join("\n\n"));
   if (out.flags.length) throw new Error(`안전 검사에 걸렸습니다: ${out.flags.join(", ")} — 고쳐서 다시 올린다`);
