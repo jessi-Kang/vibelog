@@ -1,28 +1,5 @@
 [
   {
-    "slug": "duskgate",
-    "color": "#968DFD",
-    "name": "duskgate",
-    "about": "가장 긴 밤, 마지막 등불을 지키는 도트 타워디펜스. 등불지기를 직접 움직여 싸우고, 타워 5종을 두 갈래로 진화시키며 이어지는 네 개의 맵을 지켜 냅니다. PC 브라우저와 안드로이드에서 플레이합니다.",
-    "aboutEn": "A pixel-art tower defense about the longest night, guarding the last lantern. Move the lamp keeper yourself to fight, evolve five tower types along two branches, and defend four connected maps. Play in a PC browser or on Android.",
-    "aboutFromRepo": true,
-    "description": "가장 긴 밤, 마지막 등불을 지키는 도트 타워디펜스. 등불지기를 직접 움직여 싸우고, 타워 5종을 두 갈래로 진화시키며 이어지는 네 개의 맵을 지켜 냅니다. PC 브라우저와 안드로이드에서 플레이합니다.",
-    "descriptionEn": "A pixel-art tower defense about the longest night, guarding the last lantern. Move the lamp keeper yourself to fight, evolve five tower types along two branches, and defend four connected maps. Play in a PC browser or on Android.",
-    "status": "building",
-    "stack": [
-      "JavaScript"
-    ],
-    "repoUrl": "https://github.com/jessi-Kang/duskgate",
-    "private": true,
-    "language": "JavaScript",
-    "lastActivity": "2026-12-23",
-    "weekCommits": 573,
-    "todayCommits": 217,
-    "totalCommits": 573,
-    "countsDate": "2026-12-23",
-    "theme": "signal"
-  },
-  {
     "slug": "vibelog",
     "name": "바이브 로그",
     "nameEn": "Vibelog",
@@ -53,6 +30,46 @@
     "todayCommits": 2,
     "totalCommits": 1694,
     "countsDate": "2026-12-23"
+  },
+  {
+    "slug": "duskgate",
+    "color": "#968DFD",
+    "name": "더스크게이트",
+    "nameEn": "Duskgate",
+    "serviceName": "더스크게이트",
+    "serviceNameEn": "Duskgate",
+    "about": "가장 긴 밤, 마지막 등불을 지키는 도트 타워디펜스. 등불지기를 직접 움직여 싸우고, 타워 5종을 두 갈래로 진화시키며 이어지는 네 개의 맵을 지켜 냅니다. PC 브라우저와 안드로이드에서 플레이합니다.",
+    "aboutEn": "A pixel-art tower defense about the longest night, guarding the last lantern. Move the lamp keeper yourself to fight, evolve five tower types along two branches, and defend four connected maps. Play in a PC browser or on Android.",
+    "aboutFromRepo": true,
+    "icon": {
+      "name": "tabler:lamp-2",
+      "paths": [
+        {
+          "d": "M5 21h9m-4 0l-7-8l8.5-5.5"
+        },
+        {
+          "d": "M13 14c-2.148-2.148-2.148-5.852 0-8c2.088-2.088 5.842-1.972 8 0z"
+        },
+        {
+          "d": "m11.742 7.574l-1.156-1.156a2 2 0 0 1 2.828-2.829l1.144 1.144M15.5 12l.208.274a2.527 2.527 0 0 0 3.556 0c.939-.933.98-2.42.122-3.4l-.366-.369"
+        }
+      ]
+    },
+    "description": "가장 긴 밤, 마지막 등불을 지키는 도트 타워디펜스. 등불지기를 직접 움직여 싸우고, 타워 5종을 두 갈래로 진화시키며 이어지는 네 개의 맵을 지켜 냅니다. PC 브라우저와 안드로이드에서 플레이합니다.",
+    "descriptionEn": "A pixel-art tower defense about the longest night, guarding the last lantern. Move the lamp keeper yourself to fight, evolve five tower types along two branches, and defend four connected maps. Play in a PC browser or on Android.",
+    "status": "building",
+    "stack": [
+      "JavaScript"
+    ],
+    "repoUrl": "https://github.com/jessi-Kang/duskgate",
+    "private": true,
+    "language": "JavaScript",
+    "lastActivity": "2026-12-23",
+    "weekCommits": 573,
+    "todayCommits": 217,
+    "totalCommits": 573,
+    "countsDate": "2026-12-23",
+    "theme": "signal"
   },
   {
     "slug": "apart",
