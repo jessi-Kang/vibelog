@@ -47,6 +47,7 @@ import { purgeArt } from "./art";
 import type { Grounding } from "./generate";
 import { checkDemoScreens } from "./check-screens";
 import { hideHosts, isPublicStatus, savePrivateHomepages } from "./homepage";
+import { pickAbout } from "../lib/project-about";
 import { assignColors } from "../lib/project-color";
 import { writePublicProjects } from "./public-projects";
 import { BY_HAND_HIDDEN, assignAliases } from "../lib/hidden-projects";
@@ -244,6 +245,7 @@ async function updateProjects(
       serviceNameEn?: string;
       about?: string;
       aboutEn?: string;
+      aboutFromRepo?: boolean;
       icon?: unknown;
       alias?: string;
     }
@@ -295,14 +297,18 @@ async function updateProjects(
     return {
       serviceName: it?.name ?? plan?.name ?? p?.serviceName,
       serviceNameEn: it?.nameEn ?? planEn ?? p?.serviceNameEn,
-      about: it?.about ?? p?.about,
-      aboutEn: it?.aboutEn ?? p?.aboutEn,
       // 아이콘도 한 번 정하면 그대로 — 소개 글이 다시 고를 때만 바뀐다
       icon: safeIcon(it?.icon ?? p?.icon),
     };
   };
   const projects = activities.map((a) => {
     const intro = introOf(a.repo);
+    // 만든 사람이 고친 GitHub 설명이 소개 글의 문장보다 앞선다 (lib/project-about.ts)
+    const about = pickAbout(
+      prev.get(a.repo),
+      { description: a.description, descriptionEn: descriptionEn.get(a.repo) },
+      intros.get(a.repo),
+    );
     // 화면 이름 — vibelog.json name > 기획서가 정한 이름(소개 글·plan-name.ts) > 화면에서 찾은 이름 > 레포 이름
     const name = a.vibelogJson?.name ?? intro.serviceName ?? a.repo;
     const nameEn = a.vibelogJson?.name ? undefined : intro.serviceNameEn;
@@ -313,8 +319,7 @@ async function updateProjects(
     ...(nameEn ? { nameEn } : {}),
     ...(intro.serviceName ? { serviceName: intro.serviceName } : {}),
     ...(intro.serviceNameEn ? { serviceNameEn: intro.serviceNameEn } : {}),
-    ...(intro.about ? { about: intro.about } : {}),
-    ...(intro.aboutEn ? { aboutEn: intro.aboutEn } : {}),
+    ...about,
     ...(intro.icon ? { icon: intro.icon } : {}),
     description: a.description,
     ...(descriptionEn.has(a.repo)
