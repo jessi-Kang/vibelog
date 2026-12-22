@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T08:02:51.401Z",
+  "updatedAt": "2026-12-22T19:02:30.655Z",
   "account": {
     "days": {
       "2026-12-15": {
@@ -113,7 +113,7 @@
       },
       "2026-12-19": {
         "followers": 24,
-        "views": 1522
+        "views": 1516
       },
       "2026-12-20": {
         "followers": 27,
@@ -128,9 +128,9 @@
     },
     "followers": 27,
     "week": {
-      "views": 3438,
-      "engagedViews": 1380,
-      "minutes": 1592,
+      "views": 3432,
+      "engagedViews": 1379,
+      "minutes": 1591,
       "subsGained": 27,
       "subsLost": 1,
       "likes": 51,
@@ -209,9 +209,9 @@
         "comments": 0
       },
       "2026-12-22": {
-        "views": 3438,
-        "engagedViews": 1380,
-        "minutes": 1592,
+        "views": 3432,
+        "engagedViews": 1379,
+        "minutes": 1591,
         "subsGained": 27,
         "subsLost": 1,
         "likes": 51,
@@ -220,9 +220,9 @@
       }
     },
     "month": {
-      "views": 3438,
-      "engagedViews": 1380,
-      "minutes": 1592,
+      "views": 3432,
+      "engagedViews": 1379,
+      "minutes": 1591,
       "subsGained": 27,
       "subsLost": 1,
       "likes": 51,
