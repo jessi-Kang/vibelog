@@ -23,6 +23,7 @@ export const STAGE_KINDS = [
   "phone", // 폰 화면 (영상·앱)
   "server", // 서버 랙
   "box", // 서랍·저장소 (잠글 수 있다)
+  "cookie", // 브라우저 쿠키 — 창 안에 쿠키 그림과 담는 칸이 있다 (store로 담는다)
   "table", // 표 (헤더 + 줄)
   "clock", // 시계 고리 (숫자를 셀 수 있다)
   "question", // 물음표 원
@@ -43,6 +44,8 @@ export const STAGE_ACTIONS = [
   "count", // item(clock·card)의 숫자가 0에서 value까지 올라간다 — label의 #이 숫자 자리
   "lock", // item(box)에 자물쇠가 찍힌다
   "solve", // item(box)의 문제가 풀린다 — 체크가 그어지고 자물쇠가 열린다 (풀어야 한다·통과한다)
+  "store", // item이 to 안으로 들어가 담긴다 (저장·보관) — 담긴 부품은 to와 함께 움직이고 함께 나간다
+  "erase", // 담긴 item에 줄이 그어지고 지워진다 (지운다·지우라고 한다)
   "fill", // item 안이 채워진다 (문서 마지막 줄이 그어짐, 표 줄이 차오름, 차트 막대가 오름, 체크 표시)
   "scroll", // item(browser·table·phone) 안 내용이 위로 내려간다
 ] as const;
@@ -55,6 +58,8 @@ export interface StageItem {
   /** 부품 아래(card는 안) 짧은 글자 — 6자 안팎. count면 #이 숫자 자리 ("#분") */
   label?: string;
   labelEn?: string;
+  /** 처음부터 이 부품 안에 담겨 있다 — 그 부품이 들어올 때 같이 들어온다 */
+  in?: string;
 }
 
 export interface StageBeat {
@@ -64,7 +69,7 @@ export interface StageBeat {
   atEn?: string;
   do: StageAction;
   item: string;
-  /** send의 도착 부품 */
+  /** send·reject의 도착 부품, store의 담길 부품, enter의 나오는 부품 */
   to?: string;
   /** count의 마지막 숫자 */
   value?: number;
@@ -78,6 +83,13 @@ export interface ShortsStage {
 }
 
 const SENDS = new Set<string>(["send", "reject"]);
+/** to가 꼭 있어야 하는 동작 */
+const NEEDS_TO = new Set<string>([...SENDS, "store"]);
+/** 줄이 그어지는 시간 — 다 그어진 뒤 작아지며 사라진다 */
+export const STRIKE_SEC = 0.35;
+/** 담긴 부품의 자리 — 담은 부품의 윗줄과 쿠키 그림을 피해 가운데보다 아래 */
+const SLOT_Y: Partial<Record<StageKind, number>> = { cookie: 0.17, browser: 0.14, code: 0.06, box: 0 };
+export const slotRect = (h: Rect, kind: StageKind): Rect => ({ x: h.x, y: h.y + h.h * (SLOT_Y[kind] ?? 0.08), w: h.w * 0.7, h: (h.w * 0.7 * 150) / 360 });
 
 /* ---------- 무대 치수 ---------- */
 
@@ -90,6 +102,7 @@ export const BASE: Record<StageKind, { w: number; h: number }> = {
   phone: { w: 200, h: 380 },
   server: { w: 230, h: 270 },
   box: { w: 300, h: 220 },
+  cookie: { w: 420, h: 340 },
   table: { w: 440, h: 360 },
   clock: { w: 280, h: 280 },
   question: { w: 230, h: 230 },
@@ -294,12 +307,18 @@ export interface StagePlan {
   to: number;
   items: Map<string, StageItem>;
   /** 배치가 바뀌는 때와 그때의 목표 자리 */
-  layouts: { t: number; rects: Map<string, Rect>; visible: Set<string>; focus?: string }[];
+  layouts: { t: number; rects: Map<string, Rect>; visible: Set<string>; focus?: string; held?: Set<string> }[];
+  /** 문장마다 무대가 바뀌기 시작하는 때 — 연결선은 그 문장이 끝나면 사라진다 */
+  lineStarts: number[];
   /** 부품마다 들어온 때·나간 때 (보이는 구간이 여러 번일 수 있다) */
   spans: Map<string, [number, number][]>;
   events: StageEvent[];
   /** 다른 부품에서 나온 등장(부품 id@들어온 시각) — 이것만 바로 보이고, 나머지 등장은 비켜서는 부품과 겹치지 않게 조금 늦게 나타난다 */
   emerged?: Set<string>;
+  /** 지워진 부품과 그것을 담고 있던 부품 — 담은 부품으로 가는 문서를 지우기 요청 모양으로 그린다 */
+  erased: { id: string; holder?: string; t: number }[];
+  /** 부품이 담겨 있던 적이 있는 부품들 (겹쳐도 되는 짝) */
+  heldIn: Map<string, Set<string>>;
 }
 
 /**
@@ -322,10 +341,22 @@ export function planStage(
   let focus: string | undefined;
   let dir: "row" | "column" = "row";
   let pairs: [string, string][] = [];
+  const held = new Map<string, string>(); // 담긴 부품 → 담은 부품
+  const heldIn = new Map<string, Set<string>>();
+  const erased: StagePlan["erased"] = [];
+  const hold = (id: string, holder: string) => {
+    held.set(id, holder);
+    heldIn.set(id, (heldIn.get(id) ?? new Set()).add(holder));
+  };
   const push = (t: number) => {
-    const vis = adjacentFirst(order, pairs).map((id) => items.get(id)!);
+    const vis = adjacentFirst(order.filter((id) => !held.has(id)), pairs).map((id) => items.get(id)!);
     const wide = pairs.length > 0;
-    layouts.push({ t, rects: dir === "column" ? layoutColumn(vis, lang, wide) : layoutRow(vis, lang, wide), visible: new Set(order), focus });
+    const rects = dir === "column" ? layoutColumn(vis, lang, wide) : layoutRow(vis, lang, wide);
+    for (const id of order) {
+      const h = held.get(id) && rects.get(held.get(id)!);
+      if (h) rects.set(id, slotRect(h, items.get(held.get(id)!)!.kind));
+    }
+    layouts.push({ t, rects, visible: new Set(order), focus, held: new Set(order.filter((id) => held.has(id)).map((id) => held.get(id)!)) });
   };
   // enter에 to가 있으면 그 부품에서 나온다 — 첫 자리를 to 부품 가운데의 작은 상자로 두고 제자리로 미끄러진다
   const emerge = (id: string, src: string, t: number) => {
@@ -348,6 +379,7 @@ export function planStage(
     const s = spans.get(id);
     if (s?.length && s[s.length - 1][1] === Infinity) s[s.length - 1][1] = t;
   };
+  const lineStarts: number[] = [];
   let from = Infinity;
   let lineNo = 0;
   for (const { index, stage } of lines) {
@@ -356,24 +388,46 @@ export function planStage(
     const prevDir: "row" | "column" = dir;
     // 이 문장에서 문서를 주고받는 두 부품은 이웃하게 둔다 — 사이에 다른 부품이 끼면 선과 문서가 그 부품을 지나간다
     pairs = (stage.beats ?? []).filter((b) => SENDS.has(b.do) && b.to).map((b) => [b.item, b.to!] as [string, string]);
-    dir = stage.layout ?? (lineNo++ % 2 ? "column" : "row");
+    // 앞 문장의 부품이 둘 이상 이어지면 방향을 그대로 둔다 — 돌아서며 서로 겹쳐 지나갔다
+    const carried = stage.items.filter((i) => order.includes(i.id) && !held.has(i.id)).length;
+    dir = stage.layout ?? (!lineNo++ || carried > 1 ? dir : dir === "row" ? "column" : "row");
     const t0 = Math.max(0, clk.start - 0.15);
     from = Math.min(from, t0);
+    lineStarts.push(t0);
     for (const it of stage.items) items.set(it.id, { ...items.get(it.id), ...it });
     const beats = (stage.beats ?? [])
-      .filter((b) => items.has(b.item) && (!SENDS.has(b.do) || (b.to && items.has(b.to))))
+      .filter((b) => items.has(b.item) && (!NEEDS_TO.has(b.do) || (b.to && items.has(b.to))))
       .map((b) => ({ t: beatTime(b, lang, clk, koClocks?.get(index)), line: index, beat: b }))
       .sort((a, b) => a.t - b.t);
+    const want = stage.items.map((i) => i.id);
+    for (const id of order) if (!want.includes(id)) held.delete(id);
+    for (const it of stage.items) if (it.in && want.includes(it.in)) hold(it.id, it.in);
+    // 무대가 빈 채로 문장이 시작하면 첫 부품을 바로 둔다 — 영어는 물건 이름이 문장 뒤쪽에 나와 말만 나오고 화면이 멈춘 듯 보였다
+    const lateIds = new Set(beats.filter((e) => e.beat.do === "enter").map((e) => e.beat.item));
+    if (!want.some((id) => !held.has(id) && (order.includes(id) || !lateIds.has(id)))) {
+      const first = beats.find((e) => e.beat.do === "enter" && !held.has(e.beat.item));
+      if (first) first.t = t0;
+    }
     // 말 순서가 언어마다 달라 동작 단어가 등장 단어보다 앞에 올 수 있다("solve a CAPTCHA") — 그 동작은 부품이 들어온 뒤로 미룬다
     for (const e of beats) {
       if (e.beat.do === "enter") continue;
       const ent = beats.find((x) => x.beat.do === "enter" && x.beat.item === e.beat.item);
       if (ent && ent.t > e.t) e.t = ent.t + 0.45;
+      const dest = e.beat.do === "store" && beats.find((x) => x.beat.do === "enter" && x.beat.item === e.beat.to);
+      if (dest && dest.t + 0.45 > e.t) e.t = dest.t + 0.45;
+    }
+    // 지우기 문서가 도착한 다음에 지워진다
+    for (const e of beats) {
+      if (e.beat.do !== "erase") continue;
+      const holder = beats.find((x) => x.beat.do === "store" && x.beat.item === e.beat.item)?.beat.to ?? held.get(e.beat.item);
+      const ask = beats.find((x) => x.beat.do === "send" && x.beat.to === holder);
+      if (ask) e.t = Math.max(e.t, ask.t + SEND_SEC);
     }
     beats.sort((a, b) => a.t - b.t);
     const enteringLater = new Set(beats.filter((e) => e.beat.do === "enter").map((e) => e.beat.item));
     // 문장 시작: 이 문장에 없는 부품은 나가고, 이 문장 부품 중 enter 동작이 없는 것은 바로 들어온다
-    const want = stage.items.map((i) => i.id);
+    // 담긴 부품은 담은 부품이 나중에 들어오면 그때 같이 들어온다
+    for (const id of want) if (held.has(id) && enteringLater.has(held.get(id)!) && !order.includes(held.get(id)!)) enteringLater.add(id);
     const before = order.join();
     const leaving = order.filter((id) => !want.includes(id));
     for (const id of leaving) close(id, t0);
@@ -386,15 +440,28 @@ export function planStage(
       const id = e.beat.item;
       if (e.beat.do === "enter" && !order.includes(id)) {
         const src = e.beat.to && order.includes(e.beat.to) ? e.beat.to : undefined;
-        order.push(id);
+        // 다른 부품에서 나오는 것은 그 부품 바로 옆에 — 사이에 다른 부품이 있으면 그 위를 지나간다
+        if (src) order.splice(order.indexOf(src) + 1, 0, id);
+        else order.push(id);
         open(id, e.t);
+        for (const x of want) if (held.get(x) === id && !order.includes(x)) (order.push(x), open(x, e.t));
         if (src && emerge(id, src, e.t)) (emerged.add(`${id}@${e.t}`), push(e.t + 0.05));
         else push(e.t);
       } else if (e.beat.do === "exit" && order.includes(id)) {
-        order = order.filter((x) => x !== id);
-        close(id, e.t);
+        for (const x of order) if (x === id || held.get(x) === id) close(x, e.t);
+        order = order.filter((x) => x !== id && held.get(x) !== id);
         if (focus === id) focus = undefined;
         push(e.t);
+      } else if (e.beat.do === "store") {
+        if (!order.includes(id)) (order.push(id), open(id, e.t));
+        hold(id, e.beat.to!);
+        push(e.t);
+      } else if (e.beat.do === "erase" && order.includes(id)) {
+        erased.push({ id, holder: held.get(id), t: e.t });
+        close(id, e.t + STRIKE_SEC);
+        const wasHeld = held.delete(id);
+        order = order.filter((x) => x !== id);
+        if (!wasHeld) push(e.t + STRIKE_SEC);
       } else if (e.beat.do === "focus") {
         if (!order.includes(id)) (order.push(id), open(id, e.t));
         focus = id;
@@ -404,7 +471,7 @@ export function planStage(
   }
   const to = blockEnd ?? Math.max(...[...clocks.values()].map((c) => c.end));
   for (const id of order) close(id, to);
-  return { lang, from: from === Infinity ? 0 : from, to, items, layouts, spans, events, emerged };
+  return { lang, from: from === Infinity ? 0 : from, to, items, layouts, spans, events, emerged, erased, heldIn, lineStarts };
 }
 
 /** 주고받는 두 부품이 이웃하도록 순서를 바꾼다(배치에만 쓰고 들어온 순서는 그대로) */
@@ -444,6 +511,20 @@ export function rectAt(plan: StagePlan, id: string, t: number): Rect | undefined
   return lerpRect(start!, tgt, glide((t - t0) / MOVE_SEC));
 }
 
+/** 동작 e가 든 문장이 아직 이어지는 정도 1→0 (다음 문장이 시작하면 사라진다) */
+export function inLine(plan: StagePlan, e: StageEvent, t: number): number {
+  const next = plan.lineStarts.find((x) => x > e.t + 0.01);
+  return next === undefined ? 1 : 1 - glide((t - next) / 0.3);
+}
+/** 이 부품이 지금 무엇을 담고 있나 */
+export const holdsAt = (plan: StagePlan, id: string, t: number) => !![...plan.layouts].reverse().find((l) => l.t <= t && l.visible.has(id))?.held?.has(id);
+const goneAt = (plan: StagePlan, id: string, end: number) => plan.erased.some((x) => x.id === id && Math.abs(x.t + STRIKE_SEC - end) < 0.01);
+/** 지워지는 진행 — strike 줄 0→1, shrink 작아짐 0→1 */
+export function eraseAt(plan: StagePlan, id: string, t: number): { strike: number; shrink: number } | undefined {
+  const x = plan.erased.find((e) => e.id === id && t >= e.t && t < e.t + STRIKE_SEC + 0.3);
+  return x && { strike: glide((t - x.t) / STRIKE_SEC), shrink: c01((t - x.t - STRIKE_SEC) / 0.24) };
+}
+
 /** 부품이 보이는 정도 (들고 날 때 0↔1) */
 export function opacityAt(plan: StagePlan, id: string, t: number): number {
   const s = plan.spans.get(id);
@@ -452,9 +533,11 @@ export function opacityAt(plan: StagePlan, id: string, t: number): number {
   for (const [a, b] of s) {
     if (t < a) continue;
     // 비켜서는 부품이 반쯤 물러난 뒤에 나타난다 — 같이 나타나면 새 부품이 옆 부품 위에 겹쳐 보였다
-    const wait = plan.emerged?.has(`${id}@${a}`) || a <= plan.from + 0.01 ? 0 : MOVE_SEC * 0.4;
-    const inP = glide((t - a - wait) / 0.45);
-    const outP = t >= b ? glide((t - b) / 0.35) : 0;
+    const came = plan.emerged?.has(`${id}@${a}`);
+    const wait = came || a <= plan.from + 0.01 ? 0 : MOVE_SEC * 0.4;
+    // 다른 부품에서 나오는 것은 커지는 동안 빠르게 또렷해지고, 지워지는 것은 작아지는 동안 빠르게 옅어진다
+    const inP = came ? c01((t - a) / 0.24) : glide((t - a - wait) / 0.45);
+    const outP = t >= b ? (goneAt(plan, id, b) ? c01((t - b) / 0.24) : glide((t - b) / 0.24)) : 0;
     o = Math.max(o, inP * (1 - outP));
   }
   // 확대된 다른 부품이 있으면 물러난다
@@ -511,8 +594,8 @@ export function linkPath(a: Rect, b: Rect, aBelow = 0, bBelow = 0): [number, num
   return [[a.x, y1], [a.x, my], [b.x, my], [b.x, y2]];
 }
 
-export function linksAt(plan: StagePlan, t: number): (StageLink & { draw: number; o: number; reject: boolean; count: number })[] {
-  const out: (StageLink & { draw: number; o: number; reject: boolean; count: number })[] = [];
+export function linksAt(plan: StagePlan, t: number): (StageLink & { draw: number; o: number; reject: boolean; erase: boolean; count: number })[] {
+  const out: (StageLink & { draw: number; o: number; reject: boolean; erase: boolean; count: number })[] = [];
   const below = (id: string) => {
     const it = plan.items.get(id);
     return it && it.kind !== "card" && itemLabel(it, plan.lang) ? LABEL_GAP + LABEL_H : 0;
@@ -522,9 +605,9 @@ export function linksAt(plan: StagePlan, t: number): (StageLink & { draw: number
     const a = rectAt(plan, e.beat.item, t);
     const b = rectAt(plan, e.beat.to, t);
     if (!a || !b) continue;
-    const o = Math.min(opacityAt(plan, e.beat.item, t), opacityAt(plan, e.beat.to, t));
+    const o = Math.min(opacityAt(plan, e.beat.item, t), opacityAt(plan, e.beat.to, t), inLine(plan, e, t));
     if (o <= 0.01) continue;
-    out.push({ from: e.beat.item, to: e.beat.to, t: e.t, pts: linkPath(a, b, below(e.beat.item), below(e.beat.to)), draw: glide((t - e.t) / 0.4), o, reject: e.beat.do === "reject", count: e.beat.value ?? 1 });
+    out.push({ from: e.beat.item, to: e.beat.to, t: e.t, pts: linkPath(a, b, below(e.beat.item), below(e.beat.to)), draw: glide((t - e.t) / 0.4), o, reject: e.beat.do === "reject", erase: plan.erased.some((x) => x.holder === e.beat.to && x.t >= e.t && x.t < e.t + SEND_SEC + 3), count: e.beat.value ?? 1 });
   }
   return out;
 }
@@ -586,6 +669,7 @@ export function stageProblems(plan: StagePlan, lang: "ko" | "en"): string[] {
       for (let i = 0; i < boxes.length; i++)
         for (let j = i + 1; j < boxes.length; j++) {
           const A = boxes[i], B = boxes[j];
+          if (plan.heldIn.get(A.id)?.has(B.id) || plan.heldIn.get(B.id)?.has(A.id)) continue;
           if (A.l < B.r - 4 && B.l < A.r - 4 && A.t < B.b - 4 && B.t < A.b - 4) out.add(`${A.id}·${B.id}: 겹침`);
         }
     }
@@ -609,7 +693,7 @@ export function stageContractProblems(stage: ShortsStage, ko: string, en: string
   for (const b of stage.beats ?? []) {
     if (!(STAGE_ACTIONS as readonly string[]).includes(b.do)) out.push(`모르는 동작 ${b.do}`);
     if (!ids.has(b.item)) out.push(`없는 부품 ${b.item}`);
-    if (SENDS.has(b.do) && (!b.to || !ids.has(b.to))) out.push(`보낼 곳이 없음 ${b.item}`);
+    if (NEEDS_TO.has(b.do) && (!b.to || !ids.has(b.to))) out.push(`보낼 곳이 없음 ${b.item}`);
     if (wordIndex(koW, b.at) < 0) out.push(`문장에 없는 단어 "${b.at}"`);
     if (b.atEn && wordIndex(enW, b.atEn) < 0) out.push(`영어 문장에 없는 단어 "${b.atEn}"`);
   }
@@ -629,7 +713,8 @@ export function validStage(raw: unknown): ShortsStage | undefined {
     if (!id || !(STAGE_KINDS as readonly string[]).includes(kind) || items.some((i) => i.id === id)) continue;
     const label = str(o.label, 14);
     const labelEn = str(o.labelEn, 22);
-    items.push({ id, kind, ...(label ? { label } : {}), ...(labelEn ? { labelEn } : {}) });
+    const inside = str(o.in, 24);
+    items.push({ id, kind, ...(label ? { label } : {}), ...(labelEn ? { labelEn } : {}), ...(inside && inside !== id ? { in: inside } : {}) });
   }
   if (!items.length) return undefined;
   const ids = new Set(items.slice(0, 4).map((i) => i.id));
@@ -641,7 +726,7 @@ export function validStage(raw: unknown): ShortsStage | undefined {
     const item = str(o?.item, 24);
     if (!at || !item || !ids.has(item) || !(STAGE_ACTIONS as readonly string[]).includes(act)) continue;
     const to = str(o.to, 24);
-    if (SENDS.has(act) && (!to || !ids.has(to) || to === item)) continue;
+    if (NEEDS_TO.has(act) && (!to || !ids.has(to) || to === item)) continue;
     const atEn = str(o.atEn, 30);
     const value = typeof o.value === "number" && Number.isFinite(o.value) ? Math.round(o.value) : undefined;
     beats.push({ at, do: act, item, ...(atEn ? { atEn } : {}), ...(to ? { to } : {}), ...(value != null ? { value } : {}) });

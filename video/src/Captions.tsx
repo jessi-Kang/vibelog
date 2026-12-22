@@ -13,6 +13,7 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import {
+  CAPTION_PAGE_LINE,
   captionPages,
   lineStarts,
   captionLineBreak,
@@ -88,12 +89,15 @@ export const Captions: React.FC<{
   // 대본의 줄 나눔은 고를 때만 쓰고, 아니면 두 줄 길이가 고르게 끊을 자리를 고른다 (captionLineBreak)
   const pageWords = texts.slice(first, last);
   const scripted = pages.length === 1 ? lineStarts(texts, lang === "ko" ? line.koLines : line.enLines) : null;
-  const even = captionLineBreak(pageWords);
-  const breaks = evenLines(pageWords, scripted) ? scripted : even === null ? null : [first + even];
+  // 칠해지는 단어는 양옆 여백만큼 자리를 더 쓴다 — 이 폭을 빼지 않으면 줄이 넘쳐 마지막 단어만 셋째 줄로 떨어졌다
   const kwOn = keywordIndices(
     win.sentence.words.map((w) => w.text),
     lang === "ko" ? line.keywords : line.keywordsEn,
   );
+  const marked = th.keyword === "marker" ? pageWords.filter((_, i) => kwOn.has(first + i)).length : 0;
+  const room = CAPTION_PAGE_LINE - marked * 0.45;
+  const even = captionLineBreak(pageWords, room);
+  const breaks = evenLines(pageWords, scripted, room) ? scripted : even === null ? null : [first + even];
 
   return (
     // 자막 안전 구역: 폰 프레임 하단(1390) 아래에서만 논다 — 데모 화면을
