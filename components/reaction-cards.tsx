@@ -17,14 +17,14 @@ const VERDICT = {
   bad: { ko: "빗나감", en: "Missed", cls: "bg-warn-soft text-warn" },
 } as const;
 
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function kstMd(iso: string): string {
   const t = new Date(new Date(iso).getTime() + 9 * 3600_000);
   return Number.isNaN(t.getTime()) ? "" : t.toISOString().slice(0, 10);
 }
 
-function fmtVal(m: Pick<ReactionMetric, "key">, v: number, en: boolean): string {
+export function fmtVal(m: Pick<ReactionMetric, "key">, v: number, en: boolean): string {
   const n = METRIC_NAME[m.key];
   const unit = en ? n.unitEn : n.unit;
   const num = Number.isInteger(v) ? fmtNum(v) : String(v);
