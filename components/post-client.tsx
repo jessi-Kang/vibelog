@@ -409,6 +409,7 @@ export function PostClient({
   // 캡션은 원문이 한국어다 — 영어로 읽는 중이면 번역한 첫 줄을 쓴다 (없으면 원문)
   const captionOf = (p: ChannelPost) => (en ? (p.captionEn ?? p.caption) : p.caption);
   const channelPosts = shownChannelPosts;
+  const hasVerdict = Boolean(post.channel?.reactions?.some((r) => r.metrics.some((m) => m.verdict === "good" || m.verdict === "bad")));
   const kindOf = (p: ChannelPost) =>
     isPlayable(p) ? videoKindName(p, en) : p.type === "reel" ? (en ? "Reel" : "릴스") : p.slides ? multiKind(p.slides.length, p.slides.filter((x) => x.video).length, en) : p.count ? multiKind(p.count, 0, en) : p.type === "post" ? (en ? "Photo" : "사진") : en ? "Post" : "게시물";
   const openChannelPost = (p: (typeof channelPosts)[number]) => {
@@ -697,7 +698,8 @@ export function PostClient({
               {post.channel && Boolean(s.reaction || post.channel.reactions?.length) && (
                 <div>
                   <H id="reaction">{headings.reaction ?? (en ? "Reactions" : "반응")}</H>
-                  {s.reaction && <Body md={s.reaction} figures={[]} en={en} highlight />}
+                  {/* 판정 색은 잘됨·빗나감이 있는 글에서만 — 값만 적은 반응 섹션은 다른 섹션처럼 읽을 곳을 칠한다 */}
+                  {s.reaction && <Body md={s.reaction} figures={[]} en={en} highlight={hasVerdict} />}
                   {post.channel.reactions && <ReactionCards items={post.channel.reactions} en={en} />}
                 </div>
               )}
