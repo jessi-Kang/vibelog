@@ -1,5 +1,10 @@
 [
   {
+    "slug": "duskgate",
+    "name": "duskgate",
+    "color": "#968DFD"
+  },
+  {
     "slug": "vibelog",
     "name": "바이브 로그",
     "nameEn": "Vibelog",
@@ -11,11 +16,6 @@
         }
       ]
     }
-  },
-  {
-    "slug": "duskgate",
-    "name": "duskgate",
-    "color": "#968DFD"
   },
   {
     "slug": "apart",

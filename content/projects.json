@@ -1,5 +1,25 @@
 [
   {
+    "slug": "duskgate",
+    "color": "#968DFD",
+    "name": "duskgate",
+    "description": "안개 낀 협곡에서 등불을 지키는 640×360 도트 타워디펜스. 타워 4종과 직접 움직이는 주인공으로 8웨이브를 막는 브라우저 게임",
+    "descriptionEn": "A 640×360 pixel-art tower defense game set in a misty canyon, where you guard a lantern. Defend against eight waves using four tower types and a hero you control directly, all in your browser.",
+    "status": "building",
+    "stack": [
+      "JavaScript"
+    ],
+    "repoUrl": "https://github.com/jessi-Kang/duskgate",
+    "private": true,
+    "language": "JavaScript",
+    "lastActivity": "2026-12-22",
+    "weekCommits": 319,
+    "todayCommits": 319,
+    "totalCommits": 319,
+    "countsDate": "2026-12-22",
+    "theme": "signal"
+  },
+  {
     "slug": "vibelog",
     "name": "바이브 로그",
     "nameEn": "Vibelog",
@@ -30,26 +50,6 @@
     "todayCommits": 101,
     "totalCommits": 1692,
     "countsDate": "2026-12-22"
-  },
-  {
-    "slug": "duskgate",
-    "color": "#968DFD",
-    "name": "duskgate",
-    "description": "안개 낀 협곡에서 등불을 지키는 640×360 도트 타워디펜스. 타워 4종과 직접 움직이는 주인공으로 8웨이브를 막는 브라우저 게임",
-    "descriptionEn": "A 640×360 pixel-art tower defense game set in a misty canyon, where you guard a lantern. Defend against eight waves using four tower types and a hero you control directly, all in your browser.",
-    "status": "building",
-    "stack": [
-      "JavaScript"
-    ],
-    "repoUrl": "https://github.com/jessi-Kang/duskgate",
-    "private": true,
-    "language": "JavaScript",
-    "lastActivity": "2026-12-22",
-    "weekCommits": 305,
-    "todayCommits": 305,
-    "totalCommits": 305,
-    "countsDate": "2026-12-22",
-    "theme": "signal"
   },
   {
     "slug": "apart",
