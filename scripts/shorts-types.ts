@@ -744,11 +744,11 @@ export function captionLineBreak(words: string[], max = CAPTION_PAGE_LINE): numb
 }
 
 /** 대본의 줄 나눔이 고른가 — 짧은 줄이 긴 줄의 절반 아래면 쓰지 않고 captionLineBreak로 다시 고른다 */
-export function evenLines(words: string[], starts: number[] | null): boolean {
+export function evenLines(words: string[], starts: number[] | null, max = CAPTION_PAGE_LINE): boolean {
   if (!starts || starts.length !== 1) return false;
   const a = captionWidth(words.slice(0, starts[0]).join(" "));
   const b = captionWidth(words.slice(starts[0]).join(" "));
-  return Math.min(a, b) >= Math.max(a, b) * 0.5 && Math.max(a, b) <= CAPTION_PAGE_LINE;
+  return Math.min(a, b) >= Math.max(a, b) * 0.5 && Math.max(a, b) <= max;
 }
 
 export function lineStarts(words: string[], lines: string[] | undefined): number[] | null {
