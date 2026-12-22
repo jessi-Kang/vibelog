@@ -23,6 +23,8 @@ export interface ShortsTheme {
   accentInk: string;
   /** 삽질 카드 라벨("오늘의 삽질") 색 */
   warn: string;
+  /** 받지 않음·막힘 표시(무대의 X) — 강조색과 갈라지는 붉은 계열 */
+  refuse: string;
   /** 키워드 강조: 컬러 글자 / 밑줄 / 마커칠(배경 채움) */
   keyword: "color" | "underline" | "marker";
   /** 배경 처리: 래디얼 글로우 / 도면 격자 / 상단 엣지 / 무지 */
@@ -43,7 +45,7 @@ export const THEMES: Record<string, ShortsTheme> = {
   terminal: {
     bg: "#0A0E14", panel: "#141B24", panel2: "#1B2430", line: "#26313F",
     ink: "#F3EFE6", muted: "#8C98A8", accent: "#5EE1C3", accentInk: "#06261F",
-    warn: "#FFB454",
+    warn: "#FFB454", refuse: "#FF6B6B",
     keyword: "color", backdrop: "glow", radius: 28, badgeFill: false,
     badgeRadius: 999, fail: "panel",
   },
@@ -51,7 +53,7 @@ export const THEMES: Record<string, ShortsTheme> = {
   blueprint: {
     bg: "#0D1B2E", panel: "#122540", panel2: "#173050", line: "#2A4A75",
     ink: "#EDF2FA", muted: "#6D84A3", accent: "#7FB0FF", accentInk: "#071426",
-    warn: "#7FB0FF",
+    warn: "#7FB0FF", refuse: "#FF8A80",
     keyword: "underline", backdrop: "grid", radius: 8, badgeFill: false,
     badgeRadius: 8, fail: "annotation",
   },
@@ -59,7 +61,7 @@ export const THEMES: Record<string, ShortsTheme> = {
   signal: {
     bg: "#131110", panel: "#1C1815", panel2: "#241A13", line: "#2A2522",
     ink: "#F5EFE8", muted: "#8A807A", accent: "#FF6B35", accentInk: "#1B0E06",
-    warn: "#FF6B35",
+    warn: "#FF6B35", refuse: "#FF3B3B",
     keyword: "color", backdrop: "edge", radius: 24, badgeFill: true,
     badgeRadius: 999, fail: "strike",
   },
@@ -67,7 +69,7 @@ export const THEMES: Record<string, ShortsTheme> = {
   paper: {
     bg: "#EFF1F4", panel: "#FFFFFF", panel2: "#E4E8ED", line: "#DDE1E7",
     ink: "#171A1F", muted: "#8A919B", accent: "#0F7B5F", accentInk: "#F2FBF8",
-    warn: "#0F7B5F",
+    warn: "#0F7B5F", refuse: "#D64545",
     keyword: "marker", backdrop: "flat", radius: 20, badgeFill: false,
     badgeRadius: 999, fail: "paper", light: true,
   },
@@ -75,7 +77,7 @@ export const THEMES: Record<string, ShortsTheme> = {
   highlighter: {
     bg: "#0C0C0D", panel: "#161618", panel2: "#1D1D20", line: "#232326",
     ink: "#FAFAF7", muted: "#77777B", accent: "#FFD84D", accentInk: "#0C0C0D",
-    warn: "#FFD84D",
+    warn: "#FFD84D", refuse: "#FF5A5A",
     keyword: "marker", backdrop: "flat", radius: 4, badgeFill: true,
     badgeRadius: 4, fail: "marker",
   },

@@ -252,8 +252,11 @@ ${englishRulesForPrompt()}
     그 단어를 말하는 순간 일어난다. 한 문장에 동작 2–4개, 문장 앞부분에 몰지 말고 말하는 순서대로 퍼뜨린다.
     do는 ${STAGE_ACTIONS.join(", ")} 중 하나다:
     enter(그 단어에서 들어온다 — enter가 없는 부품은 문장 시작에 이미 있다), exit(나간다), send(item에서 to로 문서가 연결선을 따라 간다),
+    reject(item에서 to로 보낸 문서가 가는 길에 멈추고 붉은 X가 찍힌다 — 받지 않는다·막힌다·거절한다고 말할 때. 받지 않는 일에 send를 쓰면 말과 화면이 반대가 된다),
     focus(item이 화면을 채울 만큼 커지고 나머지는 물러난다 — 그 화면의 한 곳을 말할 때), mark(테두리가 강조색으로),
     count(clock·card의 숫자가 value까지 올라간다), lock(box가 잠긴다), fill(문서 마지막 줄이 그어짐, 표·차트가 차오름), scroll(browser·table·phone 안이 내려간다).
+  layout("row"·"column")은 고르지 않아도 된다 — 고르지 않으면 문장마다 가로와 세로를 번갈아 둔다.
+  문장이 시작할 때 화면이 비지 않게, 앞 문장에서 이어지는 부품 하나는 enter 없이 둔다.
   문장이 말하는 것을 그대로 옮긴다: "서버가 GitHub에서 문서를 받아 와 탭에 띄워요" → repo(box)·server·tab(browser),
   beats: 서버가→server enter, GitHub에서→repo에서 server로 send, 탭에→tab enter, 띄워요→server에서 tab으로 send.
   화면(screen/find)·diagram·art·icon·motif는 무대가 못 그려질 때 대신 나갈 것으로 하나 같이 넣어 둔다.
