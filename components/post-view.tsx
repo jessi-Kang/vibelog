@@ -34,6 +34,7 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
           titleEn: x.titleEn,
           commits: x.commits,
           intro: x.intro,
+          hasShort: Boolean(x.short),
           hasFail: x.hasFail,
           ...(x.channel ? { channelPosts: x.channel.posts.length } : {}),
           ...(x.lab ? { labNotes: x.lab.notes.length } : {}),
