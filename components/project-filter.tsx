@@ -66,7 +66,7 @@ export function ProjectFilter({
             </option>
           ))}
         </select>
-        <ChevronDown size={18} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
+        <ChevronDown size={18} className="pointer-events-none absolute right-[calc(var(--spacing)*3.5-4.5px)] top-1/2 -translate-y-1/2 text-muted" />
       </label>
     );
   }

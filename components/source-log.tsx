@@ -204,14 +204,14 @@ export function SourceLog({ groups, open, setOpen, en }: { groups: SourceGroup[]
                   if (!on) track("sources", { how: "fold" });
                   setOpen(on ? null : g.key);
                 }}
-                className={`group relative flex cursor-pointer flex-col gap-1 rounded-md border px-3.5 py-3 text-left transition-colors duration-150 ${on ? "border-accent bg-panel2" : "border-line bg-panel hover:bg-panel2"}`}
+                className={`group relative flex cursor-pointer flex-col gap-1 rounded-md border px-3.5 pb-[calc(var(--spacing)*3+1px)] pt-[calc(var(--spacing)*3-1px)] text-left transition-colors duration-150 ${on ? "border-accent bg-panel2" : "border-line bg-panel hover:bg-panel2"}`}
               >
                 <span className="text-lg font-bold leading-none tabular-nums text-ink">{g.rows.length}</span>
                 <span className="whitespace-nowrap text-xs text-ink-soft">{g.name}</span>
-                {/* 360 미만에서는 이름 옆에 자리가 없어 숫자 줄로 올린다 */}
+                {/* 세로는 칸 가운데, 오른쪽은 왼쪽 글자와 같은 여백 — 아이콘 상자 안 빈자리(3.33px)를 뺀다 */}
                 <ChevronDown
                   size={16}
-                  className={`absolute bottom-3 right-3 text-muted transition-[transform,color] duration-150 group-hover:text-ink motion-reduce:transition-none max-[359px]:bottom-auto max-[359px]:top-3 ${on ? "rotate-180" : ""}`}
+                  className={`absolute right-[calc(var(--spacing)*3.5-3.33px)] top-1/2 -translate-y-1/2 text-muted transition-[transform,color] duration-150 group-hover:text-ink motion-reduce:transition-none ${on ? "rotate-180" : ""}`}
                 />
               </button>
             );
