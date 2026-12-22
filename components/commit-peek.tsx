@@ -7,7 +7,7 @@
  * - 글 끝 git log와 겹치지 않게 위 6줄만, PR은 제목과 커밋 수만 둔다. 끝 줄을 누르면 git log로 간다.
  * - 아래로 띄우고, 아래 자리가 모자라면 위로 띄운다. 화면 가장자리 16px 안으로 밀고 꼬리만 숫자를 가리킨다.
  */
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { track } from "@/lib/track";
 import { splitType, type GitLogRow } from "@/lib/git-log-rows";
@@ -21,22 +21,18 @@ const INSET = 15;
 
 const typeCls = (t: string) => (t === "feat" ? "text-accent" : t === "fix" ? "text-warn" : "text-muted");
 
-export function CommitPeek({
+/** 숫자를 누르면 뜨는 말풍선 — 커밋(CommitPeek)과 소스(components/source-log.tsx)가 같이 쓴다 */
+export function Peek({
   label,
-  rows,
-  total,
-  en,
-  msgOf,
-  footer = true,
+  event,
+  footer,
+  children,
 }: {
   label: string;
-  rows: GitLogRow[];
-  total: number;
-  en: boolean;
-  /** 커밋 메시지를 지금 언어로 */
-  msgOf: (sha: string, msg: string, msgEn?: string) => string;
-  /** 끝 줄(git log로 가기) — 소식 말풍선은 줄이 다 들어가면 두지 않는다 */
-  footer?: boolean;
+  event: "commits" | "sources";
+  /** 끝 줄 — 글 아래 원료 칸으로 간다 */
+  footer?: { text: string; target: string; onGo?: () => void };
+  children: ReactNode;
 }) {
   const id = useId();
   const btn = useRef<HTMLButtonElement>(null);
@@ -98,7 +94,7 @@ export function CommitPeek({
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const show = (on: boolean, how: string) => {
-    if (on && !open) track("commits", { how });
+    if (on && !open) track(event, { how });
     setOpen(on);
   };
   // 마우스만 — 폰에서 누를 때도 pointerenter가 먼저 와서, 그대로 두면 열리자마자 click이 닫았다
@@ -106,17 +102,6 @@ export function CommitPeek({
     if (e.pointerType !== "mouse") return;
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => show(on, "hover"), on ? 120 : 200);
-  };
-
-  const shown = rows.slice(0, MAX);
-  const line = (msg: string) => {
-    const { type, text } = splitType(msg);
-    return (
-      <>
-        <span className={`w-[6ch] flex-none pt-0.5 font-mono text-xs ${typeCls(type)}`}>{type}</span>
-        <span className="min-w-0 text-ink-soft">{text}</span>
-      </>
-    );
   };
 
   return (
@@ -147,40 +132,21 @@ export function CommitPeek({
             style={{ left: pos?.left ?? 0, top: pos?.top ?? 0, visibility: pos ? "visible" : "hidden" }}
             className="fixed z-40 w-[min(400px,calc(100vw-32px))] rounded-md border border-line-strong bg-panel2 px-3.5 pb-2.5 pt-1 font-sans shadow-[0_8px_20px_rgba(5,8,12,.5)] [overflow-wrap:anywhere] [word-break:keep-all]"
           >
-            <ul className="m-0 flex list-none flex-col p-0">
-              {shown.map((r, i) => (
-                <li
-                  key={r.kind === "commit" ? r.sha : `pr-${r.pull.number}`}
-                  className={`flex gap-2.5 py-2 text-sm font-normal not-italic leading-snug ${i < shown.length - 1 ? "border-b border-line" : ""}`}
-                >
-                  {r.kind === "commit" ? (
-                    line(msgOf(r.sha, r.msg, r.msgEn))
-                  ) : (
-                    <>
-                      <span className="w-[6ch] flex-none pt-0.5 font-mono text-xs text-ink">PR</span>
-                      <span className="min-w-0 font-medium text-ink">
-                        {splitType(en ? r.pull.titleEn || r.pull.title : r.pull.title).text}
-                        <span className="ml-1.5 whitespace-nowrap font-mono text-xs font-normal text-muted">
-                          {en ? `${r.count} commits` : `커밋 ${r.count}`}
-                        </span>
-                      </span>
-                    </>
-                  )}
-                </li>
-              ))}
-            </ul>
-            {(footer || rows.length > MAX) && (
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false);
-                document.getElementById("git-log")?.scrollIntoView({ behavior: "smooth", block: "start" });
-              }}
-              className="hit relative mt-1 flex w-full cursor-pointer items-center gap-1 border-t border-line pt-2.5 text-left text-xs text-accent transition-opacity duration-150 hover:opacity-85"
-            >
-              {en ? `All ${total} commits in git log` : `git log에서 ${total}개 전부 보기`}
-              <ChevronDown size={14} />
-            </button>
+            {children}
+            {footer && (
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  footer.onGo?.();
+                  // 접힌 묶음을 펼친 뒤의 자리로 가게 한 프레임 뒤에
+                  requestAnimationFrame(() => document.getElementById(footer.target)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+                }}
+                className="hit relative mt-1 flex w-full cursor-pointer items-center gap-1 border-t border-line pt-2.5 text-left text-xs text-accent transition-opacity duration-150 hover:opacity-85"
+              >
+                {footer.text}
+                <ChevronDown size={14} />
+              </button>
             )}
             {/* 꼬리 — 용어 말풍선과 같은 모양(components/term-tip.tsx) */}
             <span
@@ -194,5 +160,64 @@ export function CommitPeek({
           document.body,
         )}
     </>
+  );
+}
+
+export function CommitPeek({
+  label,
+  rows,
+  total,
+  en,
+  msgOf,
+  footer = true,
+}: {
+  label: string;
+  rows: GitLogRow[];
+  total: number;
+  en: boolean;
+  /** 커밋 메시지를 지금 언어로 */
+  msgOf: (sha: string, msg: string, msgEn?: string) => string;
+  /** 끝 줄(git log로 가기) — 소식 말풍선은 줄이 다 들어가면 두지 않는다 */
+  footer?: boolean;
+}) {
+  const shown = rows.slice(0, MAX);
+  const line = (msg: string) => {
+    const { type, text } = splitType(msg);
+    return (
+      <>
+        <span className={`w-[6ch] flex-none pt-0.5 font-mono text-xs ${typeCls(type)}`}>{type}</span>
+        <span className="min-w-0 text-ink-soft">{text}</span>
+      </>
+    );
+  };
+  return (
+    <Peek
+      label={label}
+      event="commits"
+      footer={footer || rows.length > MAX ? { text: en ? `All ${total} commits in git log` : `git log에서 ${total}개 전부 보기`, target: "git-log" } : undefined}
+    >
+      <ul className="m-0 flex list-none flex-col p-0">
+        {shown.map((r, i) => (
+          <li
+            key={r.kind === "commit" ? r.sha : `pr-${r.pull.number}`}
+            className={`flex gap-2.5 py-2 text-sm font-normal not-italic leading-snug ${i < shown.length - 1 ? "border-b border-line" : ""}`}
+          >
+            {r.kind === "commit" ? (
+              line(msgOf(r.sha, r.msg, r.msgEn))
+            ) : (
+              <>
+                <span className="w-[6ch] flex-none pt-0.5 font-mono text-xs text-ink">PR</span>
+                <span className="min-w-0 font-medium text-ink">
+                  {splitType(en ? r.pull.titleEn || r.pull.title : r.pull.title).text}
+                  <span className="ml-1.5 whitespace-nowrap font-mono text-xs font-normal text-muted">
+                    {en ? `${r.count} commits` : `커밋 ${r.count}`}
+                  </span>
+                </span>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </Peek>
   );
 }
