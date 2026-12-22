@@ -15,7 +15,7 @@
  */
 
 import { safeIcon, type ProjectIcon } from "../lib/project-icon";
-import type { ShortsStage } from "./stage-plan";
+import { stageNeeds, type ShortsStage } from "./stage-plan";
 
 export type ShortsTemplate = "ship-it" | "fail" | "before-after";
 
@@ -853,8 +853,10 @@ export function sameDiagram(a?: DiagramSpec, b?: DiagramSpec): boolean {
   return JSON.stringify(a.labels) === JSON.stringify(b.labels);
 }
 
-export function holdGaps(lines: Pick<ShortsLine, "diagram" | "motif" | "scene">[], timing: ShortsTiming): number[] {
+export function holdGaps(lines: ShortsLine[], timing: ShortsTiming): number[] {
   const ss = timing.sentences;
+  // 무대 문장은 동작이 다 끝나고 볼 시간이 지난 뒤에 다음 문장을 시작한다
+  const needs = stageNeeds({ lines }, timing);
   const isHook = (i: number) => lines[ss[i].index]?.scene === "hook" && lines[ss[i + 1]?.index]?.scene !== "hook";
   const gaps = ss.map((s, i) => {
     const next = ss[i + 1];
@@ -870,7 +872,8 @@ export function holdGaps(lines: Pick<ShortsLine, "diagram" | "motif" | "scene">[
       sameDiagram(a?.diagram, b?.diagram) || (!a?.diagram && !b?.diagram && !!a?.motif && a.motif === b?.motif);
     const drawn = sameNext ? 0 : sceneDrawnSec(lines[s.index] ?? {});
     const read = drawn ? Math.max(0, drawn + READ_SEC + FADE_SEC - (next.start - s.start)) : 0;
-    return Math.min(GAP_MAX, Math.max(pause, read));
+    const act = Math.max(0, (needs.get(s.index) ?? 0) - next.start);
+    return Math.min(GAP_MAX, Math.max(pause, read, act));
   });
   // 한 편 전체 상한 — 큰 틈부터 깎지 않고 같은 비율로 줄인다
   const room = GAPS_TOTAL_MAX;

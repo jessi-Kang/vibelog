@@ -136,6 +136,33 @@ export interface Rect {
   h: number;
 }
 
+/**
+ * 동작 하나를 알아보는 데 드는 시간(초). step은 다음 동작이 시작해도 되는 때, done은 다 끝나는 때.
+ * 영어는 동사와 물건 이름이 문장 끝에 붙어 나와, 단어 시각대로만 움직이면 동작 셋이 1초 안에 겹쳐 지나가고
+ * 마지막 동작이 끝나기도 전에 다음 문장으로 넘어갔다 (12/22)
+ */
+const PACE: Record<StageAction, { step: number; done: number }> = {
+  enter: { step: 0.65, done: 0.65 },
+  exit: { step: 0, done: 0.3 },
+  send: { step: 1.0, done: SEND_SEC + 0.2 },
+  reject: { step: 1.6, done: 1.9 },
+  focus: { step: 0.8, done: 0.7 },
+  mark: { step: 0.6, done: 0.5 },
+  count: { step: 0.7, done: COUNT_SEC },
+  lock: { step: 0.7, done: 0.6 },
+  solve: { step: 1.1, done: 1.3 },
+  store: { step: 0.8, done: 0.7 },
+  erase: { step: 0.8, done: 0.7 },
+  fill: { step: 0.8, done: 0.8 },
+  scroll: { step: 0.8, done: 0.9 },
+};
+/** 마지막 동작이 끝난 뒤 그 모습을 보는 시간 */
+const SETTLE_SEC = 0.7;
+/** 말보다 이만큼까지만 앞서 움직인다 — 더 앞서면 말과 화면이 따로 논다. 모자란 시간은 문장 뒤 쉼으로 채운다(holdGaps) */
+const EARLY_MAX = 0.7;
+/** 나가는 부품이 새 부품을 기다리는 시간의 상한 */
+const SWAP_SEC = 1.5;
+
 const c01 = (p: number) => Math.min(1, Math.max(0, p));
 export const glide = (p: number) => 1 - Math.pow(1 - c01(p), 3.6);
 const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
@@ -319,6 +346,27 @@ export interface StagePlan {
   erased: { id: string; holder?: string; t: number }[];
   /** 부품이 담겨 있던 적이 있는 부품들 (겹쳐도 되는 짝) */
   heldIn: Map<string, Set<string>>;
+  /** 문장마다 동작이 다 끝나고 볼 시간까지 지난 때(초) — 다음 문장은 이보다 먼저 시작하지 않는 것이 좋다 */
+  needs: Map<number, number>;
+}
+
+/**
+ * 동작 시각을 고른다 — 앞 동작을 알아본 뒤에 다음 동작이 시작하고, 마지막 동작이 끝난 모습을 볼 시간이 남게 한다.
+ * 시간이 모자라면 말보다 EARLY_MAX까지 앞당긴다. 돌려주는 값은 다음 문장으로 넘어가도 되는 때.
+ */
+export function paceBeats(beats: StageEvent[], t0: number, limit: number): number {
+  const n = beats.length;
+  if (!n) return t0;
+  // 지우기는 지우기 문서가 닿은 뒤라야 한다
+  const step = (i: number) => (beats[i].beat.do === "send" && beats[i + 1]?.beat.do === "erase" ? SEND_SEC : PACE[beats[i].beat.do].step);
+  const said = beats.map((b) => b.t);
+  let by = Infinity;
+  for (let i = n - 1; i >= 0; i--) {
+    by = Math.min(i < n - 1 ? by - step(i) : Infinity, limit - SETTLE_SEC - PACE[beats[i].beat.do].done);
+    beats[i].t = Math.max(t0, said[i] - EARLY_MAX, Math.min(said[i], by));
+  }
+  for (let i = 1; i < n; i++) beats[i].t = Math.max(beats[i].t, beats[i - 1].t + step(i - 1));
+  return Math.max(...beats.map((b) => b.t + PACE[b.beat.do].done)) + SETTLE_SEC + 0.15;
 }
 
 /**
@@ -367,7 +415,7 @@ export function planStage(
     const b = baseOf(it, lang);
     const rects = new Map(last.rects);
     rects.set(id, { x: s.x, y: s.y, w: b.w * 0.5, h: b.h * 0.5 });
-    layouts.push({ t, rects, visible: new Set([...last.visible, id]), focus });
+    layouts.push({ t, rects, visible: new Set([...last.visible, id].filter((x) => order.includes(x))), focus });
     return true;
   };
   const open = (id: string, t: number) => {
@@ -380,6 +428,7 @@ export function planStage(
     if (s?.length && s[s.length - 1][1] === Infinity) s[s.length - 1][1] = t;
   };
   const lineStarts: number[] = [];
+  const needs = new Map<number, number>();
   let from = Infinity;
   let lineNo = 0;
   for (const { index, stage } of lines) {
@@ -400,7 +449,6 @@ export function planStage(
       .map((b) => ({ t: beatTime(b, lang, clk, koClocks?.get(index)), line: index, beat: b }))
       .sort((a, b) => a.t - b.t);
     const want = stage.items.map((i) => i.id);
-    for (const id of order) if (!want.includes(id)) held.delete(id);
     for (const it of stage.items) if (it.in && want.includes(it.in)) hold(it.id, it.in);
     // 무대가 빈 채로 문장이 시작하면 첫 부품을 바로 둔다 — 영어는 물건 이름이 문장 뒤쪽에 나와 말만 나오고 화면이 멈춘 듯 보였다
     const lateIds = new Set(beats.filter((e) => e.beat.do === "enter").map((e) => e.beat.item));
@@ -424,18 +472,42 @@ export function planStage(
       if (ask) e.t = Math.max(e.t, ask.t + SEND_SEC);
     }
     beats.sort((a, b) => a.t - b.t);
+    // 나간 자리에 곧 다른 부품이 들어오면 같은 때에 바꾼다
+    beats.forEach((e, i) => {
+      const n = beats[i + 1];
+      if (e.beat.do === "exit" && n?.beat.do === "enter" && n.t - e.t <= SWAP_SEC) e.t = n.t;
+    });
+    const nextStart = Math.min(...[...clocks.values()].map((c) => c.start).filter((x) => x > clk.start + 0.01), blockEnd ?? Infinity);
+    needs.set(index, paceBeats(beats, t0, nextStart - 0.15));
     const enteringLater = new Set(beats.filter((e) => e.beat.do === "enter").map((e) => e.beat.item));
     // 문장 시작: 이 문장에 없는 부품은 나가고, 이 문장 부품 중 enter 동작이 없는 것은 바로 들어온다
     // 담긴 부품은 담은 부품이 나중에 들어오면 그때 같이 들어온다
     for (const id of want) if (held.has(id) && enteringLater.has(held.get(id)!) && !order.includes(held.get(id)!)) enteringLater.add(id);
     const before = order.join();
     const leaving = order.filter((id) => !want.includes(id));
-    for (const id of leaving) close(id, t0);
-    order = order.filter((id) => want.includes(id));
+    const leave = (t: number) => {
+      for (const id of leaving) (close(id, t), held.delete(id));
+      order = order.filter((id) => want.includes(id));
+    };
+    // 새 부품이 곧 들어오는 문장은 그때 한 번에 바꾼다 — 문장 시작에 먼저 빼면 남은 부품이 커졌다가 곧바로 다시 작아졌다 (12/22)
+    const first = beats[0];
+    const swapAt =
+      leaving.length &&
+      leaving.length < order.length &&
+      !focus &&
+      first?.beat.do === "enter" &&
+      !order.includes(first.beat.item) &&
+      first.t - t0 <= SWAP_SEC &&
+      want.every((id) => order.includes(id) || enteringLater.has(id)) &&
+      stage.items.every((it) => !it.in || order.includes(it.in) || !order.includes(it.id))
+        ? first.t
+        : undefined;
+    if (swapAt === undefined) leave(t0);
     if (focus && !order.includes(focus)) focus = undefined;
     for (const id of want) if (!order.includes(id) && !enteringLater.has(id)) (order.push(id), open(id, t0));
-    if (order.join() !== before || dir !== prevDir || !layouts.length) push(t0);
+    if (swapAt === undefined && (order.join() !== before || dir !== prevDir || !layouts.length)) push(t0);
     for (const e of beats) {
+      if (e === first && swapAt !== undefined) leave(e.t);
       events.push(e);
       const id = e.beat.item;
       if (e.beat.do === "enter" && !order.includes(id)) {
@@ -471,7 +543,7 @@ export function planStage(
   }
   const to = blockEnd ?? Math.max(...[...clocks.values()].map((c) => c.end));
   for (const id of order) close(id, to);
-  return { lang, from: from === Infinity ? 0 : from, to, items, layouts, spans, events, emerged, erased, heldIn, lineStarts };
+  return { lang, from: from === Infinity ? 0 : from, to, items, layouts, spans, events, emerged, erased, heldIn, lineStarts, needs };
 }
 
 /** 주고받는 두 부품이 이웃하도록 순서를 바꾼다(배치에만 쓰고 들어온 순서는 그대로) */
@@ -758,7 +830,7 @@ export interface StageBlock {
 }
 
 /** 무대 계획 — 렌더(Stage.tsx)와 렌더 전 검사가 같은 계산을 쓴다 */
-export function stagePlanFor(script: ShortsScript, timing: ShortsTiming, lang: "ko" | "en", block: StageBlock): StagePlan {
+export function stagePlanFor(script: Pick<ShortsScript, "lines">, timing: ShortsTiming, lang: "ko" | "en", block: StageBlock): StagePlan {
   const clocks = new Map<number, WordClock>();
   const koClocks = new Map<number, WordClock>();
   for (const s of timing.sentences) clocks.set(s.index, { start: s.start, end: s.end, words: s.words });
@@ -772,7 +844,7 @@ export function stagePlanFor(script: ShortsScript, timing: ShortsTiming, lang: "
 }
 
 /** 이어진 무대 문장 묶음 — ShipIt buildSegments와 같은 묶음(훅·끝 문장은 무대가 아니다) */
-export function stageBlocks(script: ShortsScript, timing: ShortsTiming): StageBlock[] {
+export function stageBlocks(script: Pick<ShortsScript, "lines">, timing: ShortsTiming): StageBlock[] {
   const out: StageBlock[] = [];
   let cur: StageBlock | null = null;
   for (const s of timing.sentences) {
@@ -788,6 +860,13 @@ export function stageBlocks(script: ShortsScript, timing: ShortsTiming): StageBl
     }
   }
   if (cur) cur.end = timing.duration;
+  return out;
+}
+
+/** 무대 문장마다 다음 문장이 시작해도 되는 때(초) — 내레이션 사이 쉼을 정할 때 쓴다 */
+export function stageNeeds(script: Pick<ShortsScript, "lines">, timing: ShortsTiming): Map<number, number> {
+  const out = new Map<number, number>();
+  for (const b of stageBlocks(script, timing)) for (const [i, t] of stagePlanFor(script, timing, timing.lang, b).needs) out.set(i, t);
   return out;
 }
 

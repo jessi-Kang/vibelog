@@ -618,7 +618,7 @@ async function generateNarration(
 }
 
 /** 예전 방식 — 한 번에 읽힌 녹음을 글자 시각 근처의 조용한 자리에서 잘라 쉼을 넣는다 */
-function wholeTakeTiming(
+export function wholeTakeTiming(
   script: ShortsScript,
   lang: "ko" | "en",
   sentences: string[],
