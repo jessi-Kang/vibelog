@@ -71,6 +71,7 @@ vibelog/
 │   ├─ projects.json             #   레포 메타 기반 카드
 │   ├─ devlog/<repo>/<date>.md   #   frontmatter manual: true면 보호
 │   ├─ devlog/<repo>/<date>.figures.json  #   글 삽화 — 검증 통과한 노드 트리 (SVG 문자열 아님)
+│   ├─ devlog/<repo>/<date>.photos.json   #   글 사진 — 프로젝트 레포의 devlog-shots/ 캡처에서 고른 것 (파일은 Blob)
 │   ├─ shorts/<repo>/<date>.*    #   대본 · 타이밍 · 화면 구간 (mp4는 Vercel Blob)
 │   ├─ commit-hours.json         #   홈 잔디 재료 (시각별 커밋 수)
 │   ├─ run.json                  #   마지막 실행 기록 — 홈의 "지난 실행"
@@ -86,6 +87,7 @@ vibelog/
 │   ├─ devlog-preview.ts         # 지난 글을 지금 지시문으로 다시 써서 나란히 보기 (발행 안 함, `preview` 입력)
 │   ├─ run.ts --rewrite          # 재료가 빠진 지난 글을 그날 커밋 전부로 다시 쓰기 (발행함, `rewrite` 입력 — 쇼츠는 대본부터)
 │   ├─ figures.ts · figure-types.ts  # 글 삽화 생성·검증 (허용 목록 파서) · check-figures.ts 검사기
+│   ├─ photos.ts                 # 레포의 devlog-shots/ 캡처를 골라 글에 넣기 · check-photos.ts 검사기 (모델을 부르지 않는다)
 │   ├─ figures-backfill.ts        # 지난 글에 삽화만 붙인다 (Run workflow `figures` 입력)
 │   ├─ script.ts                 # 데브로그 → 쇼츠 대본 (템플릿·다이어그램 선택)
 │   ├─ audio.ts                  # TTS + 발음 교정 + 단어 타이밍
@@ -200,6 +202,11 @@ About Website는 주소 지정용일 뿐 상태와 무관 (주소만 채워도 l
   한 건을 쓴다. 글 아래 git log에서 그 PR 커밋들의 머리글이 된다. PR 본문
   첫 문단에는 왜 했는지 한두 문장을 쓴다.
 - 같은 작업을 PR과 기본 브랜치 직접 푸시로 두 번 올리지 않는다.
+- (선택) 화면이 바뀐 커밋에는 그 화면의 캡처를 `devlog-shots/` 폴더에 같이 넣는다.
+  밤 실행이 그날 커밋의 캡처 중 글에 맞는 것을 골라 문단 사이에 넣는다. 형식은
+  png, jpg, webp다. 레포가 비공개여도 이 폴더의 캡처는 공개 글에 나갈 수 있다고
+  보고, 비밀 키, 개인정보, 관리자 화면, 아직 밝히지 않을 내용이 보이는 화면은
+  넣지 않는다. 캡처에 무엇이 보이는지는 커밋 본문에 적는다.
 
 ## 문장 (AI가 쓴 티를 내지 않는다)
 
