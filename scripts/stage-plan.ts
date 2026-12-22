@@ -37,6 +37,7 @@ export const STAGE_ACTIONS = [
   "enter", // 들어온다 (다른 부품은 비켜서 묶음이 가운데에 다시 선다)
   "exit", // 나간다
   "send", // item에서 to로 작은 문서가 직각 연결선을 따라 날아간다 (선은 남는다)
+  "reject", // item에서 to로 보낸 문서가 to 앞에서 멈추고 경고색 X가 찍힌 채 사라진다 (받지 않음·막힘)
   "focus", // item이 화면을 채울 만큼 커지고 나머지는 물러난다
   "mark", // item 테두리가 강조색으로 바뀐다
   "count", // item(clock·card)의 숫자가 0에서 value까지 올라간다 — label의 #이 숫자 자리
@@ -71,7 +72,11 @@ export interface StageBeat {
 export interface ShortsStage {
   items: StageItem[];
   beats?: StageBeat[];
+  /** 부품을 늘어놓는 방향 — 없으면 블록 안에서 가로·세로를 번갈아 둔다(넷은 늘 2×2) */
+  layout?: "row" | "column";
 }
+
+const SENDS = new Set<string>(["send", "reject"]);
 
 /* ---------- 무대 치수 ---------- */
 
@@ -95,7 +100,10 @@ export const BASE: Record<StageKind, { w: number; h: number }> = {
 export const LABEL_H = 48;
 export const LABEL_GAP = 22;
 /** 묶음 사이 간격 — 연결선이 지나갈 자리 */
-export const GAP = 110;
+export const GAP_ROW = 110;
+export const GAP = GAP_ROW;
+/** 둘만 있을 때는 사이를 넓혀 오가는 문서·X가 들어갈 자리를 둔다 */
+const GAP_PAIR = 180;
 /** 개수마다 키울 수 있는 상한 — 하나면 크게, 넷이면 작게 */
 const MAX_SCALE = [0, 1.9, 1.6, 1.25, 1.05];
 /** 테두리가 머리카락처럼 보이지 않게 부품은 이보다 작아지지 않는다 */
@@ -154,6 +162,7 @@ export function layoutRow(items: StageItem[], lang: "ko" | "en"): Map<string, Re
   const out = new Map<string, Rect>();
   const n = items.length;
   if (!n) return out;
+  const GAP = n === 2 ? GAP_PAIR : GAP_ROW;
   const grid = n === 4;
   const cols = grid ? [items.slice(0, 2), items.slice(2)] : [items];
   const unitW = (row: StageItem[]) =>
@@ -189,6 +198,32 @@ export function layoutRow(items: StageItem[], lang: "ko" | "en"): Map<string, Re
     }
     top += rh + GAP;
   });
+  return out;
+}
+
+/** 세로로 늘어놓기 — 같은 구성이 가로로만 되풀이되지 않게 문장마다 방향을 바꾼다 */
+const MAX_SCALE_COL = [0, 1.9, 1.5, 1.0, 1.05];
+const COL_GAP = 140;
+export function layoutColumn(items: StageItem[], lang: "ko" | "en"): Map<string, Rect> {
+  const n = items.length;
+  if (n < 2 || n > 3) return layoutRow(items, lang);
+  const out = new Map<string, Rect>();
+  const lab = (it: StageItem) => (itemLabel(it, lang) && it.kind !== "card" ? LABEL_GAP + LABEL_H : 0);
+  const avail = STAGE.right - STAGE.left;
+  const availH = STAGE.bottom - STAGE.top - COL_GAP * (n - 1);
+  let s = MAX_SCALE_COL[n];
+  for (const it of items) s = Math.min(s, avail / Math.max(baseOf(it, lang).w, it.kind === "card" ? 0 : labelWidth(itemLabel(it, lang))));
+  s = Math.min(s, (availH - items.reduce((a, it) => a + lab(it), 0)) / items.reduce((a, it) => a + baseOf(it, lang).h, 0));
+  s = Math.max(MIN_SCALE, s);
+  const totalH = items.reduce((a, it) => a + baseOf(it, lang).h * s + lab(it), 0) + COL_GAP * (n - 1);
+  // 키가 크면 가운데보다 머리글 쪽으로 올려 자막 자리를 비운다
+  let top = Math.max(STAGE.top, Math.min(STAGE.cy - totalH / 2, STAGE.bottom - totalH));
+  for (const it of items) {
+    const b = baseOf(it, lang);
+    const h = b.h * s;
+    out.set(it.id, { x: STAGE.cx, y: top + h / 2, w: b.w * s, h });
+    top += h + lab(it) + COL_GAP;
+  }
   return out;
 }
 
@@ -277,9 +312,10 @@ export function planStage(
   const spans = new Map<string, [number, number][]>();
   let order: string[] = []; // 보이는 부품, 들어온 순서
   let focus: string | undefined;
+  let dir: "row" | "column" = "row";
   const push = (t: number) => {
     const vis = order.map((id) => items.get(id)!);
-    layouts.push({ t, rects: layoutRow(vis, lang), visible: new Set(order), focus });
+    layouts.push({ t, rects: dir === "column" ? layoutColumn(vis, lang) : layoutRow(vis, lang), visible: new Set(order), focus });
   };
   const open = (id: string, t: number) => {
     const s = spans.get(id) ?? [];
@@ -291,14 +327,17 @@ export function planStage(
     if (s?.length && s[s.length - 1][1] === Infinity) s[s.length - 1][1] = t;
   };
   let from = Infinity;
+  let lineNo = 0;
   for (const { index, stage } of lines) {
     const clk = clocks.get(index);
     if (!clk) continue;
+    const prevDir: "row" | "column" = dir;
+    dir = stage.layout ?? (lineNo++ % 2 ? "column" : "row");
     const t0 = Math.max(0, clk.start - 0.15);
     from = Math.min(from, t0);
     for (const it of stage.items) items.set(it.id, { ...items.get(it.id), ...it });
     const beats = (stage.beats ?? [])
-      .filter((b) => items.has(b.item) && (b.do !== "send" || (b.to && items.has(b.to))))
+      .filter((b) => items.has(b.item) && (!SENDS.has(b.do) || (b.to && items.has(b.to))))
       .map((b) => ({ t: beatTime(b, lang, clk, koClocks?.get(index)), line: index, beat: b }))
       .sort((a, b) => a.t - b.t);
     const enteringLater = new Set(beats.filter((e) => e.beat.do === "enter").map((e) => e.beat.item));
@@ -310,7 +349,7 @@ export function planStage(
     order = order.filter((id) => want.includes(id));
     if (focus && !order.includes(focus)) focus = undefined;
     for (const id of want) if (!order.includes(id) && !enteringLater.has(id)) (order.push(id), open(id, t0));
-    if (order.join() !== before || !layouts.length) push(t0);
+    if (order.join() !== before || dir !== prevDir || !layouts.length) push(t0);
     for (const e of beats) {
       events.push(e);
       const id = e.beat.item;
@@ -390,7 +429,7 @@ export interface StageLink {
 }
 
 /** 두 부품 사이 직각 경로 — 같은 줄이면 곧은 선, 다르면 가운데에서 한 번 꺾는다 */
-export function linkPath(a: Rect, b: Rect): [number, number][] {
+export function linkPath(a: Rect, b: Rect, aBelow = 0, bBelow = 0): [number, number][] {
   const pad = 18;
   if (Math.abs(a.y - b.y) < 4 || Math.abs(a.x - b.x) > (a.w + b.w) / 2) {
     const dir = b.x > a.x ? 1 : -1;
@@ -400,23 +439,28 @@ export function linkPath(a: Rect, b: Rect): [number, number][] {
     const mx = (x1 + x2) / 2;
     return [[x1, a.y], [mx, a.y], [mx, b.y], [x2, b.y]];
   }
+  // 세로로 이을 때는 아래쪽 부품의 라벨을 건너뛴다
   const dir = b.y > a.y ? 1 : -1;
-  const y1 = a.y + (dir * a.h) / 2 + dir * pad;
-  const y2 = b.y - (dir * b.h) / 2 - dir * pad;
+  const y1 = a.y + (dir * a.h) / 2 + dir * pad + (dir > 0 ? aBelow : 0);
+  const y2 = b.y - (dir * b.h) / 2 - dir * pad + (dir < 0 ? bBelow : 0);
   const my = (y1 + y2) / 2;
   return [[a.x, y1], [a.x, my], [b.x, my], [b.x, y2]];
 }
 
-export function linksAt(plan: StagePlan, t: number): (StageLink & { draw: number; o: number })[] {
-  const out: (StageLink & { draw: number; o: number })[] = [];
+export function linksAt(plan: StagePlan, t: number): (StageLink & { draw: number; o: number; reject: boolean })[] {
+  const out: (StageLink & { draw: number; o: number; reject: boolean })[] = [];
+  const below = (id: string) => {
+    const it = plan.items.get(id);
+    return it && it.kind !== "card" && itemLabel(it, plan.lang) ? LABEL_GAP + LABEL_H : 0;
+  };
   for (const e of plan.events) {
-    if (e.beat.do !== "send" || t < e.t || !e.beat.to) continue;
+    if (!SENDS.has(e.beat.do) || t < e.t || !e.beat.to) continue;
     const a = rectAt(plan, e.beat.item, t);
     const b = rectAt(plan, e.beat.to, t);
     if (!a || !b) continue;
     const o = Math.min(opacityAt(plan, e.beat.item, t), opacityAt(plan, e.beat.to, t));
     if (o <= 0.01) continue;
-    out.push({ from: e.beat.item, to: e.beat.to, t: e.t, pts: linkPath(a, b), draw: glide((t - e.t) / 0.4), o });
+    out.push({ from: e.beat.item, to: e.beat.to, t: e.t, pts: linkPath(a, b, below(e.beat.item), below(e.beat.to)), draw: glide((t - e.t) / 0.4), o, reject: e.beat.do === "reject" });
   }
   return out;
 }
@@ -501,7 +545,7 @@ export function stageContractProblems(stage: ShortsStage, ko: string, en: string
   for (const b of stage.beats ?? []) {
     if (!(STAGE_ACTIONS as readonly string[]).includes(b.do)) out.push(`모르는 동작 ${b.do}`);
     if (!ids.has(b.item)) out.push(`없는 부품 ${b.item}`);
-    if (b.do === "send" && (!b.to || !ids.has(b.to))) out.push(`보낼 곳이 없음 ${b.item}`);
+    if (SENDS.has(b.do) && (!b.to || !ids.has(b.to))) out.push(`보낼 곳이 없음 ${b.item}`);
     if (wordIndex(koW, b.at) < 0) out.push(`문장에 없는 단어 "${b.at}"`);
     if (b.atEn && wordIndex(enW, b.atEn) < 0) out.push(`영어 문장에 없는 단어 "${b.atEn}"`);
   }
@@ -511,7 +555,7 @@ export function stageContractProblems(stage: ShortsStage, ko: string, en: string
 /** 대본 모델이 낸 무대를 계약에 맞는 것만 남긴다 — 모르는 종류·동작, 없는 부품을 가리킨 동작은 뺀다 */
 export function validStage(raw: unknown): ShortsStage | undefined {
   if (!raw || typeof raw !== "object") return undefined;
-  const r = raw as { items?: unknown; beats?: unknown };
+  const r = raw as { items?: unknown; beats?: unknown; layout?: unknown };
   const str = (v: unknown, n: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, n) : undefined);
   const items: StageItem[] = [];
   for (const x of Array.isArray(r.items) ? r.items : []) {
@@ -533,12 +577,13 @@ export function validStage(raw: unknown): ShortsStage | undefined {
     const item = str(o?.item, 24);
     if (!at || !item || !ids.has(item) || !(STAGE_ACTIONS as readonly string[]).includes(act)) continue;
     const to = str(o.to, 24);
-    if (act === "send" && (!to || !ids.has(to) || to === item)) continue;
+    if (SENDS.has(act) && (!to || !ids.has(to) || to === item)) continue;
     const atEn = str(o.atEn, 30);
     const value = typeof o.value === "number" && Number.isFinite(o.value) ? Math.round(o.value) : undefined;
     beats.push({ at, do: act, item, ...(atEn ? { atEn } : {}), ...(to ? { to } : {}), ...(value != null ? { value } : {}) });
   }
-  return { items: items.slice(0, 4), ...(beats.length ? { beats } : {}) };
+  const layout = r.layout === "row" || r.layout === "column" ? r.layout : undefined;
+  return { items: items.slice(0, 4), ...(beats.length ? { beats } : {}), ...(layout ? { layout } : {}) };
 }
 
 /** 단어 시각 없이(대본만 보고) 문장 하나의 무대를 미리 세워 본다 — 단어를 고르게 놓는다 */

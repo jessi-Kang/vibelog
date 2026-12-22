@@ -30,7 +30,9 @@ import {
 import { FONT_SANS, type ShortsTheme } from "./theme";
 
 const c01 = (p: number) => Math.min(1, Math.max(0, p));
-const BORDER = 3;
+const BORDER = 5;
+/** 받지 않는 문서가 멈추는 자리(선 길이의 비율) */
+const REJECT_AT = 0.5;
 const LINE = 4;
 
 /** 테마 모서리를 부품 크기에 맞춘다 — 각진 테마(4·8)는 각지게, 둥근 테마는 둥글게 */
@@ -336,7 +338,7 @@ export const StageScene: React.FC<{
     <div style={{ position: "absolute", inset: 0 }}>
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         {links.map((l, i) => (
-          <g key={i} opacity={l.o} fill="none" stroke={th.muted} strokeWidth={LINE} strokeLinecap="round" strokeLinejoin="round">
+          <g key={i} opacity={l.o} fill="none" stroke={l.reject && t >= l.t + 0.25 + SEND_SEC * REJECT_AT ? th.refuse : th.muted} strokeWidth={LINE} strokeLinecap="round" strokeLinejoin="round">
             {/* 길이 0짜리 칸이 끝에 점을 찍지 않게 "1 2"와 1.06에서 시작 */}
             <path d={elbow(l.pts)} pathLength={1} strokeDasharray="1 2" strokeDashoffset={1.06 - 1.06 * l.draw} />
             <path d={chevron(l.pts)} opacity={c01((l.draw - 0.85) / 0.15)} />
@@ -351,6 +353,10 @@ export const StageScene: React.FC<{
         const lit =
           actionAt(plan, it.id, "mark", t, 0.3) > 0.5 ||
           plan.events.some((e) => e.beat.do === "send" && e.beat.to === it.id && t >= e.t + SEND_SEC);
+        // 받지 않은 쪽은 문서가 멈춘 뒤 잠깐 경고색 테두리
+        const refused = plan.events.some(
+          (e) => e.beat.do === "reject" && e.beat.to === it.id && t >= e.t + 0.25 + SEND_SEC * REJECT_AT && t < e.t + 0.25 + SEND_SEC * REJECT_AT + 1.2,
+        );
         const label = it.kind === "card" ? undefined : lang === "en" ? it.labelEn ?? it.label : it.label;
         const ev = plan.events.find((e) => e.beat.item === it.id && e.beat.do === "count");
         const shown = ev ? countText(label, Math.round((ev.beat.value ?? 0) * c01((t - ev.t) / COUNT_SEC))) : label;
@@ -366,7 +372,7 @@ export const StageScene: React.FC<{
                 height: r.h,
                 opacity: o,
                 borderRadius: BARE.has(it.kind) ? 0 : rad(th, r),
-                border: BARE.has(it.kind) ? undefined : `${BORDER}px solid ${lit ? th.accent : th.muted}`,
+                border: BARE.has(it.kind) ? undefined : `${BORDER}px solid ${refused ? th.refuse : lit ? th.accent : th.muted}`,
                 boxSizing: "border-box",
                 overflow: BARE.has(it.kind) ? "visible" : "hidden",
               }}
@@ -401,22 +407,30 @@ export const StageScene: React.FC<{
       {/* 보내는 문서 — 선이 그려진 뒤 길을 따라 날아간다 */}
       {links.map((l, i) => {
         const p = c01((t - l.t - 0.25) / SEND_SEC);
-        if (p <= 0 || p >= 1) return null;
-        const [x, y] = along(l.pts, 1 - Math.pow(1 - p, 2.2));
+        // 받지 않음: 선 끝 앞에서 멈추고 X가 찍힌 채 1.2초 머물다 사라진다
+        const stopAt = REJECT_AT;
+        const held = l.reject ? (t - l.t - 0.25 - SEND_SEC * stopAt) : -1;
+        if (p <= 0 || (!l.reject && p >= 1) || (l.reject && held > 1.6)) return null;
+        const q = l.reject ? Math.min(p / stopAt, 1) : p;
+        const [x, y] = along(l.pts, (l.reject ? stopAt : 1) * (1 - Math.pow(1 - q, 2.2)));
         const w = 66;
         const h = 84;
+        const shake = l.reject && held > 0 && held < 0.3 ? Math.sin(held * 60) * 6 * (1 - held / 0.3) : 0;
+        const fade = l.reject && held > 1.2 ? 1 - (held - 1.2) / 0.4 : 1;
+        const xMark = l.reject ? c01(held / 0.18) : 0;
         return (
           <div
             key={`tok${i}`}
             style={{
               position: "absolute",
-              left: x - w / 2,
+              left: x - w / 2 + shake,
               top: y - h / 2,
+              opacity: fade,
               width: w,
               height: h,
               borderRadius: Math.min(th.radius, 12),
               background: th.panel2,
-              border: `${BORDER}px solid ${th.accent}`,
+              border: `${BORDER}px solid ${xMark > 0 ? th.refuse : th.accent}`,
               boxSizing: "border-box",
               padding: "14px 12px",
               display: "flex",
@@ -427,6 +441,12 @@ export const StageScene: React.FC<{
             <div style={bar(th, "70%", 8, th.accent)} />
             <div style={bar(th, "90%", 6)} />
             <div style={bar(th, "60%", 6)} />
+            {xMark > 0 && (
+              <svg width={88} height={88} viewBox="0 0 88 88" style={{ position: "absolute", left: (w - 88) / 2 - BORDER, top: (h - 88) / 2 - BORDER, opacity: xMark }}>
+                <circle cx={44} cy={44} r={42} fill={th.refuse} />
+                <path d="M30 30 L58 58 M58 30 L30 58" stroke="#FFFFFF" strokeWidth={LINE + 3} strokeLinecap="round" />
+              </svg>
+            )}
           </div>
         );
       })}
