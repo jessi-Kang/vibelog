@@ -23,6 +23,7 @@ import {
   type StageBlock,
   rectAt,
   SEND_SEC,
+  glide,
   type Rect,
   type StageItem,
   type StagePlan,
@@ -30,13 +31,34 @@ import {
 import { FONT_SANS, type ShortsTheme } from "./theme";
 
 const c01 = (p: number) => Math.min(1, Math.max(0, p));
-const BORDER = 5;
-/** 받지 않는 문서가 멈추는 자리(선 길이의 비율) */
-const REJECT_AT = 0.5;
+const BORDER = 7;
+/** 보내는 문서 — 짧은 길에서도 보이게 크게, 천천히 */
+const TOKEN_W = 84;
+const TOKEN_H = 108;
+const TOKEN_DELAY = 0.3;
+const TOKEN_GAP = 0.42;
+const TRAVEL_SEC = 1.1;
+/** 받지 않음: 벽은 받는 쪽 앞 이 거리, 닿은 뒤 머무는 시간과 물러나는 시간 */
+const WALL_BACK = 34;
+const WALL_W = 12;
+const REJECT_HOLD = 0.7;
+const REJECT_BACK = 0.6;
+const easeInOut = (p: number) => {
+  const x = Math.min(1, Math.max(0, p));
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+};
+function pathLen(pts: [number, number][]) {
+  let s = 0;
+  for (let i = 1; i < pts.length; i++) s += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  return s || 1;
+}
 const LINE = 4;
 
 /** 테마 모서리를 부품 크기에 맞춘다 — 각진 테마(4·8)는 각지게, 둥근 테마는 둥글게 */
 const rad = (th: ShortsTheme, r: Rect, k = 1) => Math.min(th.radius, 28) * Math.min(1.4, Math.max(0.5, Math.min(r.w, r.h) / 260)) * k;
+
+/** 부품 테두리 — 보조 글자색을 본문 글자색 쪽으로 당겨 바탕에서 또렷하게 */
+const edge = (th: ShortsTheme) => `color-mix(in srgb, ${th.muted} 65%, ${th.ink})`;
 
 type Pt = [number, number];
 function elbow(l: Pt[], R = 24) {
@@ -235,8 +257,26 @@ const Ring: React.FC<{ th: ShortsTheme; r: Rect; children?: React.ReactNode; han
 };
 
 const Clock: React.FC<PartProps> = ({ th, r, it, t, plan }) => {
+  // 타이머 — 회색 고리 위로 강조색 호가 12시부터 시계 방향으로 찬다. 숫자를 세면 그 동안, 아니면 들어온 뒤 1.4초
   const since = plan.spans.get(it.id)?.[0]?.[0] ?? 0;
-  return <Ring th={th} r={r} hand={(t - since) * 2.4} />;
+  const ev = plan.events.find((e) => e.beat.item === it.id && e.beat.do === "count");
+  const fill = ev ? c01((t - ev.t) / COUNT_SEC) : c01((t - since - 0.3) / 1.4);
+  const g = 1 - Math.pow(1 - fill, 3);
+  const d = Math.min(r.w, r.h);
+  const sw = 14;
+  const R = d / 2 - sw / 2;
+  const cx = r.w / 2;
+  const cy = r.h / 2;
+  const C = 2 * Math.PI * R;
+  const ang = g * 2 * Math.PI;
+  return (
+    <svg width={r.w} height={r.h} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <circle cx={cx} cy={cy} r={R} fill={th.panel} stroke={th.line} strokeWidth={sw} />
+      <circle cx={cx} cy={cy} r={R} fill="none" stroke={th.accent} strokeWidth={sw} strokeLinecap="round" strokeDasharray={`${C * g} ${C}`} transform={`rotate(-90 ${cx} ${cy})`} opacity={g > 0.01 ? 1 : 0} />
+      <line x1={cx} y1={cy} x2={cx + Math.sin(ang) * R * 0.62} y2={cy - Math.cos(ang) * R * 0.62} stroke={th.ink} strokeWidth={LINE + 2} strokeLinecap="round" />
+      <circle cx={cx} cy={cy} r={LINE + 4} fill={th.ink} />
+    </svg>
+  );
 };
 
 const Question: React.FC<PartProps> = ({ th, r }) => (
@@ -338,7 +378,7 @@ export const StageScene: React.FC<{
     <div style={{ position: "absolute", inset: 0 }}>
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         {links.map((l, i) => (
-          <g key={i} opacity={l.o} fill="none" stroke={l.reject && t >= l.t + 0.25 + SEND_SEC * REJECT_AT ? th.refuse : th.muted} strokeWidth={LINE} strokeLinecap="round" strokeLinejoin="round">
+          <g key={i} opacity={l.o} fill="none" stroke={th.muted} strokeWidth={LINE} strokeLinecap="round" strokeLinejoin="round">
             {/* 길이 0짜리 칸이 끝에 점을 찍지 않게 "1 2"와 1.06에서 시작 */}
             <path d={elbow(l.pts)} pathLength={1} strokeDasharray="1 2" strokeDashoffset={1.06 - 1.06 * l.draw} />
             <path d={chevron(l.pts)} opacity={c01((l.draw - 0.85) / 0.15)} />
@@ -352,10 +392,10 @@ export const StageScene: React.FC<{
         const Part = PARTS[it.kind];
         const lit =
           actionAt(plan, it.id, "mark", t, 0.3) > 0.5 ||
-          plan.events.some((e) => e.beat.do === "send" && e.beat.to === it.id && t >= e.t + SEND_SEC);
+          plan.events.some((e) => e.beat.do === "send" && e.beat.to === it.id && t >= e.t + TOKEN_DELAY + TRAVEL_SEC);
         // 받지 않은 쪽은 문서가 멈춘 뒤 잠깐 경고색 테두리
         const refused = plan.events.some(
-          (e) => e.beat.do === "reject" && e.beat.to === it.id && t >= e.t + 0.25 + SEND_SEC * REJECT_AT && t < e.t + 0.25 + SEND_SEC * REJECT_AT + 1.2,
+          (e) => e.beat.do === "reject" && e.beat.to === it.id && t >= e.t + TOKEN_DELAY + TRAVEL_SEC && t < e.t + TOKEN_DELAY + TRAVEL_SEC + REJECT_HOLD + REJECT_BACK,
         );
         const label = it.kind === "card" ? undefined : lang === "en" ? it.labelEn ?? it.label : it.label;
         const ev = plan.events.find((e) => e.beat.item === it.id && e.beat.do === "count");
@@ -372,7 +412,7 @@ export const StageScene: React.FC<{
                 height: r.h,
                 opacity: o,
                 borderRadius: BARE.has(it.kind) ? 0 : rad(th, r),
-                border: BARE.has(it.kind) ? undefined : `${BORDER}px solid ${refused ? th.refuse : lit ? th.accent : th.muted}`,
+                border: BARE.has(it.kind) ? undefined : `${BORDER}px solid ${refused ? th.refuse : lit ? th.accent : edge(th)}`,
                 boxSizing: "border-box",
                 overflow: BARE.has(it.kind) ? "visible" : "hidden",
               }}
@@ -404,50 +444,85 @@ export const StageScene: React.FC<{
           </React.Fragment>
         );
       })}
-      {/* 보내는 문서 — 선이 그려진 뒤 길을 따라 날아간다 */}
+      {/* 보내는 문서 — 선이 그려진 뒤 길을 따라 간다. value가 있으면 그 수만큼 줄지어 간다 */}
+      {links.flatMap((l, i) => {
+        const n = l.reject ? 1 : Math.max(1, Math.min(4, l.count));
+        const len = pathLen(l.pts);
+        return Array.from({ length: n }, (_, k) => {
+          const t0 = l.t + TOKEN_DELAY + k * TOKEN_GAP;
+          const el = t - t0;
+          if (el <= 0) return null;
+          // 받지 않음: 받는 쪽 앞에 벽이 서고, 문서는 벽에 닿아 흔들린 뒤 왔던 길로 물러나며 사라진다
+          const stop = l.reject ? Math.max(0, len - WALL_BACK - (TOKEN_H * Math.min(1, Math.max(0.55, len / 380))) / 2 - 10) / len : 1;
+          const go = easeInOut(el / TRAVEL_SEC);
+          const after = el - TRAVEL_SEC;
+          if (!l.reject && go >= 1) return null;
+          if (l.reject && after > REJECT_HOLD + REJECT_BACK) return null;
+          const back = l.reject && after > REJECT_HOLD ? easeInOut((after - REJECT_HOLD) / REJECT_BACK) : 0;
+          const p = stop * go - back * stop * 0.35;
+          const [x, y] = along(l.pts, p);
+          const shake = l.reject && after > 0 && after < 0.32 ? Math.sin(after * 70) * 7 * (1 - after / 0.32) : 0;
+          const fade = 1 - back;
+          // 문서는 시작과 끝에서 살짝 작아졌다가 길 가운데에서 제 크기
+          const grow = l.reject ? Math.min(1, go * 4) : Math.min(1, go * 4, (1 - go) * 4);
+          // 길이 짧으면 문서도 줄인다 — 길을 다 덮으면 가는 것이 보이지 않는다
+          const fit = Math.min(1, Math.max(0.55, len / 380));
+          const w = TOKEN_W * fit * (0.6 + 0.4 * grow);
+          const h = TOKEN_H * fit * (0.6 + 0.4 * grow);
+          const hit = l.reject && after > 0;
+          return (
+            <div
+              key={`tok${i}-${k}`}
+              style={{
+                position: "absolute",
+                left: x - w / 2 + shake,
+                top: y - h / 2,
+                width: w,
+                height: h,
+                opacity: fade,
+                borderRadius: Math.min(th.radius, 14),
+                background: th.panel2,
+                border: `${BORDER}px solid ${hit ? th.refuse : th.accent}`,
+                boxSizing: "border-box",
+                padding: `${h * 0.17}px ${w * 0.18}px`,
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div style={bar(th, "70%", h * 0.09, hit ? th.refuse : th.accent)} />
+              <div style={bar(th, "90%", h * 0.07)} />
+              <div style={bar(th, "60%", h * 0.07)} />
+            </div>
+          );
+        });
+      })}
+      {/* 받지 않음의 벽 — 받는 쪽 바로 앞, 선과 직각 */}
       {links.map((l, i) => {
-        const p = c01((t - l.t - 0.25) / SEND_SEC);
-        // 받지 않음: 선 끝 앞에서 멈추고 X가 찍힌 채 1.2초 머물다 사라진다
-        const stopAt = REJECT_AT;
-        const held = l.reject ? (t - l.t - 0.25 - SEND_SEC * stopAt) : -1;
-        if (p <= 0 || (!l.reject && p >= 1) || (l.reject && held > 1.6)) return null;
-        const q = l.reject ? Math.min(p / stopAt, 1) : p;
-        const [x, y] = along(l.pts, (l.reject ? stopAt : 1) * (1 - Math.pow(1 - q, 2.2)));
-        const w = 66;
-        const h = 84;
-        const shake = l.reject && held > 0 && held < 0.3 ? Math.sin(held * 60) * 6 * (1 - held / 0.3) : 0;
-        const fade = l.reject && held > 1.2 ? 1 - (held - 1.2) / 0.4 : 1;
-        const xMark = l.reject ? c01(held / 0.18) : 0;
+        if (!l.reject) return null;
+        const el = t - l.t - TOKEN_DELAY - TRAVEL_SEC + 0.12;
+        if (el <= 0) return null;
+        const len = pathLen(l.pts);
+        const [x, y] = along(l.pts, Math.max(0, len - WALL_BACK) / len);
+        const e = l.pts[l.pts.length - 1];
+        const q = l.pts[l.pts.length - 2];
+        const horiz = Math.abs(e[0] - q[0]) > Math.abs(e[1] - q[1]);
+        const L = 150 * glide(el / 0.18);
+        const o = el > REJECT_HOLD + REJECT_BACK + 0.6 ? Math.max(0, 1 - (el - REJECT_HOLD - REJECT_BACK - 0.6) / 0.4) : 1;
         return (
           <div
-            key={`tok${i}`}
+            key={`wall${i}`}
             style={{
               position: "absolute",
-              left: x - w / 2 + shake,
-              top: y - h / 2,
-              opacity: fade,
-              width: w,
-              height: h,
-              borderRadius: Math.min(th.radius, 12),
-              background: th.panel2,
-              border: `${BORDER}px solid ${xMark > 0 ? th.refuse : th.accent}`,
-              boxSizing: "border-box",
-              padding: "14px 12px",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
+              left: horiz ? x - WALL_W / 2 : x - L / 2,
+              top: horiz ? y - L / 2 : y - WALL_W / 2,
+              width: horiz ? WALL_W : L,
+              height: horiz ? L : WALL_W,
+              borderRadius: 99,
+              background: th.refuse,
+              opacity: o,
             }}
-          >
-            <div style={bar(th, "70%", 8, th.accent)} />
-            <div style={bar(th, "90%", 6)} />
-            <div style={bar(th, "60%", 6)} />
-            {xMark > 0 && (
-              <svg width={88} height={88} viewBox="0 0 88 88" style={{ position: "absolute", left: (w - 88) / 2 - BORDER, top: (h - 88) / 2 - BORDER, opacity: xMark }}>
-                <circle cx={44} cy={44} r={42} fill={th.refuse} />
-                <path d="M30 30 L58 58 M58 30 L30 58" stroke="#FFFFFF" strokeWidth={LINE + 3} strokeLinecap="round" />
-              </svg>
-            )}
-          </div>
+          />
         );
       })}
     </div>
