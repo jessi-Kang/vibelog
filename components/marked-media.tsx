@@ -20,9 +20,12 @@ export function MarkedMedia({ video, label }: { video: PostVideo; label: string 
   const marks = video.marks ?? [];
   const shown = marks.filter((m) => video.kind === "image" || ((m.from ?? 0) <= t && t <= (m.to ?? Infinity)));
   const cls = "block h-auto max-h-[70vh] w-auto max-w-full rounded-md bg-bg";
+  // 사진 칸의 폭 — 칸을 다 채우되 원본보다 키우지 않고, 세로로 긴 사진은 화면 높이의 70%까지만. 그림에 w-auto를 주면
+  // 브라우저가 받은 사본의 배율로 폭을 정해 1280에서 634px 칸에 567px로 작게 그려졌다 (12/22)
+  const fit = { width: `min(100%, ${video.width}px, calc(70vh * ${(video.width / video.height).toFixed(4)}))` };
   const style = { aspectRatio: `${video.width} / ${video.height}` };
   return (
-    <div className="relative max-w-full">
+    <div className="relative max-w-full" style={video.kind === "image" ? fit : undefined}>
       {video.kind === "image" ? (
         // 이 사이트 안 파일만 (lib/post-video.ts) — 크기를 알고 있어 자리가 먼저 잡힌다.
         // 누르면 크게 본다 — 캡처는 글 칸 폭으로 줄어 작은 글자를 읽기 어려웠다 (12/12)
@@ -30,10 +33,10 @@ export function MarkedMedia({ video, label }: { video: PostVideo; label: string 
           type="button"
           onClick={() => setOpen(true)}
           aria-label={lang === "en" ? `View larger: ${label}` : `크게 보기: ${label}`}
-          className="block max-w-full cursor-zoom-in rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="block w-full cursor-zoom-in rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {/* 캡처 원본(가로 2천 px 안팎)을 폰에도 그대로 보내던 것을 칸 폭에 맞춰 줄여 받는다 (12/15). 크게 보기는 원본 */}
-          <Image src={video.src} width={video.width} height={video.height} alt="" sizes="(min-width: 768px) 680px, 100vw" className={cls} style={style} />
+          <Image src={video.src} width={video.width} height={video.height} alt="" sizes="(min-width: 768px) 680px, 100vw" className="block h-auto w-full rounded-md bg-bg" style={style} />
         </button>
       ) : (
         <video
