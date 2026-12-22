@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-21T00:54:07.331Z",
+  "updatedAt": "2026-12-22T01:12:44.275Z",
   "property": "sc-creator-profile:instagram.com/jessi_studynote",
   "window": {
-    "from": "2026-11-22",
-    "to": "2026-12-19",
+    "from": "2026-11-23",
+    "to": "2026-12-20",
     "clicks": 0,
-    "impressions": 33,
-    "position": 9.3
+    "impressions": 39,
+    "position": 9.2
   },
   "types": {
     "web": {
       "clicks": 0,
-      "impressions": 33,
-      "position": 9.3
+      "impressions": 39,
+      "position": 9.2
     },
     "image": {
       "clicks": 0,
@@ -67,6 +67,12 @@
       "clicks": 0,
       "impressions": 3,
       "position": 11.7
+    },
+    {
+      "date": "2026-12-20",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 8.7
     }
   ],
   "queries": [
@@ -105,6 +111,12 @@
       "clicks": 0,
       "impressions": 1,
       "position": 9
+    },
+    {
+      "query": "見たい 韓国語",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 11
     }
   ],
   "pages": [
@@ -126,8 +138,8 @@
       "url": "https://www.instagram.com/p/DgxwfGZCM1T/",
       "code": "DgxwfGZCM1T",
       "clicks": 0,
-      "impressions": 4,
-      "position": 9.5
+      "impressions": 8,
+      "position": 8.6
     },
     {
       "url": "https://www.instagram.com/reel/Dg2hiQiBs2A/",
@@ -150,6 +162,13 @@
       "position": 13
     },
     {
+      "url": "https://www.instagram.com/reel/Dg9nL2_oXgY/",
+      "code": "Dg9nL2_oXgY",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 11
+    },
+    {
       "url": "https://www.instagram.com/reel/Dgxpkq-R8A4/",
       "code": "Dgxpkq-R8A4",
       "clicks": 0,
@@ -162,6 +181,13 @@
       "clicks": 0,
       "impressions": 1,
       "position": 9
+    },
+    {
+      "url": "https://www.instagram.com/reel/DhAaGnhKBZ_/",
+      "code": "DhAaGnhKBZ_",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 10
     }
   ]
 }
