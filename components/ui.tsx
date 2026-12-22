@@ -2,9 +2,11 @@
  * 코어 UI — .claude/skills/vibelog-design/components/{core,navigation,feedback} 재구현.
  * 값(색·크기·간격·라운드)은 핸드오프 그대로, 표현만 Tailwind로.
  */
+import { materialLabel } from "@/lib/source-count";
 import Link from "@/components/intent-link";
 import type { ReactNode, CSSProperties } from "react";
 import { ev } from "@/lib/track";
+import { T } from "./lang";
 
 export function Wordmark({ size = 18 }: { size?: number }) {
   // 헤더 로고는 모노 — 터미널 톤과 맞춘다
@@ -247,6 +249,12 @@ export function MonoMeta({
       })}
     </div>
   );
+}
+
+/** 글 목록 정보 줄의 원료 수 — "커밋 N"이나 "소스 N", 셀 것이 없으면 빈 목록 (lib/source-count.ts) */
+export function materialMeta(d: { commits?: number; sources?: number }): { text: ReactNode }[] {
+  const ko = materialLabel(d, false);
+  return ko ? [{ text: <T ko={ko} en={materialLabel(d, true)} /> }] : [];
 }
 
 /**

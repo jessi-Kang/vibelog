@@ -10,7 +10,7 @@ import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
 import { AsideLayout } from "@/components/aside-layout";
 import { T } from "@/components/lang";
-import { Card, EmptyState, CardFacts, LinkRows, ShortMark, FailMark, StatusBadge } from "@/components/ui";
+import { Card, EmptyState, CardFacts, LinkRows, ShortMark, FailMark, StatusBadge, materialMeta } from "@/components/ui";
 import { DevlogTimelineEntry } from "@/components/vibelog";
 import { LiveLastActive, LiveRepoStat } from "@/components/live-stats";
 import { fmtDate, humanizeLastActive } from "@/lib/content";
@@ -165,18 +165,7 @@ export function ProjectView({
               hollow={d.intro}
               meta={[
                 ...(d.intro ? [{ text: <T ko="프로젝트 소개" en="project intro" />, tone: "soft" as const }] : []),
-                ...(d.commits
-                  ? [
-                      {
-                        text: (
-                          <T
-                            ko={`커밋 ${d.commits}`}
-                            en={`${d.commits} commit${d.commits === 1 ? "" : "s"}`}
-                          />
-                        ),
-                      },
-                    ]
-                  : []),
+                ...materialMeta(d),
                 ...(d.short
                   ? [{ text: <T ko={<ShortMark label="쇼츠 있음" inRow />} en={<ShortMark label="has short" inRow />} /> }]
                   : []),

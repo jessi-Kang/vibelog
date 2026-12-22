@@ -7,6 +7,7 @@ import { HomeRecent } from "@/components/home-recent";
 import { T } from "@/components/lang";
 import { Arrow, EmptyState, SectionHeader } from "@/components/ui";
 import { RunLog } from "@/components/vibelog";
+import { sourceCount } from "@/lib/source-count";
 import {
   fmtShort,
   getCommitHours,
@@ -131,6 +132,7 @@ export default function Home() {
             title: d.title,
             ...(d.titleEn ? { titleEn: d.titleEn } : {}),
             ...(d.commits ? { commits: d.commits } : {}),
+            sources: sourceCount(d),
             ...(d.intro ? { intro: true } : {}),
             ...(d.short ? { short: true } : {}),
             ...(d.hasFail ? { hasFail: true } : {}),
