@@ -17,6 +17,10 @@ import {
   LABEL_GAP,
   LABEL_H,
   linksAt,
+  eraseAt,
+  holdsAt,
+  inLine,
+  slotRect,
   opacityAt,
   stagePlanFor,
   CARD_FONT,
@@ -35,8 +39,10 @@ const BORDER = 7;
 /** 보내는 문서 — 짧은 길에서도 보이게 크게, 천천히 */
 const TOKEN_W = 84;
 const TOKEN_H = 108;
+/** 짧은 길에서 문서를 줄이는 한도 */
+const FIT_MIN = 0.75;
 const TOKEN_DELAY = 0.3;
-const TOKEN_GAP = 0.42;
+const TOKEN_GAP = 0.55;
 const TRAVEL_SEC = 1.1;
 /** 받지 않음: 벽은 받는 쪽 앞 이 거리, 닿은 뒤 머무는 시간과 물러나는 시간 */
 const WALL_BACK = 34;
@@ -53,6 +59,8 @@ function pathLen(pts: [number, number][]) {
   return s || 1;
 }
 const LINE = 4;
+const COOKIE_PATH =
+  "M8 13v.01M12 17v.01M12 12v.01M16 14v.01M11 8v.01m2.148-4.534l2.667 1.104a4 4 0 0 0 4.656 6.14l.053.132a3 3 0 0 1 0 2.296Q19.779 14.328 19.5 15q-.283.684-.66 2.216a3 3 0 0 1-1.624 1.623q-1.572.394-2.216.661q-.712.295-1.852 1.024a3 3 0 0 1-2.296 0Q9.649 19.77 9 19.5q-.707-.292-2.216-.66a3 3 0 0 1-1.623-1.624Q4.764 15.639 4.5 15q-.298-.718-1.024-1.852a3 3 0 0 1 0-2.296Q4.195 9.736 4.5 9q.257-.62.66-2.216a3 3 0 0 1 1.624-1.623Q8.331 4.777 9 4.5q.687-.285 1.852-1.024a3 3 0 0 1 2.296 0";
 
 /** 테마 모서리를 부품 크기에 맞춘다 — 각진 테마(4·8)는 각지게, 둥근 테마는 둥글게 */
 const rad = (th: ShortsTheme, r: Rect, k = 1) => Math.min(th.radius, 28) * Math.min(1.4, Math.max(0.5, Math.min(r.w, r.h) / 260)) * k;
@@ -154,8 +162,32 @@ const Browser: React.FC<PartProps> = ({ th, r, it, t, plan }) => {
         ))}
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: head + BORDER, bottom: 0, overflow: "hidden" }}>
-        <Lines th={th} k={k} n={12} scroll={scroll} fill={actionAt(plan, it.id, "fill", t, 0.8) || 1} />
+        <Lines th={th} k={k} n={12} scroll={scroll} fill={holdsAt(plan, it.id, t) ? 0 : actionAt(plan, it.id, "fill", t, 0.8) || 1} />
       </div>
+    </div>
+  );
+};
+
+/** 브라우저 쿠키 — 창 안에 쿠키 그림(Tabler cookie)과 담는 칸. 칸은 비었을 때도 보여 지워진 것이 드러난다 */
+const Cookie: React.FC<PartProps> = ({ th, r }) => {
+  const k = r.w / 420;
+  const head = 54 * k;
+  const full = { x: 0, y: 0, w: r.w + 2 * BORDER, h: r.h + 2 * BORDER };
+  const s = slotRect(full, "cookie");
+  const top = head + BORDER;
+  const slotTop = r.h / 2 + s.y - s.h / 2;
+  const size = 84 * k;
+  return (
+    <div style={{ position: "absolute", inset: 0, background: th.panel }}>
+      <div style={{ height: head, borderBottom: `${BORDER}px solid ${th.line}`, display: "flex", alignItems: "center", gap: 12 * k, paddingLeft: 22 * k }}>
+        {[0, 1, 2].map((i) => (
+          <div key={i} style={{ width: 15 * k, height: 15 * k, borderRadius: 99, background: th.line }} />
+        ))}
+      </div>
+      <svg viewBox="0 0 24 24" width={size} height={size} style={{ position: "absolute", left: r.w / 2 - size / 2, top: (top + slotTop) / 2 - size / 2 }} fill="none" stroke={edge(th)} strokeWidth={(Math.min(BORDER, Math.max(LINE, size * 0.06)) * 24) / size} strokeLinecap="round" strokeLinejoin="round">
+        <path d={COOKIE_PATH} />
+      </svg>
+      <div style={{ position: "absolute", left: r.w / 2 - s.w / 2, top: slotTop, width: s.w, height: s.h, boxSizing: "border-box", borderRadius: rad(th, s), border: `${LINE}px dashed ${th.muted}` }} />
     </div>
   );
 };
@@ -343,7 +375,8 @@ const Chart: React.FC<PartProps> = ({ th, r, it, t, plan }) => {
   );
 };
 
-const Code: React.FC<PartProps> = ({ th, r }) => {
+const Code: React.FC<PartProps> = ({ th, r, it, t, plan }) => {
+  const holds = holdsAt(plan, it.id, t);
   const k = r.w / 420;
   const rows: [number, number, string][] = [
     [0, 0.45, th.accent],
@@ -356,7 +389,7 @@ const Code: React.FC<PartProps> = ({ th, r }) => {
   return (
     <div style={{ position: "absolute", inset: 0, background: th.panel2, padding: `${34 * k}px ${30 * k}px`, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
       {rows.map(([ind, w, c], i) => (
-        <div key={i} style={{ ...bar(th, `${w * 100}%`, 14 * k, c), marginLeft: `${ind * 8}%` }} />
+        <div key={i} style={{ ...bar(th, `${w * 100}%`, 14 * k, c), marginLeft: `${ind * 8}%`, opacity: holds && i > 1 && i < 5 ? 0 : 1 }} />
       ))}
     </div>
   );
@@ -379,6 +412,7 @@ const Card: React.FC<PartProps> = ({ th, r, it, t, plan, lang }) => {
 const PARTS: Record<StageItem["kind"], React.FC<PartProps>> = {
   doc: Doc,
   browser: Browser,
+  cookie: Cookie,
   phone: Phone,
   server: Server,
   box: Box,
@@ -420,23 +454,27 @@ export const StageScene: React.FC<{
           </g>
         ))}
       </svg>
-      {[...plan.items.values()].map((it) => {
+      {/* 담길 수 있는 부품은 담은 부품 위에 그린다 */}
+      {[...plan.items.values()].sort((a, b) => Number(plan.heldIn.has(a.id)) - Number(plan.heldIn.has(b.id))).map((it) => {
         const o = opacityAt(plan, it.id, t);
-        const r = rectAt(plan, it.id, t);
-        if (!r || o <= 0.005) return null;
+        const r0 = rectAt(plan, it.id, t);
+        if (!r0 || o <= 0.005) return null;
+        const gone = eraseAt(plan, it.id, t);
+        const sk = 1 - 0.3 * (gone?.shrink ?? 0);
+        const r = { ...r0, w: r0.w * sk, h: r0.h * sk };
         const Part = PARTS[it.kind];
         const lit =
           actionAt(plan, it.id, "mark", t, 0.3) > 0.5 ||
           (solveEvent(plan, it.id, t)?.t ?? Infinity) + SOLVE_SEC * 0.45 <= t ||
-          plan.events.some((e) => e.beat.do === "send" && e.beat.to === it.id && t >= e.t + TOKEN_DELAY + TRAVEL_SEC);
+          plan.events.some((e) => e.beat.do === "send" && e.beat.to === it.id && t >= e.t + TOKEN_DELAY + TRAVEL_SEC && inLine(plan, e, t) > 0.5);
         // 받지 않은 쪽은 문서가 멈춘 뒤 잠깐 경고색 테두리
         const refused = plan.events.some(
-          (e) => e.beat.do === "reject" && e.beat.to === it.id && t >= e.t + TOKEN_DELAY + TRAVEL_SEC && t < e.t + TOKEN_DELAY + TRAVEL_SEC + REJECT_HOLD + REJECT_BACK,
+          (e) => e.beat.do === "reject" && e.beat.to === it.id && t >= e.t + TOKEN_DELAY + TRAVEL_SEC && t < e.t + TOKEN_DELAY + TRAVEL_SEC + REJECT_HOLD + REJECT_BACK && inLine(plan, e, t) > 0.5,
         );
         const label = it.kind === "card" ? undefined : lang === "en" ? it.labelEn ?? it.label : it.label;
         const ev = plan.events.find((e) => e.beat.item === it.id && e.beat.do === "count");
         const shown = ev ? countText(label, Math.round((ev.beat.value ?? 0) * c01((t - ev.t) / COUNT_SEC))) : label;
-        const rise = (1 - o) * 30;
+        const rise = plan.heldIn.has(it.id) ? 0 : (1 - o) * 30;
         return (
           <React.Fragment key={it.id}>
             <div
@@ -454,6 +492,7 @@ export const StageScene: React.FC<{
               }}
             >
               <Part th={th} r={{ ...r, w: r.w - (BARE.has(it.kind) ? 0 : 2 * BORDER), h: r.h - (BARE.has(it.kind) ? 0 : 2 * BORDER) }} it={it} t={t} plan={plan} lang={lang} />
+              {gone && <div style={{ position: "absolute", left: "10%", top: "50%", width: `${80 * gone.strike}%`, height: BORDER, marginTop: -BORDER / 2, borderRadius: 99, background: th.refuse }} />}
             </div>
             {shown && (
               <div
@@ -488,23 +527,25 @@ export const StageScene: React.FC<{
           const t0 = l.t + TOKEN_DELAY + k * TOKEN_GAP;
           const el = t - t0;
           if (el <= 0) return null;
+          const fit = Math.min(1, Math.max(FIT_MIN, len / 380));
+          const flat = Math.abs(l.pts[1][0] - l.pts[0][0]) > Math.abs(l.pts[1][1] - l.pts[0][1]);
+          // 문서가 부품 테두리나 라벨을 덮지 않게 길 안쪽에서 나타나고 사라진다
+          const inset = Math.min(0.3, ((flat ? TOKEN_W : TOKEN_H) * fit) / 2 / len);
           // 받지 않음: 받는 쪽 앞에 벽이 서고, 문서는 벽에 닿아 흔들린 뒤 왔던 길로 물러나며 사라진다
-          const stop = l.reject ? Math.max(0, len - WALL_BACK - (TOKEN_H * Math.min(1, Math.max(0.55, len / 380))) / 2 - 10) / len : 1;
+          const stop = l.reject ? Math.max(0, len - WALL_BACK - (TOKEN_H * Math.min(1, Math.max(FIT_MIN, len / 380))) / 2 - 10) / len : 1 - inset;
           const go = easeInOut(el / TRAVEL_SEC);
           const after = el - TRAVEL_SEC;
           if (!l.reject && go >= 1) return null;
           if (l.reject && after > REJECT_HOLD + REJECT_BACK) return null;
           const back = l.reject && after > REJECT_HOLD ? easeInOut((after - REJECT_HOLD) / REJECT_BACK) : 0;
-          const p = stop * go - back * stop * 0.35;
+          const p = inset + (stop - inset) * go - back * stop * 0.35;
           const [x, y] = along(l.pts, p);
           const shake = l.reject && after > 0 && after < 0.32 ? Math.sin(after * 70) * 7 * (1 - after / 0.32) : 0;
-          const fade = 1 - back;
-          // 문서는 시작과 끝에서 살짝 작아졌다가 길 가운데에서 제 크기
-          const grow = l.reject ? Math.min(1, go * 4) : Math.min(1, go * 4, (1 - go) * 4);
-          // 길이 짧으면 문서도 줄인다 — 길을 다 덮으면 가는 것이 보이지 않는다
-          const fit = Math.min(1, Math.max(0.55, len / 380));
-          const w = TOKEN_W * fit * (0.6 + 0.4 * grow);
-          const h = TOKEN_H * fit * (0.6 + 0.4 * grow);
+          // 크기는 조금만, 투명도를 빠르게 — 작게 줄이면 굵은 테두리만 뭉쳐 점처럼 보인다
+          const seen = c01(Math.min(el / 0.18, l.reject ? 1 : (TRAVEL_SEC - el) / 0.18));
+          const fade = (1 - back) * seen * l.o;
+          const w = TOKEN_W * fit * (0.85 + 0.15 * seen);
+          const h = TOKEN_H * fit * (0.85 + 0.15 * seen);
           const hit = l.reject && after > 0;
           return (
             <div
@@ -520,15 +561,24 @@ export const StageScene: React.FC<{
                 background: th.panel2,
                 border: `${BORDER}px solid ${hit ? th.refuse : th.accent}`,
                 boxSizing: "border-box",
-                padding: `${h * 0.17}px ${w * 0.18}px`,
+                padding: l.erase ? 4 : `${h * 0.17}px ${w * 0.18}px`,
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
               }}
             >
-              <div style={bar(th, "70%", h * 0.09, hit ? th.refuse : th.accent)} />
-              <div style={bar(th, "90%", h * 0.07)} />
-              <div style={bar(th, "60%", h * 0.07)} />
+              {l.erase ? (
+                // 지우기 문서 — Tabler trash 모양
+                <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke={th.accent} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                </svg>
+              ) : (
+                <>
+                  <div style={bar(th, "70%", h * 0.09, hit ? th.refuse : th.accent)} />
+                  <div style={bar(th, "90%", h * 0.07)} />
+                  <div style={bar(th, "60%", h * 0.07)} />
+                </>
+              )}
             </div>
           );
         });
