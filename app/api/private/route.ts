@@ -19,6 +19,7 @@ import { hasDb } from "@/lib/db";
 import { isHiddenProject } from "@/lib/hidden-projects";
 import { aliasesFor } from "@/lib/hidden-aliases";
 import { postPath } from "@/lib/post-id";
+import { sourceCount } from "@/lib/source-count";
 import { viewer } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
@@ -70,6 +71,7 @@ export async function GET() {
       ...(d.summary ? { summary: d.summary } : {}),
       ...(d.summaryEn ? { summaryEn: d.summaryEn } : {}),
       ...(d.commits != null ? { commits: d.commits } : {}),
+      sources: sourceCount(d),
       ...(d.intro ? { intro: true } : {}),
       ...(d.hasFail ? { hasFail: true } : {}),
       ...(d.publishedAt ? { publishedAt: d.publishedAt } : {}),

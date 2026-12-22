@@ -10,7 +10,8 @@ import { ProjectIcon } from "@/components/project-icon";
 import { PageContainer } from "@/components/page-container";
 import { AsideLayout } from "@/components/aside-layout";
 import { T } from "@/components/lang";
-import { Card, EmptyState, CardFacts } from "@/components/ui";
+import { Card, EmptyState, CardFacts, materialMeta } from "@/components/ui";
+import { sourceCount } from "@/lib/source-count";
 import { PrivateRepoLogs } from "@/components/private-repo-logs";
 import { EmptyUnlessHidden, HiddenAwareTabs } from "@/components/hidden-aware";
 import { DevlogTimelineEntry } from "@/components/vibelog";
@@ -109,7 +110,7 @@ export function LabView({ topic, logs, research, hidden = false, tab }: { topic:
             summary={d.summary ? <T ko={d.summary} en={d.summaryEn ?? d.summary} /> : undefined}
             last={i === logs.length - 1}
             thumbs={[...new Set((d.lab?.notes ?? []).map((n) => n.image).filter((x): x is string => Boolean(x)))].map((src) => ({ src, shape: "capture" as const }))}
-            meta={[{ text: <SourceCount notes={d.lab?.notes.length ?? 0} research={d.lab?.research?.length ?? 0} /> }]}
+            meta={materialMeta({ sources: sourceCount(d) })}
           />
         ))}
       </div>
@@ -156,9 +157,4 @@ export function LabView({ topic, logs, research, hidden = false, tab }: { topic:
       </AsideLayout>
     </PageContainer>
   );
-}
-
-/** 랩로그가 쓴 소스 수 — 리서치가 없으면 메모만 */
-function SourceCount({ notes, research }: { notes: number; research: number }) {
-  return research ? <T ko={`메모 ${notes}개 · 리서치 ${research}편`} en={`${notes} notes · ${research} research`} /> : <T ko={`메모 ${notes}개`} en={`${notes} notes`} />;
 }

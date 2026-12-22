@@ -7,6 +7,7 @@ import { postGraph } from "@/lib/structured-data";
 import { PostClient } from "@/components/post-client";
 import { fmtDate, fmtShort, getProject, type DevlogEntry } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
+import { sourceCount } from "@/lib/source-count";
 import { projectIconOf, projectName } from "@/lib/project-name";
 import { isHiddenProject } from "@/lib/hidden-projects";
 import { isHiddenChannel, isHiddenLabTopic, isHiddenPost, overrideOf } from "@/lib/visibility";
@@ -36,8 +37,7 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
           intro: x.intro,
           hasShort: Boolean(x.short),
           hasFail: x.hasFail,
-          ...(x.channel ? { channelPosts: x.channel.posts.length } : {}),
-          ...(x.lab ? { labNotes: x.lab.notes.length } : {}),
+          sources: sourceCount(x),
         }));
   // 같은 프로젝트의 가까운 날 3편 — 쇼츠가 없는 글의 오른쪽 칸 (이 글 바로 뒤 2편 + 바로 앞 1편, 모자라면 있는 쪽으로)
   const mine = all.filter((x) => x.repo === d.repo && !x.intro);
@@ -116,6 +116,7 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
           figures: d.figures,
           videos: d.videos,
           intro: d.intro,
+          sources: sourceCount(d),
           ...(d.channel ? { channel: d.channel } : {}),
           ...(d.lab ? { lab: d.lab } : {}),
           project: {

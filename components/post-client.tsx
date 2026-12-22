@@ -34,9 +34,10 @@ import { multiKind } from "@/lib/channel-insights";
 import { Thumb } from "./shorts-grid";
 import { POST_COVER, PlayMark, StackMark, postMedia } from "./channel-posts-grid";
 import { isPlayable, isWidePost, playLabel, postPlatformName, videoKindName } from "@/lib/channel-post-kind";
-import { Arrow, Card, ChevronDown, ChevronRight, EmptyState, FailMark, SectionHeader, ShortMark } from "./ui";
+import { Arrow, Card, ChevronDown, ChevronRight, EmptyState, FailMark, SectionHeader, ShortMark, materialMeta } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
 import { CommitPeek } from "./commit-peek";
+import { materialLabel } from "@/lib/source-count";
 import { newsItems } from "@/lib/news-commits";
 import { LabNoteCard, type LabNote } from "./lab-note-card";
 import { HiddenChip, usePrivate } from "./private-data";
@@ -65,10 +66,8 @@ export interface NearbyPost {
   intro?: boolean;
   hasShort?: boolean;
   hasFail?: boolean;
-  /** 채널로그면 원료 게시물 수 — 커밋 수 자리에 쓴다 */
-  channelPosts?: number;
-  /** 랩로그면 원료 메모 수 */
-  labNotes?: number;
+  /** 채널로그·랩로그의 원료 수 — 커밋 수 자리에 "소스 N" (lib/source-count.ts) */
+  sources?: number;
 }
 
 
@@ -96,6 +95,8 @@ export interface PostData {
   titleEn?: string;
   day: number;
   commits?: number;
+  /** 채널로그·랩로그의 원료 수 — 커밋 수 자리에 "소스 N" (lib/source-count.ts) */
+  sources?: number;
   shas?: [string, string][];
   shasEn?: [string, string][];
   /** "그 밖의 소식"의 소식마다 든 커밋 해시 (lib/news-commits.ts) */
@@ -389,16 +390,9 @@ export function PostClient({
   // 메타 줄의 "얼마나" 묶음 — 소개 글·채널로그·일반 글이 각자 다른 것을 센다
   const meta: string[] = post.intro
     ? [en ? "Project intro" : "소개 글"]
-    : post.channel
-      ? [
-          en
-            ? `${post.channel.posts.length} post${post.channel.posts.length === 1 ? "" : "s"}`
-            : `게시물 ${post.channel.posts.length}개`,
-          en ? "channel log" : "채널로그",
-        ]
-      : post.lab
-        ? [en ? `${post.lab.notes.length} note${post.lab.notes.length === 1 ? "" : "s"}` : `메모 ${post.lab.notes.length}개`, en ? "lab log" : "랩로그"]
-        : [
+    : post.channel || post.lab
+      ? [...[materialLabel(post, en) ?? []].flat(), post.channel ? (en ? "channel log" : "채널로그") : en ? "lab log" : "랩로그"]
+      : [
           ...(post.commits != null ? [en ? `${post.commits} commit${post.commits === 1 ? "" : "s"}` : `커밋 ${post.commits}`] : []),
           `DAY ${String(post.day).padStart(2, "0")}`,
         ];
@@ -1072,15 +1066,7 @@ export function PostClient({
                 last={i === a.length - 1}
                 meta={[
                   ...(d.intro ? [{ text: en ? "project intro" : "프로젝트 소개", tone: "soft" as const }] : []),
-                  ...(d.channelPosts ? [en ? `${d.channelPosts} posts` : `게시물 ${d.channelPosts}`] : []),
-                  ...(d.labNotes ? [en ? `${d.labNotes} notes` : `메모 ${d.labNotes}`] : []),
-                  ...(d.commits
-                    ? [
-                        en
-                          ? `${d.commits} commit${d.commits === 1 ? "" : "s"}`
-                          : `커밋 ${d.commits}`,
-                      ]
-                    : []),
+                  ...materialMeta(d),
                   ...(d.hasShort ? [{ text: <ShortMark label={en ? "has short" : "쇼츠 있음"} inRow /> }] : []),
                   ...(d.hasFail ? [{ text: <FailMark label={en ? "rabbit hole" : "삽질"} inRow /> }] : []),
                 ]}

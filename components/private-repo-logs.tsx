@@ -7,6 +7,7 @@
  */
 import { fmtDate } from "@/lib/format";
 import { T } from "./lang";
+import { materialMeta } from "./ui";
 import { DevlogTimelineEntry } from "./vibelog";
 import { HiddenChip, usePrivate } from "./private-data";
 
@@ -24,7 +25,7 @@ export function PrivateRepoLogs({ repo }: { repo: string }) {
           title={<T ko={d.title} en={d.titleEn ?? d.title} />}
           summary={d.summary ? <T ko={d.summary} en={d.summaryEn ?? d.summary} /> : undefined}
           last
-          meta={[{ text: <HiddenChip by={d.hiddenBy} until={d.until} /> }]}
+          meta={[{ text: <HiddenChip by={d.hiddenBy} until={d.until} /> }, ...materialMeta(d)]}
         />
       ))}
     </div>
