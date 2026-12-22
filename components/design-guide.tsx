@@ -178,7 +178,7 @@ function PartToc() {
         <T ko="목차" en="Contents" />
         <span className="flex items-center gap-2 text-xs font-normal text-muted">
           {items.length > 0 && <T ko={`섹션 ${items.length}개`} en={`${items.length} sections`} />}
-          <ChevronDown size={16} className="transition-transform duration-150 group-open/toc:rotate-180" />
+          <ChevronDown size={16} className="-mr-[3.33px] transition-transform duration-150 group-open/toc:rotate-180" />
         </span>
       </summary>
       {/* 넓은 화면은 두 열 — 열마다 위에서 아래로 읽는다. 줄마다 위 선만 긋고 첫 줄 위 선은 목차 머리 선 밑으로 1px 올려 숨겨, 몇 열·몇 줄이든 판 테두리와 선이 겹치지 않는다 */}
@@ -498,7 +498,7 @@ function ChangeLog({ intro, entries }: { intro: string; entries: LogEntry[] }) {
         <T ko="기록 펼치기" en="Show history" />
         <span className="flex items-center gap-2 text-xs font-normal text-muted">
           <T ko={`${entries.length}건`} en={`${entries.length} entries`} />
-          <ChevronDown size={16} className="transition-transform duration-150 group-open/log:rotate-180" />
+          <ChevronDown size={16} className="-mr-[3.33px] transition-transform duration-150 group-open/log:rotate-180" />
         </span>
       </summary>
       <div className="border-t border-line">
@@ -512,7 +512,7 @@ function ChangeLog({ intro, entries }: { intro: string; entries: LogEntry[] }) {
                 >
                   <span className="w-11 flex-none pt-px font-mono text-xs leading-[1.7] text-muted">{e.date}</span>
                   <span className="min-w-0 flex-1 leading-[1.6] text-ink"><Inline md={e.title} /></span>
-                  <ChevronDown size={16} className="mt-[3px] text-muted transition-transform duration-150 group-open/entry:rotate-180" />
+                  <ChevronDown size={16} className="-mr-[3.33px] mt-[3px] text-muted transition-transform duration-150 group-open/entry:rotate-180" />
                 </summary>
                 <div className="mb-3 overflow-hidden rounded-lg border border-line bg-bg">
                   <LogTable entry={e} />

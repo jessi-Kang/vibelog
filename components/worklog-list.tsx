@@ -324,7 +324,7 @@ function DayPicker({
               </span>
             </span>
           )}
-          <ChevronDown className="ml-2.5 text-ink-soft" />
+          <ChevronDown className="-mr-[3.33px] ml-2.5 text-ink-soft" />
         </button>
         {nav(newer, en ? "Next day" : "다음 날", "right")}
       </div>

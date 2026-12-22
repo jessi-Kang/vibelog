@@ -606,11 +606,11 @@ export function PostClient({
               <ProjectIcon icon={post.project.icon} size={16} className="md:hidden" style={{ color }} />
               <span className="min-w-0 text-sm font-bold text-ink">{projectName}</span>
               <span className="sr-only">{aboutLabel}</span>
-              <ChevronRight size={16} className="ml-auto text-muted transition-colors duration-150 group-hover:text-[var(--pc)] md:hidden" />
+              <ChevronRight size={16} className="-mr-[5.33px] ml-auto text-muted transition-colors duration-150 group-hover:text-[var(--pc)] md:hidden" />
             </span>
             <span className="text-sm leading-relaxed text-ink-soft">{about}</span>
           </span>
-          <ChevronRight size={20} className="hidden text-muted transition-colors duration-150 group-hover:text-[var(--pc)] md:block" />
+          <ChevronRight size={20} className="-mr-[6.67px] hidden text-muted transition-colors duration-150 group-hover:text-[var(--pc)] md:block" />
         </Link>
       )}
     </section>
@@ -635,7 +635,7 @@ export function PostClient({
     <details className="group rounded-lg border border-line bg-panel lg:hidden">
       <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-bold text-ink [&::-webkit-details-marker]:hidden">
         <span className="-translate-y-px">{en ? `In this post · ${tocItems.length} sections` : `이 글 · ${tocItems.length}개 섹션`}</span>
-        <ChevronDown size={16} className="text-muted transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
+        <ChevronDown size={16} className="-mr-[3.33px] text-muted transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
       </summary>
       <ol className="m-0 list-none border-t border-line px-4 py-1">
         {tocItems.map((t, i) => (
