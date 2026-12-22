@@ -37,11 +37,12 @@ export const STAGE_ACTIONS = [
   "enter", // 들어온다 (다른 부품은 비켜서 묶음이 가운데에 다시 선다)
   "exit", // 나간다
   "send", // item에서 to로 작은 문서가 직각 연결선을 따라 날아간다 (선은 남는다)
-  "reject", // item에서 to로 보낸 문서가 to 앞에서 멈추고 경고색 X가 찍힌 채 사라진다 (받지 않음·막힘)
+  "reject", // item에서 to로 보낸 문서가 to 앞의 벽에 부딪혀 물러나며 사라진다 (받지 않음·막힘)
   "focus", // item이 화면을 채울 만큼 커지고 나머지는 물러난다
   "mark", // item 테두리가 강조색으로 바뀐다
   "count", // item(clock·card)의 숫자가 0에서 value까지 올라간다 — label의 #이 숫자 자리
   "lock", // item(box)에 자물쇠가 찍힌다
+  "solve", // item(box)의 문제가 풀린다 — 체크가 그어지고 자물쇠가 열린다 (풀어야 한다·통과한다)
   "fill", // item 안이 채워진다 (문서 마지막 줄이 그어짐, 표 줄이 차오름, 차트 막대가 오름, 체크 표시)
   "scroll", // item(browser·table·phone) 안 내용이 위로 내려간다
 ] as const;
@@ -104,6 +105,7 @@ export const GAP_ROW = 150;
 export const GAP = GAP_ROW;
 /** 둘만 있을 때는 사이를 넓혀 오가는 문서·X가 들어갈 자리를 둔다 */
 const GAP_PAIR = 220;
+const GAP_TIGHT = 90;
 /** 개수마다 키울 수 있는 상한 — 하나면 크게, 넷이면 작게 */
 const MAX_SCALE = [0, 1.9, 1.6, 1.25, 1.05];
 /** 테두리가 머리카락처럼 보이지 않게 부품은 이보다 작아지지 않는다 */
@@ -159,11 +161,12 @@ export function baseOf(it: StageItem, lang: "ko" | "en", value?: number): { w: n
   return { w: Math.max(b.w, textW + 2 * CARD_PAD * b.h), h: b.h };
 }
 
-export function layoutRow(items: StageItem[], lang: "ko" | "en"): Map<string, Rect> {
+export function layoutRow(items: StageItem[], lang: "ko" | "en", wide = true): Map<string, Rect> {
   const out = new Map<string, Rect>();
   const n = items.length;
   if (!n) return out;
-  const GAP = n === 2 ? GAP_PAIR : GAP_ROW;
+  // 문서가 오가지 않는 문장은 부품을 붙여 둔다 — 넓게 벌리면 함께 일하는 물건이 따로 떨어져 보였다
+  const GAP = !wide ? GAP_TIGHT : n === 2 ? GAP_PAIR : GAP_ROW;
   const grid = n === 4;
   const cols = grid ? [items.slice(0, 2), items.slice(2)] : [items];
   const unitW = (row: StageItem[]) =>
@@ -204,8 +207,9 @@ export function layoutRow(items: StageItem[], lang: "ko" | "en"): Map<string, Re
 
 /** 세로로 늘어놓기 — 같은 구성이 가로로만 되풀이되지 않게 문장마다 방향을 바꾼다 */
 const MAX_SCALE_COL = [0, 1.9, 1.5, 1.0, 1.05];
-const COL_GAP = 240;
-export function layoutColumn(items: StageItem[], lang: "ko" | "en"): Map<string, Rect> {
+const COL_GAP_WIDE = 240;
+export function layoutColumn(items: StageItem[], lang: "ko" | "en", wide = true): Map<string, Rect> {
+  const COL_GAP = wide ? COL_GAP_WIDE : GAP_TIGHT;
   const n = items.length;
   if (n < 2 || n > 3) return layoutRow(items, lang);
   const out = new Map<string, Rect>();
@@ -294,6 +298,8 @@ export interface StagePlan {
   /** 부품마다 들어온 때·나간 때 (보이는 구간이 여러 번일 수 있다) */
   spans: Map<string, [number, number][]>;
   events: StageEvent[];
+  /** 다른 부품에서 나온 등장(부품 id@들어온 시각) — 이것만 바로 보이고, 나머지 등장은 비켜서는 부품과 겹치지 않게 조금 늦게 나타난다 */
+  emerged?: Set<string>;
 }
 
 /**
@@ -310,6 +316,7 @@ export function planStage(
   const items = new Map<string, StageItem>();
   const events: StageEvent[] = [];
   const layouts: StagePlan["layouts"] = [];
+  const emerged = new Set<string>();
   const spans = new Map<string, [number, number][]>();
   let order: string[] = []; // 보이는 부품, 들어온 순서
   let focus: string | undefined;
@@ -317,7 +324,20 @@ export function planStage(
   let pairs: [string, string][] = [];
   const push = (t: number) => {
     const vis = adjacentFirst(order, pairs).map((id) => items.get(id)!);
-    layouts.push({ t, rects: dir === "column" ? layoutColumn(vis, lang) : layoutRow(vis, lang), visible: new Set(order), focus });
+    const wide = pairs.length > 0;
+    layouts.push({ t, rects: dir === "column" ? layoutColumn(vis, lang, wide) : layoutRow(vis, lang, wide), visible: new Set(order), focus });
+  };
+  // enter에 to가 있으면 그 부품에서 나온다 — 첫 자리를 to 부품 가운데의 작은 상자로 두고 제자리로 미끄러진다
+  const emerge = (id: string, src: string, t: number) => {
+    const last = layouts[layouts.length - 1];
+    const s = last?.rects.get(src);
+    if (!s) return false;
+    const it = items.get(id)!;
+    const b = baseOf(it, lang);
+    const rects = new Map(last.rects);
+    rects.set(id, { x: s.x, y: s.y, w: b.w * 0.5, h: b.h * 0.5 });
+    layouts.push({ t, rects, visible: new Set([...last.visible, id]), focus });
+    return true;
   };
   const open = (id: string, t: number) => {
     const s = spans.get(id) ?? [];
@@ -344,6 +364,13 @@ export function planStage(
       .filter((b) => items.has(b.item) && (!SENDS.has(b.do) || (b.to && items.has(b.to))))
       .map((b) => ({ t: beatTime(b, lang, clk, koClocks?.get(index)), line: index, beat: b }))
       .sort((a, b) => a.t - b.t);
+    // 말 순서가 언어마다 달라 동작 단어가 등장 단어보다 앞에 올 수 있다("solve a CAPTCHA") — 그 동작은 부품이 들어온 뒤로 미룬다
+    for (const e of beats) {
+      if (e.beat.do === "enter") continue;
+      const ent = beats.find((x) => x.beat.do === "enter" && x.beat.item === e.beat.item);
+      if (ent && ent.t > e.t) e.t = ent.t + 0.45;
+    }
+    beats.sort((a, b) => a.t - b.t);
     const enteringLater = new Set(beats.filter((e) => e.beat.do === "enter").map((e) => e.beat.item));
     // 문장 시작: 이 문장에 없는 부품은 나가고, 이 문장 부품 중 enter 동작이 없는 것은 바로 들어온다
     const want = stage.items.map((i) => i.id);
@@ -358,9 +385,11 @@ export function planStage(
       events.push(e);
       const id = e.beat.item;
       if (e.beat.do === "enter" && !order.includes(id)) {
+        const src = e.beat.to && order.includes(e.beat.to) ? e.beat.to : undefined;
         order.push(id);
         open(id, e.t);
-        push(e.t);
+        if (src && emerge(id, src, e.t)) (emerged.add(`${id}@${e.t}`), push(e.t + 0.05));
+        else push(e.t);
       } else if (e.beat.do === "exit" && order.includes(id)) {
         order = order.filter((x) => x !== id);
         close(id, e.t);
@@ -375,7 +404,7 @@ export function planStage(
   }
   const to = blockEnd ?? Math.max(...[...clocks.values()].map((c) => c.end));
   for (const id of order) close(id, to);
-  return { lang, from: from === Infinity ? 0 : from, to, items, layouts, spans, events };
+  return { lang, from: from === Infinity ? 0 : from, to, items, layouts, spans, events, emerged };
 }
 
 /** 주고받는 두 부품이 이웃하도록 순서를 바꾼다(배치에만 쓰고 들어온 순서는 그대로) */
@@ -422,7 +451,9 @@ export function opacityAt(plan: StagePlan, id: string, t: number): number {
   let o = 0;
   for (const [a, b] of s) {
     if (t < a) continue;
-    const inP = glide((t - a) / 0.45);
+    // 비켜서는 부품이 반쯤 물러난 뒤에 나타난다 — 같이 나타나면 새 부품이 옆 부품 위에 겹쳐 보였다
+    const wait = plan.emerged?.has(`${id}@${a}`) || a <= plan.from + 0.01 ? 0 : MOVE_SEC * 0.4;
+    const inP = glide((t - a - wait) / 0.45);
     const outP = t >= b ? glide((t - b) / 0.35) : 0;
     o = Math.max(o, inP * (1 - outP));
   }
