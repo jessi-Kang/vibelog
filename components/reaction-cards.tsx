@@ -17,14 +17,14 @@ const VERDICT = {
   bad: { ko: "빗나감", en: "Missed", cls: "bg-warn-soft text-warn" },
 } as const;
 
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function kstMd(iso: string): string {
   const t = new Date(new Date(iso).getTime() + 9 * 3600_000);
   return Number.isNaN(t.getTime()) ? "" : t.toISOString().slice(0, 10);
 }
 
-function fmtVal(m: Pick<ReactionMetric, "key">, v: number, en: boolean): string {
+export function fmtVal(m: Pick<ReactionMetric, "key">, v: number, en: boolean): string {
   const n = METRIC_NAME[m.key];
   const unit = en ? n.unitEn : n.unit;
   const num = Number.isInteger(v) ? fmtNum(v) : String(v);
@@ -35,7 +35,9 @@ export function ReactionCards({ items, en }: { items: ChannelReaction[]; en: boo
   if (!items.length) return null;
   return (
     <ul className="m-0 mt-5 flex list-none flex-col gap-3 p-0">
-      {items.map((r, i) => (
+      {items.map((r, i) => {
+        const intent = en ? r.intentEn : r.intent;
+        return (
         <li key={i} className="rounded-lg border border-line bg-panel p-3 md:p-5">
           <p className="m-0 flex flex-wrap items-baseline gap-x-2 text-sm">
             <span className="font-mono tabular-nums text-muted">{kstMd(r.postedAt)}</span>
@@ -44,11 +46,11 @@ export function ReactionCards({ items, en }: { items: ChannelReaction[]; en: boo
               <PhraseText text={captionTitle((en && r.captionEn) || r.caption)} />
             </span>
           </p>
-          {/* 하려던 것은 보낸 쪽이 한국어로 적은 것만 있어 영어 화면에는 두지 않는다 */}
-          {!en && r.intent && (
+          {/* 영어판(intentEn)이 없는 지난 기록은 영어 화면에서 비운다 — 한국어를 그대로 내지 않는다 */}
+          {intent && (
             <p className="m-0 mt-2 text-sm leading-relaxed text-ink-soft [overflow-wrap:anywhere]">
-              <span className="mr-1.5 text-muted">시험한 것</span>
-              {r.intent}
+              <span className="mr-1.5 text-muted">{en ? "Tested" : "시험한 것"}</span>
+              {intent}
             </p>
           )}
           <dl className="m-0 mt-3 grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-3">
@@ -78,7 +80,8 @@ export function ReactionCards({ items, en }: { items: ChannelReaction[]; en: boo
             </InfoNote>
           )}
         </li>
-      ))}
+        );
+      })}
     </ul>
   );
 }

@@ -234,7 +234,7 @@ AI로 콘텐츠를 만들고 올리는 일을 기록합니다.
   "하려던 것"이 있으면 그 숫자로 맞았는지 한 문장으로 짚습니다. 숫자가 말하지 않는 것은 "아직 알 수 없습니다"로 둡니다.
   게시물은 날짜와 캡션 첫머리로 짚습니다 (이 글 옆 번호는 이번 글의 게시물에만 붙습니다).
   판정을 말하는 문장 하나씩만 표시합니다: 잘됨은 ==문장==, 빗나감은 !!문장!!. 섹션 전체에서 많아야 3곳, 표시 안에는 굵게·링크를 넣지 않습니다.
-  비슷함과 판정 없는 값에는 표시를 하지 않습니다.
+  비슷함과 판정 없는 값에는 판정 표시를 하지 않습니다.
 "## 다음 할 것" — 의도나 기록에서 다음에 해 볼 것이 보이면 한두 문장. 없으면 섹션을 빼지 말고
   "다음 게시물을 올린 뒤에 정합니다"처럼 짧게 씁니다.
 영어(en)는 "## What I did", "## Why", "## Reactions", "## Next up". 영어판도 같은 자리에 같은 표시를 씁니다.
@@ -262,7 +262,8 @@ ${TITLE_RULE}
 ${HEADING_RULE}
 
 ${HIGHLIGHT_RULE}
-- "## 반응" 섹션은 이 형광펜 대신 위 판정 표시(==잘됨==·!!빗나감!!)만 씁니다.
+- "## 반응" 섹션은 이 형광펜 대신 위 판정 표시(==잘됨==·!!빗나감!!)만 씁니다. 잘됨·빗나감 판정이 하나도 없는 반응 섹션은
+  다른 섹션처럼 읽을 곳 하나를 ==구절==로 칠합니다.
 
 ${FLAVOR_RULE}
 
@@ -501,6 +502,7 @@ export function channelPostText(slug: string, date: string, name: string, platfo
               caption: r.caption,
               ...(reactionCaptionsEn[i] ? { captionEn: reactionCaptionsEn[i] } : {}),
               ...(r.intent ? { intent: r.intent } : {}),
+              ...(r.intentEn ? { intentEn: r.intentEn } : {}),
               baseCount: r.baseCount,
               metrics: r.metrics,
             })),

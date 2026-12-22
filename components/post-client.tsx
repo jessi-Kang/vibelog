@@ -23,6 +23,7 @@ import { remarkTerms } from "@/lib/remark-terms";
 import { remarkHighlight } from "@/lib/remark-highlight";
 import { limitHighlights } from "@/lib/term-marker";
 import { remarkPostRefs } from "@/lib/remark-post-refs";
+import { PhraseText } from "./phrase-text";
 import { ReactionCards } from "./reaction-cards";
 import type { ChannelReaction } from "@/lib/content";
 import { TermTip } from "./term-tip";
@@ -36,7 +37,9 @@ import { POST_COVER, PlayMark, StackMark, postMedia } from "./channel-posts-grid
 import { isPlayable, isWidePost, playLabel, postPlatformName, videoKindName } from "@/lib/channel-post-kind";
 import { Arrow, Card, ChevronDown, ChevronRight, EmptyState, FailMark, SectionHeader, ShortMark, materialMeta } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
+import { wlogId, type WorklogItem } from "@/lib/worklog";
 import { CommitPeek } from "./commit-peek";
+import { sourceGroups, SourceLog, SourcePeek } from "./source-log";
 import { materialLabel } from "@/lib/source-count";
 import { newsItems } from "@/lib/news-commits";
 import { LabNoteCard, type LabNote } from "./lab-note-card";
@@ -111,7 +114,7 @@ export interface PostData {
   /** 프로젝트 소개 글 — 커밋이 아니라 레포 코드를 읽고 쓴 그 프로젝트의 첫 글 (scripts/intro.ts) */
   intro?: boolean;
   /** 채널로그 — 커밋 대신 SNS 게시물로 쓴 글 (scripts/channel-log.ts) */
-  channel?: { platform: string; posts: ChannelPost[]; reactions?: ChannelReaction[] };
+  channel?: { platform: string; posts: ChannelPost[]; reactions?: ChannelReaction[]; worklog?: WorklogItem[] };
   /** 랩로그 — 실험실 주제의 메모로 쓴 글 (scripts/lab-log.ts) */
   lab?: { notes: LabNote[]; research?: { id: string; at: string; title: string; titleEn?: string }[] };
   /** 화면에 쓰는 프로젝트 이름과, 소개 글이 코드를 읽고 쓴 프로젝트 설명 */
@@ -409,6 +412,8 @@ export function PostClient({
   // 캡션은 원문이 한국어다 — 영어로 읽는 중이면 번역한 첫 줄을 쓴다 (없으면 원문)
   const captionOf = (p: ChannelPost) => (en ? (p.captionEn ?? p.caption) : p.caption);
   const channelPosts = shownChannelPosts;
+  const [openSources, setOpenSources] = useState<string | null>(null);
+  const hasVerdict = Boolean(post.channel?.reactions?.some((r) => r.metrics.some((m) => m.verdict === "good" || m.verdict === "bad")));
   const kindOf = (p: ChannelPost) =>
     isPlayable(p) ? videoKindName(p, en) : p.type === "reel" ? (en ? "Reel" : "릴스") : p.slides ? multiKind(p.slides.length, p.slides.filter((x) => x.video).length, en) : p.count ? multiKind(p.count, 0, en) : p.type === "post" ? (en ? "Photo" : "사진") : en ? "Post" : "게시물";
   const openChannelPost = (p: (typeof channelPosts)[number]) => {
@@ -416,6 +421,23 @@ export function PostClient({
     const m = postMedia(p, captionOf(p));
     if (m) setMedia({ ...m, ...visibility });
   };
+  // 이 글의 소스 — 글 머리 "소스 N" 말풍선과 글 아래 접힌 묶음이 같은 목록을 쓴다 (components/source-log.tsx)
+  const sources = sourceGroups({
+    en,
+    posts: channelPosts.map((p) => ({
+      kind: kindOf(p),
+      text: captionOf(p),
+      n: p.n,
+      at: p.postedAt,
+      ...(isPlayable(p) || p.image ? { onOpen: () => openChannelPost(p) } : {}),
+    })),
+    worklog: (post.channel?.worklog ?? [])
+      .filter((w) => admin || !live.wlog.has(wlogId(post.repo, w.key)))
+      .map((w) => ({ ...w, href: hidden ? `/private/channels/${post.repo}?tab=worklog&open=${w.key}` : `/channels/${post.repo}/worklog?open=${w.key}` })),
+    reactions: post.channel?.reactions ?? [],
+    notes: shownLabNotes,
+    research: post.lab?.research ?? [],
+  });
   // 본문 "게시물 1" 칩의 짝 — 글 모델이 본 순서(올린 순서, 숨긴 것 포함)대로 채널 번호를 둔다
   const refPosts = post.channel ? [...post.channel.posts].sort((x, y) => x.postedAt.localeCompare(y.postedAt)) : [];
   const postRefs: PostRefs | null = refPosts.length
@@ -541,6 +563,13 @@ export function PostClient({
                   total={post.shas?.length ?? 0}
                   en={en}
                   msgOf={msgOf}
+                />
+              ) : i === 0 && sources.length > 0 ? (
+                <SourcePeek
+                  label={m}
+                  groups={sources}
+                  en={en}
+                  onAll={post.channel ? () => setOpenSources((k) => k ?? sources[0].key) : undefined}
                 />
               ) : (
                 m
@@ -697,7 +726,8 @@ export function PostClient({
               {post.channel && Boolean(s.reaction || post.channel.reactions?.length) && (
                 <div>
                   <H id="reaction">{headings.reaction ?? (en ? "Reactions" : "반응")}</H>
-                  {s.reaction && <Body md={s.reaction} figures={[]} en={en} highlight />}
+                  {/* 판정 색은 잘됨·빗나감이 있는 글에서만 — 값만 적은 반응 섹션은 다른 섹션처럼 읽을 곳을 칠한다 */}
+                  {s.reaction && <Body md={s.reaction} figures={[]} en={en} highlight={hasVerdict} />}
                   {post.channel.reactions && <ReactionCards items={post.channel.reactions} en={en} />}
                 </div>
               )}
@@ -811,7 +841,7 @@ export function PostClient({
                   <span className="font-mono text-2xs text-muted">{new Date(new Date(p.postedAt).getTime() + 9 * 3600_000).toISOString().slice(0, 10)}</span>
                   {p.hidden && <HiddenChip by="cpost" />}
                 </span>
-                <span className="line-clamp-3 font-sans text-sm leading-normal text-ink-soft">{captionTitle(caption)}</span>
+                <span className="line-clamp-3 font-sans text-sm leading-normal text-ink-soft [overflow-wrap:anywhere]"><PhraseText text={captionTitle(caption)} /></span>
                 {p.permalink && (
                   <a
                     href={p.permalink}
@@ -837,7 +867,7 @@ export function PostClient({
   // 이 글이 읽은 리서치 — 길어서 카드로 펴지 않고 한 줄씩, 누르면 리서치 페이지로 간다 (12/13)
   const labResearch = post.lab?.research ?? [];
   const labAside = (labNotes.length > 0 || labResearch.length > 0) && (
-    <aside className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
+    <aside id="sources" className="mx-auto flex w-full max-w-[680px] scroll-mt-20 flex-col gap-3.5 lg:sticky lg:top-[90px] lg:mx-0 lg:max-w-none">
       {labResearch.length > 0 && (
         <>
           <h2 className="m-0 text-md font-bold text-ink">{en ? `Research in this log · ${labResearch.length}` : `이 글이 읽은 리서치 ${labResearch.length}편`}</h2>
@@ -1041,7 +1071,8 @@ export function PostClient({
           </Card>
         </section>
       )}
-      {/* 채널로그의 원료(게시물)는 쇼츠 자리에 번호를 붙여 하나씩 둔다 — 위 channelAside */}
+      {/* 채널로그의 원료 — 게시물은 쇼츠 자리에도 하나씩 있지만(위 channelAside) 작업 기록은 글에서 볼 길이 없었다 (12/22) */}
+      {post.channel && sources.length > 0 && <SourceLog groups={sources} open={openSources} setOpen={setOpenSources} en={en} />}
       {/* 숨긴 글에는 댓글을 두지 않는다 — 방문자가 볼 수 없는 글이다 */}
       {!hidden && <Comments postId={postId(post.repo, post.date)} />}
       {/* 이어 읽기 — 홈에서 최근 글을 보고 들어온 사람이 홈으로 돌아가지 않고 다음 글로 간다.

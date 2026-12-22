@@ -76,8 +76,8 @@ const SECTIONS: Section[] = [
         en: "When you vibe-code your way through projects, the making of them ends up scattered across commits, posts and notes in AI chats. And when I try to write the journal myself, it lasts a day or two before I stop.",
       },
       {
-        ko: "그래서 기록을 아예 AI에게 맡기는 실험을 시작했습니다. 저는 평소처럼 만들기만 하고, 자동화가 제가 남긴 기록을 읽어 제작기를 대신 씁니다. 이 사이트가 그 실험의 첫 번째 대상이고, 이 사이트를 만드는 과정 자체가 첫 콘텐츠입니다.",
-        en: "So this is an experiment in handing the journal to AI. I just build as usual; automation reads what I leave behind and writes the build log for me. This site is the experiment's first subject — the process of building it is the first content.",
+        ko: "그래서 기록을 아예 AI에게 맡기는 실험을 시작했습니다. ==저는 평소처럼 만들기만 하고, 자동화가 제가 남긴 기록을 읽어 제작기를 대신 씁니다.== 이 사이트가 그 실험의 첫 번째 대상이고, 이 사이트를 만드는 과정 자체가 첫 콘텐츠입니다.",
+        en: "So this is an experiment in handing the journal to AI. ==I just build as usual; automation reads what I leave behind and writes the build log for me.== This site is the experiment's first subject — the process of building it is the first content.",
       },
     ],
   },
@@ -90,8 +90,8 @@ const SECTIONS: Section[] = [
         en: "Records come in three ways. Projects that build code send commit messages, changed files, PRs and work-session summaries. Social channels I run with AI, without GitHub, send a record with every post: the caption, the format, what I meant to do with it, and the instructions I gave the AI that made it; the post itself shows up on the channel page right away. Records that are neither go to the lab, sorted by topic. The first topic is what I've learned working and playing with AI, and it gets the one-line notes and screenshots I leave in the AI chat I work in, plus research that starts from those notes.",
       },
       {
-        ko: "AI가 그 기록을 읽고 한국어와 영어로 글을 씁니다. [[devlog]]는 매일 새벽 4시에 하루치 커밋으로 쓰고, [[channellog]]와 [[lablog]]는 게시물이나 메모가 한 이야기로 묶이면 그때 씁니다. 채널로그에는 올린 지 일주일이 지난 게시물의 반응을 같은 형식의 앞 게시물들과 비교한 결과도 들어갑니다.",
-        en: "AI reads those records and writes posts in Korean and English: the [[devlog]] every day at 4am from the day's commits, and the [[channellog]] and [[lablog]] once the posts or notes tell one story. A channel log also reports how posts did after their first week, compared with earlier posts of the same format.",
+        ko: "AI가 그 기록을 읽고 한국어와 영어로 글을 씁니다. ==[[devlog]]는 매일 새벽 4시에 하루치 커밋으로 쓰고, [[channellog]]와 [[lablog]]는 게시물이나 메모가 한 이야기로 묶이면 그때 씁니다.== 채널로그에는 올린 지 일주일이 지난 게시물의 반응을 같은 형식의 앞 게시물들과 비교한 결과도 들어갑니다.",
+        en: "AI reads those records and writes posts in Korean and English: ==the [[devlog]] every day at 4am from the day's commits, and the [[channellog]] and [[lablog]] once the posts or notes tell one story==. A channel log also reports how posts did after their first week, compared with earlier posts of the same format.",
       },
       {
         ko: "화면에서 달라진 것이 있는 날에는 데브로그를 [[shorts]]로도 만듭니다. 같은 프로젝트의 쇼츠는 일주일에 한 편까지입니다. 대본을 뽑고, 제 AI 보이스로 내레이션을 입히고, 실제 배포된 화면을 녹화해 합칩니다. 아직 공개하지 않은 프로젝트는 화면을 녹화하지 않고 그림과 다이어그램으로만 만듭니다. 채널로그는 글 옆에 그 글이 다룬 게시물을 올린 순서대로 놓습니다.",

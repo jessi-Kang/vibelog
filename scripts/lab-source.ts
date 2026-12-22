@@ -26,7 +26,7 @@
  *     품을 물음을 묻고 바로 답하기)을 따른다 (12/21 — 처음 쓴 리서치 두 편이 "~습니다"로만 끝나 밋밋했다). 반응·짐작은 메모에 있는 것만 쓴다.
  *     랩로그는 주제마다 하루 한 편이라(주소가 주제/날짜) 같은 날 글이 이미 있으면 post가 거절한다 — 글.json을 두고 다음 날 올린다.
  *     글.json: {notes: [메모 id…], title, titleEn, summary, summaryEn, ko, en, images?: [{note, pic?, section, after, caption, captionEn}]}
- *     본문·리서치·메모에 형광펜(==구절==)을 칠할 때는 scripts/generate.ts HIGHLIGHT_RULE을 따른다 — 섹션·메모마다 많아야 하나, 없어도 된다.
+ *     본문·리서치·메모에 형광펜(==구절==)을 칠할 때는 scripts/generate.ts HIGHLIGHT_RULE을 따른다 — 200자가 넘는 섹션마다 하나(빠지면 올리지 않는다), 메모는 칠할 결론이 있을 때만.
  *       ko·en은 content/lab/<주제>/*.md 본문과 같은 꼴(`## 뭘 했나 | 소제목`·`## 왜 | …`, 메모에 계획이 있을 때만 `## 다음 할 것`,
  *       영어는 `## What I did | …`). 존댓말, 말하는 사람은 "저". 메모에 없는 것은 쓰지 않는다. images.note는 notes 순번(1부터),
  *       section은 did·why·next, after는 그 섹션의 문단 순번 — 크기·표시 자리는 메모에 적힌 값을 그대로 쓴다.
@@ -48,7 +48,7 @@ import { deleteLab, listLab, LAB_PENDING, LAB_REVIEW, putPendingMedia, putPendin
 import { countNotes, labPostText, LAB_STATE_FILE, loadSources, MIN_LAB_NOTES, pickLabWindow, type GeneratedLab, type LabState } from "./lab-log";
 import { checkSafety } from "./safety";
 import { headingsOf, postShapeHits, titlesBefore } from "./post-shape";
-import { shapeGate, styleGate } from "./session-gates";
+import { highlightGate, shapeGate, styleGate } from "./session-gates";
 import { writeRunSection } from "./run-log";
 import { parseResearch, RESEARCH_ID_RE } from "../lib/lab-research";
 import { allLabTopics } from "../lib/lab";
@@ -85,6 +85,8 @@ async function research(topic: string, file: string) {
   const raw = fs.readFileSync(file, "utf8");
   const { data, content } = matter(raw);
   styleGate("리서치", String(data.title ?? ""), String(data.summary ?? ""), String(data.question ?? ""), content, typeof data.titleEn === "string" ? data.titleEn : undefined, ...(Array.isArray(data.images) ? data.images.map((x: { caption?: string }) => x?.caption) : []));
+  const [ko, en] = content.split("<!-- en -->");
+  highlightGate("리서치", ko, en);
   shapeGate("리서치", postShapeHits({ title: String(data.title ?? ""), headings: headingsOf(content) }, []));
   data.at = typeof data.at === "string" ? data.at : new Date().toISOString();
   data.id = typeof data.id === "string" && RESEARCH_ID_RE.test(data.id) ? data.id : `r-${stamp(new Date(String(data.at)))}-${rand()}`;
@@ -141,6 +143,7 @@ async function post(topic: string, file: string) {
   const images = (Array.isArray(draft.images) ? draft.images : []).filter((x) => x && Number.isInteger(x.note) && x.note >= 1 && x.note <= notes.length);
   const d = { ...(draft as GeneratedLab), held: [], images };
   styleGate("랩로그", d.title, d.summary, d.ko, d.titleEn, d.summaryEn, d.en, ...images.map((x) => x.caption));
+  highlightGate("랩로그", d.ko, d.en);
   shapeGate("랩로그", postShapeHits({ title: d.title, titleEn: d.titleEn, headings: headingsOf(d.ko) }, titlesBefore(date), titlesBefore(date, { en: true })));
   const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...images.map((x) => `${x.caption}\n${x.captionEn ?? ""}`)].join("\n\n"));
   if (out.flags.length) throw new Error(`안전 검사에 걸렸습니다: ${out.flags.join(", ")} — 고쳐서 다시 올린다`);

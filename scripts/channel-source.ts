@@ -15,6 +15,7 @@
  *   npx tsx scripts/channel-source.ts post <채널> <글.json>
  *     글.json: {posts: [게시물 열쇠…], worklog?: [작업 기록 열쇠…], title, titleEn, summary, summaryEn, ko, en,
  *       captionsEn: [posts와 같은 순서의 캡션 첫 줄 영어], reactionCaptionsEn?: [반응 판정 순서의 캡션 영어],
+ *       reactionIntentsEn?: [반응 판정 순서의 "하려던 것" 영어 — 하려던 것이 없는 게시물은 ""],
  *       worklogEn?: {열쇠: {textEn, whyEn?}} (보낸 쪽 영어판이 없는 작업 기록만),
  *       images?: [캡처 — 기록에 딸린 그림에 테두리], figures?: [다이어그램] (꼴과 기준은 scripts/channel-pictures.ts)}
  *     세션이 쓰므로 번역도 세션이 한다 — 이 명령은 모델을 부르지 않는다.
@@ -55,7 +56,7 @@ import {
 import { recentDevlogShapes } from "./recent-shapes";
 import { headingsOf, postShapeHits, titlesBefore } from "./post-shape";
 import { checkSafety } from "./safety";
-import { shapeGate, styleGate } from "./session-gates";
+import { highlightGate, shapeGate, styleGate } from "./session-gates";
 import { writeRunSection } from "./run-log";
 import { channelFigures, channelImages, splitStacked } from "./channel-pictures";
 
@@ -119,6 +120,7 @@ async function post(slug: string, file: string) {
     worklog?: unknown;
     captionsEn?: unknown;
     reactionCaptionsEn?: unknown;
+    reactionIntentsEn?: unknown;
     worklogEn?: Record<string, { textEn?: string; whyEn?: string }>;
     images?: unknown;
     figures?: unknown;
@@ -152,6 +154,11 @@ async function post(slug: string, file: string) {
     if (reactionCaptionsEn.length !== m.reactions.length) throw new Error(`반응 판정 ${m.reactions.length}개가 함께 실린다 — reactionCaptionsEn도 ${m.reactions.length}개여야 한다`);
     if (!/^##\s*반응/m.test(draft.ko!) || !/^##\s*Reactions/m.test(draft.en!)) throw new Error("반응 판정이 실리는 글이다 — 한국어 \"## 반응\", 영어 \"## Reactions\" 섹션을 쓴다");
   }
+  // 반응 카드의 "시험한 것" — 영어판이 없으면 영어 화면에서 그 줄이 비어 숫자만 남는다 (12/22)
+  const reactionIntentsEn = strings(draft.reactionIntentsEn);
+  if (m.reactions.some((r) => r.intent) && (reactionIntentsEn.length !== m.reactions.length || m.reactions.some((r, i) => r.intent && !reactionIntentsEn[i].trim())))
+    throw new Error(`reactionIntentsEn은 반응 판정과 같은 순서로 ${m.reactions.length}개여야 한다 — 하려던 것이 없는 게시물은 ""로 둔다`);
+  const reactions = m.reactions.map((r, i) => (r.intent ? { ...r, intentEn: reactionIntentsEn[i].trim() } : r));
   const wEn = draft.worklogEn ?? {};
   const worklogEn = worklog.flatMap((r) => {
     const given = wEn[r.key];
@@ -166,14 +173,15 @@ async function post(slug: string, file: string) {
   const images = await channelImages(draft.images, [...posts, ...worklog], d.ko, d.en, slug);
   const figures = channelFigures(draft.figures, d.ko, d.en);
   const picTexts = [...images.flatMap((x) => [x.caption, x.captionEn ?? ""]), ...figures.flatMap((f) => [f.caption, f.captionEn, f.alt, f.altEn])].filter(Boolean);
-  styleGate("채널로그", d.title, d.summary, d.ko, d.titleEn, d.summaryEn, d.en, ...captionsEn, ...reactionCaptionsEn, ...worklogEn, ...picTexts);
+  styleGate("채널로그", d.title, d.summary, d.ko, d.titleEn, d.summaryEn, d.en, ...captionsEn, ...reactionCaptionsEn, ...reactionIntentsEn, ...worklogEn, ...picTexts);
+  highlightGate("채널로그", d.ko, d.en);
   shapeGate("채널로그", postShapeHits({ title: d.title, titleEn: d.titleEn, headings: headingsOf(d.ko) }, titlesBefore(date), titlesBefore(date, { en: true })));
-  const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...captionsEn, ...m.reactions.map((r) => r.intent ?? ""), ...reactionCaptionsEn, ...worklogEn, ...picTexts].join("\n\n"));
+  const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...captionsEn, ...m.reactions.map((r) => r.intent ?? ""), ...reactionCaptionsEn, ...reactionIntentsEn, ...worklogEn, ...picTexts].join("\n\n"));
   if (out.flags.length) throw new Error(`안전 검사에 걸렸습니다: ${out.flags.join(", ")} — 고쳐서 다시 올린다`);
 
   const target = postFile(slug, date);
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, channelPostText(slug, date, m.name, m.platform, d, posts, captionsEn, m.reactions, reactionCaptionsEn, worklog, worklogEn, images));
+  fs.writeFileSync(target, channelPostText(slug, date, m.name, m.platform, d, posts, captionsEn, reactions, reactionCaptionsEn, worklog, worklogEn, images));
   if (figures.length) fs.writeFileSync(target.replace(/\.md$/, ".figures.json"), `${JSON.stringify(figures, null, 1)}\n`);
   state[slug] = nextChannelState(state[slug], m, date, posts, worklog);
   fs.writeFileSync(STATE_FILE, `${JSON.stringify(state, null, 2)}\n`);

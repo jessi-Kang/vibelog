@@ -14,6 +14,7 @@
  * 보이는 단어는 언어별로 아래 표에서 가져온다 — 문장은 KO/EN 따로 쓰고
  * 주석은 한 곳에서 관리한다.
  */
+import { HighlightText } from "@/components/highlight-text";
 import type { ReactNode } from "react";
 import { TermTip } from "./term-tip";
 import { useLang, type Lang } from "./lang";
@@ -117,12 +118,11 @@ const GLOSSARY: Record<string, Record<Lang, Entry>> = {
 };
 
 /**
- * 본문 한 문단. `[[key]]`를 말풍선 용어로 바꿔 그린다. 표시가 없으면 평범한 문단이다.
+ * 본문 한 문단. `[[key]]`를 말풍선 용어로, `==구절==`을 형광펜으로 바꿔 그린다. 표시가 없으면 평범한 문단이다.
  */
 export function AnnotatedText({ text, className }: { text: string; className?: string }): ReactNode {
   const { lang } = useLang();
-  const parts = text.split(/\[\[(\w+)\]\]/g);
-  const nodes = parts.map((part, i) => {
+  const annotate = (s: string) => s.split(/\[\[(\w+)\]\]/g).map((part, i) => {
     if (i % 2 === 0) return part;
     const entry = GLOSSARY[part]?.[lang];
     if (!entry) return part;
@@ -133,5 +133,9 @@ export function AnnotatedText({ text, className }: { text: string; className?: s
     );
   });
 
-  return <p className={className}>{nodes}</p>;
+  return (
+    <p className={className}>
+      <HighlightText text={text} render={annotate} />
+    </p>
+  );
 }
