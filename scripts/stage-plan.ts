@@ -142,22 +142,22 @@ export interface Rect {
  * 마지막 동작이 끝나기도 전에 다음 문장으로 넘어갔다 (12/22)
  */
 const PACE: Record<StageAction, { step: number; done: number }> = {
-  enter: { step: 0.65, done: 0.65 },
+  enter: { step: 0.8, done: 0.65 },
   exit: { step: 0, done: 0.3 },
-  send: { step: 1.0, done: SEND_SEC + 0.2 },
-  reject: { step: 1.6, done: 1.9 },
+  send: { step: 1.2, done: SEND_SEC + 0.2 },
+  reject: { step: 1.8, done: 1.9 },
   focus: { step: 0.8, done: 0.7 },
-  mark: { step: 0.6, done: 0.5 },
-  count: { step: 0.7, done: COUNT_SEC },
-  lock: { step: 0.7, done: 0.6 },
-  solve: { step: 1.1, done: 1.3 },
-  store: { step: 0.8, done: 0.7 },
-  erase: { step: 0.8, done: 0.7 },
+  mark: { step: 0.8, done: 0.5 },
+  count: { step: 0.9, done: COUNT_SEC },
+  lock: { step: 0.9, done: 0.6 },
+  solve: { step: 1.3, done: 1.3 },
+  store: { step: 1.0, done: 0.7 },
+  erase: { step: 1.0, done: 0.7 },
   fill: { step: 0.8, done: 0.8 },
   scroll: { step: 0.8, done: 0.9 },
 };
-/** 마지막 동작이 끝난 뒤 그 모습을 보는 시간 */
-const SETTLE_SEC = 0.7;
+/** 마지막 동작이 끝난 뒤 그 모습을 보는 시간. 0.7초로는 다 본 순간 다음 문장이 시작해 급했다 (12/22) */
+const SETTLE_SEC = 1.0;
 /** 말보다 이만큼까지만 앞서 움직인다 — 더 앞서면 말과 화면이 따로 논다. 모자란 시간은 문장 뒤 쉼으로 채운다(holdGaps) */
 const EARLY_MAX = 0.7;
 /** 나가는 부품이 새 부품을 기다리는 시간의 상한 */
