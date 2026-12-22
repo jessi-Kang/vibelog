@@ -1,5 +1,26 @@
 [
   {
+    "slug": "duskgate",
+    "color": "#968DFD",
+    "name": "duskgate",
+    "description": "안개 낀 협곡에서 등불을 지키는 640×360 도트 타워디펜스. 타워 4종과 직접 움직이는 주인공으로 8웨이브를 막는 브라우저 게임",
+    "descriptionEn": "A 640×360 pixel-art tower defense game set in a misty canyon, where you guard a lantern. Defend against eight waves using four tower types and a hero you control directly, all in your browser.",
+    "status": "building",
+    "stack": [
+      "JavaScript"
+    ],
+    "repoUrl": "https://github.com/jessi-Kang/duskgate",
+    "private": true,
+    "branch": "claude/project-thread-77a5wv",
+    "language": "JavaScript",
+    "lastActivity": "2026-12-22",
+    "weekCommits": 339,
+    "todayCommits": 0,
+    "totalCommits": 339,
+    "countsDate": "2026-12-23",
+    "theme": "signal"
+  },
+  {
     "slug": "vibelog",
     "name": "바이브 로그",
     "nameEn": "Vibelog",
@@ -26,30 +47,10 @@
     "homepage": "https://vibelog.space",
     "language": "TypeScript",
     "lastActivity": "2026-12-22",
-    "weekCommits": 601,
-    "todayCommits": 101,
+    "weekCommits": 599,
+    "todayCommits": 0,
     "totalCommits": 1692,
-    "countsDate": "2026-12-22"
-  },
-  {
-    "slug": "duskgate",
-    "color": "#968DFD",
-    "name": "duskgate",
-    "description": "안개 낀 협곡에서 등불을 지키는 640×360 도트 타워디펜스. 타워 4종과 직접 움직이는 주인공으로 8웨이브를 막는 브라우저 게임",
-    "descriptionEn": "A 640×360 pixel-art tower defense game set in a misty canyon, where you guard a lantern. Defend against eight waves using four tower types and a hero you control directly, all in your browser.",
-    "status": "building",
-    "stack": [
-      "JavaScript"
-    ],
-    "repoUrl": "https://github.com/jessi-Kang/duskgate",
-    "private": true,
-    "language": "JavaScript",
-    "lastActivity": "2026-12-22",
-    "weekCommits": 335,
-    "todayCommits": 335,
-    "totalCommits": 335,
-    "countsDate": "2026-12-22",
-    "theme": "signal"
+    "countsDate": "2026-12-23"
   },
   {
     "slug": "apart",
@@ -82,7 +83,7 @@
     "weekCommits": 22,
     "todayCommits": 0,
     "totalCommits": 329,
-    "countsDate": "2026-12-22",
+    "countsDate": "2026-12-23",
     "theme": "paper"
   },
   {
@@ -115,7 +116,7 @@
     "weekCommits": 14,
     "todayCommits": 0,
     "totalCommits": 95,
-    "countsDate": "2026-12-22",
+    "countsDate": "2026-12-23",
     "theme": "blueprint"
   },
   {
@@ -149,7 +150,7 @@
     "weekCommits": 0,
     "todayCommits": 0,
     "totalCommits": 379,
-    "countsDate": "2026-12-22",
+    "countsDate": "2026-12-23",
     "theme": "highlighter"
   },
   {
@@ -187,7 +188,7 @@
     "weekCommits": 0,
     "todayCommits": 0,
     "totalCommits": 1080,
-    "countsDate": "2026-12-22",
+    "countsDate": "2026-12-23",
     "theme": "blueprint",
     "hidden": true,
     "alias": "A"
@@ -206,7 +207,7 @@
     "weekCommits": 0,
     "todayCommits": 0,
     "totalCommits": 3,
-    "countsDate": "2026-12-22",
+    "countsDate": "2026-12-23",
     "theme": "highlighter",
     "hidden": true,
     "alias": "C"
