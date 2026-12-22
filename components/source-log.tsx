@@ -5,7 +5,7 @@
  *
  * - 글 머리 "소스 N"을 누르면(넓은 화면은 마우스를 올리면) 종류마다 개수와 앞 2개를 띄운다. 커밋과 달리 종류가 섞여 있어
  *   앞에서부터 6줄만 보이면 뒤쪽 종류가 빠진다.
- * - 글 아래 "원료 · 소스"는 종류마다 한 줄로 접어 두고 누르면 펼친다(채널로그만). 랩로그는 메모와 리서치가 글 옆 칸에
+ * - 글 아래 "원료 · source log"는 종류마다 한 줄로 접어 두고 누르면 펼친다(채널로그만). 랩로그는 메모와 리서치가 글 옆 칸에
  *   이미 있어 말풍선 끝 줄이 그 칸으로 간다.
  * - 줄을 누르면 게시물은 팝업, 작업 기록은 작업 기록 탭의 그 줄, 반응은 글의 반응 섹션으로 간다.
  */
@@ -18,6 +18,7 @@ import { plainTerms, stripHighlights } from "@/lib/term-marker";
 import { ev, track } from "@/lib/track";
 import { WORKLOG_TYPE_LABEL, type WorklogItem } from "@/lib/worklog";
 import { Peek } from "./commit-peek";
+import { PhraseText } from "./phrase-text";
 import { cap, fmtVal } from "./reaction-cards";
 import { Card, ChevronDown } from "./ui";
 
@@ -127,7 +128,10 @@ export function SourcePeek({ label, groups, en, onAll }: { label: string; groups
     <Peek
       label={label}
       event="sources"
-      footer={{ text: en ? `See all ${total} sources` : `소스 ${total}개 전부 보기`, target: "sources", onGo: onAll }}
+      footer={{
+        // 랩로그(onAll 없음)는 source log 칸이 없고 글 옆 메모 칸으로 간다
+        text: onAll ? (en ? `All ${total} sources in source log` : `source log에서 ${total}개 전부 보기`) : en ? `See all ${total} sources` : `소스 ${total}개 전부 보기`,
+        target: "sources", onGo: onAll }}
     >
       {groups.map((g, gi) => (
         <section key={g.key} className={`py-2.5 text-sm font-normal leading-snug ${gi > 0 ? "border-t border-line" : ""}`}>
@@ -138,7 +142,7 @@ export function SourcePeek({ label, groups, en, onAll }: { label: string; groups
             {g.rows.slice(0, PEEK_ROWS).map((r) => (
               <li key={r.id} className="flex gap-2.5">
                 <Kind row={r} />
-                <span className="line-clamp-2 min-w-0 text-ink-soft">{r.text}</span>
+                <span className="line-clamp-2 min-w-0 text-ink-soft [overflow-wrap:anywhere]"><PhraseText text={r.text} /></span>
               </li>
             ))}
           </ul>
@@ -154,7 +158,7 @@ function Row({ row, line }: { row: SourceRow; line: boolean }) {
     <>
       <Kind row={row} />
       <span className={`min-w-0 text-ink-soft [overflow-wrap:anywhere] ${row.href || row.onOpen ? "transition-colors duration-150 group-hover:text-ink" : ""}`}>
-        {row.text}
+        <PhraseText text={row.text} />
         <span className="ml-1.5 whitespace-nowrap text-xs tabular-nums text-muted">{row.tail}</span>
       </span>
     </>
@@ -184,7 +188,7 @@ export function SourceLog({ groups, open, setOpen, en }: { groups: SourceGroup[]
   const [all, setAll] = useState<string[]>([]);
   return (
     <section id="sources" className="flex scroll-mt-20 flex-col gap-3.5">
-      <h2 className="m-0 text-md font-bold text-ink">{en ? "Raw material · sources" : "원료 · 소스"}</h2>
+      <h2 className="m-0 text-md font-bold text-ink">{en ? "Raw material · source log" : "원료 · source log"}</h2>
       <Card inset className="px-[18px] py-1">
         {groups.map((g, gi) => {
           const on = open.includes(g.key);

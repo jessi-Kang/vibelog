@@ -23,6 +23,7 @@ import { remarkTerms } from "@/lib/remark-terms";
 import { remarkHighlight } from "@/lib/remark-highlight";
 import { limitHighlights } from "@/lib/term-marker";
 import { remarkPostRefs } from "@/lib/remark-post-refs";
+import { PhraseText } from "./phrase-text";
 import { ReactionCards } from "./reaction-cards";
 import type { ChannelReaction } from "@/lib/content";
 import { TermTip } from "./term-tip";
@@ -838,7 +839,7 @@ export function PostClient({
                   <span className="font-mono text-2xs text-muted">{new Date(new Date(p.postedAt).getTime() + 9 * 3600_000).toISOString().slice(0, 10)}</span>
                   {p.hidden && <HiddenChip by="cpost" />}
                 </span>
-                <span className="line-clamp-3 font-sans text-sm leading-normal text-ink-soft [overflow-wrap:anywhere]">{captionTitle(caption)}</span>
+                <span className="line-clamp-3 font-sans text-sm leading-normal text-ink-soft [overflow-wrap:anywhere]"><PhraseText text={captionTitle(caption)} /></span>
                 {p.permalink && (
                   <a
                     href={p.permalink}
