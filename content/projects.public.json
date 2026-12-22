@@ -13,6 +13,11 @@
     }
   },
   {
+    "slug": "duskgate",
+    "name": "duskgate",
+    "color": "#968DFD"
+  },
+  {
     "slug": "apart",
     "name": "아파트 감별사",
     "nameEn": "Apartment Authenticator",
