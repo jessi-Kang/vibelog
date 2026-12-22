@@ -33,6 +33,8 @@ export interface Project {
   /** 소개 글이 코드를 읽고 쓴 프로젝트 설명 한두 문장 — 글 제목 아래에 붙고, 누르면 소개 글로 간다 */
   about?: string;
   aboutEn?: string;
+  /** about이 만든 사람이 고친 GitHub 설명에서 왔다 (lib/project-about.ts) */
+  aboutFromRepo?: boolean;
   /** 프로젝트 아이콘 (Tabler outline) — 소개 글이 고른다 (lib/project-icon.ts) */
   icon?: import("./project-icon").ProjectIcon;
   description: string;

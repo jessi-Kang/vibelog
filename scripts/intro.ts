@@ -547,8 +547,11 @@ export function saveIntroMeta(repo: string, it: Intro): void {
     if (it.nameEn) p.nameEn = it.nameEn;
   }
   // 설명 한 줄은 글 제목 아래에 그냥 글자로 붙는다 — 표시가 섞였으면 괄호 표기로
-  p.about = plainTerms(it.about);
-  p.aboutEn = plainTerms(it.aboutEn);
+  // 만든 사람이 고친 GitHub 설명을 쓰는 프로젝트는 그대로 둔다 (lib/project-about.ts)
+  if (!p.aboutFromRepo) {
+    p.about = plainTerms(it.about);
+    p.aboutEn = plainTerms(it.aboutEn);
+  }
   if (it.icon) p.icon = it.icon;
   fs.writeFileSync(PROJECTS_FILE, JSON.stringify(list, null, 2) + "\n");
   writePublicProjects();

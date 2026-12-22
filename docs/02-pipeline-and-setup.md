@@ -126,7 +126,7 @@ vibelog/
 ## 3. 각 프로젝트 레포 쪽 규약 (최소)
 
 - topic `vibelog` (필수)
-- description 채우기 (카드에 그대로 씀)
+- description 채우기 (카드에 그대로 씀. 나중에 고치면 소개 글이 쓴 설명보다 앞선다)
 - homepage(About Website)는 **안 채워도 된다** — 자동 감지 순서:
   ① About Website (채우면 언제나 우선 — 커스텀 도메인 의도용)
   ② Vercel API — 시크릿 `VERCEL_TOKEN`(+`VERCEL_TEAM_ID`)이 있으면, GitHub 연결이
