@@ -251,10 +251,10 @@ ${englishRulesForPrompt()}
   beats: 부품이 무엇을 할지 [{"at","atEn","do","item","to","value"}]. at은 ko 문장에 있는 단어 그대로, atEn은 en 문장에 있는 단어 그대로 —
     그 단어를 말하는 순간 일어난다. 한 문장에 동작 2–4개, 문장 앞부분에 몰지 말고 말하는 순서대로 퍼뜨린다.
     do는 ${STAGE_ACTIONS.join(", ")} 중 하나다:
-    enter(그 단어에서 들어온다 — enter가 없는 부품은 문장 시작에 이미 있다), exit(나간다), send(item에서 to로 문서가 연결선을 따라 간다 — "계속·여러 번" 보낸다고 말하면 value에 보내는 횟수(4까지)를 넣어 문서가 이어 간다),
+    enter(그 단어에서 들어온다 — enter가 없는 부품은 문장 시작에 이미 있다. 다른 부품에서 만들어져 나오는 것이면 to에 그 부품 id — 통과 표시가 CAPTCHA에서 나오듯), exit(나간다), send(item에서 to로 문서가 연결선을 따라 간다 — "계속·여러 번" 보낸다고 말하면 value에 보내는 횟수(4까지)를 넣어 문서가 이어 간다),
     reject(item에서 to로 보낸 문서가 받는 쪽 앞의 벽에 부딪혀 물러난다 — 받지 않는다·막힌다·거절한다고 말할 때. 받지 않는 일에 send를 쓰면 말과 화면이 반대가 된다),
     focus(item이 화면을 채울 만큼 커지고 나머지는 물러난다 — 그 화면의 한 곳을 말할 때), mark(테두리가 강조색으로),
-    count(clock·card의 숫자가 value까지 올라간다), lock(box가 잠긴다), fill(문서 마지막 줄이 그어짐, 표·차트가 차오름), scroll(browser·table·phone 안이 내려간다).
+    count(clock·card의 숫자가 value까지 올라간다), lock(box가 잠긴다), solve(box의 문제가 풀린다 — 풀어야 한다·통과한다고 말할 때, 상자를 띄워 두기만 하지 않는다), fill(문서 마지막 줄이 그어짐, 표·차트가 차오름), scroll(browser·table·phone 안이 내려간다).
   layout("row"·"column")은 고르지 않아도 된다 — 고르지 않으면 문장마다 가로와 세로를 번갈아 둔다.
   문장이 시작할 때 화면이 비지 않게, 앞 문장에서 이어지는 부품 하나는 enter 없이 둔다.
   문장이 말하는 것을 그대로 옮긴다: "서버가 GitHub에서 문서를 받아 와 탭에 띄워요" → repo(box)·server·tab(browser),
