@@ -13,7 +13,7 @@ if [ -n "$content_files" ]; then
   # 영어판도 같은 자리에서 본다 (scripts/check-english.ts, 12/17)
   npx --no-install tsx scripts/check-english.ts --content --strict $content_files || exit 1
 fi
-# 글이 많은 섹션에 형광펜이 빠졌는지 본다 (scripts/highlight-gap.ts, 12/22)
+# 형광펜이 하나도 없는 글, 영어판에 빠진 곳을 막는다 (scripts/highlight-gap.ts, 12/22)
 mark_files=$(git diff --cached --name-only --diff-filter=AM | grep -E '^content/(devlog|channel|lab|lab-research)/.*\.md$')
 if [ -n "$mark_files" ]; then
   npx --no-install tsx scripts/highlight-gap.ts $mark_files || exit 1

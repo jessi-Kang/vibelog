@@ -5,7 +5,7 @@
 import { findStyleHits } from "./korean-style";
 import { findEnglishHits } from "./english-style";
 import { postShapeHits } from "./post-shape";
-import { highlightGaps } from "./highlight-gap";
+import { highlightGaps, highlightProblems } from "./highlight-gap";
 
 /** 한국어 문체 목록의 "강" 규칙에 걸리면 올리지 않는다 — 세션이 쓴 메모·리서치·글도 밤 실행 글과 같은 검사를 거친다.
  * 12/16 랩로그 소제목 "게시물 하나를 집어 맡겼습니다"가 검사 없이 올라가 공개됐다. */
@@ -20,8 +20,10 @@ export function shapeGate(what: string, hits: ReturnType<typeof postShapeHits>) 
   if (hits.length) throw new Error(`${what} 제목·소제목이 꼴 검사에 걸렸습니다 — 고쳐서 다시 올린다\n${hits.map((h) => `「${h.match}」 ${h.sentence}\n  → ${h.rule.why}`).join("\n")}`);
 }
 
-/** 글이 많은 섹션에 형광펜이 빠졌는지(scripts/highlight-gap.ts) — 세션이 쓴 채널로그 2편이 칠 없이 나갔다 (12/22) */
+/** 형광펜(scripts/highlight-gap.ts) — 하나도 없는 글과 영어판에 빠진 곳은 막고, 칠이 없는 긴 섹션은 알리기만 한다 (12/22) */
 export function highlightGate(what: string, ko: string, en?: string) {
-  const gaps = highlightGaps(ko, en);
-  if (gaps.length) throw new Error(`${what}의 긴 섹션에 형광펜(==구절==)이 없습니다 — 섹션마다 하나를 칠해 다시 올린다: ${gaps.join(", ")}`);
+  const problems = highlightProblems(ko, en);
+  if (problems.length) throw new Error(`${what}: ${problems.join(", ")} — 강조할 내용을 찾아 칠하고 다시 올린다`);
+  const gaps = highlightGaps(ko);
+  if (gaps.length) console.log(`${what}에서 형광펜이 없는 긴 섹션: ${gaps.join(", ")} — 강조할 내용이 있는지 다시 읽어 본다 (없으면 그대로 둔다)`);
 }
