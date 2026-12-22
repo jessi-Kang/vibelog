@@ -412,7 +412,7 @@ export function PostClient({
   // 캡션은 원문이 한국어다 — 영어로 읽는 중이면 번역한 첫 줄을 쓴다 (없으면 원문)
   const captionOf = (p: ChannelPost) => (en ? (p.captionEn ?? p.caption) : p.caption);
   const channelPosts = shownChannelPosts;
-  const [openSources, setOpenSources] = useState<string[]>([]);
+  const [openSources, setOpenSources] = useState<string | null>(null);
   const kindOf = (p: ChannelPost) =>
     isPlayable(p) ? videoKindName(p, en) : p.type === "reel" ? (en ? "Reel" : "릴스") : p.slides ? multiKind(p.slides.length, p.slides.filter((x) => x.video).length, en) : p.count ? multiKind(p.count, 0, en) : p.type === "post" ? (en ? "Photo" : "사진") : en ? "Post" : "게시물";
   const openChannelPost = (p: (typeof channelPosts)[number]) => {
@@ -568,7 +568,7 @@ export function PostClient({
                   label={m}
                   groups={sources}
                   en={en}
-                  onAll={post.channel ? () => setOpenSources(sources.map((g) => g.key)) : undefined}
+                  onAll={post.channel ? () => setOpenSources((k) => k ?? sources[0].key) : undefined}
                 />
               ) : (
                 m

@@ -5,7 +5,7 @@
  *
  * - 글 머리 "소스 N"을 누르면(넓은 화면은 마우스를 올리면) 종류마다 개수와 앞 2개를 띄운다. 커밋과 달리 종류가 섞여 있어
  *   앞에서부터 6줄만 보이면 뒤쪽 종류가 빠진다.
- * - 글 아래 "원료 · source log"는 종류마다 한 줄로 접어 두고 누르면 펼친다(채널로그만). 랩로그는 메모와 리서치가 글 옆 칸에
+ * - 글 아래 "원료 · source log"는 종류마다 숫자 칸을 나란히 두고, 누른 칸의 목록 하나만 아래에 펼친다(채널로그만). 랩로그는 메모와 리서치가 글 옆 칸에
  *   이미 있어 말풍선 끝 줄이 그 칸으로 간다.
  * - 줄을 누르면 게시물은 팝업, 작업 기록은 작업 기록 탭의 그 줄, 반응은 글의 반응 섹션으로 간다.
  */
@@ -130,7 +130,7 @@ export function SourcePeek({ label, groups, en, onAll }: { label: string; groups
       event="sources"
       footer={{
         // 랩로그(onAll 없음)는 source log 칸이 없고 글 옆 메모 칸으로 간다
-        text: onAll ? (en ? `All ${total} sources in source log` : `source log에서 ${total}개 전부 보기`) : en ? `See all ${total} sources` : `소스 ${total}개 전부 보기`,
+        text: onAll ? (en ? "Browse by type in source log" : "source log에서 종류별로 보기") : en ? `See all ${total} sources` : `소스 ${total}개 전부 보기`,
         target: "sources", onGo: onAll }}
     >
       {groups.map((g, gi) => (
@@ -184,36 +184,45 @@ function Row({ row, line }: { row: SourceRow; line: boolean }) {
   return <div className={cls}>{body}</div>;
 }
 
-export function SourceLog({ groups, open, setOpen, en }: { groups: SourceGroup[]; open: string[]; setOpen: (keys: string[]) => void; en: boolean }) {
+export function SourceLog({ groups, open, setOpen, en }: { groups: SourceGroup[]; open: string | null; setOpen: (key: string | null) => void; en: boolean }) {
   const [all, setAll] = useState<string[]>([]);
   return (
     <section id="sources" className="flex scroll-mt-20 flex-col gap-3.5">
       <h2 className="m-0 text-md font-bold text-ink">{en ? "Raw material · source log" : "원료 · source log"}</h2>
-      <Card inset className="px-[18px] py-1">
-        {groups.map((g, gi) => {
-          const on = open.includes(g.key);
-          const rows = all.includes(g.key) ? g.rows : g.rows.slice(0, PAGE);
-          const more = rows.length < g.rows.length;
-          return (
-            <div key={g.key} className={gi > 0 ? "border-t border-line" : ""}>
+      <div className="flex flex-col gap-2">
+        <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${groups.length}, minmax(0, 1fr))` }}>
+          {groups.map((g) => {
+            const on = open === g.key;
+            return (
               <button
+                key={g.key}
                 type="button"
+                aria-label={`${g.name} ${g.rows.length}`}
                 aria-expanded={on}
                 aria-controls={`sources-${g.key}`}
                 onClick={() => {
                   if (!on) track("sources", { how: "fold" });
-                  setOpen(on ? open.filter((k) => k !== g.key) : [...open, g.key]);
+                  setOpen(on ? null : g.key);
                 }}
-                className="group flex min-h-12 w-full cursor-pointer items-center gap-2 text-left text-sm"
+                className={`group relative flex cursor-pointer flex-col gap-1 rounded-md border px-3.5 py-3 text-left transition-colors duration-150 ${on ? "border-accent bg-panel2" : "border-line bg-panel hover:bg-panel2"}`}
               >
-                <span className="font-bold text-ink">{g.name}</span>
-                <span className="tabular-nums text-muted">{g.rows.length}</span>
+                <span className="text-lg font-bold leading-none tabular-nums text-ink">{g.rows.length}</span>
+                <span className="whitespace-nowrap text-xs text-ink-soft">{g.name}</span>
+                {/* 360 미만에서는 이름 옆에 자리가 없어 숫자 줄로 올린다 */}
                 <ChevronDown
                   size={16}
-                  className={`ml-auto text-muted transition-[transform,color] duration-150 group-hover:text-ink motion-reduce:transition-none ${on ? "rotate-180" : ""}`}
+                  className={`absolute bottom-3 right-3 text-muted transition-[transform,color] duration-150 group-hover:text-ink motion-reduce:transition-none max-[359px]:bottom-auto max-[359px]:top-3 ${on ? "rotate-180" : ""}`}
                 />
               </button>
-              <div id={`sources-${g.key}`} hidden={!on} className="pb-2">
+            );
+          })}
+        </div>
+        {groups.map((g) => {
+          const rows = all.includes(g.key) ? g.rows : g.rows.slice(0, PAGE);
+          const more = rows.length < g.rows.length;
+          return (
+            <div key={g.key} id={`sources-${g.key}`} hidden={open !== g.key}>
+              <Card inset className="px-[18px] py-1">
                 {rows.map((r, i) => (
                   <Row key={r.id} row={r} line={i < rows.length - 1 || more} />
                 ))}
@@ -226,11 +235,11 @@ export function SourceLog({ groups, open, setOpen, en }: { groups: SourceGroup[]
                     {en ? `+ show all ${g.rows.length}` : `+ ${g.rows.length}개 전부 보기`}
                   </button>
                 )}
-              </div>
+              </Card>
             </div>
           );
         })}
-      </Card>
+      </div>
     </section>
   );
 }
