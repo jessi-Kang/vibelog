@@ -220,8 +220,8 @@ const LockMark: React.FC<{ th: ShortsTheme; x: number; y: number; s: number; col
     style={{ position: "absolute", left: x - 60 * s, top: y - 60 * s }}
     fill="none"
     stroke={color ?? th.accent}
-    // 키우고 줄여도 화면에서 같은 굵기(10px)
-    strokeWidth={2 / s}
+    // 키우고 줄여도 화면에서 연결선·테두리와 같은 굵기(4px)
+    strokeWidth={0.8 / s}
     strokeLinecap="round"
     strokeLinejoin="round"
   >

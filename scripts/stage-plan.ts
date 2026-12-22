@@ -135,6 +135,21 @@ function itemLabel(it: StageItem, lang: "ko" | "en"): string | undefined {
 }
 
 /** 보이는 부품들을 한 줄(넷이면 2×2)로 놓고 묶음째 가운데에 둔다 */
+/** 글자 카드 — 글자 크기는 카드 높이의 비율, 폭은 글자 폭에 양옆 여백을 더한다.
+ * 폭을 정해 두던 때는 "갱신일 12/20"이 카드를 가득 채워 테두리에 닿을 듯했다 */
+export const CARD_FONT = 0.34;
+export const CARD_PAD = 0.5;
+export function baseOf(it: StageItem, lang: "ko" | "en", value?: number): { w: number; h: number } {
+  const b = BASE[it.kind];
+  if (it.kind !== "card") return b;
+  const raw = itemLabel(it, lang) ?? "";
+  // 숫자가 올라가는 카드는 끝 값의 자릿수로 잰다 — 올라가는 동안 폭이 바뀌지 않는다
+  const text = raw.includes("#") ? raw.replace("#", value != null ? String(value) : "00") : raw;
+  const font = b.h * CARD_FONT;
+  const textW = labelWidth(text, font) - 8;
+  return { w: Math.max(b.w, textW + 2 * CARD_PAD * b.h), h: b.h };
+}
+
 export function layoutRow(items: StageItem[], lang: "ko" | "en"): Map<string, Rect> {
   const out = new Map<string, Rect>();
   const n = items.length;
@@ -142,8 +157,8 @@ export function layoutRow(items: StageItem[], lang: "ko" | "en"): Map<string, Re
   const grid = n === 4;
   const cols = grid ? [items.slice(0, 2), items.slice(2)] : [items];
   const unitW = (row: StageItem[]) =>
-    row.reduce((s, it) => s + Math.max(BASE[it.kind].w, it.kind === "card" ? 0 : labelWidth(itemLabel(it, lang))), 0);
-  const fullH = (it: StageItem) => BASE[it.kind].h + (itemLabel(it, lang) && it.kind !== "card" ? LABEL_GAP + LABEL_H : 0);
+    row.reduce((s, it) => s + Math.max(baseOf(it, lang).w, it.kind === "card" ? 0 : labelWidth(itemLabel(it, lang))), 0);
+  const fullH = (it: StageItem) => baseOf(it, lang).h + (itemLabel(it, lang) && it.kind !== "card" ? LABEL_GAP + LABEL_H : 0);
   const avail = STAGE.right - STAGE.left;
   let s = MAX_SCALE[Math.min(4, n)];
   for (const row of cols) {
@@ -158,13 +173,13 @@ export function layoutRow(items: StageItem[], lang: "ko" | "en"): Map<string, Re
   let top = STAGE.cy - totalH / 2;
   cols.forEach((row, ri) => {
     const slot = (it: StageItem) =>
-      Math.max(BASE[it.kind].w * s, it.kind === "card" ? 0 : labelWidth(itemLabel(it, lang)));
+      Math.max(baseOf(it, lang).w * s, it.kind === "card" ? 0 : labelWidth(itemLabel(it, lang)));
     const rowW = row.reduce((a, it) => a + slot(it), 0) + GAP * (row.length - 1);
     let left = STAGE.cx - rowW / 2;
     const rh = rowsH[ri] * s;
     for (const it of row) {
-      const w = BASE[it.kind].w * s;
-      const h = BASE[it.kind].h * s;
+      const w = baseOf(it, lang).w * s;
+      const h = baseOf(it, lang).h * s;
       const sw = slot(it);
       const lab = itemLabel(it, lang) && it.kind !== "card" ? LABEL_GAP + LABEL_H : 0;
       // 부품과 라벨을 한 덩어리로 줄 높이 가운데에
@@ -178,8 +193,8 @@ export function layoutRow(items: StageItem[], lang: "ko" | "en"): Map<string, Re
 }
 
 /** 확대한 부품 — 무대를 거의 채운다 */
-export function focusRect(it: StageItem): Rect {
-  const b = BASE[it.kind];
+export function focusRect(it: StageItem, lang: "ko" | "en" = "ko"): Rect {
+  const b = baseOf(it, lang);
   const s = Math.min((STAGE.right - STAGE.left - 40) / b.w, (STAGE.bottom - STAGE.top - 60) / b.h, 2.6);
   return { x: STAGE.cx, y: STAGE.cy, w: b.w * s, h: b.h * s };
 }
@@ -233,6 +248,7 @@ export interface StageEvent {
 }
 
 export interface StagePlan {
+  lang: "ko" | "en";
   /** 무대가 시작·끝나는 오디오 시각 */
   from: number;
   to: number;
@@ -316,7 +332,7 @@ export function planStage(
   }
   const to = blockEnd ?? Math.max(...[...clocks.values()].map((c) => c.end));
   for (const id of order) close(id, to);
-  return { from: from === Infinity ? 0 : from, to, items, layouts, spans, events };
+  return { lang, from: from === Infinity ? 0 : from, to, items, layouts, spans, events };
 }
 
 /** 계획의 시각 t에서 부품 자리 — 배치가 바뀔 때마다 그 순간의 자리에서 새 목표로 미끄러진다 */
@@ -326,7 +342,7 @@ export function rectAt(plan: StagePlan, id: string, t: number): Rect | undefined
   let t0 = 0;
   for (const L of plan.layouts) {
     if (L.t > t) break;
-    const r = L.focus === id ? focusRect(plan.items.get(id)!) : L.visible.has(id) ? L.rects.get(id) : undefined;
+    const r = L.focus === id ? focusRect(plan.items.get(id)!, plan.lang) : L.visible.has(id) ? L.rects.get(id) : undefined;
     if (!r) continue; // 나간 뒤에는 마지막 자리에서 흐려진다
     if (!tgt) {
       start = r;

@@ -19,6 +19,7 @@ import {
   linksAt,
   opacityAt,
   stagePlanFor,
+  CARD_FONT,
   type StageBlock,
   rectAt,
   SEND_SEC,
@@ -163,7 +164,7 @@ const Server: React.FC<PartProps> = ({ th, r, it, t, plan }) => {
 };
 
 const Lock: React.FC<{ th: ShortsTheme; size: number; o: number }> = ({ th, size, o }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke={th.accent} strokeWidth={(LINE * 24) / size * 1.6} strokeLinecap="round" strokeLinejoin="round" style={{ opacity: o }}>
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke={th.accent} strokeWidth={(LINE * 24) / size} strokeLinecap="round" strokeLinejoin="round" style={{ opacity: o }}>
     <path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" />
     <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4" />
   </svg>
@@ -291,7 +292,7 @@ const Card: React.FC<PartProps> = ({ th, r, it, t, plan, lang }) => {
   const ev = plan.events.find((e) => e.beat.item === it.id && e.beat.do === "count");
   const n = ev ? Math.round((ev.beat.value ?? 0) * c01((t - ev.t) / COUNT_SEC)) : 0;
   return (
-    <div style={{ position: "absolute", inset: 0, background: th.panel2, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT_SANS, fontWeight: 900, fontSize: r.h * 0.42, color: th.ink, whiteSpace: "nowrap" }}>
+    <div style={{ position: "absolute", inset: 0, background: th.panel2, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT_SANS, fontWeight: 900, fontSize: r.h * CARD_FONT, color: th.ink, whiteSpace: "nowrap" }}>
       {/* 한글 잉크가 줄 상자 가운데보다 아래 앉아 글자만 조금 올린다 */}
       <span style={{ transform: `translateY(${-r.h * 0.03}px)` }}>{ev ? countText(label, n) : label}</span>
     </div>
