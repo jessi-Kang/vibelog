@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import type { PostFigure } from "../scripts/figure-types";
-import { cleanCredit, cleanVideos, isBlobMedia, type PostCredit, type PostMark, type PostVideo } from "./post-video";
+import { cleanCredit, cleanPhotos, cleanVideos, isBlobMedia, type PostCredit, type PostMark, type PostVideo } from "./post-video";
 import { firstTermsOnly, plainTerms, termsOnly } from "./term-marker";
 import { aliasName, hiddenSlugs, isHiddenProject } from "./hidden-projects";
 import { allChannels, platformUrl } from "./channels";
@@ -131,7 +131,7 @@ export interface DevlogEntry {
   short?: ShortsMeta; // 이 글의 쇼츠 (있으면)
   /** 책 삽화처럼 문단 사이에 들어가는 그림. 검증을 통과한 것만 실린다 */
   figures?: PostFigure[];
-  /** 사람이 붙인 영상 — <date>.videos.json (lib/post-video.ts) */
+  /** 사람이 붙인 영상(<date>.videos.json)과 밤 실행이 고른 사진(<date>.photos.json) — lib/post-video.ts */
   videos?: PostVideo[];
   /** 이 글이 이어 가는 같은 레포 지난 글의 날짜 (frontmatter continues). 그 글이 있을 때만 */
   continues?: string;
@@ -642,6 +642,15 @@ function readVideos(dir: string, mdFile: string): PostVideo[] {
   }
 }
 
+/** <date>.photos.json — 레포 캡처에서 고른 사진 (scripts/photos.ts). 없으면 빈 배열 */
+function readPhotos(dir: string, mdFile: string): PostVideo[] {
+  try {
+    return cleanPhotos(JSON.parse(fs.readFileSync(path.join(dir, mdFile.replace(/\.mdx?$/, ".photos.json")), "utf8")));
+  } catch {
+    return [];
+  }
+}
+
 /**
  * 한 레포의 글 파일을 읽어 고친다. 배포된 서버(production)에서는 content/가 바뀌지 않으므로
  * 한 번 읽은 것을 다시 쓴다 — 글 목록이 필요한 곳(댓글 API 요청마다, 빌드 중 페이지마다)이
@@ -708,8 +717,10 @@ export function parseDevlogRaw(raw: string, r: string, f: string, opts: { dir?: 
     // 삽화는 사이드카 JSON이다 — SVG를 frontmatter에 넣으면 글이 안 읽힌다.
     // 파이프라인이 검증을 통과한 것만 쓴다 (scripts/figure-types.ts).
     const figures = dir ? readFigures(dir, f) : [];
+    // 다이어그램을 나중에 다시 그리면(figures-backfill) 사진과 같은 문단에 놓일 수 있다 — 그때는 사진을 그리지 않는다
+    const photos = dir ? readPhotos(dir, f).filter((p) => !figures.some((g) => g.section === p.section && g.after === p.after)) : [];
     // 랩로그는 메모에 붙은 캡처를 frontmatter images로 받아 영상과 같은 자리(문단 사이)에 넣는다
-    const videos = [...(dir ? readVideos(dir, f) : []), ...(typeof data.lab === "string" || typeof data.channel === "string" ? cleanVideos(data.images, { blob: opts.blob || typeof data.channel === "string" }).map((v) => ({ ...v, kind: "image" as const })) : [])];
+    const videos = [...(dir ? [...readVideos(dir, f), ...photos] : []), ...(typeof data.lab === "string" || typeof data.channel === "string" ? cleanVideos(data.images, { blob: opts.blob || typeof data.channel === "string" }).map((v) => ({ ...v, kind: "image" as const })) : [])];
     const channel = parseChannel(data);
     const lab = parseLab(data, opts.blob);
     return {

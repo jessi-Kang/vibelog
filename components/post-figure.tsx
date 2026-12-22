@@ -103,9 +103,10 @@ export function PostFigure({
  */
 export function PostVideoFigure({ video, en }: { video: Video; en: boolean }) {
   const caption = en ? (video.captionEn ?? video.caption) : video.caption;
+  const alt = en ? (video.altEn ?? video.alt) : video.alt;
   return (
     <figure className="my-7 -mx-5 flex flex-col items-center gap-3 bg-panel px-5 pb-4 pt-6 max-[359px]:-mx-4 max-[359px]:px-4 md:mx-0 md:rounded-lg md:px-6">
-      <MarkedMedia video={video} label={caption} />
+      <MarkedMedia video={video} label={alt || caption} />
       {(caption || video.credit) && (
         <figcaption
           // 사진·영상은 칸 폭을 다 쓰므로 설명도 그 폭을 따른다 — 삽화 폭(390)에 묶어 두면 1280에서
