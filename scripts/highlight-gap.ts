@@ -1,11 +1,11 @@
 /**
- * 형광펜이 빠진 긴 섹션 찾기 (12/22).
+ * 형광펜 검사 (12/22).
  *
- * 지시문이 "없으면 칠하지 않습니다"라고만 적혀 있어서, 세션이 쓴 채널로그 2편은 1,000자가 넘는데도 칠이 하나도 없이
- * 나갔고 데브로그도 긴 섹션이 여럿 비어 있었다. 글자가 많은 섹션일수록 어디를 읽을지 짚어 줘야 한다.
- *
- * 보는 것: 한국어 섹션이 LONG_SECTION자 이상인데 `==구절==`(반응 섹션은 `!!구절!!`도)이 없는가,
- * 영어판의 같은 순서 섹션에도 칠이 있는가. "다음 할 것"과 "그 밖의 소식"은 칠하지 않는 섹션이라 보지 않는다.
+ * 막는 것(highlightProblems): 긴 섹션이 있는 글에 `==구절==`(반응 섹션은 `!!구절!!`도)이 하나도 없는 것, 한국어에는 있는데
+ * 영어판 같은 순서 섹션에 없는 것. 세션이 쓴 채널로그 2편이 1,000자가 넘는데 칠이 하나도 없이 나갔다.
+ * 알리기만 하는 것(highlightGaps): LONG_SECTION자 이상인데 칠이 없는 섹션. 길이만으로 막으면 강조할 내용이 아닌 문장을
+ * 채워 넣게 된다. 다시 읽고 결과·숫자 변화·정한 것·이유가 있으면 칠하고, 없으면 비워 둔다.
+ * "다음 할 것"과 "그 밖의 소식"은 칠하지 않는 섹션이라 보지 않는다.
  *
  *   npx tsx scripts/highlight-gap.ts            # content의 글·리서치 전체
  *   npx tsx scripts/highlight-gap.ts <파일…>    # pre-commit이 올린 글만
@@ -15,7 +15,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { HIGHLIGHT_RE, plainTerms } from "../lib/term-marker";
 
-/** 이 글자 수부터 칠이 하나 있어야 한다 — 폰에서 여덟 줄 안팎 */
+/** 이 글자 수부터 다시 읽어 볼 섹션으로 알린다 — 폰에서 여덟 줄 안팎 */
 export const LONG_SECTION = 200;
 
 const SKIP = /^(다음 할 것|그 밖의 소식)/;
@@ -41,14 +41,22 @@ function sectionsOf(md: string): Sec[] {
     });
 }
 
-/** 칠이 빠진 섹션 이름 — 한국어에 칠이 없거나, 한국어에만 있고 영어판에 없는 곳 */
-export function highlightGaps(ko: string, en?: string): string[] {
+/** 칠이 없는 긴 섹션 — 강조할 내용이 있는지 다시 읽어 볼 곳. 막지 않는다 */
+export function highlightGaps(ko: string): string[] {
+  return sectionsOf(ko)
+    .filter((s) => !SKIP.test(s.name) && s.length >= LONG_SECTION && !s.marked)
+    .map((s) => `${s.name} (${s.length}자)`);
+}
+
+/** 고쳐야 올라가는 것 */
+export function highlightProblems(ko: string, en?: string): string[] {
+  const secs = sectionsOf(ko);
   const enSecs = en ? sectionsOf(en) : [];
-  return sectionsOf(ko).flatMap((s, i) => {
-    if (SKIP.test(s.name) || s.length < LONG_SECTION) return [];
-    if (!s.marked) return [`${s.name} (${s.length}자)`];
-    return enSecs[i] && !enSecs[i].marked ? [`${s.name} 영어판`] : [];
-  });
+  const none = highlightGaps(ko).length > 0 && !secs.some((s) => s.marked);
+  return [
+    ...(none ? ["글 전체에 형광펜(==구절==)이 하나도 없습니다"] : []),
+    ...secs.flatMap((s, i) => (s.marked && enSecs[i] && !enSecs[i].marked ? [`${s.name} 영어판에 형광펜이 없습니다`] : [])),
+  ];
 }
 
 function walk(dir: string): string[] {
@@ -64,10 +72,11 @@ if (process.argv[1] && /highlight-gap\.ts$/.test(process.argv[1])) {
   let bad = 0;
   for (const f of files) {
     const [ko, en] = matter(fs.readFileSync(f, "utf8")).content.split("<!-- en -->");
-    for (const g of highlightGaps(ko, en)) {
+    for (const p of highlightProblems(ko, en)) {
       bad++;
-      console.error(`${f}: ${g} — 긴 섹션인데 형광펜(==구절==)이 없습니다`);
+      console.error(`${f}: ${p}`);
     }
+    for (const g of highlightGaps(ko)) console.log(`${f}: ${g} — 칠이 없는 긴 섹션. 강조할 내용이 있는지 다시 읽어 본다 (없으면 그대로 둔다)`);
   }
   if (bad) {
     console.error(`기준은 .claude/skills/plain-meaning "형광펜"`);

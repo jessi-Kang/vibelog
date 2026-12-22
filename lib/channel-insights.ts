@@ -321,6 +321,8 @@ export interface ReactionItem {
   postedAt: string;
   caption: string;
   intent?: string;
+  /** 세션이 옮긴 영어판 — 없으면 영어 화면 카드에서 그 줄을 비운다 */
+  intentEn?: string;
   metrics: ReactionMetric[];
   /** 비교에 쓴 같은 형식 게시물 수 — MIN_BASE보다 적으면 판정 없이 값만 */
   baseCount: number;

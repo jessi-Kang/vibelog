@@ -122,8 +122,8 @@ const SECTIONS: Section[] = [
     title: { ko: "뭘 하고 싶나", en: "Where it's going" },
     body: [
       {
-        ko: "다음에 무엇을 할지는 시험해 보면서 정하는 중입니다. 지금은 ==글과 영상을 어떤 모양으로 만들지, 쇼츠는 어떤 날에 만들지, 어떤 채널을 더 붙일지==를 바꿔 가며 보고 있습니다.",
-        en: "What comes next is being worked out by trying things. Right now I'm changing ==what shape the posts and videos take, which days get a short, and which channels to add==, and watching how each one goes.",
+        ko: "다음에 무엇을 할지는 시험해 보면서 정하는 중입니다. 지금은 글과 영상을 어떤 모양으로 만들지, 쇼츠는 어떤 날에 만들지, 어떤 채널을 더 붙일지를 바꿔 가며 보고 있습니다.",
+        en: "What comes next is being worked out by trying things. Right now I'm changing what shape the posts and videos take, which days get a short, and which channels to add, and watching how each one goes.",
       },
       {
         ko: "새 프로젝트를 시작하면 카드가 하나 늘어나고, 새 채널을 열면 채널이 하나 늘어납니다. 그 기록도 같은 방식으로 쌓입니다.",

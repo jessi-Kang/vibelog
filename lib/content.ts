@@ -252,6 +252,7 @@ export interface ChannelReaction {
   caption: string;
   captionEn?: string;
   intent?: string;
+  intentEn?: string;
   /** 비교에 쓴 같은 형식 앞 게시물 수 — 5개가 안 되면 판정 없이 값만 */
   baseCount: number;
   metrics: ReactionMetric[];
@@ -307,6 +308,7 @@ function parseReactions(v: unknown): ChannelReaction[] {
       caption: String(r.caption ?? "").slice(0, 200),
       ...(typeof r.captionEn === "string" && r.captionEn.trim() ? { captionEn: r.captionEn.slice(0, 300) } : {}),
       ...(typeof r.intent === "string" && r.intent.trim() ? { intent: r.intent.slice(0, 400) } : {}),
+      ...(typeof r.intentEn === "string" && r.intentEn.trim() ? { intentEn: r.intentEn.slice(0, 900) } : {}),
       baseCount: typeof r.baseCount === "number" ? r.baseCount : 0,
       metrics: (Array.isArray(r.metrics) ? r.metrics : [])
         .filter((m): m is Record<string, unknown> => Boolean(m) && typeof m === "object" && METRIC_KEYS.has(String(m.key)) && typeof m.value === "number")

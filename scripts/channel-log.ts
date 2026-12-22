@@ -502,6 +502,7 @@ export function channelPostText(slug: string, date: string, name: string, platfo
               caption: r.caption,
               ...(reactionCaptionsEn[i] ? { captionEn: reactionCaptionsEn[i] } : {}),
               ...(r.intent ? { intent: r.intent } : {}),
+              ...(r.intentEn ? { intentEn: r.intentEn } : {}),
               baseCount: r.baseCount,
               metrics: r.metrics,
             })),
