@@ -17,6 +17,9 @@ export interface PostVideo {
   poster?: string;
   caption: string;
   captionEn?: string;
+  /** 사진을 못 보는 사람에게 읽어 줄 문장 — 데브로그 사진(photos.json)에 있다. 없으면 캡션을 읽는다 */
+  alt?: string;
+  altEn?: string;
   width: number;
   height: number;
   /** 글이 가리키는 자리 — 그림 크기에 대한 비율(0–1). 영상은 from–to초 사이에만 (components/marked-media.tsx) */
@@ -101,6 +104,7 @@ export function cleanVideos(v: unknown, opts: { blob?: boolean } = {}): PostVide
       typeof x.section === "string" &&
       Number.isInteger(x.after) &&
       typeof x.caption === "string" &&
+      [x.captionEn, x.alt, x.altEn].every((t) => t === undefined || typeof t === "string") &&
       (x.kind === undefined || x.kind === "image") &&
       x.width > 0 &&
       x.height > 0,
@@ -113,4 +117,9 @@ export function cleanVideos(v: unknown, opts: { blob?: boolean } = {}): PostVide
       void _dropC;
       return { ...rest, ...(marks ? { marks } : {}), ...(credit ? { credit } : {}) };
     });
+}
+
+/** 파이프라인이 고른 사진(<date>.photos.json) — 우리 Blob의 그림만 받는다. 사람이 쓰는 videos.json은 /media/만 받아 둘이 섞이지 않는다 */
+export function cleanPhotos(v: unknown): PostVideo[] {
+  return cleanVideos(v, { blob: true }).filter((x) => x.kind === "image" && isBlobMedia(x.src));
 }

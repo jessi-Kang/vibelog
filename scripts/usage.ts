@@ -58,6 +58,12 @@ export function takeUsage(stage: string): Tally | undefined {
   return t;
 }
 
+/** 두 단계의 합 — 한 줄에 같이 적을 때 */
+export function sumTally(a: Tally | undefined, b: Tally | undefined): Tally | undefined {
+  if (!a || !b) return a ?? b;
+  return { calls: a.calls + b.calls, input: a.input + b.input, output: a.output + b.output, cacheRead: a.cacheRead + b.cacheRead, cacheWrite: a.cacheWrite + b.cacheWrite };
+}
+
 /** run.json 한 줄에 붙이는 꼴. 캐시 읽기는 있을 때만 */
 export function fmtTally(t: Tally | undefined, lang: "ko" | "en" = "ko"): string {
   if (!t) return "";

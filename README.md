@@ -75,7 +75,7 @@ topic보다 앞섭니다 (`content/visibility.json`).
 app/                    Next.js 페이지 (홈 · 프로젝트·채널 목록과 상세 · 피드 · 쇼츠)
                         + PWA — 설치하면 주소창 없는 앱 창으로 열린다
 components/             UI — 다크 기본, 모바일은 하단 탭바
-content/                파이프라인 산출물 (projects.json · devlog/ (+ .figures.json) · shorts/
+content/                파이프라인 산출물 (projects.json · devlog/ (+ .figures.json · .photos.json) · shorts/
                         · state.json · commit-hours.json · run.json)
 scripts/
   collect.ts            GitHub API → 레포별 활동 수집 (봇 커밋 제외, 본문 있는 커밋 5개부터 글)
@@ -84,6 +84,7 @@ scripts/
   generate.ts           수집 결과 → 데브로그 MDX (KR/EN) — 이어 가는 지난 글도 같은 호출에서 고른다
   safety.ts             발행 전 안전 검사 — 비밀 키·개인 연락처·내부 주소·AI에게 끼워 넣은 지시
   figures.ts            글 삽화 — 자유 작도 SVG를 허용 목록 파서로 검증해 트리로 저장
+  photos.ts             글 사진 — 프로젝트 레포의 devlog-shots/ 캡처를 검사하고 골라 문단 사이에 넣는다
   script.ts             데브로그 → 쇼츠 대본
   audio.ts              내레이션 TTS(eleven_multilingual_v2) + 발음 교정 + 타이밍
                         + 문장 사이 쉼·그림을 읽을 틈 채우기

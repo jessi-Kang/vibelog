@@ -16,13 +16,16 @@ import matter from "gray-matter";
 import { MIN_HUMAN_COMMITS, collect, getCommits, getMergedPRs, getOwner, getReadme, HOURS_DAYS, isMaterialCommit, type RepoActivity, type State } from "./collect";
 import {
   generateDevlog,
+  reviewGrounding,
   postContext,
   type Readability,
   translateCommitLines,
   translateLine,
 } from "./generate";
 import { generateFigures } from "./figures";
-import { fmtTally, takeUsage } from "./usage";
+import { choosePhotos, collectShots, fmtPhotos, MAX_PER_NIGHT, MAX_PER_POST } from "./photos";
+import { cleanPhotos, cleanVideos } from "../lib/post-video";
+import { fmtTally, sumTally, takeUsage } from "./usage";
 import { runChannelLogs } from "./channel-log";
 import { runLabLogs } from "./lab-log";
 import { writeRunSections } from "./run-log";
@@ -39,7 +42,7 @@ import { followsCommitRule } from "./commit-rule";
 import { planNameIfChanged, type PlanName } from "./plan-name";
 import { enoughForPost, githubClient } from "./collect";
 import { fmtReadability } from "./readability";
-import { blobDelPrefix } from "./blob-cache";
+import { blobDel, blobDelPrefix } from "./blob-cache";
 import { purgeArt } from "./art";
 import type { Grounding } from "./generate";
 import { checkDemoScreens } from "./check-screens";
@@ -384,6 +387,90 @@ function isProtected(file: string): boolean {
   }
 }
 
+/** 그림(삽화·사진)을 놓을 수 있는 섹션 */
+function pictureSections(d: { ko: string; en: string }) {
+  // 삽질 섹션이 "없었습니다"뿐이면 페이지가 그 본문을 접는다 — 거기 그린 삽화는
+  // 화면에 안 나온다. 그리지 않는다 (9/21 apart에서 1장이 그렇게 사라졌다).
+  const ko = parseSections(d.ko);
+  const en = parseSections(d.en);
+  // 그 밖의 소식은 두 문장짜리 소식들이라 삽화 자리가 아니다
+  delete ko.news;
+  delete en.news;
+  if (!hasRealFail(ko.fail)) {
+    delete ko.fail;
+    delete en.fail;
+  }
+  return { ko, en };
+}
+
+function readJson(file: string): unknown {
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch {
+    return [];
+  }
+}
+
+/** 이 실행에서 모델에 보인 사진 수 — 하룻밤 상한 */
+let photosTonight = 0;
+
+/**
+ * 글 사진 — 레포의 devlog-shots/ 캡처에서 고른다 (scripts/photos.ts). 삽화 다음에 돌려 같은 문단을 피한다.
+ * 파일은 <date>.photos.json이고, 사람이 쓰는 videos.json은 건드리지 않는다. 글을 새로 썼으므로 지난 사진의 자리는
+ * 맞지 않는다 — 고른 사진이 없거나 실패하면 옛 파일을 지운다. 이 단계의 실패는 글 발행을 막지 않는다.
+ * 글에서 빠진 지난 사진의 주소를 돌려준다.
+ */
+async function writePhotos(
+  octokit: Octokit,
+  date: string,
+  d: { title: string; ko: string; en: string },
+  a: RepoActivity,
+  runLines: RunLine[],
+): Promise<string[]> {
+  const id = `${a.repo}/${date}`;
+  const base = devlogPath(a.repo, date).replace(/\.md$/, "");
+  const file = `${base}.photos.json`;
+  const old = cleanPhotos(readJson(file));
+  let next: typeof old = [];
+  try {
+    // 올릴 곳이 없으면 모델도 부르지 않는다
+    if (!process.env.BLOB_READ_WRITE_TOKEN) return old.map((p) => p.src);
+    const figures = readJson(`${base}.figures.json`) as { section: string; after: number }[];
+    const r = await choosePhotos(d.title, pictureSections(d), [...figures, ...cleanVideos(readJson(`${base}.videos.json`))], {
+      collect: async () => {
+        const got = await collectShots(octokit, a, Math.min(MAX_PER_POST, MAX_PER_NIGHT - photosTonight));
+        photosTonight += got.shots.length;
+        return got;
+      },
+      // 비공개 레포는 사진 설명도 글처럼 커밋 메시지보다 구체적인지 본다
+      ...(a.private ? { ground: (ko: string) => reviewGrounding(a, { title: "", titleEn: "", ko, en: "" } as Parameters<typeof reviewGrounding>[1]) } : {}),
+    });
+    next = r.photos;
+    const gone = old.map((p) => p.src).filter((src) => !next.some((p) => p.src === src));
+    if (!r.found) return gone;
+    // 설명 검사(ground)의 토큰도 이 줄에 더한다 — 두면 다음 레포의 ground 줄에 섞인다
+    const used = sumTally(takeUsage("photos"), takeUsage("ground"));
+    const line = fmtPhotos(r);
+    console.log(`- ${id} 사진 ${line.ko}`);
+    runLines.push({
+      text: ["photos   ·", id, line.ko, fmtTally(used) && `· ${fmtTally(used)}`].filter(Boolean).join(" "),
+      textEn: ["photos   ·", id, line.en, fmtTally(used, "en") && `· ${fmtTally(used, "en")}`].filter(Boolean).join(" "),
+    });
+    return gone;
+  } catch (err) {
+    // 오류 문구는 적지 않는다 — 로그는 공개고, 요청 주소에 레포 안 이름이 들어 있을 수 있다
+    const e = err as { name?: string; status?: number };
+    console.error(`- ${id} 사진 실패 (글 발행에는 영향 없음): ${e.name ?? "오류"} ${e.status ?? ""}`);
+    takeUsage("photos");
+    takeUsage("ground");
+    runLines.push({ text: `photos   · ${id} 실패 — 글은 그대로 발행`, textEn: `photos   · ${id} failed — post published without photos`, kind: "fail" });
+    return old.map((p) => p.src);
+  } finally {
+    if (next.length) fs.writeFileSync(file, JSON.stringify(next, null, 1) + "\n");
+    else if (old.length || fs.existsSync(file)) fs.rmSync(file, { force: true });
+  }
+}
+
 /**
  * 글 삽화 — 글이 다 써진 뒤 그린다. 검증에 걸린 삽화는 그것만 빼고 글은
  * 그대로 낸다 (실행 기록에 warn). 이 단계의 실패는 글 발행을 막지 않는다.
@@ -398,18 +485,7 @@ async function writeFigures(
 ): Promise<void> {
   const file = devlogPath(repo, date).replace(/\.md$/, ".figures.json");
   try {
-    // 삽질 섹션이 "없었습니다"뿐이면 페이지가 그 본문을 접는다 — 거기 그린 삽화는
-    // 화면에 안 나온다. 그리지 않는다 (9/21 apart에서 1장이 그렇게 사라졌다).
-    const ko = parseSections(d.ko);
-    const en = parseSections(d.en);
-    // 그 밖의 소식은 두 문장짜리 소식들이라 삽화 자리가 아니다
-    delete ko.news;
-    delete en.news;
-    if (!hasRealFail(ko.fail)) {
-      delete ko.fail;
-      delete en.fail;
-    }
-    const { figures, dropped } = await generateFigures(d.title, { ko, en });
+    const { figures, dropped } = await generateFigures(d.title, pictureSections(d));
     for (const why of dropped) {
       console.warn(`- ${repo}/${date} 삽화 제외: ${why}`);
       runLines.push({
@@ -714,6 +790,11 @@ async function rewritePosts(arg: string): Promise<void> {
         console.warn(holdLine(id, styleLeft.length).text);
       }
       await writeFigures(repo, date, devlog, []);
+      const photoLines: RunLine[] = [];
+      const gonePhotos = await writePhotos(octokit, date, devlog, { ...input.material, branch: getProject(repo)?.branch }, photoLines);
+      // 다시 쓴 글에서 빠진 사진은 Blob에서도 지운다 — 사이트에서 내려도 주소로는 열린다 (옛 쇼츠와 같다)
+      for (const src of gonePhotos) await blobDel(new URL(src).pathname.slice(1));
+      for (const l of photoLines) console.log(l.text);
     } catch (err) {
       failed++;
       console.error(`- ${id} 다시 쓰기 실패:`, err instanceof SafetyBlockError ? err.message : err);
@@ -1039,6 +1120,7 @@ async function main(): Promise<void> {
         // 숨겨 둔 글은 쇼츠를 만들지 않는다 — 대본이 걸린 문장을 그대로 옮긴다
         if (!styleLeft.length) published.push(a.repo);
         await writeFigures(a.repo, date, devlog, runLines);
+        await writePhotos(octokit, date, devlog, input.material, runLines);
       } catch (err) {
         if (err instanceof SafetyBlockError) {
           // 무엇이 걸렸는지 종류만 남긴다 — 실행 기록은 홈에 공개된다
