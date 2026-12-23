@@ -22,7 +22,7 @@
  *     리서치는 글 재료로 함께 묶지만 메모 개수에는 넣지 않는다 — 메모 하나와 그 리서치만으로는 쓰지 않는다. 사실만 쓰고 https 출처를 둘 이상 달며,
  *     공식 문서·발표·논문의 그림을 받아 images에 출처(credit)와 가리킬 자리(marks)를 붙여 넣는다(남의 주소를 걸지 않는다).
  *     문장은 메모·글과 같은 검수 기준(korean-writing·plain-meaning, check-korean)으로 쓰고, 겪은 일은 메모에 있는 만큼만 쓴다.
- *     리서치 본문도 사이트 글이라 랩로그와 같은 말맛(scripts/flavor-rule.ts FLAVOR_RULE — "~습니다"에 해요체 섞기, 짧은 문장 섞기, 읽는 사람이
+ *     리서치 본문도 사이트 글이라 랩로그와 같은 말맛(scripts/flavor-rule.ts FLAVOR_RULE — "~습니다"에 해요체 섞기(풀어 말하고 이유를 덧붙이는 자리에), 짧은 문장 섞기, 읽는 사람이
  *     품을 물음을 묻고 바로 답하기)을 따른다 (12/21 — 처음 쓴 리서치 두 편이 "~습니다"로만 끝나 밋밋했다). 반응·짐작은 메모에 있는 것만 쓴다.
  *     랩로그는 주제마다 하루 한 편이라(주소가 주제/날짜) 같은 날 글이 이미 있으면 post가 거절한다 — 글.json을 두고 다음 날 올린다.
  *     글.json: {notes: [메모 id…], title, titleEn, summary, summaryEn, ko, en, images?: [{note, pic?, section, after, caption, captionEn}]}
