@@ -302,28 +302,24 @@ export function LinkRows({
   );
 }
 
+/** 정보 표의 이름 칸·값 칸 — 접은 줄(`CardFacts`)도 같은 칸을 써서 값이 한 세로줄에서 시작한다 */
+const FACT_GRID = "grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-x-4 font-sans text-sm tabular-nums";
+
 /**
- * 소개 카드의 정보 표 — 뜻이 같은 것끼리 묶고 묶음 사이를 띄운다
- * (상태·스택 / 활동 / 기록). 일곱 줄을 한 덩어리로 늘어놓던 때는 무엇이 무엇과
- * 같이 읽히는지 알 수 없었다. 이름은 한글 글꼴로 — 고정폭 글꼴에는 한글이 없다.
+ * 소개 카드의 정보 표 — 뜻이 같은 것끼리 이어 놓는다(상태·스택 / 활동 / 기록). 줄 간격은 모두 같다 —
+ * 묶음 사이만 6px 더 띄우던 때는 묶음이 한두 줄뿐이라 묶음으로 읽히지 않고 간격이 들쭉날쭉해 보였다 (12/24).
+ * 이름은 한글 글꼴로 — 고정폭 글꼴에는 한글이 없다.
  */
 export function FactGroups({ groups }: { groups: [string, ReactNode, ReactNode][][] }) {
   return (
-    <div className="flex w-full flex-col gap-3.5">
-      {groups.map((g, gi) => (
-        <dl
-          key={gi}
-          className="m-0 grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 font-sans text-sm tabular-nums"
-        >
-          {g.map(([key, k, v]) => (
-            <div key={key} className="contents">
-              <dt className="text-xs text-muted">{k}</dt>
-              <dd className="m-0 text-ink">{v}</dd>
-            </div>
-          ))}
-        </dl>
+    <dl className={`m-0 w-full gap-y-2.5 ${FACT_GRID}`}>
+      {groups.flat().map(([key, k, v]) => (
+        <div key={key} className="contents">
+          <dt className="text-xs text-muted">{k}</dt>
+          <dd className="m-0 text-ink">{v}</dd>
+        </div>
       ))}
-    </div>
+    </dl>
   );
 }
 
@@ -353,7 +349,10 @@ export function CardFacts({ groups, summary }: { groups: [string, ReactNode, Rea
     return hit ? [{ key: hit[0], bare, label: hit[1], value: hit[2] }] : [];
   });
   // 펼친 표에는 접은 줄에 이미 있는 항목을 넣지 않는다 — 펼쳐도 그 줄이 남아 상태와 마지막 활동이 두 번씩 보였다 (12/23)
-  const rest = groups.map((g) => g.filter(([key]) => !picked.some((p) => p.key === key))).filter((g) => g.length > 0);
+  const rest = groups.flat().filter(([key]) => !picked.some((p) => p.key === key));
+  // 접은 줄이 "이름 값" 하나면 펼친 표와 같은 칸에 놓는다 — 이름 바로 뒤에 값을 두던 때는 펼쳤을 때 그 값만
+  // 아래 값들보다 왼쪽에서 시작하고 이름 글자도 혼자 컸다 (12/24)
+  const single = picked.length === 1 && !picked[0].bare ? picked[0] : null;
   return (
     <>
       <div className={`hidden md:block ${cls}`}>
@@ -364,6 +363,12 @@ export function CardFacts({ groups, summary }: { groups: [string, ReactNode, Rea
           {/* 가운뎃점은 덩어리 앞에 두고 줄 첫머리의 점은 왼쪽 밖으로 밀어 가린다 — 뒤에 붙이던 때는 줄이 꺾이면
               윗줄 끝에 점이 혼자 남았다 (12/15). 영문 상태값은 한글보다 낮게 앉아 기준선을 맞춘 뒤 1.25px 올린다 —
               상자 가운데로 맞추면 화면 폭에 따라 0.3px나 1.3px로 달라졌다 (12/23) */}
+          {single ? (
+            <span className={`min-w-0 -translate-y-px ${FACT_GRID}`}>
+              <span className="text-xs text-muted">{single.label}</span>
+              <span className="text-ink">{single.value}</span>
+            </span>
+          ) : (
           <span className="min-w-0 -translate-y-px overflow-hidden">
             <span className="-ml-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 tabular-nums">
               {picked.map((p) => (
@@ -375,10 +380,11 @@ export function CardFacts({ groups, summary }: { groups: [string, ReactNode, Rea
               ))}
             </span>
           </span>
+          )}
           <ChevronDown size={16} className="-mr-[3px] text-muted transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
         </summary>
         <div className="border-t border-line pt-4">
-          <FactGroups groups={rest} />
+          <FactGroups groups={[rest]} />
         </div>
       </details>
     </>

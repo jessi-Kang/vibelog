@@ -41,7 +41,7 @@ components/jump-rail.tsx    점 레일 (12/19, 시안 B안) — 긴 화면(화�
 components/project-filter.tsx  쇼츠 모음(/shorts)의 프로젝트 칩 필터 (2개 미만이면 안 그린다)
 components/source-filter.tsx  로그 목록(/log)의 출처 거르기 (12/12, 시안 B안) — 프로젝트·채널·실험실 주제를 구분으로 묶는다. 넓은 화면은 오른쪽 칸에 구분마다 많이 쓴 5개를 펴고 나머지는 "N개 더 보기", 좁은 화면은 위 줄에 구분 칩만 두고 누르면 그 구분의 목록이 아래에서 올라온다(11개부터 찾기 칸). 출처마다 칩을 두던 때는 출처가 늘수록 칩 줄이 가로로 길어졌다. 고른 값은 출처 이름 또는 구분 전체(`g:project`)로 ?project=에 들어간다
 components/doc-layout.tsx   소개·규칙 페이지의 짜임 — 넓은 화면 오른쪽에 읽는 위치를 따라가는 목차 칸. 쇼츠도 채널 게시물도 없는 글은 post-client가 같은 자리에 목차와 같은 프로젝트의 다른 날 글을 둔다 (12/12, 오른쪽 칸이 비어 있었다)
-components/ui.tsx           `LinkRows`(소개 카드 링크를 한 줄에 하나씩 44px)·`FactGroups`(정보를 묶음별로) — 프로젝트·채널 소개 카드가 같이 쓴다. 글 머리 정보 줄은 프로젝트·날짜와 커밋 수·DAY 두 덩어리로 묶어 줄이 꺾일 때 덩어리째 넘어간다 (12/12, DAY 하나만 다음 줄로 떨어졌다)
+components/ui.tsx           `LinkRows`(소개 카드 링크를 한 줄에 하나씩 44px)·`FactGroups`(정보 표 — 뜻이 같은 것끼리 잇고 줄 간격은 모두 같게) — 프로젝트·채널 소개 카드가 같이 쓴다. 글 머리 정보 줄은 프로젝트·날짜와 커밋 수·DAY 두 덩어리로 묶어 줄이 꺾일 때 덩어리째 넘어간다 (12/12, DAY 하나만 다음 줄로 떨어졌다)
 content/projects.json       Action이 생성·갱신. 레포 메타 기반
 content/devlog/<repo>/<date>.md   Action이 생성. frontmatter manual: true면 덮어쓰지 않음. `pulls`는 이 글의 커밋이 든 PR과 그 PR의 원래 커밋 — 글 아래 git log가 PR 제목 아래 묶는다 (lib/git-log-rows.ts, 12/13 — PR 수만 세던 `prs`는 뺐다)
 content/state.json          레포별 마지막 처리 커밋 SHA / 시각
