@@ -352,6 +352,8 @@ export function CardFacts({ groups, summary }: { groups: [string, ReactNode, Rea
     const hit = all.find(([key]) => key === (bare ? k.slice(1) : k));
     return hit ? [{ key: hit[0], bare, label: hit[1], value: hit[2] }] : [];
   });
+  // 펼친 표에는 접은 줄에 이미 있는 항목을 넣지 않는다 — 펼쳐도 그 줄이 남아 상태와 마지막 활동이 두 번씩 보였다 (12/23)
+  const rest = groups.map((g) => g.filter(([key]) => !picked.some((p) => p.key === key))).filter((g) => g.length > 0);
   return (
     <>
       <div className={`hidden md:block ${cls}`}>
@@ -376,7 +378,7 @@ export function CardFacts({ groups, summary }: { groups: [string, ReactNode, Rea
           <ChevronDown size={16} className="-mr-[3px] text-muted transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
         </summary>
         <div className="border-t border-line pt-4">
-          <FactGroups groups={groups} />
+          <FactGroups groups={rest} />
         </div>
       </details>
     </>
