@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T00:16:52.396Z",
+  "updatedAt": "2026-12-23T01:56:34.350Z",
   "account": {
     "days": {
       "2026-12-07": {
@@ -62,14 +62,14 @@
         "followers": 59
       },
       "2026-12-23": {
-        "reach": 120,
+        "reach": 123,
         "followers": 59
       }
     },
     "followers": 59,
     "week": {
-      "views": 740,
-      "reach": 661,
+      "views": 744,
+      "reach": 662,
       "interactions": 17,
       "engaged": 9,
       "likes": 12,
@@ -159,8 +159,8 @@
         "saves": 4
       },
       "2026-12-23": {
-        "views": 740,
-        "reach": 661,
+        "views": 744,
+        "reach": 662,
         "interactions": 17,
         "engaged": 9,
         "likes": 12,
@@ -169,8 +169,8 @@
       }
     },
     "month": {
-      "views": 7042,
-      "reach": 5325,
+      "views": 7046,
+      "reach": 5327,
       "interactions": 215,
       "engaged": 155,
       "likes": 97,
@@ -1473,15 +1473,15 @@
       "postedAt": "2026-12-22T23:00:07.000Z",
       "snaps": {
         "2026-12-23": {
-          "views": 125,
-          "reach": 116,
+          "views": 129,
+          "reach": 119,
           "saved": 0,
           "shares": 0,
           "likes": 0,
           "comments": 0,
-          "avgWatch": 1.5,
-          "skipRate": 95.8,
-          "at": "2026-12-22T23:56:40.318Z"
+          "avgWatch": 1.4,
+          "skipRate": 95.9,
+          "at": "2026-12-23T01:56:34.350Z"
         }
       }
     }
