@@ -276,9 +276,9 @@ export function LinkRows({
         }`;
         const inner = (
           <>
-            {/* 기준은 위아래 선 사이의 가운데다 — 글자와 화살표의 잉크 가운데를 각각 그 줄에 맞춘다. 글자를 1px 올려 두고
-                화살표를 글자에 맞추던 때는 둘 다 가운데보다 위에 떴다 (12/16). 화살표 크기는 접힌 정보 줄의 펼침 표시와 같다 */}
-            <span className="translate-y-[0.5px] truncate">{l.label}</span>
+            {/* 기준은 위아래 선 사이의 가운데다 — 글자와 화살표의 잉크 가운데를 각각 그 줄에 맞춘다. 화살표를
+                글자에 맞추던 때는 둘 다 가운데보다 위에 떴다 (12/16). 글자가 15px로 커진 뒤로는 0.9px 처져 있어 글자만 1px 올린다 (12/23). 화살표 크기는 접힌 정보 줄의 펼침 표시와 같다 */}
+            <span className="-translate-y-px truncate">{l.label}</span>
             <span aria-hidden className="flex-none -translate-y-[0.5px] text-base opacity-70">
               <Arrow bare dir={l.external ? "out" : "right"} />
             </span>
@@ -340,7 +340,9 @@ export function CardFacts({ groups, summary }: { groups: [string, ReactNode, Rea
   // 내용이 첫 화면 아래에 있었다. 접은 줄은 고른 항목만 "이름 값"으로(앞에 !를 붙인 항목은 값만) 덩어리째 잇는다.
   // 접은 줄은 링크 목록의 한 줄과 같은 44px 줄로 둔다 — 바로 앞 형제는 숨긴 넓은 화면 표라 `+`로는 링크 목록을
   // 못 찾아 위에 16px 틈이 남았고, 아래는 카드 여백까지 더해져 접힌 카드가 길어 보였다 (12/15). 링크 목록이 없으면 위에 선을 긋는다.
-  // 접혔을 때 글자 아래 빈 곳은 카드 위 여백(제목 위)보다 넓으면 안 된다 — 8px만 당긴 12/15에도 아래가 더 비어 보여 12px 당긴다 (12/16).
+  // 접힌 줄은 윗선부터 카드 아래 테두리까지가 한 칸이다 — 카드 아래 여백(p-5)을 통째로 당겨 줄이 그 칸을 채우고, 글자와 펼침 표시는
+  // 칸 가운데에 온다. 12px만 당기던 때는 남은 8px이 아래에만 붙어 글자 위 11px·아래 17px이었고 펼침 표시도 3.5px 떠 있었다 (12/23).
+  // 위아래 12px이면 한 줄일 때 링크 줄과 같은 높이다. 한글은 줄 상자 가운데보다 낮게 앉아 글자만 1px 올린다.
   // 펼침 표시는 링크 줄 화살표와 오른쪽 끝선을 맞춘다(아이콘 안 여백만큼 밀어 낸다)
   const all = groups.flat();
   const picked = summary.flatMap((k) => {
@@ -353,11 +355,11 @@ export function CardFacts({ groups, summary }: { groups: [string, ReactNode, Rea
       <div className={`hidden md:block ${cls}`}>
         <FactGroups groups={groups} />
       </div>
-      <details className="group w-full border-t border-line md:hidden [&:not([open])]:-mb-3 [:has(>[data-link-rows]:last-child)~&]:-mt-4 [:has(>[data-link-rows]:last-child)~&]:border-t-0">
-        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 py-2 font-sans text-sm text-ink-soft [&::-webkit-details-marker]:hidden">
+      <details className="group w-full border-t border-line md:hidden [&:last-child:not([open])]:-mb-5 [:has(>[data-link-rows]:last-child)~&]:-mt-4 [:has(>[data-link-rows]:last-child)~&]:border-t-0">
+        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 py-3 font-sans text-sm text-ink-soft [&::-webkit-details-marker]:hidden">
           {/* 가운뎃점은 덩어리 앞에 두고 줄 첫머리의 점은 왼쪽 밖으로 밀어 가린다 — 뒤에 붙이던 때는 줄이 꺾이면
               윗줄 끝에 점이 혼자 남았다 (12/15) */}
-          <span className="min-w-0 overflow-hidden">
+          <span className="min-w-0 -translate-y-px overflow-hidden">
             <span className="-ml-3 flex flex-wrap items-center gap-x-2 gap-y-1 tabular-nums">
               {picked.map((p) => (
                 <span key={p.key} className="flex items-center gap-2 whitespace-nowrap">
