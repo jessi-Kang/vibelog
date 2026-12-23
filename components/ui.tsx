@@ -358,14 +358,15 @@ export function CardFacts({ groups, summary }: { groups: [string, ReactNode, Rea
       <details className="group w-full border-t border-line md:hidden [&:last-child:not([open])]:-mb-5 [:has(>[data-link-rows]:last-child)~&]:-mt-4 [:has(>[data-link-rows]:last-child)~&]:border-t-0">
         <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 py-3 font-sans text-sm text-ink-soft [&::-webkit-details-marker]:hidden">
           {/* 가운뎃점은 덩어리 앞에 두고 줄 첫머리의 점은 왼쪽 밖으로 밀어 가린다 — 뒤에 붙이던 때는 줄이 꺾이면
-              윗줄 끝에 점이 혼자 남았다 (12/15) */}
+              윗줄 끝에 점이 혼자 남았다 (12/15). 영문 상태값은 한글보다 낮게 앉아 기준선을 맞춘 뒤 1.25px 올린다 —
+              상자 가운데로 맞추면 화면 폭에 따라 0.3px나 1.3px로 달라졌다 (12/23) */}
           <span className="min-w-0 -translate-y-px overflow-hidden">
-            <span className="-ml-3 flex flex-wrap items-center gap-x-2 gap-y-1 tabular-nums">
+            <span className="-ml-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 tabular-nums">
               {picked.map((p) => (
-                <span key={p.key} className="flex items-center gap-2 whitespace-nowrap">
+                <span key={p.key} className="flex items-baseline gap-2 whitespace-nowrap">
                   <span aria-hidden className="w-1 text-center text-line-strong">·</span>
                   {!p.bare && <span className="text-muted">{p.label}</span>}
-                  <span className="text-ink">{p.value}</span>
+                  <span className={`text-ink ${p.bare ? "-translate-y-[1.25px]" : ""}`}>{p.value}</span>
                 </span>
               ))}
             </span>
