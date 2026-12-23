@@ -239,9 +239,6 @@ html {
 .prose-devlog p {
   margin: 0.6em 0;
 }
-/* 글 본문은 글자 단위로 끊는다 — 낱말 단위(keep-all)로만 끊던 때는 긴 낱말이 통째로 다음 줄로
-   넘어가 폰에서 줄마다 오른쪽이 크게 비었다 (10/20, 시안 docs/post-body-wrap.html C안).
-   제목·요약·카드는 그대로 keep-all이다. 용어와 그 조사는 .term-word로 묶어 띄어쓰기에서만 끊는다 */
 /* 채널로그 반응 섹션의 형광펜 (lib/remark-highlight.ts) — 판정 문장만 칠한다. 민트 = 잘됨, 주황 = 빗나감.
    줄이 꺾여도 줄마다 칠이 이어지게 box-decoration-break를 쓴다 */
 .post-body mark {
@@ -270,16 +267,15 @@ mark.hl-key {
   box-decoration-break: clone;
 }
 
+/* 글 본문도 사이트 전체처럼 띄어쓰기에서만 줄을 바꾼다(html의 keep-all). 10/20부터 글자 단위로 끊었더니
+   "잃 / 은", "지 / 킬"처럼 단어가 갈렸다 (12/23). 칸보다 긴 주소·코드만 그 안에서 끊는다 */
 .post-body :where(p, li) {
-  word-break: normal;
+  overflow-wrap: anywhere;
 }
-/* 영어 본문은 낱말 가운데를 글자 단위로 자르면 읽을 수 없으니, 사전에 맞춰 하이픈을 넣어 끊는다.
+/* 영어 본문은 긴 단어를 사전에 맞춰 하이픈을 넣어 끊는다.
    본문 감싸개의 lang="en"이 있어야 브라우저가 영어 사전을 쓴다 (html은 lang="ko") */
 .post-body:lang(en) :where(p, li) {
   hyphens: auto;
-}
-.term-word {
-  word-break: keep-all;
 }
 .prose-devlog ul,
 .prose-devlog ol {
