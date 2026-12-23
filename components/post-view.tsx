@@ -46,7 +46,7 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
   const sameProject = near
     .slice(0, 3)
     .sort((a, b) => b.date.localeCompare(a.date))
-    .map((x) => ({ href: href(x), date: fmtDate(x.date), title: x.title, titleEn: x.titleEn }));
+    .map((x) => ({ href: href(x), date: fmtDate(x.date), dateEn: fmtDate(x.date, "en"), title: x.title, titleEn: x.titleEn }));
   // 소개 글 — 이 글 제목 아래 프로젝트 설명이 여기로 간다. 소개 글 자신에는 붙이지 않는다
   const intro = d.intro ? undefined : all.find((x) => x.repo === d.repo && x.intro);
 

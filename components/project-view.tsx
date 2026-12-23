@@ -110,7 +110,7 @@ export function ProjectView({
           ]}
         />
       </div>
-      <CardFacts groups={factGroups} summary={["!s", "d", "l"]} />
+      <CardFacts groups={factGroups} summary={["!s", "l"]} />
       {project.stack.length === 0 && project.status === "idea" && (
         <EmptyState
           compact

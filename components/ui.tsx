@@ -343,6 +343,8 @@ export function CardFacts({ groups, summary }: { groups: [string, ReactNode, Rea
   // 접힌 줄은 윗선부터 카드 아래 테두리까지가 한 칸이다 — 카드 아래 여백(p-5)을 통째로 당겨 줄이 그 칸을 채우고, 글자와 펼침 표시는
   // 칸 가운데에 온다. 12px만 당기던 때는 남은 8px이 아래에만 붙어 글자 위 11px·아래 17px이었고 펼침 표시도 3.5px 떠 있었다 (12/23).
   // 위아래 12px이면 한 줄일 때 링크 줄과 같은 높이다. 한글은 줄 상자 가운데보다 낮게 앉아 글자만 1px 올린다.
+  // 접은 줄은 한 줄에 드는 만큼만 고른다 — 글 개수는 바로 아래 탭 숫자와 같아서 뺐다. 셋을 이어 두던 때는 폭이 모자라
+  // 글 개수는 상태 옆, 마지막 활동은 아랫줄로 갈려 같은 급의 정보가 다른 급처럼 보였다 (12/23)
   // 펼침 표시는 링크 줄 화살표와 오른쪽 끝선을 맞춘다(아이콘 안 여백만큼 밀어 낸다)
   const all = groups.flat();
   const picked = summary.flatMap((k) => {
@@ -350,6 +352,8 @@ export function CardFacts({ groups, summary }: { groups: [string, ReactNode, Rea
     const hit = all.find(([key]) => key === (bare ? k.slice(1) : k));
     return hit ? [{ key: hit[0], bare, label: hit[1], value: hit[2] }] : [];
   });
+  // 펼친 표에는 접은 줄에 이미 있는 항목을 넣지 않는다 — 펼쳐도 그 줄이 남아 상태와 마지막 활동이 두 번씩 보였다 (12/23)
+  const rest = groups.map((g) => g.filter(([key]) => !picked.some((p) => p.key === key))).filter((g) => g.length > 0);
   return (
     <>
       <div className={`hidden md:block ${cls}`}>
@@ -374,7 +378,7 @@ export function CardFacts({ groups, summary }: { groups: [string, ReactNode, Rea
           <ChevronDown size={16} className="-mr-[3px] text-muted transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
         </summary>
         <div className="border-t border-line pt-4">
-          <FactGroups groups={groups} />
+          <FactGroups groups={rest} />
         </div>
       </details>
     </>
