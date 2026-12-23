@@ -1,0 +1,26 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 0,
+    "src": "/media/duskgate/2026-12-22-main.webp",
+    "caption": "해 질 녘의 문과 등불지기가 보이는 메인 화면",
+    "captionEn": "The title screen, with the gate at dusk and the lantern keeper",
+    "alt": "노을 진 하늘 아래 왼쪽에는 등불을 든 등불지기, 오른쪽에는 계단 위의 돌문, 가운데에는 DUSKGATE 제목과 시작 버튼이 있는 도트 게임의 메인 화면",
+    "altEn": "Pixel-art title screen at sunset: the lantern keeper on the left, a stone gate atop a stairway on the right, and the DUSKGATE title above a Start button",
+    "width": 2000,
+    "height": 900
+  },
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 0,
+    "src": "/media/duskgate/2026-12-22-first-map.webp",
+    "caption": "첫 맵 '더스크게이트 협곡'. 오른쪽 아래에 있는 큰 등불을 지켜요",
+    "captionEn": "The first map, Duskgate Gorge. The big lantern at the lower right is the one to protect",
+    "alt": "나무 발판이 층층이 놓인 협곡에서 적들이 위층에 있고, 화로와 활 탑과 대포가 길목에 놓인 첫 맵의 플레이 화면",
+    "altEn": "Gameplay on the first map: enemies on the top level of a canyon with stacked wooden platforms, and a brazier, an archer tower and a cannon placed along the path",
+    "width": 1280,
+    "height": 720
+  }
+]
