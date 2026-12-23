@@ -22,7 +22,7 @@ export default function ProjectsPage() {
   const latest: Record<string, ProjectLatest> = {};
   for (const d of getDevlogs()) {
     if (d.intro || d.channel || latest[d.repo]) continue;
-    latest[d.repo] = { href: postPath(d), date: fmtDate(d.date), title: d.title, titleEn: d.titleEn };
+    latest[d.repo] = { href: postPath(d), date: fmtDate(d.date), dateEn: fmtDate(d.date, "en"), title: d.title, titleEn: d.titleEn };
   }
   return (
     <PageContainer>

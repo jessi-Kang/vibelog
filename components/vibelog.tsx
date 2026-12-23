@@ -43,7 +43,7 @@ function LockIcon({ size = 20 }: { size?: number }) {
  * (시안 docs/project-status-and-private.html)
  */
 /** 프로젝트 목록 페이지의 넓은 카드 오른쪽 칸 — 그 프로젝트의 최근 글 (12/12) */
-export type ProjectLatest = { href: string; date: string; title: string; titleEn?: string };
+export type ProjectLatest = { href: string; date: string; dateEn?: string; title: string; titleEn?: string };
 
 /**
  * 넓은 카드의 오른쪽 칸. 1280에서 설명 한 줄짜리 카드가 1,064px로 늘어나 오른쪽 절반이
@@ -56,7 +56,7 @@ export function LatestPanel({ latest, anon, label }: { latest?: ProjectLatest; a
     <div className="hidden lg:flex lg:min-w-0 lg:flex-col lg:justify-center lg:gap-1.5 lg:border-l lg:border-line lg:pl-7">
       <span className="font-sans text-xs tabular-nums text-muted">
         {label ? label[en ? "en" : "ko"] : en ? "Latest log" : "최근 로그"}
-        {latest ? ` · ${latest.date}` : ""}
+        {latest ? ` · ${en ? (latest.dateEn ?? latest.date) : latest.date}` : ""}
       </span>
       {latest ? (
         <Link

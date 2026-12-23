@@ -296,7 +296,7 @@ export function PostClient({
   post: PostData;
   nearby?: NearbyPost[];
   /** 같은 프로젝트의 가까운 날 — 쇼츠가 없는 글의 오른쪽 칸 */
-  sameProject?: { href: string; date: string; title: string; titleEn?: string }[];
+  sameProject?: { href: string; date: string; dateEn?: string; title: string; titleEn?: string }[];
   /** 제목 줄 끝 — 관리자의 숨김·공개 눈 아이콘 (components/visibility-toggle.tsx) */
   titleAside?: React.ReactNode;
   /** 메타 줄 프로젝트 이름 바로 뒤 — 프로젝트째 숨긴 글의 눈 아이콘 */
@@ -967,7 +967,7 @@ export function PostClient({
                   i > 0 ? "border-t border-line" : ""
                 }`}
               >
-                <span className="font-sans text-xs tabular-nums text-muted">{d.date}</span>
+                <span className="font-sans text-xs tabular-nums text-muted">{en ? (d.dateEn ?? d.date) : d.date}</span>
                 <span className="font-sans text-sm leading-snug text-ink-soft">{en ? (d.titleEn ?? d.title) : d.title}</span>
               </Link>
             ))}

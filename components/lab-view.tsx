@@ -55,8 +55,8 @@ export function LabView({ topic, logs, research, hidden = false, tab }: { topic:
     ],
     ...(tools.length ? [[["t", <T key="k3" ko="다룬 도구" en="tools" />, tools.join(" · ")] as [string, React.ReactNode, React.ReactNode]]] : []),
     [
-      ["f", <T key="k4" ko="첫 소스" en="first source" />, first ? fmtDate(kstDay(first)) : "—"],
-      ["e", <T key="k5" ko="마지막 소스" en="latest source" />, last ? fmtDate(kstDay(last)) : "—"],
+      ["f", <T key="k4" ko="첫 소스" en="first source" />, first ? <T key="v4" ko={fmtDate(kstDay(first))} en={fmtDate(kstDay(first), "en")} /> : "—"],
+      ["e", <T key="k5" ko="마지막 소스" en="latest source" />, last ? <T key="v5" ko={fmtDate(kstDay(last))} en={fmtDate(kstDay(last), "en")} /> : "—"],
     ],
   ];
 
