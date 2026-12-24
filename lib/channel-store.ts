@@ -13,7 +13,9 @@
 import { createHash } from "node:crypto";
 import { del, list, put } from "@vercel/blob";
 import { LIMITS, recordKey, type ChannelRecord, type StoredChannelRecord } from "./channel-record";
+import { cropVertical } from "./channel-youtube";
 import { fetchRepoMedia, repoMedia } from "./repo-media";
+import { isWorklogChannel } from "./worklog";
 
 export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 /** 릴스 한 편 — 인스타 릴스는 90초까지라 1080p로도 대개 50MB 안쪽이다 */
@@ -64,7 +66,7 @@ export function publicHost(url: string): boolean {
 /** 사본 받기가 403·404·5xx면 이만큼 기다렸다 한 번 더 */
 const RETRY_MS = 8_000;
 
-export async function copyMedia(src: string, path: string, types: Record<string, string>, maxBytes: number, timeoutMs: number): Promise<string | null> {
+export async function copyMedia(src: string, path: string, types: Record<string, string>, maxBytes: number, timeoutMs: number, crop?: (buf: Buffer) => Promise<Buffer>): Promise<string | null> {
   const host = (() => {
     try {
       return new URL(src).hostname;
@@ -100,8 +102,8 @@ export async function copyMedia(src: string, path: string, types: Record<string,
   }
   if (!res.ok || !res.body) return fail(`받기 ${res.status}`);
   if (!publicHost(res.url || src)) return fail("내부 주소로 넘어감");
-  const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
-  const ext = types[type];
+  let type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+  let ext = types[type];
   if (!ext) return fail(`형식 ${type || "-"}`);
   const declared = Number(res.headers.get("content-length") ?? 0);
   if (declared > maxBytes) return fail(`크기 ${declared}`);
@@ -112,6 +114,13 @@ export async function copyMedia(src: string, path: string, types: Record<string,
     return fail(`읽기 ${(err as Error).name}: ${(err as Error).message.slice(0, 120)}`);
   }
   if (buf.length > maxBytes) return fail(`크기 ${buf.length}`);
+  const cropped = crop ? await crop(buf) : buf;
+  if (cropped !== buf) {
+    // 자른 그림은 언제나 JPEG다
+    buf = cropped;
+    type = "image/jpeg";
+    ext = "jpg";
+  }
   try {
     const blob = await put(`${path}.${ext}`, buf, {
       access: "public",
@@ -127,8 +136,12 @@ export async function copyMedia(src: string, path: string, types: Record<string,
 
 /** 기록의 그림·영상 사본을 뜬다 — 받을 때 한 번, 그리고 사본이 실패한 기록을 다시 뜰 때 (channel-import.ts) */
 export async function copyRecordMedia(r: ChannelRecord, key: string): Promise<{ images: string[]; video: string | null }> {
+  // 유튜브 쇼츠 표지는 받을 때부터 세로로 자른다 — 매시간 도는 보수 단계만 자르던 때는 그 사이 올라온
+  // 쇼츠가 최대 한 시간 동안 양옆의 채움 그림까지 보였다 (12/24)
+  // 작업 기록의 캡처는 표지가 아니라서 자르지 않는다
+  const crop = !isWorklogChannel(r.channel) && r.platform === "youtube" && r.mediaType === "reel" ? cropVertical : undefined;
   const [copied, video] = await Promise.all([
-    Promise.all(r.images.map((src, i) => copyMedia(src, `channels/${r.channel}/media/${key}-${i + 1}`, IMAGE_TYPES, MAX_IMAGE_BYTES, 15_000))),
+    Promise.all(r.images.map((src, i) => copyMedia(src, `channels/${r.channel}/media/${key}-${i + 1}`, IMAGE_TYPES, MAX_IMAGE_BYTES, 15_000, crop))),
     r.video ? copyMedia(r.video, `channels/${r.channel}/media/${key}-video`, VIDEO_TYPES, MAX_VIDEO_BYTES, 60_000) : Promise.resolve(null),
   ]);
   return { images: copied.filter((u): u is string => Boolean(u)), video };

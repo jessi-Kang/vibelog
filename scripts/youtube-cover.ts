@@ -7,7 +7,7 @@
  * 표지는 올린 뒤에 바꿀 수도 있어서, 한 번 뜬 것도 원본이 바뀌었으면 다시 뜬다(원본 지문 `coverSha`).
  *
  * 쇼츠 표지는 유튜브가 세로 그림을 가로 그림(16:9·4:3) 가운데에 놓고 양옆을 흐린 그림으로 채워 준다.
- * 화면 칸은 세로라 가운데 9:16만 잘라 둔다. 큰 그림(maxresdefault)이 없으면 hqdefault를 쓴다.
+ * 화면 칸은 세로라 가운데 9:16만 잘라 둔다(받는 라우트도 같은 `cropVertical`을 쓴다). 큰 그림(maxresdefault)이 없으면 hqdefault를 쓴다.
  * channel-media-repair.ts가 매시간·밤 실행에서 부른다. 유튜브 공개 그림과 Blob만 쓰므로 비용이 없다.
  */
 import crypto from "node:crypto";
@@ -16,7 +16,7 @@ import path from "node:path";
 import { del, put } from "@vercel/blob";
 import { youtubeId } from "../lib/channel-insights";
 import type { StoredChannelRecord } from "../lib/channel-record";
-import { shortAnswer } from "../lib/channel-youtube";
+import { cropVertical, shortAnswer } from "../lib/channel-youtube";
 
 export type YoutubeRecord = StoredChannelRecord & { coverSha?: string };
 
@@ -30,20 +30,6 @@ async function fetchCover(id: string): Promise<Buffer | undefined> {
     if (buf.length > 0 && buf.length < 8 * 1024 * 1024) return buf;
   }
   return undefined;
-}
-
-/** 쇼츠 표지의 가운데 9:16만 남긴다 — sharp가 없으면 그대로 둔다 */
-async function cropVertical(buf: Buffer): Promise<Buffer> {
-  try {
-    const sharp = (await import("sharp")).default;
-    const img = sharp(buf);
-    const { width = 0, height = 0 } = await img.metadata();
-    const w = Math.round((height * 9) / 16);
-    if (!width || !height || w >= width) return buf;
-    return await img.extract({ left: Math.round((width - w) / 2), top: 0, width: w, height }).jpeg({ quality: 88 }).toBuffer();
-  } catch {
-    return buf;
-  }
 }
 
 /** 표지를 새로 떠야 하면 고친 기록을, 아니면 undefined */
