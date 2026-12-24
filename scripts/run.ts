@@ -556,11 +556,14 @@ async function writeDevlog(
   // EN 모드용 커밋 메시지 번역 — 같은 날 재실행에서 이미 번역된 sha는
   // 기존 파일에서 재사용하고, 새 것만 번역한다. 실패해도 발행은 계속.
   const cached = new Map<string, string>();
+  const msgBySha = new Map(shas.map(([sha, msg]) => [sha, msg]));
+  const untranslated = (sha: string, en: string) => /[가-힣]/.test(en) && en === msgBySha.get(sha);
   try {
     const old = matter(fs.readFileSync(file, "utf8")).data;
     if (Array.isArray(old.shasEn)) {
       for (const s of old.shasEn) {
-        if (Array.isArray(s) && s.length >= 2)
+        // 한국어 제목이 그대로 저장된 값은 옮기지 못한 것이라 다시 옮긴다
+        if (Array.isArray(s) && s.length >= 2 && !untranslated(String(s[0]), String(s[1])))
           cached.set(String(s[0]), String(s[1]));
       }
     }
@@ -572,7 +575,9 @@ async function writeDevlog(
     const translated = await translateCommitLines(
       missing.map(([, msg]) => msg),
     );
-    missing.forEach(([sha], i) => cached.set(sha, translated[i]));
+    missing.forEach(([sha], i) => {
+      if (translated[i] && !untranslated(sha, translated[i])) cached.set(sha, translated[i]);
+    });
   } catch (err) {
     console.warn(`- ${repo}/${date} 커밋 메시지 번역 실패 (ko로 폴백):`, err);
   }
@@ -597,7 +602,7 @@ async function writeDevlog(
       for (const g of old.pulls) {
         if (!Array.isArray(g)) continue;
         if (g[2]) oldPullEn.set(Number(g[0]), String(g[2]));
-        if (Array.isArray(g[4])) for (const c of g[4]) if (Array.isArray(c) && c[2]) cached.set(String(c[0]), String(c[2]));
+        if (Array.isArray(g[4])) for (const c of g[4]) if (Array.isArray(c) && c[2] && c[2] !== c[1]) cached.set(String(c[0]), String(c[2]));
       }
   } catch {
     // 파일 없음
@@ -619,8 +624,13 @@ async function writeDevlog(
       ...titleNeed.map(({ p }) => p.title),
       ...innerNeed.map((c) => c.message.split("\n")[0]),
     ]);
-    titleNeed.forEach(({ p }, i) => oldPullEn.set(p.number, translated[i]));
-    innerNeed.forEach((c, i) => cached.set(c.sha.slice(0, 7), translated[titleNeed.length + i]));
+    titleNeed.forEach(({ p }, i) => {
+      if (translated[i]) oldPullEn.set(p.number, translated[i]);
+    });
+    innerNeed.forEach((c, i) => {
+      const en = translated[titleNeed.length + i];
+      if (en) cached.set(c.sha.slice(0, 7), en);
+    });
   } catch (err) {
     console.warn(`- ${repo}/${date} PR 제목·커밋 번역 실패 (ko로 폴백):`, err);
   }
