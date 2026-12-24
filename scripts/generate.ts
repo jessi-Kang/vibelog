@@ -6,7 +6,7 @@
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { noteUsage } from "./usage";
-import { createInOrder, createMessage, HAIKU_MODELS } from "./models";
+import { createInOrder, HAIKU_MODELS, streamMessage } from "./models";
 import { askReader, mergeUnclear, styleUnclear, type Readability, type Unclear } from "./readability";
 import { plainTerms } from "../lib/term-marker";
 import { CORE_TERMS_REVIEW, CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
@@ -338,6 +338,7 @@ function buildUserPrompt(
 
 // 커밋이 수백 개인 날은 생각(thinking)만으로 16000을 다 써서 본문이 비었다
 // (12/24 duskgate 652개, 입력 27만 토큰). 잘린 답은 통째로 버려지므로 넉넉히 둔다.
+// 이 크기부터 SDK가 비스트리밍 호출을 보내기 전에 거절하므로(10분 넘을 수 있는 요청) 스트리밍으로 받는다.
 const GENERATE_MAX_TOKENS = 32000;
 
 export function parseJson(text: string, ctx?: PostContext): GeneratedDevlog {
@@ -502,7 +503,7 @@ export async function generateDevlog(
     { type: "text" as const, text: SYSTEM, cache_control: { type: "ephemeral" as const } },
   ];
   const userPrompt = buildUserPrompt(activity, date, ctx);
-  const first = await createMessage(client, {
+  const first = await streamMessage(client, {
     model: MODEL,
     max_tokens: GENERATE_MAX_TOKENS,
     system,
@@ -550,7 +551,7 @@ export async function generateDevlog(
 
   let fixed: GeneratedDevlog;
   try {
-    const second = await createMessage(client, {
+    const second = await streamMessage(client, {
       model: MODEL,
       max_tokens: GENERATE_MAX_TOKENS,
       system,
