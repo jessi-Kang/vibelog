@@ -11,7 +11,7 @@ import { ev } from "@/lib/track";
 import Link from "@/components/intent-link";
 import { useEffect, useState } from "react";
 import { splitResting, todayKst } from "@/lib/commit-hours";
-import { AnonCard, LatestPanel, LOCK } from "./vibelog";
+import { AnonCard, CardMeta, LatestPanel, LOCK } from "./vibelog";
 import type { ChannelCard } from "@/lib/content";
 import { CHANNEL_ICONS, PLATFORM_NAME } from "@/lib/channels";
 import { humanizeLastActive } from "@/lib/format";
@@ -103,7 +103,7 @@ export function HomeChannels({
             key={c.slug}
             wide={wide}
             name={name(c)}
-            meta={<><span className="whitespace-nowrap">{platform(c)}</span><span className="min-w-0 flex-1 truncate">{c.lastPost ? `${weekLine(c)} · ${lastActive(c)}` : lastActive(c)}</span></>}
+            meta={<><span className="whitespace-nowrap">{platform(c)}</span><CardMeta lead={c.lastPost ? weekLine(c) : undefined} date={lastActive(c)} /></>}
           />
         ) : (
           <Card

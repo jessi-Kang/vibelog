@@ -106,6 +106,21 @@ export const LOCK = {
   paths: [{ d: "M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zm6 3a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4" }],
 };
 
+/**
+ * 카드 맨 아래 줄의 "스택 · 마지막 활동". 폭이 모자라면 스택을 통째로 빼고 날짜는 자르지 않는다 —
+ * 한 덩어리로 말줄임하던 때는 1280 홈의 반쪽 카드에서 날짜가 "to…"로 잘렸다 (12/24).
+ * 날짜를 먼저 놓고 오른쪽부터 채워서, 안 들어가는 앞말이 다음 줄로 넘어가 한 줄 높이에 가려진다
+ */
+export function CardMeta({ lead, date }: { lead?: string; date?: string }) {
+  if (!lead || !date) return <span className="min-w-0 flex-1 truncate">{lead || date}</span>;
+  return (
+    <span className="flex h-[1lh] min-w-0 flex-1 flex-row-reverse flex-wrap justify-end overflow-hidden">
+      <span className="whitespace-nowrap">{date}</span>
+      <span className="whitespace-pre">{`${lead} · `}</span>
+    </span>
+  );
+}
+
 export function AnonProjectCard({ project, wide = false }: { project: Project; wide?: boolean }) {
   const { lang } = useLang();
   return (
@@ -115,9 +130,7 @@ export function AnonProjectCard({ project, wide = false }: { project: Project; w
       meta={
         <>
           <StatusBadge status={project.status} />
-          <span className="min-w-0 flex-1 truncate">
-            {[project.stack.join(" · ").toLowerCase(), humanizeLastActive(project.lastActivity, lang)].filter(Boolean).join(" · ")}
-          </span>
+          <CardMeta lead={project.stack.join(" · ").toLowerCase()} date={humanizeLastActive(project.lastActivity, lang)} />
         </>
       }
     />
@@ -136,11 +149,6 @@ export function ProjectCard({
 }) {
   const { lang } = useLang();
   if (project.anon) return <AnonProjectCard project={project} wide={wide} />;
-  // 이번 주 커밋은 홈 통계 줄과 인접 중복이라 뺐다 — 상세의 사실 목록에 있다
-  const meta = [
-    project.stack.join(" · ").toLowerCase(),
-    humanizeLastActive(project.lastActivity, lang),
-  ].filter(Boolean) as string[];
   return (
     <Card
       className={`relative h-full px-5 py-[18px] transition-colors duration-150 hover:border-line-strong ${
@@ -185,7 +193,8 @@ export function ProjectCard({
       )}
       <div className="mt-auto flex items-baseline gap-3 pt-0.5 font-sans text-xs tabular-nums text-muted">
         <StatusBadge status={project.status} />
-        <span className="min-w-0 flex-1 truncate">{meta.join(" · ")}</span>
+        {/* 이번 주 커밋은 홈 통계 줄과 인접 중복이라 뺐다 — 상세의 사실 목록에 있다 */}
+        <CardMeta lead={project.stack.join(" · ").toLowerCase()} date={humanizeLastActive(project.lastActivity, lang)} />
         {publicHomepage(project) && (
           <a
             href={publicHomepage(project)}

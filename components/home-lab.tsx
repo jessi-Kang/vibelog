@@ -17,7 +17,7 @@ import { projectColor } from "@/lib/project-color";
 import { useLang } from "./lang";
 import { Card, EmptyState, SectionHeader, recentAside } from "./ui";
 import { ProjectIcon } from "./project-icon";
-import { AnonCard, LatestPanel, LOCK } from "./vibelog";
+import { AnonCard, CardMeta, LatestPanel, LOCK } from "./vibelog";
 import { HiddenChip, HiddenCount, usePrivate } from "./private-data";
 
 export function HomeLab({
@@ -82,10 +82,10 @@ export function HomeLab({
             wide={wide}
             name={name(t)}
             meta={
-              <span className="min-w-0 flex-1 truncate">
-                {en ? `${t.weekNotes} note${t.weekNotes === 1 ? "" : "s"} this week` : `이번 주 메모 ${t.weekNotes}`}
-                {t.lastNote ? ` · ${humanizeLastActive(t.lastNote, lang)}` : ""}
-              </span>
+              <CardMeta
+                lead={en ? `${t.weekNotes} note${t.weekNotes === 1 ? "" : "s"} this week` : `이번 주 메모 ${t.weekNotes}`}
+                date={t.lastNote ? humanizeLastActive(t.lastNote, lang) : undefined}
+              />
             }
           />
         ) : (
