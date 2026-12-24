@@ -1,37 +1,5 @@
 [
   {
-    "slug": "vibelog",
-    "name": "바이브 로그",
-    "nameEn": "Vibelog",
-    "serviceName": "바이브 로그",
-    "serviceNameEn": "Vibelog",
-    "about": "바이브 코딩 프로젝트의 커밋을 읽어 매일 밤 제작기 글과 쇼츠를 저절로 올리는 블로그입니다.",
-    "aboutEn": "A blog that reads the commits of vibe-coded projects and publishes build diaries and Shorts every night on its own.",
-    "icon": {
-      "name": "tabler:notebook",
-      "paths": [
-        {
-          "d": "M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m3 0v18m4-14h2m-2 4h2"
-        }
-      ]
-    },
-    "description": "바이브 코딩 프로젝트들의 제작기·현황을 자동 발행하는 블로그",
-    "descriptionEn": "A blog that auto-publishes the build logs and status of vibe-coded projects",
-    "status": "live",
-    "stack": [
-      "TypeScript"
-    ],
-    "repoUrl": "https://github.com/jessi-Kang/vibelog",
-    "private": false,
-    "homepage": "https://vibelog.space",
-    "language": "TypeScript",
-    "lastActivity": "2026-12-24",
-    "weekCommits": 503,
-    "todayCommits": 42,
-    "totalCommits": 1759,
-    "countsDate": "2026-12-24"
-  },
-  {
     "slug": "duskgate",
     "color": "#968DFD",
     "name": "더스크게이트",
@@ -65,11 +33,43 @@
     "private": true,
     "language": "JavaScript",
     "lastActivity": "2026-12-24",
-    "weekCommits": 1193,
-    "todayCommits": 563,
-    "totalCommits": 1193,
-    "countsDate": "2026-12-24",
+    "weekCommits": 1196,
+    "todayCommits": 0,
+    "totalCommits": 1196,
+    "countsDate": "2026-12-25",
     "theme": "signal"
+  },
+  {
+    "slug": "vibelog",
+    "name": "바이브 로그",
+    "nameEn": "Vibelog",
+    "serviceName": "바이브 로그",
+    "serviceNameEn": "Vibelog",
+    "about": "바이브 코딩 프로젝트의 커밋을 읽어 매일 밤 제작기 글과 쇼츠를 저절로 올리는 블로그입니다.",
+    "aboutEn": "A blog that reads the commits of vibe-coded projects and publishes build diaries and Shorts every night on its own.",
+    "icon": {
+      "name": "tabler:notebook",
+      "paths": [
+        {
+          "d": "M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m3 0v18m4-14h2m-2 4h2"
+        }
+      ]
+    },
+    "description": "바이브 코딩 프로젝트들의 제작기·현황을 자동 발행하는 블로그",
+    "descriptionEn": "A blog that auto-publishes the build logs and status of vibe-coded projects",
+    "status": "live",
+    "stack": [
+      "TypeScript"
+    ],
+    "repoUrl": "https://github.com/jessi-Kang/vibelog",
+    "private": false,
+    "homepage": "https://vibelog.space",
+    "language": "TypeScript",
+    "lastActivity": "2026-12-24",
+    "weekCommits": 494,
+    "todayCommits": 0,
+    "totalCommits": 1759,
+    "countsDate": "2026-12-25"
   },
   {
     "slug": "apart",
@@ -99,10 +99,10 @@
     "homepage": "https://apt-game.app",
     "language": "TypeScript",
     "lastActivity": "2026-12-21",
-    "weekCommits": 11,
+    "weekCommits": 8,
     "todayCommits": 0,
     "totalCommits": 329,
-    "countsDate": "2026-12-24",
+    "countsDate": "2026-12-25",
     "theme": "paper"
   },
   {
@@ -135,7 +135,7 @@
     "weekCommits": 14,
     "todayCommits": 0,
     "totalCommits": 95,
-    "countsDate": "2026-12-24",
+    "countsDate": "2026-12-25",
     "theme": "blueprint"
   },
   {
@@ -169,7 +169,7 @@
     "weekCommits": 0,
     "todayCommits": 0,
     "totalCommits": 379,
-    "countsDate": "2026-12-24",
+    "countsDate": "2026-12-25",
     "theme": "highlighter"
   },
   {
@@ -207,7 +207,7 @@
     "weekCommits": 0,
     "todayCommits": 0,
     "totalCommits": 1080,
-    "countsDate": "2026-12-24",
+    "countsDate": "2026-12-25",
     "theme": "blueprint",
     "hidden": true,
     "alias": "A"
@@ -226,7 +226,7 @@
     "weekCommits": 0,
     "todayCommits": 0,
     "totalCommits": 3,
-    "countsDate": "2026-12-24",
+    "countsDate": "2026-12-25",
     "theme": "highlighter",
     "hidden": true,
     "alias": "C"
