@@ -12,7 +12,7 @@ import { publicHomepage } from "@/lib/public-homepage";
 import { fmtKstStamp, fmtNum, humanizeLastActive } from "@/lib/format";
 import { projectColor } from "@/lib/project-color";
 import { T, useLang } from "./lang";
-import { projectBlurb, projectIconOf, projectName } from "@/lib/project-name";
+import { firstSentence, projectBlurb, projectIconOf, projectName } from "@/lib/project-name";
 import { ProjectIcon } from "./project-icon";
 import { Arrow, Card, MonoMeta, StatusBadge } from "./ui";
 import { HiddenChip, usePrivate } from "./private-data";
@@ -172,13 +172,15 @@ export function ProjectCard({
           카드 위의 상태색 띠가 흔한 AI 디자인처럼 보여서 뺐고, 이름 줄은 이름만 둔다 (10/11, C안) */}
       <div className="flex flex-col gap-0.5">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="m-0 flex min-w-0 items-center gap-2 text-lg font-semibold text-ink">
+          {/* 긴 이름은 자르지 않고 두 줄로 — 아이콘은 첫 줄 가운데에 맞춘다 (12/24) */}
+          <h3 className="m-0 flex min-w-0 items-start gap-2 text-lg font-semibold text-ink">
             <ProjectIcon
               icon={project.icon}
               size={20}
+              className="mt-1 flex-none"
               style={{ color: project.color ?? projectColor(project.slug) }}
             />
-            <span className="truncate">
+            <span className="min-w-0 py-0.5 leading-6">
               {lang === "en" ? (project.nameEn ?? project.name) : project.name}
             </span>
             {/* 관리자 화면의 숨긴 프로젝트 — 지금 방문자에게는 안 보인다는 것만 알린다 */}
@@ -188,7 +190,7 @@ export function ProjectCard({
       </div>
       {projectBlurb(project) && (
         <p className="m-0 text-base leading-[1.55] text-muted">
-          {projectBlurb(project, lang === "en")}
+          {firstSentence(projectBlurb(project, lang === "en"))}
         </p>
       )}
       <div className="mt-auto flex items-baseline gap-3 pt-0.5 font-sans text-xs tabular-nums text-muted">

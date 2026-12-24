@@ -11,6 +11,7 @@ import { ev } from "@/lib/track";
 import Link from "@/components/intent-link";
 import { useEffect, useState } from "react";
 import { splitResting, todayKst } from "@/lib/commit-hours";
+import { firstSentence } from "@/lib/project-name";
 import { AnonCard, CardMeta, LatestPanel, LOCK } from "./vibelog";
 import type { ChannelCard } from "@/lib/content";
 import { CHANNEL_ICONS, PLATFORM_NAME } from "@/lib/channels";
@@ -114,13 +115,13 @@ export function HomeChannels({
           >
             <div className="flex h-full flex-col gap-2.5">
               <Link href={href(c)} {...ev("channel-card", c.slug)} aria-label={`${name(c)} ${en ? "channel" : "채널 보기"}`} className="absolute inset-0 z-0 rounded-lg" />
-              <h3 className="m-0 flex min-w-0 items-center gap-2 text-lg font-semibold text-ink">
-                {icon(c, 20)}
-                <span className="truncate">{name(c)}</span>
+              <h3 className="m-0 flex min-w-0 items-start gap-2 text-lg font-semibold text-ink">
+                <span className="mt-1 flex-none">{icon(c, 20)}</span>
+                <span className="min-w-0 py-0.5 leading-6">{name(c)}</span>
                 {hiddenChannel.has(c.slug) && <HiddenChip by="channel" />}
               </h3>
               {(en ? (c.aboutEn ?? c.about) : c.about) && (
-                <p className="m-0 text-base leading-[1.55] text-muted">{en ? (c.aboutEn ?? c.about) : c.about}</p>
+                <p className="m-0 text-base leading-[1.55] text-muted">{firstSentence(en ? (c.aboutEn ?? c.about) : c.about)}</p>
               )}
               <div className="mt-auto flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-0.5 font-sans text-xs tabular-nums text-muted">
                 <span className="whitespace-nowrap">{platform(c)}</span>
