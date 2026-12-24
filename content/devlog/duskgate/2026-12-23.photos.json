@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 0,
+    "caption": "첫 맵을 깬 뒤의 맵 선택 화면",
+    "captionEn": "The map select screen after clearing the first map",
+    "alt": "맵 선택 화면. 왼쪽에 더스크게이트 협곡 카드, 오른쪽에 다음 맵 카드가 있고 아래에 도전하기, 이야기, 그 뒤 이야기, 돌아가기 단추가 있다.",
+    "altEn": "Map select screen with the Duskgate canyon card on the left, a next map card on the right, and buttons for challenge, story, the story after, and back.",
+    "src": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/devlog-photos/eaff9534ecea6e6e21359676.webp",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 1,
+    "caption": "셋째 맵 마을, 웨이브를 시작하기 전",
+    "captionEn": "The third map, the town, before the first wave",
+    "alt": "붉은 벽돌집이 층층이 선 밤 마을. 가운데 집 위에 등불 값 60이 떠 있고 아래 안내에 집의 등불을 켜면 주민 2명이 나와 싸운다고 적혀 있다.",
+    "altEn": "A night town of stacked red brick houses. A lantern price of 60 floats over one house, and a note at the bottom says a lit house sends two residents out to fight.",
+    "src": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/devlog-photos/ded6a891bf54969eb45fb0ef.webp",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "kind": "image",
+    "section": "why",
+    "after": 1,
+    "caption": "다섯째 맵, 얼어붙은 호수 위의 배",
+    "captionEn": "The fifth map, a ship on a frozen lake",
+    "alt": "얼음 위에 멈춘 배의 갑판 여러 층에서 타워와 적이 싸우는 장면. 아래 칸에 적 재투성이의 설명과 저항 수치가 보인다.",
+    "altEn": "Towers and enemies fighting across the decks of a ship stuck in ice, with a card at the bottom describing an enemy and its resistances.",
+    "src": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/devlog-photos/657ec5ab6c3e18f31a212e0b.webp",
+    "width": 1280,
+    "height": 720
+  }
+]

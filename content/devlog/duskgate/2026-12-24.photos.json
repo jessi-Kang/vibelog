@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 0,
+    "caption": "해바라기 헛간의 빛기둥",
+    "captionEn": "Light shafts in the sunflower barn",
+    "alt": "어두운 헛간 안으로 비스듬한 빛기둥 여러 개가 내려와 층마다 밝은 자리를 만들고, 그 사이에 타워와 적이 있다.",
+    "altEn": "Slanted light shafts falling into a dark barn, making bright spots on each floor among towers and enemies.",
+    "src": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/devlog-photos/9d49d8355f825b3b0555d84a.webp",
+    "width": 640,
+    "height": 360
+  },
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 2,
+    "caption": "열째 맵 유리 사막",
+    "captionEn": "The tenth map, the glass desert",
+    "alt": "모래 언덕 위 다리 여러 층에 유리 기둥과 타워가 서 있고, 아래 칸에 적 소금게의 설명이 보인다.",
+    "altEn": "Glass pillars and towers on layered bridges over sand dunes, with a card at the bottom describing a salt crab enemy.",
+    "src": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/devlog-photos/e44ac0262eb566f9bbe5ca5f.webp",
+    "width": 800,
+    "height": 360
+  },
+  {
+    "kind": "image",
+    "section": "next",
+    "after": 0,
+    "caption": "언덕에 염소를 넣은 시안",
+    "captionEn": "The draft hill map with the goat",
+    "alt": "저녁 언덕 맵. 위쪽 안내에 염소가 탑으로 온다고 적혀 있고 가운데 층에 흰 염소가 있다.",
+    "altEn": "The hill map at dusk. A banner at the top warns that a goat is heading for a tower, and a white goat stands on the middle floor.",
+    "src": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/devlog-photos/bb1ddf6d01ca50207f211930.webp",
+    "width": 1280,
+    "height": 720
+  }
+]
