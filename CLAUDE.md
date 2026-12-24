@@ -47,7 +47,7 @@ content/devlog/<repo>/<date>.md   Action이 생성. frontmatter manual: true면 
 content/state.json          레포별 마지막 처리 커밋 SHA / 시각
 content/devlog/<repo>/<date>.figures.json  글 삽화 (검증 통과분만, 노드 트리). 없으면 삽화 없음
 content/devlog/<repo>/<date>.photos.json   밤 실행이 고른 사진 (12/22, scripts/photos.ts) — videos.json과 달리 우리 Blob 주소만 받고(`cleanPhotos`), 글을 다시 쓰면 통째로 바뀐다. 다이어그램과 같은 문단이면 사진을 그리지 않는다
-content/devlog/<repo>/<date>.videos.json   사람이 붙이는 영상(게임 인트로 등) — 파이프라인이 쓰지 않는다. 파일은 public/media/<repo>/에만 두고 이 사이트 주소만 받는다 (lib/post-video.ts), 삽화와 같은 판에 문단 사이로 들어간다
+content/devlog/<repo>/<date>.videos.json   사람이 붙이는 영상(게임 인트로 등) — 파이프라인이 쓰지 않는다. 파일은 public/media/<repo>/에만 두고 이 사이트 주소만 받는다 (lib/post-video.ts). 화면에 영문판이 따로 있으면 영어 캡처를 `srcEn`에 적고, 영어 화면은 그것을 그린다 (12/24), 삽화와 같은 판에 문단 사이로 들어간다
 scripts/figures.ts          글 → 삽화 SVG 생성 + 검증 + 한 번 재작성 (scripts/figure-types.ts가 계약·파서)
 scripts/check-figures.ts    삽화 검사기 — 저장분 재검증 + 공격 입력 19종 + 고정 모델 답
 scripts/photos.ts           프로젝트 레포의 `devlog-shots/` 캡처를 골라 데브로그에 넣는다 (12/22) — 그 글의 커밋이 더하거나 바꾼 png·jpg·webp만 커밋 때 내용으로 읽고(뒤에 지운 파일은 뺀다), 폴더가 없으면 모델을 부르지 않고 줄도 남기지 않는다. 글과 삽화가 끝난 뒤 Opus 한 번으로 사진 속 글자를 받아 적고 놓을 문단·설명·대체 글을 정한다. 받아 적은 글자와 설명은 안전 검사(safety.ts)를 거치고, 커밋 메시지가 밝히지 않은 단서가 보이는 사진·검사하지 못한 사진은 뺀다. 비공개 레포는 설명도 재료 검사(`reviewGrounding`)를 거친다. **파일 이름·경로는 폴더 안의 것도 모델·실행 기록·공개 파일에 넘기지 않는다.** 통과한 것만 메타데이터를 지운 무손실 WebP로 Blob `devlog-photos/`에 올린다(도트 화면은 손실 압축보다 번지지 않고 파일도 작았다). 글 한 편 8장, 하룻밤 24장까지 모델에 보인다. 실행 기록 `photos ·` 줄에는 장수와 뺀 이유의 종류만. 실패해도 글은 나간다

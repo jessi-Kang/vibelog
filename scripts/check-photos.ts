@@ -154,6 +154,8 @@ async function main() {
   const one = r.photos[0];
   eq([cleanPhotos([{ ...one, src: "https://evil.example/a.webp" }]).length, cleanPhotos([{ ...one, src: "/media/a.png" }]).length, cleanPhotos([{ ...one, kind: undefined }]).length], [0, 0, 0], "photos.json은 우리 Blob의 사진만");
   eq(cleanVideos([one]).length, 0, "videos.json은 Blob 주소를 받지 않는다");
+  const local = { ...one, src: "/media/a.webp" };
+  eq([cleanVideos([{ ...local, srcEn: "/media/a-en.webp" }])[0]?.srcEn, cleanVideos([{ ...local, srcEn: "https://evil.example/a.webp" }]).length], ["/media/a-en.webp", 0], "영어 화면의 사진도 이 사이트 파일만 받는다");
   for (const dir of fs.readdirSync("content/devlog"))
     for (const n of fs.readdirSync(path.join("content/devlog", dir)).filter((x) => x.endsWith(".photos.json"))) {
       const v = JSON.parse(fs.readFileSync(path.join("content/devlog", dir, n), "utf8"));
