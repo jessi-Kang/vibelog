@@ -1,0 +1,818 @@
+[
+ {
+  "section": "did",
+  "after": 0,
+  "alt": "전에는 글 하나가 실패하면 사이트에 아무 글도 올라가지 않았고, 지금은 실패한 글만 빠지고 나머지 글이 올라가는 모습",
+  "altEn": "Before, one failed post meant no posts reached the site; now only the failed post is left out and the rest go up",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 290",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "전에는 글 하나가 실패하면 사이트에 아무것도 올라가지 않았고, 지금은 실패한 글만 빼고 나머지가 올라갑니다"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "36",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "전"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "50",
+      "width": "60",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "50",
+      "y": "80",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "글"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "90",
+      "y": "50",
+      "width": "60",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "120",
+      "y": "80",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "글"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "160",
+      "y": "50",
+      "width": "60",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "190",
+      "y": "80",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "실패"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M228 75 L270 75",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-dasharray": "4 4",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M263 69 L271 75 L263 81",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "280",
+      "y": "50",
+      "width": "90",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "325",
+      "y": "80",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "사이트"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "370",
+      "y": "126",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "하나도 안 올라감"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "20",
+      "y1": "150",
+      "x2": "370",
+      "y2": "150",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "176",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "지금"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "190",
+      "width": "60",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "50",
+      "y": "220",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "글"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "90",
+      "y": "190",
+      "width": "60",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "120",
+      "y": "220",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "글"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "160",
+      "y": "190",
+      "width": "60",
+      "height": "50",
+      "rx": "6",
+      "fill": "none",
+      "stroke": "var(--color-warn)",
+      "stroke-dasharray": "4 4"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "190",
+      "y": "220",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "실패"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M228 215 L270 215",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M263 209 L271 215 L263 221",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "280",
+      "y": "190",
+      "width": "90",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "325",
+      "y": "220",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "사이트"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "266",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "기록 끝에 실패 표시"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "370",
+      "y": "266",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "나머지 글이 올라감"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 290",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Before, one failed post meant nothing reached the site; now everything but the failed post goes up"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "36",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Before"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "50",
+      "width": "60",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "50",
+      "y": "80",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "post"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "90",
+      "y": "50",
+      "width": "60",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "120",
+      "y": "80",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "post"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "160",
+      "y": "50",
+      "width": "60",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "190",
+      "y": "80",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "failed"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M228 75 L270 75",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-dasharray": "4 4",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M263 69 L271 75 L263 81",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "280",
+      "y": "50",
+      "width": "90",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "325",
+      "y": "80",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Site"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "370",
+      "y": "126",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Nothing goes up"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "20",
+      "y1": "150",
+      "x2": "370",
+      "y2": "150",
+      "stroke": "var(--color-line)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "176",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Now"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "190",
+      "width": "60",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "50",
+      "y": "220",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "post"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "90",
+      "y": "190",
+      "width": "60",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "120",
+      "y": "220",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "post"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "160",
+      "y": "190",
+      "width": "60",
+      "height": "50",
+      "rx": "6",
+      "fill": "none",
+      "stroke": "var(--color-warn)",
+      "stroke-dasharray": "4 4"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "190",
+      "y": "220",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "failed"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M228 215 L270 215",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M263 209 L271 215 L263 221",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "280",
+      "y": "190",
+      "width": "90",
+      "height": "50",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "325",
+      "y": "220",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Site"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "266",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Log marked failed"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "370",
+      "y": "266",
+      "text-anchor": "end",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Other posts go up"
+    }
+   ]
+  }
+ },
+ {
+  "section": "fail",
+  "after": 0,
+  "alt": "답 길이 한도를 AI의 생각이 모두 차지해서 본문 칸이 비어 있는 모습",
+  "altEn": "The AI's thinking fills the whole answer limit, leaving the body empty",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 180",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "답 길이 한도를 생각이 다 써서 본문이 빈 채로 돌아왔습니다"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "36",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "답 길이 한도"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "50",
+      "width": "350",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-accent-soft)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "77",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "생각"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "143",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "본문"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "80",
+      "y": "118",
+      "width": "290",
+      "height": "40",
+      "rx": "6",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-dasharray": "4 4"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "225",
+      "y": "143",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "비어 있음"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 180",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "The thinking used up the whole answer limit, so the body came back empty"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "36",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Answer limit"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "50",
+      "width": "350",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-accent-soft)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "77",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Thinking"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "143",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Body"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "80",
+      "y": "118",
+      "width": "290",
+      "height": "40",
+      "rx": "6",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-dasharray": "4 4"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "225",
+      "y": "143",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Empty"
+    }
+   ]
+  }
+ }
+]
