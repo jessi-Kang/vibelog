@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T01:56:34.350Z",
+  "updatedAt": "2026-12-24T02:11:46.341Z",
   "account": {
     "days": {
       "2026-12-07": {
@@ -62,19 +62,23 @@
         "followers": 59
       },
       "2026-12-23": {
-        "reach": 123,
+        "reach": 125,
+        "followers": 59
+      },
+      "2026-12-24": {
+        "reach": 8,
         "followers": 59
       }
     },
     "followers": 59,
     "week": {
-      "views": 744,
-      "reach": 662,
-      "interactions": 17,
-      "engaged": 9,
-      "likes": 12,
+      "views": 457,
+      "reach": 408,
+      "interactions": 12,
+      "engaged": 8,
+      "likes": 8,
       "shares": 1,
-      "saves": 4
+      "saves": 3
     },
     "weeks": {
       "2026-12-14": {
@@ -166,14 +170,23 @@
         "likes": 12,
         "shares": 1,
         "saves": 4
+      },
+      "2026-12-24": {
+        "views": 457,
+        "reach": 408,
+        "interactions": 12,
+        "engaged": 8,
+        "likes": 8,
+        "shares": 1,
+        "saves": 3
       }
     },
     "month": {
-      "views": 7046,
-      "reach": 5327,
-      "interactions": 215,
+      "views": 7058,
+      "reach": 5332,
+      "interactions": 216,
       "engaged": 155,
-      "likes": 97,
+      "likes": 98,
       "shares": 4,
       "saves": 104
     }
@@ -310,6 +323,17 @@
           "avgWatch": 11.4,
           "skipRate": 69.3,
           "at": "2026-12-22T22:02:34.641Z"
+        },
+        "2026-12-24": {
+          "views": 188,
+          "reach": 165,
+          "saved": 0,
+          "shares": 0,
+          "likes": 4,
+          "comments": 0,
+          "avgWatch": 11.4,
+          "skipRate": 69.3,
+          "at": "2026-12-24T02:11:46.341Z"
         }
       }
     },
@@ -444,6 +468,17 @@
           "avgWatch": 31.3,
           "skipRate": 64.9,
           "at": "2026-12-22T22:02:34.641Z"
+        },
+        "2026-12-24": {
+          "views": 1568,
+          "reach": 1380,
+          "saved": 28,
+          "shares": 0,
+          "likes": 15,
+          "comments": 0,
+          "avgWatch": 31.3,
+          "skipRate": 64.9,
+          "at": "2026-12-24T02:11:46.341Z"
         }
       }
     },
@@ -578,6 +613,17 @@
           "follows": 0,
           "profileVisits": 0,
           "at": "2026-12-22T22:02:34.641Z"
+        },
+        "2026-12-24": {
+          "views": 27,
+          "reach": 16,
+          "saved": 0,
+          "shares": 0,
+          "likes": 4,
+          "comments": 0,
+          "follows": 0,
+          "profileVisits": 0,
+          "at": "2026-12-24T02:11:46.341Z"
         }
       }
     },
@@ -712,6 +758,17 @@
           "avgWatch": 27.4,
           "skipRate": 59.4,
           "at": "2026-12-22T22:02:34.641Z"
+        },
+        "2026-12-24": {
+          "views": 2915,
+          "reach": 2378,
+          "saved": 66,
+          "shares": 2,
+          "likes": 38,
+          "comments": 0,
+          "avgWatch": 27.3,
+          "skipRate": 59.4,
+          "at": "2026-12-24T02:11:46.341Z"
         }
       }
     },
@@ -846,6 +903,17 @@
           "avgWatch": 11.3,
           "skipRate": 70.1,
           "at": "2026-12-22T22:02:34.641Z"
+        },
+        "2026-12-24": {
+          "views": 495,
+          "reach": 457,
+          "saved": 2,
+          "shares": 1,
+          "likes": 9,
+          "comments": 0,
+          "avgWatch": 11.3,
+          "skipRate": 70.2,
+          "at": "2026-12-24T02:11:46.341Z"
         }
       }
     },
@@ -970,6 +1038,17 @@
           "avgWatch": 15,
           "skipRate": 66.9,
           "at": "2026-12-22T22:02:34.641Z"
+        },
+        "2026-12-24": {
+          "views": 357,
+          "reach": 313,
+          "saved": 1,
+          "shares": 0,
+          "likes": 7,
+          "comments": 0,
+          "avgWatch": 15,
+          "skipRate": 66.9,
+          "at": "2026-12-24T02:11:46.341Z"
         }
       }
     },
@@ -1084,6 +1163,17 @@
           "avgWatch": 12.3,
           "skipRate": 77.6,
           "at": "2026-12-22T22:02:34.641Z"
+        },
+        "2026-12-24": {
+          "views": 174,
+          "reach": 150,
+          "saved": 1,
+          "shares": 0,
+          "likes": 3,
+          "comments": 0,
+          "avgWatch": 12.3,
+          "skipRate": 77.6,
+          "at": "2026-12-24T02:11:46.341Z"
         }
       }
     },
@@ -1188,6 +1278,17 @@
           "avgWatch": 16.5,
           "skipRate": 70.7,
           "at": "2026-12-22T22:02:34.641Z"
+        },
+        "2026-12-24": {
+          "views": 287,
+          "reach": 252,
+          "saved": 4,
+          "shares": 0,
+          "likes": 5,
+          "comments": 0,
+          "avgWatch": 16.4,
+          "skipRate": 70.7,
+          "at": "2026-12-24T02:11:46.341Z"
         }
       }
     },
@@ -1282,6 +1383,17 @@
           "avgWatch": 18.2,
           "skipRate": 64.6,
           "at": "2026-12-22T22:02:34.641Z"
+        },
+        "2026-12-24": {
+          "views": 169,
+          "reach": 146,
+          "saved": 0,
+          "shares": 0,
+          "likes": 1,
+          "comments": 0,
+          "avgWatch": 18.1,
+          "skipRate": 64.6,
+          "at": "2026-12-24T02:11:46.341Z"
         }
       }
     },
@@ -1365,6 +1477,17 @@
           "avgWatch": 2.5,
           "skipRate": 90.4,
           "at": "2026-12-22T22:02:34.641Z"
+        },
+        "2026-12-24": {
+          "views": 117,
+          "reach": 119,
+          "saved": 0,
+          "shares": 0,
+          "likes": 2,
+          "comments": 0,
+          "avgWatch": 2.5,
+          "skipRate": 90.4,
+          "at": "2026-12-24T02:11:46.341Z"
         }
       }
     },
@@ -1426,6 +1549,17 @@
           "avgWatch": 1.8,
           "skipRate": 88.7,
           "at": "2026-12-22T22:02:34.641Z"
+        },
+        "2026-12-24": {
+          "views": 150,
+          "reach": 142,
+          "saved": 0,
+          "shares": 1,
+          "likes": 2,
+          "comments": 0,
+          "avgWatch": 1.8,
+          "skipRate": 88.7,
+          "at": "2026-12-24T02:11:46.341Z"
         }
       }
     },
@@ -1465,6 +1599,17 @@
           "avgWatch": 7.5,
           "skipRate": 79.6,
           "at": "2026-12-22T22:02:34.641Z"
+        },
+        "2026-12-24": {
+          "views": 115,
+          "reach": 110,
+          "saved": 2,
+          "shares": 0,
+          "likes": 4,
+          "comments": 0,
+          "avgWatch": 7.5,
+          "skipRate": 79.8,
+          "at": "2026-12-24T02:11:46.341Z"
         }
       }
     },
@@ -1482,6 +1627,17 @@
           "avgWatch": 1.4,
           "skipRate": 95.9,
           "at": "2026-12-23T01:56:34.350Z"
+        },
+        "2026-12-24": {
+          "views": 134,
+          "reach": 122,
+          "saved": 0,
+          "shares": 0,
+          "likes": 1,
+          "comments": 0,
+          "avgWatch": 3.1,
+          "skipRate": 96,
+          "at": "2026-12-24T02:11:46.341Z"
         }
       }
     }

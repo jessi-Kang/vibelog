@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-23T01:56:50.430Z",
+  "updatedAt": "2026-12-24T02:12:03.369Z",
   "property": "sc-creator-profile:instagram.com/jessi_studynote",
   "window": {
-    "from": "2026-11-24",
-    "to": "2026-12-21",
+    "from": "2026-11-25",
+    "to": "2026-12-22",
     "clicks": 0,
-    "impressions": 49,
-    "position": 9.5
+    "impressions": 59,
+    "position": 11.6
   },
   "types": {
     "web": {
       "clicks": 0,
-      "impressions": 49,
-      "position": 9.5
+      "impressions": 59,
+      "position": 11.6
     },
     "image": {
       "clicks": 0,
@@ -79,6 +79,12 @@
       "clicks": 0,
       "impressions": 10,
       "position": 10.8
+    },
+    {
+      "date": "2026-12-22",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 21.9
     }
   ],
   "queries": [
@@ -87,6 +93,12 @@
       "clicks": 0,
       "impressions": 7,
       "position": 10.9
+    },
+    {
+      "query": "エイン 韓国語",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 11
     },
     {
       "query": "トゥシゴカセヨ",
@@ -99,12 +111,6 @@
       "clicks": 0,
       "impressions": 1,
       "position": 19
-    },
-    {
-      "query": "エイン 韓国語",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 11
     },
     {
       "query": "ケンチャナヨ",
@@ -136,8 +142,15 @@
       "url": "https://www.instagram.com/p/DgxwfGZCM1T/",
       "code": "DgxwfGZCM1T",
       "clicks": 0,
-      "impressions": 12,
-      "position": 9.1
+      "impressions": 16,
+      "position": 8.9
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgzkHmwhGid/",
+      "code": "DgzkHmwhGid",
+      "clicks": 0,
+      "impressions": 15,
+      "position": 9.6
     },
     {
       "url": "https://www.instagram.com/reel/Dg21JmAT0rI/",
@@ -145,13 +158,6 @@
       "clicks": 0,
       "impressions": 12,
       "position": 9.2
-    },
-    {
-      "url": "https://www.instagram.com/reel/DgzkHmwhGid/",
-      "code": "DgzkHmwhGid",
-      "clicks": 0,
-      "impressions": 12,
-      "position": 9.7
     },
     {
       "url": "https://www.instagram.com/reel/Dg2hiQiBs2A/",
@@ -164,15 +170,22 @@
       "url": "https://www.instagram.com/reel/Dg9nL2_oXgY/",
       "code": "Dg9nL2_oXgY",
       "clicks": 0,
-      "impressions": 3,
-      "position": 11.7
+      "impressions": 4,
+      "position": 11.8
     },
     {
       "url": "https://www.instagram.com/reel/DhAaGnhKBZ_/",
       "code": "DhAaGnhKBZ_",
       "clicks": 0,
+      "impressions": 3,
+      "position": 9.7
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgzI96TKg9w/",
+      "code": "DgzI96TKg9w",
+      "clicks": 0,
       "impressions": 2,
-      "position": 11
+      "position": 74
     },
     {
       "url": "https://www.instagram.com/jessi_studynote/",
@@ -193,13 +206,6 @@
       "clicks": 0,
       "impressions": 1,
       "position": 3
-    },
-    {
-      "url": "https://www.instagram.com/reel/DgzI96TKg9w/",
-      "code": "DgzI96TKg9w",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 9
     },
     {
       "url": "https://www.instagram.com/reel/DhAM5tVhYaq/",

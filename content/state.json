@@ -39,5 +39,8 @@
     "lastDate": "2026-11-07",
     "daySince": "2026-10-25T14:06:18.024Z",
     "planSha": "46e50813c4e3680adacaa07ef20b2dd66e9d8995"
+  },
+  "duskgate": {
+    "planSha": "4ce6e2c4db4e861cfc3877f862ca0e3ceabc09b9"
   }
 }
