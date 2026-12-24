@@ -3,23 +3,23 @@
     "kind": "image",
     "section": "did",
     "after": 0,
-    "src": "/media/duskgate/2026-12-22-main.webp",
+    "src": "/media/duskgate/2026-12-22-main-v2.webp",
     "caption": "해 질 녘의 문과 등불지기가 보이는 메인 화면",
     "captionEn": "The title screen, with the gate at dusk and the lantern keeper",
-    "alt": "노을 진 하늘 아래 왼쪽에는 등불을 든 등불지기, 오른쪽에는 계단 위의 돌문, 가운데에는 DUSKGATE 제목과 시작 버튼이 있는 도트 게임의 메인 화면",
-    "altEn": "Pixel-art title screen at sunset: the lantern keeper on the left, a stone gate atop a stairway on the right, and the DUSKGATE title above a Start button",
-    "width": 2000,
-    "height": 900
+    "alt": "노을 진 하늘 아래 왼쪽에는 붉은 망토의 등불지기, 오른쪽에는 계단 위의 돌문, 가운데에는 DUSKGATE 제목과 시작, 도감, 조작법, 설정 버튼이 있는 도트 게임의 메인 화면",
+    "altEn": "Pixel-art title screen at sunset: the lantern keeper in a red cloak on the left, a stone gate atop a stairway on the right, and the DUSKGATE title above Start, Codex, Controls and Settings buttons",
+    "width": 1280,
+    "height": 720
   },
   {
     "kind": "image",
     "section": "did",
     "after": 0,
-    "src": "/media/duskgate/2026-12-22-first-map.webp",
+    "src": "/media/duskgate/2026-12-22-first-map-v2.webp",
     "caption": "첫 맵 '더스크게이트 협곡'. 오른쪽 아래에 있는 큰 등불을 지켜요",
     "captionEn": "The first map, Duskgate Gorge. The big lantern at the lower right is the one to protect",
-    "alt": "나무 발판이 층층이 놓인 협곡에서 적들이 위층에 있고, 화로와 활 탑과 대포가 길목에 놓인 첫 맵의 플레이 화면",
-    "altEn": "Gameplay on the first map: enemies on the top level of a canyon with stacked wooden platforms, and a brazier, an archer tower and a cannon placed along the path",
+    "alt": "나무 발판과 계단이 층층이 이어진 협곡 맵. 오른쪽 아래에 큰 등불이 있고, 오른쪽 위에 다음에 올 적의 목록이 떠 있다",
+    "altEn": "The canyon map with stacked wooden platforms and stairs. The big lantern sits at the lower right, and a list of the enemies coming next floats at the upper right",
     "width": 1280,
     "height": 720
   }
