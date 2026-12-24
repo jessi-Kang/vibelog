@@ -1,28 +1,28 @@
 [
  {
   "section": "did",
-  "after": 0,
-  "alt": "전에는 글 하나가 실패하면 사이트에 아무 글도 올라가지 않았고, 지금은 실패한 글만 빠지고 나머지 글이 올라가는 모습",
-  "altEn": "Before, one failed post meant no posts reached the site; now only the failed post is left out and the rest go up",
+  "after": 1,
+  "alt": "더스크게이트 카드는 312px, 옆 카드는 192px로 높이가 달랐는데, 고친 뒤 두 카드가 모두 192px입니다.",
+  "altEn": "Duskgate's card was 312px tall next to a 192px card, and after the fix both cards are 192px.",
   "caption": "",
   "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {
-    "viewBox": "0 0 390 290",
+    "viewBox": "0 0 390 320",
     "role": "img"
    },
    "children": [
     {
      "tag": "title",
      "attrs": {},
-     "text": "전에는 글 하나가 실패하면 사이트에 아무것도 올라가지 않았고, 지금은 실패한 글만 빼고 나머지가 올라갑니다"
+     "text": "더스크게이트 카드가 312px에서 192px로 줄어 옆 카드와 높이가 같아진 모습"
     },
     {
      "tag": "text",
      "attrs": {
       "x": "20",
-      "y": "36",
+      "y": "103",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-muted)"
@@ -32,312 +32,173 @@
     {
      "tag": "rect",
      "attrs": {
-      "x": "20",
-      "y": "50",
-      "width": "60",
-      "height": "50",
+      "x": "50",
+      "y": "20",
+      "width": "150",
+      "height": "156",
       "rx": "6",
       "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
      }
     },
     {
      "tag": "text",
+     "attrs": {
+      "x": "64",
+      "y": "46",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "더스크게이트"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "64",
+      "y": "162",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "312px"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "220",
+      "y": "20",
+      "width": "150",
+      "height": "96",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "234",
+      "y": "46",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "옆 카드"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "234",
+      "y": "102",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "192px"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "259",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "후"
+    },
+    {
+     "tag": "rect",
      "attrs": {
       "x": "50",
-      "y": "80",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "글"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "90",
-      "y": "50",
-      "width": "60",
-      "height": "50",
+      "y": "206",
+      "width": "150",
+      "height": "96",
       "rx": "6",
       "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "120",
-      "y": "80",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "글"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "160",
-      "y": "50",
-      "width": "60",
-      "height": "50",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-warn)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "190",
-      "y": "80",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-warn)"
-     },
-     "text": "실패"
-    },
-    {
-     "tag": "path",
-     "attrs": {
-      "d": "M228 75 L270 75",
-      "fill": "none",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "1.5",
-      "stroke-dasharray": "4 4",
-      "stroke-linecap": "round"
-     }
-    },
-    {
-     "tag": "path",
-     "attrs": {
-      "d": "M263 69 L271 75 L263 81",
-      "fill": "none",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "1.5",
-      "stroke-linecap": "round"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "280",
-      "y": "50",
-      "width": "90",
-      "height": "50",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "325",
-      "y": "80",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "사이트"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "370",
-      "y": "126",
-      "text-anchor": "end",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "하나도 안 올라감"
-    },
-    {
-     "tag": "line",
-     "attrs": {
-      "x1": "20",
-      "y1": "150",
-      "x2": "370",
-      "y2": "150",
-      "stroke": "var(--color-line)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "20",
-      "y": "176",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "지금"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "20",
-      "y": "190",
-      "width": "60",
-      "height": "50",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "50",
-      "y": "220",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "글"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "90",
-      "y": "190",
-      "width": "60",
-      "height": "50",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "120",
-      "y": "220",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "글"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "160",
-      "y": "190",
-      "width": "60",
-      "height": "50",
-      "rx": "6",
-      "fill": "none",
-      "stroke": "var(--color-warn)",
-      "stroke-dasharray": "4 4"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "190",
-      "y": "220",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-warn)"
-     },
-     "text": "실패"
-    },
-    {
-     "tag": "path",
-     "attrs": {
-      "d": "M228 215 L270 215",
-      "fill": "none",
       "stroke": "var(--color-accent)",
-      "stroke-width": "1.5",
-      "stroke-linecap": "round"
+      "stroke-width": "1.5"
      }
     },
     {
-     "tag": "path",
+     "tag": "text",
      "attrs": {
-      "d": "M263 209 L271 215 L263 221",
-      "fill": "none",
-      "stroke": "var(--color-accent)",
-      "stroke-width": "1.5",
-      "stroke-linecap": "round"
-     }
+      "x": "64",
+      "y": "232",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "더스크게이트"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "64",
+      "y": "288",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "192px"
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "280",
-      "y": "190",
-      "width": "90",
-      "height": "50",
+      "x": "220",
+      "y": "206",
+      "width": "150",
+      "height": "96",
       "rx": "6",
       "fill": "var(--color-panel)",
-      "stroke": "var(--color-accent)"
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
      }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "325",
-      "y": "220",
-      "text-anchor": "middle",
+      "x": "234",
+      "y": "232",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "사이트"
+     "text": "옆 카드"
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "20",
-      "y": "266",
-      "font-family": "var(--font-sans)",
+      "x": "234",
+      "y": "288",
+      "font-family": "var(--font-mono)",
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "기록 끝에 실패 표시"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "370",
-      "y": "266",
-      "text-anchor": "end",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "나머지 글이 올라감"
+     "text": "192px"
     }
    ]
   },
   "nodeEn": {
    "tag": "svg",
    "attrs": {
-    "viewBox": "0 0 390 290",
+    "viewBox": "0 0 390 320",
     "role": "img"
    },
    "children": [
     {
      "tag": "title",
      "attrs": {},
-     "text": "Before, one failed post meant nothing reached the site; now everything but the failed post goes up"
+     "text": "Duskgate's card shrinks from 312px to 192px and matches its neighbor's height"
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "20",
-      "y": "36",
+      "x": "16",
+      "y": "103",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-muted)"
@@ -347,292 +208,153 @@
     {
      "tag": "rect",
      "attrs": {
-      "x": "20",
-      "y": "50",
-      "width": "60",
-      "height": "50",
+      "x": "76",
+      "y": "20",
+      "width": "134",
+      "height": "156",
       "rx": "6",
       "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
      }
     },
     {
      "tag": "text",
-     "attrs": {
-      "x": "50",
-      "y": "80",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "post"
-    },
-    {
-     "tag": "rect",
      "attrs": {
       "x": "90",
-      "y": "50",
-      "width": "60",
-      "height": "50",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "120",
-      "y": "80",
-      "text-anchor": "middle",
+      "y": "46",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "post"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "160",
-      "y": "50",
-      "width": "60",
-      "height": "50",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-warn)"
-     }
+     "text": "Duskgate"
     },
     {
      "tag": "text",
-     "attrs": {
-      "x": "190",
-      "y": "80",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-warn)"
-     },
-     "text": "failed"
-    },
-    {
-     "tag": "path",
-     "attrs": {
-      "d": "M228 75 L270 75",
-      "fill": "none",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "1.5",
-      "stroke-dasharray": "4 4",
-      "stroke-linecap": "round"
-     }
-    },
-    {
-     "tag": "path",
-     "attrs": {
-      "d": "M263 69 L271 75 L263 81",
-      "fill": "none",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "1.5",
-      "stroke-linecap": "round"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "280",
-      "y": "50",
-      "width": "90",
-      "height": "50",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "325",
-      "y": "80",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "Site"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "370",
-      "y": "126",
-      "text-anchor": "end",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "Nothing goes up"
-    },
-    {
-     "tag": "line",
-     "attrs": {
-      "x1": "20",
-      "y1": "150",
-      "x2": "370",
-      "y2": "150",
-      "stroke": "var(--color-line)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "20",
-      "y": "176",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "Now"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "20",
-      "y": "190",
-      "width": "60",
-      "height": "50",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "50",
-      "y": "220",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "post"
-    },
-    {
-     "tag": "rect",
      "attrs": {
       "x": "90",
-      "y": "190",
-      "width": "60",
-      "height": "50",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "120",
-      "y": "220",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
+      "y": "162",
+      "font-family": "var(--font-mono)",
       "font-size": "15",
-      "fill": "var(--color-ink-soft)"
+      "fill": "var(--color-muted)"
      },
-     "text": "post"
+     "text": "312px"
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "160",
-      "y": "190",
-      "width": "60",
-      "height": "50",
-      "rx": "6",
-      "fill": "none",
-      "stroke": "var(--color-warn)",
-      "stroke-dasharray": "4 4"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "190",
-      "y": "220",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-warn)"
-     },
-     "text": "failed"
-    },
-    {
-     "tag": "path",
-     "attrs": {
-      "d": "M228 215 L270 215",
-      "fill": "none",
-      "stroke": "var(--color-accent)",
-      "stroke-width": "1.5",
-      "stroke-linecap": "round"
-     }
-    },
-    {
-     "tag": "path",
-     "attrs": {
-      "d": "M263 209 L271 215 L263 221",
-      "fill": "none",
-      "stroke": "var(--color-accent)",
-      "stroke-width": "1.5",
-      "stroke-linecap": "round"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "280",
-      "y": "190",
-      "width": "90",
-      "height": "50",
+      "x": "236",
+      "y": "20",
+      "width": "134",
+      "height": "96",
       "rx": "6",
       "fill": "var(--color-panel)",
-      "stroke": "var(--color-accent)"
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
      }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "325",
-      "y": "220",
-      "text-anchor": "middle",
+      "x": "250",
+      "y": "46",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "Site"
+     "text": "Neighbor"
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "20",
-      "y": "266",
+      "x": "250",
+      "y": "102",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "192px"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "259",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "Log marked failed"
+     "text": "After"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "76",
+      "y": "206",
+      "width": "134",
+      "height": "96",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5"
+     }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "370",
-      "y": "266",
-      "text-anchor": "end",
+      "x": "90",
+      "y": "232",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "Other posts go up"
+     "text": "Duskgate"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "90",
+      "y": "288",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "192px"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "236",
+      "y": "206",
+      "width": "134",
+      "height": "96",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "250",
+      "y": "232",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Neighbor"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "250",
+      "y": "288",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "192px"
     }
    ]
   }
@@ -640,177 +362,377 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "답 길이 한도를 AI의 생각이 모두 차지해서 본문 칸이 비어 있는 모습",
-  "altEn": "The AI's thinking fills the whole answer limit, leaving the body empty",
-  "caption": "",
-  "captionEn": "",
+  "alt": "카드 맨 아래 줄에서 스택 뒤에 붙은 날짜가 카드 끝을 넘어 잘렸고, 고친 뒤에는 스택을 빼서 날짜가 카드 안에 다 들어갑니다.",
+  "altEn": "On the card's bottom line the date after the stack ran past the card edge and got cut, and after the fix the stack is dropped so the date fits inside the card.",
+  "caption": "점선 부분이 카드 끝을 넘어가 잘린 날짜예요",
+  "captionEn": "The dashed part of the date falls past the card edge",
   "node": {
    "tag": "svg",
    "attrs": {
-    "viewBox": "0 0 390 180",
+    "viewBox": "0 0 390 190",
     "role": "img"
    },
    "children": [
     {
      "tag": "title",
      "attrs": {},
-     "text": "답 길이 한도를 생각이 다 써서 본문이 빈 채로 돌아왔습니다"
+     "text": "스택 뒤의 날짜가 카드 끝에서 잘리던 줄과, 스택을 빼서 날짜가 다 보이는 줄"
     },
     {
      "tag": "text",
      "attrs": {
       "x": "20",
-      "y": "36",
+      "y": "57",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "답 길이 한도"
+     "text": "전"
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "20",
-      "y": "50",
-      "width": "350",
+      "x": "50",
+      "y": "30",
+      "width": "270",
       "height": "44",
       "rx": "6",
-      "fill": "var(--color-accent-soft)",
-      "stroke": "var(--color-accent)"
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "58",
+      "y": "38",
+      "width": "208",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-panel2)"
      }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "195",
-      "y": "77",
+      "x": "162",
+      "y": "57",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "생각"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "20",
-      "y": "143",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "본문"
+     "text": "스택"
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "80",
-      "y": "118",
-      "width": "290",
-      "height": "40",
-      "rx": "6",
+      "x": "274",
+      "y": "38",
+      "width": "92",
+      "height": "28",
+      "rx": "4",
       "fill": "none",
-      "stroke": "var(--color-line-strong)",
-      "stroke-dasharray": "4 4"
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5",
+      "stroke-dasharray": "4 3"
      }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "225",
-      "y": "143",
+      "x": "320",
+      "y": "57",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "날짜"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "320",
+      "y1": "24",
+      "x2": "320",
+      "y2": "80",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "320",
+      "y": "100",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "비어 있음"
+     "text": "카드 끝"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "151",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "후"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "50",
+      "y": "124",
+      "width": "270",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "58",
+      "y": "132",
+      "width": "90",
+      "height": "28",
+      "rx": "4",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "103",
+      "y": "151",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "날짜"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "156",
+      "y": "132",
+      "width": "156",
+      "height": "28",
+      "rx": "4",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5",
+      "stroke-dasharray": "4 3"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "234",
+      "y": "151",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "스택 뺌"
     }
    ]
   },
   "nodeEn": {
    "tag": "svg",
    "attrs": {
-    "viewBox": "0 0 390 180",
+    "viewBox": "0 0 390 190",
     "role": "img"
    },
    "children": [
     {
      "tag": "title",
      "attrs": {},
-     "text": "The thinking used up the whole answer limit, so the body came back empty"
+     "text": "A line where the date after the stack got cut at the card edge, and a line where the stack is dropped and the date shows in full"
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "20",
-      "y": "36",
+      "x": "16",
+      "y": "57",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "Answer limit"
+     "text": "Before"
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "20",
-      "y": "50",
-      "width": "350",
+      "x": "76",
+      "y": "30",
+      "width": "244",
       "height": "44",
       "rx": "6",
-      "fill": "var(--color-accent-soft)",
-      "stroke": "var(--color-accent)"
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "84",
+      "y": "38",
+      "width": "182",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-panel2)"
      }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "195",
-      "y": "77",
+      "x": "175",
+      "y": "57",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "Thinking"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "20",
-      "y": "143",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "Body"
+     "text": "Stack"
     },
     {
      "tag": "rect",
      "attrs": {
-      "x": "80",
-      "y": "118",
-      "width": "290",
-      "height": "40",
-      "rx": "6",
+      "x": "274",
+      "y": "38",
+      "width": "92",
+      "height": "28",
+      "rx": "4",
       "fill": "none",
-      "stroke": "var(--color-line-strong)",
-      "stroke-dasharray": "4 4"
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5",
+      "stroke-dasharray": "4 3"
      }
     },
     {
      "tag": "text",
      "attrs": {
-      "x": "225",
-      "y": "143",
+      "x": "320",
+      "y": "57",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "Date"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "320",
+      "y1": "24",
+      "x2": "320",
+      "y2": "80",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "320",
+      "y": "100",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "Empty"
+     "text": "Card edge"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "151",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "After"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "76",
+      "y": "124",
+      "width": "244",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "84",
+      "y": "132",
+      "width": "90",
+      "height": "28",
+      "rx": "4",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "129",
+      "y": "151",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "Date"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "182",
+      "y": "132",
+      "width": "130",
+      "height": "28",
+      "rx": "4",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5",
+      "stroke-dasharray": "4 3"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "247",
+      "y": "151",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Stack dropped"
     }
    ]
   }
