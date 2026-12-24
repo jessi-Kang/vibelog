@@ -191,7 +191,7 @@ export function FeedClient({
             <button
               type="button"
               onClick={() => setQ("")}
-              className="hit h-8 cursor-pointer rounded-sm border border-line bg-panel2 px-3 text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]"
+              className="hit h-8 cursor-pointer rounded-sm border border-line bg-panel2 px-3 ink-center text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]"
             >
               {en ? "Clear search" : "찾기 지우기"}
             </button>
@@ -221,7 +221,7 @@ export function FeedClient({
             <button
               type="button"
               onClick={() => pick("all")}
-              className="hit h-8 cursor-pointer rounded-sm border border-line bg-panel2 px-3 text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]"
+              className="hit h-8 cursor-pointer rounded-sm border border-line bg-panel2 px-3 ink-center text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]"
             >
               {en ? "Show all" : "전체 보기"}
             </button>

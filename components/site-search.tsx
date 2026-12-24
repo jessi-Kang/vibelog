@@ -232,7 +232,7 @@ export function GroupedResults({ q, onGo }: { q: string; onGo?: () => void }) {
               <button
                 type="button"
                 onClick={() => setOpen((o) => ({ ...o, [g.key]: true }))}
-                className="hit mx-3 mt-1 h-8 w-fit cursor-pointer rounded-sm border border-line bg-panel2 px-3 text-sm font-bold text-ink-soft hover:text-ink"
+                className="hit mx-3 mt-1 h-8 w-fit cursor-pointer rounded-sm border border-line bg-panel2 px-3 ink-center text-sm font-bold text-ink-soft hover:text-ink"
               >
                 {en ? `${list.length - shown.length} more` : `${list.length - shown.length}개 더 보기`}
               </button>

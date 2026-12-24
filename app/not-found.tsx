@@ -5,7 +5,7 @@ import { T } from "@/components/lang";
 import { ev } from "@/lib/track";
 
 const BTN =
-  "hit flex h-8 items-center rounded-sm border border-line bg-panel2 px-3 text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]";
+  "hit flex h-8 items-center rounded-sm border border-line bg-panel2 px-3 ink-center text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]";
 
 /**
  * 잘못된 주소도 이 사이트의 세계관(다크·존댓말·EmptyState 문법) 안에서 받는다.
