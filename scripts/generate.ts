@@ -337,9 +337,10 @@ function buildUserPrompt(
 }
 
 // 커밋이 수백 개인 날은 생각(thinking)만으로 16000을 다 써서 본문이 비었다
-// (12/24 duskgate 652개, 입력 27만 토큰). 잘린 답은 통째로 버려지므로 넉넉히 둔다.
+// (12/24 duskgate 652개, 입력 27만 토큰). 32000으로 올린 뒤에도 740개(입력 31만 토큰)인 날 다시 잘렸다.
+// 잘린 답은 통째로 버려지므로 넉넉히 둔다. 상한은 쓴 만큼만 값을 내므로 평소 글 비용은 그대로다.
 // 이 크기부터 SDK가 비스트리밍 호출을 보내기 전에 거절하므로(10분 넘을 수 있는 요청) 스트리밍으로 받는다.
-const GENERATE_MAX_TOKENS = 32000;
+const GENERATE_MAX_TOKENS = 64000;
 
 export function parseJson(text: string, ctx?: PostContext): GeneratedDevlog {
   // 모델이 코드펜스로 감싸는 경우까지 방어
