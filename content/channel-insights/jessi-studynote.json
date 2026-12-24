@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T22:03:00.106Z",
+  "updatedAt": "2026-12-24T23:22:09.437Z",
   "account": {
     "days": {
       "2026-12-07": {
@@ -1794,6 +1794,23 @@
           "avgWatch": 3.1,
           "skipRate": 94.5,
           "at": "2026-12-24T22:03:00.106Z"
+        }
+      }
+    },
+    "DhUn7Sihvq9": {
+      "type": "reel",
+      "postedAt": "2026-12-24T22:59:53.000Z",
+      "snaps": {
+        "2026-12-25": {
+          "views": 29,
+          "reach": 0,
+          "saved": 0,
+          "shares": 0,
+          "likes": 0,
+          "comments": 0,
+          "avgWatch": 0,
+          "skipRate": 0,
+          "at": "2026-12-24T23:22:09.437Z"
         }
       }
     }
