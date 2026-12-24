@@ -13,7 +13,7 @@ export default function Error({ reset }: { error: Error; reset: () => void }) {
           <button
             type="button"
             onClick={() => reset()}
-            className="h-8 cursor-pointer rounded-sm border border-line bg-panel2 px-3 text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]"
+            className="h-8 cursor-pointer rounded-sm border border-line bg-panel2 px-3 ink-center text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]"
           >
             다시 시도
           </button>

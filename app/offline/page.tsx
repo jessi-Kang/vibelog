@@ -28,7 +28,7 @@ export default function OfflinePage() {
           // 클라이언트 라우팅(next/link)도 피한다: 진짜 네트워크를 한 번 쳐야 한다.
           <a
             href="/"
-            className="hit flex h-8 items-center rounded-sm border border-line bg-panel2 px-3 text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]"
+            className="hit flex h-8 items-center rounded-sm border border-line bg-panel2 px-3 ink-center text-sm font-bold text-ink transition-opacity duration-150 hover:opacity-85 active:scale-[.98]"
           >
             <T ko="다시 시도" en="Try again" /><Arrow />
           </a>

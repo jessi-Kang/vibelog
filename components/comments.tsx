@@ -172,11 +172,11 @@ function NameMenu({ name, items, label }: { name: ReactNode; items: MenuItem[]; 
 
 /* ---------- 작은 조각 ---------- */
 
-/** 한글 작은 표시 — 한글 글꼴, 높이 18px, 가운데 */
+/** 한글 작은 표시 — 한글 글꼴, 높이 19px, 가운데 */
 function Pill({ children, tone }: { children: ReactNode; tone: "accent" | "muted" }) {
   return (
     <span
-      className={`inline-flex h-[18px] flex-none items-center rounded-xs border px-[7px] text-2xs font-bold leading-none ${
+      className={`ink-center inline-flex h-[19px] flex-none items-center rounded-xs border px-[7px] [--ink-en:1.5px] text-2xs font-bold leading-none ${
         tone === "accent" ? "border-accent text-accent" : "border-line-strong text-muted"
       }`}
     >

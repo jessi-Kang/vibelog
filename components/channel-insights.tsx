@@ -187,7 +187,7 @@ function Panel({ title, tag, note, edged = false, children }: { title: ReactNode
     <section className={inGroup ? "flex min-w-0 flex-col gap-3 px-3 py-5 sm:px-[18px] sm:py-6" : "flex min-w-0 flex-col gap-3 rounded-lg border border-line bg-panel p-3 sm:p-[18px]"}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h2 className={`m-0 font-medium text-ink ${inGroup ? "text-sm" : "text-base"}`}>{title}</h2>
-        {tag && <span className="whitespace-nowrap rounded-full border border-line-strong px-2 text-2xs text-muted">{tag}</span>}
+        {tag && <span className="ink-center inline-flex h-[21px] items-center whitespace-nowrap rounded-full border border-line-strong px-2 text-2xs text-muted [--ink-en:1.5px]">{tag}</span>}
       </div>
       {children}
       {note && <InfoNote divided={!edged} className={edged ? "mt-1" : ""}>{note}</InfoNote>}
