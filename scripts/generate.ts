@@ -613,13 +613,23 @@ export async function translateLine(ko: string): Promise<string> {
 /**
  * 커밋 한 줄 메시지들의 일괄 번역 — 글의 "원료 · git log"를 EN 모드에서도
  * 읽을 수 있게. 접두어(feat:/fix: 등)와 기술 용어는 그대로 둔다.
+ * 옮기지 못한 줄은 빈 문자열이다.
  */
 export async function translateCommitLines(lines: string[]): Promise<string[]> {
   if (lines.length === 0) return [];
   // 커밋 수를 자르지 않으므로 하루 100개가 넘을 수 있다 — 한 번에 넘기면 답이 잘린다
   if (lines.length > 40) {
     const out: string[] = [];
-    for (let i = 0; i < lines.length; i += 40) out.push(...(await translateCommitLines(lines.slice(i, i + 40))));
+    for (let i = 0; i < lines.length; i += 40) {
+      const part = lines.slice(i, i + 40);
+      // 한 묶음이 실패해도 나머지 묶음의 번역은 쓴다 — 실패한 묶음은 빈 값으로 돌려준다
+      out.push(
+        ...(await translateCommitLines(part).catch((err) => {
+          console.warn(`- 커밋 메시지 ${part.length}개 번역 실패:`, err);
+          return part.map(() => "");
+        })),
+      );
+    }
     return out;
   }
   const client = new Anthropic();
