@@ -401,7 +401,7 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "260",
+      "x": "166",
       "y": "30",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
@@ -413,9 +413,31 @@
     {
      "tag": "line",
      "attrs": {
-      "x1": "260",
+      "x1": "50",
+      "y1": "71",
+      "x2": "166",
+      "y2": "71",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "254",
+      "y1": "131",
+      "x2": "370",
+      "y2": "131",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "166",
       "y1": "42",
-      "x2": "260",
+      "x2": "166",
       "y2": "150",
       "stroke": "var(--color-line-strong)",
       "stroke-width": "1.5",
@@ -436,9 +458,9 @@
     {
      "tag": "rect",
      "attrs": {
-      "x": "260",
+      "x": "166",
       "y": "60",
-      "width": "100",
+      "width": "204",
       "height": "22",
       "rx": "4",
       "fill": "var(--color-panel2)",
@@ -448,7 +470,7 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "310",
+      "x": "268",
       "y": "76",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
@@ -471,9 +493,9 @@
     {
      "tag": "rect",
      "attrs": {
-      "x": "190",
+      "x": "50",
       "y": "120",
-      "width": "170",
+      "width": "204",
       "height": "22",
       "rx": "4",
       "fill": "var(--color-accent-soft)",
@@ -483,7 +505,7 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "300",
+      "x": "210",
       "y": "136",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
@@ -495,7 +517,7 @@
     {
      "tag": "path",
      "attrs": {
-      "d": "M190 160 L190 172 L260 172 L260 160",
+      "d": "M50 160 L50 172 L166 172 L166 160",
       "fill": "none",
       "stroke": "var(--color-muted)",
       "stroke-width": "1.5",
@@ -505,7 +527,7 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "225",
+      "x": "108",
       "y": "195",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
@@ -531,7 +553,7 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "260",
+      "x": "186",
       "y": "30",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
@@ -543,9 +565,31 @@
     {
      "tag": "line",
      "attrs": {
-      "x1": "260",
+      "x1": "82",
+      "y1": "71",
+      "x2": "186",
+      "y2": "71",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "266",
+      "y1": "131",
+      "x2": "370",
+      "y2": "131",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "186",
       "y1": "42",
-      "x2": "260",
+      "x2": "186",
       "y2": "150",
       "stroke": "var(--color-line-strong)",
       "stroke-width": "1.5",
@@ -566,9 +610,9 @@
     {
      "tag": "rect",
      "attrs": {
-      "x": "260",
+      "x": "186",
       "y": "60",
-      "width": "100",
+      "width": "184",
       "height": "22",
       "rx": "4",
       "fill": "var(--color-panel2)",
@@ -578,7 +622,7 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "310",
+      "x": "278",
       "y": "76",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
@@ -601,9 +645,9 @@
     {
      "tag": "rect",
      "attrs": {
-      "x": "190",
+      "x": "82",
       "y": "120",
-      "width": "170",
+      "width": "184",
       "height": "22",
       "rx": "4",
       "fill": "var(--color-accent-soft)",
@@ -613,7 +657,7 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "300",
+      "x": "226",
       "y": "136",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
@@ -625,7 +669,7 @@
     {
      "tag": "path",
      "attrs": {
-      "d": "M190 160 L190 172 L260 172 L260 160",
+      "d": "M82 160 L82 172 L186 172 L186 160",
       "fill": "none",
       "stroke": "var(--color-muted)",
       "stroke-width": "1.5",
@@ -635,7 +679,7 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "225",
+      "x": "134",
       "y": "195",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
