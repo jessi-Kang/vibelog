@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T02:11:45.434Z",
+  "at": "2026-12-24T05:34:26.040Z",
   "lines": [
     {
       "text": "npx tsx scripts/run.ts",
@@ -36,24 +36,24 @@
       "log": "devlog"
     },
     {
-      "text": "safety   · vibelog 재료 29개 통과 · Jev 토큰 26,354",
-      "textEn": "safety   · vibelog 29 inputs passed · Jev tokens 26,354",
-      "log": "devlog"
-    },
-    {
-      "text": "generate · vibelog 실패",
-      "textEn": "generate · vibelog failed",
-      "kind": "fail",
-      "log": "devlog"
-    },
-    {
-      "text": "safety   · duskgate 재료 720개 통과 · Jev 토큰 565,558",
-      "textEn": "safety   · duskgate 720 inputs passed · Jev tokens 565,558",
+      "text": "safety   · duskgate 재료 730개 통과 · Jev 토큰 573,887",
+      "textEn": "safety   · duskgate 730 inputs passed · Jev tokens 573,887",
       "log": "devlog"
     },
     {
       "text": "generate · duskgate 실패",
       "textEn": "generate · duskgate failed",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "safety   · vibelog 재료 29개 통과 · Jev 토큰 25,941",
+      "textEn": "safety   · vibelog 29 inputs passed · Jev tokens 25,941",
+      "log": "devlog"
+    },
+    {
+      "text": "generate · vibelog 실패",
+      "textEn": "generate · vibelog failed",
       "kind": "fail",
       "log": "devlog"
     },
@@ -84,8 +84,8 @@
     }
   ],
   "sections": {
-    "devlog": "2026-12-24T02:11:45.434Z",
-    "channel": "2026-12-24T02:11:45.434Z",
+    "devlog": "2026-12-24T05:34:26.040Z",
+    "channel": "2026-12-24T05:34:26.040Z",
     "lab": "2026-12-14T15:11:20.560Z"
   }
 }
