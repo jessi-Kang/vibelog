@@ -236,5 +236,25 @@ console.log("\n광학 정렬");
   say(leftover === 0, `저장된 삽화에 글자 화살표가 남지 않는다 (${leftover}곳)`);
 }
 
+/* ⑥ 라벨과 도형 사이 간격 (scripts/figure-gap.ts) */
+console.log("\n라벨 간격");
+{
+  const bar = (label: string, x: number, extra = "") =>
+    `<svg viewBox="0 0 390 120"><title>막대</title><text x="20" y="66" font-size="15">${label}</text>` +
+    `<rect x="${x}" y="50" width="${370 - x}" height="22" />${extra}</svg>`;
+  const passes = (svg: string) => {
+    try {
+      toFigure(svg, "");
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  say(!passes(bar("전", 190)), "줄 이름과 막대가 멀면 거절한다");
+  say(!passes(bar("전", 190, '<rect x="0" y="0" width="390" height="120" />')), "전체 바탕판이 있어도 거절한다");
+  say(passes(bar("전", 50)), "막대가 이름 옆에서 시작하면 통과한다");
+  say(passes(bar("전", 190, '<line x1="50" y1="61" x2="190" y2="61" />')), "이름과 막대를 선으로 이으면 통과한다");
+}
+
 console.log(fail ? `\n지적 ${fail}건` : "\n삽화 규칙 이상 없음");
 process.exit(fail ? 1 : 0);

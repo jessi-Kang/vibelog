@@ -137,7 +137,7 @@ function charWidth(c: string, mono: boolean): number {
   if (c === "%") return 0.92;
   return 0.6;
 }
-function textWidth(s: string, f: number, mono: boolean, bold: boolean): number {
+export function textWidth(s: string, f: number, mono: boolean, bold: boolean): number {
   let w = 0;
   for (const c of s) w += charWidth(c, mono);
   return w * f * (bold ? 1.05 : 1);
