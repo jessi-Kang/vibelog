@@ -17,7 +17,8 @@ import { projectColor } from "@/lib/project-color";
 import { useLang } from "./lang";
 import { Card, EmptyState, SectionHeader, recentAside } from "./ui";
 import { ProjectIcon } from "./project-icon";
-import { AnonCard, LatestPanel, LOCK } from "./vibelog";
+import { firstSentence } from "@/lib/project-name";
+import { AnonCard, CardMeta, LatestPanel, LOCK } from "./vibelog";
 import { HiddenChip, HiddenCount, usePrivate } from "./private-data";
 
 export function HomeLab({
@@ -82,10 +83,10 @@ export function HomeLab({
             wide={wide}
             name={name(t)}
             meta={
-              <span className="min-w-0 flex-1 truncate">
-                {en ? `${t.weekNotes} note${t.weekNotes === 1 ? "" : "s"} this week` : `이번 주 메모 ${t.weekNotes}`}
-                {t.lastNote ? ` · ${humanizeLastActive(t.lastNote, lang)}` : ""}
-              </span>
+              <CardMeta
+                lead={en ? `${t.weekNotes} note${t.weekNotes === 1 ? "" : "s"} this week` : `이번 주 메모 ${t.weekNotes}`}
+                date={t.lastNote ? humanizeLastActive(t.lastNote, lang) : undefined}
+              />
             }
           />
         ) : (
@@ -97,13 +98,13 @@ export function HomeLab({
           >
             <div className="flex h-full flex-col gap-2.5">
               <Link href={href(t)} {...ev("lab-card", t.slug)} aria-label={`${name(t)} ${en ? "topic" : "주제 보기"}`} className="absolute inset-0 z-0 rounded-lg" />
-              <h3 className="m-0 flex min-w-0 items-center gap-2 text-lg font-semibold text-ink">
-                {icon(t, 20)}
-                <span className="truncate">{name(t)}</span>
+              <h3 className="m-0 flex min-w-0 items-start gap-2 text-lg font-semibold text-ink">
+                <span className="mt-1 flex-none">{icon(t, 20)}</span>
+                <span className="min-w-0 py-0.5 leading-6">{name(t)}</span>
                 {hiddenTopic.has(t.slug) && <HiddenChip by="lab" />}
               </h3>
               {(en ? (t.aboutEn ?? t.about) : t.about) && (
-                <p className="m-0 text-base leading-[1.55] text-muted">{en ? (t.aboutEn ?? t.about) : t.about}</p>
+                <p className="m-0 text-base leading-[1.55] text-muted">{firstSentence(en ? (t.aboutEn ?? t.about) : t.about)}</p>
               )}
               <div className="mt-auto flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-0.5 font-sans text-xs tabular-nums text-muted">
                 <span className="whitespace-nowrap">

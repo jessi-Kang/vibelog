@@ -42,3 +42,14 @@ export function projectBlurb(
   if (!en) return ko;
   return (p.about ? p.aboutEn : p.descriptionEn) || ko;
 }
+
+/**
+ * 목록 카드에 두는 설명 — 첫 문장만. 여러 문장인 설명을 다 보이면 그 카드가 옆 카드의 두 배로 길어져
+ * 같은 줄이 비었다 (12/24, 시안 B안). 줄 수로 자르면 문장이 중간에 끊겨서 쓰지 않는다. 전체는 상세 페이지에 있다
+ */
+export function firstSentence(text: string): string;
+export function firstSentence(text: string | undefined): string | undefined;
+export function firstSentence(text: string | undefined): string | undefined {
+  // 뒤에 소문자가 이어지면 "vs. them" 같은 줄임말로 보고 끊지 않는다
+  return text?.trim().split(/(?<=[.!?])\s+(?![a-z])/)[0];
+}
