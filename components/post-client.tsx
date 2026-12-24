@@ -4,6 +4,7 @@
  * 데스크톱(lg): 본문은 왼쪽 읽기 컬럼(≈680), 쇼츠 썸네일은 오른쪽 340px
  * 고정 레일 — 남는 좌우 여백을 미디어에 쓴다. 모바일·태블릿: 기존 세로 순서.
  */
+import { firstSentence } from "@/lib/project-name";
 import { ev } from "@/lib/track";
 import { captionTitle } from "@/lib/caption-title";
 import Link from "@/components/intent-link";
@@ -372,7 +373,8 @@ export function PostClient({
   }, [lang]);
   const color = projectColor(post.repo);
   const projectName = en ? (post.project.nameEn ?? post.project.name) : post.project.name;
-  const about = en ? (post.project.aboutEn ?? post.project.about) : post.project.about;
+  // 목록 카드와 같이 첫 문장만 — 설명이 길면 본문이 그만큼 아래로 밀렸다 (12/24)
+  const about = firstSentence(en ? (post.project.aboutEn ?? post.project.about) : post.project.about);
 
   const openShort = (v: "ko" | "en") =>
     setMedia({
