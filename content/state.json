@@ -41,6 +41,8 @@
     "planSha": "46e50813c4e3680adacaa07ef20b2dd66e9d8995"
   },
   "duskgate": {
-    "planSha": "a3dc702768182a262177f157ab0351b2695fab92"
+    "planSha": "a3dc702768182a262177f157ab0351b2695fab92",
+    "lastSha": "f4044d81eb635df33fe1b399159efadb2a0d0e1c",
+    "lastRun": "2026-12-24T06:21:50.000Z"
   }
 }
