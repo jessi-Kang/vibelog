@@ -1,37 +1,5 @@
 [
   {
-    "slug": "vibelog",
-    "name": "바이브 로그",
-    "nameEn": "Vibelog",
-    "serviceName": "바이브 로그",
-    "serviceNameEn": "Vibelog",
-    "about": "바이브 코딩 프로젝트의 커밋을 읽어 매일 밤 제작기 글과 쇼츠를 저절로 올리는 블로그입니다.",
-    "aboutEn": "A blog that reads the commits of vibe-coded projects and publishes build diaries and Shorts every night on its own.",
-    "icon": {
-      "name": "tabler:notebook",
-      "paths": [
-        {
-          "d": "M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m3 0v18m4-14h2m-2 4h2"
-        }
-      ]
-    },
-    "description": "바이브 코딩 프로젝트들의 제작기·현황을 자동 발행하는 블로그",
-    "descriptionEn": "A blog that auto-publishes the build logs and status of vibe-coded projects",
-    "status": "live",
-    "stack": [
-      "TypeScript"
-    ],
-    "repoUrl": "https://github.com/jessi-Kang/vibelog",
-    "private": false,
-    "homepage": "https://vibelog.space",
-    "language": "TypeScript",
-    "lastActivity": "2026-12-24",
-    "weekCommits": 491,
-    "todayCommits": 15,
-    "totalCommits": 1732,
-    "countsDate": "2026-12-24"
-  },
-  {
     "slug": "duskgate",
     "color": "#968DFD",
     "name": "더스크게이트",
@@ -63,13 +31,46 @@
     ],
     "repoUrl": "https://github.com/jessi-Kang/duskgate",
     "private": true,
+    "branch": "claude/project-thread-4lqqmm",
     "language": "JavaScript",
     "lastActivity": "2026-12-24",
-    "weekCommits": 988,
-    "todayCommits": 358,
-    "totalCommits": 988,
+    "weekCommits": 1019,
+    "todayCommits": 389,
+    "totalCommits": 1019,
     "countsDate": "2026-12-24",
     "theme": "signal"
+  },
+  {
+    "slug": "vibelog",
+    "name": "바이브 로그",
+    "nameEn": "Vibelog",
+    "serviceName": "바이브 로그",
+    "serviceNameEn": "Vibelog",
+    "about": "바이브 코딩 프로젝트의 커밋을 읽어 매일 밤 제작기 글과 쇼츠를 저절로 올리는 블로그입니다.",
+    "aboutEn": "A blog that reads the commits of vibe-coded projects and publishes build diaries and Shorts every night on its own.",
+    "icon": {
+      "name": "tabler:notebook",
+      "paths": [
+        {
+          "d": "M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m3 0v18m4-14h2m-2 4h2"
+        }
+      ]
+    },
+    "description": "바이브 코딩 프로젝트들의 제작기·현황을 자동 발행하는 블로그",
+    "descriptionEn": "A blog that auto-publishes the build logs and status of vibe-coded projects",
+    "status": "live",
+    "stack": [
+      "TypeScript"
+    ],
+    "repoUrl": "https://github.com/jessi-Kang/vibelog",
+    "private": false,
+    "homepage": "https://vibelog.space",
+    "language": "TypeScript",
+    "lastActivity": "2026-12-24",
+    "weekCommits": 493,
+    "todayCommits": 17,
+    "totalCommits": 1734,
+    "countsDate": "2026-12-24"
   },
   {
     "slug": "apart",
