@@ -21,6 +21,8 @@
 export const FIG_SECTIONS = ["did", "why", "fail", "next", "built"] as const;
 export type FigSection = (typeof FIG_SECTIONS)[number];
 
+import { strayLabels } from "./figure-gap";
+
 /**
  * 삽화는 **늘리지 않는다**. viewBox 폭을 390으로 고정하고 화면에서도 그 크기
  * 그대로 둔다 (가운데). 칼럼 폭에 맞춰 늘렸더니 680으로 그린 그림이 390에서
@@ -427,6 +429,11 @@ export function toFigure(svg: string, sectionText: string): FigNode {
   if (ko.length)
     throw new FigError(
       `수는 아라비아 숫자로 씁니다 ("4회차"): ${ko[0].slice(0, 30)}`,
+    );
+  const stray = strayLabels(node)[0];
+  if (stray)
+    throw new FigError(
+      `라벨 「${stray.text.slice(0, 30)}」이 같은 줄 도형에서 ${stray.gap}px 떨어져 있습니다 — 도형을 라벨 바로 옆(16px 안팎)에서 시작하고 남는 폭은 도형을 넓혀 씁니다`,
     );
   return node;
 }

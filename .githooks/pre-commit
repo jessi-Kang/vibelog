@@ -24,7 +24,7 @@ if [ -n "$news_files" ]; then
   npx --no-install tsx scripts/check-news-commits.ts $news_files || exit 1
 fi
 # 글 삽화(그림 글자·설명)를 손으로 고쳐 올리면 같은 표현 검사를 포함한 삽화 검사를 거친다 (scripts/check-figures.ts, 12/17)
-if git diff --cached --name-only --diff-filter=AM | grep -qE '^content/.*\.figures\.json$'; then
+if git diff --cached --name-only --diff-filter=AM | grep -qE '^content/.*\.figures\.json$|^scripts/(check-)?figure[a-z-]*\.ts$'; then
   npx --no-install tsx scripts/check-figures.ts || exit 1
 fi
 # 사진 고르기를 고치거나 고른 사진을 손으로 고치면 고정 답 검사를 거친다 (scripts/check-photos.ts, 12/22)
