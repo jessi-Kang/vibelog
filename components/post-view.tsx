@@ -12,6 +12,7 @@ import { projectIconOf, projectName } from "@/lib/project-name";
 import { isHiddenProject } from "@/lib/hidden-projects";
 import { isHiddenChannel, isHiddenLabTopic, isHiddenPost, overrideOf } from "@/lib/visibility";
 import { labTopicOf } from "@/lib/lab";
+import { oneLineOf } from "@/lib/one-line";
 import { channelOf } from "@/lib/channels";
 import { VisibilityToggle } from "@/components/visibility-toggle";
 import { ShareButton } from "@/components/share";
@@ -19,6 +20,7 @@ import { PublishAt } from "@/components/private-data";
 
 export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: DevlogEntry[]; hidden?: boolean }) {
   const project = getProject(d.repo, { all: hidden });
+  const about = project?.about ?? (d.lab ? labTopicOf(d.repo)?.about : d.channel ? channelOf(d.repo)?.about : undefined);
   const href = (x: DevlogEntry) => (hidden ? `/private${postPath(x)}` : postPath(x));
   // 글 끝 "최근 데브로그" — 홈과 같은 순서에서 이 글의 바로 앞 1편·바로 뒤 1편.
   // 맨 앞·맨 뒤 글이면 있는 쪽 한 편만 보인다
@@ -122,7 +124,8 @@ export function PostView({ d, all, hidden = false }: { d: DevlogEntry; all: Devl
           project: {
             name: project?.name ?? projectName(d.repo),
             nameEn: project?.nameEn ?? (project ? undefined : projectName(d.repo, true)),
-            about: project?.about ?? (d.lab ? labTopicOf(d.repo)?.about : d.channel ? channelOf(d.repo)?.about : undefined),
+            about,
+            line: oneLineOf(d.repo, about),
             aboutEn: project?.aboutEn ?? (d.lab ? labTopicOf(d.repo)?.aboutEn : d.channel ? channelOf(d.repo)?.aboutEn : undefined),
             introHref: intro ? href(intro) : undefined,
             icon: project?.icon ?? projectIconOf(d.repo),

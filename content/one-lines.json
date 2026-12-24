@@ -1,0 +1,52 @@
+{
+  "duskgate": {
+    "of": "가장 긴 밤, 마지막 등불을 지키는 도트 타워디펜스.",
+    "ko": "마지막 등불을 지키는 도트 타워디펜스",
+    "en": "A night-long pixel tower defense"
+  },
+  "vibelog": {
+    "of": "바이브 코딩 프로젝트의 커밋을 읽어 매일 밤 제작기 글과 쇼츠를 저절로 올리는 블로그입니다.",
+    "ko": "커밋을 읽어 제작기를 올리는 블로그",
+    "en": "A build diary made from commits"
+  },
+  "apart": {
+    "of": "진짜 아파트 이름과 AI가 지은 이름을 가려내는 데일리 퀴즈입니다.",
+    "ko": "진짜 아파트 이름을 가려내는 퀴즈",
+    "en": "A quiz on real apartment names"
+  },
+  "portfolio-tmp": {
+    "of": "링크를 받은 사람만 볼 수 있고, 보는 사람마다 다른 테마를 보여 줄 수 있는 포트폴리오 템플릿입니다.",
+    "ko": "보는 사람마다 테마가 다른 포트폴리오",
+    "en": "A portfolio themed per viewer"
+  },
+  "lie-detective": {
+    "of": "현장을 살피고 사진을 찍고 인물에게 직접 질문하며 사건을 푸는 모바일 추리 게임입니다.",
+    "ko": "사진 찍고 질문하며 푸는 추리 게임",
+    "en": "A mystery of photos and questions"
+  },
+  "Anchor": {
+    "of": "정해진 커리큘럼 대신, 이미 아는 말로 모르는 단어의 뜻을 짐작하는 제 공부 방식으로 언어를 익히는 앱입니다.",
+    "ko": "아는 말로 모르는 단어를 짐작하는 앱",
+    "en": "Guess new words from known ones"
+  },
+  "guri-kkang": {
+    "of": "큰 몸 작은 마음 구리의 일상 기록",
+    "ko": "큰 몸 작은 마음 구리의 일상 기록",
+    "en": "Everyday life of Guri"
+  },
+  "jessi-studynote": {
+    "of": "일본어를 쓰는 사람에게 한국어 단어와 표현을 알려 주는 인스타그램 계정입니다.",
+    "ko": "일본어로 배우는 한국어 단어와 표현",
+    "en": "Korean for Japanese speakers"
+  },
+  "jessi-studynote-yt": {
+    "of": "일본어를 쓰는 사람에게 한국어 단어와 표현을 알려 주는 유튜브 채널입니다.",
+    "ko": "일본어로 배우는 한국어 단어와 표현",
+    "en": "Korean for Japanese speakers"
+  },
+  "ai-tools": {
+    "of": "AI랑 일하면서, 놀면서 알게 된 것들",
+    "ko": "AI랑 일하고 놀면서 알게 된 것들",
+    "en": "What I learned using AI"
+  }
+}

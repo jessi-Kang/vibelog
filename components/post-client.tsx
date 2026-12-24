@@ -124,6 +124,8 @@ export interface PostData {
     nameEn?: string;
     about?: string;
     aboutEn?: string;
+    /** 설명 상자에 두는 한 줄 — 없으면 설명의 첫 문장을 한 줄에서 자른다 (lib/one-line.ts) */
+    line?: { ko: string; en: string };
     /** 소개 글 주소 — 이 글이 소개 글이거나 소개 글이 아직 없으면 없다 */
     introHref?: string;
     /** 프로젝트 아이콘 (lib/project-icon.ts) */
@@ -373,8 +375,10 @@ export function PostClient({
   }, [lang]);
   const color = projectColor(post.repo);
   const projectName = en ? (post.project.nameEn ?? post.project.name) : post.project.name;
-  // 목록 카드와 같이 첫 문장만 — 설명이 길면 본문이 그만큼 아래로 밀렸다 (12/24)
-  const about = firstSentence(en ? (post.project.aboutEn ?? post.project.about) : post.project.about);
+  // 언제나 한 줄 — 설명이 길면 본문이 그만큼 아래로 밀렸다 (12/24)
+  const about =
+    post.project.line?.[en ? "en" : "ko"] ??
+    firstSentence(en ? (post.project.aboutEn ?? post.project.about) : post.project.about);
 
   const openShort = (v: "ko" | "en") =>
     setMedia({
@@ -610,7 +614,7 @@ export function PostClient({
               <span className="sr-only">{aboutLabel}</span>
               <ChevronRight size={16} className="-mr-[5.33px] ml-auto text-muted transition-colors duration-150 group-hover:text-[var(--pc)] md:hidden" />
             </span>
-            <span className="text-sm leading-relaxed text-ink-soft">{about}</span>
+            <span className="truncate text-sm leading-relaxed text-ink-soft">{about}</span>
           </span>
           <ChevronRight size={20} className="-mr-[6.67px] hidden text-muted transition-colors duration-150 group-hover:text-[var(--pc)] md:block" />
         </Link>

@@ -44,6 +44,8 @@ import { parseSections, includeHiddenProjects } from "../lib/content";
 import { plainTerms } from "../lib/term-marker";
 import { pickIcon } from "./icons";
 import type { ProjectIcon } from "../lib/project-icon";
+import { firstSentence } from "../lib/project-name";
+import { ONE_LINE_MAX } from "../lib/one-line";
 import { writeRunSection } from "./run-log";
 
 // 파이프라인은 사이트에서 잠시 숨긴 프로젝트(lib/hidden-projects.ts)도 전부 본다
@@ -53,6 +55,7 @@ const MODEL = "claude-opus-5-5";
 const MAX_TOKENS = 32000;
 const DEVLOG_DIR = path.join(process.cwd(), "content", "devlog");
 const PROJECTS_FILE = path.join(process.cwd(), "content", "projects.json");
+const ONE_LINES_FILE = path.join(process.cwd(), "content", "one-lines.json");
 
 /* ---------- 코드 읽기 ---------- */
 
@@ -297,6 +300,10 @@ ${FLAVOR_RULE}
   ○ "진짜 아파트 이름과 AI가 지은 이름을 가려내는 데일리 퀴즈입니다."
 영어(aboutEn)도 이름 없이 "A daily quiz where …"처럼 씁니다. 60자 안팎. 위 "공개하지 않는 것"을 똑같이 지킵니다. 용어 설명 표시는 쓰지 않습니다.
 
+## 한 줄 (line)
+글 제목 아래 상자에 두는, 폰에서 한 줄에 다 들어가는 짧은 설명입니다. about과 같은 내용을 명사로 맺습니다
+(예: "진짜 아파트 이름을 가려내는 퀴즈"). 공백을 포함해 line은 ${ONE_LINE_MAX.ko}자, 영어 lineEn은 ${ONE_LINE_MAX.en}자를 넘지 않습니다. 이름과 마침표는 쓰지 않습니다.
+
 ## 아이콘 (icons)
 이 프로젝트가 **무엇인지** 보여 주는 Tabler 아이콘(tabler-icons.io) 이름 후보를 3–5개, 좋은
 순서로 냅니다 (예: 추리 게임 → ["spy", "search"], 아파트 퀴즈 → ["building-community", "buildings"]).
@@ -313,7 +320,7 @@ ${FLAVOR_RULE}
 
 반드시 아래 JSON 하나만 출력합니다 (코드펜스 없이):
 {"ready": true, "name": "서비스 이름 또는 null", "nameEn": "Service name or null", "nameFrom": "찾은 자리", "icons": ["후보", "후보", "후보"],
- "about": "한 문장", "aboutEn": "one sentence", "title": "한국어 제목", "titleEn": "English title",
+ "about": "한 문장", "aboutEn": "one sentence", "line": "짧은 한 줄", "lineEn": "short line", "title": "한국어 제목", "titleEn": "English title",
  "ko": "한국어 마크다운", "en": "English markdown"}`;
 
 const REVIEW_SYSTEM = `당신은 개발을 전혀 모르는 독자입니다. 처음 보는 프로젝트의 소개 글을 읽습니다.
@@ -331,6 +338,8 @@ export interface Intro {
   icon: ProjectIcon | null;
   about: string;
   aboutEn: string;
+  /** 설명 상자의 한 줄 — 길이를 넘기면 버린다 (lib/one-line.ts) */
+  line: { ko: string; en: string } | null;
   title: string;
   titleEn: string;
   ko: string;
@@ -367,6 +376,7 @@ export function parseIntro(text: string): Intro | { why: string } {
     if (typeof j[k] !== "string" || !j[k].trim()) throw new Error(`소개 글 JSON에 ${k}가 없습니다`);
   }
   const nm = (v: unknown) => (typeof v === "string" && v.trim() && v.trim() !== "null" ? v.trim().slice(0, 40) : null);
+  const short = (v: unknown, max: number) => typeof v === "string" && v.trim().length > 0 && v.trim().length <= max;
   return {
     name: nm(j.name),
     nameEn: nm(j.nameEn),
@@ -374,6 +384,7 @@ export function parseIntro(text: string): Intro | { why: string } {
     icon: pickIcon(j.icons),
     about: j.about.trim(),
     aboutEn: j.aboutEn.trim(),
+    line: short(j.line, ONE_LINE_MAX.ko) && short(j.lineEn, ONE_LINE_MAX.en) ? { ko: j.line.trim(), en: j.lineEn.trim() } : null,
     title: j.title.trim(),
     titleEn: j.titleEn.trim(),
     ko: j.ko.trim(),
@@ -507,6 +518,16 @@ export function hasIntro(repo: string): boolean {
     .some((f) => matter(fs.readFileSync(path.join(dir, f), "utf8")).data.intro === true);
 }
 
+/** 설명 상자의 한 줄을 적는다 (lib/one-line.ts). 만든 사람이 고친 GitHub 설명을 쓰는 프로젝트는 그대로 둔다 */
+function writeOneLine(repo: string, it: Intro): void {
+  if (!it.line) return;
+  const projects: { slug: string; aboutFromRepo?: boolean }[] = JSON.parse(fs.readFileSync(PROJECTS_FILE, "utf8"));
+  if (projects.find((p) => p.slug === repo)?.aboutFromRepo) return;
+  const lines = JSON.parse(fs.readFileSync(ONE_LINES_FILE, "utf8"));
+  lines[repo] = { of: firstSentence(plainTerms(it.about)), ko: plainTerms(it.line.ko), en: plainTerms(it.line.en) };
+  fs.writeFileSync(ONE_LINES_FILE, JSON.stringify(lines, null, 2) + "\n");
+}
+
 export function writeIntroPost(repo: string, date: string, it: Intro): string {
   const file = path.join(DEVLOG_DIR, repo, `${date}.md`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -521,6 +542,7 @@ export function writeIntroPost(repo: string, date: string, it: Intro): string {
     "---",
   ].join("\n");
   fs.writeFileSync(file, `${fm}\n\n${it.ko}\n\n<!-- en -->\n\n${it.en}\n`);
+  writeOneLine(repo, it);
   // 표현 검사("강")에 걸린 소개 글은 숨긴 채 두고 세션이 고쳐 공개한다 (scripts/style-hold.ts)
   const styleLeft = publishHits(date, path.relative(process.cwd(), file), { title: it.title, titleEn: it.titleEn, summary: it.about, summaryEn: it.aboutEn, ko: it.ko, en: it.en });
   if (styleLeft.length) {
@@ -574,7 +596,7 @@ export async function writeIntroFigures(repo: string, date: string, it: Intro): 
 
 /** 쓴 소개 글이 나가도 되는가 — 일반 글과 같은 안전 검사 + live 전 주소가 옮겨지지 않았는가 */
 export async function checkIntro(it: Intro, hiddenHost: string | null): Promise<void> {
-  const text = [it.title, it.titleEn, it.about, it.aboutEn, it.ko, it.en].join("\n\n");
+  const text = [it.title, it.titleEn, it.about, it.aboutEn, it.line?.ko ?? "", it.line?.en ?? "", it.ko, it.en].join("\n\n");
   const out = await checkSafety(text);
   const flags = [...out.flags];
   if (hiddenHost && text.toLowerCase().includes(hiddenHost.toLowerCase())) flags.push("internal");
