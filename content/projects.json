@@ -26,9 +26,9 @@
     "homepage": "https://vibelog.space",
     "language": "TypeScript",
     "lastActivity": "2026-12-24",
-    "weekCommits": 484,
-    "todayCommits": 8,
-    "totalCommits": 1725,
+    "weekCommits": 491,
+    "todayCommits": 15,
+    "totalCommits": 1732,
     "countsDate": "2026-12-24"
   },
   {
@@ -63,12 +63,11 @@
     ],
     "repoUrl": "https://github.com/jessi-Kang/duskgate",
     "private": true,
-    "branch": "claude/project-thread-sbyew4",
     "language": "JavaScript",
     "lastActivity": "2026-12-24",
-    "weekCommits": 971,
-    "todayCommits": 341,
-    "totalCommits": 971,
+    "weekCommits": 988,
+    "todayCommits": 358,
+    "totalCommits": 988,
     "countsDate": "2026-12-24",
     "theme": "signal"
   },
