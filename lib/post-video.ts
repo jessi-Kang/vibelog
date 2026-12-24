@@ -14,6 +14,8 @@ export interface PostVideo {
   after: number;
   /** /media/로 시작하는 이 사이트 안 주소 */
   src: string;
+  /** 영어 화면에 대신 그릴 사진 — 영문판이 따로 있는 화면의 캡처. src와 크기가 같아야 한다. 없으면 src를 그린다 */
+  srcEn?: string;
   poster?: string;
   caption: string;
   captionEn?: string;
@@ -100,6 +102,7 @@ export function cleanVideos(v: unknown, opts: { blob?: boolean } = {}): PostVide
       x &&
       typeof x === "object" &&
       okSrc(x.src) &&
+      (x.srcEn === undefined || okSrc(x.srcEn)) &&
       (x.poster === undefined || (typeof x.poster === "string" && LOCAL.test(x.poster) && !x.poster.includes(".."))) &&
       typeof x.section === "string" &&
       Number.isInteger(x.after) &&
