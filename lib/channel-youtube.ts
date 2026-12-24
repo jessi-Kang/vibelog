@@ -36,3 +36,20 @@ export async function fillYoutubeRecord(r: ChannelRecord): Promise<ChannelRecord
   delete rest.video;
   return { ...rest, images, mediaType };
 }
+
+/**
+ * 쇼츠 표지의 가운데 9:16만 남긴다. 유튜브는 세로 표지를 가로 그림 가운데에 놓고 양옆을 어두운 확대 그림으로 채운다.
+ * 이미 세로인 그림은 그대로 돌려주고, 자르지 못해도 원본을 돌려준다 — 매시간 scripts/youtube-cover.ts가 다시 뜬다
+ */
+export async function cropVertical(buf: Buffer): Promise<Buffer> {
+  try {
+    const sharp = (await import("sharp")).default;
+    const img = sharp(buf);
+    const { width = 0, height = 0 } = await img.metadata();
+    const w = Math.round((height * 9) / 16);
+    if (!width || !height || w >= width) return buf;
+    return await img.extract({ left: Math.round((width - w) / 2), top: 0, width: w, height }).jpeg({ quality: 88 }).toBuffer();
+  } catch {
+    return buf;
+  }
+}
