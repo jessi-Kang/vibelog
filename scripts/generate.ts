@@ -336,6 +336,10 @@ function buildUserPrompt(
   return parts.join("\n\n");
 }
 
+// 커밋이 수백 개인 날은 생각(thinking)만으로 16000을 다 써서 본문이 비었다
+// (12/24 duskgate 652개, 입력 27만 토큰). 잘린 답은 통째로 버려지므로 넉넉히 둔다.
+const GENERATE_MAX_TOKENS = 32000;
+
 export function parseJson(text: string, ctx?: PostContext): GeneratedDevlog {
   // 모델이 코드펜스로 감싸는 경우까지 방어
   const cleaned = text
@@ -500,11 +504,14 @@ export async function generateDevlog(
   const userPrompt = buildUserPrompt(activity, date, ctx);
   const first = await createMessage(client, {
     model: MODEL,
-    max_tokens: 16000,
+    max_tokens: GENERATE_MAX_TOKENS,
     system,
     messages: [{ role: "user", content: userPrompt }],
   });
   noteUsage("generate", first.usage);
+  if (first.stop_reason === "max_tokens") {
+    throw new Error(`데브로그 답이 ${GENERATE_MAX_TOKENS} 토큰 상한에서 잘렸습니다`);
+  }
   const firstText = textOf(first.content);
   const draft = parseJson(firstText, ctx);
 
@@ -545,7 +552,7 @@ export async function generateDevlog(
   try {
     const second = await createMessage(client, {
       model: MODEL,
-      max_tokens: 16000,
+      max_tokens: GENERATE_MAX_TOKENS,
       system,
       messages: [
         { role: "user", content: userPrompt },

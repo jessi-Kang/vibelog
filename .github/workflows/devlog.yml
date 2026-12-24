@@ -182,7 +182,10 @@ jobs:
             npx tsx scripts/channel-removed.ts || echo "removed 단계 실패 — 건너뜀"
             # 받을 때 사본을 못 뜬 게시물의 표지·영상을 인스타 API 주소로 다시 뜬다 (scripts/channel-media-repair.ts, 비용 없음)
             npx tsx scripts/channel-media-repair.ts || echo "media-repair 단계 실패 — 건너뜀"
-            npx tsx scripts/run.ts
+            # 몇 레포만 실패하면(종료 코드 2) 나머지 글과 성과 값은 그대로 커밋하고 맨 끝에서 실패로 표시한다.
+            # 12/24 duskgate 한 레포가 실패해 그날 글·성과 값이 통째로 안 올라가고, 예비 회차마다 다시 써서 비용이 들었다
+            code=0; npx tsx scripts/run.ts || code=$?
+            if [ "$code" = 2 ]; then echo "GENERATE_FAILED=1" >> "$GITHUB_ENV"; elif [ "$code" != 0 ]; then exit "$code"; fi
             # 인스타 성과 값(인사이트)을 하루치 저장한다 — 실패해도 발행은 그대로 (비용 없음)
             npx tsx scripts/channel-insights.ts || echo "insights 단계 실패 — 건너뜀"
             # 유튜브 성과 값 — 지난 날짜별 값을 받아 다시 쓴다 (scripts/channel-insights-youtube.ts, 비용 없음)
@@ -311,6 +314,13 @@ jobs:
           fi
 
       # 여러 편 다시 만들기에서 실패한 편이 있으면 — 만든 편은 위에서 커밋했고, 여기서 실행을 빨갛게 표시한다
+      # 글을 쓰지 못한 레포가 있으면 — 나머지는 위에서 커밋했고, 여기서 실행을 빨갛게 표시한다 (실행 기록 generate · 줄)
+      - name: Generate failures
+        if: ${{ env.GENERATE_FAILED != '' }}
+        run: |
+          echo "글을 쓰지 못한 레포가 있습니다 — 실행 기록의 generate · 실패 줄을 보세요"
+          exit 1
+
       - name: Regen failures
         if: ${{ env.REGEN_FAILED != '' }}
         run: |

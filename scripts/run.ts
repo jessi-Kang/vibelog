@@ -1294,7 +1294,9 @@ async function main(): Promise<void> {
   writeRunSections({ devlog: runLines, channel: channelLines });
   fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + "\n");
   console.log("projects.json / state.json / run.json 갱신 완료");
-  if (failed > 0) process.exitCode = 1;
+  // 2는 "몇 레포만 실패" — 워크플로가 나머지 글을 커밋한 뒤 실행을 실패로 표시한다.
+  // 1(실행 자체가 죽음)과 갈라야 반쯤 쓴 파일을 커밋하지 않는다.
+  if (failed > 0) process.exitCode = 2;
 }
 
 main().catch((err) => {
