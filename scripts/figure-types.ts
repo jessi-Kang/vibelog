@@ -450,6 +450,16 @@ export function splitParas(md: string): string[] {
     .filter(Boolean);
 }
 
+/**
+ * 소제목(`### `) 문단을 가리킨 자리는 바로 다음 문단으로 옮긴다 — 소제목과 본문 사이에 그림이 끼면
+ * 소제목이 앞 이야기의 그림 제목처럼 읽힌다. 뒤에 본문이 없으면 null.
+ */
+export function pictureSpot(paras: string[], after: number): number | null {
+  if (!Number.isInteger(after) || after < 0) return null;
+  while (after < paras.length && /^#{3,6}\s[^\n]*$/.test(paras[after])) after++;
+  return after < paras.length ? after : null;
+}
+
 const CAPTION_WORD = /[가-힣A-Za-z0-9]{2,}/g;
 // 단어 앞 두 글자만 본다 — 조사·어미가 달라도("파일을"·"파일에서", "만들고"·"만들어") 같은 단어로 센다
 const words = (t: string): Set<string> =>

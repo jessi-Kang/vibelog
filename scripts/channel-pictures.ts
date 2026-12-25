@@ -17,7 +17,7 @@
  */
 import { parseSections } from "../lib/content";
 import { isBlobMedia, type PostVideo } from "../lib/post-video";
-import { captionEchoesBody, FigError, splitParas, toFigure, type PostFigure } from "./figure-types";
+import { captionEchoesBody, FigError, pictureSpot, splitParas, toFigure, type PostFigure } from "./figure-types";
 
 /** 그림을 넣을 수 있는 섹션 — 반응 섹션은 판정 카드가 자리를 쓴다 */
 const PIC_SECTIONS = ["did", "why", "next"] as const;
@@ -36,6 +36,8 @@ function sectionParas(ko: string, en: string, section: unknown, after: unknown, 
   if (!koText) throw new Error(`${what}: 글에 ${key} 섹션이 없다`);
   const n = splitParas(koText).length;
   if (!Number.isInteger(after) || (after as number) < 0 || (after as number) >= n) throw new Error(`${what}: after는 0–${n - 1} (${key} 섹션의 문단 순번)`);
+  // 소제목 줄 바로 뒤 자리는 그 소제목의 첫 문단 뒤로 적게 한다 (데브로그 그림과 같은 기준)
+  if (pictureSpot(splitParas(koText), after as number) !== after) throw new Error(`${what}: after ${after}는 소제목 줄이다 — 소제목 아래 문단의 순번을 쓴다`);
   if (splitParas(enText).length !== n) throw new Error(`${what}: 영어판 ${key} 섹션의 문단 수가 한국어판(${n})과 다르다 — 그림 자리가 어긋난다`);
   return { key, koText, enText, after: after as number };
 }

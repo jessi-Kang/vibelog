@@ -86,6 +86,10 @@ async function main() {
   const many = [{ sha: "c2", files: ["r", "g", "b"].map((s, i) => f(`devlog-shots/m${i}.png`, s)) }, { sha: "c1", files: [f("devlog-shots/n.png", "x1")] }];
   const capped = await collectShots(fakeRepo({ ...files, x1: await png("#fff") }, many, ["m0.png", "m1.png", "m2.png", "n.png"], []), repo, 2);
   eq([capped.shots.map((s) => s.commit), capped.dropped], [["feat: 하나", "feat: 둘"], { limit: 2 }], "상한을 넘으면 커밋마다 한 장씩 고른다");
+  const story = await collectShots(fakeRepo({ ...files, x1: await png("#fff") }, many, ["m0.png", "m1.png", "m2.png", "n.png"], []), repo, 2, [["c2"]]);
+  eq(story.shots.map((s) => s.commit), ["feat: 둘", "feat: 둘"], "상한을 넘으면 본문 이야기의 커밋부터 고른다");
+  const two = await collectShots(fakeRepo({ ...files, x1: await png("#fff") }, many, ["m0.png", "m1.png", "m2.png", "n.png"], []), repo, 2, [["c2"], ["c1", "없는 해시"]]);
+  eq(two.shots.map((s) => s.commit), ["feat: 하나", "feat: 둘"], "이야기가 둘이면 이야기마다 한 장씩 돌아간다");
 
   console.log("변환");
   const w = (await toWebp(red))!;
@@ -109,6 +113,10 @@ async function main() {
   eq(parse("깨진 답 [", 2).dropped, { unchecked: 2 }, "못 읽은 답");
   eq(parse([ans(1, { after: 7 })]).dropped, { unfit: 1 }, "없는 문단");
   eq(parse([ans(1, { section: "news" })]).dropped, { unfit: 1 }, "사진 자리가 아닌 섹션");
+  const storySec = { ko: { did: "큰 이야기입니다.\n\n### 더한 이야기\n\n그 본문입니다.\n\n### 본문 없는 소제목" }, en: { did: "Main.\n\n### More\n\nBody.\n\n### Bare" } };
+  const at = (after: number) => parsePhotoReply(JSON.stringify([ans(1, { after })]), 1, storySec, new Set());
+  eq(at(1).picks[0]?.after, 2, "소제목을 가리킨 자리는 다음 문단으로 옮긴다");
+  eq(at(3).dropped, { unfit: 1 }, "본문이 없는 소제목 뒤에는 놓지 않는다");
   eq(parse([ans(1)], 1, ["did:0"]).dropped, { overlap: 1 }, "다이어그램이 있는 문단");
   eq(parse([ans(1), ans(2, { after: 0 })], 2).dropped, { overlap: 1 }, "한 문단에 사진 둘");
   eq(parse([ans(1, { caption: "둘째 문단에서 목록 화면을 고쳤어요", captionEn: "Second" })]).picks[0].caption, "", "본문을 되풀이한 설명은 비운다");

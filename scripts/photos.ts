@@ -19,9 +19,9 @@ import sharp from "sharp";
 import type { PostVideo } from "../lib/post-video";
 import { plainTerms } from "../lib/term-marker";
 import type { RepoCommit } from "./collect";
-import { captionEchoesBody, FIG_SECTIONS, koreanNumerals, splitParas, type FigSection } from "./figure-types";
+import { captionEchoesBody, FIG_SECTIONS, koreanNumerals, pictureSpot, splitParas, type FigSection } from "./figure-types";
 import { figureStyleHits, type FigureSections } from "./figures";
-import { CAPTION_FLAVOR_RULE } from "./flavor-rule";
+import { CAPTION_FLAVOR_RULE, STORY_PICTURE_RULE } from "./flavor-rule";
 import { streamMessage } from "./models";
 import { plainExamples, plainWriteRules } from "./plain-meaning";
 import { checkSafety, SAFETY_KINDS, SAFETY_KO, withoutTrailers, type SafetyKind } from "./safety";
@@ -118,6 +118,8 @@ export async function collectShots(
   octokit: Octokit,
   a: { owner: string; repo: string; branch?: string; commits: RepoCommit[] },
   limit: number,
+  /** 본문 이야기마다 든 커밋(앞 7자리) — 이 커밋의 캡처를 먼저 후보로 삼는다 */
+  stories: string[][] = [],
 ): Promise<{ shots: Shot[]; found: number; dropped: Drops }> {
   const { owner, repo, branch } = a;
   const dropped: Drops = {};
@@ -140,6 +142,7 @@ export async function collectShots(
   const seenPath = new Set<string>();
   const seenBlob = new Set<string>();
   const perCommit: { sha: string; message: string }[][] = [];
+  const commitOf: string[] = [];
   let found = 0;
   for (const c of a.commits.filter((x) => touched.has(x.sha))) {
     const list: { sha: string; message: string }[] = [];
@@ -158,16 +161,29 @@ export async function collectShots(
       }
       if (files.length < 300) break;
     }
-    if (list.length) perCommit.push(list);
+    if (list.length) {
+      perCommit.push(list);
+      commitOf.push(c.sha.slice(0, 7));
+    }
   }
 
-  // 상한을 넘으면 한 커밋이 자리를 다 쓰지 않게 커밋마다 한 장씩 돌아가며 고른다
-  const picked: { sha: string; message: string; at: number }[] = [];
+  // 상한을 넘으면 본문 이야기의 커밋부터 이야기마다 한 장씩 돌아가며 고르고, 남은 자리를 나머지 커밋으로 채운다.
+  // 커밋마다 한 장씩만 돌던 때는 캡처가 200장 가까운 날 본문에 없는 일의 화면이 후보를 채웠다 (12/25).
+  // 한 묶음 안에서도 한 커밋이 자리를 다 쓰지 않게 커밋마다 한 장씩 돌아간다
+  type Queued = { sha: string; message: string; at: number };
+  const picked: Queued[] = [];
   const total = perCommit.reduce((n, l) => n + l.length, 0);
-  for (let i = 0; picked.length < Math.min(limit, total); i++)
-    perCommit.forEach((l, at) => {
-      if (l[i] && picked.length < limit) picked.push({ ...l[i], at });
-    });
+  const rotate = <T,>(lists: T[][]): T[] =>
+    Array.from({ length: Math.max(0, ...lists.map((l) => l.length)) }, (_, i) => lists.flatMap((l) => (i < l.length ? [l[i]] : []))).flat();
+  const queue = (ats: number[]): Queued[] => rotate(ats.map((at) => perCommit[at].map((x) => ({ ...x, at }))));
+  const free = new Set(perCommit.keys());
+  const byStory = stories.map((list) => {
+    const want = new Set(list.map((h) => h.slice(0, 7)));
+    const ats = [...free].filter((at) => want.has(commitOf[at]));
+    ats.forEach((at) => free.delete(at));
+    return queue(ats);
+  });
+  picked.push(...[...rotate(byStory), ...queue([...free])].slice(0, limit));
   add(dropped, "limit", total - picked.length);
   picked.sort((x, y) => y.at - x.at);
 
@@ -228,10 +244,14 @@ const SYSTEM = `당신은 "vibelog" 데브로그의 사진 편집자입니다. �
 
 - 문단이 말하는 화면이나 변화가 그 사진에 실제로 보일 때만 use를 true로 합니다. 분위기를 내려고, 장수를
   채우려고 넣지 않습니다. 맞는 문단이 없으면 use는 false입니다. 모두 false여도 됩니다.
+- 이야기를 하나씩 보며 그 이야기의 문단에 맞는 사진이 있는지 찾습니다. 더한 이야기에 맞는 사진이 있으면 가장 큰
+  이야기에 둘째, 셋째 사진을 놓는 것보다 먼저입니다.
 - 거의 같은 사진이 여럿이면 한 장만 고릅니다. 한 문단 뒤에는 한 장만 놓습니다.
 - "이미 다른 그림이 있는 자리"에는 놓지 않습니다.
 - 사진에 보이는 물건, 인물, 장소는 커밋 메시지와 글이 쓴 이름으로만 부릅니다. 커밋 메시지가 일반적인
   이름으로 부른 것의 정체를 사진을 보고 밝히지 않습니다.
+
+${STORY_PICTURE_RULE}
 
 ## alt와 caption
 
@@ -348,8 +368,8 @@ export function parsePhotoReply(reply: string, count: number, s: FigureSections,
     const section = str(o.section) as FigSection;
     const ko = s.ko[section] ?? "";
     const en = s.en[section] ?? "";
-    const after = o.after as number;
-    if (!FIG_SECTIONS.includes(section) || !Number.isInteger(after) || after < 0 || after >= splitParas(ko).length) {
+    const after = pictureSpot(splitParas(ko), o.after as number);
+    if (!FIG_SECTIONS.includes(section) || after === null) {
       add(dropped, "unfit");
       continue;
     }
