@@ -24,6 +24,7 @@ type Stat = {
   maxZigzag: number;
   shortShare: number;
   lenStdev: number;
+  headingEcho: number;
 };
 
 const ROOTS = ["content/devlog", "content/channel", "content/lab", "content/lab-research"];
@@ -81,8 +82,23 @@ const zigzagOf = (paragraphs: string[]) => {
   return { pairs, switches, maxZigzag };
 };
 
+/**
+ * 소제목이 바로 아래 첫 문장과 같은 말인 섹션 수 (12/25). 소제목의 단어(앞 두 글자, 셋 이상) 80%가 첫 문장에
+ * 다시 나오면 센다. 할 일을 적는 "다음 할 것"은 짧아서 겹치기 쉬워 뺀다.
+ */
+const headingEchoOf = (body: string) => {
+  const words = (s: string) => (s.match(/[가-힣A-Za-z0-9]+/g) ?? []).filter((w) => w.length > 1).map((w) => w.slice(0, 2));
+  return [...body.matchAll(/^## ([^\n|]+?) \| ([^\n]+)\n+([^\n]+)/gm)].filter(([, name, heading, para]) => {
+    if (name.trim() === "다음 할 것") return false;
+    const want = words(heading);
+    const first = new Set(words(sentencesOf(para)[0] ?? ""));
+    return want.length >= 3 && want.filter((w) => first.has(w)).length / want.length >= 0.8;
+  }).length;
+};
+
 export function flavorStat(file: string): Stat | null {
-  const paragraphs = paragraphsOf(koBody(readFileSync(file, "utf8")));
+  const body = koBody(readFileSync(file, "utf8"));
+  const paragraphs = paragraphsOf(body);
   const ss = sentencesOf(paragraphs.join(" "));
   if (ss.length < 3) return null;
   const ends = ss.map(endingOf);
@@ -105,6 +121,7 @@ export function flavorStat(file: string): Stat | null {
     ...zigzagOf(paragraphs),
     shortShare: lens.filter((l) => l <= 15).length / lens.length,
     lenStdev: Math.round(sd),
+    headingEcho: headingEchoOf(body),
   };
 }
 
@@ -122,12 +139,12 @@ if (process.argv[1]?.endsWith("flavor-stats.ts")) {
     const pct = (n: number) => `${Math.round(n * 100)}%`;
     for (const s of stats)
       console.log(
-        `${s.file}  문장 ${s.sentences} · 습니다 ${pct(s.hamnida / s.sentences)} · 해요 ${pct(s.haeyo / s.sentences)} · 질문 ${s.questions} · 같은 끝맺음 최장 ${s.maxRun} · 말투 바뀜 ${pct(s.switches / Math.max(1, s.pairs))}(번갈아 최장 ${s.maxZigzag}) · 짧은 문장 ${pct(s.shortShare)} · 길이 편차 ${s.lenStdev}`,
+        `${s.file}  문장 ${s.sentences} · 습니다 ${pct(s.hamnida / s.sentences)} · 해요 ${pct(s.haeyo / s.sentences)} · 질문 ${s.questions} · 같은 끝맺음 최장 ${s.maxRun} · 말투 바뀜 ${pct(s.switches / Math.max(1, s.pairs))}(번갈아 최장 ${s.maxZigzag}) · 짧은 문장 ${pct(s.shortShare)} · 길이 편차 ${s.lenStdev} · 소제목 되풀이 ${s.headingEcho}`,
       );
     const all = stats.reduce((a, s) => a + s.sentences, 0);
     const sum = (k: "hamnida" | "haeyo" | "questions" | "pairs" | "switches") => stats.reduce((a, s) => a + s[k], 0);
     console.log(
-      `\n합계 ${stats.length}편 · 문장 ${all} · 습니다 ${pct(sum("hamnida") / all)} · 해요 ${pct(sum("haeyo") / all)} · 질문 ${sum("questions")} · 같은 끝맺음 4문장 넘게 이은 글 ${stats.filter((s) => s.maxRun > 3).length}편 · 말투 바뀜 ${pct(sum("switches") / sum("pairs"))} · 한 문단에서 다섯 문장 넘게 번갈아 쓴 글 ${stats.filter((s) => s.maxZigzag > 5).length}편`,
+      `\n합계 ${stats.length}편 · 문장 ${all} · 습니다 ${pct(sum("hamnida") / all)} · 해요 ${pct(sum("haeyo") / all)} · 질문 ${sum("questions")} · 같은 끝맺음 4문장 넘게 이은 글 ${stats.filter((s) => s.maxRun > 3).length}편 · 말투 바뀜 ${pct(sum("switches") / sum("pairs"))} · 한 문단에서 다섯 문장 넘게 번갈아 쓴 글 ${stats.filter((s) => s.maxZigzag > 5).length}편 · 소제목 되풀이 ${stats.reduce((a, s) => a + s.headingEcho, 0)}곳`,
     );
   }
 }
