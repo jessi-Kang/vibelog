@@ -1,28 +1,28 @@
 {
-  "updatedAt": "2026-12-24T02:12:07.371Z",
+  "updatedAt": "2026-12-25T02:05:53.687Z",
   "property": "sc-creator-profile:youtube.com/channel/kmrahprihqwjwg_csrko0w",
   "window": {
-    "from": "2026-11-25",
-    "to": "2026-12-22",
+    "from": "2026-11-26",
+    "to": "2026-12-23",
     "clicks": 0,
-    "impressions": 457,
-    "position": 12.9
+    "impressions": 506,
+    "position": 12.8
   },
   "types": {
     "web": {
       "clicks": 0,
-      "impressions": 457,
-      "position": 12.9
+      "impressions": 506,
+      "position": 12.8
     },
     "image": {
       "clicks": 0,
-      "impressions": 3,
-      "position": 48.7
+      "impressions": 4,
+      "position": 43.5
     },
     "video": {
       "clicks": 0,
-      "impressions": 4,
-      "position": 7.3
+      "impressions": 6,
+      "position": 6.7
     }
   },
   "days": [
@@ -72,25 +72,31 @@
       "clicks": 0,
       "impressions": 34,
       "position": 14.1
+    },
+    {
+      "date": "2026-12-23",
+      "clicks": 0,
+      "impressions": 49,
+      "position": 11.5
     }
   ],
   "queries": [
     {
       "query": "無理 韓国語",
       "clicks": 0,
-      "impressions": 108,
-      "position": 10.4
+      "impressions": 120,
+      "position": 10.2
     },
     {
       "query": "韓国語 無理",
       "clicks": 0,
-      "impressions": 28,
-      "position": 8.3
+      "impressions": 32,
+      "position": 8
     },
     {
       "query": "無理韓国語",
       "clicks": 0,
-      "impressions": 23,
+      "impressions": 30,
       "position": 9
     },
     {
@@ -130,16 +136,16 @@
       "position": 7.9
     },
     {
-      "query": "韓国語無理",
-      "clicks": 0,
-      "impressions": 7,
-      "position": 7.3
-    },
-    {
-      "query": "韓国語で無理は",
+      "query": "韓国語で無理",
       "clicks": 0,
       "impressions": 5,
-      "position": 9
+      "position": 7.2
+    },
+    {
+      "query": "ポゴシポ",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 10
     },
     {
       "query": "マシッソヨ 発音",
@@ -166,12 +172,6 @@
       "position": 9.8
     },
     {
-      "query": "韓国語で無理",
-      "clicks": 0,
-      "impressions": 4,
-      "position": 6.8
-    },
-    {
       "query": "ポゴシッポ 意味",
       "clicks": 0,
       "impressions": 3,
@@ -194,6 +194,12 @@
       "clicks": 0,
       "impressions": 3,
       "position": 9.7
+    },
+    {
+      "query": "会いたいです 韓国語",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 10
     }
   ],
   "pages": [
@@ -201,29 +207,29 @@
       "url": "https://www.youtube.com/shorts/h3lMLwPTNlE",
       "code": "h3lMLwPTNlE",
       "clicks": 0,
-      "impressions": 252,
-      "position": 9.7
+      "impressions": 287,
+      "position": 9.8
     },
     {
       "url": "https://www.youtube.com/shorts/3--2lqq5pMw",
       "code": "3--2lqq5pMw",
       "clicks": 0,
-      "impressions": 127,
-      "position": 12.3
+      "impressions": 132,
+      "position": 12.8
     },
     {
       "url": "https://www.youtube.com/shorts/RbS5NI7cVSw",
       "code": "RbS5NI7cVSw",
       "clicks": 0,
-      "impressions": 57,
-      "position": 22.2
+      "impressions": 59,
+      "position": 21.7
     },
     {
       "url": "https://www.youtube.com/shorts/lkFj7xkXXBA",
       "code": "lkFj7xkXXBA",
       "clicks": 0,
-      "impressions": 7,
-      "position": 66.9
+      "impressions": 8,
+      "position": 60
     },
     {
       "url": "https://www.youtube.com/shorts/b0Qpl6c4tUQ",
@@ -231,6 +237,13 @@
       "clicks": 0,
       "impressions": 6,
       "position": 9.3
+    },
+    {
+      "url": "https://m.youtube.com/shorts/YzuP1V2etLo",
+      "code": "YzuP1V2etLo",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 7.8
     },
     {
       "url": "https://www.youtube.com/shorts/MEBJqL6-nVU",
@@ -245,6 +258,13 @@
       "clicks": 0,
       "impressions": 3,
       "position": 10.3
+    },
+    {
+      "url": "https://www.youtube.com/shorts/VGhi8UHYg6E",
+      "code": "VGhi8UHYg6E",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 7.5
     },
     {
       "url": "https://m.youtube.com/channel/UCKMRAHPRihQWjWG_CSrko0w/about",
