@@ -1,0 +1,28 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 0,
+    "src": "/media/duskgate/2026-12-23-map-select.webp",
+    "srcEn": "/media/duskgate/2026-12-23-map-select-en.webp",
+    "caption": "맵 선택 화면. 지금은 카드 대신 이어진 땅 한 장에서 맵을 골라요",
+    "captionEn": "Map select. The cards have since become places on one connected land",
+    "alt": "등불이 놓인 책상 위에 지도가 펼쳐져 있다. 고른 맵인 긴 그림자 언덕이 환하게 솟아 있고, 아직 열리지 않은 맵 아홉 곳에는 자물쇠가 걸려 있다. 아래에는 난이도와 도전하기, 이야기, 맹세 단추가 있다",
+    "altEn": "A map spread on a desk beside a lantern. The chosen place, the Hill of Long Shadows, rises brightly from it, nine places are still locked, and difficulty, play, story and vows buttons sit below",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 1,
+    "src": "/media/duskgate/2026-12-23-hill.webp",
+    "srcEn": "/media/duskgate/2026-12-23-hill-en.webp",
+    "caption": "둘째 맵 언덕의 저녁",
+    "captionEn": "The second map, the hill, at dusk",
+    "alt": "노을 진 언덕 위에 돌다리와 계단이 세 층으로 이어져 있다. 맨 아래층으로 적 다섯이 걸어오고, 위층에는 화로와 활 망루, 서리 수정이 서 있다. 오른쪽 위 무너진 벽 안에 지킬 등불이 켜져 있다",
+    "altEn": "Three tiers of stone bridges and stairs on a hill at sunset. Five enemies walk along the bottom tier, a brazier, an archer tower and a frost crystal stand above, and the lantern to protect glows inside a ruined wall at the top right",
+    "width": 1280,
+    "height": 720
+  }
+]
