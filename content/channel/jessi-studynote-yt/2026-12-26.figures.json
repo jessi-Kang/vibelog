@@ -1,0 +1,244 @@
+[
+ {
+  "section": "did",
+  "after": 1,
+  "alt": "쇼츠 설명란은 위에서부터 검색어 한 줄, 표현 설명, 앞 회차 링크 순서입니다.",
+  "altEn": "A short's description has a line of search terms first, then the phrase explained, then a link to an earlier short.",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 212",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "쇼츠 설명란은 검색어 한 줄, 표현 설명, 앞 회차 링크 순서로 적습니다"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "16",
+      "width": "358",
+      "height": "180",
+      "rx": "8",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "24",
+      "y": "24",
+      "width": "342",
+      "height": "52",
+      "rx": "6",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "32",
+      "y1": "136",
+      "x2": "358",
+      "y2": "136",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "40",
+      "y": "55",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "첫 줄"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "136",
+      "y": "55",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink)"
+     },
+     "text": "일본어 검색어"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "40",
+      "y": "111",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "본문"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "136",
+      "y": "111",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "표현의 뜻과 쓰는 때"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "40",
+      "y": "171",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "아래"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "136",
+      "y": "171",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "앞서 올린 쇼츠 링크"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 212",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "A description runs from search terms to the explanation to a link to an earlier short"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "16",
+      "width": "358",
+      "height": "180",
+      "rx": "8",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "24",
+      "y": "24",
+      "width": "342",
+      "height": "52",
+      "rx": "6",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "2"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "32",
+      "y1": "136",
+      "x2": "358",
+      "y2": "136",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "40",
+      "y": "55",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "First line"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "136",
+      "y": "55",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink)"
+     },
+     "text": "Japanese search terms"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "40",
+      "y": "111",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Body"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "136",
+      "y": "111",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "What the phrase means"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "40",
+      "y": "171",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Below"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "136",
+      "y": "171",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Link to an earlier short"
+    }
+   ]
+  }
+ }
+]
