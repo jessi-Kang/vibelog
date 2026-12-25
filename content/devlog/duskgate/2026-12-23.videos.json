@@ -24,5 +24,30 @@
     "altEn": "Three tiers of stone bridges and stairs on a hill at sunset. Five enemies walk along the bottom tier, a brazier, an archer tower and a frost crystal stand above, and the lantern to protect glows inside a ruined wall at the top right",
     "width": 1280,
     "height": 720
+  },
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 4,
+    "src": "/media/duskgate/2026-12-23-keeper-gear.webp",
+    "caption": "윗줄 왼쪽이 1레벨, 아랫줄 오른쪽이 10레벨",
+    "captionEn": "Level 1 is top left, level 10 is bottom right",
+    "alt": "같은 자리에 선 등불지기 열 명이 두 줄로 놓여 있다. 윗줄은 붉은 망토와 칼 차림이고, 아랫줄로 가면서 두건을 쓰고 마지막에는 등에 등불을 멘다",
+    "altEn": "Ten versions of the lamp keeper stand in two rows. The top row wears a red cape and carries a sword, a hood appears further along the bottom row, and the last one has a lantern on the back",
+    "width": 1500,
+    "height": 600
+  },
+  {
+    "kind": "image",
+    "section": "fail",
+    "after": 3,
+    "src": "/media/duskgate/2026-12-23-evolve.webp",
+    "srcEn": "/media/duskgate/2026-12-23-evolve-en.webp",
+    "caption": "도감에서 본 화로의 두 갈래. 주황 글씨가 대신 나빠지는 점이에요",
+    "captionEn": "The two brazier branches in the field guide. Orange text is what gets worse",
+    "alt": "도감을 펼친 두 쪽에 화로의 진화 둘이 나란히 있다. 왼쪽 들불 제단은 불이 곁의 적에게 옮는 대신 맞는 순간은 약하고, 오른쪽 한낮 제단은 같은 적을 맞힐수록 뜨거워지는 대신 불이 약하게 남는다",
+    "altEn": "An open field guide shows the two brazier evolutions side by side. The Wildfire Altar on the left spreads fire but hits softer, and the Noon Altar on the right burns hotter on the same foe but leaves less fire",
+    "width": 1176,
+    "height": 574
   }
 ]

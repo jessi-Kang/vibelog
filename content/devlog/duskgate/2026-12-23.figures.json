@@ -1,0 +1,170 @@
+[
+ {
+  "section": "fail",
+  "after": 1,
+  "alt": "원래 13이어야 할 화상 피해가 실제로는 157 들어간 것을 길이로 비교한 막대 두 개",
+  "altEn": "Two bars comparing the burn damage that should have been 13 with the 157 that actually landed",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 164",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "원래 13이어야 할 화상 피해가 실제로는 157 들어간 것을 길이로 비교한 막대 두 개"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "32",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "들어가야 할 피해"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "44",
+      "width": "26",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "52",
+      "y": "64",
+      "font-family": "var(--font-mono)",
+      "font-size": "18",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "13"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "108",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "실제로 들어간 피해"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "120",
+      "width": "314",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "340",
+      "y": "140",
+      "font-family": "var(--font-mono)",
+      "font-size": "18",
+      "fill": "var(--color-warn)"
+     },
+     "text": "157"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 164",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Two bars comparing the burn damage that should have been 13 with the 157 that actually landed"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "32",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Damage it should do"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "44",
+      "width": "26",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-muted)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "52",
+      "y": "64",
+      "font-family": "var(--font-mono)",
+      "font-size": "18",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "13"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "16",
+      "y": "108",
+      "font-family": "var(--font-sans)",
+      "font-size": "16",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Damage it actually did"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "16",
+      "y": "120",
+      "width": "314",
+      "height": "28",
+      "rx": "4",
+      "fill": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "340",
+      "y": "140",
+      "font-family": "var(--font-mono)",
+      "font-size": "18",
+      "fill": "var(--color-warn)"
+     },
+     "text": "157"
+    }
+   ]
+  }
+ }
+]
