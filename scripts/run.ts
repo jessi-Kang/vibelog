@@ -13,6 +13,7 @@ import { checkDevlogs } from "./check-markdown";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { collectRepoDocs } from "./repo-docs";
 import { MIN_HUMAN_COMMITS, collect, getCommits, getMergedPRs, getOwner, getReadme, HOURS_DAYS, isMaterialCommit, type RepoActivity, type State } from "./collect";
 import {
   generateDevlog,
@@ -78,6 +79,7 @@ async function screenInput(a: RepoActivity): Promise<{ material: RepoActivity | 
     ...a.commits.map((c) => withoutTrailers(c.message)),
     ...a.mergedPRs.map((p) => `${p.title}\n${p.body}\n${p.commits.map((c) => c.message).join("\n")}`),
     ...a.devlogFiles.map((f) => f.content),
+    ...(a.docs ?? []).map((d) => d.text),
   ];
   const v = await checkSafetyMany(texts);
   const bad = (i: number) => inputFlags(v[i]).length > 0;
@@ -86,7 +88,9 @@ async function screenInput(a: RepoActivity): Promise<{ material: RepoActivity | 
   const commits = a.commits.filter((_, i) => !bad(i));
   const mergedPRs = a.mergedPRs.filter((_, i) => !bad(nc + i));
   const devlogFiles = a.devlogFiles.filter((_, i) => !bad(nc + np + i));
-  const removed = texts.length - commits.length - mergedPRs.length - devlogFiles.length;
+  // 뺀 커밋을 설명하던 문단도 같이 뺀다
+  const docs = (a.docs ?? []).filter((d, i) => !bad(nc + np + a.devlogFiles.length + i) && commits.some((c) => c.sha === d.sha));
+  const removed = texts.length - commits.length - mergedPRs.length - devlogFiles.length - docs.length;
   const kinds = [...new Set(v.flatMap((x) => inputFlags(x)))] as SafetyKind[];
   const tokens = v.reduce((s, x) => s + x.tokens, 0);
   const jevDown = v.some((x) => x.jevError);
@@ -99,7 +103,7 @@ async function screenInput(a: RepoActivity): Promise<{ material: RepoActivity | 
       line: { text: `safety   · ${id} 재료 ${texts.length}개 통과${tail}`, textEn: `safety   · ${id} ${texts.length} inputs passed${tailEn}` },
     };
   }
-  const material = { ...a, commits, mergedPRs, devlogFiles };
+  const material = { ...a, commits, mergedPRs, devlogFiles, docs };
   const enough = enoughForPost(commits.filter((c) => followsCommitRule(c.message)).length);
   return {
     material: enough ? material : null,
@@ -784,6 +788,7 @@ async function rewritePosts(arg: string): Promise<void> {
         private: meta.private,
         description: getProject(repo)?.description ?? "",
         readme: await getReadme(octokit, owner, repo),
+        docs: await collectRepoDocs(octokit, owner, repo, commits),
         commits,
         mergedPRs,
         devlogFiles: [],
@@ -1095,7 +1100,7 @@ async function main(): Promise<void> {
     } else {
       try {
         // 안전 검사 ① — 커밋·PR·세션 요약을 AI에게 넘기기 전에 본다 (scripts/safety.ts)
-        const input = await screenInput(a);
+        const input = await screenInput({ ...a, docs: await collectRepoDocs(octokit, a.owner, a.repo, a.commits) });
         runLines.push(input.line);
         if (!input.material) continue; // 걸러 내고 나니 글을 쓸 만큼 안 남았다 — 다음 밤에 다시 본다
         const devlog = await generateDevlog(input.material, date, postContext(recentPosts(a.repo, date), date));
