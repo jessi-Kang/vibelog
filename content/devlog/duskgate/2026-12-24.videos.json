@@ -37,5 +37,41 @@
     "altEn": "In front of a huge glowing bell, archer towers, a mortar, a barracks, a frost crystal and a brazier stand mixed across three tiers. Enemies crowd the lower two tiers while the lamp keeper holds them at the foot of the left stairs",
     "width": 1280,
     "height": 720
+  },
+  {
+    "kind": "image",
+    "section": "why",
+    "after": 3,
+    "src": "/media/duskgate/2026-12-24-tower-spots.webp",
+    "caption": "빛나는 마름모가 타워를 지을 자리. 위가 둘째 맵, 아래가 넷째 맵이에요",
+    "captionEn": "Glowing diamonds mark tower spots. Map two is above, map four below",
+    "alt": "두 맵을 위아래로 놓은 그림. 위쪽 언덕은 맨 위층에 셋, 가운데층에 둘, 아래층에 셋이 있고, 아래쪽 종 없는 탑은 맨 위층에 둘이 멀리 떨어져 있고 가운데층과 아래층에 셋씩 있다",
+    "altEn": "Two maps stacked. The hill above has three spots on top, two in the middle and three below. The tower without a bell has two far apart on top and three on each of the lower levels",
+    "width": 1280,
+    "height": 980
+  },
+  {
+    "kind": "image",
+    "section": "fail",
+    "after": 5,
+    "src": "/media/duskgate/2026-12-24-frost-crystal.webp",
+    "caption": "위가 얼음 기둥이던 때, 아래가 랜턴. 왼쪽부터 1, 2, 3단계예요",
+    "captionEn": "Ice pillars above, lanterns below, with levels 1 to 3 from left to right",
+    "alt": "서리 수정 여섯 개가 두 줄로 놓여 있다. 윗줄은 청록색 얼음 기둥이 단계마다 커지고, 아랫줄은 파란 유리 랜턴 안에 수정이 들어 있다가 3단계에서 뚜껑이 벗겨져 옆에 기대 있다",
+    "altEn": "Six frost crystals in two rows. In the top row teal ice pillars grow with each level. In the bottom row a crystal sits in a blue glass lantern, and at level 3 the lid is off and leaning at the side",
+    "width": 860,
+    "height": 576
+  },
+  {
+    "kind": "image",
+    "section": "fail",
+    "after": 9,
+    "src": "/media/duskgate/2026-12-24-fox-meeting.webp",
+    "caption": "등불여우를 고른 뒤 나오는 장면",
+    "captionEn": "The scene after choosing the lantern fox",
+    "alt": "달빛이 드는 밤의 숲에서 보라색 망토를 두른 등불지기가 무릎을 꿇고 작은 주황색 여우에게 손을 내밀고 있다",
+    "altEn": "In a moonlit forest the lamp keeper, in a purple cloak, kneels and reaches out to a small orange fox",
+    "width": 1280,
+    "height": 636
   }
 ]

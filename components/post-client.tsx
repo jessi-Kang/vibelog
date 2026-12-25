@@ -12,7 +12,7 @@ import Image from "next/image";
 import { projectColor, withAlpha } from "@/lib/project-color";
 import { hasRealFail } from "@/lib/has-fail";
 import { gitLogRows, splitPrTail, splitType, type PostPull } from "@/lib/git-log-rows";
-import { createContext, useContext, useEffect, useState, type AnchorHTMLAttributes } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type AnchorHTMLAttributes } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import { keepBackslashes } from "@/lib/md-backslash";
 import { setPostRepo } from "@/lib/nav-memory";
@@ -22,7 +22,7 @@ import remarkGfm from "remark-gfm";
 import { allowedPostLink } from "@/lib/md-links";
 import { remarkTerms } from "@/lib/remark-terms";
 import { remarkHighlight } from "@/lib/remark-highlight";
-import { limitHighlights } from "@/lib/term-marker";
+import { limitHighlights, plainTerms, stripHighlights } from "@/lib/term-marker";
 import { remarkPostRefs } from "@/lib/remark-post-refs";
 import { PhraseText } from "./phrase-text";
 import { ReactionCards } from "./reaction-cards";
@@ -212,15 +212,24 @@ const REMARK: PluggableList = [[remarkGfm, { singleTilde: false }], remarkHighli
 /** 반응 섹션 — 형광펜이 판정 색(잘됨 민트·빗나감 주황)이 된다. 다른 섹션은 읽을 곳 칠 (lib/remark-highlight.ts) */
 const REMARK_HL: PluggableList = [[remarkGfm, { singleTilde: false }], [remarkHighlight, { reaction: true }], remarkTerms];
 
-function Md({ children, highlight = false, em }: { children: string; highlight?: boolean; em?: (label: string) => React.ReactNode }) {
+function Md({ children, highlight = false, em, h3Id }: { children: string; highlight?: boolean; em?: (label: string) => React.ReactNode; h3Id?: string }) {
   const refs = useContext(PostRefsContext);
   const base = highlight ? REMARK_HL : REMARK;
   const plugins: PluggableList = refs ? [...base, [remarkPostRefs, { nums: refs.nums, en: refs.en }]] : base;
+  // 렌더마다 새 h3 부품을 만들면 소제목이 매번 새로 끼워져, 목차의 현재 위치가 떨어져 나간 옛 소제목을 잰다
+  const comps = useMemo<Components>(
+    () => ({
+      ...mdComponents,
+      ...(em ? { em: ({ children: c }: { children?: React.ReactNode }) => <em>{em(String(c ?? ""))}</em> } : {}),
+      ...(h3Id ? { h3: ({ children: c }: { children?: React.ReactNode }) => <h3 id={h3Id} className="scroll-mt-20">{c}</h3> } : {}),
+    }),
+    [em, h3Id],
+  );
   return (
-    <div className="post-body text-md leading-[1.75] text-ink-soft [&_a]:text-accent [&_code]:rounded-sm [&_code]:bg-panel2 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[.9em] [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5">
+    <div className="post-body text-md leading-[1.75] text-ink-soft [&_h3]:m-0 [&_h3]:pt-6 [&_h3]:text-md [&_h3]:font-bold [&_h3]:text-ink [&_a]:text-accent [&_code]:rounded-sm [&_code]:bg-panel2 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[.9em] [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5">
       <ReactMarkdown
         remarkPlugins={plugins}
-        components={em ? { ...mdComponents, em: ({ children: c }: { children?: React.ReactNode }) => <em>{em(String(c ?? ""))}</em> } : mdComponents}
+        components={comps}
       >
         {keepBackslashes(children)}
       </ReactMarkdown>
@@ -235,12 +244,15 @@ function Md({ children, highlight = false, em }: { children: string; highlight?:
  */
 function Body({
   md,
+  sec,
   figures,
   videos = [],
   en,
   highlight = false,
 }: {
   md: string;
+  /** 섹션 이름 — 본문에 더한 이야기(`### `)의 id를 여기서 만든다 (목차가 그 자리로 간다) */
+  sec: FigSection | "reaction";
   figures: PostFigure[];
   videos?: PostVideo[];
   en: boolean;
@@ -248,15 +260,17 @@ function Body({
 }) {
   // 읽을 곳 칠은 섹션마다 하나만 — 반응 섹션의 판정 칠은 게시물마다 하나라 줄이지 않는다
   if (!highlight) md = limitHighlights(md);
-  if (!figures.length && !videos.length) return <Md highlight={highlight}>{md}</Md>;
+  if (!figures.length && !videos.length && !/^### /m.test(md)) return <Md highlight={highlight}>{md}</Md>;
   const paras = splitParas(md);
+  const storyId = (i: number) =>
+    paras[i].startsWith("### ") ? `s-${sec}-${paras.slice(0, i + 1).filter((p) => p.startsWith("### ")).length}` : undefined;
   return (
     <>
       {/* 문단마다 Md를 따로 그려 첫·끝 문단 여백이 0이 된다 — 둘째 문단부터 위 여백을 문단 사이(my-2)와 같게 준다.
           없던 때는 삽화가 든 섹션의 문단끼리 틈 없이 붙었다. 삽화 아래 여백(my-7)과는 겹쳐 큰 쪽만 남는다 */}
       {paras.map((p, i) => (
         <div key={i} className={i > 0 ? "mt-2" : undefined}>
-          <Md highlight={highlight}>{p}</Md>
+          <Md highlight={highlight} h3Id={storyId(i)}>{p}</Md>
           {figures
             .filter((f) => f.after === i)
             .map((f, j) => (
@@ -275,6 +289,11 @@ function Body({
       ))}
     </>
   );
+}
+
+/** 섹션 안에 더한 이야기(`### `)의 소제목 — 용어·형광펜 표시를 뗀 글자 */
+function storyHeadings(md?: string): string[] {
+  return [...(md ?? "").matchAll(/^### (.+)$/gm)].map((m) => stripHighlights(plainTerms(m[1])));
 }
 
 function H({ warn, id, children }: { warn?: boolean; id?: string; children: string }) {
@@ -361,9 +380,9 @@ export function PostClient({
   // 오른쪽 차례에서 지금 읽는 곳 — 화면 위쪽 3분의 1을 지난 마지막 소제목
   const [activeSec, setActiveSec] = useState<string>("did");
   useEffect(() => {
-    const els = [...document.querySelectorAll<HTMLElement>("h2[id^='s-']")];
-    if (els.length === 0) return;
     const onScroll = () => {
+      const els = [...document.querySelectorAll<HTMLElement>("h2[id^='s-'], h3[id^='s-']")];
+      if (els.length === 0) return;
       const line = Math.min(window.innerHeight / 3, 140);
       let cur = els[0].id;
       for (const el of els) if (el.getBoundingClientRect().top <= line) cur = el.id;
@@ -633,22 +652,27 @@ export function PostClient({
         ["news", !post.intro && s.news],
       ] as const)
         .filter(([, on]) => Boolean(on))
-        .map(([k]) => ({ key: k, label: (headings as Record<string, string>)[k] }))
+        // 본문에 더한 이야기도 차례에 넣는다 — 삽질 섹션 끝에 놓인 이야기는 섹션 이름만으로는 있는지 알 수 없다 (12/25)
+        .flatMap(([k]) => [
+          { key: k as string, label: (headings as Record<string, string>)[k], sub: false, warn: k === "fail" },
+          ...storyHeadings((s as Record<string, string | undefined>)[k]).map((label, i) => ({ key: `${k}-${i + 1}`, label, sub: true, warn: false })),
+        ])
     : [];
 
   // 폰에는 오른쪽 목차 칸이 없어 긴 글에서 섹션으로 건너뛸 길이 없었다 (12/15) — 글 머리 아래 접힌 목차
-  const mobileToc = tocItems.length > 2 && (
+  const tocSections = tocItems.filter((t) => !t.sub).length;
+  const mobileToc = tocSections > 2 && (
     <details className="group rounded-lg border border-line bg-panel lg:hidden">
       <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-bold text-ink [&::-webkit-details-marker]:hidden">
-        <span className="-translate-y-px">{en ? `In this post · ${tocItems.length} sections` : `이 글 · ${tocItems.length}개 섹션`}</span>
+        <span className="-translate-y-px">{en ? `In this post · ${tocSections} sections` : `이 글 · ${tocSections}개 섹션`}</span>
         <ChevronDown size={16} className="-mr-[3.33px] text-muted transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
       </summary>
       <ol className="m-0 list-none border-t border-line px-4 py-1">
         {tocItems.map((t, i) => (
-          <li key={t.key} className={i > 0 ? "border-t border-line" : ""}>
+          <li key={t.key} className={i > 0 && !t.sub ? "border-t border-line" : ""}>
             <a
               href={`#s-${t.key}`}
-              className={`flex min-h-[44px] items-center text-sm transition-colors duration-150 hover:text-ink ${t.key === "fail" ? "text-warn/80" : "text-ink-soft"}`}
+              className={`flex min-h-[44px] items-center text-sm transition-colors duration-150 hover:text-ink ${t.sub ? "pl-4" : ""} ${t.warn ? "text-warn/80" : t.sub ? "text-muted" : "text-ink-soft"}`}
             >
               <span className="-translate-y-px">{t.label}</span>
             </a>
@@ -690,19 +714,19 @@ export function PostClient({
               {s.did && (
                 <div>
                   <H id="did">{headings.did}</H>
-                  <Body md={s.did} figures={figsOf("did")} videos={videosOf("did")} en={en} />
+                  <Body md={s.did} sec="did" figures={figsOf("did")} videos={videosOf("did")} en={en} />
                 </div>
               )}
               {s.why && (
                 <div>
                   <H id="why">{headings.why}</H>
-                  <Body md={s.why} figures={figsOf("why")} videos={videosOf("why")} en={en} />
+                  <Body md={s.why} sec="why" figures={figsOf("why")} videos={videosOf("why")} en={en} />
                 </div>
               )}
               {post.intro && s.built && (
                 <div>
                   <H id="built">{headings.built}</H>
-                  <Body md={s.built} figures={figsOf("built")} videos={videosOf("built")} en={en} />
+                  <Body md={s.built} sec="built" figures={figsOf("built")} videos={videosOf("built")} en={en} />
                 </div>
               )}
               {!post.intro && !post.channel && !post.lab && (
@@ -719,6 +743,7 @@ export function PostClient({
                   </p>
                 ) : (
                   <Body
+                    sec="fail"
                     md={s.fail as string}
                     figures={figsOf("fail")}
                     videos={videosOf("fail")}
@@ -733,14 +758,14 @@ export function PostClient({
                 <div>
                   <H id="reaction">{headings.reaction ?? (en ? "Reactions" : "반응")}</H>
                   {/* 판정 색은 잘됨·빗나감이 있는 글에서만 — 값만 적은 반응 섹션은 다른 섹션처럼 읽을 곳을 칠한다 */}
-                  {s.reaction && <Body md={s.reaction} figures={[]} en={en} highlight={hasVerdict} />}
+                  {s.reaction && <Body md={s.reaction} sec="reaction" figures={[]} en={en} highlight={hasVerdict} />}
                   {post.channel.reactions && <ReactionCards items={post.channel.reactions} en={en} />}
                 </div>
               )}
               {s.next && (
                 <div>
                   <H id="next">{headings.next}</H>
-                  <Body md={s.next} figures={figsOf("next")} videos={videosOf("next")} en={en} />
+                  <Body md={s.next} sec="next" figures={figsOf("next")} videos={videosOf("next")} en={en} />
                 </div>
               )}
               {/* 그 밖의 소식 — 이야기 하나에 못 담은 큰 작업 (docs/post-other-work.html A안). 본문 이야기(뭘 했나→왜→삽질→다음)가 끝난 뒤, git log 바로 위에 둔다 —
@@ -945,10 +970,10 @@ export function PostClient({
                 <a
                   href={`#s-${t.key}`}
                   aria-current={activeSec === t.key ? "location" : undefined}
-                  className={`-ml-px flex min-h-9 items-center border-l-2 pl-4 font-sans text-sm transition-colors duration-150 ${
+                  className={`-ml-px flex min-h-9 items-center border-l-2 ${t.sub ? "pl-8" : "pl-4"} font-sans text-sm transition-colors duration-150 ${
                     activeSec === t.key
                       ? "border-accent text-ink"
-                      : `border-transparent hover:text-ink ${t.key === "fail" ? "text-warn/80" : "text-muted"}`
+                      : `border-transparent hover:text-ink ${t.warn ? "text-warn/80" : "text-muted"}`
                   }`}
                 >
                   <span className="-translate-y-px">{t.label}</span>

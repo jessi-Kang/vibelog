@@ -428,7 +428,7 @@ let photosTonight = 0;
 async function writePhotos(
   octokit: Octokit,
   date: string,
-  d: { title: string; ko: string; en: string },
+  d: { title: string; ko: string; en: string; stories?: string[][] },
   a: RepoActivity,
   runLines: RunLine[],
 ): Promise<string[]> {
@@ -443,7 +443,7 @@ async function writePhotos(
     const figures = readJson(`${base}.figures.json`) as { section: string; after: number }[];
     const r = await choosePhotos(d.title, pictureSections(d), [...figures, ...cleanVideos(readJson(`${base}.videos.json`))], {
       collect: async () => {
-        const got = await collectShots(octokit, a, Math.min(MAX_PER_POST, MAX_PER_NIGHT - photosTonight));
+        const got = await collectShots(octokit, a, Math.min(MAX_PER_POST, MAX_PER_NIGHT - photosTonight), d.stories);
         photosTonight += got.shots.length;
         return got;
       },

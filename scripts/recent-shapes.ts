@@ -14,6 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { plainTerms } from "../lib/term-marker";
+import { bodyStories } from "./flavor-rule";
 
 const CONTENT = path.join(process.cwd(), "content");
 const DATE_FILE = /^(\d{4}-\d{2}-\d{2})\.(md|json)$/;
@@ -53,7 +54,7 @@ function section(body: string, names: string[]): string {
 
 /**
  * 최근 글 n편의 제목과 첫·끝 문장 — "뭘 했나"의 처음과 끝, "왜"의 끝, "삽질 포인트"의
- * 처음과 끝. 이야기 틀이 드러나는 자리다. 소개 글은 형식이 달라 뺀다.
+ * 처음과 끝, 본문에 더한 이야기의 처음. 이야기 틀이 드러나는 자리다. 소개 글은 형식이 달라 뺀다.
  */
 export function recentDevlogShapes(before: string, n = 8): string[] {
   const out: string[] = [];
@@ -66,7 +67,9 @@ export function recentDevlogShapes(before: string, n = 8): string[] {
       const did = sentences(section(ko, ["뭘 했나", "뭘 했다"]));
       const why = sentences(section(ko, ["왜"]));
       const fail = sentences(section(ko, ["삽질 포인트"]));
-      const picks = [did[0], did.at(-1), why.at(-1), fail[0], fail.at(-1)].filter(
+      // 본문에 더한 이야기(`### `)의 첫 문장 — 이야기마다 같은 방식으로 시작하는 것도 되풀이다 (12/25)
+      const opens = bodyStories(ko).stories.map((x) => sentences(x.first)[0]);
+      const picks = [did[0], did.at(-1), why.at(-1), fail[0], fail.at(-1), ...opens].filter(
         (s, i, a): s is string => Boolean(s) && a.indexOf(s) === i,
       );
       if (picks.length === 0) continue;

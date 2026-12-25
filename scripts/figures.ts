@@ -19,7 +19,7 @@ import { findStyleHits } from "./korean-style";
 import { findEnglishHits } from "./english-style";
 import { streamMessage } from "./models";
 import { plainExamples, plainWriteRules } from "./plain-meaning";
-import { CAPTION_FLAVOR_RULE } from "./flavor-rule";
+import { CAPTION_FLAVOR_RULE, STORY_PICTURE_RULE } from "./flavor-rule";
 import {
   FIG_COLOR_TOKENS,
   FIG_H_MAX,
@@ -27,6 +27,7 @@ import {
   FIG_SECTIONS,
   FIG_W,
   koreanNumerals,
+  pictureSpot,
   splitParas,
   toFigure,
   type FigSection,
@@ -84,6 +85,8 @@ const SYSTEM = `당신은 "vibelog" 데브로그의 삽화가입니다. 다 써�
 경계를 넘은 것, 두 갈래, 흐름의 순서, 크기의 비교 — 이런 "구조"가 있는 문단이
 후보입니다. 장수 상한은 없지만, 이미 문장만으로 충분한 문단에는 그리지 않습니다.
 꾸미려고 그리지 않습니다. 그릴 것이 없으면 빈 배열을 냅니다.
+
+${STORY_PICTURE_RULE}
 
 ## 그리는 법
 
@@ -232,9 +235,10 @@ export function parseFigureReply(
     if (!FIG_SECTIONS.includes(section)) return drop(`모르는 섹션: ${str(it.section)}`);
     const ko = s.ko[section] ?? "";
     const en = s.en[section] ?? "";
-    const after = Number(it.after);
-    const nKo = splitParas(ko).length;
-    if (!Number.isInteger(after) || after < 0 || after >= nKo)
+    const paras = splitParas(ko);
+    const nKo = paras.length;
+    const after = pictureSpot(paras, Number(it.after));
+    if (after === null)
       return drop(`after ${String(it.after)}가 ${section}의 문단 수(${nKo}) 밖입니다`);
     const alt = str(it.alt);
     const altEn = str(it.altEn);

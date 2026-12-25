@@ -14,7 +14,7 @@ import { englishRulesForPrompt } from "./english-style";
 import { plainExamples, plainReviewItems, plainWriteRules } from "./plain-meaning";
 import { recentDevlogShapes, REPEAT_TAG, repeatReviewBlock, repeatWriteBlock } from "./recent-shapes";
 import { titleWriteBlock } from "./post-shape";
-import { ALL_COMMITS_RULE, FLAVOR_RULE, newsTooLong } from "./flavor-rule";
+import { ALL_COMMITS_RULE, FLAVOR_RULE, newsTooLong, SIDE_STORIES_RULE, storyProblems } from "./flavor-rule";
 
 export type { Readability, Unclear };
 import { MAX_PRS, type RepoActivity } from "./collect";
@@ -35,6 +35,8 @@ export interface GeneratedDevlog {
   continues: string | null;
   /** "그 밖의 소식"의 소식마다 든 커밋 해시(7자리) — 글 화면의 커밋 수 말풍선 (components/commit-peek.tsx). 맞는지는 scripts/run.ts가 본다 */
   news?: string[][];
+  /** 본문 이야기마다 든 커밋 해시(7자리) — 첫 묶음이 가장 큰 이야기, 그 뒤는 `### ` 순서. 캡처를 고를 때만 쓴다 (scripts/photos.ts) */
+  stories?: string[][];
 }
 
 /**
@@ -136,10 +138,11 @@ const SYSTEM = `당신은 "vibelog"의 데브로그 작성자입니다. 바이�
 커밋 메시지의 내부 용어("판정", "문턱", "가드", "슬롯", "캐시", "체크포인트", "tally" 같은 말)는
 가져오지 않습니다. 그 말이 가리키는 것을 독자가 보는 이름으로 부릅니다.
 
-## 무엇을 쓸까 — 이야기 하나
-1. 그날 바뀐 것 중 쓰는 사람에게 가장 큰 것 하나를 고릅니다. 글은 그 하나의 이야기입니다.
+## 무엇을 쓸까 — 가장 큰 이야기 하나와 더할 이야기
+1. 그날 바뀐 것 중 쓰는 사람에게 가장 큰 것 하나를 고릅니다. 제목, 요약, 네 섹션의 첫 문단이 그 이야기입니다.
 2. 나머지는 줄기 이야기 안에서 하나씩 늘어놓지 않습니다. 네 가지를 조금씩 말하면 아무것도 전해지지 않습니다.
    - 줄기와 같은 화면·같은 일을 고친 커밋은 줄기 섹션 안에서 일어난 순서대로 씁니다.
+   - 이유와 과정이 있는 큰 일은 본문에 이야기로 더합니다 (아래 "본문에 더하는 이야기").
    - 나머지는 빼지 않고 "## 그 밖의 소식" 섹션에 씁니다 (아래 "커밋을 다 씁니다"). 커밋이 많은 날(수십 개)에
      큰 기능이 이야기에 묻혀 글에서 사라졌고(10/11 vibelog — 커밋 122개 중 댓글 기능이 글에 한 줄도 없었습니다),
      작은 일을 빼던 때는 커밋 25개 중 절반만 글에 나왔습니다 (12/17).
@@ -216,12 +219,15 @@ ${plainExamples()}
 - 무언가를 끄거나 미루거나 뺐다고 쓰면 이유를 붙입니다. 이유가 재료에 없으면 그
   결정 언급을 뺍니다.
 - 커밋 본문의 "왜"를 가장 먼저 봅니다. 재료에 없는 사실은 지어내지 않습니다.
-- 분량은 본문 네 섹션 300–900자 ("그 밖의 소식"은 세지 않습니다). 줄기에 든 커밋이 많으면 길어져도 됩니다.
+- 분량은 재료가 정합니다. 가장 큰 이야기는 300–900자 안팎이고, 줄기에 든 커밋이 많으면 길어져도 됩니다. 더한 이야기와
+  "그 밖의 소식"은 여기에 세지 않습니다.
 - 영어 번역(en)은 같은 구조·같은 눈높이로: "## What I did", "## Why", "## Rabbit holes",
   "## Next up".
   "## 그 밖의 소식"은 "## Other news"로, 기울임 커밋 수는 "_25 commits_"로 둡니다.
 
 ${FLAVOR_RULE}
+
+${SIDE_STORIES_RULE}
 
 ${ALL_COMMITS_RULE}
 
@@ -248,6 +254,11 @@ ${HIGHLIGHT_RULE}
 고쳤습니다" 같은 꼴). 만든 것·들인 것·바꾼 것이 줄기이고 삽질은 곁가지였으면 false.
 삽질 섹션은 형식이라 늘 채워지므로, 섹션이 있다고 true가 아닙니다.
 
+## stories
+본문 이야기마다 그 이야기에 든 커밋의 해시(재료의 7자리)를 담습니다. 첫 묶음은 가장 큰 이야기, 그 뒤는 글에 나온
+"### " 이야기 순서입니다. 더한 이야기가 없으면 묶음은 하나입니다. 이 커밋에 딸린 화면 캡처가 그 이야기의 사진
+후보가 되므로, 화면이 바뀐 커밋을 빠뜨리지 않습니다. news에 든 커밋은 여기 넣지 않습니다.
+
 ## shortWorthy
 이 글과 함께 30–50초 세로 영상(쇼츠)을 만들 만한 날이면 true. 영상은 실제 사이트 화면
 녹화가 중심이고, 한 편마다 목소리·그림에 비용이 듭니다. 이 프로젝트를 처음 보는 사람이
@@ -267,7 +278,7 @@ false인 날: 사용자 눈에 안 보이는 안쪽 일이 줄기인 날 — 검
 이야기이거나 확실하지 않으면 null — 잘못 이은 링크는 링크가 없는 것보다 나쁩니다.
 
 반드시 아래 JSON 하나만 출력합니다 (코드펜스 없이):
-{"title": "한국어 제목 (…했습니다 체)", "titleEn": "English title", "summary": "한국어 요약 한 문장", "summaryEn": "English summary sentence", "ko": "한국어 마크다운", "en": "English markdown", "failStory": false, "shortWorthy": false, "continues": null, "news": [["abc1234", "def5678"]]}`;
+{"title": "한국어 제목 (…했습니다 체)", "titleEn": "English title", "summary": "한국어 요약 한 문장", "summaryEn": "English summary sentence", "ko": "한국어 마크다운", "en": "English markdown", "failStory": false, "shortWorthy": false, "continues": null, "news": [["abc1234", "def5678"]], "stories": [["0a1b2c3"], ["4d5e6f7"]]}`;
 
 /** 글 재료 중 생성에 쓰는 부분 — 지난 글을 다시 써 보는 미리보기도 같은 꼴로 만든다 */
 export type DevlogMaterial = Pick<
@@ -374,9 +385,10 @@ export function parseJson(text: string, ctx?: PostContext): GeneratedDevlog {
       ? parsed.continues
       : null;
   // 소식별 커밋 — 글자열 배열의 배열만 남긴다. 재료에 있는 해시인지는 파일을 쓸 때 본다 (scripts/run.ts newsShasFor)
-  parsed.news = Array.isArray(parsed.news)
-    ? parsed.news.map((x: unknown) => (Array.isArray(x) ? x.filter((v): v is string => typeof v === "string") : []))
-    : undefined;
+  const hashLists = (v: unknown): string[][] | undefined =>
+    Array.isArray(v) ? v.map((x: unknown) => (Array.isArray(x) ? x.filter((h): h is string => typeof h === "string") : [])) : undefined;
+  parsed.news = hashLists(parsed.news);
+  parsed.stories = hashLists(parsed.stories);
   return parsed as GeneratedDevlog;
 }
 
@@ -395,7 +407,9 @@ const REVIEW_SYSTEM = `당신은 개발을 전혀 모르는 독자입니다. 이
 9. 주어와 서술어가 맞지 않는 문장 — "판이 세 번 틀리면 끝납니다"처럼 그 행동을 할 수 없는 것이 주어로 온 문장
 10. 앞 문장과 맞지 않는 이음말 — 앞 문장의 결과가 아닌데 "그래서"로, 덧붙이는 말이 아닌데 "그리고"로 이은 문장. 문단마다 같은 이음말로 시작하는 것도 고릅니다
 11. 뜻이 어긋난 단어 — 한국어로 그 자리에 쓰지 않는 단어("다시 가져오는 순서가 없었다", "닿기 어려운 화면"). 무엇을 말하려는지는 짐작되지만 읽다가 걸립니다
-${plainReviewItems().map((t, i) => `${i + 12}. ${t}`).join("\n")}
+12. 더한 이야기("### " 소제목 아래)인데 왜 했는지와 어떻게 됐는지가 없는 문단 — 바뀐 것만 늘어놓아 읽을 이유를 모르겠는 것
+13. 앞 이야기와 같은 틀로 흘러가는 이야기의 첫 문장 — 이야기마다 "문제가 있었다, 그래서 바꿨다"로 똑같이 가는 것
+${plainReviewItems().map((t, i) => `${i + 14}. ${t}`).join("\n")}
 
 문장 길이와 맞춤법은 지적하지 않습니다. 뜻은 통해도 위 9–11번처럼 한국어로 읽다가 걸리는 문장은 고릅니다 (12/18 — 이해가 막히는 문장만 고르게 했더니 이런 문장이 그대로 나갔다).
 ${CORE_TERMS_REVIEW}
@@ -477,6 +491,7 @@ export function rewriteAsk(unclear: Unclear[]): string {
     "- 기술 용어(커밋, 레포, 배포, 도구 이름 등)는 다른 말로 바꾸거나 빼지 않습니다. 설명이 필요하면 처음 나올 때 표시로 붙입니다: \"[[커밋|작업을 한 덩어리씩 저장하는 지점]]\".",
     `- \`${GROUND_TAG}\`가 붙은 문장은 커밋 메시지보다 구체적으로 밝힌 것입니다. 커밋 메시지가 쓴 일반적인 이름으로 되돌리거나 그 내용을 빼고, 제목·요약·영어(en)에서도 같은 것을 지웁니다.`,
     `- \`${REPEAT_TAG}\`가 붙은 문장은 독자가 최근 다른 글에서 이미 본 첫마디·끝맺음·이야기 순서입니다. 단어만 바꾸지 말고, 그날 일어난 일 자체에서 시작하거나 달라진 것을 그대로 말하는 다른 문장 모양으로 고칩니다.`,
+    "- \"### \" 이야기에 이유와 과정이 없다는 지적이면 커밋 본문에서 찾아 넣고, 재료에도 없으면 그 이야기를 빼고 \"그 밖의 소식\"으로 내립니다. stories와 news도 같이 고칩니다.",
     "- 재료에 없는 사실을 새로 넣지 않습니다. 첫 문장 길이와 섹션 구조 규칙은 그대로입니다.",
     "- 영어(en)도 같이 맞춥니다.",
     "같은 JSON 형식 하나만 출력합니다.",
@@ -534,6 +549,8 @@ export async function generateDevlog(
   // 소식이 본문만큼 길면 읽기 검사와 같은 한 번의 다시 쓰기에서 줄인다 (scripts/flavor-rule.ts newsTooLong)
   const newsWhy = newsTooLong(draft.ko);
   if (newsWhy) reviewed.unshift({ sentence: "## 그 밖의 소식", why: newsWhy });
+  // 본문에 더한 이야기의 개수, 길이, 한·영 짝도 같은 한 번의 다시 쓰기에서 맞춘다
+  reviewed.unshift(...storyProblems(draft.ko, draft.en));
   const unclear = mergeUnclear(grounded ?? [], mergeUnclear(reviewed, styleUnclear(`${draft.title}\n${draft.summary ?? ""}\n${plainTerms(draft.ko)}`)));
   // 표현 목록에만 걸린 글은 모델로 다시 쓰지 않는다 — 다시 쓰기는 Opus 비용이 든다. 걸린 채로 두면
   // run.ts가 글을 숨긴 채 쓰고 세션이 고쳐 공개한다(scripts/style-hold.ts). 다른 이유로 다시 쓸 때는 같이 고친다
