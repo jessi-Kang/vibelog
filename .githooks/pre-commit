@@ -38,6 +38,10 @@ fi
 if git diff --cached --name-only --diff-filter=AM | grep -qE '^scripts/(check-)?photos\.ts$|^content/.*\.photos\.json$'; then
   npx --no-install tsx scripts/check-photos.ts || exit 1
 fi
+# 레포 설명 문단 고르기를 고치면 고정 답 검사를 거친다 (scripts/check-repo-docs.ts, 12/25)
+if git diff --cached --name-only --diff-filter=AM | grep -qE '^scripts/(check-)?repo-docs\.ts$'; then
+  npx --no-install tsx scripts/check-repo-docs.ts || exit 1
+fi
 # 새로 올리는 글과 제목을 고친 글은 제목·소제목 꼴 검사를 거친다 — 최근 제목과 같은 끝맺음·틀, TITLE_RULE 꼴 (scripts/post-shape.ts)
 shape_files=""
 for f in $(git diff --cached --name-only --diff-filter=AM | grep -E '^content/(devlog|channel|lab)/.*\.md$'); do

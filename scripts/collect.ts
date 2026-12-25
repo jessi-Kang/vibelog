@@ -89,6 +89,8 @@ export interface RepoActivity {
   private?: boolean;
   vibelogJson: VibelogJson | null;
   readme: string;
+  /** 오늘 커밋을 설명하는 레포 문서의 문단 — 글을 쓰는 밤에만 붙인다 (scripts/repo-docs.ts) */
+  docs?: { sha: string; text: string }[];
   commits: RepoCommit[];
   mergedPRs: RepoPR[];
   devlogFiles: RepoDevlogFile[];

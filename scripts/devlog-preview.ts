@@ -18,6 +18,7 @@ import { Octokit } from "@octokit/rest";
 import { getDevlog, getProject, recentPosts, includeHiddenProjects } from "../lib/content";
 import { getOwner, getReadme, githubClient, type RepoCommit } from "./collect";
 import { generateDevlog, postContext } from "./generate";
+import { collectRepoDocs } from "./repo-docs";
 import { fmtReadability } from "./readability";
 import { fmtTally, takeUsage } from "./usage";
 
@@ -66,6 +67,7 @@ async function main() {
           repo,
           description: getProject(repo)?.description ?? "",
           readme: await getReadme(octokit, owner, repo),
+          docs: await collectRepoDocs(octokit, owner, repo, commits),
           commits,
           mergedPRs: [],
           devlogFiles: [],
