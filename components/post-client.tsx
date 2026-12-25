@@ -296,11 +296,12 @@ function storyHeadings(md?: string): string[] {
   return [...(md ?? "").matchAll(/^### (.+)$/gm)].map((m) => stripHighlights(plainTerms(m[1])));
 }
 
+/** 섹션 제목 — 안에 든 이야기 제목(### , 15px)보다 한 단계 크게 둔다. 둘 다 15px이던 때는 어디서 섹션이 바뀌는지 보이지 않았다 (12/25) */
 function H({ warn, id, children }: { warn?: boolean; id?: string; children: string }) {
   return (
     <h2
       id={id ? `s-${id}` : undefined}
-      className={`m-0 mb-2 scroll-mt-24 text-md font-bold ${warn ? "text-warn" : "text-ink"}`}
+      className={`m-0 mb-2.5 scroll-mt-24 text-lg font-bold leading-snug ${warn ? "text-warn" : "text-ink"}`}
     >
       {children}
     </h2>
@@ -654,8 +655,8 @@ export function PostClient({
         .filter(([, on]) => Boolean(on))
         // 본문에 더한 이야기도 차례에 넣는다 — 삽질 섹션 끝에 놓인 이야기는 섹션 이름만으로는 있는지 알 수 없다 (12/25)
         .flatMap(([k]) => [
-          { key: k as string, label: (headings as Record<string, string>)[k], sub: false, warn: k === "fail" },
-          ...storyHeadings((s as Record<string, string | undefined>)[k]).map((label, i) => ({ key: `${k}-${i + 1}`, label, sub: true, warn: false })),
+          { key: k as string, label: (headings as Record<string, string>)[k], sub: false },
+          ...storyHeadings((s as Record<string, string | undefined>)[k]).map((label, i) => ({ key: `${k}-${i + 1}`, label, sub: true })),
         ])
     : [];
 
@@ -672,7 +673,12 @@ export function PostClient({
           <li key={t.key} className={i > 0 && !t.sub ? "border-t border-line" : ""}>
             <a
               href={`#s-${t.key}`}
-              className={`flex min-h-[44px] items-center text-sm transition-colors duration-150 hover:text-ink ${t.sub ? "pl-4" : ""} ${t.warn ? "text-warn/80" : t.sub ? "text-muted" : "text-ink-soft"}`}
+              // 누르는 자리는 둘 다 44px로 두고, 글자만 서로 가까운 쪽에 붙여 한 묶음으로 보이게 한다
+              className={`flex min-h-[44px] transition-colors duration-150 hover:text-ink ${
+                t.sub
+                  ? "items-start pb-2 pl-3.5 pt-0.5 text-xs leading-normal text-muted"
+                  : `text-sm font-semibold leading-snug text-ink-soft ${tocItems[i + 1]?.sub ? "items-end pb-1 pt-3" : "items-center py-2"}`
+              }`}
             >
               <span className="-translate-y-px">{t.label}</span>
             </a>
@@ -710,7 +716,7 @@ export function PostClient({
         <>
           {parsed ? (
             // lang — 영어 본문은 하이픈으로 끊는다 (app/globals.css의 .post-body)
-            <section lang={en ? "en" : "ko"} className="flex flex-col gap-8">
+            <section lang={en ? "en" : "ko"} className="flex flex-col gap-13">
               {s.did && (
                 <div>
                   <H id="did">{headings.did}</H>
@@ -965,15 +971,18 @@ export function PostClient({
         <nav aria-label={en ? "In this post" : "이 글의 차례"} className="flex flex-col gap-2.5">
           <h2 className="m-0 text-sm font-bold text-ink">{en ? "In this post" : "이 글"}</h2>
           <ol className="m-0 flex list-none flex-col border-l border-line p-0">
-            {tocItems.map((t) => (
-              <li key={t.key}>
+            {tocItems.map((t, i) => (
+              // 이야기는 자기 섹션에 붙이고 섹션끼리는 더 벌린다 (12/25 시안 A안)
+              <li key={t.key} className={i > 0 && !t.sub ? "mt-2.5" : undefined}>
                 <a
                   href={`#s-${t.key}`}
                   aria-current={activeSec === t.key ? "location" : undefined}
-                  className={`-ml-px flex min-h-9 items-center border-l-2 ${t.sub ? "pl-8" : "pl-4"} font-sans text-sm transition-colors duration-150 ${
+                  className={`-ml-px flex items-center border-l-2 font-sans transition-colors duration-150 ${
+                    t.sub ? "py-1 pl-7 text-xs leading-normal" : "py-1.5 pl-4 text-sm font-semibold leading-snug"
+                  } ${
                     activeSec === t.key
                       ? "border-accent text-ink"
-                      : `border-transparent hover:text-ink ${t.warn ? "text-warn/80" : "text-muted"}`
+                      : `border-transparent hover:text-ink ${t.sub ? "text-muted" : "text-ink-soft"}`
                   }`}
                 >
                   <span className="-translate-y-px">{t.label}</span>
