@@ -2,20 +2,20 @@
   {
     "kind": "image",
     "section": "did",
-    "after": 0,
-    "src": "/media/duskgate/2026-12-24-map-select.webp",
-    "srcEn": "/media/duskgate/2026-12-24-map-select-en.webp",
-    "caption": "맵 선택 화면의 해바라기 헛간",
-    "captionEn": "The sunflower barn on the map select screen",
-    "alt": "책상 위에 펼친 지도에서 해바라기 밭이 있는 땅이 환하게 솟아 있고 해바라기 헛간이라는 이름표가 달려 있다. 앞서 깬 맵에는 등불이 두세 개씩 켜져 있고, 뒤의 맵에는 자물쇠가 걸려 있다",
-    "altEn": "On a map spread over a desk, a patch of sunflower fields rises brightly with the label The Sunflower Barn. Maps already cleared show two or three lanterns each, and the later ones are locked",
+    "after": 1,
+    "src": "/media/duskgate/2026-12-24-barn.webp",
+    "srcEn": "/media/duskgate/2026-12-24-barn-en.webp",
+    "caption": "아래층의 붉은 활 망루가 볕에 달아올라 쉬는 타워",
+    "captionEn": "The red archer tower at the bottom has overheated in the sun",
+    "alt": "어두운 헛간 안으로 빛기둥이 비스듬히 들어온다. 맨 아래층 가운데의 활 망루가 볕 속에서 붉게 달아올라 있고, 위층의 활 망루 둘과 서리 수정은 제 색이다. 화면 아래에는 등불지기, 지원군, 차양 단추가 있다",
+    "altEn": "Slanted shafts of light enter a dark barn. The archer tower at the center of the bottom floor glows red in the sun, while two archer towers and a frost crystal above keep their normal colors. Buttons for the keeper, reinforcements and the awning sit below",
     "width": 1280,
     "height": 720
   },
   {
     "kind": "image",
     "section": "did",
-    "after": 2,
+    "after": 3,
     "src": "/media/duskgate/2026-12-24-glass-desert.webp",
     "srcEn": "/media/duskgate/2026-12-24-glass-desert-en.webp",
     "caption": "유리 기둥이 선 유리 사막",
@@ -27,16 +27,15 @@
   },
   {
     "kind": "image",
-    "section": "fail",
-    "after": 0,
-    "src": "/media/duskgate/2026-12-24-bell-valley.webp",
-    "srcEn": "/media/duskgate/2026-12-24-bell-valley-en.webp",
-    "caption": "여러 종류의 타워를 함께 지어 막는 장면",
-    "captionEn": "Holding the line with several types of towers",
-    "alt": "달아오른 큰 종 앞에서 활 망루, 박격포, 병영, 서리 수정, 화로가 세 층에 섞여 서 있다. 맨 아래층과 가운데층으로 적들이 몰려오고 등불지기가 왼쪽 계단 아래에서 막는다",
-    "altEn": "In front of a huge glowing bell, archer towers, a mortar, a barracks, a frost crystal and a brazier stand mixed across three tiers. Enemies crowd the lower two tiers while the lamp keeper holds them at the foot of the left stairs",
+    "section": "did",
+    "after": 5,
+    "src": "/media/duskgate/2026-12-24-fox-meeting.webp",
+    "caption": "등불여우를 고른 뒤 나오는 장면",
+    "captionEn": "The scene after choosing the lantern fox",
+    "alt": "달빛이 드는 밤의 숲에서 보라색 망토를 두른 등불지기가 무릎을 꿇고 작은 주황색 여우에게 손을 내밀고 있다",
+    "altEn": "In a moonlit forest the lamp keeper, in a purple cloak, kneels and reaches out to a small orange fox",
     "width": 1280,
-    "height": 720
+    "height": 636
   },
   {
     "kind": "image",
@@ -61,17 +60,5 @@
     "altEn": "Six frost crystals in two rows. In the top row teal ice pillars grow with each level. In the bottom row a crystal sits in a blue glass lantern, and at level 3 the lid is off and leaning at the side",
     "width": 860,
     "height": 576
-  },
-  {
-    "kind": "image",
-    "section": "fail",
-    "after": 9,
-    "src": "/media/duskgate/2026-12-24-fox-meeting.webp",
-    "caption": "등불여우를 고른 뒤 나오는 장면",
-    "captionEn": "The scene after choosing the lantern fox",
-    "alt": "달빛이 드는 밤의 숲에서 보라색 망토를 두른 등불지기가 무릎을 꿇고 작은 주황색 여우에게 손을 내밀고 있다",
-    "altEn": "In a moonlit forest the lamp keeper, in a purple cloak, kneels and reaches out to a small orange fox",
-    "width": 1280,
-    "height": 636
   }
 ]
