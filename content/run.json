@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T19:06:38.900Z",
+  "at": "2026-12-25T19:25:58.601Z",
   "lines": [
     {
       "text": "npx tsx scripts/run.ts",
@@ -36,33 +36,58 @@
       "log": "devlog"
     },
     {
-      "text": "safety   · vibelog 재료 65개 통과 · Jev 토큰 54,524",
-      "textEn": "safety   · vibelog 65 inputs passed · Jev tokens 54,524",
+      "text": "safety   · vibelog 재료 22개 통과 · Jev 토큰 21,472",
+      "textEn": "safety   · vibelog 22 inputs passed · Jev tokens 21,472",
       "log": "devlog"
     },
     {
-      "text": "generate · vibelog/2026-12-24.md (ko, en) · 토큰 in 57,709 · out 17,583 · cache 33,278",
-      "textEn": "generate · vibelog/2026-12-24.md (ko, en) · tokens in 57,709 · out 17,583 · cache 33,278",
+      "text": "generate · vibelog/2026-12-25.md (ko, en) · 토큰 in 38,312 · out 20,646 · cache 36,392",
+      "textEn": "generate · vibelog/2026-12-25.md (ko, en) · tokens in 38,312 · out 20,646 · cache 36,392",
       "log": "devlog"
     },
     {
-      "text": "review   · vibelog/2026-12-24 막힌 문장 7개, 다시 쓴 뒤 남은 것 6개 · 토큰 in 15,078 · out 3,792",
-      "textEn": "review   · vibelog/2026-12-24 7 unclear, after rewrite 6 left · tokens in 15,078 · out 3,792",
+      "text": "review   · vibelog/2026-12-25 막힌 문장 6개, 다시 쓴 뒤 남은 것 6개 · 토큰 in 17,433 · out 6,628",
+      "textEn": "review   · vibelog/2026-12-25 6 unclear, after rewrite 6 left · tokens in 17,433 · out 6,628",
       "log": "devlog"
     },
     {
-      "text": "ground   · vibelog/2026-12-24 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 17,369 · out 542",
-      "textEn": "ground   · vibelog/2026-12-24 nothing beyond the commits · tokens in 17,369 · out 542",
+      "text": "ground   · vibelog/2026-12-25 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 9,009 · out 959",
+      "textEn": "ground   · vibelog/2026-12-25 nothing beyond the commits · tokens in 9,009 · out 959",
       "log": "devlog"
     },
     {
-      "text": "figures  · vibelog/2026-12-24 2장 · 토큰 in 2,483 · out 8,421",
-      "textEn": "figures  · vibelog/2026-12-24 2 figures · tokens in 2,483 · out 8,421",
+      "text": "figures  · vibelog/2026-12-25 2장 · 토큰 in 13,445 · out 16,018 · cache 19,637",
+      "textEn": "figures  · vibelog/2026-12-25 2 figures · tokens in 13,445 · out 16,018 · cache 19,637",
       "log": "devlog"
     },
     {
-      "text": "skip     · duskgate 오늘 일은 화면에서 달라진 것이 없어 쇼츠를 만들지 않습니다",
-      "textEn": "skip     · duskgate no short — nothing a viewer can see changed today",
+      "text": "safety   · duskgate 재료 139개 통과 · Jev 토큰 105,473",
+      "textEn": "safety   · duskgate 139 inputs passed · Jev tokens 105,473",
+      "log": "devlog"
+    },
+    {
+      "text": "generate · duskgate/2026-12-25.md (ko, en) · 토큰 in 115,799 · out 40,318 · cache 72,784",
+      "textEn": "generate · duskgate/2026-12-25.md (ko, en) · tokens in 115,799 · out 40,318 · cache 72,784",
+      "log": "devlog"
+    },
+    {
+      "text": "review   · duskgate/2026-12-25 막힌 문장 6개, 다시 쓴 뒤 남은 것 6개 · 토큰 in 19,830 · out 8,143",
+      "textEn": "review   · duskgate/2026-12-25 6 unclear, after rewrite 6 left · tokens in 19,830 · out 8,143",
+      "log": "devlog"
+    },
+    {
+      "text": "ground   · duskgate/2026-12-25 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 41,240 · out 827",
+      "textEn": "ground   · duskgate/2026-12-25 nothing beyond the commits · tokens in 41,240 · out 827",
+      "log": "devlog"
+    },
+    {
+      "text": "figures  · duskgate/2026-12-25 2장 · 토큰 in 5,676 · out 7,944",
+      "textEn": "figures  · duskgate/2026-12-25 2 figures · tokens in 5,676 · out 7,944",
+      "log": "devlog"
+    },
+    {
+      "text": "photos   · duskgate/2026-12-25 1장 · 뺀 것: 장수 상한 42, 설명이 표현 검사에 걸림 1, 맞는 문단 없음 3, 커밋 메시지가 밝히지 않은 내용 3 · 토큰 in 51,909 · out 4,869",
+      "textEn": "photos   · duskgate/2026-12-25 1 photo · left out: over the limit 42, caption wording 1, no matching paragraph 3, not disclosed in the commits 3 · tokens in 51,909 · out 4,869",
       "log": "devlog"
     },
     {
@@ -71,18 +96,33 @@
       "log": "devlog"
     },
     {
+      "text": "shorts   · duskgate/2026-12-25 (ko, en) · 대본 토큰 in 22,016 · out 27,965 · cache 35,384",
+      "textEn": "shorts   · duskgate/2026-12-25 (ko, en) · script tokens in 22,016 · out 27,965 · cache 35,384",
+      "log": "devlog"
+    },
+    {
+      "text": "listen   · duskgate/2026-12-25 막힌 문장 5개, 다시 쓴 뒤 남은 것 2개 · 토큰 in 8,608 · out 2,489",
+      "textEn": "listen   · duskgate/2026-12-25 5 unclear, after rewrite 2 left · tokens in 8,608 · out 2,489",
+      "log": "devlog"
+    },
+    {
       "text": "publish  · content 커밋 뒤 vercel 자동 배포",
       "textEn": "publish  · commit content, then vercel auto-deploy",
       "log": "devlog"
     },
     {
-      "text": "collect  · 채널 2개, 글이 안 된 게시물 2개",
-      "textEn": "collect  · 2 channels, 2 posts not yet in a log",
+      "text": "collect  · 채널 2개, 글이 안 된 게시물 4개",
+      "textEn": "collect  · 2 channels, 4 posts not yet in a log",
       "log": "channel"
     },
     {
-      "text": "wait     · jessi-studynote-yt 글이 안 된 게시물 2개, 작업 기록 73개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
-      "textEn": "wait     · jessi-studynote-yt 2 posts not yet in a log — a session writes one once they share a thread",
+      "text": "wait     · jessi-studynote-yt 글이 안 된 게시물 3개, 작업 기록 73개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
+      "textEn": "wait     · jessi-studynote-yt 3 posts not yet in a log — a session writes one once they share a thread",
+      "log": "channel"
+    },
+    {
+      "text": "wait     · jessi-studynote 글이 안 된 게시물 1개, 작업 기록 46개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
+      "textEn": "wait     · jessi-studynote 1 post not yet in a log — a session writes one once they share a thread",
       "log": "channel"
     },
     {
@@ -92,8 +132,8 @@
     }
   ],
   "sections": {
-    "devlog": "2026-12-24T19:06:38.900Z",
-    "channel": "2026-12-24T19:06:38.900Z",
+    "devlog": "2026-12-25T19:25:58.601Z",
+    "channel": "2026-12-25T19:25:58.601Z",
     "lab": "2026-12-14T15:11:20.560Z"
   }
 }

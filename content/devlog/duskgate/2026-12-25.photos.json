@@ -1,0 +1,14 @@
+[
+ {
+  "kind": "image",
+  "section": "did",
+  "after": 3,
+  "src": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/devlog-photos/476e91f9ce95e63407ee4011.webp",
+  "alt": "조작법 화면의 조작 장에 전투 장면이 담긴 카드 8칸이 두 줄로 놓여 있고, 칸마다 1과 2 표시와 손가락, 아래에 조작 이름이 적혀 있습니다.",
+  "altEn": "The Controls page of the controls guide shows eight cards of battle scenes in two rows, each with 1 and 2 markers, a finger, and the control's name underneath.",
+  "caption": "칸 아래 두 줄에 조작 이름과 누르는 순서가 적혀 있어요",
+  "captionEn": "Under each card are the control's name and the order to press",
+  "width": 780,
+  "height": 360
+ }
+]

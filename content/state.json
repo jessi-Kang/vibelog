@@ -1,9 +1,9 @@
 {
   "vibelog": {
-    "lastSha": "47a834123a465a52b12be2ebc427a2672339309f",
-    "lastRun": "2026-12-24T19:06:26.012Z",
-    "lastDate": "2026-12-24",
-    "daySince": "2026-12-22T19:08:39.209Z",
+    "lastSha": "25c6c1d680b8331accbe8c63538d51356c84e76d",
+    "lastRun": "2026-12-25T19:08:06.944Z",
+    "lastDate": "2026-12-25",
+    "daySince": "2026-12-24T19:06:26.012Z",
     "planSha": "c3886b6b205e1ac22712816c3fdad73f5008b5a1"
   },
   "apart": {
@@ -41,10 +41,10 @@
     "planSha": "46e50813c4e3680adacaa07ef20b2dd66e9d8995"
   },
   "duskgate": {
-    "planSha": "744843dbacc42cd1de94ee6068b17936859fed98",
-    "lastSha": "e9feae11720104b7eac70bb20c0e572edcac976e",
-    "lastRun": "2026-12-25T01:00:00.000Z",
-    "lastDate": "2026-12-24",
-    "daySince": "2026-12-24T06:21:50.000Z"
+    "planSha": "f7f33f5e69e4af8eda930384b82a674205b8d702",
+    "lastSha": "b312c81e739c952eacea9c9515076b5d15f20077",
+    "lastRun": "2026-12-25T19:16:43.060Z",
+    "lastDate": "2026-12-25",
+    "daySince": "2026-12-25T01:00:00.000Z"
   }
 }

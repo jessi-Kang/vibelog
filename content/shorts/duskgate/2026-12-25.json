@@ -1,0 +1,1645 @@
+{
+  "template": "fail",
+  "music": "ship-it",
+  "theme": "signal",
+  "repo": "duskgate",
+  "date": "2026-12-25",
+  "day": 3,
+  "lines": [
+    {
+      "scene": "hook",
+      "ko": "느린 기기로 켜니 등불만 11초 떠 있었어요.",
+      "en": "My game's loading screen sat for 11 seconds.",
+      "keywords": [
+        "11초"
+      ],
+      "keywordsEn": [
+        "11 seconds."
+      ],
+      "koLines": [
+        "느린 기기로 켜니",
+        "등불만 11초",
+        "떠 있었어요."
+      ],
+      "enLines": [
+        "My game's",
+        "loading screen",
+        "sat for 11 seconds."
+      ]
+    },
+    {
+      "scene": "fail",
+      "ko": "이 게임에는 맵마다 우두머리가 하나씩 나옵니다.",
+      "en": "Each map in the game has its own boss.",
+      "keywords": [
+        "우두머리가"
+      ],
+      "keywordsEn": [
+        "boss."
+      ],
+      "koLines": [
+        "이 게임에는 맵마다",
+        "우두머리가 하나씩 나옵니다."
+      ],
+      "enLines": [
+        "Each map in the game",
+        "has its own boss."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "map",
+            "kind": "box",
+            "label": "맵",
+            "labelEn": "Map"
+          },
+          {
+            "id": "boss",
+            "kind": "card",
+            "label": "우두머리",
+            "labelEn": "Boss"
+          }
+        ],
+        "beats": [
+          {
+            "at": "맵마다",
+            "do": "enter",
+            "item": "map",
+            "atEn": "map"
+          },
+          {
+            "at": "우두머리가",
+            "do": "enter",
+            "item": "boss",
+            "atEn": "boss."
+          },
+          {
+            "at": "하나씩",
+            "do": "store",
+            "item": "boss",
+            "atEn": "own",
+            "to": "map"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "찾아 보니 켤 때마다 우두머리를 다 그리고 있더라고요.",
+      "en": "I found every launch drawing all of those bosses.",
+      "keywords": [
+        "켤 때마다"
+      ],
+      "keywordsEn": [
+        "every launch"
+      ],
+      "koLines": [
+        "찾아 보니 켤 때마다",
+        "우두머리를 다 그리고 있더라고요."
+      ],
+      "enLines": [
+        "I found every launch",
+        "drawing all of those bosses."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "app",
+            "kind": "phone",
+            "label": "앱",
+            "labelEn": "App"
+          },
+          {
+            "id": "boss",
+            "kind": "card",
+            "label": "우두머리",
+            "labelEn": "Boss"
+          }
+        ],
+        "beats": [
+          {
+            "at": "켤",
+            "do": "mark",
+            "item": "app",
+            "atEn": "launch"
+          },
+          {
+            "at": "우두머리를",
+            "do": "enter",
+            "item": "boss",
+            "atEn": "bosses."
+          },
+          {
+            "at": "그리고",
+            "do": "mark",
+            "item": "boss",
+            "atEn": "drawing"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "맵이 12개라 그림도 12개였어요.",
+      "en": "With 12 maps, that meant 12 boss images.",
+      "keywords": [
+        "12개였어요."
+      ],
+      "keywordsEn": [
+        "12 boss images."
+      ],
+      "koLines": [
+        "맵이 12개라",
+        "그림도 12개였어요."
+      ],
+      "enLines": [
+        "With 12 maps,",
+        "that meant 12 boss images."
+      ],
+      "stat": "12개",
+      "statEn": "12 images",
+      "stage": {
+        "items": [
+          {
+            "id": "boss",
+            "kind": "card",
+            "label": "우두머리 #",
+            "labelEn": "Boss art #"
+          }
+        ],
+        "beats": [
+          {
+            "at": "맵이",
+            "do": "mark",
+            "item": "boss",
+            "atEn": "maps,"
+          },
+          {
+            "at": "12개였어요.",
+            "do": "count",
+            "item": "boss",
+            "atEn": "images.",
+            "value": 12
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "그런데 메인 화면에는 그중 하나도 안 나옵니다.",
+      "en": "But the main menu shows none of them.",
+      "keywords": [
+        "하나도"
+      ],
+      "keywordsEn": [
+        "none"
+      ],
+      "koLines": [
+        "그런데 메인 화면에는",
+        "그중 하나도 안 나옵니다."
+      ],
+      "enLines": [
+        "But the main menu",
+        "shows none of them."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "boss",
+            "kind": "card",
+            "label": "우두머리 #",
+            "labelEn": "Boss art #"
+          },
+          {
+            "id": "menu",
+            "kind": "phone",
+            "label": "메인 화면",
+            "labelEn": "Main menu"
+          }
+        ],
+        "beats": [
+          {
+            "at": "메인",
+            "do": "enter",
+            "item": "menu",
+            "atEn": "main"
+          },
+          {
+            "at": "하나도",
+            "do": "reject",
+            "item": "boss",
+            "atEn": "none",
+            "to": "menu"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "그래서 앱을 켤 때는 우두머리를 그리는 방법만 적어 둡니다.",
+      "en": "So at launch, the app now stores only the drawing steps.",
+      "keywords": [
+        "그리는 방법만"
+      ],
+      "keywordsEn": [
+        "drawing steps."
+      ],
+      "koLines": [
+        "그래서 앱을 켤 때는 우두머리를",
+        "그리는 방법만 적어 둡니다."
+      ],
+      "enLines": [
+        "So at launch, the app now",
+        "stores only the drawing steps."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "app",
+            "kind": "phone",
+            "label": "앱",
+            "labelEn": "App"
+          },
+          {
+            "id": "recipe",
+            "kind": "doc",
+            "label": "그리는 방법",
+            "labelEn": "Drawing steps"
+          }
+        ],
+        "beats": [
+          {
+            "at": "켤",
+            "do": "mark",
+            "item": "app",
+            "atEn": "launch,"
+          },
+          {
+            "at": "그리는",
+            "do": "enter",
+            "item": "recipe",
+            "atEn": "drawing"
+          },
+          {
+            "at": "적어",
+            "do": "store",
+            "item": "recipe",
+            "atEn": "stores",
+            "to": "app"
+          }
+        ]
+      },
+      "diagram": {
+        "kind": "beforeafter",
+        "labels": [
+          "앱을 켤 때",
+          "12개 모두",
+          "맵에 들어갈 때",
+          "그 맵 하나"
+        ],
+        "labelsEn": [
+          "At launch",
+          "All 12",
+          "On map entry",
+          "Just that one"
+        ],
+        "icons": [
+          {
+            "name": "tabler:device-mobile",
+            "paths": [
+              {
+                "d": "M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zm5-1h2m-1 13v.01"
+              }
+            ]
+          },
+          {
+            "name": "tabler:stack-2",
+            "paths": [
+              {
+                "d": "M12 4L4 8l8 4l8-4zm-8 8l8 4l8-4M4 16l8 4l8-4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:map",
+            "paths": [
+              {
+                "d": "m3 7l6-3l6 3l6-3v13l-6 3l-6-3l-6 3zm6-3v13m6-10v13"
+              }
+            ]
+          },
+          {
+            "name": "tabler:photo",
+            "paths": [
+              {
+                "d": "M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"
+              },
+              {
+                "d": "m3 16l5-5c.928-.893 2.072-.893 3 0l5 5"
+              },
+              {
+                "d": "m14 14l1-1c.928-.893 2.072-.893 3 0l3 3"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "우두머리 그림은 그 맵에 들어갈 때 하나만 만들어요.",
+      "en": "Each boss is built on its own when you enter that map.",
+      "keywords": [
+        "들어갈 때",
+        "하나만"
+      ],
+      "keywordsEn": [
+        "enter that map"
+      ],
+      "koLines": [
+        "우두머리 그림은 그 맵에",
+        "들어갈 때 하나만 만들어요."
+      ],
+      "enLines": [
+        "Each boss is built on its own",
+        "when you enter that map."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "app",
+            "kind": "phone",
+            "label": "앱",
+            "labelEn": "App"
+          },
+          {
+            "id": "map",
+            "kind": "box",
+            "label": "맵",
+            "labelEn": "Map"
+          },
+          {
+            "id": "boss",
+            "kind": "card",
+            "label": "우두머리",
+            "labelEn": "Boss art"
+          }
+        ],
+        "beats": [
+          {
+            "at": "맵에",
+            "do": "enter",
+            "item": "map",
+            "atEn": "map."
+          },
+          {
+            "at": "하나만",
+            "do": "enter",
+            "item": "boss",
+            "atEn": "own",
+            "to": "map"
+          },
+          {
+            "at": "만들어요.",
+            "do": "mark",
+            "item": "boss",
+            "atEn": "built"
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:map",
+        "paths": [
+          {
+            "d": "m3 7l6-3l6 3l6-3v13l-6 3l-6-3l-6 3zm6-3v13m6-10v13"
+          }
+        ]
+      },
+      "motif": "earlyout"
+    },
+    {
+      "scene": "build",
+      "ko": "우두머리가 처음 나올 때 그리면 싸움 도중에 화면이 멈춰요.",
+      "en": "Waiting until a boss appears would freeze the fight.",
+      "keywords": [
+        "싸움 도중에"
+      ],
+      "keywordsEn": [
+        "freeze"
+      ],
+      "koLines": [
+        "우두머리가 처음 나올 때 그리면",
+        "싸움 도중에 화면이 멈춰요."
+      ],
+      "enLines": [
+        "Waiting until a boss appears",
+        "would freeze the fight."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "boss",
+            "kind": "card",
+            "label": "우두머리",
+            "labelEn": "Boss art"
+          },
+          {
+            "id": "battle",
+            "kind": "phone",
+            "label": "싸움 화면",
+            "labelEn": "Battle"
+          }
+        ],
+        "beats": [
+          {
+            "at": "나올",
+            "do": "focus",
+            "item": "boss",
+            "atEn": "appears"
+          },
+          {
+            "at": "싸움",
+            "do": "enter",
+            "item": "battle",
+            "atEn": "fight."
+          },
+          {
+            "at": "멈춰요.",
+            "do": "mark",
+            "item": "battle",
+            "atEn": "freeze"
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:player-pause",
+        "paths": [
+          {
+            "d": "M6 6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"
+          }
+        ]
+      },
+      "motif": "late"
+    },
+    {
+      "scene": "build",
+      "ko": "그래서 그리는 때를 맵에 들어가는 순간으로 정했어요.",
+      "en": "That's why it's drawn on entering the map.",
+      "keywords": [
+        "들어가는 순간으로"
+      ],
+      "keywordsEn": [
+        "entering the map."
+      ],
+      "koLines": [
+        "그래서 그리는 때를",
+        "맵에 들어가는 순간으로 정했어요."
+      ],
+      "enLines": [
+        "That's why it's drawn",
+        "on entering the map."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "boss",
+            "kind": "card",
+            "label": "우두머리",
+            "labelEn": "Boss art"
+          },
+          {
+            "id": "map",
+            "kind": "box",
+            "label": "맵",
+            "labelEn": "Map"
+          }
+        ],
+        "beats": [
+          {
+            "at": "맵에",
+            "do": "enter",
+            "item": "map",
+            "atEn": "map."
+          },
+          {
+            "at": "정했어요.",
+            "do": "store",
+            "item": "boss",
+            "atEn": "drawn",
+            "to": "map"
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:player-pause",
+        "paths": [
+          {
+            "d": "M6 6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"
+          }
+        ]
+      },
+      "motif": "late"
+    },
+    {
+      "scene": "demo",
+      "ko": "고친 뒤에 느린 기기를 흉내 내서 다시 켜 봤습니다.",
+      "en": "After the fix, I simulated a slow device again.",
+      "keywords": [
+        "느린 기기를"
+      ],
+      "keywordsEn": [
+        "slow device"
+      ],
+      "koLines": [
+        "고친 뒤에 느린 기기를",
+        "흉내 내서 다시 켜 봤습니다."
+      ],
+      "enLines": [
+        "After the fix, I simulated",
+        "a slow device again."
+      ],
+      "art": "a small lantern on a stone ledge with a stopwatch beside it",
+      "stage": {
+        "items": [
+          {
+            "id": "app",
+            "kind": "phone",
+            "label": "앱",
+            "labelEn": "App"
+          },
+          {
+            "id": "clock",
+            "kind": "clock",
+            "label": "#초",
+            "labelEn": "# sec"
+          }
+        ],
+        "beats": [
+          {
+            "at": "느린",
+            "do": "mark",
+            "item": "app",
+            "atEn": "slow"
+          },
+          {
+            "at": "켜",
+            "do": "enter",
+            "item": "clock",
+            "atEn": "simulated"
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:stopwatch",
+        "paths": [
+          {
+            "d": "M5 13a7 7 0 1 0 14 0a7 7 0 0 0-14 0m9.5-2.5L12 13m5-5l1-1m-4-4h-4"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "그랬더니 2.8초 만에 제목이 뜨더라고요.",
+      "en": "The title came up in 2.8 seconds.",
+      "keywords": [
+        "2.8초 만에"
+      ],
+      "keywordsEn": [
+        "2.8 seconds."
+      ],
+      "koLines": [
+        "그랬더니 2.8초 만에",
+        "제목이 뜨더라고요."
+      ],
+      "enLines": [
+        "The title came up",
+        "in 2.8 seconds."
+      ],
+      "art": "a small lantern on a stone ledge with a stopwatch beside it",
+      "stat": "2.8초",
+      "statEn": "2.8 seconds",
+      "stage": {
+        "items": [
+          {
+            "id": "app",
+            "kind": "phone",
+            "label": "앱",
+            "labelEn": "App"
+          },
+          {
+            "id": "clock",
+            "kind": "clock",
+            "label": "#초",
+            "labelEn": "# sec"
+          }
+        ],
+        "beats": [
+          {
+            "at": "2.8초",
+            "do": "count",
+            "item": "clock",
+            "atEn": "2.8",
+            "value": 3
+          },
+          {
+            "at": "제목이",
+            "do": "mark",
+            "item": "app",
+            "atEn": "title"
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:stopwatch",
+        "paths": [
+          {
+            "d": "M5 13a7 7 0 1 0 14 0a7 7 0 0 0-14 0m9.5-2.5L12 13m5-5l1-1m-4-4h-4"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "혹시 우두머리 모습이 바뀌었는지 고치기 전과 후를 비교해 봤어요.",
+      "en": "I compared the bosses before and after the fix.",
+      "keywords": [
+        "전과 후를"
+      ],
+      "keywordsEn": [
+        "before and after"
+      ],
+      "koLines": [
+        "혹시 우두머리 모습이 바뀌었는지",
+        "고치기 전과 후를 비교해 봤어요."
+      ],
+      "enLines": [
+        "I compared the bosses",
+        "before and after the fix."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "before",
+            "kind": "card",
+            "label": "고치기 전",
+            "labelEn": "Before"
+          },
+          {
+            "id": "after",
+            "kind": "card",
+            "label": "고친 뒤",
+            "labelEn": "After"
+          }
+        ],
+        "beats": [
+          {
+            "at": "고치기",
+            "do": "enter",
+            "item": "before",
+            "atEn": "before"
+          },
+          {
+            "at": "후를",
+            "do": "enter",
+            "item": "after",
+            "atEn": "after"
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:equal",
+        "paths": [
+          {
+            "d": "M5 10h14M5 14h14"
+          }
+        ]
+      },
+      "motif": "merge"
+    },
+    {
+      "scene": "demo",
+      "ko": "여러 자세로 놓고 봐도 점 하나까지 똑같았어요.",
+      "en": "In several poses, they matched pixel for pixel.",
+      "keywords": [
+        "점 하나까지"
+      ],
+      "keywordsEn": [
+        "pixel for pixel."
+      ],
+      "koLines": [
+        "여러 자세로 놓고 봐도",
+        "점 하나까지 똑같았어요."
+      ],
+      "enLines": [
+        "In several poses,",
+        "they matched pixel for pixel."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "before",
+            "kind": "card",
+            "label": "고치기 전",
+            "labelEn": "Before"
+          },
+          {
+            "id": "after",
+            "kind": "card",
+            "label": "고친 뒤",
+            "labelEn": "After"
+          }
+        ],
+        "beats": [
+          {
+            "at": "자세로",
+            "do": "mark",
+            "item": "before",
+            "atEn": "poses,"
+          },
+          {
+            "at": "똑같았어요.",
+            "do": "mark",
+            "item": "after",
+            "atEn": "matched"
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:equal",
+        "paths": [
+          {
+            "d": "M5 10h14M5 14h14"
+          }
+        ]
+      },
+      "motif": "merge"
+    },
+    {
+      "scene": "end",
+      "ko": "앱을 켜면 등불 화면이 잠깐 뜹니다.",
+      "en": "The app opens on a lantern for a moment.",
+      "keywords": [
+        "잠깐"
+      ],
+      "keywordsEn": [
+        "a moment."
+      ],
+      "koLines": [
+        "앱을 켜면",
+        "등불 화면이 잠깐 뜹니다."
+      ],
+      "enLines": [
+        "The app opens on",
+        "a lantern for a moment."
+      ]
+    },
+    {
+      "scene": "end",
+      "ko": "그러고는 곧바로 제목과 메뉴가 나와요.",
+      "en": "Then the title and menu come right up.",
+      "keywords": [
+        "곧바로"
+      ],
+      "keywordsEn": [
+        "right up."
+      ],
+      "koLines": [
+        "그러고는 곧바로",
+        "제목과 메뉴가 나와요."
+      ],
+      "enLines": [
+        "Then the title and menu",
+        "come right up."
+      ]
+    }
+  ],
+  "demo": {
+    "url": "",
+    "steps": []
+  },
+  "failCard": {
+    "title": "안 쓰는 그림까지 만들었다",
+    "titleEn": "Building art nobody saw",
+    "before": "앱을 켤 때마다 맵 12개의 우두머리 그림을 모두 만들었습니다",
+    "after": "맵에 들어갈 때 그 맵의 우두머리만 만듭니다",
+    "beforeEn": "Every launch built boss art for all 12 maps",
+    "afterEn": "Each map's boss is built when you enter that map"
+  },
+  "commits": [
+    [
+      "b312c81",
+      "병합: 앱을 켤 때 로딩 문구가 등불과 함께 나오게 함"
+    ],
+    [
+      "387dd25",
+      "fix: 안드로이드에서 앱의 등불이 게임을 가린 채 남지 않게 함"
+    ],
+    [
+      "29b4e08",
+      "fix: 앱을 켤 때 로딩 문구가 등불과 함께 나오게 함"
+    ],
+    [
+      "549e155",
+      "병합: 앱을 켤 때 등불에서 제목이 뜨기까지의 시간을 줄임"
+    ],
+    [
+      "622b539",
+      "fix: 앱을 켤 때 등불에서 제목이 뜨기까지의 시간을 줄임"
+    ],
+    [
+      "471e25f",
+      "병합: 1.92.0 묶음 빌드"
+    ],
+    [
+      "fcbdd6a",
+      "asset: 1.92.0 묶음 빌드"
+    ],
+    [
+      "d80fa17",
+      "병합: fix: 아홉 번째 맵 엔딩의 윤곽에 남은 흰 점을 지움"
+    ],
+    [
+      "9889b7d",
+      "fix: 아홉 번째 맵 엔딩의 윤곽에 남은 흰 점을 지움"
+    ],
+    [
+      "6d3e6e0",
+      "병합: design: 조작법을 글 대신 움직이는 그림 카드로 바꿈"
+    ],
+    [
+      "f73c2a4",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "65f89d8",
+      "design: 조작법을 글 대신 움직이는 그림 카드로 바꿈"
+    ],
+    [
+      "950eb49",
+      "병합: fix: 아홉 번째 맵 엔딩의 인물이 배경에서 떠 보이던 것을 고침"
+    ],
+    [
+      "da301b9",
+      "fix: 아홉 번째 맵 엔딩의 인물이 배경에서 떠 보이던 것을 고침"
+    ],
+    [
+      "1fa620a",
+      "병합: fix: 아홉 번째 맵 엔딩의 인물과 비늘이 깨져 보이던 것을 고침"
+    ],
+    [
+      "51a1132",
+      "fix: 아홉 번째 맵 엔딩의 인물과 비늘이 깨져 보이던 것을 고침"
+    ],
+    [
+      "0a1a455",
+      "병합: design: 아홉 번째 맵 엔딩의 빛과 남은 그래픽을 다듬음"
+    ],
+    [
+      "9bdeda5",
+      "design: 아홉 번째 맵의 엔딩 그림을 그 맵의 어둠과 빛에 맞춤"
+    ],
+    [
+      "6480f7f",
+      "design: 여우 펫의 빛, 종탑의 빛줄기, 배 안의 구멍을 다듬음"
+    ],
+    [
+      "b4796b5",
+      "design: 네 번째 맵 거미의 실꾸러미와 다리털을 다듬음"
+    ],
+    [
+      "3a167d7",
+      "병합: design: 1~4, 6, 8번 맵 우두머리를 다시 그림"
+    ],
+    [
+      "ad0125d",
+      "design: 새 우두머리의 옷주름을 몸의 움직임에 맞게 다시 잡음"
+    ],
+    [
+      "eaa182c",
+      "fix: 큰 우두머리가 위쪽 버튼 뒤를 지날 때 화살표가 버튼 위에 겹치던 것을 고침"
+    ],
+    [
+      "d727c7d",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "7bcfb2b",
+      "design: 1~4, 6, 8번 맵의 우두머리를 새긴 조각으로 다시 그림"
+    ],
+    [
+      "7de3802",
+      "병합: design: 긴 그림자 언덕의 마을 벽을 벽화가 있는 진짜 벽으로 다시 그림"
+    ],
+    [
+      "da84e40",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "4e7003a",
+      "병합: feat: 도감의 레벨 표에서 \"진화\"를 \"타워 진화\"로 적고 펫이 진화하는 레벨을 알림"
+    ],
+    [
+      "3c37ace",
+      "feat: 도감의 레벨 표에서 \"진화\"를 \"타워 진화\"로 적고 펫이 진화하는 레벨을 알림"
+    ],
+    [
+      "6c93bd5",
+      "병합: fix: 도감의 레벨 표에서 레벨 2에 얻는 펫이 빠져 있던 것을 고침"
+    ],
+    [
+      "149d498",
+      "fix: 도감의 레벨 표에서 레벨 2에 얻는 펫이 빠져 있던 것을 고침"
+    ],
+    [
+      "a52b9be",
+      "병합: 조작법을 \"조작\"과 \"규칙\" 두 장으로 나누고 지금 게임에 맞춤"
+    ],
+    [
+      "e992f1c",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "9be318a",
+      "design: 긴 그림자 언덕의 마을 벽을 벽화가 있는 진짜 벽으로 다시 그림"
+    ],
+    [
+      "1af22f8",
+      "병합: fix: 밝은 하늘 앞에서 타워 빈자리 표시가 어두워 보이던 것을 고침"
+    ],
+    [
+      "6908136",
+      "feat: 조작법을 \"조작\"과 \"규칙\" 두 장으로 나누고 지금 게임에 맞춤"
+    ],
+    [
+      "f7a7a06",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "47f052d",
+      "fix: 밝은 하늘 앞에서 타워 빈자리 표시가 어두워 보이던 것을 고침"
+    ],
+    [
+      "40da8ea",
+      "병합: fix: 도감에서 큰 몹이 잘리던 것을 온몸이 보이게 고침"
+    ],
+    [
+      "82821b0",
+      "fix: 도감에서 큰 몹이 잘리던 것을 온몸이 보이게 고침"
+    ],
+    [
+      "b34dacb",
+      "병합: 게임 중 오류를 기기에 남기고 전투 중 말소리를 키움"
+    ],
+    [
+      "7800c7d",
+      "feat: 전투 중 등불지기의 말소리를 두 배로 키움"
+    ],
+    [
+      "8791227",
+      "feat: 게임 중 오류를 기기에 남겨 사라진 뒤에도 읽을 수 있게 함"
+    ],
+    [
+      "41a470f",
+      "병합: fix: 여우가 이름판에 붙고, 가려지고, 불이 잘려 보이던 것을 고침"
+    ],
+    [
+      "6d85d99",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "7d1e1dd",
+      "fix: 나는 적을 친 여우불이 허공에서 반이 잘려 보이던 것을 고침"
+    ],
+    [
+      "3635f6c",
+      "fix: 등불지기가 매달리면 여우가 가려져 사라진 것처럼 보이던 것을 고침"
+    ],
+    [
+      "799c019",
+      "fix: 펫 화면에서 여우가 아래 이름판에 붙어 보이던 것을 벌림"
+    ],
+    [
+      "3058048",
+      "병합: design: 4:3 화면 아래쪽 땅속에 맵마다 다른 방을 그림"
+    ],
+    [
+      "1acd534",
+      "design: 4:3 화면 아래쪽 땅속에 맵마다 다른 방을 그림"
+    ],
+    [
+      "10adc65",
+      "병합: design: 9~12번 맵 우두머리를 다시 그리고 묻히던 몹을 밝힘"
+    ],
+    [
+      "046e815",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "40374da",
+      "design: 9~12번 맵 우두머리의 새 그림을 게임에 적용"
+    ],
+    [
+      "8d61f22",
+      "design: 배경에 묻히던 박쥐 떼와 어두운 몹을 밝힘"
+    ],
+    [
+      "372201d",
+      "병합: design: 타워 빈자리 표시를 본래 마름모로 되돌리고 밝기만 올림"
+    ],
+    [
+      "d0c6620",
+      "design: 타워 빈자리 표시를 본래 마름모로 되돌리고 밝기만 올림"
+    ],
+    [
+      "0e09d69",
+      "design: 9~12번 맵의 우두머리를 새긴 조각으로 다시 그리는 시안"
+    ],
+    [
+      "98a9d1f",
+      "병합: fix: 꺼진 등불을 말하는 장면에 켜진 등이 하나 더 보이던 것을 고침"
+    ],
+    [
+      "c9f41ae",
+      "fix: 꺼진 등불을 말하는 장면에 켜진 등이 하나 더 보이던 것을 고침"
+    ],
+    [
+      "8c93b48",
+      "병합: fix: 밤두더지가 등불지기를 밀고 가던 문제를 고치고 빛이 닿으면 땅 위로 나오게 함"
+    ],
+    [
+      "25e3357",
+      "병합: fix: 태블릿 큰 그림의 거울 자국과 이야기 속 등불을 고침"
+    ],
+    [
+      "9d6cbbd",
+      "fix: 이야기의 글과 화면 속 등불이 어긋나던 것을 고침"
+    ],
+    [
+      "bab43c4",
+      "fix: 태블릿 메인 화면에 성탑이 거꾸로 매달려 보이던 것을 고침"
+    ],
+    [
+      "d0dfd23",
+      "fix: 밤두더지가 등불지기를 밀고 가던 문제를 고치고 빛이 닿으면 땅 위로 나오게 함"
+    ],
+    [
+      "c6a0617",
+      "병합: design: 타워를 지을 빈자리 표시를 밝은 배경에서도 또렷하게 보이게 함"
+    ],
+    [
+      "c60c3cf",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "9b44e45",
+      "병합: chore: 코드 맵에서 파일 목록을 떼어 처음 읽는 양을 줄임"
+    ],
+    [
+      "794dd6e",
+      "chore: 코드 맵에서 파일 목록을 떼어 처음 읽는 양을 줄임"
+    ],
+    [
+      "93ef429",
+      "design: 타워를 지을 빈자리 표시를 밝은 배경에서도 또렷하게 보이게 함"
+    ],
+    [
+      "3ce016f",
+      "병합: design: 목도리도마뱀이 볕에서 목도리를 펴고 두 발로 달리게 함"
+    ],
+    [
+      "974ff1a",
+      "design: 목도리도마뱀이 볕에서 목도리를 펴고 두 발로 달리게 함"
+    ],
+    [
+      "a419ba6",
+      "병합: design: 목도리도마뱀을 실제 비율로 다시 잡고 정보 카드의 얼굴이 잘리지 않게 함"
+    ],
+    [
+      "ae08374",
+      "design: 목도리도마뱀을 실제 비율로 다시 잡고 정보 카드에서 얼굴이 잘리지 않게 함"
+    ],
+    [
+      "1ca33f2",
+      "병합: design: 목도리도마뱀의 머리를 세우고 목도리를 크게 다시 그림"
+    ],
+    [
+      "fabbff7",
+      "design: 목도리도마뱀의 머리를 세우고 목도리를 크게 다시 그림"
+    ],
+    [
+      "3a28dbc",
+      "병합: 1.91.0 묶음 빌드"
+    ],
+    [
+      "a43bd71",
+      "asset: 1.91.0 단일 HTML과 안드로이드 앱 묶음 빌드"
+    ],
+    [
+      "37a527b",
+      "병합: design: 8~12번 맵의 남은 몹 다섯을 큰 덩어리로 다시 그림"
+    ],
+    [
+      "e0c92d0",
+      "design: 소금게, 말뚝망둥어, 사슬꾼, 긴 그림자를 큰 덩어리로 다시 그림"
+    ],
+    [
+      "643da12",
+      "병합: design: 2막 몹 열을 얼굴이 먼저 읽히게 다시 그림"
+    ],
+    [
+      "356a4c9",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "77f3033",
+      "design: 2막 새 세 종, 매미 떼, 유리 병사와 두 우두머리를 얼굴이 먼저 읽히게 다시 그림"
+    ],
+    [
+      "033608a",
+      "design: 2막 몹 셋을 큰 덩어리와 얼굴이 먼저 읽히게 다시 그림"
+    ],
+    [
+      "2b78522",
+      "병합: feat: 대화 글자에 맞춰 모음 소리로 말하는 목소리"
+    ],
+    [
+      "50a2acd",
+      "feat: 대화 글자에 맞춰 모음 소리로 말하는 목소리"
+    ],
+    [
+      "e8e479c",
+      "병합: 아이폰에서도 등불지기의 싸움이 손에 느껴지게 함"
+    ],
+    [
+      "bdaa2a8",
+      "feat: 아이폰에서도 등불지기의 싸움이 손에 느껴지게 함"
+    ],
+    [
+      "c6e3a3f",
+      "병합: 1.90.3 묶음 빌드"
+    ],
+    [
+      "9994657",
+      "asset: 1.90.3 단일 HTML과 안드로이드 앱 묶음 빌드"
+    ],
+    [
+      "0032fc9",
+      "병합: 솟아오른 맵에 옅게 남던 접힌 자국을 마저 지움"
+    ],
+    [
+      "7148e58",
+      "fix: 솟아오른 맵에 옅게 남던 접힌 자국을 마저 지움"
+    ],
+    [
+      "4aa06c2",
+      "병합: 펫 화면에서 발이 이름판에 붙고 아래가 텅 비던 것을 고침"
+    ],
+    [
+      "929e1c8",
+      "fix: 펫 화면에서 발이 이름판에 붙고 아래가 텅 비던 것을 고침"
+    ],
+    [
+      "26d875c",
+      "병합: 엔딩 얼굴의 입과 턱이 구분되게 다시 찍음"
+    ],
+    [
+      "498d3f1",
+      "design: 엔딩 얼굴의 입과 턱이 구분되게 다시 찍음"
+    ],
+    [
+      "5cda958",
+      "병합: 엔딩의 인물과 등불을 작은 점으로 다시 그림"
+    ],
+    [
+      "a2d2ace",
+      "design: 엔딩의 인물과 등불을 작은 점으로 다시 그림"
+    ],
+    [
+      "b964a8b",
+      "병합: 7번 맵 문구의 흐른 시간을 마을 이야기와 맞춤"
+    ],
+    [
+      "0acb977",
+      "fix: 7번 맵 문구의 흐른 시간을 마을 이야기와 맞춤"
+    ],
+    [
+      "652239b",
+      "병합: 설정 표를 코드에서 뽑고 문서의 낡은 값을 고침"
+    ],
+    [
+      "0dd26ce",
+      "docs: README의 빠진 규칙을 채우고 HANDOFF의 낡은 수치를 고침"
+    ],
+    [
+      "f58bd3b",
+      "docs: 타워, 레벨, 몹의 설정을 코드에서 뽑아 설정 표로 모음"
+    ],
+    [
+      "206a008",
+      "병합: 1.90.2 묶음 빌드"
+    ],
+    [
+      "5059404",
+      "asset: 1.90.2 단일 HTML과 안드로이드 앱 묶음 빌드"
+    ],
+    [
+      "4ba2fad",
+      "fix: 묶음 빌드가 지난 묶음에 든 PR까지 적던 것을 고침"
+    ],
+    [
+      "71f8edf",
+      "병합: 화면 점검 도구와 묶음 빌드, 유리 조각 오류 수정"
+    ],
+    [
+      "da53138",
+      "docs: 인수인계 문서의 버전을 지금 값으로 맞춤"
+    ],
+    [
+      "6da1253",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "75e70ba",
+      "chore: 버전과 설치 파일을 PR에서 빼고 한 번에 묶어 만들게 함"
+    ],
+    [
+      "e94152a",
+      "feat: 모든 맵과 메뉴를 세 가지 화면 크기로 점검하는 도구 추가"
+    ],
+    [
+      "4c0f464",
+      "병합: fix: 다듬은 엔딩에서 사라진 산줄기와 뭉개진 일꾼을 다시 그림 (1.90.1)"
+    ],
+    [
+      "82ced2b",
+      "chore: 1.90.1의 단일 HTML과 안드로이드 앱을 다시 만듦"
+    ],
+    [
+      "44d7f86",
+      "fix: 다듬은 엔딩에서 사라진 산줄기와 뭉개진 일꾼을 다시 그림"
+    ],
+    [
+      "aa4771d",
+      "병합: design: 엔딩 12장을 색 면과 한 점 굵기의 선으로 다듬음 (1.90.0)"
+    ],
+    [
+      "a07bf72",
+      "chore: 1.90.0의 단일 HTML과 안드로이드 앱을 다시 만듦"
+    ],
+    [
+      "a338341",
+      "design: 엔딩 12장을 색 면과 한 점 굵기의 선으로 다시 다듬음"
+    ],
+    [
+      "ad7544e",
+      "fix: 유리 조각을 쓰러뜨리면 나던 오류와 도감이 멈추던 것을 고침"
+    ]
+  ],
+  "commitsEn": [
+    [
+      "b312c81",
+      "Merge: show loading text together with the lantern when the app starts"
+    ],
+    [
+      "387dd25",
+      "fix: prevent the app's lantern from staying on top of the game on Android"
+    ],
+    [
+      "29b4e08",
+      "fix: show loading text together with the lantern when the app starts"
+    ],
+    [
+      "549e155",
+      "Merge: reduce time from lantern to title screen on app start"
+    ],
+    [
+      "622b539",
+      "fix: reduce time from lantern to title screen on app start"
+    ],
+    [
+      "471e25f",
+      "Merge: 1.92.0 bundle build"
+    ],
+    [
+      "fcbdd6a",
+      "asset: 1.92.0 bundle build"
+    ],
+    [
+      "d80fa17",
+      "Merge: fix: remove white dots left on the outline of the ninth map ending"
+    ],
+    [
+      "9889b7d",
+      "fix: remove white dots left on the outline of the ninth map ending"
+    ],
+    [
+      "6d3e6e0",
+      "Merge: design: replace controls text with animated picture cards"
+    ],
+    [
+      "f73c2a4",
+      "chore: merge latest main changes into work branch"
+    ],
+    [
+      "65f89d8",
+      "design: replace controls text with animated picture cards"
+    ],
+    [
+      "950eb49",
+      "Merge: fix: stop the ninth map ending character from looking detached from the background"
+    ],
+    [
+      "da301b9",
+      "fix: stop the ninth map ending character from looking detached from the background"
+    ],
+    [
+      "1fa620a",
+      "Merge: fix: fix broken-looking character and scales in the ninth map ending"
+    ],
+    [
+      "51a1132",
+      "fix: fix broken-looking character and scales in the ninth map ending"
+    ],
+    [
+      "0a1a455",
+      "Merge: design: polish light and remaining graphics in the ninth map ending"
+    ],
+    [
+      "9bdeda5",
+      "design: match the ninth map ending art to that map's darkness and light"
+    ],
+    [
+      "6480f7f",
+      "design: polish fox pet light, bell tower light beams, and holes inside the ship"
+    ],
+    [
+      "b4796b5",
+      "design: polish spider silk bundle and leg hairs on the fourth map spider"
+    ],
+    [
+      "3a167d7",
+      "Merge: design: redraw bosses on maps 1–4, 6, and 8"
+    ],
+    [
+      "ad0125d",
+      "design: re-fit new boss cloth folds to body movement"
+    ],
+    [
+      "eaa182c",
+      "fix: stop arrow from overlapping the button when the large boss passes behind the upper button"
+    ],
+    [
+      "d727c7d",
+      "chore: merge latest main changes into work branch"
+    ],
+    [
+      "7bcfb2b",
+      "design: redraw bosses on maps 1–4, 6, and 8 as carved pieces"
+    ],
+    [
+      "7de3802",
+      "Merge: design: redraw town wall in Long Shadow Hill as a real wall with murals"
+    ],
+    [
+      "da84e40",
+      "chore: merge latest main changes into work branch"
+    ],
+    [
+      "4e7003a",
+      "Merge: feat: label \"Evolution\" as \"Tower Evolution\" in the codex level table and notify when pets evolve"
+    ],
+    [
+      "3c37ace",
+      "feat: label \"Evolution\" as \"Tower Evolution\" in the codex level table and notify when pets evolve"
+    ],
+    [
+      "6c93bd5",
+      "Merge: fix: add missing level 2 pet in the codex level table"
+    ],
+    [
+      "149d498",
+      "fix: add missing level 2 pet in the codex level table"
+    ],
+    [
+      "a52b9be",
+      "Merge: split controls into \"Controls\" and \"Rules\" pages and match current game"
+    ],
+    [
+      "e992f1c",
+      "chore: merge latest main changes into work branch"
+    ],
+    [
+      "9be318a",
+      "design: redraw town wall in Long Shadow Hill as a real wall with murals"
+    ],
+    [
+      "1af22f8",
+      "Merge: fix: stop empty tower slot indicator from looking dark against bright sky"
+    ],
+    [
+      "6908136",
+      "feat: split controls into \"Controls\" and \"Rules\" pages and match current game"
+    ],
+    [
+      "f7a7a06",
+      "chore: merge latest main changes into work branch"
+    ],
+    [
+      "47f052d",
+      "fix: stop empty tower slot indicator from looking dark against bright sky"
+    ],
+    [
+      "40da8ea",
+      "Merge: fix: show full body of large mobs in codex instead of cropping"
+    ],
+    [
+      "82821b0",
+      "fix: show full body of large mobs in codex instead of cropping"
+    ],
+    [
+      "b34dacb",
+      "Merge: keep in-game errors on the device and raise battle voice volume"
+    ],
+    [
+      "7800c7d",
+      "feat: double the volume of Lantern Keeper's voice in battle"
+    ],
+    [
+      "8791227",
+      "feat: keep in-game errors on the device so they can be read after they vanish"
+    ],
+    [
+      "41a470f",
+      "Merge: fix: fox stuck to name plate, hidden, and fire cut off on display"
+    ],
+    [
+      "6d85d99",
+      "chore: merge latest main changes into the working branch"
+    ],
+    [
+      "7d1e1dd",
+      "fix: fox fire from hitting an enemy looked cut in half in mid-air"
+    ],
+    [
+      "3635f6c",
+      "fix: fox looked like it vanished behind Lantern Keeper when it hung on"
+    ],
+    [
+      "799c019",
+      "fix: in the pet screen, fox looked stuck to the name plate below; spread it apart"
+    ],
+    [
+      "3058048",
+      "Merge: design: draw a different room per map in the underground beneath the 4:3 screen"
+    ],
+    [
+      "1acd534",
+      "design: draw a different room per map in the underground beneath the 4:3 screen"
+    ],
+    [
+      "10adc65",
+      "Merge: design: redraw maps 9-12 bosses and reveal monsters that were buried"
+    ],
+    [
+      "046e815",
+      "chore: merge latest main changes into the working branch"
+    ],
+    [
+      "40374da",
+      "design: apply new maps 9-12 boss art to the game"
+    ],
+    [
+      "8d61f22",
+      "design: reveal bat swarm and dark monsters that were buried in the background"
+    ],
+    [
+      "372201d",
+      "Merge: design: restore tower slot marker to original diamond shape and only raise brightness"
+    ],
+    [
+      "d0c6620",
+      "design: restore tower slot marker to original diamond shape and only raise brightness"
+    ],
+    [
+      "0e09d69",
+      "design: draft maps 9-12 bosses redrawn as carved pieces"
+    ],
+    [
+      "98a9d1f",
+      "Merge: fix: fix the extra lit lantern in the scene about an extinguished lantern"
+    ],
+    [
+      "c9f41ae",
+      "fix: fix the extra lit lantern in the scene about an extinguished lantern"
+    ],
+    [
+      "8c93b48",
+      "Merge: fix: fix mole pushing Lantern Keeper along and make it surface when light touches it"
+    ],
+    [
+      "25e3357",
+      "Merge: fix: fix mirror marks in the tablet's large picture and the story lantern"
+    ],
+    [
+      "9d6cbbd",
+      "fix: fix mismatch between story text and on-screen lantern"
+    ],
+    [
+      "bab43c4",
+      "fix: fix tower looking upside down on the tablet main screen"
+    ],
+    [
+      "d0dfd23",
+      "fix: fix mole pushing Lantern Keeper along and make it surface when light touches it"
+    ],
+    [
+      "c6a0617",
+      "Merge: design: make tower build slot marker clearly visible even on light backgrounds"
+    ],
+    [
+      "c60c3cf",
+      "chore: merge latest main changes into the working branch"
+    ],
+    [
+      "9b44e45",
+      "Merge: chore: remove file list from code map to reduce initial reading load"
+    ],
+    [
+      "794dd6e",
+      "chore: remove file list from code map to reduce initial reading load"
+    ],
+    [
+      "93ef429",
+      "design: make tower build slot marker clearly visible even on light backgrounds"
+    ],
+    [
+      "3ce016f",
+      "Merge: design: make frilled lizard spread its frill in sunlight and run on two legs"
+    ],
+    [
+      "974ff1a",
+      "design: make frilled lizard spread its frill in sunlight and run on two legs"
+    ],
+    [
+      "a419ba6",
+      "Merge: design: resize frilled lizard to real proportions and keep face from being cropped in info card"
+    ],
+    [
+      "ae08374",
+      "design: resize frilled lizard to real proportions and keep face from being cropped in info card"
+    ],
+    [
+      "1ca33f2",
+      "Merge: design: raise frilled lizard's head and redraw the frill larger"
+    ],
+    [
+      "fabbff7",
+      "design: raise frilled lizard's head and redraw the frill larger"
+    ],
+    [
+      "3a28dbc",
+      "Merge: 1.91.0 bundle build"
+    ],
+    [
+      "a43bd71",
+      "asset: 1.91.0 bundle build as single HTML and Android app"
+    ],
+    [
+      "37a527b",
+      "Merge: design: redraw remaining five monsters in maps 8-12 as large chunks"
+    ],
+    [
+      "e0c92d0",
+      "design: redraw salt crab, stake mudskipper, chain man, and long shadow as large chunks"
+    ],
+    [
+      "643da12",
+      "Merge: design: redraw act 2 monster row so faces read first"
+    ]
+  ],
+  "commitCount": 117,
+  "handle": "duskgate",
+  "captions": {
+    "ko": "느린 기기에서 등불 화면이 11초 넘게 떠 있었는데, 켤 때마다 메인 화면에 안 나오는 우두머리 그림 12개를 만들고 있었습니다. 맵에 들어갈 때 그 맵의 우두머리만 만들도록 바꿔 2.8초로 줄였어요.",
+    "en": "On a slow device the lantern screen sat for over 11 seconds, because every launch built boss art for all 12 maps that the main menu never shows. Building each boss on map entry brought it down to 2.8 seconds."
+  },
+  "hashtags": [
+    "#duskgate",
+    "#인디게임",
+    "#게임개발",
+    "#로딩속도",
+    "#gamedev",
+    "#indiedev",
+    "#devlog",
+    "#쇼츠"
+  ],
+  "media": {
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my3dnbb3.poster.jpg?v=my3dpodj",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my3dnbb3.ko.mp4?v=my3dppoa",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my3dnbb3.ko.sm.mp4?v=my3dpxuu",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my3dnbb3.en.poster.jpg?v=my3drx4n",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my3dnbb3.en.mp4?v=my3dryl2",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my3dnbb3.en.sm.mp4?v=my3ds66e"
+  }
+}
