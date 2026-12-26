@@ -1,22 +1,22 @@
 {
-  "updatedAt": "2026-12-25T23:31:46.593Z",
+  "updatedAt": "2026-12-26T23:29:59.142Z",
   "property": "sc-creator-profile:instagram.com/jessi_studynote",
   "window": {
-    "from": "2026-11-27",
-    "to": "2026-12-24",
+    "from": "2026-11-28",
+    "to": "2026-12-25",
     "clicks": 0,
-    "impressions": 92,
-    "position": 11.6
+    "impressions": 104,
+    "position": 11.3
   },
   "types": {
     "web": {
       "clicks": 0,
-      "impressions": 92,
-      "position": 11.6
+      "impressions": 104,
+      "position": 11.3
     },
     "image": {
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 3,
       "position": 10
     },
     "video": {
@@ -97,6 +97,12 @@
       "clicks": 0,
       "impressions": 10,
       "position": 7.6
+    },
+    {
+      "date": "2026-12-25",
+      "clicks": 0,
+      "impressions": 12,
+      "position": 9.3
     }
   ],
   "queries": [
@@ -161,6 +167,12 @@
       "position": 13
     },
     {
+      "query": "マシソヨ 韓国語",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 12
+    },
+    {
       "query": "今から食べるよ 韓国語",
       "clicks": 0,
       "impressions": 1,
@@ -208,8 +220,8 @@
       "url": "https://www.instagram.com/p/DgxwfGZCM1T/",
       "code": "DgxwfGZCM1T",
       "clicks": 0,
-      "impressions": 19,
-      "position": 9.2
+      "impressions": 20,
+      "position": 9.3
     },
     {
       "url": "https://www.instagram.com/reel/DgzkHmwhGid/",
@@ -219,6 +231,13 @@
       "position": 10.1
     },
     {
+      "url": "https://www.instagram.com/reel/Dg9nL2_oXgY/",
+      "code": "Dg9nL2_oXgY",
+      "clicks": 0,
+      "impressions": 15,
+      "position": 16.6
+    },
+    {
       "url": "https://www.instagram.com/reel/Dg21JmAT0rI/",
       "code": "Dg21JmAT0rI",
       "clicks": 0,
@@ -226,18 +245,18 @@
       "position": 9.2
     },
     {
-      "url": "https://www.instagram.com/reel/Dg9nL2_oXgY/",
-      "code": "Dg9nL2_oXgY",
-      "clicks": 0,
-      "impressions": 12,
-      "position": 18.5
-    },
-    {
       "url": "https://www.instagram.com/reel/DhPm363te-N/",
       "code": "DhPm363te-N",
       "clicks": 0,
-      "impressions": 7,
-      "position": 4.3
+      "impressions": 8,
+      "position": 3.9
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dg28OW7MScd/",
+      "code": "Dg28OW7MScd",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 8.7
     },
     {
       "url": "https://www.instagram.com/reel/DhAaGnhKBZ_/",
@@ -245,13 +264,6 @@
       "clicks": 0,
       "impressions": 6,
       "position": 10.5
-    },
-    {
-      "url": "https://www.instagram.com/reel/Dg28OW7MScd/",
-      "code": "Dg28OW7MScd",
-      "clicks": 0,
-      "impressions": 5,
-      "position": 8.4
     },
     {
       "url": "https://www.instagram.com/reel/Dg2hiQiBs2A/",
@@ -264,15 +276,22 @@
       "url": "https://www.instagram.com/reel/DgzI96TKg9w/",
       "code": "DgzI96TKg9w",
       "clicks": 0,
-      "impressions": 3,
-      "position": 52
+      "impressions": 5,
+      "position": 35.4
     },
     {
       "url": "https://www.instagram.com/reel/DhAM5tVhYaq/",
       "code": "DhAM5tVhYaq",
       "clicks": 0,
+      "impressions": 3,
+      "position": 10
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dgxpkq-R8A4/",
+      "code": "Dgxpkq-R8A4",
+      "clicks": 0,
       "impressions": 2,
-      "position": 9
+      "position": 7.5
     },
     {
       "url": "https://www.instagram.com/reel/DhGY2WBBE3r/",
@@ -288,11 +307,18 @@
       "position": 1
     },
     {
-      "url": "https://www.instagram.com/reel/Dgxpkq-R8A4/",
-      "code": "Dgxpkq-R8A4",
+      "url": "https://www.instagram.com/reel/Dg5ZFS4hYyB/",
+      "code": "Dg5ZFS4hYyB",
       "clicks": 0,
       "impressions": 1,
-      "position": 3
+      "position": 9
+    },
+    {
+      "url": "https://www.instagram.com/reel/DhUn7Sihvq9/",
+      "code": "DhUn7Sihvq9",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 8
     }
   ]
 }
