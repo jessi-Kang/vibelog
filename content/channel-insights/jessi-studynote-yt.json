@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T21:02:38.621Z",
+  "updatedAt": "2026-12-27T22:46:39.037Z",
   "account": {
     "days": {
       "2026-12-15": {
@@ -1529,26 +1529,26 @@
           "skipRate": 63
         },
         "2026-12-24": {
-          "views": 86,
+          "views": 84,
           "likes": 1,
           "comments": 1,
           "shares": 0,
           "follows": 0,
           "engaged": 31,
-          "avgWatch": 83.1,
-          "avgPct": 61.3,
-          "skipRate": 64
+          "avgWatch": 84.8,
+          "avgPct": 62.5,
+          "skipRate": 63.1
         },
         "2026-12-25": {
-          "views": 94,
+          "views": 92,
           "likes": 1,
           "comments": 1,
           "shares": 0,
           "follows": 0,
           "engaged": 35,
-          "avgWatch": 77.8,
-          "avgPct": 57.4,
-          "skipRate": 62.8
+          "avgWatch": 79.1,
+          "avgPct": 58.3,
+          "skipRate": 62
         }
       }
     },
