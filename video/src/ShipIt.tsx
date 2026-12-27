@@ -833,9 +833,10 @@ export const ShipIt: React.FC<ShipItProps> = ({
           모티프를 넣으면서 이 조건에 diagram만 두고 motif를 빠뜨렸다. 9/13
           첫 실전 회차에서 바로 드러났다 — vibelog 편의 stack 막대 한가운데에
           "1개"가, apart 편의 gate 위에 "3,151건"이 얹혔다. 같은 자리를 쓰는
-          장면이 하나 늘었으면 이 목록도 같이 늘어야 한다. */}
+          장면이 하나 늘었으면 이 목록도 같이 늘어야 한다. 12/27 무대를 더했다 —
+          숫자를 세는 카드 위에 "12개"가 겹쳐 나왔다. */}
       {script.lines.map((l, i) => {
-        if (!l.stat || l.scene === "hook" || l.diagram || l.motif || l.icon) return null;
+        if (!l.stat || l.scene === "hook" || l.stage || l.diagram || l.motif || l.icon) return null;
         const sent = timing.sentences.find((x) => x.index === i);
         if (!sent) return null;
         const statAt = statStartOf(script, sent, lang);

@@ -21,7 +21,7 @@ import { generateAudio } from "./audio";
 import { blobDel, blobGet, blobPut } from "./blob-cache";
 import { record } from "./record";
 import { findReadyAt, recordingBase } from "./recording-ready";
-import { posterAtSec, renderShort } from "./render";
+import { posterAtSec, renderShort, settleStages } from "./render";
 import { writeRunSection } from "./run-log";
 import { makeSmall } from "./small-video";
 import {
@@ -329,6 +329,11 @@ async function buildShorts(
 
   console.log(`[shorts] 내레이션·음악 생성`);
   await generateAudio(repo, date, ["ko", "en"]);
+
+  // 두 언어의 무대를 녹화·렌더 전에 같이 본다 — 영어판만 걸려도 한국어 렌더에 몇 분을 쓰기 전에 멈춘다
+  for (const lang of ["ko", "en"] as const) {
+    settleStages(structuredClone(script), JSON.parse(fs.readFileSync(path.join(process.cwd(), timingJsonPath(repo, date, lang)), "utf8")), lang);
+  }
 
   // live 전 사이트는 녹화하지 않는다 (10/23) — 대본도 화면을 고르지 않는다 (script.ts).
   // 지난 대본을 다시 렌더할 때도 같다: 화면을 고른 문장은 플레이스홀더로 나간다
