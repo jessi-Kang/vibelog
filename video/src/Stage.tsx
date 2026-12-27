@@ -20,6 +20,8 @@ import {
   eraseAt,
   holdsAt,
   inLine,
+  itemAt,
+  labelAt,
   slotRect,
   opacityAt,
   stagePlanFor,
@@ -192,14 +194,18 @@ const Cookie: React.FC<PartProps> = ({ th, r }) => {
   );
 };
 
-const Phone: React.FC<PartProps> = ({ th, r }) => {
+const Phone: React.FC<PartProps> = ({ th, r, it, t, plan }) => {
   const k = r.w / 200;
+  // 안에 다른 부품이 담기면 가운데 재생 표시가 그 뒤로 삐져나온다
+  const held = holdsAt(plan, it.id, t);
   return (
     <div style={{ position: "absolute", inset: 0, background: th.panel2, display: "flex", alignItems: "center", justifyContent: "center" }}>
       <div style={{ position: "absolute", top: 16 * k, left: "50%", width: 60 * k, height: 12 * k, marginLeft: -30 * k, borderRadius: 99, background: th.line }} />
-      <svg width={70 * k} height={70 * k} viewBox="0 0 24 24">
-        <path d="M8 5.5v13l11-6.5z" fill={th.ink} />
-      </svg>
+      {held ? null : (
+        <svg width={70 * k} height={70 * k} viewBox="0 0 24 24">
+          <path d="M8 5.5v13l11-6.5z" fill={th.ink} />
+        </svg>
+      )}
     </div>
   );
 };
@@ -395,16 +401,11 @@ const Code: React.FC<PartProps> = ({ th, r, it, t, plan }) => {
   );
 };
 
-const countText = (label: string | undefined, n: number) => (label?.includes("#") ? label.replace("#", String(n)) : label);
-
-const Card: React.FC<PartProps> = ({ th, r, it, t, plan, lang }) => {
-  const label = lang === "en" ? it.labelEn ?? it.label : it.label;
-  const ev = plan.events.find((e) => e.beat.item === it.id && e.beat.do === "count");
-  const n = ev ? Math.round((ev.beat.value ?? 0) * c01((t - ev.t) / COUNT_SEC)) : 0;
+const Card: React.FC<PartProps> = ({ th, r, it, t, plan }) => {
   return (
     <div style={{ position: "absolute", inset: 0, background: th.panel2, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT_SANS, fontWeight: 900, fontSize: r.h * CARD_FONT, color: th.ink, whiteSpace: "nowrap" }}>
       {/* 한글 잉크가 줄 상자 가운데보다 아래 앉아 글자만 조금 올린다 */}
-      <span style={{ transform: `translateY(${-r.h * 0.03}px)` }}>{ev ? countText(label, n) : label}</span>
+      <span style={{ transform: `translateY(${-r.h * 0.03}px)` }}>{labelAt(plan, it.id, t)}</span>
     </div>
   );
 };
@@ -455,7 +456,8 @@ export const StageScene: React.FC<{
         ))}
       </svg>
       {/* 담길 수 있는 부품은 담은 부품 위에 그린다 */}
-      {[...plan.items.values()].sort((a, b) => Number(plan.heldIn.has(a.id)) - Number(plan.heldIn.has(b.id))).map((it) => {
+      {[...plan.items.values()].sort((a, b) => Number(plan.heldIn.has(a.id)) - Number(plan.heldIn.has(b.id))).map(({ id }) => {
+        const it = itemAt(plan, id, t);
         const o = opacityAt(plan, it.id, t);
         const r0 = rectAt(plan, it.id, t);
         if (!r0 || o <= 0.005) return null;
@@ -471,9 +473,7 @@ export const StageScene: React.FC<{
         const refused = plan.events.some(
           (e) => e.beat.do === "reject" && e.beat.to === it.id && t >= e.t + TOKEN_DELAY + TRAVEL_SEC && t < e.t + TOKEN_DELAY + TRAVEL_SEC + REJECT_HOLD + REJECT_BACK && inLine(plan, e, t) > 0.5,
         );
-        const label = it.kind === "card" ? undefined : lang === "en" ? it.labelEn ?? it.label : it.label;
-        const ev = plan.events.find((e) => e.beat.item === it.id && e.beat.do === "count");
-        const shown = ev ? countText(label, Math.round((ev.beat.value ?? 0) * c01((t - ev.t) / COUNT_SEC))) : label;
+        const shown = it.kind === "card" ? undefined : labelAt(plan, it.id, t);
         const rise = plan.heldIn.has(it.id) ? 0 : (1 - o) * 30;
         return (
           <React.Fragment key={it.id}>

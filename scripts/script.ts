@@ -22,7 +22,7 @@ import { recentShortsShapes, REPEAT_TAG, repeatReviewBlock, repeatWriteBlock } f
 import matter from "gray-matter";
 import { plainTerms } from "../lib/term-marker";
 import { pickIcon } from "./icons";
-import { previewProblems, STAGE_ACTIONS, STAGE_KINDS, validStage, type ShortsStage } from "./stage-plan";
+import { dropBadStages, previewStageProblems, STAGE_ACTIONS, STAGE_KINDS, validStage, type ShortsStage } from "./stage-plan";
 import type { ProjectIcon } from "../lib/project-icon";
 import {
   type DiagramSpec,
@@ -805,18 +805,16 @@ export function blankScenes(lines: ShortsLine[]): ShortsLine[] {
 /**
  * 무대(움직임 연출)가 빠졌거나 화면 규칙을 어기는 본문 문장 (12/22).
  * 본문 문장은 모두 무대를 그린다 — 화면 녹화가 문장과 맞지 않는 화면을 잡고, 그림 한 장을 띄워 둔 채 오래 말해
- * 심심했다. 단어 시각 없이 대본만 보고 미리 세워 보며, 렌더 전 검사(stageProblems)와 같은 계산이다
+ * 심심했다. 단어 시각 없이 대본만 보고 한 편을 이어서 배치해 보며, 렌더 전 검사(renderStageProblems)와 같은 계산이다
  */
 export function stageIssues(lines: ShortsLine[]): { line: ShortsLine; problems: string[] }[] {
   const out: { line: ShortsLine; problems: string[] }[] = [];
-  for (const l of lines) {
-    if (HAS_OWN_CARD.has(l.scene)) continue;
-    if (!l.stage) out.push({ line: l, problems: ["무대(stage)가 없음"] });
-    else {
-      const p = previewProblems(l.stage, l.ko, l.en);
-      if (p.length) out.push({ line: l, problems: p });
-    }
-  }
+  const bad = previewStageProblems(lines);
+  lines.forEach((l, i) => {
+    if (HAS_OWN_CARD.has(l.scene)) return;
+    const p = l.stage ? bad.get(i) : ["무대(stage)가 없음"];
+    if (p?.length) out.push({ line: l, problems: p });
+  });
   return out;
 }
 
@@ -1181,7 +1179,8 @@ export async function generateScript(
   // 자막이 두 줄에 안 드는 문장 (overflowCaptions) — 같은 한 번의 다시 쓰기에 합친다
   let wides = overflowCaptions(lines);
   // 무대가 빠졌거나 화면 규칙(잘림·가운데·자막 자리·겹침)을 어기는 본문 문장 — 같은 한 번의 다시 쓰기에 합친다
-  let stageBad = stageIssues(lines);
+  const stageBad = stageIssues(lines);
+  let stageLeft = new Map<number, string[]>();
   // 듣기 검사가 고른 문장이 대본의 몇 번째인지 — 검사 모델이 문장을 조금 다르게 옮겨 올 수 있다
   const lineOf = (sentence: string): number => {
     const t = sentence.trim();
@@ -1252,6 +1251,7 @@ export async function generateScript(
     if (stageBad.length > 0) {
       ask.push(
         "아래 본문 문장의 무대(stage)가 없거나 규칙에 맞지 않습니다. 문장마다 stage를 고쳐서 냅니다 (문장 글은 그대로 둬도 됩니다).",
+        "앞 문장에서 이어진 부품 때문에 걸렸을 수도 있으니 앞 문장의 stage와 함께 봅니다. 고친 문장에는 대신 나갈 그림(diagram·icon·motif 중 하나)도 꼭 넣습니다 — 다시 걸렸는데 대신 나갈 것이 없으면 영상을 만들지 않습니다.",
         ...stageBad.map((b) => `  - #${lines.indexOf(b.line)} [${b.line.scene}] ${b.line.ko} — ${b.problems.join(" / ")}`),
         "",
       );
@@ -1381,14 +1381,10 @@ export async function generateScript(
     runs = graphicRuns(lines);
     extras = extraHooks(lines);
     repeats = live ? repeatedScreens(lines) : [];
-    stageBad = stageIssues(lines);
-    // 그래도 규칙을 어기는 무대는 다른 그림(화면·다이어그램·그림·아이콘)이 있으면 그쪽으로 내려간다 — 잘리거나
-    // 자막 자리를 덮는 무대보다 낫다. 다른 그림도 없으면 무대를 그대로 둔다 (빈 화면보다 낫다)
-    for (const b of stageBad) {
-      const l = b.line;
-      if (l.stage && (l.screen || l.find || l.diagram || l.art || l.icon || l.motif)) delete l.stage;
-    }
-    if (stageBad.length > 0) console.warn(`[script] 무대가 아직 규칙에 안 맞는 문장 ${stageBad.length}개`);
+    // 그래도 규칙을 어기는 무대는 다른 그림(화면·다이어그램·그림·아이콘)으로 내려간다. 다른 그림도 없으면 아래에서 멈춘다
+    const fixed = dropBadStages(lines, () => previewStageProblems(lines));
+    stageLeft = fixed.left;
+    if (fixed.dropped.size > 0) console.warn(`[script] 무대가 아직 규칙에 안 맞아 다른 그림으로 바꾼 문장 ${fixed.dropped.size}개`);
     wides = overflowCaptions(lines);
     if (wides.length > 0) console.warn(`[script] 자막이 아직 두 줄에 안 드는 문장 ${wides.length}개 (${wides.map((w) => `#${w.index} ${w.lang}`).join(", ")})`);
     if (repeats.length > 0) console.warn(`[script] 같은 화면 반복이 아직 ${repeats.length}문장입니다 — 녹화 뒤 검사가 실행 기록에 남긴다`);
@@ -1411,6 +1407,11 @@ export async function generateScript(
         // 문장은 적지 않는다 — 예외 메시지는 공개 로그에 찍힌다
         blanks.map((l) => `#${lines.indexOf(l)} ${l.scene}`).join(", "),
     );
+  }
+
+  // 겹치거나 잘린 화면은 목소리를 만들기 전에 막는다 — 뒤 단계가 비용이 가장 많이 든다 (12/27)
+  if (stageLeft.size > 0) {
+    throw new Error(`무대가 규칙에 안 맞는데 대신 그릴 그림이 없는 문장이 있습니다 (${stageLeft.size}개) — 영상을 만들지 않습니다: ${[...stageLeft.keys()].map((i) => `#${i}`).join(", ")}`);
   }
 
   const template = (["ship-it", "fail", "before-after"] as const).includes(

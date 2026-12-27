@@ -8,7 +8,7 @@
  *
  * 사용: npx tsx scripts/render.ts <repo> <date> [ko|en|both]
  */
-import { renderStageProblems } from "./stage-plan";
+import { dropBadStages, renderStageProblems } from "./stage-plan";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -50,6 +50,19 @@ export function posterAtSec(script: ShortsScript, timing: ShortsTiming): number 
     s1 ? s1.start - 0.5 : Number.POSITIVE_INFINITY,
   );
   return narrationOffsetSec(script) + Math.max(cand, (s0?.start ?? 0) + 0.6);
+}
+
+/**
+ * 무대(움직임 연출) 렌더 전 검사 — 실제 단어 시각으로 배치를 다시 계산해, 부품이 화면 밖으로 잘리거나 자막 자리를 덮거나
+ * 서로 겹치는 문장은 대본이 같이 낸 다른 그림으로 바꾼다(script를 고친다). 다른 그림이 없으면 멈춘다 — 경고만 찍던 때
+ * 겹친 화면이 그대로 발행됐다 (12/27, duskgate 12/25). 쇼츠가 없는 날이 깨진 영상보다 낫다
+ */
+export function settleStages(script: ShortsScript, timing: ShortsTiming, lang: "ko" | "en"): void {
+  const { dropped, left } = dropBadStages(script.lines, () => renderStageProblems(script, timing, lang));
+  for (const [i, probs] of dropped) console.warn(`[render] ${lang} #${i} 무대 검사: ${probs.join(" / ")} — 다른 그림으로 그린다`);
+  if (left.size > 0) {
+    throw new Error(`무대 검사에 걸렸는데 대신 그릴 그림이 없습니다 — 영상을 만들지 않습니다 (${lang}): ${[...left].map(([i, p]) => `#${i} ${p.join(" / ")}`).join(", ")}`);
+  }
 }
 
 export async function renderShort(
@@ -127,14 +140,7 @@ export async function renderShort(
     artFiles.commit = "commit-art.png";
   }
 
-  // 무대(움직임 연출) 렌더 전 검사 — 실제 단어 시각으로 배치를 다시 계산해, 부품이 화면 밖으로 잘리거나 자막 자리를
-  // 덮거나 묶음이 가운데에서 밀리는 문장은 대본이 같이 낸 다른 그림으로 그린다. 다른 그림이 없으면 무대를 그대로 둔다
-  for (const [i, probs] of renderStageProblems(script, timing, lang)) {
-    const l = script.lines[i];
-    const alt = !!(l.screen || l.find || l.diagram || l.art || l.icon || l.motif);
-    console.warn(`[render] ${lang} #${i} 무대 검사: ${probs.join(" / ")}${alt ? " — 다른 그림으로 그린다" : ""}`);
-    if (alt) delete l.stage;
-  }
+  settleStages(script, timing, lang);
 
   const propsFile = path.join(publicDir, `props.${lang}.json`);
   fs.writeFileSync(
