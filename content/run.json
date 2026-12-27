@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26T19:02:33.763Z",
+  "at": "2026-12-27T19:06:40.831Z",
   "lines": [
     {
       "text": "npx tsx scripts/run.ts",
@@ -7,12 +7,7 @@
       "log": "devlog"
     },
     {
-      "text": "collect  · 7 repos, 0 active",
-      "log": "devlog"
-    },
-    {
-      "text": "skip     · vibelog 본문을 쓴 커밋이 아직 1개 (전체 1개) — 5개가 모이면 글을 씁니다",
-      "textEn": "skip     · vibelog only 1 of 1 commit have a body — a post comes at 5",
+      "text": "collect  · 7 repos, 1 active",
       "log": "devlog"
     },
     {
@@ -46,18 +41,53 @@
       "log": "devlog"
     },
     {
+      "text": "safety   · vibelog 재료 10개 통과 · Jev 토큰 10,425",
+      "textEn": "safety   · vibelog 10 inputs passed · Jev tokens 10,425",
+      "log": "devlog"
+    },
+    {
+      "text": "generate · vibelog/2026-12-27.md (ko, en) · 토큰 in 30,347 · out 16,300 · cache 37,551",
+      "textEn": "generate · vibelog/2026-12-27.md (ko, en) · tokens in 30,347 · out 16,300 · cache 37,551",
+      "log": "devlog"
+    },
+    {
+      "text": "review   · vibelog/2026-12-27 막힌 문장 6개, 다시 쓴 뒤 남은 것 6개 · 토큰 in 17,206 · out 6,221",
+      "textEn": "review   · vibelog/2026-12-27 6 unclear, after rewrite 6 left · tokens in 17,206 · out 6,221",
+      "log": "devlog"
+    },
+    {
+      "text": "ground   · vibelog/2026-12-27 커밋 메시지보다 구체적인 문장 2개, 다시 쓴 뒤 남은 것 0개 · 토큰 in 11,418 · out 1,518",
+      "textEn": "ground   · vibelog/2026-12-27 2 beyond the commits, after rewrite 0 left · tokens in 11,418 · out 1,518",
+      "log": "devlog"
+    },
+    {
+      "text": "figures  · vibelog/2026-12-27 3장 · 토큰 in 3,349 · out 10,243",
+      "textEn": "figures  · vibelog/2026-12-27 3 figures · tokens in 3,349 · out 10,243",
+      "log": "devlog"
+    },
+    {
+      "text": "skip     · vibelog 오늘 일은 화면에서 달라진 것이 없어 쇼츠를 만들지 않습니다",
+      "textEn": "skip     · vibelog no short — nothing a viewer can see changed today",
+      "log": "devlog"
+    },
+    {
       "text": "publish  · content 커밋 뒤 vercel 자동 배포",
       "textEn": "publish  · commit content, then vercel auto-deploy",
       "log": "devlog"
     },
     {
-      "text": "collect  · 채널 2개, 글이 안 된 게시물 1개",
-      "textEn": "collect  · 2 channels, 1 post not yet in a log",
+      "text": "collect  · 채널 2개, 글이 안 된 게시물 3개",
+      "textEn": "collect  · 2 channels, 3 posts not yet in a log",
       "log": "channel"
     },
     {
-      "text": "wait     · jessi-studynote 글이 안 된 게시물 1개, 작업 기록 47개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
-      "textEn": "wait     · jessi-studynote 1 post not yet in a log — a session writes one once they share a thread",
+      "text": "wait     · jessi-studynote-yt 글이 안 된 게시물 1개, 작업 기록 74개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
+      "textEn": "wait     · jessi-studynote-yt 1 post not yet in a log — a session writes one once they share a thread",
+      "log": "channel"
+    },
+    {
+      "text": "wait     · jessi-studynote 글이 안 된 게시물 2개, 작업 기록 50개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
+      "textEn": "wait     · jessi-studynote 2 posts not yet in a log — a session writes one once they share a thread",
       "log": "channel"
     },
     {
@@ -67,8 +97,8 @@
     }
   ],
   "sections": {
-    "devlog": "2026-12-26T19:02:33.763Z",
-    "channel": "2026-12-26T19:02:33.763Z",
+    "devlog": "2026-12-27T19:06:40.831Z",
+    "channel": "2026-12-27T19:06:40.831Z",
     "lab": "2026-12-14T15:11:20.560Z"
   }
 }
