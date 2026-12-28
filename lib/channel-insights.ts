@@ -63,7 +63,7 @@ export interface ChannelInsights {
     week?: WeekSums;
     /** 읽은 날(KST)별 7일 합 — week는 밤마다 덮이므로 지난 주와 비교하려고 날짜째 쌓는다 (12/14부터) */
     weeks?: Record<string, WeekSums>;
-    /** 최근 30일 합 — 읽은 날의 값 (12/19부터). 성과 탭의 기간 단추가 고른다 */
+    /** 최근 30일 합 — 읽은 날의 값 (12/19부터). 성과 탭의 기간 버튼이 고른다 */
     month?: WeekSums;
   };
   /** 게시물 주소의 짧은 코드(instagram.com/reel/<코드>/)별 */

@@ -1,6 +1,6 @@
 "use client";
 /**
- * 소개·규칙처럼 읽는 페이지의 짜임 — 본문은 머리글 로고와 같은 왼쪽 선에서 시작하고,
+ * 소개·규칙처럼 읽는 페이지의 짜임 — 본문은 헤더 로고와 같은 왼쪽 선에서 시작하고,
  * 데스크톱 오른쪽에는 이 페이지의 차례를 둔다 (지금 읽는 곳 표시, 스크롤 따라옴).
  * 680px 가운데 칸으로 두던 때는 다른 페이지와 왼쪽 선이 어긋나고 1280에서 양옆이 비었다 (12/12).
  * 폰에서는 차례를 그리지 않는다 — 본문이 한 줄로 이어진다.
@@ -23,7 +23,7 @@ export function DocLayout({
   useEffect(() => {
     const els = toc.map((t) => document.getElementById(t.id)).filter((e): e is HTMLElement => Boolean(e));
     const onScroll = () => {
-      // 머리글 바로 아래 — 3분의 1로 두면 첫 화면에서 둘째 칸이 이미 켜졌다
+      // 헤더 바로 아래 — 3분의 1로 두면 첫 화면에서 둘째 칸이 이미 켜졌다
       const line = Math.min(window.innerHeight / 3, 140);
       let cur: string | undefined = els[0]?.id;
       for (const el of els) if (el.getBoundingClientRect().top <= line) cur = el.id;

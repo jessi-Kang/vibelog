@@ -93,7 +93,7 @@ export const slotRect = (h: Rect, kind: StageKind): Rect => ({ x: h.x, y: h.y + 
 
 /* ---------- 무대 치수 ---------- */
 
-/** 무대가 쓰는 화면 칸 — 위는 머리글(88–150) 아래, 아래는 자막 자리 위 */
+/** 무대가 쓰는 화면 칸 — 위는 헤더(88–150) 아래, 아래는 자막 자리 위 */
 export const STAGE = { left: 60, right: 1020, top: 250, bottom: 1450, cx: 540, cy: 880 } as const;
 /** 부품 기본 치수(배율 1) */
 export const BASE: Record<StageKind, { w: number; h: number }> = {
@@ -261,7 +261,7 @@ export function layoutColumn(items: StageItem[], lang: "ko" | "en", wide = true)
   s = Math.min(s, (availH - items.reduce((a, it) => a + lab(it), 0)) / items.reduce((a, it) => a + baseOf(it, lang).h, 0));
   s = Math.max(MIN_SCALE, s);
   const totalH = items.reduce((a, it) => a + baseOf(it, lang).h * s + lab(it), 0) + COL_GAP * (n - 1);
-  // 키가 크면 가운데보다 머리글 쪽으로 올려 자막 자리를 비운다
+  // 키가 크면 가운데보다 헤더 쪽으로 올려 자막 자리를 비운다
   let top = Math.max(STAGE.top, Math.min(STAGE.cy - totalH / 2, STAGE.bottom - totalH));
   for (const it of items) {
     const b = baseOf(it, lang);
@@ -780,7 +780,7 @@ export function stageProblems(plan: StagePlan, lang: "ko" | "en"): { t: number; 
     }
     for (const b of boxes) {
       if (b.l < 20 || b.r > 1060) out.push({ t, text: `${b.id}: 화면 옆으로 잘림` });
-      if (b.t < STAGE.top - 20) out.push({ t, text: `${b.id}: 머리글 자리를 덮음` });
+      if (b.t < STAGE.top - 20) out.push({ t, text: `${b.id}: 헤더 자리를 덮음` });
       if (b.b > STAGE.bottom + 10) out.push({ t, text: `${b.id}: 자막 자리를 덮음` });
     }
     // 움직이는 중이 아닐 때 묶음 가운데

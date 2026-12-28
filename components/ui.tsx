@@ -554,8 +554,8 @@ export function InfoNote({ children, divided = false, className = "" }: { childr
 }
 
 /**
- * 탭 안의 하위 고르기 줄 (12/21) — 성과 탭의 기간 단추와 디자인 가이드의 문서 고르기가 같은 짜임을 쓴다.
- * 왼쪽에 고르기 단추 묶음, 오른쪽에 안내 줄(기준일·버전)과 공유·눈 아이콘.
+ * 탭 안의 하위 고르기 줄 (12/21) — 성과 탭의 기간 버튼과 디자인 가이드의 문서 고르기가 같은 짜임을 쓴다.
+ * 왼쪽에 고르기 버튼 묶음, 오른쪽에 안내 줄(기준일·버전)과 공유·눈 아이콘.
  * 1024 미만은 고르기와 아이콘이 첫 줄, 안내 줄은 그 아래 줄. 넓은 화면은 한 줄이고 안내 줄과 아이콘이 오른쪽에 붙는다
  */
 export const SEG_WRAP = "inline-flex self-start rounded-lg border border-line p-1";

@@ -75,7 +75,7 @@ const AT_LABEL: Record<string, string> = {
   "post-meta-source": "글 머리 출처 이름",
   "post-research": "랩로그 옆 리서치",
   tab: "탭",
-  nav: "머리글 메뉴",
+  nav: "헤더 메뉴",
   "nav-bottom": "폰 아래 메뉴",
   logo: "로고",
   back: "돌아가기",

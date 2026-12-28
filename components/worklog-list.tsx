@@ -459,7 +459,7 @@ export function WorklogList({
   const [current, setCurrent] = useState<string>("");
   const cur = perDay.has(current) ? current : (dayList[0]?.[0] ?? "");
   const listRef = useRef<HTMLElement>(null);
-  // 지금 읽는 날 — 화면 위쪽(머리글·탭 줄 아래)을 지난 마지막 날짜 머리
+  // 지금 읽는 날 — 화면 위쪽(헤더·탭 줄 아래)을 지난 마지막 날짜 머리
   const sync = useCallback(() => {
     const heads = [
       ...(listRef.current?.querySelectorAll<HTMLElement>("[data-day]") ?? []),
@@ -493,7 +493,7 @@ export function WorklogList({
     requestAnimationFrame(() => {
       const el = document.getElementById(`wd-${d}`);
       if (!el) return;
-      // 머리글과 붙은 고르기 줄 아래에 날짜 머리가 오게
+      // 헤더와 붙은 고르기 줄 아래에 날짜 머리가 오게
       const y = el.getBoundingClientRect().top + window.scrollY - 136;
       window.scrollTo({
         top: y,
@@ -562,11 +562,11 @@ export function WorklogList({
   );
   return (
     <section ref={listRef} className="flex flex-col">
-      {/* 날짜를 골라 내려가도 고르기 줄이 보이게 머리글(폰 52px·넓은 화면 57px) 아래에 붙인다 */}
+      {/* 날짜를 골라 내려가도 고르기 줄이 보이게 헤더(폰 52px·넓은 화면 57px) 아래에 붙인다 */}
       <div className="sticky top-[52px] z-10 -mt-3 bg-bg pb-3 pt-3 md:top-[57px]">
         <div className="flex items-center gap-3">
           <DayPicker days={dayList} current={cur} en={en} onPick={jump} />
-          {/* 넓은 화면은 검색 칸, 좁은 화면은 단추를 누르면 아래에 칸이 열린다 */}
+          {/* 넓은 화면은 검색 칸, 좁은 화면은 버튼을 누르면 아래에 칸이 열린다 */}
           <div className="hidden min-w-0 flex-1 md:flex">
             {searchField}
           </div>

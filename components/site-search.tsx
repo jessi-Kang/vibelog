@@ -1,6 +1,6 @@
 "use client";
 /**
- * 사이트 전체 검색 (12/16) — 머리글의 돋보기 버튼이 검색 칸을 연다. 색인(/search-index.json, lib/search-index.ts)은
+ * 사이트 전체 검색 (12/16) — 헤더의 돋보기 버튼이 검색 칸을 연다. 색인(/search-index.json, lib/search-index.ts)은
  * 칸을 처음 열 때 한 번 받고, 찾기는 브라우저에서 한다(lib/search.ts). 검색 서비스를 부르지 않는다.
  */
 import { track } from "@/lib/track";
@@ -302,7 +302,7 @@ export function SearchButton({ keys = false }: { keys?: boolean }) {
     if (open) track("search_open");
   }, [open]);
   useEffect(() => {
-    // 머리글에 버튼이 둘(폰 줄·넓은 화면 줄) 들어가므로 단축키는 한쪽만 받는다
+    // 헤더에 버튼이 둘(폰 줄·넓은 화면 줄) 들어가므로 단축키는 한쪽만 받는다
     if (!keys) return;
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;

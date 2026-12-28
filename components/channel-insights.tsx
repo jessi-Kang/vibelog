@@ -1383,7 +1383,7 @@ const note = (k: keyof typeof NOTES, en: boolean, yt = false) => ((yt && NOTES_Y
 // ---- 읽을거리 (12/16) ----
 //
 // 그래프만 두면 무엇이 잘됐고 무엇이 약한지 읽는 몫이 보는 사람에게 간다. 그래프에 그린 값에서 규칙으로 문장을 만들어
-// (lib/channel-insight-notes.ts) 줄마다 갈래 이름을 앞에 둔다. 문장 속 "#번호"는 그 게시물을 여는 단추다.
+// (lib/channel-insight-notes.ts) 줄마다 갈래 이름을 앞에 둔다. 문장 속 "#번호"는 그 게시물을 여는 버튼다.
 const NOTE_KIND: Record<InsightNoteKind, { ko: string; en: string; color: string }> = {
   good: { ko: "잘된 것", en: "Worked", color: "text-accent" },
   weak: { ko: "약한 것", en: "Weak", color: "text-warn" },
@@ -1694,7 +1694,7 @@ export function ChannelInsights({ channel, data: raw, known }: { channel: string
   mark("skip", (p) => p.latest.skipRate, true);
   mark("watch", (p) => p.latest.avgWatch, false);
 
-  // 기간 단추 (12/19) — 누적·최근 30일·최근 7일. 숫자 칸과 게시물별 값이 같은 기간을 따른다
+  // 기간 버튼 (12/19) — 누적·최근 30일·최근 7일. 숫자 칸과 게시물별 값이 같은 기간을 따른다
   const [period, setPeriod] = useState<InsightPeriod>("7");
   const periodName = (k: InsightPeriod) => (k === "all" ? (en ? "All time" : "누적") : en ? `Last ${k} days` : `최근 ${k}일`);
   const saves1k = per1k(w.saves, w.views);

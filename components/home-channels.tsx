@@ -36,7 +36,7 @@ export function HomeChannels({
   /** 채널 목록 페이지 — 카드가 한 줄을 다 쓰므로 오른쪽 칸에 최근 채널로그를 둔다 */
   wide?: boolean;
   channels: ChannelCard[];
-  /** 채널 목록 페이지에서는 비어도 칸을 그린다 — 홈은 칸째 뺀다. 목록 페이지가 머리글·푸터만 남은 빈 화면으로 나갔다 (12/12) */
+  /** 채널 목록 페이지에서는 비어도 칸을 그린다 — 홈은 칸째 뺀다. 목록 페이지가 헤더·푸터만 남은 빈 화면으로 나갔다 (12/12) */
   emptyState?: boolean;
 }) {
   const { lang } = useLang();

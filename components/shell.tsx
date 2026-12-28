@@ -325,7 +325,7 @@ export function SiteHeader({ counts }: { counts?: TabCounts }) {
       </div>
       <TopButton navShown={!scrollingDown} />
       {detail && (
-        // 돌아가기 줄도 랜드마크 안에 둔다 — 머리글·본문 어디에도 속하지 않아 화면 읽기 프로그램의 영역 이동에서 빠졌다 (12/15)
+        // 돌아가기 줄도 랜드마크 안에 둔다 — 헤더·본문 어디에도 속하지 않아 화면 읽기 프로그램의 영역 이동에서 빠졌다 (12/15)
         <nav aria-label={lang === "en" ? "Back" : "돌아가기"} className="mx-auto hidden w-full max-w-[1120px] px-6 pt-[18px] md:block lg:px-8">
           <BackRow />
         </nav>
