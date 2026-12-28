@@ -165,7 +165,7 @@ export default function Home() {
               }
             />
           </h1>
-          <p className="m-0 text-md leading-relaxed text-muted md:whitespace-nowrap">
+          <p className="m-0 text-md leading-relaxed text-muted lg:whitespace-nowrap">
             <T
               ko="바이브 코딩으로 만들고 운영하는 것들의 제작기. 남긴 기록이 모이면 글이 자동으로 올라옵니다."
               en="Build logs of the things I make and run with vibe coding. When records gather, new logs go up automatically."
