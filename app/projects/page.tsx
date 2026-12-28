@@ -18,7 +18,7 @@ function todayKST(): string {
 export default function ProjectsPage() {
   return (
     <PageContainer>
-      <HomeProjects level={1} projects={getProjectCards()} buildDate={todayKST()} latest={getLatestLogs()} wide />
+      <HomeProjects projects={getProjectCards()} buildDate={todayKST()} latest={getLatestLogs()} />
     </PageContainer>
   );
 }

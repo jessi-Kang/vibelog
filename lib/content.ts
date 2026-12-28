@@ -1026,6 +1026,8 @@ export interface ChannelCard {
   lastDate: string;
   /** 마지막 게시물 날짜(KST) — 활동 순 정렬과 "쉬는 채널" 접기의 기준. 글이 되기 전 게시물도 센다 */
   lastPost: string;
+  /** 마지막 게시물 시각(ISO) — 홈에서 같은 날 활동한 프로젝트·주제와 순서를 정한다. 익명 카드에는 싣지 않는다 */
+  lastAt?: string;
   /** 최근 7일 게시물 수 (빌드 때 셈) */
   weekPosts: number;
   about?: string;
@@ -1104,6 +1106,7 @@ export function getChannelCards(opts: ContentOpts = {}): ChannelCard[] {
       const mine = logs.filter((d) => d.repo === c.slug);
       const posted = (times.get(c.slug) ?? []).map(kstDate);
       const last = mine[0];
+      const lastAt = times.get(c.slug)?.at(-1);
       return {
         slug: c.slug,
         name: c.name,
@@ -1113,6 +1116,7 @@ export function getChannelCards(opts: ContentOpts = {}): ChannelCard[] {
         logs: mine.length,
         lastDate: last?.date ?? "",
         lastPost: posted.at(-1) ?? last?.date ?? "",
+        ...(lastAt ? { lastAt: new Date(lastAt).toISOString() } : {}),
         weekPosts: posted.filter((d) => d >= weekFrom).length,
         ...(c.about ? { about: c.about } : {}),
         ...(c.aboutEn ? { aboutEn: c.aboutEn } : {}),
@@ -1136,6 +1140,8 @@ export interface LabCard {
   lastDate: string;
   /** 마지막 메모를 남긴 날(KST) — 메모가 없으면 마지막 랩로그 날. 프로젝트의 마지막 커밋, 채널의 마지막 게시물과 같은 자리 (12/12) */
   lastNote: string;
+  /** 마지막 메모 시각(ISO) — ChannelCard.lastAt과 같다 */
+  lastAt?: string;
   /** 최근 7일(오늘 포함) 메모 수 */
   weekNotes: number;
   /** 글을 숨겨 방문자에게 안 보이는 랩로그를 뺀 수 — 관리자 칸에서 숨긴 글 수를 따로 적을 때만 (app/api/private) */
@@ -1215,6 +1221,7 @@ export function getLabCards(opts: ContentOpts = {}): LabCard[] {
       const mine = logs.filter((d) => d.repo === t.slug);
       const noted = labNoteTimes(t.slug, opts.all).map(kstDate);
       const lastDate = mine[0]?.date ?? "";
+      const lastAt = labNoteTimes(t.slug, opts.all).at(-1);
       return {
         slug: t.slug,
         name: t.name,
@@ -1226,6 +1233,7 @@ export function getLabCards(opts: ContentOpts = {}): LabCard[] {
         logs: mine.length,
         lastDate,
         lastNote: [noted.at(-1) ?? "", lastDate].sort().at(-1) ?? "",
+        ...(lastAt ? { lastAt: new Date(lastAt).toISOString() } : {}),
         weekNotes: noted.filter((d) => d >= weekFrom).length,
         ...(mine[0] ? { latest: { href: postPath(mine[0]), date: fmtShortDate(mine[0].date), title: mine[0].title, ...(mine[0].titleEn ? { titleEn: mine[0].titleEn } : {}) } } : {}),
       };
