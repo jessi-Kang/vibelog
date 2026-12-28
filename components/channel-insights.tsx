@@ -730,20 +730,51 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
           // 눈금은 5·10 단위로 — 범위를 넷으로 나누면 59%·76%처럼 어중간한 값이 나왔다
           const step = x1 - x0 > 30 ? 10 : 5;
           const xt = Array.from({ length: Math.floor((x1 - x0) / step) + 1 }, (_, k) => Math.ceil(x0 / step) * step + k * step).filter((v) => v <= x1);
+          // 글자가 점이나 다른 글자에 가려지지 않는 자리를 고른다 (12/28 — 좁은 화면에서 "평소"와 칸 이름이 점 뒤에 묻혔다)
+          const free = (x1b: number, w: number, yb: number) =>
+            x1b >= L && x1b + w <= W - R && pos.every((c) => Math.hypot(c.cx - Math.min(x1b + w, Math.max(x1b, c.cx)), c.cy - yb) > r + 6);
+          const nameWidth = (q: Quad) => (en ? QUAD[q].en.length * 7 : QUAD[q].ko.length * fs);
+          const skipText = `${en ? "usual" : "평소"} ${ax}%`;
+          const watchText = `${en ? "usual" : "평소"} ${ay}${sec}`;
+          const numW = (v: string) => [...v].reduce((a, ch) => a + (ch > "\u00ff" ? 12 : 7.3), 0);
+          const skipW = numW(skipText);
+          const watchW = numW(watchText);
+          const hookNamed = W - R - bx > nameWidth("hook") + 16;
+          // 세로 기준선 값 — 선 오른쪽 위. 칸 이름과 겹치면 한 줄 아래, 칸이 좁으면 선 왼쪽
+          const skipAt =
+            W - R - bx < skipW + 9
+              ? { x: bx - 5 - skipW, y: T + (bx - L > skipW + nameWidth("good") + 24 ? 18 : 36) }
+              : { x: bx + 5, y: hookNamed && W - R - bx < skipW + nameWidth("hook") + 24 ? T + 36 : T + 18 };
+          // 가로 기준선 값 — 선 오른쪽 끝 위. 점이 있으면 왼쪽 끝, 선 아래 순서로 빈자리를 찾는다
+          const watchSpots = [
+            { x: W - R - 4 - watchW, y: by - 5 },
+            { x: L + 4, y: by - 5 },
+            { x: W - R - 4 - watchW, y: by + 15 },
+            { x: L + 4, y: by + 15 },
+            { x: L + 4, y: by + 34 },
+          ];
+          const watchAt = watchSpots.find((c) => free(c.x, watchW, c.y - 4)) ?? watchSpots[0];
           return (
             <Svg w={W} h={H} label={`${en ? `${tw(t.reel, true)}s: ${t.yt ? "swiped away" : "3-second skip rate"} and average watch time` : `${reelKo} ${tw(t.skip, false)}과 평균 시청`}: ${pts.map((d) => `#${d.p.n} ${d.sx}% ${d.wy}${sec} ${en ? QUAD[d.q].en : QUAD[d.q].ko}`).join(", ")}`}>
               {QUAD_ORDER.map((q) => {
                 const [qx, qy, qw, qh] = quadRect[q];
                 const top = q === "good" || q === "hook";
                 const left = q === "good" || q === "body";
+                // 칸 이름이 점에 가려지면 같은 칸의 다른 구석으로 옮긴다 (12/28, "둘 다 약함"이 13번 점에 가려졌다)
+                const name = en ? QUAD[q].en : QUAD[q].ko;
+                const nameW = nameWidth(q);
+                const spots = [[top, left], [!top, left], [top, !left], [!top, !left]] as const;
+                // 네 구석에 모두 점이 있으면 이름을 적지 않는다 — 아래 번호별 값이 같은 색으로 이름을 단다
+                const spot = (q === "hook" || q === "good" ? spots.slice(0, 1) : spots).find(([t2, l2]) => free(l2 ? qx + 8 : qx + qw - 8 - nameW, nameW, t2 ? qy + 14 : qy + qh - 13));
+                const [nameTop, nameLeft] = spot ?? spots[0];
                 return (
                   <g key={q}>
                     <rect x={qx} y={qy} width={Math.max(0, qw)} height={Math.max(0, qh)} fill={QUAD[q].soft}>
                       <desc>{en ? QUAD[q].tipEn : QUAD[q].tipKo}</desc>
                     </rect>
-                    {qw > 56 && qh > 24 && (
-                      <Txt x={left ? qx + 8 : qx + qw - 8} y={top ? qy + 18 : qy + qh - 9} textAnchor={left ? "start" : "end"} fontSize={fs} style={{ fill: QUAD[q].color }}>
-                        {en ? QUAD[q].en : QUAD[q].ko}
+                    {spot && qw > nameW + 16 && qh > 24 && (
+                      <Txt x={nameLeft ? qx + 8 : qx + qw - 8} y={nameTop ? qy + 18 : qy + qh - 9} textAnchor={nameLeft ? "start" : "end"} fontSize={fs} style={{ fill: QUAD[q].color }}>
+                        {name}
                         <desc>{en ? QUAD[q].tipEn : QUAD[q].tipKo}</desc>
                       </Txt>
                     )}
@@ -757,18 +788,18 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
                 </g>
               ))}
               {xt.map((v) => (
-                <Txt key={v} num x={x(v)} y={H - B + 16} textAnchor="middle" className="fill-muted">{`${v}%`}</Txt>
+                <Txt key={v} num x={Math.min(x(v), W - 1 - `${v}%`.length * 3.7)} y={H - B + 16} textAnchor="middle" className="fill-muted">{`${v}%`}</Txt>
               ))}
               <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={AXIS} />
               {/* 기준선 — 값을 선 끝에 적는다 */}
               <line x1={bx} x2={bx} y1={T} y2={H - B} stroke="var(--color-line-strong)" strokeDasharray="4 4" />
               <line x1={L} x2={W - R} y1={by} y2={by} stroke="var(--color-line-strong)" strokeDasharray="4 4" />
-              <Txt num x={W - R - 4} y={by - 5} textAnchor="end" className="fill-ink-soft" fontSize={12}>
-                {`${en ? "usual" : "평소"} ${ay}${sec}`}
+              <Txt num x={watchAt.x} y={watchAt.y} className="fill-ink-soft" fontSize={12}>
+                {watchText}
                 <desc>{en ? `Usual average watch time (the middle value) of this channel's ${tw(t.reel, true).toLowerCase()}s: ${ay}s` : `이 채널 ${reelKo} 평균 시청의 중간값 ${ay}초`}</desc>
               </Txt>
-              <Txt num x={bx + 5} y={T + 14} className="fill-ink-soft" fontSize={12}>
-                {`${en ? "usual" : "평소"} ${ax}%`}
+              <Txt num x={skipAt.x} y={skipAt.y} className="fill-ink-soft" fontSize={12}>
+                {skipText}
                 <desc>{en ? `Usual ${tw(t.skip, true).toLowerCase()} (the middle value) of this channel's ${tw(t.reel, true).toLowerCase()}s: ${ax}%` : `이 채널 ${reelKo} ${tw(t.skip, false)}의 중간값 ${ax}%`}</desc>
               </Txt>
               {side ? (
@@ -785,7 +816,7 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
                   <text x={L} y={T - 10} fontSize={fs} className="fill-ink-soft font-medium">
                     {en ? "Avg watch (s) · higher is better" : "평균 시청(초) · 높을수록 좋음"}
                   </text>
-                  <text x={W - R} y={H - 4} textAnchor="end" fontSize={fs} className="fill-ink-soft font-medium">
+                  <text x={en && W < 260 ? W - 2 : W - R} y={H - 4} textAnchor="end" fontSize={en && W < 260 ? 11 : fs} className="fill-ink-soft font-medium">
                     {tw(t.skipAxis, en)}
                   </text>
                 </>
