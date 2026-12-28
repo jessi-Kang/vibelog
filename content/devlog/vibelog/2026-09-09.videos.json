@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 0,
+    "src": "/media/vibelog/2026-09-09-home.webp",
+    "srcEn": "/media/vibelog/2026-09-09-home-en.webp",
+    "caption": "12월에 찍은 첫 화면이에요. 첫날보다 칸이 늘었습니다",
+    "captionEn": "The home page in December, with more panels than on day one",
+    "alt": "바이브로그 홈. 위에 \"만들고 있는 것들의 기록\"이라는 제목이 있고, 최근 7일 숫자와 시간대별 잔디, 만들고 있는 것 카드, 최근 로그 목록이 이어진다",
+    "altEn": "The vibelog home page: a headline, last-7-day numbers, an hourly activity grid, project cards and a list of recent logs",
+    "width": 1680,
+    "height": 960,
+    "titleShot": true
+  }
+]

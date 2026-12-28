@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 0,
+    "src": "/media/vibelog/2026-10-13-other-news.webp",
+    "srcEn": "/media/vibelog/2026-10-13-other-news-en.webp",
+    "caption": "더스크게이트 12/23 글의 그 밖의 소식",
+    "captionEn": "Other news at the end of a Duskgate post",
+    "alt": "글 끝의 \"그 밖의 소식\" 섹션. 소식마다 굵은 첫 문장과 설명 한 문장이 있고, 뒤에 커밋 수가 작은 회색 글자로 붙어 있다",
+    "altEn": "The \"Other news\" section at the end of a post. Each item has a bold first sentence, a line of explanation and a small gray commit count",
+    "width": 1460,
+    "height": 940,
+    "titleShot": true
+  }
+]

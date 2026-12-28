@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "image",
+    "section": "why",
+    "after": 0,
+    "src": "/media/vibelog/2026-09-21-phone-home.webp",
+    "srcEn": "/media/vibelog/2026-09-21-phone-home-en.webp",
+    "caption": "폰에서 본 첫 화면, 12월 모습",
+    "captionEn": "The home page on a phone, as of December",
+    "alt": "휴대폰 폭의 홈 화면. 제목과 최근 7일 숫자, 잔디가 화면 폭 안에 들어와 있고 맨 아래에 메뉴가 있다",
+    "altEn": "The home page at phone width: the headline, last-7-day numbers and activity grid all fit inside the screen, with the menu at the bottom",
+    "width": 780,
+    "height": 940,
+    "titleShot": true
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 2,
+    "src": "/media/vibelog/2026-12-24-cards.webp",
+    "srcEn": "/media/vibelog/2026-12-24-cards-en.webp",
+    "caption": "같은 높이로 맞은 홈 카드 4장",
+    "captionEn": "Four home cards, now matching in height",
+    "alt": "홈의 \"만들고 있는 것\" 카드 4장. 카드마다 이름과 설명 한 문장이 있고 맨 아래 줄에 상태와 마지막 날짜가 있다",
+    "altEn": "Four cards in \"In the making\" on the home page, each with a name, a one-sentence description and a bottom row with status and last date",
+    "width": 1080,
+    "height": 800,
+    "titleShot": true
+  }
+]

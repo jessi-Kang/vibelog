@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 1,
+    "src": "/media/vibelog/2026-10-17-private-cards.webp",
+    "srcEn": "/media/vibelog/2026-10-17-private-cards-en.webp",
+    "caption": "12월에는 카드 대신 자물쇠가 달린 줄로 보입니다",
+    "captionEn": "By December they had become rows with a lock",
+    "alt": "홈의 \"쉬는 것\" 목록. 이름이 있는 줄 아래에 자물쇠 아이콘과 \"미공개 A\", \"미공개 C\"라고만 적힌 줄이 있다",
+    "altEn": "The \"Resting\" list on the home page. Below the named rows are rows that show only a lock icon and \"Private A\" or \"Private C\"",
+    "width": 1080,
+    "height": 720,
+    "titleShot": true
+  }
+]

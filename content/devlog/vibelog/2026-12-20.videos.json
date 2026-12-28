@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 0,
+    "src": "/media/vibelog/2026-12-20-design-guide.webp",
+    "srcEn": "/media/vibelog/2026-12-20-design-guide-en.webp",
+    "caption": "탭 이름 아래에서 원칙과 시스템을 고릅니다",
+    "captionEn": "Pick principles or system right under the tab",
+    "alt": "스터디노트 채널 페이지의 디자인 가이드 탭. 디자인 원칙과 디자인 시스템 버튼, 버전과 갱신일, 접힌 목차가 있다",
+    "altEn": "The Design guide tab on the StudyNote page, with buttons for design principles and design system, the version and update date, and a folded table of contents",
+    "width": 1680,
+    "height": 560,
+    "titleShot": true
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 2,
+    "src": "/media/apart/2026-12-17-three-chances.webp",
+    "caption": "오른쪽 위 빨간 칸 셋이 남은 기회",
+    "captionEn": "The three red squares are your remaining chances",
+    "alt": "무한 감별 화면의 윗부분. 문제 줄 오른쪽 끝에 빨간 칸 셋이 있고 아래에 아파트 이름이 크게 있다",
+    "altEn": "The top of the endless mode screen in Korean, with three red squares at the right end of the progress row and an apartment name below",
+    "width": 880,
+    "height": 640,
+    "titleShot": true
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 0,
+    "src": "/media/apart/2026-12-14-guide.webp",
+    "caption": "질문과 답이 한 화면에 이어집니다",
+    "captionEn": "Questions and answers on a single page",
+    "alt": "이용 안내 화면. 자주 묻는 질문이라는 제목 아래에 어떤 게임인지, 어떤 창구가 있는지, 단지 이름을 어디서 가져오는지 묻고 답한 글이 있다",
+    "altEn": "The guide screen in Korean, with frequently asked questions about the game, its modes and where the apartment names come from",
+    "width": 1680,
+    "height": 1050,
+    "titleShot": true
+  }
+]
