@@ -6,11 +6,11 @@ import matter from "gray-matter";
 import type { PostFigure } from "../scripts/figure-types";
 import { cleanCredit, cleanPhotos, cleanVideos, isBlobMedia, type PostCredit, type PostMark, type PostVideo } from "./post-video";
 import { firstTermsOnly, plainTerms, termsOnly } from "./term-marker";
-import { aliasName, hiddenSlugs, isHiddenProject } from "./hidden-projects";
+import { aliasName, anonName, hiddenSlugs, isHiddenProject } from "./hidden-projects";
 import { allChannels, platformUrl } from "./channels";
 import { allLabTopics } from "./lab";
 import { loadResearch } from "./lab-research";
-import { aliasesFor, hiddenAliasName } from "./hidden-aliases";
+import { aliasesFor } from "./hidden-aliases";
 import { isHiddenChannel, isHiddenChannelPost, isHiddenLabNote, isHiddenLabTopic, isHiddenPost, isHiddenResearch, isHiddenShort, isHiddenWorklog } from "./visibility";
 import { shortcode } from "./channel-insights";
 import { isWorklogType, WORKLOG_KEY, type WorklogItem } from "./worklog";
@@ -58,7 +58,7 @@ export interface Project {
   totalCommits?: number; // 레포 전체 누적 커밋 — 프로젝트 상세
   /** 쇼츠 테마 — topic vibelog-theme-<이름>에서. 없으면 terminal */
   theme?: string;
-  /** topic vibelog-hidden — 방문자에게는 이름 대신 "미공개 프로젝트 <alias>" (lib/hidden-projects.ts) */
+  /** topic vibelog-hidden — 방문자에게는 이름 대신 "미공개 <alias>" (lib/hidden-projects.ts) */
   hidden?: boolean;
   alias?: string;
   /** 방문자용 익명 카드 — 이름·설명·주소가 없고 누를 수 없다 (getProjectCards) */
@@ -478,8 +478,8 @@ export function getProjectCards(): Project[] {
       const a = p.alias ?? "?";
       return {
         slug: `private-${a.toLowerCase()}`,
-        name: aliasName(a),
-        nameEn: aliasName(a, true),
+        name: anonName(a),
+        nameEn: anonName(a, true),
         description: "",
         status: (p.status as string) === "paused" ? "resting" : p.status,
         // 스택은 보인다 — 무엇으로 만드는지는 이름 없이도 "만들고 있구나"를 말해 준다 (10/17)
@@ -1028,8 +1028,6 @@ export interface ChannelCard {
   lastPost: string;
   /** 마지막 게시물 시각(ISO) — 홈에서 같은 날 활동한 프로젝트·주제와 순서를 정한다. 익명 카드에는 싣지 않는다 */
   lastAt?: string;
-  /** 최근 7일 게시물 수 (빌드 때 셈) */
-  weekPosts: number;
   about?: string;
   aboutEn?: string;
   /** 가장 최근 채널로그 — 목록 페이지 오른쪽 칸 */
@@ -1094,10 +1092,6 @@ export function getChannelPostTimes(opts: ContentOpts = {}): string[] {
 export function getChannelCards(opts: ContentOpts = {}): ChannelCard[] {
   const logs = getDevlogs(undefined, opts).filter((d) => d.channel);
   const times = channelPostTimesBySlug(opts);
-  const today = kstDate(new Date().toISOString());
-  const weekStart = new Date(`${today}T00:00:00Z`);
-  weekStart.setUTCDate(weekStart.getUTCDate() - 6);
-  const weekFrom = weekStart.toISOString().slice(0, 10);
   // 글이 없는 채널도 칸에 세운다 — 등록하고 첫 글이 나오기 전 채널이 관리자 화면에서도 통째로 빠졌다 (12/12).
   // 방문자에게 빼는 것은 숨김 여부(channelVisible)로만 정한다. 시험용 test- 채널은 세우지 않는다
   return allChannels()
@@ -1117,7 +1111,6 @@ export function getChannelCards(opts: ContentOpts = {}): ChannelCard[] {
         lastDate: last?.date ?? "",
         lastPost: posted.at(-1) ?? last?.date ?? "",
         ...(lastAt ? { lastAt: new Date(lastAt).toISOString() } : {}),
-        weekPosts: posted.filter((d) => d >= weekFrom).length,
         ...(c.about ? { about: c.about } : {}),
         ...(c.aboutEn ? { aboutEn: c.aboutEn } : {}),
         ...(last ? { latest: { href: postPath(last), date: fmtShortDate(last.date), title: last.title, ...(last.titleEn ? { titleEn: last.titleEn } : {}) } } : {}),
@@ -1142,8 +1135,6 @@ export interface LabCard {
   lastNote: string;
   /** 마지막 메모 시각(ISO) — ChannelCard.lastAt과 같다 */
   lastAt?: string;
-  /** 최근 7일(오늘 포함) 메모 수 */
-  weekNotes: number;
   /** 글을 숨겨 방문자에게 안 보이는 랩로그를 뺀 수 — 관리자 칸에서 숨긴 글 수를 따로 적을 때만 (app/api/private) */
   visibleLogs?: number;
   /** 가장 최근 랩로그 — 실험실 목록 카드의 오른쪽 칸 (채널 목록과 같은 짜임) */
@@ -1211,10 +1202,6 @@ export function getRecordTimes(): RecordTimes {
 
 export function getLabCards(opts: ContentOpts = {}): LabCard[] {
   const logs = getDevlogs(undefined, opts).filter((d) => d.lab);
-  const today = kstDate(new Date().toISOString());
-  const weekStart = new Date(`${today}T00:00:00Z`);
-  weekStart.setUTCDate(weekStart.getUTCDate() - 6);
-  const weekFrom = weekStart.toISOString().slice(0, 10);
   return allLabTopics()
     .filter((t) => labVisible(t.slug, opts.all))
     .map((t) => {
@@ -1234,7 +1221,6 @@ export function getLabCards(opts: ContentOpts = {}): LabCard[] {
         lastDate,
         lastNote: [noted.at(-1) ?? "", lastDate].sort().at(-1) ?? "",
         ...(lastAt ? { lastAt: new Date(lastAt).toISOString() } : {}),
-        weekNotes: noted.filter((d) => d >= weekFrom).length,
         ...(mine[0] ? { latest: { href: postPath(mine[0]), date: fmtShortDate(mine[0].date), title: mine[0].title, ...(mine[0].titleEn ? { titleEn: mine[0].titleEn } : {}) } } : {}),
       };
     })
@@ -1245,7 +1231,7 @@ export function getLabCards(opts: ContentOpts = {}): LabCard[] {
 }
 
 /**
- * 홈·채널 목록의 채널 칸과 메뉴 수 — 보이는 채널 + 숨긴 채널의 익명 카드 "미공개 채널 A" (프로젝트의
+ * 홈·채널 목록의 채널 칸과 메뉴 수 — 보이는 채널 + 숨긴 채널의 익명 카드 "미공개 A" (프로젝트의
  * getProjectCards와 같다, 12/12). 익명 카드에는 플랫폼·게시물 날짜·수만 남기고 이름·설명·주소·최근 글을
  * 비운다 — 이 값은 페이지 데이터로 브라우저에 그대로 실린다
  */
@@ -1259,14 +1245,13 @@ export function getChannelList(): ChannelCard[] {
       const a = alias[c.slug] ?? "?";
       return {
         slug: `private-${a.toLowerCase()}`,
-        name: hiddenAliasName("channel", a),
-        nameEn: hiddenAliasName("channel", a, true),
+        name: anonName(a),
+        nameEn: anonName(a, true),
         platform: c.platform,
         posts: c.posts,
         logs: c.logs,
         lastDate: c.lastDate,
         lastPost: c.lastPost,
-        weekPosts: c.weekPosts,
         alias: a,
         anon: true,
       };
@@ -1274,7 +1259,7 @@ export function getChannelList(): ChannelCard[] {
   return [...shown, ...anon].sort((a, b) => b.lastPost.localeCompare(a.lastPost));
 }
 
-/** 홈·실험실 목록의 실험실 칸과 메뉴 수 — 숨긴 주제는 익명 카드 "미공개 주제 A" (getChannelList와 같다) */
+/** 홈·실험실 목록의 실험실 칸과 메뉴 수 — 숨긴 주제는 익명 카드 "미공개 A" (getChannelList와 같다) */
 export function getLabList(): LabCard[] {
   const shown = getLabCards();
   if (showHidden) return shown;
@@ -1285,13 +1270,12 @@ export function getLabList(): LabCard[] {
       const a = alias[t.slug] ?? "?";
       return {
         slug: `private-${a.toLowerCase()}`,
-        name: hiddenAliasName("lab", a),
-        nameEn: hiddenAliasName("lab", a, true),
+        name: anonName(a),
+        nameEn: anonName(a, true),
         notes: t.notes,
         logs: t.logs,
         lastDate: t.lastDate,
         lastNote: t.lastNote,
-        weekNotes: t.weekNotes,
         alias: a,
         anon: true,
       };

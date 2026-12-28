@@ -17,7 +17,7 @@ import { CHANNEL_ICONS, PLATFORM_NAME } from "@/lib/channels";
 import { humanizeLastActive } from "@/lib/format";
 import { projectColor } from "@/lib/project-color";
 import { useLang } from "./lang";
-import { Card, EmptyState, SectionHeader, recentAside } from "./ui";
+import { Card, EmptyState, SectionHeader, StatusBadge, recentAside } from "./ui";
 import { HiddenChip, HiddenCount, usePrivate } from "./private-data";
 
 type Channel = ChannelCard & { hiddenChannel?: boolean; visibleLogs?: number };
@@ -26,7 +26,7 @@ type Channel = ChannelCard & { hiddenChannel?: boolean; visibleLogs?: number };
  * 관리자 칸이 같은 채널의 공개 칸을 대신한다 — 숨긴 글까지 센 수라서. 채널째 숨겼으면 관리자 주소로,
  * 글만 숨긴 공개 채널은 공개 주소로 잇는다. 숨김 표시는 채널째 숨겼을 때만 — 글만 숨긴 채널에 달자
  * 채널 페이지의 공개 상태와 어긋나 보였다 (12/12). 숨긴 글 수는 맨 아래 줄에 따로 적는다.
- * 숨긴 채널은 방문자 칸에 "미공개 채널 A" 익명 카드로 들어 있다 — 관리자에게는 같은 별칭 글자의 원래 카드로 바꾼다
+ * 숨긴 채널은 방문자 칸에 "미공개 A" 익명 카드로 들어 있다 — 관리자에게는 같은 별칭 글자의 원래 카드로 바꾼다
  */
 export function useChannelCards(publicChannels: ChannelCard[]): Channel[] {
   const cards = usePrivate()?.channels ?? [];
@@ -63,13 +63,11 @@ export function ChannelCardView({ channel: c, panel, kind }: { channel: Channel;
   const name = nameOf(c, en);
   const about = en ? (c.aboutEn ?? c.about) : c.about;
   const hiddenLogs = !c.hiddenChannel && c.visibleLogs != null ? c.logs - c.visibleLogs : 0;
+  // 상태는 공개한 채널이 LIVE, 미공개가 BUILDING — 프로젝트 카드와 같은 배지를 같은 자리에 둔다 (12/28)
   const meta = (
     <>
-      <span className="whitespace-nowrap">{PLATFORM_NAME[c.platform]?.[en ? "en" : "ko"] ?? c.platform}</span>
-      <CardMeta
-        lead={c.lastPost ? (en ? `${c.weekPosts} post${c.weekPosts === 1 ? "" : "s"} this week` : `이번 주 게시물 ${c.weekPosts}`) : undefined}
-        date={whenOf(c, lang)}
-      />
+      <StatusBadge status={c.anon || c.hiddenChannel ? "building" : "live"} />
+      <CardMeta lead={PLATFORM_NAME[c.platform]?.[en ? "en" : "ko"] ?? c.platform} date={whenOf(c, lang)} />
       {hiddenLogs > 0 && <HiddenCount n={hiddenLogs} />}
     </>
   );

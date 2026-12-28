@@ -15,7 +15,7 @@ import { labIcon } from "@/lib/lab";
 import { humanizeLastActive } from "@/lib/format";
 import { projectColor } from "@/lib/project-color";
 import { useLang } from "./lang";
-import { Card, EmptyState, SectionHeader, recentAside } from "./ui";
+import { Card, EmptyState, SectionHeader, StatusBadge, recentAside } from "./ui";
 import { firstSentence } from "@/lib/project-name";
 import { AnonCard, CardFoot, CardMeta, CardTitle, LEAD_SPAN, LatestPanel, PANEL_GRID, RestList, cardPanel, type CardPanel, type RestItem } from "./vibelog";
 import { HiddenChip, HiddenCount, usePrivate } from "./private-data";
@@ -57,16 +57,15 @@ export function LabCardView({ topic: t, panel, kind }: { topic: Topic; panel?: C
   const name = nameOf(t, en);
   const about = en ? (t.aboutEn ?? t.about) : t.about;
   const hiddenLogs = !t.hiddenTopic && t.visibleLogs != null ? t.logs - t.visibleLogs : 0;
+  // 상태는 랩로그가 나온 공개 주제가 LIVE, 메모만 있거나 미공개면 BUILDING — 프로젝트 카드와 같은 배지를 같은 자리에 둔다 (12/28)
   const meta = (
     <>
-      <span className="whitespace-nowrap">
-        {t.logs > 0 ? (en ? `${t.logs} lab log${t.logs === 1 ? "" : "s"}` : `랩로그 ${t.logs}편`) : en ? "Gathering notes" : "메모를 모으는 중"}
-        {hiddenLogs > 0 && <HiddenCount n={hiddenLogs} />}
-      </span>
+      <StatusBadge status={t.logs > 0 && !t.anon && !t.hiddenTopic ? "live" : "building"} />
       <CardMeta
-        lead={t.lastNote ? (en ? `${t.weekNotes} note${t.weekNotes === 1 ? "" : "s"} this week` : `이번 주 메모 ${t.weekNotes}`) : undefined}
+        lead={t.logs > 0 ? (en ? `${t.logs} lab log${t.logs === 1 ? "" : "s"}` : `랩로그 ${t.logs}편`) : en ? "Gathering notes" : "메모를 모으는 중"}
         date={whenOf(t, lang)}
       />
+      {hiddenLogs > 0 && <HiddenCount n={hiddenLogs} />}
     </>
   );
   if (t.anon) return <AnonCard panel={panel} name={name} kind={kind} meta={meta} label={LATEST} />;

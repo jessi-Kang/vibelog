@@ -19,7 +19,7 @@ import { Arrow, Card, MonoMeta, StatusBadge } from "./ui";
 import { HiddenChip, usePrivate } from "./private-data";
 
 /**
- * 방문자에게 보이는 미공개 프로젝트 — 이름 대신 "미공개 프로젝트 A", 설명·주소 없이 상태·스택·마지막
+ * 방문자에게 보이는 미공개 프로젝트 — 이름 대신 "미공개 A", 설명·주소 없이 상태·스택·마지막
  * 활동만. 누를 수 없다(상세 페이지 없음). 점선 테두리에 바탕 없이 한 단계 물러나 보이게 한다
  * (시안 docs/project-status-and-private.html)
  */
@@ -113,7 +113,7 @@ export function CardTitle({
 }
 
 /**
- * 숨긴 대상의 익명 카드 — 프로젝트·채널·실험실 주제가 같이 쓴다 (12/12). 이름 대신 "미공개 … A",
+ * 숨긴 대상의 익명 카드 — 프로젝트·채널·실험실 주제가 같이 쓴다 (12/12). 이름 대신 "미공개 A",
  * 점선 테두리, 누를 수 없음. 이름 줄과 맨 아래 줄(meta)은 공개 카드와 같은 것을 같은 자리에 둔다 (12/28)
  */
 export function AnonCard({ name, meta, panel, kind, label }: { name: string; meta: ReactNode; panel?: CardPanel; kind?: string; label?: { ko: string; en: string } }) {
@@ -132,7 +132,10 @@ export function AnonCard({ name, meta, panel, kind, label }: { name: string; met
   );
 }
 
-/** 카드 맨 아래 줄 — 상태나 플랫폼, 이번 주 기록 수, 마지막 날짜 */
+/**
+ * 카드 맨 아래 줄 — 어느 종류든 상태 배지(StatusBadge) 다음에 "이름 · 마지막 날짜"(CardMeta) (12/28).
+ * 이름 자리에는 프로젝트가 스택, 채널이 플랫폼, 실험실이 랩로그 수를 둔다. 이번 주 기록 수는 홈 통계 줄에 있어 뺐다
+ */
 export function CardFoot({ children }: { children: ReactNode }) {
   return <div className="mt-auto flex items-baseline gap-3 pt-0.5 font-sans text-xs tabular-nums text-muted">{children}</div>;
 }
@@ -194,7 +197,7 @@ export const LOCK = {
 };
 
 /**
- * 카드 맨 아래 줄의 "스택 · 마지막 활동". 폭이 모자라면 스택을 통째로 빼고 날짜는 자르지 않는다 —
+ * 카드 맨 아래 줄의 "이름 · 마지막 날짜". 폭이 모자라면 앞말을 통째로 빼고 날짜는 자르지 않는다 —
  * 한 덩어리로 말줄임하던 때는 1280 홈의 반쪽 카드에서 날짜가 "to…"로 잘렸다 (12/24).
  * 날짜를 먼저 놓고 오른쪽부터 채워서, 안 들어가는 앞말이 다음 줄로 넘어가 한 줄 높이에 가려진다
  */
