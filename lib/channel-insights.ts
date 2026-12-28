@@ -415,6 +415,25 @@ export const METRIC_NAME: Record<ReactionMetric["key"], { ko: string; en: string
   avgPct: { ko: "평균 시청 비율", en: "average percentage viewed", unit: "%", unitEn: "%" },
 };
 
+/**
+ * 판정을 화면에 적는 말 (12/28) — 값마다 앞 게시물들보다 무엇이 늘거나 줄었는지 적는다.
+ * "빗나감"과 "중앙값"으로 적던 때는 무엇이 어떻게 됐다는 뜻인지 읽히지 않았다. 순서는 [좋은 쪽, 나쁜 쪽]
+ */
+const VERDICT_WORD: Record<ReactionMetric["key"], { ko: [string, string]; en: [string, string] }> = {
+  skipRate: { ko: ["덜 넘김", "더 많이 넘김"], en: ["Fewer skipped", "More skipped"] },
+  avgWatch: { ko: ["더 오래 봄", "더 짧게 봄"], en: ["Watched longer", "Watched less"] },
+  saves1k: { ko: ["더 많이 저장", "더 적게 저장"], en: ["More saves", "Fewer saves"] },
+  reach: { ko: ["더 많이 도달", "더 적게 도달"], en: ["Reached more", "Reached fewer"] },
+  profileVisits: { ko: ["더 많이 방문", "더 적게 방문"], en: ["More visits", "Fewer visits"] },
+  subs1k: { ko: ["더 많이 구독", "더 적게 구독"], en: ["More subscribed", "Fewer subscribed"] },
+  views: { ko: ["더 많이 조회", "더 적게 조회"], en: ["More views", "Fewer views"] },
+  avgPct: { ko: ["더 끝까지 봄", "더 일찍 나감"], en: ["Watched further", "Left earlier"] },
+};
+export function verdictWord(key: ReactionMetric["key"], verdict: Verdict, lang: "ko" | "en"): string {
+  if (verdict === "same") return lang === "ko" ? "비슷" : "About the same";
+  return VERDICT_WORD[key][lang][verdict === "good" ? 0 : 1];
+}
+
 /** 지표 이름 — 저장 비율은 릴스면 재생, 사진이면 조회로 나눈다 */
 export function metricLabel(key: ReactionMetric["key"], type: "reel" | "post", lang: "ko" | "en" = "ko", platform?: InsightPlatform): string {
   // 유튜브 쇼츠의 넘긴 비율은 3초가 아니라 조회 중 참여 조회가 되지 못한 몫이다
