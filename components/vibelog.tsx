@@ -368,7 +368,7 @@ export function RunLog({
                 >
                   {i + 1}
                 </span>
-                {/* 갈래 제목은 코드의 주석 줄처럼 — 한글이 들어가 한글 글꼴로 (고정폭 글꼴에 한글이 없다) */}
+                {/* 갈래 제목은 코드의 주석 줄처럼 — 한글이 들어가 한글 폰트로 (고정폭 폰트에 한글이 없다) */}
                 <span className="min-w-0 pr-4 text-ink-soft">
                   <span aria-hidden className="font-mono text-muted/70"># </span>
                   <span className="font-sans font-medium">{lang === "en" ? k.en : k.ko}</span>
@@ -489,7 +489,7 @@ export function DevlogTimelineEntry({
         }
       />
       <div className="flex flex-col gap-1.5">
-        {/* 프로젝트 이름은 색만 — 굵게까지 하면 제목과 힘을 다툰다. 한글이 들어 있어 한글 글꼴로 */}
+        {/* 프로젝트 이름은 색만 — 굵게까지 하면 제목과 힘을 다툰다. 한글이 들어 있어 한글 폰트로 */}
         <div className="flex gap-2.5 font-sans text-xs tabular-nums text-muted">
           {repo && <ProjectTag repo={repo} />}
           <span>{date}</span>

@@ -1,5 +1,5 @@
 /**
- * 다이어그램 라벨의 글자 크기와 줄 나눔을 실제 글꼴 폭으로 정한다 (12/11).
+ * 다이어그램 라벨의 글자 크기와 줄 나눔을 실제 폰트 폭으로 정한다 (12/11).
  *
  * 전에는 글자마다 정해 둔 폭(한글 1, 숫자 0.62…)으로 어림해 크기를 줄이고 줄바꿈은 브라우저(keep-all·pretty)에
  * 맡겼다. 어림이 틀리면 칸에 들어갈 라벨이 "마지막 지역 / 하나"처럼 단어 하나만 다음 줄로 떨어지거나, 필요 없이
@@ -16,7 +16,7 @@ import { breakAfter, gluedBreak } from "../../scripts/shorts-types";
 
 let ctx: CanvasRenderingContext2D | null = null;
 
-/** 글자 폭(px). 브라우저가 아니면(타입 검사·노드) 굵은 글꼴 어림값으로 */
+/** 글자 폭(px). 브라우저가 아니면(타입 검사·노드) 굵은 폰트 어림값으로 */
 export function textWidth(text: string, size: number, weight = 700, family = FONT_SANS): number {
   if (typeof document === "undefined") {
     let n = 0;

@@ -60,7 +60,7 @@ const ONE_LINES_FILE = path.join(process.cwd(), "content", "one-lines.json");
 /* ---------- 코드 읽기 ---------- */
 
 /**
- * 읽지 않는 경로 — 남이 만든 코드, 빌드 결과, 그림·글꼴 같은 바이너리. 점으로 시작하는
+ * 읽지 않는 경로 — 남이 만든 코드, 빌드 결과, 그림·폰트 같은 바이너리. 점으로 시작하는
  * 폴더(.claude, .github …)는 도구 설정이고 docs/는 시안·문서라 무엇을 만드는지와 다르다 —
  * vibelog로 시험했을 때 .claude 안의 시안 index.html이 맨 먼저 읽혔다.
  */

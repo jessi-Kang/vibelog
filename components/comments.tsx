@@ -172,7 +172,7 @@ function NameMenu({ name, items, label }: { name: ReactNode; items: MenuItem[]; 
 
 /* ---------- 작은 조각 ---------- */
 
-/** 한글 작은 표시 — 한글 글꼴, 높이 19px, 가운데 */
+/** 한글 작은 표시 — 한글 폰트, 높이 19px, 가운데 */
 function Pill({ children, tone }: { children: ReactNode; tone: "accent" | "muted" }) {
   return (
     <span

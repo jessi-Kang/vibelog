@@ -113,7 +113,7 @@ export const FIG_COLOR_TOKENS = [
   "danger",
 ] as const;
 
-/** 글꼴도 토큰 둘뿐 */
+/** 폰트도 토큰 둘뿐 */
 export const FIG_FONTS = ["var(--font-sans)", "var(--font-mono)"] as const;
 
 /** 파싱·검증을 통과한 뒤의 그림. 화면은 이것만 본다 */

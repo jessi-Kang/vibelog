@@ -559,7 +559,7 @@ export function PostClient({
       {/* 메타 줄은 두 묶음이다 — "누구의 언제"(프로젝트 · 날짜)와 "얼마나"(커밋·day).
           묶음 안은 끊지 않고 묶음째로만 줄을 바꾼다. 한 줄로 이어 두던 때는 320에서
           "· day 29"만 다음 줄로 떨어져 애매한 두 줄이 됐다 (12/12). 한글이 섞여 고정폭
-          글꼴을 쓰지 않는다 — 고정폭 글꼴에는 한글이 없어 글자 사이가 벌어졌다 */}
+          폰트를 쓰지 않는다 — 고정폭 폰트에는 한글이 없어 글자 사이가 벌어졌다 */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-sans text-xs tabular-nums text-muted">
         <span className="flex flex-wrap items-center gap-x-1.5 whitespace-nowrap">
           <Link
@@ -777,7 +777,7 @@ export function PostClient({
               {/* 그 밖의 소식 — 이야기 하나에 못 담은 큰 작업 (docs/post-other-work.html A안). 본문 이야기(뭘 했나→왜→삽질→다음)가 끝난 뒤, git log 바로 위에 둔다 —
                   "왜" 위에 두었더니 이야기가 끊겼다. 소식마다
                   굵은 첫 문장이 무엇이 생겼나, 끝의 기울임(_커밋 25개_)이 든 커밋 수다 — 기울임은 이
-                  섹션에서만 작은 회색 글자로 그린다. 한글이 섞여 고정폭 글꼴을 쓰지 않는다 */}
+                  섹션에서만 작은 회색 글자로 그린다. 한글이 섞여 고정폭 폰트를 쓰지 않는다 */}
               {!post.intro && s.news && (
                 <div className="[&_em]:ml-1.5 [&_em]:whitespace-nowrap [&_em]:font-sans [&_em]:text-xs [&_em]:tabular-nums [&_em]:not-italic [&_em]:text-muted [&_strong]:text-ink">
                   <H id="news">{headings.news}</H>

@@ -1,5 +1,5 @@
 // remocn (MIT, https://github.com/Remocn/remocn) 에서 복사해 고쳐 쓴다 — 10/11 시안용.
-// 고친 것: 글꼴을 이 채널 글꼴로(한글은 Noto Sans KR, 코드는 JetBrains Mono), 한글 자간 0, 색·크기를 밖에서 받게.
+// 고친 것: 폰트를 이 채널 폰트로(한글은 Noto Sans KR, 코드는 JetBrains Mono), 한글 자간 0, 색·크기를 밖에서 받게.
 
 import { Easing, interpolate, useCurrentFrame } from "remotion";
 import { FONT_SANS } from "../theme";

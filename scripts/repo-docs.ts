@@ -40,7 +40,7 @@ const MIN_COVER = 0.25;
 
 /** 플레이어가 직접 찾아야 하는 것을 말하는 문단 */
 const SPOILER = /정답|범인|진범|스포일러|반전|결말|엔딩|culprit|spoiler|\bending\b/i;
-/** AI에게 주는 지시(CLAUDE.md 등), 글 재료로 따로 읽는 세션 요약, 글꼴 라이선스 */
+/** AI에게 주는 지시(CLAUDE.md 등), 글 재료로 따로 읽는 세션 요약, 폰트 라이선스 */
 const NOT_DOC = /(^|\/)(claude|agents|gemini)\.md$|(^|\/)(devlog|worklog|content)\/|licen[cs]e/i;
 /** 파일 이름과 경로 */
 const FILE_REF = /(?=[\d./-]*[a-z_@])[\w@.-]*(?:\/[\w@.-]+)+|\b[\w-]+\.(?:[cm]?[jt]sx?|json|md|png|jpe?g|webp|svg|css|html|py|sh|ya?ml|mp3|wav)\b/gi;
