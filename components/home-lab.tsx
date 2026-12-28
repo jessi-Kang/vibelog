@@ -18,7 +18,7 @@ import { useLang } from "./lang";
 import { Card, EmptyState, SectionHeader, recentAside } from "./ui";
 import { ProjectIcon } from "./project-icon";
 import { firstSentence } from "@/lib/project-name";
-import { AnonCard, CardMeta, LatestPanel, LOCK } from "./vibelog";
+import { AnonCard, CardMeta, LEAD_SPAN, LatestPanel, LOCK, PANEL_GRID, cardPanel } from "./vibelog";
 import { HiddenChip, HiddenCount, usePrivate } from "./private-data";
 
 export function HomeLab({
@@ -50,7 +50,7 @@ export function HomeLab({
   const hiddenLogs = new Map(
     privCards.filter((t) => !t.hiddenTopic && t.visibleLogs != null && t.logs > t.visibleLogs).map((t) => [t.slug, t.logs - (t.visibleLogs ?? 0)] as const),
   );
-  const topics = [...bySlug.values()].sort((a, b) => b.lastNote.localeCompare(a.lastNote) || a.name.localeCompare(b.name));
+  const topics = [...bySlug.values()].sort((a, b) => b.lastNote.localeCompare(a.lastNote));
   const [today, setToday] = useState(buildDate);
   useEffect(() => setToday(todayKst()), []);
   if (topics.length === 0) {
@@ -73,14 +73,16 @@ export function HomeLab({
   const hiddenNote = (t: LabCard) => <HiddenCount n={hiddenLogs.get(t.slug) ?? 0} />;
   // 프로젝트·채널 칸과 같은 갈래: 최근 7일 메모가 있는 주제는 카드, 나머지는 접힌 목록 (lib/commit-hours.ts splitResting)
   const { shown, rest, collapse } = splitResting(topics, (t) => t.lastNote, today);
+  // 홀수면 맨 앞(가장 최근) 카드가 두 열을 다 쓴다 — 프로젝트 칸과 같다. 순서는 이미 최근 것부터다
+  const panelOf = (i: number) => cardPanel({ lead: i === 0 && shown.length % 2 === 1, listPage: wide, oneColumn: true });
   return (
     <section className="flex flex-col gap-3.5">
       <SectionHeader level={level} title={en ? "Lab" : "실험실"} aside={recentAside(topics.length, en)} />
-      <div className="grid grid-cols-1 gap-[18px] empty:hidden md:grid-cols-2 md:[&>*:only-child]:col-span-2 lg:grid-cols-1">
-        {shown.map((t) => t.anon ? (
+      <div className={`grid grid-cols-1 gap-[18px] empty:hidden md:grid-cols-2 lg:grid-cols-1 ${LEAD_SPAN.tablet}`}>
+        {shown.map((t, i) => { const panel = panelOf(i); return t.anon ? (
           <AnonCard
             key={t.slug}
-            wide={wide}
+            panel={panel}
             name={name(t)}
             meta={
               <CardMeta
@@ -93,7 +95,7 @@ export function HomeLab({
           <Card
             key={t.slug}
             className={`relative h-full px-5 py-[18px] transition-colors duration-150 hover:border-line-strong ${
-              wide ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-8" : ""
+              panel ? PANEL_GRID[panel] : ""
             }`}
           >
             <div className="flex h-full flex-col gap-2.5">
@@ -123,9 +125,9 @@ export function HomeLab({
                 </span>
               </div>
             </div>
-            {wide && <LatestPanel latest={t.latest} label={{ ko: "최근 랩로그", en: "Latest lab log" }} />}
+            {panel && <LatestPanel at={panel} latest={t.latest} label={{ ko: "최근 랩로그", en: "Latest lab log" }} />}
           </Card>
-        ))}
+        ); })}
       </div>
       {collapse && (
         <Card className={shown.length > 0 ? "mt-1.5 p-0" : "p-0"}>

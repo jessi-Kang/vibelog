@@ -12,7 +12,7 @@ import Link from "@/components/intent-link";
 import { useEffect, useState } from "react";
 import { splitResting, todayKst } from "@/lib/commit-hours";
 import { firstSentence } from "@/lib/project-name";
-import { AnonCard, CardMeta, LatestPanel, LOCK } from "./vibelog";
+import { AnonCard, CardMeta, LEAD_SPAN, LatestPanel, LOCK, PANEL_GRID, cardPanel } from "./vibelog";
 import type { ChannelCard } from "@/lib/content";
 import { CHANNEL_ICONS, PLATFORM_NAME } from "@/lib/channels";
 import { humanizeLastActive } from "@/lib/format";
@@ -95,14 +95,16 @@ export function HomeChannels({
   // 프로젝트 칸과 같은 갈래(12/12 A안): 최근 7일 게시물이 있는 채널은 카드, 나머지는 접힌 목록.
   // 접는 기준은 프로젝트·실험실 칸과 같다 (lib/commit-hours.ts splitResting)
   const { shown, rest, collapse } = splitResting(channels, (c) => c.lastPost, today);
+  // 홀수면 맨 앞(가장 최근) 카드가 두 열을 다 쓴다 — 프로젝트 칸과 같다. 순서는 이미 최근 것부터다
+  const panelOf = (i: number) => cardPanel({ lead: i === 0 && shown.length % 2 === 1, listPage: wide, oneColumn: true });
   return (
     <section className="flex flex-col gap-3.5">
       {header}
-      <div className="grid grid-cols-1 gap-[18px] empty:hidden md:grid-cols-2 md:[&>*:only-child]:col-span-2 lg:grid-cols-1">
-        {shown.map((c) => c.anon ? (
+      <div className={`grid grid-cols-1 gap-[18px] empty:hidden md:grid-cols-2 lg:grid-cols-1 ${LEAD_SPAN.tablet}`}>
+        {shown.map((c, i) => { const panel = panelOf(i); return c.anon ? (
           <AnonCard
             key={c.slug}
-            wide={wide}
+            panel={panel}
             name={name(c)}
             meta={<><span className="whitespace-nowrap">{platform(c)}</span><CardMeta lead={c.lastPost ? weekLine(c) : undefined} date={lastActive(c)} /></>}
           />
@@ -110,7 +112,7 @@ export function HomeChannels({
           <Card
             key={c.slug}
             className={`relative h-full px-5 py-[18px] transition-colors duration-150 hover:border-line-strong ${
-              wide ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-8" : ""
+              panel ? PANEL_GRID[panel] : ""
             }`}
           >
             <div className="flex h-full flex-col gap-2.5">
@@ -131,9 +133,9 @@ export function HomeChannels({
                 </span>
               </div>
             </div>
-            {wide && <LatestPanel latest={c.latest} label={{ ko: "최근 채널로그", en: "Latest channel log" }} />}
+            {panel && <LatestPanel at={panel} latest={c.latest} label={{ ko: "최근 채널로그", en: "Latest channel log" }} />}
           </Card>
-        ))}
+        ); })}
       </div>
       {collapse && (
         <Card className={shown.length > 0 ? "mt-1.5 p-0" : "p-0"}>

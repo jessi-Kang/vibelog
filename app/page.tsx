@@ -16,6 +16,7 @@ import {
   getChannelPostTimes,
   getDevlogs,
   getAllProjects,
+  getLatestLogs,
   getProjectCards,
   getRecordTimes,
   getRunLog,
@@ -193,7 +194,7 @@ export default function Home() {
       <div className="flex flex-col gap-10 lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-10">
         {/* 채널 칸은 프로젝트 바로 아래 — 같은 왼쪽 열 (시안 B안) */}
         <div className="flex flex-col gap-10">
-          <HomeProjects projects={projects} buildDate={todayKST()} />
+          <HomeProjects projects={projects} buildDate={todayKST()} latest={getLatestLogs()} />
           <HomeChannels channels={getChannelList()} buildDate={todayKST()} />
           <HomeLab topics={getLabList()} buildDate={todayKST()} />
         </div>

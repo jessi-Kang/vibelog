@@ -346,6 +346,8 @@ async function updateProjects(
     )
       .toISOString()
       .slice(0, 10),
+    // 마지막 사람 커밋 시각 — 카드가 홀수일 때 한 줄을 다 쓸 카드를 고른다 (lib/commit-hours.ts leadFirst)
+    ...(a.commitTimes.length ? { lastWorkAt: [...a.commitTimes].sort().at(-1) } : {}),
     weekCommits: a.weekCommits,
     todayCommits: a.todayCommits,
     totalCommits: a.totalCommits,

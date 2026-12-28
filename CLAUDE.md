@@ -103,6 +103,7 @@ lib/has-fail.ts             삽질 섹션에 이야기가 있나 — 글 페이�
 lib/work-branch.ts          어느 브랜치를 읽나 — 기본 브랜치가 아니라 사람 커밋이 가장 최근인 브랜치. 수집이 정해 projects.json `branch`에 적고(기본과 다를 때만), 홈·프로젝트의 실시간 커밋 수도 그 브랜치를 센다
 lib/bot-commit.ts           봇 커밋 판정 — 글 재료 고르기와 홈·프로젝트의 커밋 수가 같이 쓴다 (커밋 수는 사람 커밋만)
 lib/commit-hours.ts         홈 통계·잔디 셈 + 최근 7일 판정(activeThisWeek) — 카드 접기와 "만드는 중"이 같이 쓴다
+                            카드가 홀수면 가장 최근에 작업한 카드가 첫 줄을 다 쓴다 (12/28, 프로젝트·채널·실험실 공통, `leadFirst`·`cardPanel`) — 셋일 때 마지막 칸이 비었다. 프로젝트는 봇 커밋을 뺀 마지막 커밋 시각(projects.json `lastWorkAt`)으로 고르고, 넓게 펴진 카드는 오른쪽에 최근 글을 둔다
 lib/project-color.ts        프로젝트 식별색 9색 — 파이프라인이 projects.json에 한 번 적으면 바꾸지 않고, 새 프로젝트는 빈 색을 받는다
 lib/public-homepage.ts      사이트 주소는 live일 때만 화면에 — 홈 카드 "열기"·프로젝트 페이지
 scripts/homepage.ts         live 전 사이트 주소를 공개 파일에 남기지 않고 녹화 때만 찾아 쓴다 (.private/는 커밋 안 함)

@@ -50,6 +50,8 @@ export interface Project {
   homepage?: string;
   language?: string;
   lastActivity: string; // ISO date
+  /** 마지막 사람 커밋 시각(ISO) — 최근 며칠 안에 없으면 비어 있다. lastActivity는 봇 커밋도 센다 */
+  lastWorkAt?: string;
   weekCommits?: number; // collect 단계에서 계산
   todayCommits?: number; // 오늘(KST) 커밋 수 — 홈 "오늘 커밋"
   countsDate?: string; // 위 카운트들의 기준 날짜(KST) — 자정 지나면 화면이 0으로 판정
@@ -484,6 +486,8 @@ export function getProjectCards(): Project[] {
         stack: p.stack ?? [],
         repoUrl: "",
         lastActivity: p.lastActivity,
+        // 익명 카드에는 날짜까지만 싣는다
+        ...(p.lastWorkAt ? { lastWorkAt: p.lastWorkAt.slice(0, 10) } : {}),
         alias: a,
         anon: true,
       };
@@ -491,10 +495,22 @@ export function getProjectCards(): Project[] {
   return [...shown, ...anon].sort((a, b) => b.lastActivity.localeCompare(a.lastActivity));
 }
 
+/** 프로젝트마다 가장 최근 글 하나 — 넓은 카드 오른쪽 칸. 소개 글은 그날 한 일이 아니라 뺀다 */
+export function getLatestLogs(): Record<string, { href: string; date: string; dateEn: string; title: string; titleEn?: string }> {
+  const latest: ReturnType<typeof getLatestLogs> = {};
+  // 목록은 최신순이라 처음 만난 것이 최근이다
+  for (const d of getDevlogs()) {
+    if (d.intro || d.channel || d.lab || latest[d.repo]) continue;
+    latest[d.repo] = { href: postPath(d), date: fmtDate(d.date), dateEn: fmtDate(d.date, "en"), title: d.title, titleEn: d.titleEn };
+  }
+  return latest;
+}
+
 export function getProject(slug: string, opts: ContentOpts = {}): Project | undefined {
   return getProjects(opts).find((p) => p.slug === slug);
 }
 
+import { fmtDate } from "./format";
 export { DOW, fmtDate, fmtShort, humanizeLastActive } from "./format";
 
 /* ---------- devlogs ---------- */
@@ -1103,7 +1119,8 @@ export function getChannelCards(opts: ContentOpts = {}): ChannelCard[] {
         ...(last ? { latest: { href: postPath(last), date: fmtShortDate(last.date), title: last.title, ...(last.titleEn ? { titleEn: last.titleEn } : {}) } } : {}),
       };
     })
-    .sort((a, b) => b.lastPost.localeCompare(a.lastPost));
+    // 같은 날이면 나중에 올린 채널이 앞이다
+    .sort((a, b) => b.lastPost.localeCompare(a.lastPost) || (times.get(b.slug)?.at(-1) ?? "").localeCompare(times.get(a.slug)?.at(-1) ?? ""));
 }
 
 /** 실험실 목록·홈 "실험실" 칸 — 주제마다. 글이 없는 주제도 보인다 (메모가 모이는 중이라는 것을 보여 준다) */
@@ -1213,7 +1230,10 @@ export function getLabCards(opts: ContentOpts = {}): LabCard[] {
         ...(mine[0] ? { latest: { href: postPath(mine[0]), date: fmtShortDate(mine[0].date), title: mine[0].title, ...(mine[0].titleEn ? { titleEn: mine[0].titleEn } : {}) } } : {}),
       };
     })
-    .sort((a, b) => b.lastNote.localeCompare(a.lastNote) || a.name.localeCompare(b.name));
+    .sort((a, b) => {
+      const at = (t: LabCard) => labNoteTimes(t.slug, opts.all).at(-1) ?? "";
+      return b.lastNote.localeCompare(a.lastNote) || at(b).localeCompare(at(a)) || a.name.localeCompare(b.name);
+    });
 }
 
 /**
@@ -1268,7 +1288,7 @@ export function getLabList(): LabCard[] {
         anon: true,
       };
     });
-  return [...shown, ...anon].sort((a, b) => b.lastNote.localeCompare(a.lastNote) || a.name.localeCompare(b.name));
+  return [...shown, ...anon].sort((a, b) => b.lastNote.localeCompare(a.lastNote));
 }
 
 /** 채널의 작업 기록 가운데 공개된 채널로그가 재료로 쓴 것 — 최근 것부터 (lib/worklog.ts). 아직 글에 들어가지 않은 기록은 브라우저가 따로 받는다 */

@@ -12,12 +12,12 @@
 import { ev } from "@/lib/track";
 import Link from "@/components/intent-link";
 import { useEffect, useState } from "react";
-import { splitResting, todayKst } from "@/lib/commit-hours";
+import { leadFirst, splitResting, todayKst } from "@/lib/commit-hours";
 import type { Project } from "@/lib/content";
 import { humanizeLastActive } from "@/lib/format";
 import { useLang } from "./lang";
 import { Card, SectionHeader, EmptyState, recentAside } from "./ui";
-import { LOCK, ProjectCard, type ProjectLatest } from "./vibelog";
+import { LEAD_SPAN, LOCK, ProjectCard, cardPanel, type ProjectLatest } from "./vibelog";
 import { ProjectIcon } from "./project-icon";
 import { projectColor } from "@/lib/project-color";
 import { HiddenChip, usePrivate } from "./private-data";
@@ -27,12 +27,15 @@ export function HomeProjects({
   projects,
   buildDate,
   latest,
+  wide = false,
   level = 2,
 }: {
   /** 목록 페이지(/projects 등)에서는 이 칸 제목이 페이지 제목(h1)이다 */
   level?: 1 | 2;
   projects: Project[];
-  /** 프로젝트 목록 페이지만 — 카드가 한 줄을 다 쓰므로 오른쪽 칸에 최근 글을 둔다. 홈은 반쪽 칸이라 넘기지 않는다 */
+  /** 프로젝트 목록 페이지 — 홈은 넓은 화면에서 반쪽 칸이다 */
+  wide?: boolean;
+  /** 한 줄을 다 쓰는 카드의 오른쪽 칸에 두는 최근 글 */
   latest?: Record<string, ProjectLatest>;
   /** 빌드한 날(KST) — 첫 화면은 이 날짜로 갈라 서버·브라우저가 같게 그린다 */
   buildDate: string;
@@ -48,7 +51,9 @@ export function HomeProjects({
   // 펼쳐진 채 남으므로, 화면이 뜬 뒤 방문자의 오늘로 다시 구분한다
   const [today, setToday] = useState(buildDate);
   useEffect(() => setToday(todayKst()), []);
-  const { shown, rest, collapse } = splitResting(projects, (p) => p.lastActivity, today);
+  const { shown: active, rest, collapse } = splitResting(projects, (p) => p.lastActivity, today);
+  const shown = leadFirst(active, (p) => p.lastWorkAt);
+  const oneColumn = projects.length <= 6;
 
   return (
     <section className="flex flex-col gap-3.5">
@@ -72,12 +77,12 @@ export function HomeProjects({
         // 스택 여덟 개가 들어오자 320px 화면에서 카드가 616px로 벌어져 홈이
         // 가로로 300px 넘쳤다 (9/20 실측). minmax(0,1fr)이 폭을 화면에 묶는다.
         <div
-          className={`grid grid-cols-1 gap-[18px] empty:hidden md:grid-cols-2 md:[&>*:only-child]:col-span-2 ${
-            projects.length > 6 ? "lg:grid-cols-2" : "lg:grid-cols-1"
+          className={`grid grid-cols-1 gap-[18px] empty:hidden md:grid-cols-2 ${
+            oneColumn ? `lg:grid-cols-1 ${LEAD_SPAN.tablet}` : LEAD_SPAN.always
           }`}
         >
-          {shown.map((p) => (
-            <ProjectCard key={p.slug} project={p} wide={Boolean(latest) && projects.length <= 6} latest={latest?.[p.slug]} />
+          {shown.map((p, i) => (
+            <ProjectCard key={p.slug} project={p} panel={cardPanel({ lead: i === 0 && shown.length % 2 === 1, listPage: wide, oneColumn })} latest={latest?.[p.slug]} />
           ))}
         </div>
       )}
