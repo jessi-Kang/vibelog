@@ -347,24 +347,31 @@ export async function getMergedPRs(
     // 개수로 자르지 않는다 — 10개에서 자르던 때 하루 PR이 10개를 넘으면 숫자가 10에 멈췄고,
     // 커밋을 PR로 묶을 때 잘린 PR의 커밋은 묶이지 않는다. 모델에 넘길 때만 MAX_PRS로 자른다
     const merged = data.filter((p) => p.merged_at && p.merged_at >= since);
-    return await Promise.all(
-      merged.map(async (p) => {
-        const inner = await octokit.rest.pulls
-          .listCommits({ owner, repo, pull_number: p.number, per_page: 100 })
-          .then((r) => r.data.map((c) => ({ sha: c.sha, message: c.commit.message })))
-          .catch(() => [] as { sha: string; message: string }[]);
-        const shas = [...new Set([...(p.merge_commit_sha ? [p.merge_commit_sha] : []), ...inner.map((c) => c.sha)])];
-        const commits = inner.filter((c) => !/^Merge (branch|remote-tracking branch|pull request)/.test(c.message));
-        return {
-          number: p.number,
-          title: p.title,
-          body: (p.body ?? "").slice(0, 2000),
-          mergedAt: p.merged_at as string,
-          shas,
-          commits,
-        };
-      }),
-    );
+    // 다섯 개씩 나눠 묻는다. PR이 수십 개인 날 한꺼번에 물으면 GitHub가 429로 거절한다 (12/24)
+    const out: RepoPR[] = [];
+    for (let i = 0; i < merged.length; i += 5) {
+      out.push(
+        ...(await Promise.all(
+          merged.slice(i, i + 5).map(async (p) => {
+            const inner = await octokit.rest.pulls
+              .listCommits({ owner, repo, pull_number: p.number, per_page: 100 })
+              .then((r) => r.data.map((c) => ({ sha: c.sha, message: c.commit.message })))
+              .catch(() => [] as { sha: string; message: string }[]);
+            const shas = [...new Set([...(p.merge_commit_sha ? [p.merge_commit_sha] : []), ...inner.map((c) => c.sha)])];
+            const commits = inner.filter((c) => !/^Merge (branch|remote-tracking branch|pull request)/.test(c.message));
+            return {
+              number: p.number,
+              title: p.title,
+              body: (p.body ?? "").slice(0, 2000),
+              mergedAt: p.merged_at as string,
+              shas,
+              commits,
+            };
+          }),
+        )),
+      );
+    }
+    return out;
   } catch {
     return [];
   }
@@ -578,11 +585,28 @@ async function pickHomepage(
   return homepage || null;
 }
 
+/** 다시 묻기 전에 기다릴 시간(ms). 다시 물어도 소용없는 오류면 null */
+export function retryWaitMs(err: unknown, attempt: number): number | null {
+  if (attempt >= 2) return null;
+  const e = err as { status?: number; response?: { headers?: Record<string, string | number | undefined> } };
+  const status = e.status ?? 0;
+  const after = Number(e.response?.headers?.["retry-after"]);
+  if (status === 429 || (status === 403 && after > 0)) {
+    const sec = after > 0 ? after : 10 * (attempt + 1);
+    return sec <= 60 ? sec * 1000 : null;
+  }
+  return status >= 500 ? 2000 * (attempt + 1) : null;
+}
+
 /**
  * GitHub를 부르는 클라이언트 — 서버 쪽 오류(5xx)는 두 번까지 다시 묻는다.
  * GitHub가 커밋 목록 한 번에 500을 돌려준 것만으로 30분짜리 인식 실행 전체가
  * 실패로 끝나고 실패 메일이 왔다 (10/14 02:00, Anchor 커밋 목록). 잠깐 난 오류라
  * 몇 초 뒤 다시 물으면 된다. 4xx(권한·없음)는 다시 물어도 같으므로 그대로 던진다.
+ *
+ * 짧은 시간에 너무 많이 물었다는 거절(429, retry-after가 붙은 403)은 GitHub가 적어 준 시간만큼
+ * 기다렸다가 다시 묻는다. 12/24에 PR 17개의 커밋 목록이 429로 빠졌다. 1분 넘게 기다리라고 하면
+ * 던진다 (시간당 한도를 다 쓴 것이라 이 실행 안에서는 풀리지 않는다)
  */
 export function githubClient(): Octokit {
   const octokit = new Octokit({ auth: process.env.GH_PAT || process.env.GITHUB_TOKEN || undefined });
@@ -591,9 +615,9 @@ export function githubClient(): Octokit {
       try {
         return await request(options);
       } catch (err) {
-        const status = (err as { status?: number }).status ?? 0;
-        if (status < 500 || attempt >= 2) throw err;
-        await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
+        const wait = retryWaitMs(err, attempt);
+        if (wait === null) throw err;
+        await new Promise((r) => setTimeout(r, wait));
       }
     }
   });

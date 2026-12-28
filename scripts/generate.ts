@@ -634,7 +634,7 @@ export async function translateLine(ko: string): Promise<string> {
   const client = new Anthropic();
   // 한 줄 번역 — 큰 모델이 필요 없다
   const response = await createInOrder(client, HAIKU_MODELS, {
-    max_tokens: 300,
+    max_tokens: 2000,
     system:
       "Translate the given Korean text to natural, concise English. " +
       "It is a one-line project description. Output only the translation.",
@@ -671,7 +671,8 @@ export async function translateCommitLines(lines: string[]): Promise<string[]> {
   }
   const client = new Anthropic();
   const response = await createInOrder(client, HAIKU_MODELS, {
-    max_tokens: 2000,
+    // 생각하는 토큰도 상한에 들어간다. 2000이던 때는 생각만 하다 끝나 답이 빈 묶음이 있었다 (12/25, 커밋 37개)
+    max_tokens: 8000,
     system:
       "Translate each Korean git commit message to concise natural English. " +
       "Keep conventional-commit prefixes (feat:, fix:, chore:, …), code terms " +

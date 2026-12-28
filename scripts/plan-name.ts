@@ -89,7 +89,7 @@ export async function planNameIfChanged(
   if (!parts.length) return { status: "none", planSha };
 
   const res = await createInOrder(new Anthropic(), HAIKU_MODELS, {
-    max_tokens: 200,
+    max_tokens: 2000, // 생각하는 토큰도 들어간다 (scripts/generate.ts translateCommitLines)
     system: SYSTEM,
     messages: [{ role: "user", content: parts.join("\n\n") }],
   });

@@ -618,7 +618,7 @@ async function iconsOnly(): Promise<{ text: string; textEn?: string }[]> {
     if (p.icon || typeof p.about !== "string") continue;
     const res = await client.messages.create({
       model: "claude-sonnet-5-5",
-      max_tokens: 300,
+      max_tokens: 2000, // 생각하는 토큰도 들어간다 (scripts/generate.ts translateCommitLines)
       messages: [
         {
           role: "user",
