@@ -330,7 +330,7 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "화면 속 글자를 먼저 찾고, 없으면 낭독기용 그림 이름을, 그것도 없으면 가장 큰 그림을 가리키는 차례",
+  "alt": "화면 속 글자를 먼저 찾고, 없으면 스크린 리더용 그림 이름을, 그것도 없으면 가장 큰 그림을 가리키는 차례",
   "altEn": "The recording looks for on-screen text first, then a picture's screen-reader name, then falls back to the largest picture",
   "caption": "글자 없는 도장 그림은 마지막 순서인 가장 큰 그림 찾기에서 잡혀요",
   "captionEn": "A stamp with no text is caught at the last step, by picking the largest image",
@@ -344,7 +344,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "글자, 낭독기용 그림 이름, 가장 큰 그림 순서로 찾는 차례"
+     "text": "글자, 스크린 리더용 그림 이름, 가장 큰 그림 순서로 찾는 차례"
     },
     {
      "tag": "rect",
@@ -421,7 +421,7 @@
       "font-size": "16",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "낭독기용 그림 이름"
+     "text": "스크린 리더용 그림 이름"
     },
     {
      "tag": "line",

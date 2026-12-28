@@ -2,7 +2,7 @@
 /**
  * 개인정보처리방침 (12/15) — 유튜브 성과를 읽는 Google OAuth 앱을 프로덕션으로 게시하려면 동의 화면에 이 주소가 있어야 한다.
  * 실제로 받는 것만 적는다: 댓글 로그인(lib/comments.ts·auth.ts), 방문 통계(components/analytics.tsx), 방문 행동 기록(lib/track.ts),
- * 채널 성과(scripts/channel-insights*.ts)·구글 검색 성과(scripts/channel-search.ts), 유튜브 재생기(youtube-nocookie). 받는 것이 바뀌면 여기도 고친다
+ * 채널 성과(scripts/channel-insights*.ts)·구글 검색 성과(scripts/channel-search.ts), 유튜브 플레이어(youtube-nocookie). 받는 것이 바뀌면 여기도 고친다
  */
 import { useLang } from "@/components/lang";
 import { HighlightText } from "@/components/highlight-text";
@@ -28,7 +28,7 @@ const SECTIONS: { id: string; title: L; body: L[]; links?: { href: string; label
         en: "This site also keeps its own record of what happens during a visit: which pages were opened and how far they were read, which cards and tabs were pressed, how much of a video was watched, and which site the visit came from. ==A visit is told apart only by a random number that is deleted when the tab closes.== No cookies, IP addresses, browser details or search words are stored, and records are deleted after 13 months.",
       },
       {
-        ko: "채널 게시물의 유튜브 영상은 쿠키를 남기지 않는 유튜브 재생기(youtube-nocookie.com)로 띄웁니다. 재생을 누르면 영상은 유튜브에서 받아 옵니다.",
+        ko: "채널 게시물의 유튜브 영상은 쿠키를 남기지 않는 유튜브 플레이어(youtube-nocookie.com)로 띄웁니다. 재생을 누르면 영상은 유튜브에서 받아 옵니다.",
         en: "YouTube videos in channel posts play in YouTube's privacy-enhanced player (youtube-nocookie.com). When you press play, the video is loaded from YouTube.",
       },
     ],

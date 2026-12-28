@@ -452,9 +452,9 @@
  {
   "section": "next",
   "after": 0,
-  "alt": "지금은 기기가 보낸 기록을 그대로 믿지만, 다음에는 서버가 기록을 확인한 뒤에 순위표에 올립니다.",
+  "alt": "지금은 기기가 보낸 기록을 그대로 믿지만, 다음에는 서버가 기록을 확인한 뒤에 랭킹에 올립니다.",
   "altEn": "Right now records from the device are taken on trust; next, the server checks them before they reach a leaderboard.",
-  "caption": "순위표 앞에 서버 확인을 한 단계 넣을 계획이에요",
+  "caption": "랭킹 앞에 서버 확인을 한 단계 넣을 계획이에요",
   "captionEn": "The plan is a server check in front of the leaderboard",
   "node": {
    "tag": "svg",
@@ -466,7 +466,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "지금은 기기의 기록을 그대로 받고, 다음에는 서버가 확인한 뒤 순위표로"
+     "text": "지금은 기기의 기록을 그대로 받고, 다음에는 서버가 확인한 뒤 랭킹으로"
     },
     {
      "tag": "text",
@@ -675,7 +675,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "순위표"
+     "text": "랭킹"
     }
    ]
   },
