@@ -1,8 +1,6 @@
 import { PageContainer } from "@/components/page-container";
 import { HomeStats } from "@/components/home-stats";
-import { HomeProjects } from "@/components/home-projects";
-import { HomeChannels } from "@/components/home-channels";
-import { HomeLab } from "@/components/home-lab";
+import { HomeMixed } from "@/components/home-mixed";
 import { HomeRecent } from "@/components/home-recent";
 import { T } from "@/components/lang";
 import { Arrow, EmptyState, SectionHeader } from "@/components/ui";
@@ -102,7 +100,7 @@ export default function Home() {
     </section>
   );
 
-  // 폰에서는 최근 로그가 통계 바로 아래에 온다 — 프로젝트·채널·실험실 칸과 실행 기록을 다 지나야
+  // 폰에서는 최근 로그가 통계 바로 아래에 온다 — 프로젝트·채널·실험실 카드와 실행 기록을 다 지나야
   // 글이 나왔다 (12/15). 오른쪽 열이 폰에서는 contents라 이 칸만 맨 앞으로 끌어올리고 실행 기록은 맨 끝에 남는다
   const recentSection = (
     <section className="order-first flex flex-col gap-3.5 md:order-none">
@@ -192,12 +190,14 @@ export default function Home() {
           갈려 블록이 위로 치우쳐 보였다. 선을 섹션에 두면
           양쪽 거리를 여기서 같게 줄 수 있다 */}
       <div className="flex flex-col gap-10 lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-10">
-        {/* 채널 칸은 프로젝트 바로 아래 — 같은 왼쪽 열 (시안 B안) */}
-        <div className="flex flex-col gap-10">
-          <HomeProjects projects={projects} buildDate={todayKST()} latest={getLatestLogs()} />
-          <HomeChannels channels={getChannelList()} buildDate={todayKST()} />
-          <HomeLab topics={getLabList()} buildDate={todayKST()} />
-        </div>
+        {/* 프로젝트·채널·실험실을 한 칸에 최근 활동순으로 (12/28 시안 A안). 종류별 목록은 메뉴에 있다 */}
+        <HomeMixed
+          projects={projects}
+          channels={getChannelList()}
+          topics={getLabList()}
+          latest={getLatestLogs()}
+          buildDate={todayKST()}
+        />
         {/* md:items-start는 md 2열 그리드용 — lg 세로 flex에서는 stretch로 되돌려야 카드 폭이 열에 맞는다 */}
         {/* 최근 로그가 실행 기록보다 먼저다 — 데스크톱에서 실행 기록 판이 위에 있어 글이 첫 화면 밖으로 밀렸다 (12/15) */}
         <div className="contents md:grid md:grid-cols-2 md:items-start md:gap-6 lg:flex lg:flex-col lg:items-stretch lg:gap-12">

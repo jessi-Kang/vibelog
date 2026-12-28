@@ -13,29 +13,10 @@ import { fmtKstStamp, fmtNum, humanizeLastActive } from "@/lib/format";
 import { projectColor } from "@/lib/project-color";
 import { T, useLang } from "./lang";
 import { firstSentence, projectBlurb, projectIconOf, projectName } from "@/lib/project-name";
+import type { ProjectIcon as Icon } from "@/lib/project-icon";
 import { ProjectIcon } from "./project-icon";
 import { Arrow, Card, MonoMeta, StatusBadge } from "./ui";
 import { HiddenChip, usePrivate } from "./private-data";
-
-/** 자물쇠 (Tabler lock) — 미공개 프로젝트 카드 */
-function LockIcon({ size = 20 }: { size?: number }) {
-  return (
-    <svg
-      aria-hidden
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="block shrink-0"
-    >
-      <path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zm6 3a1 1 0 1 0 2 0a1 1 0 0 0-2 0m-3-5V7a4 4 0 1 1 8 0v4" />
-    </svg>
-  );
-}
 
 /**
  * 방문자에게 보이는 미공개 프로젝트 — 이름 대신 "미공개 프로젝트 A", 설명·주소 없이 상태·스택·마지막
@@ -63,10 +44,10 @@ export const LEAD_SPAN = {
   tablet: "md:max-lg:[&>*:first-child:nth-last-child(odd)]:col-span-2",
 };
 
-/** 이 카드에 오른쪽 칸을 둘지 — 프로젝트·채널·실험실 칸이 같이 쓴다 */
-export function cardPanel({ lead, listPage, oneColumn }: { lead: boolean; listPage: boolean; oneColumn: boolean }): CardPanel | undefined {
-  if (lead) return listPage ? "md" : "tablet";
-  return listPage && oneColumn ? "lg" : undefined;
+/** 이 카드에 오른쪽 칸을 둘지 — 홈과 메뉴별 목록 페이지가 같이 쓴다 */
+export function cardPanel({ lead, home, oneColumn }: { lead: boolean; home?: boolean; oneColumn?: boolean }): CardPanel | undefined {
+  if (lead) return home ? "tablet" : "md";
+  return oneColumn ? "lg" : undefined;
 }
 
 /**
@@ -100,10 +81,42 @@ export function LatestPanel({ at, latest, anon, label }: { at: CardPanel; latest
 }
 
 /**
- * 숨긴 대상의 익명 카드 — 프로젝트·채널·실험실 주제가 같이 쓴다 (12/12). 이름 대신 "미공개 … A",
- * 점선 테두리, 누를 수 없음. 맨 아래 줄(meta)에는 이름이 드러나지 않는 사실만 둔다
+ * 카드 이름 줄 — 프로젝트·채널·실험실 카드와 미공개 카드가 같이 쓴다 (12/28). 세 가지를 섞어 두는 홈에서는
+ * 오른쪽 끝에 종류(kind)를 적는다. 긴 이름은 자르지 않고 두 줄로, 아이콘과 종류는 첫 줄에 맞춘다 (12/24)
  */
-export function AnonCard({ name, meta, panel }: { name: string; meta: ReactNode; panel?: CardPanel }) {
+export function CardTitle({
+  icon,
+  color,
+  name,
+  chip,
+  kind,
+  anon,
+}: {
+  icon?: Icon | null;
+  color?: string;
+  name: ReactNode;
+  /** 관리자 화면의 숨김 표시 */
+  chip?: ReactNode;
+  kind?: string;
+  anon?: boolean;
+}) {
+  return (
+    <div className="flex items-start justify-between gap-3">
+      <h3 className={`m-0 flex min-w-0 items-start gap-2 text-lg ${anon ? "font-medium text-ink-soft" : "font-semibold text-ink"}`}>
+        <ProjectIcon icon={anon ? LOCK : icon} size={20} className={`mt-1 flex-none ${anon ? "text-muted" : ""}`} style={anon ? undefined : { color }} />
+        <span className="min-w-0 py-0.5 leading-6">{name}</span>
+        {chip}
+      </h3>
+      {kind && <span className="flex-none whitespace-nowrap py-0.5 font-sans text-xs leading-6 text-muted">{kind}</span>}
+    </div>
+  );
+}
+
+/**
+ * 숨긴 대상의 익명 카드 — 프로젝트·채널·실험실 주제가 같이 쓴다 (12/12). 이름 대신 "미공개 … A",
+ * 점선 테두리, 누를 수 없음. 이름 줄과 맨 아래 줄(meta)은 공개 카드와 같은 것을 같은 자리에 둔다 (12/28)
+ */
+export function AnonCard({ name, meta, panel, kind, label }: { name: string; meta: ReactNode; panel?: CardPanel; kind?: string; label?: { ko: string; en: string } }) {
   return (
     <div
       className={`h-full rounded-lg border border-dashed border-line px-5 py-[18px] ${
@@ -111,16 +124,66 @@ export function AnonCard({ name, meta, panel }: { name: string; meta: ReactNode;
       }`}
     >
       <div className="flex h-full flex-col gap-2.5">
-        <h3 className="m-0 flex min-w-0 items-center gap-2 text-lg font-medium text-ink-soft">
-          <span className="text-muted">
-            <LockIcon />
-          </span>
-          <span className="truncate">{name}</span>
-        </h3>
-        <div className="mt-auto flex items-baseline gap-3 pt-0.5 font-sans text-xs tabular-nums text-muted">{meta}</div>
+        <CardTitle name={glueTail(name)} kind={kind} anon />
+        <CardFoot>{meta}</CardFoot>
       </div>
-      {panel && <LatestPanel at={panel} anon />}
+      {panel && <LatestPanel at={panel} anon label={label} />}
     </div>
+  );
+}
+
+/** 카드 맨 아래 줄 — 상태나 플랫폼, 이번 주 기록 수, 마지막 날짜 */
+export function CardFoot({ children }: { children: ReactNode }) {
+  return <div className="mt-auto flex items-baseline gap-3 pt-0.5 font-sans text-xs tabular-nums text-muted">{children}</div>;
+}
+
+/** 쉬는 것 목록의 한 줄에 드는 값 — 프로젝트·채널·실험실 칸이 만들고 RestList가 그린다 */
+export type RestItem = {
+  key: string;
+  icon?: Icon | null;
+  color?: string;
+  name: string;
+  chip?: ReactNode;
+  kind?: string;
+  /** "8일 전" — 기록이 없으면 "게시물 없음" */
+  when: string;
+  /** 없으면 미공개라 누를 수 없는 줄이다 */
+  href?: string;
+  /** 클릭 기록의 자리와 대상 (lib/track.ts) */
+  track: [string, string];
+};
+
+/** 쉬는 것 목록 — 홈과 메뉴별 목록 페이지가 같이 쓴다. 이름과 마지막 날짜만 두고, 홈에서는 그 사이에 종류를 적는다 */
+export function RestList({ title, items, below }: { title: string; items: RestItem[]; below: boolean }) {
+  return (
+    <Card className={below ? "mt-1.5 p-0" : "p-0"}>
+      <div className="border-b border-line px-[18px] py-2.5 font-sans text-xs text-muted">{title}</div>
+      {items.map((x, i) => {
+        const row = `flex items-center gap-3 px-[18px] py-3 font-sans text-xs tabular-nums text-muted ${i < items.length - 1 ? "border-b border-line" : ""}`;
+        const body = (
+          <>
+            <span className="flex min-w-0 flex-1 items-center gap-2 font-sans text-base font-medium text-ink-soft">
+              <ProjectIcon icon={x.href ? x.icon : LOCK} size={16} className="flex-none self-center" style={x.href ? { color: x.color } : undefined} />
+              {/* 좁은 화면에서도 자르지 않고 두 줄로 — 말줄임하면 미공개 A와 C가 같은 이름으로 보였다 (12/28) */}
+              <span className="min-w-0 leading-snug">{x.href ? x.name : glueTail(x.name)}</span>
+              {x.chip}
+            </span>
+            {x.kind && <span className="flex-none whitespace-nowrap">{x.kind}</span>}
+            {/* 종류가 있으면 날짜 칸 폭을 정해 두어 종류가 줄마다 같은 자리에서 끝난다 */}
+            <span className={`flex-none whitespace-nowrap text-right ${x.kind ? "min-w-[5.5em]" : ""}`}>{x.when}</span>
+          </>
+        );
+        return x.href ? (
+          <Link key={x.key} href={x.href} {...ev(...x.track)} className={`${row} transition-colors duration-150 hover:bg-panel2`}>
+            {body}
+          </Link>
+        ) : (
+          <div key={x.key} className={row}>
+            {body}
+          </div>
+        );
+      })}
+    </Card>
   );
 }
 
@@ -145,11 +208,12 @@ export function CardMeta({ lead, date }: { lead?: string; date?: string }) {
   );
 }
 
-export function AnonProjectCard({ project, panel }: { project: Project; panel?: CardPanel }) {
+export function AnonProjectCard({ project, panel, kind }: { project: Project; panel?: CardPanel; kind?: string }) {
   const { lang } = useLang();
   return (
     <AnonCard
       panel={panel}
+      kind={kind}
       name={lang === "en" ? (project.nameEn ?? project.name) : project.name}
       meta={
         <>
@@ -165,14 +229,17 @@ export function ProjectCard({
   project,
   panel,
   latest,
+  kind,
 }: {
   project: Project;
   /** 오른쪽 칸에 최근 글을 두는 폭. 없으면 두지 않는다 */
   panel?: CardPanel;
   latest?: ProjectLatest;
+  /** 종류를 섞어 두는 홈에서만 적는다 */
+  kind?: string;
 }) {
   const { lang } = useLang();
-  if (project.anon) return <AnonProjectCard project={project} panel={panel} />;
+  if (project.anon) return <AnonProjectCard project={project} panel={panel} kind={kind} />;
   return (
     <Card
       className={`relative h-full px-5 py-[18px] transition-colors duration-150 hover:border-line-strong ${
@@ -194,30 +261,19 @@ export function ProjectCard({
       {/* 아이콘 + 서비스 이름 (docs/project-icon-places.html ①). 레포 이름은 홈에서 뺐다 —
           GitHub에서 찾아갈 이름은 프로젝트 페이지에 있다 (10/11). 상태는 맨 아래 줄 맨 앞으로 내렸다 —
           카드 위의 상태색 띠가 흔한 AI 디자인처럼 보여서 뺐고, 이름 줄은 이름만 둔다 (10/11, C안) */}
-      <div className="flex flex-col gap-0.5">
-        <div className="flex items-center justify-between gap-3">
-          {/* 긴 이름은 자르지 않고 두 줄로 — 아이콘은 첫 줄 가운데에 맞춘다 (12/24) */}
-          <h3 className="m-0 flex min-w-0 items-start gap-2 text-lg font-semibold text-ink">
-            <ProjectIcon
-              icon={project.icon}
-              size={20}
-              className="mt-1 flex-none"
-              style={{ color: project.color ?? projectColor(project.slug) }}
-            />
-            <span className="min-w-0 py-0.5 leading-6">
-              {lang === "en" ? (project.nameEn ?? project.name) : project.name}
-            </span>
-            {/* 관리자 화면의 숨긴 프로젝트 — 지금 방문자에게는 안 보인다는 것만 알린다 */}
-            {project.hidden && <HiddenChip by="project" />}
-          </h3>
-        </div>
-      </div>
+      <CardTitle
+        icon={project.icon}
+        color={project.color ?? projectColor(project.slug)}
+        name={lang === "en" ? (project.nameEn ?? project.name) : project.name}
+        chip={project.hidden && <HiddenChip by="project" />}
+        kind={kind}
+      />
       {projectBlurb(project) && (
         <p className="m-0 text-base leading-[1.55] text-muted">
           {firstSentence(projectBlurb(project, lang === "en"))}
         </p>
       )}
-      <div className="mt-auto flex items-baseline gap-3 pt-0.5 font-sans text-xs tabular-nums text-muted">
+      <CardFoot>
         <StatusBadge status={project.status} />
         {/* 이번 주 커밋은 홈 통계 줄과 인접 중복이라 뺐다 — 상세의 사실 목록에 있다 */}
         <CardMeta lead={project.stack.join(" · ").toLowerCase()} date={humanizeLastActive(project.lastActivity, lang)} />
@@ -231,7 +287,7 @@ export function ProjectCard({
             {lang === "ko" ? "열기" : "open"}<Arrow dir="out" />
           </a>
         )}
-      </div>
+      </CardFoot>
       </div>
       {panel && <LatestPanel at={panel} latest={latest} />}
     </Card>
@@ -252,7 +308,7 @@ function emphasizeRepo(text: string): ReactNode {
   );
 }
 
-/** 줄 끝 단어를 앞 단어와 붙인다 — 넘친 줄에 "B"·"배포" 같은 짧은 조각만 혼자 떨어지지 않게 */
+/** 줄 끝 단어를 앞 단어와 붙인다 — 넘친 줄에 "B"·"배포"나 미공개 이름의 "A" 같은 짧은 조각만 혼자 떨어지지 않게 */
 const glueTail = (t: string) => t.replace(/ (\S+)$/, "\u00a0$1");
 
 /** 모바일 실행 기록 — 처음 보이는 줄 수와 "더 보기" 한 번에 더 펴는 줄 수 */

@@ -18,7 +18,7 @@ function todayKST(): string {
 export default function ChannelsPage() {
   return (
     <PageContainer>
-      <HomeChannels level={1} channels={getChannelList()} buildDate={todayKST()} wide emptyState />
+      <HomeChannels channels={getChannelList()} buildDate={todayKST()} />
     </PageContainer>
   );
 }
