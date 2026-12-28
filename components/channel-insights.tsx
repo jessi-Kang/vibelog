@@ -510,7 +510,7 @@ function CohortTable({ cohorts, en, onOpen }: { cohorts: Cohort[]; en: boolean; 
                     {!en && " 주"}
                   </span>
                   <span className="text-2xs text-muted">
-                    {en ? `median of ${c.rows.length}` : `${c.rows.length}편 중앙값`}
+                    {en ? `middle of ${c.rows.length}` : `${c.rows.length}편 중간값`}
                   </span>
                 </span>
               </th>
@@ -520,10 +520,10 @@ function CohortTable({ cohorts, en, onOpen }: { cohorts: Cohort[]; en: boolean; 
                   {/* 그 주 릴스 중 그날째 값이 있는 것만 중앙값에 든다 — 그 편수를 적는다 ("N편만"은 무엇의 중앙값인지 읽히지 않았다, 12/16) */}
                   {m !== undefined && c.counts[i] < c.rows.length && (
                     <span
-                      data-tip={en ? `Only ${c.counts[i]} of this week's ${c.rows.length} have this day's value, so this is the median of those ${c.counts[i]}` : `이 주 ${c.rows.length}편 중 ${c.counts[i]}편만 이날째 값이 있어 그 ${c.counts[i]}편의 중앙값입니다`}
+                      data-tip={en ? `Only ${c.counts[i]} of this week's ${c.rows.length} have this day's value, so this is the middle value of those ${c.counts[i]}` : `이 주 ${c.rows.length}편 중 ${c.counts[i]}편만 이날째 값이 있어 그 ${c.counts[i]}편의 중간값입니다`}
                       className="block font-sans text-2xs font-normal text-muted"
                     >
-                      <span className={TIP_LABEL}>{en ? `median of ${c.counts[i]}` : `${c.counts[i]}편 중앙값`}</span>
+                      <span className={TIP_LABEL}>{en ? `middle of ${c.counts[i]}` : `${c.counts[i]}편 중간값`}</span>
                     </span>
                   )}
                 </td>
@@ -764,12 +764,12 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
               <line x1={bx} x2={bx} y1={T} y2={H - B} stroke="var(--color-line-strong)" strokeDasharray="4 4" />
               <line x1={L} x2={W - R} y1={by} y2={by} stroke="var(--color-line-strong)" strokeDasharray="4 4" />
               <Txt num x={W - R - 4} y={by - 5} textAnchor="end" className="fill-ink-soft" fontSize={12}>
-                {`${en ? "median" : "기준"} ${ay}${sec}`}
-                <desc>{en ? `Median average watch time of this channel's ${tw(t.reel, true).toLowerCase()}s: ${ay}s` : `이 채널 ${reelKo} 평균 시청의 중앙값 ${ay}초`}</desc>
+                {`${en ? "usual" : "평소"} ${ay}${sec}`}
+                <desc>{en ? `Usual average watch time (the middle value) of this channel's ${tw(t.reel, true).toLowerCase()}s: ${ay}s` : `이 채널 ${reelKo} 평균 시청의 중간값 ${ay}초`}</desc>
               </Txt>
               <Txt num x={bx + 5} y={T + 14} className="fill-ink-soft" fontSize={12}>
-                {`${en ? "median" : "기준"} ${ax}%`}
-                <desc>{en ? `Median ${tw(t.skip, true).toLowerCase()} of this channel's ${tw(t.reel, true).toLowerCase()}s: ${ax}%` : `이 채널 ${reelKo} ${tw(t.skip, false)}의 중앙값 ${ax}%`}</desc>
+                {`${en ? "usual" : "평소"} ${ax}%`}
+                <desc>{en ? `Usual ${tw(t.skip, true).toLowerCase()} (the middle value) of this channel's ${tw(t.reel, true).toLowerCase()}s: ${ax}%` : `이 채널 ${reelKo} ${tw(t.skip, false)}의 중간값 ${ax}%`}</desc>
               </Txt>
               {side ? (
                 <>

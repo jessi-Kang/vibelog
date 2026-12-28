@@ -1,6 +1,6 @@
 /**
- * 채널로그 "반응" 섹션 아래 판정 카드 — 게시물마다 올린 뒤 7일 값과 같은 형식 앞 게시물의 중앙값,
- * 코드가 낸 판정(잘됨·비슷함·빗나감)을 그대로 보여 준다 (frontmatter reactions, scripts/channel-log.ts).
+ * 채널로그 "반응" 섹션 아래 판정 카드 — 게시물마다 올린 뒤 7일 값과 같은 형식 앞 게시물의 평소 값(중앙값),
+ * 코드가 낸 판정을 무엇이 늘고 줄었는지로 적는다 (frontmatter reactions, scripts/channel-log.ts).
  * 글 모델의 문장은 위 본문에 있고, 여기 숫자는 모델을 거치지 않는다.
  * 같은 형식 게시물이 5개가 안 된 동안은 판정 없이 값만 보이고, 카드 아래 한 줄로 이유를 적는다.
  */
@@ -8,13 +8,13 @@ import { captionTitle } from "@/lib/caption-title";
 import { PhraseText } from "./phrase-text";
 import { InfoNote } from "./ui";
 import type { ChannelReaction } from "@/lib/content";
-import { metricLabel, METRIC_NAME, type ReactionMetric } from "@/lib/channel-insights";
+import { metricLabel, METRIC_NAME, verdictWord, type ReactionMetric } from "@/lib/channel-insights";
 import { fmtNum } from "@/lib/format";
 
-const VERDICT = {
-  good: { ko: "잘됨", en: "Did well", cls: "bg-accent-soft text-accent" },
-  same: { ko: "비슷함", en: "About the same", cls: "bg-line-strong/70 text-ink-soft" },
-  bad: { ko: "빗나감", en: "Missed", cls: "bg-warn-soft text-warn" },
+const VERDICT_CLS = {
+  good: "bg-accent-soft text-accent",
+  same: "bg-line-strong/70 text-ink-soft",
+  bad: "bg-warn-soft text-warn",
 } as const;
 
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -55,19 +55,18 @@ export function ReactionCards({ items, en }: { items: ChannelReaction[]; en: boo
           )}
           <dl className="m-0 mt-3 grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-3">
             {r.metrics.map((m) => {
-              const v = m.verdict ? VERDICT[m.verdict] : undefined;
               return (
                 <div key={m.key} className="flex flex-col gap-1 bg-panel px-3 py-2.5">
                   <dt className="text-xs text-muted">{cap(metricLabel(m.key, r.type, en ? "en" : "ko", r.platform))}</dt>
                   <dd className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className="font-mono text-lg font-bold tabular-nums text-ink">{fmtVal(m, m.value, en)}</span>
-                    {v && <span className={`rounded-sm px-1.5 py-0.5 text-xs font-bold ${v.cls}`}>{en ? v.en : v.ko}</span>}
+                    {m.verdict && <span className={`rounded-sm px-1.5 py-0.5 text-xs font-bold ${VERDICT_CLS[m.verdict]}`}>{verdictWord(m.key, m.verdict, en ? "en" : "ko")}</span>}
                   </dd>
                   {m.base !== undefined && (
                     <dd className="m-0 text-xs text-muted">
                       {en
-                        ? `Median of last ${Math.min(r.baseCount, 10)}: ${fmtVal(m, m.base, en)}`
-                        : `앞 ${Math.min(r.baseCount, 10)}개 중앙값 ${fmtVal(m, m.base, en)}`}
+                        ? `Usual: ${fmtVal(m, m.base, en)} (last ${Math.min(r.baseCount, 10)})`
+                        : `평소 ${fmtVal(m, m.base, en)} (앞 ${Math.min(r.baseCount, 10)}편)`}
                     </dd>
                   )}
                 </div>

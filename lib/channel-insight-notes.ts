@@ -101,8 +101,8 @@ export function insightNotes(view: InsightsView, now = Date.now()): InsightNotes
     if (watch(best) > mw * (1 + VERDICT_BAND))
       notes.push({
         kind: "good",
-        ko: `평균 시청은 #${best.n}이 ${watch(best)}초로 가장 깁니다(${reel[0]} 중앙값 ${mw}초).`,
-        en: `#${best.n} held viewers the longest, ${watch(best)}s on average (median ${mw}s).`,
+        ko: `평균 시청은 #${best.n}이 ${watch(best)}초로 가장 깁니다(${reel[0]} 평소 ${mw}초).`,
+        en: `#${best.n} held viewers the longest, ${watch(best)}s on average (usual ${mw}s).`,
       });
   }
 
