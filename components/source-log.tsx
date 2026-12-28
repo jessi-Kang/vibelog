@@ -21,7 +21,7 @@ import { WORKLOG_TYPE_LABEL, type WorklogItem } from "@/lib/worklog";
 import { Peek } from "./commit-peek";
 import { PhraseText } from "./phrase-text";
 import { cap, fmtVal } from "./reaction-cards";
-import { Card, ChevronDown } from "./ui";
+import { Card, ChevronDown, TailSpace } from "./ui";
 
 const PEEK_ROWS = 2;
 const PAGE = 10;
@@ -120,11 +120,15 @@ export function sourceGroups({
   return groups.filter((g) => g.rows.length > 0);
 }
 
+/** 이름 칸과 글 칸 — 줄마다 부모의 칸 폭을 그대로 쓴다 */
+const GRID = "grid grid-cols-[auto_minmax(0,1fr)] gap-x-3";
+const GRID_ROW = "col-span-2 grid grid-cols-subgrid items-baseline";
+
 const count = (groups: SourceGroup[]) => groups.reduce((n, g) => n + g.rows.length, 0);
 
-/** 왼쪽 칸 폭 — 가장 긴 이름("새로 만듦", "Process")이 한 줄에 든다 */
+/** 왼쪽 칸 — 폭은 그 목록에서 가장 긴 이름에 맞춘다(목록 격자). 폭을 "새로 만듦"에 맞춰 두면 "릴스" 옆이 비어 보였다 (12/28) */
 const Kind = ({ row }: { row: SourceRow }) =>
-  row.kind ? <span className={`w-[4.75em] flex-none pt-[3px] text-xs ${row.tone ?? "text-muted"}`}>{row.kind}</span> : null;
+  row.kind ? <span className={`whitespace-nowrap text-xs ${row.tone ?? "text-muted"}`}>{row.kind}</span> : null;
 
 /** 반응 한 줄의 글 칸 — 지표 이름, 그 아래 형식과 게시물 제목 */
 const MetricText = ({ row, clamp = false }: { row: SourceRow; clamp?: boolean }) => (
@@ -153,18 +157,17 @@ export function SourcePeek({ label, groups, en, onAll }: { label: string; groups
           <p className="m-0 text-xs font-bold text-ink">
             {g.name} <span className="font-normal tabular-nums text-muted">{g.rows.length}</span>
           </p>
-          <ul className="m-0 mt-1.5 flex list-none flex-col gap-1.5 p-0">
+          <ul className={`m-0 mt-1.5 list-none gap-y-1.5 p-0 ${GRID}`}>
             {g.rows.slice(0, PEEK_ROWS).map((r) =>
               r.metric ? (
-                <li key={r.id} className="flex items-baseline gap-2.5">
-                  {/* 다른 종류의 왼쪽 칸(`Kind`)과 같은 폭 */}
-                  <span className="min-w-[calc(var(--text-xs)*4.75)] flex-none font-bold tabular-nums text-ink">{r.metric.value}</span>
+                <li key={r.id} className={GRID_ROW}>
+                  <span className="font-bold tabular-nums text-ink">{r.metric.value}</span>
                   <MetricText row={r} clamp />
                 </li>
               ) : (
-                <li key={r.id} className="flex gap-2.5">
+                <li key={r.id} className={GRID_ROW}>
                   <Kind row={r} />
-                  <span className="line-clamp-2 min-w-0 text-ink-soft [overflow-wrap:anywhere]"><PhraseText text={r.text} /></span>
+                  <span className={`line-clamp-2 min-w-0 text-ink-soft [overflow-wrap:anywhere] ${r.kind ? "" : "col-span-2"}`}><PhraseText text={r.text} /></span>
                 </li>
               ),
             )}
@@ -175,19 +178,24 @@ export function SourcePeek({ label, groups, en, onAll }: { label: string; groups
   );
 }
 
+/**
+ * 위아래 안쪽 여백은 줄 상자가 아니라 글자 끝에서 재서 같다(위아래 15px). 반응 줄은 첫 줄이 18px 숫자,
+ * 끝 줄이 12px 글자라 같은 값을 주면 위가 5px 넓었다 (12/28).
+ */
 function Row({ row, line }: { row: SourceRow; line: boolean }) {
-  const cls = `group flex min-h-11 w-full text-left text-sm leading-normal ${row.metric ? "items-baseline gap-3 py-3" : "gap-2.5 py-2.5"} ${line ? "border-b border-line" : ""}`;
+  const cls = `group ${GRID_ROW} min-h-11 w-full text-left text-sm leading-normal ${row.metric ? "pb-[11.5px] pt-[9px]" : "py-[11.5px]"} ${line ? "border-b border-line" : ""}`;
   const body = row.metric ? (
     <>
-      <span className="min-w-[3.6em] flex-none text-lg font-bold leading-snug tabular-nums text-ink">{row.metric.value}</span>
+      <span className="text-lg font-bold leading-snug tabular-nums text-ink">{row.metric.value}</span>
       <MetricText row={row} />
     </>
   ) : (
     <>
       <Kind row={row} />
-      <span className={`min-w-0 text-ink-soft [overflow-wrap:anywhere] ${row.href || row.onOpen ? "transition-colors duration-150 group-hover:text-ink" : ""}`}>
+      <span className={`min-w-0 text-ink-soft [overflow-wrap:anywhere] ${row.kind ? "" : "col-span-2"} ${row.href || row.onOpen ? "transition-colors duration-150 group-hover:text-ink" : ""}`}>
         <PhraseText text={row.text} />
-        <span className="ml-1.5 whitespace-nowrap text-xs tabular-nums text-muted">{row.tail}</span>
+        <TailSpace />
+        <span className="whitespace-nowrap text-xs tabular-nums text-muted">{row.tail}</span>
       </span>
     </>
   );
@@ -250,7 +258,7 @@ export function SourceLog({ groups, open, setOpen, en }: { groups: SourceGroup[]
           const more = rows.length < g.rows.length;
           return (
             <div key={g.key} id={`sources-${g.key}`} hidden={open !== g.key}>
-              <Card inset className="px-[18px] py-1">
+              <Card inset className={`px-[18px] ${GRID}`}>
                 {rows.map((r, i) => (
                   <Row key={r.id} row={r} line={i < rows.length - 1 || more} />
                 ))}
@@ -258,7 +266,7 @@ export function SourceLog({ groups, open, setOpen, en }: { groups: SourceGroup[]
                   <button
                     type="button"
                     onClick={() => setAll([...all, g.key])}
-                    className="min-h-11 w-full cursor-pointer text-left text-xs text-accent transition-opacity duration-150 hover:opacity-85"
+                    className="col-span-2 min-h-11 w-full cursor-pointer text-left text-xs text-accent transition-opacity duration-150 hover:opacity-85"
                   >
                     {en ? `+ show all ${g.rows.length}` : `+ ${g.rows.length}개 전부 보기`}
                   </button>

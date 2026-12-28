@@ -20,6 +20,9 @@ export function Wordmark({ size = 18 }: { size?: number }) {
   );
 }
 
+/** 글 끝에 붙는 작은 값(날짜·번호·해시) 앞의 간격 6px — 여백으로 두면 값만 다음 줄로 넘어갈 때 들여쓴 것처럼 밀렸다. 빈칸은 줄이 꺾이는 자리에서 사라진다 */
+export const TailSpace = () => <span className="[word-spacing:.17em]"> </span>;
+
 export function Card({
   stripe,
   inset,

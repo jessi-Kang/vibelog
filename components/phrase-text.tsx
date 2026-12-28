@@ -9,8 +9,8 @@
 import { useEffect, useState } from "react";
 
 const HIRA = /^[぀-ゟー]+$/u;
-const CLOSE = /^[」』）)\]、。，,．.？?！!…ー〜~・:：]+$/u;
-const OPEN = /[「『（(\[“"]$/u;
+const CLOSE = /^[」』）)\]］】、。，,．.？?！!…ー〜~・:：]+$/u;
+const OPEN = /[「『（(\[［【“"]$/u;
 
 const segmenter = typeof Intl !== "undefined" && "Segmenter" in Intl ? new Intl.Segmenter("ja", { granularity: "word" }) : null;
 
