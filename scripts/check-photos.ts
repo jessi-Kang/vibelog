@@ -11,6 +11,7 @@ import sharp from "sharp";
 import { cleanPhotos, cleanVideos } from "../lib/post-video";
 import type { RepoCommit } from "./collect";
 import { choosePhotos, collectShots, fmtPhotos, isShotPath, parsePhotoReply, toWebp, type PhotoDeps, type PhotoResult } from "./photos";
+import { titleShotProblem } from "./title-shot";
 
 let fail = 0;
 const say = (ok: boolean, msg: string) => {
@@ -157,6 +158,24 @@ async function main() {
   });
   say(r.photos.length === 1 && !(prompt + JSON.stringify(r) + JSON.stringify(fmtPhotos(r))).includes(NAME) && !prompt.includes("devlog-shots"), "파일 이름·경로가 모델 지시문·결과·실행 기록에 없다");
   eq(fmtPhotos({ photos: r.photos, dropped: { spoiler: 2, unfit: 1 }, found: 4 }).ko, "1장 · 뺀 것: 커밋 메시지가 밝히지 않은 내용 2, 맞는 문단 없음 1", "실행 기록에는 종류와 장수만");
+
+  console.log("제목이 가리키는 화면");
+  eq(parse([ans(1, { titleShot: true }), ans(2, { titleShot: true })], 2).picks.map((p) => p.titleShot), [true, false], "제목 화면 표시는 글마다 한 장");
+  const forTitle = async (screen: string) => {
+    let seen = "";
+    const got = await choosePhotos("제목", SEC, [], {
+      collect: async () => ({ shots: [{ bytes: red, commit: "feat: 화면" }], found: 1, dropped: {} }),
+      ask: async (p) => ((seen = p), JSON.stringify([ans(1, { titleShot: true })])),
+      upload: async () => `${BLOB}t.webp`,
+    }, screen);
+    return [seen.includes("목록 화면\n"), cleanPhotos(got.photos)[0].titleShot ?? null];
+  };
+  eq(await forTitle("목록 화면"), [true, true], "화면 이름을 모델에 넘기고 고른 사진에 표시를 남긴다");
+  eq((await forTitle(""))[1], null, "제목이 화면을 가리키지 않으면 표시하지 않는다");
+  const miss = (data: Record<string, unknown>, has = false, date = "2026-12-28") => titleShotProblem(date, data, has) !== null;
+  eq([miss({ titleScreen: "목록 화면" }), miss({ titleScreen: "목록 화면" }, true), miss({ titleScreen: "" })], [true, false, false], "화면이 있는데 캡처가 없으면 걸린다");
+  eq([miss({}), miss({}, false, "2026-12-27"), miss({ intro: true })], [true, false, false], "칸이 없는 새 글은 걸리고, 지난 글과 소개 글은 지나간다");
+  eq([miss({ titleScreen: "목록 화면", noTitleShot: "private" }), miss({ titleScreen: "목록 화면", noTitleShot: "없음" })], [false, true], "넣지 못하는 이유는 정해 둔 것만 받는다");
 
   console.log("읽는 쪽");
   const one = r.photos[0];

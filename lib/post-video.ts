@@ -28,6 +28,8 @@ export interface PostVideo {
   marks?: PostMark[];
   /** 웹에서 찾아 넣은 그림의 출처 — 캡션 끝에 "출처 이름"으로 링크한다. 내 캡처에는 없다 */
   credit?: PostCredit;
+  /** 글 제목이 가리키는 화면의 캡처 — 화면에는 쓰지 않고 빠졌는지 검사할 때만 본다 (scripts/title-shot.ts) */
+  titleShot?: boolean;
 }
 
 export interface PostCredit {

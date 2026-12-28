@@ -37,6 +37,8 @@ export interface GeneratedDevlog {
   news?: string[][];
   /** 본문 이야기마다 든 커밋 해시(7자리) — 첫 묶음이 가장 큰 이야기, 그 뒤는 `### ` 순서. 캡처를 고를 때만 쓴다 (scripts/photos.ts) */
   stories?: string[][];
+  /** 제목이 가리키는 화면의 이름 — 비어 있지 않으면 그 화면의 캡처가 글에 있어야 한다 (scripts/title-shot.ts) */
+  titleScreen?: string;
 }
 
 /**
@@ -270,6 +272,12 @@ ${HIGHLIGHT_RULE}
 "### " 이야기 순서입니다. 더한 이야기가 없으면 묶음은 하나입니다. 이 커밋에 딸린 화면 캡처가 그 이야기의 사진
 후보가 되므로, 화면이 바뀐 커밋을 빠뜨리지 않습니다. news에 든 커밋은 여기 넣지 않습니다.
 
+## titleScreen
+제목이 말하는 일을 눈으로 볼 수 있는 화면의 이름을 짧게 적습니다("앱을 켤 때 뜨는 첫 화면", "맵 선택 화면"). 읽는
+사람은 제목에 나온 화면을 글에서 보려고 하므로, 이 화면의 캡처를 따로 찾아 넣습니다. 시작 화면이나 로딩 화면처럼 잠깐
+뜨는 화면, 겉모습은 그대로이고 속도만 달라진 화면도 적습니다. 커밋 메시지가 쓴 이름으로만 부릅니다.
+빈 문자열로 두는 날: 제목이 화면에 보이지 않는 일(검사, 규칙, 자동 실행의 순서)을 말하거나, 만든 영상이나 소리를 말할 때.
+
 ## shortWorthy
 이 글과 함께 30–50초 세로 영상(쇼츠)을 만들 만한 날이면 true. 영상은 실제 사이트 화면
 녹화가 중심이고, 한 편마다 목소리·그림에 비용이 듭니다. 이 프로젝트를 처음 보는 사람이
@@ -291,7 +299,7 @@ false인 날: 켜지는 시간·속도·용량처럼 숫자만 달라지고 화�
 이야기이거나 확실하지 않으면 null — 잘못 이은 링크는 링크가 없는 것보다 나쁩니다.
 
 반드시 아래 JSON 하나만 출력합니다 (코드펜스 없이):
-{"title": "한국어 제목 (…했습니다 체)", "titleEn": "English title", "summary": "한국어 요약 한 문장", "summaryEn": "English summary sentence", "ko": "한국어 마크다운", "en": "English markdown", "failStory": false, "shortWorthy": false, "continues": null, "news": [["abc1234", "def5678"]], "stories": [["0a1b2c3"], ["4d5e6f7"]]}`;
+{"title": "한국어 제목 (…했습니다 체)", "titleEn": "English title", "summary": "한국어 요약 한 문장", "summaryEn": "English summary sentence", "ko": "한국어 마크다운", "en": "English markdown", "failStory": false, "shortWorthy": false, "continues": null, "news": [["abc1234", "def5678"]], "stories": [["0a1b2c3"], ["4d5e6f7"]], "titleScreen": ""}`;
 
 /** 글 재료 중 생성에 쓰는 부분 — 지난 글을 다시 써 보는 미리보기도 같은 꼴로 만든다 */
 export type DevlogMaterial = Pick<
@@ -409,6 +417,7 @@ export function parseJson(text: string, ctx?: PostContext): GeneratedDevlog {
     Array.isArray(v) ? v.map((x: unknown) => (Array.isArray(x) ? x.filter((h): h is string => typeof h === "string") : [])) : undefined;
   parsed.news = hashLists(parsed.news);
   parsed.stories = hashLists(parsed.stories);
+  parsed.titleScreen = typeof parsed.titleScreen === "string" ? parsed.titleScreen.replace(/\s+/g, " ").trim().slice(0, 60) : "";
   return parsed as GeneratedDevlog;
 }
 
