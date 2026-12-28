@@ -8,6 +8,7 @@
  *                                          # 바뀌었을 때만 projects.json을 다시 쓴다.
  *                                          # 글·쇼츠·state는 건드리지 않는다 (짧은 주기 배치용)
  */
+import { lastWork } from "../lib/last-work";
 import { publishedAt } from "./published-at";
 import { checkDevlogs } from "./check-markdown";
 import fs from "node:fs";
@@ -252,6 +253,8 @@ async function updateProjects(
       aboutFromRepo?: boolean;
       icon?: unknown;
       alias?: string;
+      lastActivity?: string;
+      lastWorkAt?: string;
     }
   >();
   try {
@@ -316,6 +319,7 @@ async function updateProjects(
     // 화면 이름 — vibelog.json name > 기획서가 정한 이름(소개 글·plan-name.ts) > 화면에서 찾은 이름 > 레포 이름
     const name = a.vibelogJson?.name ?? intro.serviceName ?? a.repo;
     const nameEn = a.vibelogJson?.name ? undefined : intro.serviceNameEn;
+    const work = lastWork(a.commitTimes, prev.get(a.repo), a.pushedAt);
     return {
     slug: a.repo,
     ...(colors[a.repo] ? { color: colors[a.repo] } : {}),
@@ -340,14 +344,8 @@ async function updateProjects(
     // 녹화용 실제 주소는 .private/에 따로 둔다 (scripts/homepage.ts)
     ...(publicHomepageOf(a) ? { homepage: publicHomepageOf(a) } : {}),
     ...(a.language ? { language: a.language } : {}),
-    // 마지막 활동 날짜는 KST 기준 — UTC로 자르면 밤 커밋이 "어제"로 밀린다
-    lastActivity: new Date(
-      new Date(a.pushedAt || Date.now()).getTime() + 9 * 3600 * 1000,
-    )
-      .toISOString()
-      .slice(0, 10),
-    // 마지막 사람 커밋 시각 — 카드가 홀수일 때 한 줄을 다 쓸 카드를 고른다 (lib/commit-hours.ts leadFirst)
-    ...(a.commitTimes.length ? { lastWorkAt: [...a.commitTimes].sort().at(-1) } : {}),
+    // 마지막 사람 커밋의 날짜와 시각 — 카드의 날짜·순서·쉬는 기준과 첫 카드 고르기가 쓴다 (lib/last-work.ts)
+    ...work,
     weekCommits: a.weekCommits,
     todayCommits: a.todayCommits,
     totalCommits: a.totalCommits,

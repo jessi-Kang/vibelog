@@ -50,7 +50,7 @@ export interface Project {
   homepage?: string;
   language?: string;
   lastActivity: string; // ISO date
-  /** 마지막 사람 커밋 시각(ISO) — 최근 며칠 안에 없으면 비어 있다. lastActivity는 봇 커밋도 센다 */
+  /** 마지막 사람 커밋 시각(ISO) — lastActivity는 이 시각의 날짜다 (lib/last-work.ts). 적힌 적이 없으면 비어 있다 */
   lastWorkAt?: string;
   weekCommits?: number; // collect 단계에서 계산
   todayCommits?: number; // 오늘(KST) 커밋 수 — 홈 "오늘 커밋"
