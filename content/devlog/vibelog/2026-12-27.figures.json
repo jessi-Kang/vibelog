@@ -9,7 +9,7 @@
   "node": {
    "tag": "svg",
    "attrs": {
-    "viewBox": "0 0 390 250",
+    "viewBox": "0 0 390 254",
     "role": "img"
    },
    "children": [
@@ -58,7 +58,7 @@
       "x": "20",
       "y": "80",
       "width": "350",
-      "height": "40",
+      "height": "44",
       "rx": "8",
       "fill": "var(--color-panel)",
       "stroke": "var(--color-line-strong)"
@@ -79,7 +79,7 @@
     {
      "tag": "path",
      "attrs": {
-      "d": "M195 120 V134 H102 V146 M195 134 H287 V146 M97 141 L102 147 L107 141 M282 141 L287 147 L292 141",
+      "d": "M195 124 V138 H102 V150 M195 138 H287 V150 M97 145 L102 151 L107 145 M282 145 L287 151 L292 145",
       "fill": "none",
       "stroke": "var(--color-muted)",
       "stroke-width": "1.5",
@@ -90,7 +90,7 @@
      "tag": "rect",
      "attrs": {
       "x": "20",
-      "y": "150",
+      "y": "154",
       "width": "165",
       "height": "86",
       "rx": "8",
@@ -102,7 +102,7 @@
      "tag": "text",
      "attrs": {
       "x": "102",
-      "y": "172",
+      "y": "176",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -114,7 +114,7 @@
      "tag": "text",
      "attrs": {
       "x": "102",
-      "y": "198",
+      "y": "202",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -126,7 +126,7 @@
      "tag": "text",
      "attrs": {
       "x": "102",
-      "y": "222",
+      "y": "226",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -138,7 +138,7 @@
      "tag": "rect",
      "attrs": {
       "x": "205",
-      "y": "150",
+      "y": "154",
       "width": "165",
       "height": "86",
       "rx": "8",
@@ -150,7 +150,7 @@
      "tag": "text",
      "attrs": {
       "x": "287",
-      "y": "172",
+      "y": "176",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -162,7 +162,7 @@
      "tag": "text",
      "attrs": {
       "x": "287",
-      "y": "198",
+      "y": "202",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -174,7 +174,7 @@
      "tag": "text",
      "attrs": {
       "x": "287",
-      "y": "222",
+      "y": "226",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -187,7 +187,7 @@
   "nodeEn": {
    "tag": "svg",
    "attrs": {
-    "viewBox": "0 0 390 250",
+    "viewBox": "0 0 390 254",
     "role": "img"
    },
    "children": [
@@ -236,7 +236,7 @@
       "x": "20",
       "y": "80",
       "width": "350",
-      "height": "40",
+      "height": "44",
       "rx": "8",
       "fill": "var(--color-panel)",
       "stroke": "var(--color-line-strong)"
@@ -257,7 +257,7 @@
     {
      "tag": "path",
      "attrs": {
-      "d": "M195 120 V134 H102 V146 M195 134 H287 V146 M97 141 L102 147 L107 141 M282 141 L287 147 L292 141",
+      "d": "M195 124 V138 H102 V150 M195 138 H287 V150 M97 145 L102 151 L107 145 M282 145 L287 151 L292 145",
       "fill": "none",
       "stroke": "var(--color-muted)",
       "stroke-width": "1.5",
@@ -268,7 +268,7 @@
      "tag": "rect",
      "attrs": {
       "x": "20",
-      "y": "150",
+      "y": "154",
       "width": "165",
       "height": "86",
       "rx": "8",
@@ -280,7 +280,7 @@
      "tag": "text",
      "attrs": {
       "x": "102",
-      "y": "172",
+      "y": "176",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -292,7 +292,7 @@
      "tag": "text",
      "attrs": {
       "x": "102",
-      "y": "198",
+      "y": "202",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -304,7 +304,7 @@
      "tag": "text",
      "attrs": {
       "x": "102",
-      "y": "222",
+      "y": "226",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -316,7 +316,7 @@
      "tag": "rect",
      "attrs": {
       "x": "205",
-      "y": "150",
+      "y": "154",
       "width": "165",
       "height": "86",
       "rx": "8",
@@ -328,7 +328,7 @@
      "tag": "text",
      "attrs": {
       "x": "287",
-      "y": "172",
+      "y": "176",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -340,7 +340,7 @@
      "tag": "text",
      "attrs": {
       "x": "287",
-      "y": "198",
+      "y": "202",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",
@@ -352,7 +352,7 @@
      "tag": "text",
      "attrs": {
       "x": "287",
-      "y": "222",
+      "y": "226",
       "text-anchor": "middle",
       "font-family": "var(--font-sans)",
       "font-size": "15",

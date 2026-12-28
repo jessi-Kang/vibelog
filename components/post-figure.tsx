@@ -22,6 +22,7 @@ import {
   type FigTag,
 } from "../scripts/figure-types";
 import { alignFigure } from "../scripts/figure-align";
+import { evenMargins } from "../scripts/figure-margin";
 
 /** 화면에서 한 번 더 거른다 — 통과 못 한 노드는 통째로 안 그린다 */
 function draw(n: FigNode, key: number): React.ReactNode {
@@ -54,7 +55,8 @@ export function PostFigure({
   if (node?.tag !== "svg") return null;
   // 그리기 전에 광학 정렬을 맞춘다 — 칸 안 글자의 세로 가운데, 오른쪽 끝 여백, 글자 화살표를
   // 선 아이콘으로 (scripts/figure-align.ts). 저장된 트리는 그대로 두므로 지난 그림에도 들어간다
-  node = alignFigure(node);
+  // 그다음 칸 안 여러 줄 글자와 그림 전체의 위아래 여백을 맞춘다 (scripts/figure-margin.ts)
+  node = evenMargins(alignFigure(node));
   const vb = node.attrs?.viewBox ?? `0 0 ${FIG_W} 200`;
   // 계약은 <title>을 요구하지만 **그릴 때는 aria-label로 옮긴다.**
   // React 19는 <title>을 문서 메타데이터로 다뤄 서버 렌더에서 속을 비워
@@ -65,6 +67,8 @@ export function PostFigure({
   const label = kids.find((c) => c.tag === "title")?.text ?? "";
   return (
     // 은은한 바탕판 (시안 A — docs/post-figures-frame.html).
+    // 위아래 여백은 눈에 보이는 끝에서 24px로 같다. 설명이 있으면 줄 상자 아래 빈자리(2px)만큼 덜 준다.
+    //
     // 테두리는 없다: 두르면 카드가 되어 본문에서 떨어져 나온다. 바탕색 한 단계로
     // "여기는 그림"만 읽히게 한다.
     //
@@ -73,12 +77,12 @@ export function PostFigure({
     // 안쪽 여백이 삽화 폭을 먹으면 320px에서 라벨이 11px 아래로 내려간다 —
     // 삽화는 늘리지 않는 대신 줄어들 수는 있어서, 판 안의 폭이 곧 글자 크기다.
     // 그래서 안쪽 여백을 여백값과 똑같이 두어 삽화 폭은 판이 없을 때와 같다.
-    <figure className="my-7 -mx-5 flex flex-col items-center gap-3 bg-panel px-5 pb-4 pt-6 max-[359px]:-mx-4 max-[359px]:px-4 md:mx-0 md:rounded-lg md:px-6">
+    <figure className={`my-7 -mx-5 flex flex-col items-center gap-5 bg-panel px-5 pt-6 max-[359px]:-mx-4 max-[359px]:px-4 md:mx-0 md:rounded-lg md:px-6 ${caption ? "pb-[22px]" : "pb-6"}`}>
       <svg
         viewBox={vb}
         role="img"
         aria-label={label || undefined}
-        className="block h-auto w-full"
+        className="block h-auto w-full overflow-visible"
         style={{ maxWidth: FIG_W }}
       >
         {kids.filter((c) => c.tag !== "title").map((c, i) => draw(c, i))}
@@ -105,7 +109,7 @@ export function PostVideoFigure({ video, en }: { video: Video; en: boolean }) {
   const caption = en ? (video.captionEn ?? video.caption) : video.caption;
   const alt = en ? (video.altEn ?? video.alt) : video.alt;
   return (
-    <figure className="my-7 -mx-5 flex flex-col items-center gap-3 bg-panel px-5 pb-4 pt-6 max-[359px]:-mx-4 max-[359px]:px-4 md:mx-0 md:rounded-lg md:px-6">
+    <figure className={`my-7 -mx-5 flex flex-col items-center gap-3 bg-panel px-5 pt-6 max-[359px]:-mx-4 max-[359px]:px-4 md:mx-0 md:rounded-lg md:px-6 ${caption || video.credit ? "pb-[22px]" : "pb-6"}`}>
       <MarkedMedia video={en && video.srcEn ? { ...video, src: video.srcEn } : video} label={alt || caption} />
       {(caption || video.credit) && (
         <figcaption

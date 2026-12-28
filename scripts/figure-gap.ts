@@ -23,7 +23,8 @@ const NEAR_SHAPE = 56;
 /** 붙은 라벨과 이 안에 있으면 같이 붙은 것 (두 줄 라벨) */
 const NEAR_TEXT = 24;
 
-interface Ink { l: number; r: number; t: number; b: number; text?: string }
+export interface Ink { l: number; r: number; t: number; b: number; text?: string; node: FigNode }
+type Edges = Omit<Ink, "node">;
 
 const n = (v: string | undefined): number => Number(v ?? 0) || 0;
 
@@ -54,7 +55,7 @@ function pathPoints(d: string): [number, number][] {
   return out;
 }
 
-const around = (p: [number, number][]): Ink | null =>
+const around = (p: [number, number][]): Edges | null =>
   p.length
     ? {
         l: Math.min(...p.map((q) => q[0])), r: Math.max(...p.map((q) => q[0])),
@@ -62,7 +63,7 @@ const around = (p: [number, number][]): Ink | null =>
       }
     : null;
 
-function shapeInk(node: FigNode): Ink | null {
+function shapeInk(node: FigNode): Edges | null {
   const a = node.attrs;
   switch (node.tag) {
     case "rect":
@@ -118,23 +119,29 @@ function collect(node: FigNode, look: Look, shapes: Ink[], labels: Ink[]): void 
       if (c.text) add(c.text, c, { ...own, font: c.attrs["font-size"] ? n(c.attrs["font-size"]) : own.font });
     for (const k of lines) {
       const l = k.look.anchor === "middle" ? k.x - k.w / 2 : k.look.anchor === "end" ? k.x - k.w : k.x;
-      labels.push({ l, r: l + k.w, t: k.y - 0.8 * k.look.font, b: k.y + 0.12 * k.look.font, text: k.s });
+      labels.push({ l, r: l + k.w, t: k.y - 0.8 * k.look.font, b: k.y + 0.12 * k.look.font, text: k.s, node });
     }
     return;
   }
   const ink = shapeInk(node);
-  if (ink) shapes.push(ink);
+  if (ink) shapes.push({ ...ink, node });
   for (const c of node.children ?? []) collect(c, own, shapes, labels);
 }
 
 const apart = (a: Ink, b: Ink): number =>
   Math.hypot(Math.max(a.l - b.r, b.l - a.r, 0), Math.max(a.t - b.b, b.t - a.b, 0));
 
-/** 같은 줄 도형에서 떨어진 라벨과 그 거리(px). 없으면 빈 배열 */
-export function strayLabels(root: FigNode): { text: string; gap: number }[] {
+/** 그림 속 도형과 글자가 차지하는 자리 */
+export function inksOf(root: FigNode): { shapes: Ink[]; labels: Ink[] } {
   const shapes: Ink[] = [];
   const labels: Ink[] = [];
   collect(root, { font: 16, anchor: "start", mono: false, bold: false }, shapes, labels);
+  return { shapes, labels };
+}
+
+/** 같은 줄 도형에서 떨어진 라벨과 그 거리(px). 없으면 빈 배열 */
+export function strayLabels(root: FigNode): { text: string; gap: number }[] {
+  const { shapes, labels } = inksOf(root);
   const [, , W, H] = (root.attrs.viewBox ?? "0 0 390 1").split(/\s+/).map(Number);
   // 그림 전체를 덮는 바탕판은 도형으로 세지 않는다 — 세면 모든 라벨이 그 안에 들어 붙은 것이 된다
   const real = shapes.filter((s) => !((s.r - s.l) > W * 0.85 && (s.b - s.t) > H * 0.85));
