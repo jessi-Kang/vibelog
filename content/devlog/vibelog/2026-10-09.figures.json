@@ -2,9 +2,9 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "글 맨 아래에 있는 링크 주소에 꼬리표를 붙여 다른 글로 보내고, 통계에서 꼬리표 붙은 방문만 골라 다른 글로 넘어간 방문이 몇 번인지 보는 흐름",
+  "alt": "글 맨 아래에 있는 링크 주소에 태그를 붙여 다른 글로 보내고, 통계에서 태그 붙은 방문만 골라 다른 글로 넘어간 방문이 몇 번인지 보는 흐름",
   "altEn": "The end-of-post link carries a tag to another post, and filtering the stats to tagged visits gives the number of people who moved on.",
-  "caption": "누른 횟수는 볼 수 없어서 링크에 꼬리표를 달고 그 방문만 골라 봐요",
+  "caption": "누른 횟수는 볼 수 없어서 링크에 태그를 달고 그 방문만 골라 봐요",
   "captionEn": "Clicks aren't counted, so the link carries a tag and only tagged visits are counted",
   "node": {
    "tag": "svg",
@@ -16,7 +16,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "글 맨 아래에 있는 링크에 붙인 꼬리표로, 통계에서 넘어간 방문만 골라내는 흐름"
+     "text": "글 맨 아래에 있는 링크에 붙인 태그로, 통계에서 넘어간 방문만 골라내는 흐름"
     },
     {
      "tag": "rect",
@@ -167,7 +167,7 @@
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "꼬리표"
+     "text": "태그"
     },
     {
      "tag": "line",
@@ -279,7 +279,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "꼬리표만 고르면"
+     "text": "태그만 고르면"
     },
     {
      "tag": "text",

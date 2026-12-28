@@ -2,7 +2,7 @@
  {
   "section": "did",
   "after": 0,
-  "alt": "문제 줄의 기회 칸을 다 쓰면 다음 문제 단추가 결과 보기 단추로 바뀌고, 등급 도장과 도전장 보내기가 있는 결과 화면으로 이어지는 흐름 그림입니다.",
+  "alt": "문제 줄의 기회 칸을 다 쓰면 다음 문제 버튼이 결과 보기 버튼으로 바뀌고, 등급 도장과 도전장 보내기가 있는 결과 화면으로 이어지는 흐름 그림입니다.",
   "altEn": "A flow showing that once the chance boxes on the question line are used up, the next-question button becomes a see-results button that leads to the results screen with the grade stamp and challenge option.",
   "caption": "",
   "captionEn": "",
@@ -16,7 +16,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "기회 칸을 다 쓰면 결과 보기 단추를 거쳐 결과 화면으로 넘어가는 흐름"
+     "text": "기회 칸을 다 쓰면 결과 보기 버튼을 거쳐 결과 화면으로 넘어가는 흐름"
     },
     {
      "tag": "rect",

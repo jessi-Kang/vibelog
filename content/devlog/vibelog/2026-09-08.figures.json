@@ -506,7 +506,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "이름표 1개만 붙이면 끝"
+     "text": "태그 1개만 붙이면 끝"
     },
     {
      "tag": "g",
