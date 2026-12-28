@@ -619,7 +619,9 @@ export function rectAt(plan: StagePlan, id: string, t: number): Rect | undefined
     if (L.t > t) break;
     const r = L.focus === id ? focusRect(itemAt(plan, id, L.t), plan.lang) : L.visible.has(id) ? L.rects.get(id) : undefined;
     if (!r) continue; // 나간 뒤에는 마지막 자리에서 흐려진다
-    if (!tgt) {
+    // 사라졌다가 다시 들어오는 부품은 새 자리에서 나타난다 — 앞서 있던 자리에서 미끄러져 오면 그 사이에 놓인 부품 위를 지나갔다 (12/28)
+    const back = plan.spans.get(id)?.some(([a], i, all) => i > 0 && a > t0 && a <= L.t && a - all[i - 1][1] >= 0.24);
+    if (!tgt || back) {
       start = r;
       tgt = r;
     } else {

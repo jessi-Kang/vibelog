@@ -5,7 +5,7 @@
  * 겹침이 문장별 검사를 지나 발행됐다). 모델·음성·렌더를 쓰지 않아 비용이 들지 않는다.
  */
 import type { ShortsLine, ShortsTiming } from "./shorts-types";
-import { dropBadStages, labelAt, opacityAt, previewStageProblems, renderStageProblems, stageBlocks, stagePlanFor, validStage, type ShortsStage } from "./stage-plan";
+import { dropBadStages, labelAt, opacityAt, previewStageProblems, rectAt, renderStageProblems, stageBlocks, stagePlanFor, validStage, type ShortsStage } from "./stage-plan";
 
 let fail = 0;
 const say = (ok: boolean, msg: string) => {
@@ -46,6 +46,18 @@ for (const [name, lines] of [
 ] as [string, ShortsLine[]][]) {
   const r = clean(lines);
   say(r.ok, `${name}${r.ok ? "" : ` — ${r.why}`}`);
+}
+
+console.log("나갔다가 다시 들어올 때");
+{
+  const p = planOf([
+    line("대장이 앱에 있습니다", { items: [boss, app] }),
+    line("앱만 남았습니다", { items: [app] }),
+    line("맵에 들어가면 대장이 나옵니다", { items: [app, map, boss], beats: [{ at: "맵에", do: "enter", item: "map" }, { at: "대장이", do: "enter", item: "boss" }] }),
+  ]);
+  const at = p.spans.get("boss")![1][0];
+  const a = rectAt(p, "boss", at)!, b = rectAt(p, "boss", 14)!;
+  say(Math.abs(a.x - b.x) + Math.abs(a.y - b.y) < 1, "앞서 있던 자리에서 미끄러져 오지 않고 새 자리에서 나타난다");
 }
 
 console.log("확대한 뒤");

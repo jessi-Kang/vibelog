@@ -558,7 +558,6 @@
         "After the fix, I simulated",
         "a slow device again."
       ],
-      "art": "a small lantern on a stone ledge with a stopwatch beside it",
       "stage": {
         "items": [
           {
@@ -616,7 +615,6 @@
         "The title came up",
         "in 2.8 seconds."
       ],
-      "art": "a small lantern on a stone ledge with a stopwatch beside it",
       "stat": "2.8초",
       "statEn": "2.8 seconds",
       "stage": {
@@ -640,7 +638,7 @@
             "do": "count",
             "item": "clock",
             "atEn": "2.8",
-            "value": 3
+            "value": 2.8
           },
           {
             "at": "제목이",
@@ -1635,11 +1633,11 @@
     "#쇼츠"
   ],
   "media": {
-    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my3dnbb3.poster.jpg?v=my3dpodj",
-    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my3dnbb3.ko.mp4?v=my3dppoa",
-    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my3dnbb3.ko.sm.mp4?v=my3dpxuu",
-    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my3dnbb3.en.poster.jpg?v=my3drx4n",
-    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my3dnbb3.en.mp4?v=my3dryl2",
-    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my3dnbb3.en.sm.mp4?v=my3ds66e"
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my6uhq6i.poster.jpg?v=my6uhys5",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my6uhq6i.ko.mp4?v=my6ui17m",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my6uhq6i.ko.sm.mp4?v=my6ui3tg",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my6uhq6i.en.poster.jpg?v=my6uib4j",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my6uhq6i.en.mp4?v=my6uid3h",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2026-12-25.my6uhq6i.en.sm.mp4?v=my6uiey8"
   }
 }
