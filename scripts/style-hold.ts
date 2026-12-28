@@ -16,6 +16,7 @@ import { findStyleHits, type StyleHit } from "./korean-style";
 import { findEnglishHits } from "./english-style";
 import { plainTerms } from "../lib/term-marker";
 import { SafetyBlockError } from "./safety";
+import { fileRepeatHits, repeatIntroHits, type RepeatHit } from "./repeat-intro";
 import { fileShapeHits, headingsOf, postShapeHits, titlesBefore } from "./post-shape";
 
 const HELD = path.join("content", "style-held.json");
@@ -64,6 +65,7 @@ export interface PublishPost {
  * intro 글은 꼴 검사에서 TITLE_RULE 꼴만 본다(소개 글 제목은 형식이 달라 최근 제목과 비교하지 않는다).
  */
 export function publishHits(date: string, file: string, p: PublishPost, ...more: (string | undefined)[]): StyleHit[] {
+  const at = /content\/(devlog|channel|lab)\/([^/]+)\//.exec(file);
   const intro = file.includes("/devlog/") && /^intro:\s*true/m.test(safeRead(file));
   return [
     ...strongStyleHits(p.title, p.summary, p.ko, p.titleEn, p.summaryEn, p.en, ...more),
@@ -72,8 +74,12 @@ export function publishHits(date: string, file: string, p: PublishPost, ...more:
       intro ? [] : titlesBefore(date, { file }),
       intro ? [] : titlesBefore(date, { file, en: true }),
     ),
+    // 글마다 되풀이되는 첫 문단 (scripts/repeat-intro.ts, 12/28)
+    ...(at && !intro ? repeatIntroHits(at[1], at[2], date, p.ko, p.en) : []).map(repeatStyleHit),
   ];
 }
+
+const repeatStyleHit = (h: RepeatHit): StyleHit => ({ rule: { id: "첫 문단 되풀이", level: "strong", re: /$^/g, why: h.why }, match: h.sentence, sentence: h.sentence, line: 0 });
 
 function safeRead(file: string): string {
   try {
@@ -132,7 +138,7 @@ function fileHits(file: string): StyleHit[] {
   const raw = fs.readFileSync(file, "utf8");
   const [ko, en = ""] = raw.split("<!-- en -->");
   const lines = ko.split("\n").filter((l) => !/^(shas|shasEn|pulls|pullsEn)\s*:/.test(l));
-  return [...strongStyleHits(lines.join("\n"), en), ...fileShapeHits(file)];
+  return [...strongStyleHits(lines.join("\n"), en), ...fileShapeHits(file), ...fileRepeatHits(file).map(repeatStyleHit)];
 }
 
 if (process.argv[1]?.endsWith("style-hold.ts")) {

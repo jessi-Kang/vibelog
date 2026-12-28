@@ -5,6 +5,7 @@
 import { findStyleHits } from "./korean-style";
 import { findEnglishHits } from "./english-style";
 import { postShapeHits } from "./post-shape";
+import { repeatIntroHits } from "./repeat-intro";
 import { highlightGaps, highlightProblems } from "./highlight-gap";
 
 /** 한국어 문체 목록의 "강" 규칙에 걸리면 올리지 않는다 — 세션이 쓴 메모·리서치·글도 밤 실행 글과 같은 검사를 거친다.
@@ -18,6 +19,12 @@ export function styleGate(what: string, ...texts: (string | undefined)[]) {
 /** 제목·소제목 꼴 검사(scripts/post-shape.ts) — 글은 앞선 글 제목과 비교하고, 리서치는 TITLE_RULE 꼴만 본다 (12/17) */
 export function shapeGate(what: string, hits: ReturnType<typeof postShapeHits>) {
   if (hits.length) throw new Error(`${what} 제목·소제목이 꼴 검사에 걸렸습니다 — 고쳐서 다시 올린다\n${hits.map((h) => `「${h.match}」 ${h.sentence}\n  → ${h.rule.why}`).join("\n")}`);
+}
+
+/** 글마다 되풀이되는 첫 문단(scripts/repeat-intro.ts) — 채널 소개, "~에 ~를 올렸습니다"로 시작하기, 지난 글과 같은 문장 (12/28) */
+export function repeatGate(what: string, kind: "channel" | "lab", slug: string, date: string, ko: string, en?: string) {
+  const hits = repeatIntroHits(kind, slug, date, ko, en);
+  if (hits.length) throw new Error(`${what} 첫 문단이 지난 글과 되풀이됩니다 — 고쳐서 다시 올린다\n${hits.map((h) => `${h.sentence}\n  → ${h.why}`).join("\n")}`);
 }
 
 /** 형광펜(scripts/highlight-gap.ts) — 하나도 없는 글과 영어판에 빠진 곳은 막고, 칠이 없는 긴 섹션은 알리기만 한다 (12/22) */

@@ -36,6 +36,7 @@ import { createInOrder, createMessage, HAIKU_MODELS } from "./models";
 import { plainExamples, plainWriteRules } from "./plain-meaning";
 import { mergeUnclear, styleUnclear } from "./readability";
 import { recentDevlogShapes, repeatWriteBlock } from "./recent-shapes";
+import { recentOpenings } from "./repeat-intro";
 import { titleWriteBlock } from "./post-shape";
 import { checkSafety, SafetyBlockError } from "./safety";
 import { holdLine, holdPost, publishHits } from "./style-hold";
@@ -200,7 +201,7 @@ vibelog는 바이브 코딩 프로젝트의 제작기를 자동으로 발행하�
 AI로 콘텐츠를 만들고 올리는 일을 기록합니다.
 
 ## 이 글을 읽는 사람
-이 채널도, 지난 글도 모르는 사람이 이 글 한 편만 보고 들어옵니다. 다 읽고 나서 "이번에 무엇을
+지난 글을 모르는 사람이 이 글 한 편만 보고 들어옵니다. 채널 이름과 설명은 글 제목 아래에서 이미 읽었습니다. 다 읽고 나서 "이번에 무엇을
 올렸고 왜 그렇게 만들었는지"를 자기 말로 한 문장에 옮길 수 있어야 성공입니다.
 
 ## 말하는 사람
@@ -224,7 +225,16 @@ AI로 콘텐츠를 만들고 올리는 일을 기록합니다.
   기록에 적힌 만큼만 씁니다 — 기록이 말하지 않은 원인·숫자를 보태지 않습니다.
 
 ## 섹션
-"## 뭘 했나" — 이번에 올린 게시물과, 이야기의 줄기 하나. 첫 문장은 어느 채널에 무엇을 올렸는지.
+"## 뭘 했나" — 이번에 올린 게시물과, 이야기의 줄기 하나. **첫 문단은 글마다 다르게 시작합니다** (12/28).
+  1. 첫 문장은 이 글에만 있는 것에서 시작합니다: 결과 숫자, 게시물의 첫 장면, 거기서 배우는 표현, 이번에 바꾼 결정.
+  2. "어느 채널에 무엇을 몇 개 올렸습니다"로 시작하지 않습니다. 채널 이름, 날짜, 게시물 목록은 글 머리와 옆 목록에 이미 있습니다.
+     날짜와 형식은 이야기에 필요한 자리에서 문장 속에 넣습니다("12/25 아침에 올린 게시물 1의 장면이에요").
+  3. 채널이 무엇인지, 누구에게 가르치는지, 해설이 어느 언어인지처럼 글마다 변하지 않는 사실은 쓰지 않습니다.
+     글 제목 아래에 채널 설명이 따로 붙습니다. 그 사실이 바뀐 날에만 씁니다.
+  4. 게시물을 1, 2, 3 차례로 소개하지 않고, 이야기에 나올 때 번호로 짚습니다.
+  5. 재료에 같은 채널 최근 글의 첫 두 문장이 있으면, 그 글들과 다른 방식으로 시작합니다.
+  ✗ "스터디노트 인스타그램에 릴스를 올렸습니다. 일본인에게 한국어를 알려 주는 계정이에요."
+  ○ "선물을 사면서 「포장되나요?」라고 물으면 싸 달라는 부탁인데, 식당에서 포장이라고 하면 음식을 가져가겠다는 말이 됩니다."
 "## 왜" — 왜 그렇게 만들었나. 의도와 프롬프트에서 읽은 것. 지난 게시물과 다르게 만든 점이 있으면 여기에 —
   전에는 어떻게 만들었고 무엇이 아쉬웠는지를 먼저 쓰고, 이번에 바꾼 것으로 무엇이 나아지기를 바랐는지 씁니다.
   바꾼 것만 쓰면 무엇을 고치려 했는지 보이지 않습니다 (12/18).
@@ -363,10 +373,10 @@ function textOf(content: Anthropic.ContentBlock[]): string {
     .join("");
 }
 
-export async function writeChannelPost(name: string, platform: string, records: StoredChannelRecord[], date: string, recent: { date: string; title: string }[], reactions: ReactionItem[] = [], worklog: StoredChannelRecord[] = []): Promise<GeneratedDevlog & { reviewed: number; rewritten: boolean }> {
+export async function writeChannelPost(name: string, platform: string, records: StoredChannelRecord[], date: string, recent: { date: string; title: string }[], reactions: ReactionItem[] = [], worklog: StoredChannelRecord[] = [], slug = ""): Promise<GeneratedDevlog & { reviewed: number; rewritten: boolean }> {
   const client = new Anthropic();
   const system = [{ type: "text" as const, text: CHANNEL_SYSTEM, cache_control: { type: "ephemeral" as const } }];
-  const shapes = recentDevlogShapes(date);
+  const shapes = [...recentDevlogShapes(date), ...(slug ? recentOpenings(slug, date) : [])];
   const user = buildChannelPrompt(name, platform, records, date, recent, shapes, reactions, worklog);
   const first = await createMessage(client, { model: MODEL, max_tokens: 16000, system, messages: [{ role: "user", content: user }] });
   noteUsage("channel", first.usage);
@@ -640,7 +650,7 @@ export async function runChannelLogs(date: string, runLines: RunLine[], opts: { 
     const file = postFile(slug, date);
     if (isManual(file)) continue;
     try {
-      const d = await writeChannelPost(name, platform, picked, date, recentChannelPosts(slug, date), reactions, worklog);
+      const d = await writeChannelPost(name, platform, picked, date, recentChannelPosts(slug, date), reactions, worklog, slug);
       // 영어판은 보낸 쪽이 같이 보낸다(captionEn·intentEn, 12/16) — 빠진 기록만 번역한다
       const needEn = worklog.filter((r) => !r.captionEn?.trim() || (r.intent?.trim() && !r.intentEn?.trim()));
       const translated = needEn.length ? await translateChannelLines(needEn.flatMap((r) => [r.caption, r.intent ?? ""]), "worklog") : [];
