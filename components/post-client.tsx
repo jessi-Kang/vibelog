@@ -36,7 +36,7 @@ import { multiKind } from "@/lib/channel-insights";
 import { Thumb } from "./shorts-grid";
 import { POST_COVER, PlayMark, StackMark, postMedia } from "./channel-posts-grid";
 import { isPlayable, isWidePost, playLabel, postPlatformName, videoKindName } from "@/lib/channel-post-kind";
-import { Arrow, Card, ChevronDown, ChevronRight, EmptyState, FailMark, SectionHeader, ShortMark, materialMeta } from "./ui";
+import { Arrow, Card, ChevronDown, ChevronRight, EmptyState, FailMark, SectionHeader, ShortMark, TailSpace, materialMeta } from "./ui";
 import { DevlogCompactEntry } from "./vibelog";
 import { wlogId, type WorklogItem } from "@/lib/worklog";
 import { CommitPeek } from "./commit-peek";
@@ -1024,7 +1024,7 @@ export function PostClient({
           <h2 className="m-0 text-md font-bold text-ink">
             {en ? "Raw material · git log" : "원료 · git log"}
           </h2>
-          <Card inset className="px-[18px] py-1">
+          <Card inset className="px-[18px]">
             {/* 그날 커밋 전부가 원료다 — 다만 많은 날은 10개까지만 펼치고 접는다.
                 줄 사이 선은 **다음에 올 것이 있을 때만** 긋는다. 마지막 줄에도
                 긋던 건 아래 "전부 보기" 버튼과 가르려던 것인데, 조건이
@@ -1042,25 +1042,25 @@ export function PostClient({
                 const base = post.project.commitBase;
                 // 공개 레포의 커밋은 해시를 누르면 GitHub의 그 커밋으로 간다 (12/15). PR 줄의 #번호·개수는 글자 그대로
                 if (!sha || !base || !/^[0-9a-f]{7,40}$/.test(sha))
-                  return <span className="ml-1.5 whitespace-nowrap font-mono text-xs text-muted">{text}</span>;
+                  return <><TailSpace /><span className="whitespace-nowrap font-mono text-xs text-muted">{text}</span></>;
                 return (
-                  <a
+                  <><TailSpace /><a
                     href={`${base}${sha}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={en ? `Commit ${sha} on GitHub` : `GitHub에서 커밋 ${sha} 보기`}
-                    className="hit ml-1.5 inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs text-muted underline decoration-line-strong underline-offset-[3px] transition-colors duration-150 hover:text-accent hover:decoration-accent"
+                    className="hit inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs text-muted underline decoration-line-strong underline-offset-[3px] transition-colors duration-150 hover:text-accent hover:decoration-accent"
                   >
                     {text}
                     <Arrow bare dir="out" />
-                  </a>
+                  </a></>
                 );
               };
               const line1 = (msg: string, tailText: string, kid = false, sha?: string) => {
                 const { type, text } = splitType(msg);
                 return (
-                  <div className={`flex gap-2.5 text-sm leading-normal ${kid ? "py-1" : ""}`}>
-                    <span className={`w-[6ch] flex-none pt-0.5 font-mono text-xs ${typeCls(type)}`}>{type}</span>
+                  <div className={`flex items-baseline gap-2.5 text-sm leading-normal ${kid ? "py-1" : ""}`}>
+                    <span className={`w-[6ch] flex-none font-mono text-xs ${typeCls(type)}`}>{type}</span>
                     <span className="min-w-0 text-ink-soft">
                       {text}
                       {tail(tailText, sha)}
@@ -1070,7 +1070,7 @@ export function PostClient({
               };
               if (row.kind === "commit")
                 return (
-                  <div key={`${row.sha}-${i}`} className={`py-2.5 ${line}`}>
+                  <div key={`${row.sha}-${i}`} className={`pb-[13.5px] pt-3 ${line}`}>
                     {line1(
                       en && row.msgEn ? row.msgEn : en ? msgOf(row.sha, row.msg) : row.msg,
                       row.pr ? `${row.sha} · #${row.pr}` : row.sha,
@@ -1081,9 +1081,9 @@ export function PostClient({
                 );
               // 커밋 여러 개가 들어간 PR — 제목 한 줄이 그 커밋들이 무슨 일이었는지 말한다
               return (
-                <div key={`pr-${row.pull.number}`} className={`py-2.5 ${line}`}>
-                  <div className="flex gap-2.5 text-sm leading-normal">
-                    <span className="w-[6ch] flex-none pt-0.5 font-mono text-xs text-ink">PR</span>
+                <div key={`pr-${row.pull.number}`} className={`pb-[13px] pt-3 ${line}`}>
+                  <div className="flex items-baseline gap-2.5 text-sm leading-normal">
+                    <span className="w-[6ch] flex-none font-mono text-xs text-ink">PR</span>
                     <span className="min-w-0 font-medium text-ink">
                       {splitType(en ? row.pull.titleEn || row.pull.title : row.pull.title).text}
                       {tail(en ? `#${row.pull.number} · ${row.count} commits` : `#${row.pull.number} · 커밋 ${row.count}`)}

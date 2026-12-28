@@ -11,7 +11,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import { createPortal } from "react-dom";
 import { track } from "@/lib/track";
 import { splitType, type GitLogRow } from "@/lib/git-log-rows";
-import { ChevronDown } from "./ui";
+import { ChevronDown, TailSpace } from "./ui";
 
 const MAX = 6;
 const EDGE = 16;
@@ -185,7 +185,7 @@ export function CommitPeek({
     const { type, text } = splitType(msg);
     return (
       <>
-        <span className={`w-[6ch] flex-none pt-0.5 font-mono text-xs ${typeCls(type)}`}>{type}</span>
+        <span className={`w-[6ch] flex-none font-mono text-xs ${typeCls(type)}`}>{type}</span>
         <span className="min-w-0 text-ink-soft">{text}</span>
       </>
     );
@@ -200,16 +200,17 @@ export function CommitPeek({
         {shown.map((r, i) => (
           <li
             key={r.kind === "commit" ? r.sha : `pr-${r.pull.number}`}
-            className={`flex gap-2.5 py-2 text-sm font-normal not-italic leading-snug ${i < shown.length - 1 ? "border-b border-line" : ""}`}
+            className={`flex items-baseline gap-2.5 py-[9px] text-sm font-normal not-italic leading-snug ${i < shown.length - 1 ? "border-b border-line" : ""}`}
           >
             {r.kind === "commit" ? (
               line(msgOf(r.sha, r.msg, r.msgEn))
             ) : (
               <>
-                <span className="w-[6ch] flex-none pt-0.5 font-mono text-xs text-ink">PR</span>
+                <span className="w-[6ch] flex-none font-mono text-xs text-ink">PR</span>
                 <span className="min-w-0 font-medium text-ink">
                   {splitType(en ? r.pull.titleEn || r.pull.title : r.pull.title).text}
-                  <span className="ml-1.5 whitespace-nowrap font-mono text-xs font-normal text-muted">
+                  <TailSpace />
+                  <span className="whitespace-nowrap font-mono text-xs font-normal text-muted">
                     {en ? `${r.count} commits` : `커밋 ${r.count}`}
                   </span>
                 </span>

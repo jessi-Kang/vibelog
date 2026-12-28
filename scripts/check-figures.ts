@@ -30,6 +30,7 @@ import {
 } from "./figure-types";
 import { figureStyleHits, nodeTexts, parseFigureReply } from "./figures";
 import { alignFigure, OPTICAL_MID } from "./figure-align";
+import { evenMargins } from "./figure-margin";
 
 const ROOT = process.cwd();
 const DEVLOG = path.join(ROOT, "content", "devlog");
@@ -234,6 +235,21 @@ console.log("\n광학 정렬");
           for (const n of [fig.node, fig.nodeEn])
             leftover += nodeTexts(alignFigure(n)).filter((s: string) => /[▸▾▶▼◀▲►→←↓↑]/.test(s)).length;
   say(leftover === 0, `저장된 삽화에 글자 화살표가 남지 않는다 (${leftover}곳)`);
+}
+
+/* 위아래 여백 (scripts/figure-margin.ts) */
+console.log("\n위아래 여백");
+{
+  const box = (x: number): FigNode => ({ tag: "rect", attrs: { x: String(x), y: "40", width: "165", height: "86" } });
+  const t = (x: number, y: number): FigNode => ({ tag: "text", attrs: { x: String(x), y: String(y), "font-size": "15", "text-anchor": "middle" }, text: "글자" });
+  const root = (kids: FigNode[]): FigNode => ({ tag: "svg", attrs: { viewBox: "0 0 390 200" }, children: kids });
+  const ys = (n: FigNode) => (n.children ?? []).filter((k) => k.tag === "text").map((k) => Number(k.attrs.y));
+  const gaps = (n: FigNode) => { const y = ys(n); return [Math.min(...y) - 12 - 40, 126 - Math.max(...y) - 1.8]; };
+  const two = evenMargins(root([box(20), t(102, 62), t(102, 88), t(102, 112), box(205), t(287, 62), t(287, 88)]));
+  say(Math.abs(gaps(two)[0] - gaps(two)[1]) < 0.1 && ys(two)[0] === ys(two)[3], "여러 줄 칸의 위아래 여백이 같고 이웃 칸의 첫 줄이 맞는다");
+  say(two.attrs.viewBox === "0 39 390 88", `그림 위아래를 그려진 끝에서 자른다 (${two.attrs.viewBox})`);
+  const mixed = evenMargins(root([box(20), t(102, 62), { tag: "circle", attrs: { cx: "102", cy: "100", r: "10" } }]));
+  say(ys(mixed)[0] === 62, "도형이 같이 든 칸의 글자는 옮기지 않는다");
 }
 
 /* ⑥ 라벨과 도형 사이 간격 (scripts/figure-gap.ts) */
