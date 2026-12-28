@@ -616,9 +616,9 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "필기체 글꼴을 따로 받을 때와 레포에 넣었을 때 인사 문구가 화면에 나오는 순서를 나란히 비교한 그림",
+  "alt": "필기체 폰트를 따로 받을 때와 레포에 넣었을 때 인사 문구가 화면에 나오는 순서를 나란히 비교한 그림",
   "altEn": "A side-by-side comparison of how the greeting appears when the script font is fetched separately and when it is in the repo",
-  "caption": "글꼴 파일을 레포에 넣으니 같은 높이 빈 틀이 먼저 자리를 잡아 문구가 안 움직여요",
+  "caption": "폰트 파일을 레포에 넣으니 같은 높이 빈 틀이 먼저 자리를 잡아 문구가 안 움직여요",
   "captionEn": "With the font files in the repo, a frame of the same height holds the space and the greeting stays put",
   "node": {
    "tag": "svg",
@@ -630,7 +630,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "글꼴을 따로 받으면 세리프에서 필기체로 바뀌며 문구가 들썩이고, 레포에 넣으면 빈 틀이 자리를 잡아 문구가 움직이지 않는 비교"
+     "text": "폰트를 따로 받으면 세리프에서 필기체로 바뀌며 문구가 들썩이고, 레포에 넣으면 빈 틀이 자리를 잡아 문구가 움직이지 않는 비교"
     },
     {
      "tag": "text",

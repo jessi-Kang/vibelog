@@ -456,9 +456,9 @@
  {
   "section": "fail",
   "after": 1,
-  "alt": "조립할 때 글씨체를 받으면 인터넷이 막힌 곳에서 실패하고, 방문할 때 받으면 문제가 없다는 전후 비교.",
+  "alt": "조립할 때 폰트를 받으면 인터넷이 막힌 곳에서 실패하고, 방문할 때 받으면 문제가 없다는 전후 비교.",
   "altEn": "Before and after: fetching fonts at build time fails without internet, while fetching them when a visitor arrives works.",
-  "caption": "글씨체를 받는 때를 조립할 때에서 방문할 때로 옮겼어요",
+  "caption": "폰트를 받는 때를 조립할 때에서 방문할 때로 옮겼어요",
   "captionEn": "Fonts are fetched at visit time instead of build time",
   "node": {
    "tag": "svg",
@@ -470,7 +470,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "글씨체를 조립할 때 받던 방식과 방문할 때 받는 방식의 비교"
+     "text": "폰트를 조립할 때 받던 방식과 방문할 때 받는 방식의 비교"
     },
     {
      "tag": "text",
@@ -573,7 +573,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "글씨체"
+     "text": "폰트"
     },
     {
      "tag": "text",
@@ -673,7 +673,7 @@
       "font-size": "15",
       "fill": "var(--color-accent)"
      },
-     "text": "글씨체"
+     "text": "폰트"
     }
    ]
   },

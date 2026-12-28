@@ -27,7 +27,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "그림 9장 × 글씨체 3번 = 27번"
+     "text": "그림 9장 × 폰트 3번 = 27번"
     },
     {
      "tag": "g",
@@ -520,7 +520,7 @@
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "끝내 못 받으면 그 글씨체는 빼고"
+     "text": "끝내 못 받으면 그 폰트는 빼고"
     }
    ]
   },
