@@ -78,7 +78,7 @@ const boxStyle = (
   // 블루프린트 8, 하이라이터 4) 다이어그램만 20으로 고정이라 혼자 다른 형태로
   // 보였다.
   borderRadius: th.radius,
-  // 본문 폰트로 — JetBrains Mono에는 한글이 없어 대체 글꼴로 떨어졌다
+  // 본문 폰트로 — JetBrains Mono에는 한글이 없어 대체 폰트로 떨어졌다
   // (다이어그램만 딴 폰트로 놀던 문제). 삽질 카드 본문과 같은 계열.
   fontFamily: FONT_SANS,
   fontWeight: 700,

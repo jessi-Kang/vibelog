@@ -64,7 +64,7 @@ const STYLE_BASE =
   "One centered subject with generous empty space around it. Square composition. ";
 
 /**
- * 테마별 강조색·밝기 — video/src/theme.ts와 같은 값. theme.ts는 불러올 때 글꼴을 받아 와서
+ * 테마별 강조색·밝기 — video/src/theme.ts와 같은 값. theme.ts는 불러올 때 폰트를 받아 와서
  * 노드 스크립트에서 가져오지 않고 여기 적는다. 테마를 더하거나 색을 바꾸면 같이 고친다.
  */
 export const THEME_PAPER: Record<string, { accent: string; light: boolean }> = {

@@ -16,12 +16,12 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
 
-// 글꼴은 빌드 때 받아 이 사이트에서 직접 내보낸다 (12/15) — Google Fonts 스타일시트를 링크로 걸던 때는
+// 폰트는 빌드 때 받아 이 사이트에서 직접 내보낸다 (12/15) — Google Fonts 스타일시트를 링크로 걸던 때는
 // 페이지가 다른 서버 두 곳에 먼저 묻고 그 답을 기다린 뒤에야 글자를 그렸고, JetBrains Mono는 사이트에 둔
 // 파일(globals.css)과 Google 파일을 둘 다 받았다. JetBrains Mono는 사이트에 둔 그 파일 하나만 쓴다.
 // 한글 조각(unicode-range)은 그대로라 그 페이지에 쓰인 글자의 조각만 받는다
 const notoSansKr = Noto_Sans_KR({
-  // 굵기를 하나씩 받지 않고 가변 글꼴 하나로 — 굵기 6개 × 한글 조각 124개로 @font-face가 745개,
+  // 굵기를 하나씩 받지 않고 가변 폰트 하나로 — 굵기 6개 × 한글 조각 124개로 @font-face가 745개,
   // 렌더 전에 받는 스타일시트가 압축해서 145KB였다 (12/15)
   subsets: ["latin"],
   display: "swap",

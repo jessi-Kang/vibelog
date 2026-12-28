@@ -515,7 +515,7 @@ export function templateBadge(template: string): string {
  * 띄어쓰기를 뺀 글자를 이어 맞춰 보므로 문장부호·공백 차이에 흔들리지 않는다.
  * 줄을 이어 붙인 것이 문장과 다르거나 줄 경계가 단어 한가운데에 떨어지면 null — 폭으로 자른다.
  */
-/** 한글·한자 1, 그 밖 0.5 — video/src/theme.ts의 visualLen과 같은 셈 (theme.ts는 글꼴을 불러와 여기서 못 쓴다) */
+/** 한글·한자 1, 그 밖 0.5 — video/src/theme.ts의 visualLen과 같은 셈 (theme.ts는 폰트를 불러와 여기서 못 쓴다) */
 function hookLen(text: string): number {
   let n = 0;
   for (const ch of text) n += /[ᄀ-ᇿ　-鿿가-힯豈-﫿]/.test(ch) ? 1 : 0.5;

@@ -1,5 +1,5 @@
 // remocn (MIT, https://github.com/Remocn/remocn) 에서 복사해 고쳐 쓴다 — 10/11 시안용.
-// 고친 것: 글꼴을 이 채널 글꼴로(한글은 Noto Sans KR, 코드는 JetBrains Mono), 한글 자간 0, 색·크기를 밖에서 받게.
+// 고친 것: 폰트를 이 채널 폰트로(한글은 Noto Sans KR, 코드는 JetBrains Mono), 한글 자간 0, 색·크기를 밖에서 받게.
 
 import {
   interpolate,
@@ -9,7 +9,7 @@ import {
 } from "remotion";
 import { FONT_MONO } from "../theme";
 
-// 커밋 메시지가 한글이라 고정폭 글꼴 다음에 한글 글꼴이 와야 한다 — FONT_MONO가 이제 한글 글꼴을 품는다
+// 커밋 메시지가 한글이라 고정폭 폰트 다음에 한글 폰트가 와야 한다 — FONT_MONO가 이제 한글 폰트를 품는다
 const TERM_FONT = FONT_MONO;
 
 export type TerminalLineType = "command" | "log" | "success" | "error";

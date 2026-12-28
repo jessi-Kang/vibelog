@@ -13,7 +13,7 @@ import { ev } from "@/lib/track";
 
 type L = { ko: string; en: string };
 
-/** 쇼츠 테마 5종 — 값은 video/src/theme.ts와 같다 (그 파일은 Remotion 글꼴을 불러와 사이트에서 못 읽는다) */
+/** 쇼츠 테마 5종 — 값은 video/src/theme.ts와 같다 (그 파일은 Remotion 폰트를 불러와 사이트에서 못 읽는다) */
 const THEMES: {
   key: string;
   name: L;
@@ -89,7 +89,7 @@ const TYPES: { type: string; when: L; graph: L }[] = [
   { type: "docs", when: { ko: "문서만 바뀜", en: "Docs only" }, graph: { ko: "회색", en: "Gray" } },
   { type: "chore", when: { ko: "정리, 설정, 의존성, 자동 작업", en: "Cleanup, config, dependencies, automation" }, graph: { ko: "회색", en: "Gray" } },
   { type: "design", when: { ko: "모양만 바뀜 (새 기능 없이)", en: "Looks only (no new feature)" }, graph: { ko: "회색", en: "Gray" } },
-  { type: "asset", when: { ko: "그림·글꼴·소리 파일", en: "Images, fonts, sound files" }, graph: { ko: "회색", en: "Gray" } },
+  { type: "asset", when: { ko: "그림·폰트·소리 파일", en: "Images, fonts, sound files" }, graph: { ko: "회색", en: "Gray" } },
 ];
 
 const STEPS: L[] = [

@@ -607,7 +607,7 @@ export async function record(
     await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
   }
   // 버튼을 누른 뒤에는 서버 쓰기 요청을 막는다 (tapLink) — 녹화가 남의 게임 기록·통계를 바꾸지 않게.
-  // 나중에 건 경로가 먼저 불리므로 위의 글꼴 막기는 fallback으로 그대로 탄다
+  // 나중에 건 경로가 먼저 불리므로 위의 폰트 막기는 fallback으로 그대로 탄다
   blockWrites = false;
   blockedWrites = 0;
   await context.route("**/*", (r) => {

@@ -48,7 +48,7 @@ export function TermTip({ note, children }: { note: string; children?: ReactNode
     const t = tip.current;
     if (!b || !t) return;
     // 버튼 상자는 줄 높이(1.75)만큼 위아래가 비어 있어서, 그 상자에 붙이면 말풍선이 글자에서 한참 떴다.
-    // 글자 범위(Range)는 글꼴의 글자 높이만 차지하므로 그 위에 붙인다 (10/11).
+    // 글자 범위(Range)는 폰트의 글자 높이만 차지하므로 그 위에 붙인다 (10/11).
     const rg = document.createRange();
     rg.selectNodeContents(b);
     const r = rg.getClientRects()[0] ?? b.getBoundingClientRect();

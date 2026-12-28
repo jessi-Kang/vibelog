@@ -800,7 +800,7 @@ const S6: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
           opacity: c01(sweep * 4),
         }}
       >
-        {/* 숫자와 "분"을 같은 글꼴로 — 고정폭 숫자는 같은 크기에서도 한글보다 작고 가늘어 보였다. 셀 때 폭이 흔들리지 않게 고른 폭 숫자 */}
+        {/* 숫자와 "분"을 같은 폰트로 — 고정폭 숫자는 같은 크기에서도 한글보다 작고 가늘어 보였다. 셀 때 폭이 흔들리지 않게 고른 폭 숫자 */}
         <span style={{ color: th.accent, fontVariantNumeric: "tabular-nums" }}>{n}</span>{W.min}
       </div>
     </>

@@ -12,7 +12,7 @@
  * 메일 앱은 SVG를 지우므로 아이콘은 PNG로 구운 그림을 건다 (app/api/mail-icon). 모든 글자는
  * 이스케이프한다 — 댓글은 아무나 쓰는 글이다.
  *
- * 사이트와 같은 정렬 규칙을 따른다: 한글이 든 작은 표시는 한글 글꼴로(코딩용 글꼴엔 한글이 없어
+ * 사이트와 같은 정렬 규칙을 따른다: 한글이 든 작은 표시는 한글 폰트로(코딩용 폰트엔 한글이 없어
  * 기기마다 높이가 흔들린다), 버튼 글자는 아래 여백을 2px 더 줘 1px 올린다(2배·3배 화면에서 재서 맞춤).
  */
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -67,14 +67,14 @@ export interface MailPost {
 }
 
 /**
- * 글꼴 — 사이트와 같은 Noto Sans KR·JetBrains Mono를 먼저 부른다. 메일 앱마다 웹 글꼴을 받는지가
- * 달라서(애플 메일·iOS는 받고, Gmail은 안 받는다), 못 받으면 그 기기의 기본 한글 글꼴로 내려간다:
+ * 폰트 — 사이트와 같은 Noto Sans KR·JetBrains Mono를 먼저 부른다. 메일 앱마다 웹 폰트를 받는지가
+ * 달라서(애플 메일·iOS는 받고, Gmail은 안 받는다), 못 받으면 그 기기의 기본 한글 폰트로 내려간다:
  * 애플 기기 Apple SD Gothic Neo, 윈도 맑은 고딕, 안드로이드 Noto Sans CJK KR.
- * 한글은 코딩용 고정폭 글꼴로 쓰지 않는다 — 그 글꼴엔 한글이 없어 기기마다 다른 글꼴로 바뀐다.
+ * 한글은 코딩용 고정폭 폰트로 쓰지 않는다 — 그 폰트엔 한글이 없어 기기마다 다른 폰트로 바뀐다.
  * 고정폭은 vibelog 이름과 시각(숫자)에만 쓴다.
  */
 const FONT = `font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif`;
-// 시각 칸에 한글("분 전" 등)이 들어가므로 한글 글꼴을 generic monospace보다 앞에 둔다
+// 시각 칸에 한글("분 전" 등)이 들어가므로 한글 폰트를 generic monospace보다 앞에 둔다
 const MONO = `font-family:'JetBrains Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',monospace`;
 const FONT_LINK = "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap";
 

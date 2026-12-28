@@ -70,7 +70,7 @@ export const HookCard: React.FC<{
     words,
     lang === "ko" ? hook.keywords : hook.keywordsEn,
   );
-  // 크기와 줄은 실제 글꼴 폭으로 한 번 정하고, 렌더는 그 줄대로만 쓴다 (fit-label.tsx의 hookLayout).
+  // 크기와 줄은 실제 폰트 폭으로 한 번 정하고, 렌더는 그 줄대로만 쓴다 (fit-label.tsx의 hookLayout).
   // 대본이 뜻으로 끊은 자리는 되도록 지키고, 한 줄에 드는 짧은 줄은 합친다.
   // 마커 테마는 강조 단어 좌우 여백(12px)을 처음부터 자리 잡아 둔다 — 켜지는 순간 여백이 붙어 줄이 다시 접혔다
   const pad = th.keyword === "marker" ? 12 : 0;

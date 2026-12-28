@@ -260,7 +260,7 @@ export function materialMeta(d: { commits?: number; sources?: number }): { text:
 /**
  * 소개 카드의 바깥 링크 — 한 줄에 하나씩, 이름은 왼쪽·화살표는 오른쪽 끝.
  * 한 줄에 이어 두던 때는 셋째 링크만 아랫줄로 떨어져 버튼이 깨진 것처럼 보였다 (12/12).
- * 한글 링크 이름이 고정폭 글꼴로 나와 글자 사이가 벌어졌던 것도 여기서 한글 글꼴로 맞춘다.
+ * 한글 링크 이름이 고정폭 폰트로 나와 글자 사이가 벌어졌던 것도 여기서 한글 폰트로 맞춘다.
  * 한글은 줄 상자 가운데보다 아래에 잉크가 앉아서 글자만 1px 올린다 (광학 가운데).
  */
 export function LinkRows({
@@ -308,7 +308,7 @@ const FACT_GRID = "grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-x-4 fo
 /**
  * 소개 카드의 정보 표 — 뜻이 같은 것끼리 이어 놓는다(상태·스택 / 활동 / 기록). 줄 간격은 모두 같다 —
  * 묶음 사이만 6px 더 띄우던 때는 묶음이 한두 줄뿐이라 묶음으로 읽히지 않고 간격이 들쭉날쭉해 보였다 (12/24).
- * 이름은 한글 글꼴로 — 고정폭 글꼴에는 한글이 없다.
+ * 이름은 한글 폰트로 — 고정폭 폰트에는 한글이 없다.
  */
 export function FactGroups({ groups }: { groups: [string, ReactNode, ReactNode][][] }) {
   return (
@@ -434,7 +434,7 @@ export function ChevronRight({ size = 16, className = "" }: { size?: number; cla
   );
 }
 
-/** 고른 항목 표시 (Tabler check) — 글자 ✓는 글꼴마다 굵기·높이가 달라 옆 글자와 어긋났다 (12/13). */
+/** 고른 항목 표시 (Tabler check) — 글자 ✓는 폰트마다 굵기·높이가 달라 옆 글자와 어긋났다 (12/13). */
 export function CheckMark({ size = 16, className = "" }: { size?: number; className?: string }) {
   return (
     <svg
@@ -454,7 +454,7 @@ export function CheckMark({ size = 16, className = "" }: { size?: number; classN
   );
 }
 
-/** 닫기·풀기 표시 — Tabler x. 글자 ✕는 글꼴마다 굵기·높이가 달라 옆 글자와 어긋난다 */
+/** 닫기·풀기 표시 — Tabler x. 글자 ✕는 폰트마다 굵기·높이가 달라 옆 글자와 어긋난다 */
 export function XMark({ size = 14, className = "" }: { size?: number; className?: string }) {
   return (
     <svg
@@ -476,7 +476,7 @@ export function XMark({ size = 14, className = "" }: { size?: number; className?
 
 /**
  * 링크 화살표 (Tabler arrow-right·arrow-left·arrow-up-right) — 사이트에는 글자 화살표(→ ← ↗)를 쓰지 않는다.
- * 글자 화살표는 글꼴마다 굵기·높이가 달라 옆 글자와 어긋나 보였다 (12/13). 크기는 옆 글자에 맞춰 1em,
+ * 글자 화살표는 폰트마다 굵기·높이가 달라 옆 글자와 어긋나 보였다 (12/13). 크기는 옆 글자에 맞춰 1em,
  * 세로는 글자 가운데에 맞춘다. 색은 부모 글자색을 따른다.
  * 글자와의 간격은 아이콘이 직접 띄운다(0.4em) — 쓰는 곳에서 띄어쓰기로 띄우던 때는 부모가 flex면
  * 띄어쓰기가 지워져 화살표가 글자에 붙었고, flex가 아닌 곳은 띄어쓰기 한 칸이 화살표 안 여백과 겹쳐 좁았다 (12/13).

@@ -503,7 +503,7 @@ function CohortTable({ cohorts, en, onOpen }: { cohorts: Cohort[]; en: boolean; 
             <tr>
               <th scope="row" className="px-2 py-2 text-center align-middle font-normal">
                 <span className="flex flex-col items-center gap-0.5">
-                  {/* 숫자만 고정폭 — 한글 "주"는 한글 글꼴로 */}
+                  {/* 숫자만 고정폭 — 한글 "주"는 한글 폰트로 */}
                   <span className="whitespace-nowrap text-xs text-ink sm:text-sm">
                     {en && "Wk "}
                     <span className="font-mono">{shortDay(c.week)}</span>
