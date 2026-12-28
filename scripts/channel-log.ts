@@ -444,7 +444,7 @@ export async function translateChannelLines(lines: string[], what: "caption" | "
   if (lines.length === 0) return [];
   try {
     const res = await createInOrder(new Anthropic(), HAIKU_MODELS, {
-      max_tokens: what === "worklog" ? 8000 : 1500,
+      max_tokens: 8000, // 생각하는 토큰도 들어간다 (scripts/generate.ts translateCommitLines)
       system:
         what === "worklog"
           ? "Translate each Korean work note (what went wrong while making social media content, and what was decided) into natural, plain English in the first person past tense. Keep quoted Japanese or Korean words as written, and keep numbers, code names and file names as-is. Do not add or drop facts. An empty string stays empty. Output ONLY a JSON array of strings, same order and length as the input."
