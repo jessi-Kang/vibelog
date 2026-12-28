@@ -44,7 +44,7 @@ export function hiddenSlugs(): string[] {
 }
 
 /**
- * 방문자에게 보이는 별칭 글자 — "미공개 프로젝트 A". 색처럼 한 번 정하면 projects.json에 적어 두고
+ * 방문자에게 보이는 별칭 글자 — "미공개 A". 색처럼 한 번 정하면 projects.json에 적어 두고
  * 바꾸지 않는다 (글자가 날마다 바뀌면 A가 어제의 A인지 알 수 없다). 새로 숨긴 프로젝트는 비어
  * 있는 가장 앞 글자를 받는다. 레포 이름 순서로 정하지 않는다 — 순서에서 이름을 짐작할 수 있다.
  */
@@ -71,7 +71,15 @@ export function assignAliases(
   return out;
 }
 
-/** 화면에 쓰는 별칭 이름 */
+/**
+ * 카드와 쉬는 줄의 이름 — "미공개 A" (12/28). 종류는 같은 줄 오른쪽이나 목록 페이지 제목이 말하므로 넣지 않는다.
+ * 프로젝트·채널·실험실 주제가 같이 쓴다
+ */
+export function anonName(alias: string, en = false): string {
+  return en ? `Private ${alias}` : `미공개 ${alias}`;
+}
+
+/** 옆에 종류가 적히지 않는 자리(지난 실행 기록)의 별칭 이름 */
 export function aliasName(alias: string, en = false): string {
   return en ? `Private project ${alias}` : `미공개 프로젝트 ${alias}`;
 }

@@ -138,7 +138,7 @@ vibelog/
 - (선택) topic `vibelog-theme-<이름>` — 쇼츠 테마 (terminal 기본/blueprint/signal/paper/highlighter)
 - (선택) topic `vibelog-hidden` — 공개 전까지 숨기기 (`lib/hidden-projects.ts`). topic 대신 관리자로 로그인해
   프로젝트 페이지의 "숨기기"를 눌러도 된다 — 그 값이 topic보다 앞선다 (`lib/visibility.ts`, 아래 CLAUDE.md "숨김·공개 버튼"). 방문자에게는 이름 없는
-  "미공개 프로젝트 A" 카드만 보이고(누를 수 없다) 글·쇼츠는 목록에서 빠진다. 잔디·커밋 수에는 들어가고,
+  "미공개 A" 카드만 보이고(누를 수 없다) 글·쇼츠는 목록에서 빠진다. 잔디·커밋 수에는 들어가고,
   지난 실행 줄에는 별칭으로 나간다. 관리자가 Google로 로그인하면 전부 "숨김" 칩과 함께 보인다.
   숨긴 글·프로젝트 페이지는 `/private/p/<id>`·`/private/projects/<slug>`에 따로 있고, 방문자 화면에는
   그 주소로 가는 링크가 없다. 주소를 알고 직접 들어오면 볼 때마다 로그인을 확인해 관리자가 아니면

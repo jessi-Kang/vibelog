@@ -29,7 +29,7 @@ function todayKST(): string {
 }
 
 export default function Home() {
-  // 숨긴 프로젝트는 이름 없는 "미공개 프로젝트 A" 카드로 섞여 나온다 — 무언가 만들고 있다는 건 보이게
+  // 숨긴 프로젝트는 이름 없는 "미공개 A" 카드로 섞여 나온다 — 무언가 만들고 있다는 건 보이게
   const projects = getProjectCards();
   const devlogs = getDevlogs();
   const run = getRunLog();
