@@ -1,0 +1,16 @@
+{
+  "screens": [
+    {
+      "path": "/",
+      "checked": true,
+      "start": 0.88,
+      "end": 40.8
+    },
+    {
+      "path": "/projects",
+      "checked": true,
+      "start": 41.64,
+      "end": 81.19
+    }
+  ]
+}

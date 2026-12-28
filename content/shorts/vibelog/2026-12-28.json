@@ -1,0 +1,1272 @@
+{
+  "template": "before-after",
+  "music": "calm",
+  "theme": "terminal",
+  "repo": "vibelog",
+  "date": "2026-12-28",
+  "day": 43,
+  "lines": [
+    {
+      "scene": "hook",
+      "ko": "홈 카드가 최근에 작업한 순서로 놓여요.",
+      "en": "Home cards sort by my most recent work.",
+      "keywords": [
+        "최근에 작업한"
+      ],
+      "keywordsEn": [
+        "most recent work"
+      ],
+      "koLines": [
+        "홈 카드가",
+        "최근에 작업한",
+        "순서로 놓여요."
+      ],
+      "enLines": [
+        "Home cards sort by",
+        "my most recent work."
+      ]
+    },
+    {
+      "scene": "build",
+      "ko": "홈에는 프로젝트, 채널, 실험실 카드가 있습니다.",
+      "en": "Home has cards for projects, social channels, and labs.",
+      "keywords": [
+        "카드가"
+      ],
+      "keywordsEn": [
+        "cards"
+      ],
+      "koLines": [
+        "홈에는 프로젝트, 채널,",
+        "실험실 카드가 있습니다."
+      ],
+      "enLines": [
+        "Home has cards for projects,",
+        "social channels, and labs."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "proj",
+            "kind": "box",
+            "label": "프로젝트",
+            "labelEn": "Projects"
+          },
+          {
+            "id": "chan",
+            "kind": "box",
+            "label": "채널",
+            "labelEn": "Channels"
+          },
+          {
+            "id": "lab",
+            "kind": "box",
+            "label": "실험실",
+            "labelEn": "Labs"
+          }
+        ],
+        "beats": [
+          {
+            "at": "프로젝트,",
+            "do": "enter",
+            "item": "proj",
+            "atEn": "projects,"
+          },
+          {
+            "at": "채널,",
+            "do": "enter",
+            "item": "chan",
+            "atEn": "channels,"
+          },
+          {
+            "at": "실험실",
+            "do": "enter",
+            "item": "lab",
+            "atEn": "labs."
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:layout-cards",
+        "paths": [
+          {
+            "d": "M4 6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm10 0a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "전에는 이 세 종류마다 칸이 따로 있었습니다.",
+      "en": "Before, each kind had its own section.",
+      "keywords": [
+        "칸이 따로"
+      ],
+      "keywordsEn": [
+        "its own section"
+      ],
+      "koLines": [
+        "전에는 이 세 종류마다",
+        "칸이 따로 있었습니다."
+      ],
+      "enLines": [
+        "Before, each kind",
+        "had its own section."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "proj",
+            "kind": "box",
+            "label": "프로젝트",
+            "labelEn": "Projects"
+          },
+          {
+            "id": "chan",
+            "kind": "box",
+            "label": "채널",
+            "labelEn": "Channels"
+          },
+          {
+            "id": "lab",
+            "kind": "box",
+            "label": "실험실",
+            "labelEn": "Labs"
+          }
+        ],
+        "beats": [
+          {
+            "at": "종류마다",
+            "do": "mark",
+            "item": "chan",
+            "atEn": "kind"
+          },
+          {
+            "at": "따로",
+            "do": "mark",
+            "item": "lab",
+            "atEn": "own"
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:layout-columns",
+        "paths": [
+          {
+            "d": "M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm8-2v16"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "그래서 채널이 어제 게시물을 올려도 아래 칸에 있었어요.",
+      "en": "So a channel that posted yesterday could sit lower.",
+      "keywords": [
+        "어제",
+        "아래 칸에"
+      ],
+      "keywordsEn": [
+        "yesterday",
+        "lower."
+      ],
+      "koLines": [
+        "그래서 채널이 어제 게시물을",
+        "올려도 아래 칸에 있었어요."
+      ],
+      "enLines": [
+        "So a channel that posted",
+        "yesterday could sit lower."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "chan",
+            "kind": "box",
+            "label": "채널",
+            "labelEn": "Channels"
+          },
+          {
+            "id": "post",
+            "kind": "doc",
+            "label": "어제 게시물",
+            "labelEn": "Yesterday's post"
+          }
+        ],
+        "beats": [
+          {
+            "at": "어제",
+            "do": "enter",
+            "item": "post",
+            "atEn": "channel"
+          },
+          {
+            "at": "게시물을",
+            "do": "send",
+            "item": "post",
+            "atEn": "posted",
+            "to": "chan"
+          },
+          {
+            "at": "아래",
+            "do": "mark",
+            "item": "chan",
+            "atEn": "lower."
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:arrow-down",
+        "paths": [
+          {
+            "d": "M12 5v14m6-6l-6 6m-6-6l6 6"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "그 위 칸에는 몇 주 동안 멈춘 프로젝트가 놓여 있었어요.",
+      "en": "Above it sat a project idle for weeks.",
+      "keywords": [
+        "몇 주 동안"
+      ],
+      "keywordsEn": [
+        "idle for weeks."
+      ],
+      "koLines": [
+        "그 위 칸에는 몇 주 동안",
+        "멈춘 프로젝트가 놓여 있었어요."
+      ],
+      "enLines": [
+        "Above it sat a project",
+        "idle for weeks."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "chan",
+            "kind": "box",
+            "label": "채널",
+            "labelEn": "Channels"
+          },
+          {
+            "id": "proj",
+            "kind": "box",
+            "label": "프로젝트",
+            "labelEn": "Projects"
+          }
+        ],
+        "beats": [
+          {
+            "at": "동안",
+            "do": "enter",
+            "item": "proj",
+            "atEn": "project"
+          },
+          {
+            "at": "멈춘",
+            "do": "mark",
+            "item": "proj",
+            "atEn": "idle"
+          },
+          {
+            "at": "놓여",
+            "do": "focus",
+            "item": "proj",
+            "atEn": "weeks."
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:arrow-up",
+        "paths": [
+          {
+            "d": "M12 5v14m6-8l-6-6m-6 6l6-6"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "지금은 세 종류를 한 칸에 섞어 놓도록 바꿨어요.",
+      "en": "Now all three kinds share one section.",
+      "keywords": [
+        "한 칸에"
+      ],
+      "keywordsEn": [
+        "one section."
+      ],
+      "koLines": [
+        "지금은 세 종류를",
+        "한 칸에 섞어 놓도록 바꿨어요."
+      ],
+      "enLines": [
+        "Now all three kinds",
+        "share one section."
+      ],
+      "screen": "/",
+      "shot": "whole",
+      "stage": {
+        "items": [
+          {
+            "id": "chan",
+            "kind": "box",
+            "label": "채널",
+            "labelEn": "Channels"
+          },
+          {
+            "id": "home",
+            "kind": "table",
+            "label": "한 칸",
+            "labelEn": "One section"
+          }
+        ],
+        "beats": [
+          {
+            "at": "세",
+            "do": "enter",
+            "item": "home",
+            "atEn": "three"
+          },
+          {
+            "at": "섞어",
+            "do": "send",
+            "item": "chan",
+            "atEn": "share",
+            "to": "home"
+          },
+          {
+            "at": "바꿨어요.",
+            "do": "fill",
+            "item": "home",
+            "atEn": "section."
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:layout-grid",
+        "paths": [
+          {
+            "d": "M4 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zm10 0a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM4 15a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zm10 0a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "가장 최근에 작업한 카드는 첫 줄을 두 칸 폭으로 씁니다.",
+      "en": "My most recent card spans both columns of the first row.",
+      "keywords": [
+        "두 칸 폭으로"
+      ],
+      "keywordsEn": [
+        "both columns"
+      ],
+      "koLines": [
+        "가장 최근에 작업한 카드는",
+        "첫 줄을 두 칸 폭으로 씁니다."
+      ],
+      "enLines": [
+        "My most recent card spans",
+        "both columns of the first row."
+      ],
+      "screen": "/projects",
+      "shot": "whole",
+      "stage": {
+        "items": [
+          {
+            "id": "home",
+            "kind": "table",
+            "label": "한 칸",
+            "labelEn": "One section"
+          },
+          {
+            "id": "wide",
+            "kind": "card",
+            "label": "최근 카드",
+            "labelEn": "Latest card"
+          }
+        ],
+        "beats": [
+          {
+            "at": "카드는",
+            "do": "enter",
+            "item": "wide",
+            "atEn": "card"
+          },
+          {
+            "at": "두",
+            "do": "focus",
+            "item": "wide",
+            "atEn": "both"
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:layout-cards",
+        "paths": [
+          {
+            "d": "M4 6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm10 0a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "그런데 아파트 감별사 프로젝트는 제가 9일 동안 손대지 않았어요.",
+      "en": "But my Apartment Authenticator project sat idle for 9 days.",
+      "keywords": [
+        "9일 동안"
+      ],
+      "keywordsEn": [
+        "9 days."
+      ],
+      "koLines": [
+        "그런데 아파트 감별사 프로젝트는",
+        "제가 9일 동안 손대지 않았어요."
+      ],
+      "enLines": [
+        "But my Apartment Authenticator",
+        "project sat idle for 9 days."
+      ],
+      "stat": "9일",
+      "statEn": "9 days",
+      "stage": {
+        "items": [
+          {
+            "id": "idle",
+            "kind": "clock",
+            "label": "#일",
+            "labelEn": "# days"
+          },
+          {
+            "id": "apt",
+            "kind": "card",
+            "label": "아파트 감별사",
+            "labelEn": "Apt. Authenticator"
+          }
+        ],
+        "beats": [
+          {
+            "at": "아파트",
+            "do": "enter",
+            "item": "apt",
+            "atEn": "Apartment"
+          },
+          {
+            "at": "9일",
+            "do": "count",
+            "item": "idle",
+            "atEn": "9",
+            "value": 9
+          },
+          {
+            "at": "손대지",
+            "do": "mark",
+            "item": "apt",
+            "atEn": "idle"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "그래도 홈 카드에는 날짜가 오늘로 나오더라고요.",
+      "en": "Even so, its card on home showed the date as today.",
+      "keywords": [
+        "오늘로"
+      ],
+      "keywordsEn": [
+        "today."
+      ],
+      "koLines": [
+        "그래도 홈 카드에는",
+        "날짜가 오늘로 나오더라고요."
+      ],
+      "enLines": [
+        "Even so, its card on home",
+        "showed the date as today."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "apt",
+            "kind": "card",
+            "label": "아파트 감별사",
+            "labelEn": "Apt. Authenticator"
+          },
+          {
+            "id": "today",
+            "kind": "card",
+            "label": "오늘",
+            "labelEn": "Today"
+          }
+        ],
+        "beats": [
+          {
+            "at": "날짜가",
+            "do": "enter",
+            "item": "today",
+            "atEn": "date"
+          },
+          {
+            "at": "오늘로",
+            "do": "mark",
+            "item": "today",
+            "atEn": "today."
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "카드 날짜는 레포에 마지막으로 푸시된 시각이었습니다.",
+      "en": "The card date came from the repo's most recent push.",
+      "keywords": [
+        "푸시된 시각이었습니다."
+      ],
+      "keywordsEn": [
+        "most recent push."
+      ],
+      "koLines": [
+        "카드 날짜는 레포에",
+        "마지막으로 푸시된 시각이었습니다."
+      ],
+      "enLines": [
+        "The card date came from the",
+        "repo's most recent push."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "apt",
+            "kind": "card",
+            "label": "아파트 감별사",
+            "labelEn": "Apt. Authenticator"
+          },
+          {
+            "id": "repo",
+            "kind": "box",
+            "label": "레포",
+            "labelEn": "Repo"
+          }
+        ],
+        "beats": [
+          {
+            "at": "날짜는",
+            "do": "mark",
+            "item": "apt",
+            "atEn": "date"
+          },
+          {
+            "at": "레포에",
+            "do": "enter",
+            "item": "repo",
+            "atEn": "repo's"
+          },
+          {
+            "at": "푸시된",
+            "do": "send",
+            "item": "repo",
+            "atEn": "push.",
+            "to": "apt"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "그래서 데이터를 자동으로 모으는 커밋에도 날짜가 오늘이 됐습니다.",
+      "en": "So commits that collect data automatically set it to today.",
+      "keywords": [
+        "자동으로",
+        "오늘이"
+      ],
+      "keywordsEn": [
+        "automatically",
+        "today."
+      ],
+      "koLines": [
+        "그래서 데이터를 자동으로 모으는",
+        "커밋에도 날짜가 오늘이 됐습니다."
+      ],
+      "enLines": [
+        "So commits that collect data",
+        "automatically set it to today."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "repo",
+            "kind": "box",
+            "label": "레포",
+            "labelEn": "Repo"
+          },
+          {
+            "id": "bot",
+            "kind": "doc",
+            "label": "자동 커밋",
+            "labelEn": "Auto commit"
+          },
+          {
+            "id": "apt",
+            "kind": "card",
+            "label": "아파트 감별사",
+            "labelEn": "Apt. Authenticator"
+          }
+        ],
+        "beats": [
+          {
+            "at": "데이터를",
+            "do": "enter",
+            "item": "bot",
+            "atEn": "commits"
+          },
+          {
+            "at": "커밋에도",
+            "do": "send",
+            "item": "bot",
+            "atEn": "automatically",
+            "to": "repo"
+          },
+          {
+            "at": "오늘이",
+            "do": "mark",
+            "item": "apt",
+            "atEn": "today."
+          }
+        ]
+      }
+    },
+    {
+      "scene": "next",
+      "ko": "카드 날짜는 제가 직접 남긴 마지막 커밋 시각으로 바꿨습니다.",
+      "en": "The card date now comes from the last commit I made myself.",
+      "keywords": [
+        "직접 남긴"
+      ],
+      "keywordsEn": [
+        "I made myself."
+      ],
+      "koLines": [
+        "카드 날짜는 제가 직접 남긴",
+        "마지막 커밋 시각으로 바꿨습니다."
+      ],
+      "enLines": [
+        "The card date now comes from",
+        "the last commit I made myself."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "apt",
+            "kind": "card",
+            "label": "아파트 감별사",
+            "labelEn": "Apt. Authenticator"
+          },
+          {
+            "id": "mine",
+            "kind": "doc",
+            "label": "제 커밋",
+            "labelEn": "My commit"
+          }
+        ],
+        "beats": [
+          {
+            "at": "직접",
+            "do": "enter",
+            "item": "mine",
+            "atEn": "commit"
+          },
+          {
+            "at": "바꿨습니다.",
+            "do": "send",
+            "item": "mine",
+            "atEn": "myself.",
+            "to": "apt"
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:user-check",
+        "paths": [
+          {
+            "d": "M8 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0M6 21v-2a4 4 0 0 1 4-4h4m1 4l2 2l4-4"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "next",
+      "ko": "홈 카드 순서도 같은 시각으로 정해요.",
+      "en": "Card order on home follows that time too.",
+      "keywords": [
+        "순서도"
+      ],
+      "keywordsEn": [
+        "Card order"
+      ],
+      "koLines": [
+        "홈 카드 순서도",
+        "같은 시각으로 정해요."
+      ],
+      "enLines": [
+        "Card order on home",
+        "follows that time too."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "mine",
+            "kind": "doc",
+            "label": "제 커밋",
+            "labelEn": "My commit"
+          },
+          {
+            "id": "order",
+            "kind": "table",
+            "label": "카드 순서",
+            "labelEn": "Card order"
+          }
+        ],
+        "beats": [
+          {
+            "at": "순서도",
+            "do": "enter",
+            "item": "order",
+            "atEn": "order"
+          },
+          {
+            "at": "시각으로",
+            "do": "send",
+            "item": "mine",
+            "atEn": "follows",
+            "to": "order"
+          },
+          {
+            "at": "정해요.",
+            "do": "fill",
+            "item": "order",
+            "atEn": "too."
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:sort-descending",
+        "paths": [
+          {
+            "d": "M4 6h9m-9 6h7m-7 6h7m4-3l3 3l3-3m-3-9v12"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "next",
+      "ko": "제가 남긴 커밋 시각은 오늘 밤 자동 실행부터 기록돼요.",
+      "en": "Starting tonight, the nightly run records my commit times.",
+      "keywords": [
+        "오늘 밤"
+      ],
+      "keywordsEn": [
+        "Starting tonight,"
+      ],
+      "koLines": [
+        "제가 남긴 커밋 시각은",
+        "오늘 밤 자동 실행부터 기록돼요."
+      ],
+      "enLines": [
+        "Starting tonight, the nightly",
+        "run records my commit times."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "mine",
+            "kind": "doc",
+            "label": "제 커밋",
+            "labelEn": "My commit"
+          },
+          {
+            "id": "night",
+            "kind": "clock",
+            "label": "오늘 밤",
+            "labelEn": "Tonight"
+          },
+          {
+            "id": "run",
+            "kind": "box",
+            "label": "자동 실행",
+            "labelEn": "Nightly run"
+          }
+        ],
+        "beats": [
+          {
+            "at": "밤",
+            "do": "enter",
+            "item": "night",
+            "atEn": "tonight,"
+          },
+          {
+            "at": "자동",
+            "do": "enter",
+            "item": "run",
+            "atEn": "run"
+          },
+          {
+            "at": "기록돼요.",
+            "do": "store",
+            "item": "mine",
+            "atEn": "times.",
+            "to": "run"
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:moon",
+        "paths": [
+          {
+            "d": "M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "next",
+      "ko": "실행이 끝나면 맨 앞 넓은 카드가 맞게 골라졌는지 확인할게요.",
+      "en": "After the run, I'll check that the wide card is right.",
+      "keywords": [
+        "넓은 카드가"
+      ],
+      "keywordsEn": [
+        "the wide card"
+      ],
+      "koLines": [
+        "실행이 끝나면 맨 앞 넓은 카드가",
+        "맞게 골라졌는지 확인할게요."
+      ],
+      "enLines": [
+        "After the run, I'll check",
+        "that the wide card is right."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "run",
+            "kind": "box",
+            "label": "자동 실행",
+            "labelEn": "Nightly run"
+          },
+          {
+            "id": "wide",
+            "kind": "card",
+            "label": "넓은 카드",
+            "labelEn": "Wide card"
+          }
+        ],
+        "beats": [
+          {
+            "at": "끝나면",
+            "do": "exit",
+            "item": "run",
+            "atEn": "run,"
+          },
+          {
+            "at": "넓은",
+            "do": "enter",
+            "item": "wide",
+            "atEn": "wide"
+          },
+          {
+            "at": "확인할게요.",
+            "do": "mark",
+            "item": "wide",
+            "atEn": "right."
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:checklist",
+        "paths": [
+          {
+            "d": "M9.615 20H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8m-3 5l2 2l4-4M9 8h4m-4 4h2"
+          }
+        ]
+      },
+      "motif": "watch"
+    },
+    {
+      "scene": "end",
+      "ko": "카드마다 오른쪽 위에 종류가 적혀 있습니다.",
+      "en": "Each card names its kind in the top-right corner.",
+      "keywords": [
+        "오른쪽 위에"
+      ],
+      "keywordsEn": [
+        "top-right corner."
+      ],
+      "koLines": [
+        "카드마다 오른쪽 위에",
+        "종류가 적혀 있습니다."
+      ],
+      "enLines": [
+        "Each card names its kind",
+        "in the top-right corner."
+      ]
+    },
+    {
+      "scene": "end",
+      "ko": "인스타그램이나 유튜브 계정 카드에는 채널이라고 나와요.",
+      "en": "Instagram and YouTube account cards say channel.",
+      "keywords": [
+        "채널이라고"
+      ],
+      "keywordsEn": [
+        "channel."
+      ],
+      "koLines": [
+        "인스타그램이나 유튜브 계정",
+        "카드에는 채널이라고 나와요."
+      ],
+      "enLines": [
+        "Instagram and YouTube account",
+        "cards say channel."
+      ]
+    }
+  ],
+  "demo": {
+    "url": "https://vibelog.space",
+    "steps": []
+  },
+  "failCard": {
+    "title": "손 안 댄 프로젝트가 오늘로 떴다",
+    "titleEn": "An idle project showed as today",
+    "before": "자동 커밋에도 카드 날짜가 오늘로 바뀌었다",
+    "after": "제가 남긴 마지막 커밋 시각으로 날짜를 정한다",
+    "beforeEn": "Automatic commits turned the card date into today",
+    "afterEn": "The date comes from the last commit I made"
+  },
+  "commits": [
+    [
+      "63f72ea",
+      "병합: 제목에 나온 화면은 글에 캡처를 넣음"
+    ],
+    [
+      "d1ef305",
+      "docs: 캡처를 넣는 기준에 시작 화면과 로딩 화면을 더함"
+    ],
+    [
+      "8fd7e3c",
+      "feat: 글 제목이 가리키는 화면의 캡처가 빠졌는지 검사"
+    ],
+    [
+      "cf04003",
+      "asset: 제목에 나온 화면이 없던 지난 글 20편에 캡처를 넣음"
+    ],
+    [
+      "0262471",
+      "asset: 더스크게이트 12/25 글에 등불 화면 캡처를 넣음"
+    ],
+    [
+      "be0eaab",
+      "design: 미공개 카드의 이름을 미공개 A로 줄인다"
+    ],
+    [
+      "33ddb06",
+      "design: 채널과 실험실 카드도 맨 아래 줄을 상태 배지로 시작한다"
+    ],
+    [
+      "a89372f",
+      "fix: 사람이 손대지 않은 프로젝트가 홈에서 오늘 활동한 것으로 나오지 않는다"
+    ],
+    [
+      "e3537ef",
+      "design: 홈에서 프로젝트, 채널, 실험실 카드를 최근 활동순으로 섞는다"
+    ],
+    [
+      "37696b1",
+      "fix: 태블릿 영어 홈의 소개 문장이 화면 밖으로 나가지 않는다"
+    ],
+    [
+      "98dbe28",
+      "fix: 반응 줄의 숫자와 지표 이름 윗선을 맞춤"
+    ],
+    [
+      "1201108",
+      "design: 카드가 홀수면 가장 최근에 작업한 카드가 첫 줄을 다 쓴다"
+    ],
+    [
+      "aa6033a",
+      "chore: 디자인 원칙 문서의 바뀐 곳을 확인한 기록"
+    ],
+    [
+      "7a6bbd3",
+      "fix: 글 그림의 위아래 여백과 여러 줄 칸의 글자 자리를 맞춤"
+    ],
+    [
+      "82aeabc",
+      "fix: 소스 로그와 git log 줄의 위아래 여백을 같게 맞춤"
+    ],
+    [
+      "a949fc0",
+      "docs: 인스타그램 게시물의 표지를 커버로 바꿔 씀"
+    ],
+    [
+      "8bb0c7a",
+      "docs: 지난 글 전체에서 외래어로 고칠 말을 다시 찾아 바꿈"
+    ],
+    [
+      "e509237",
+      "chore: 화면 문구와 코드 주석도 폰트로 맞춘다"
+    ],
+    [
+      "d73617a",
+      "fix: 지난 글과 그림 글자의 글자 모양 이름을 폰트로 고친다"
+    ],
+    [
+      "b61cece",
+      "docs: 글과 대본에서 폰트를 한글 말로 옮기지 않는다"
+    ],
+    [
+      "749e6ec",
+      "chore: 코드 주석과 화면 문구에서도 헤더, 버튼, 픽셀로 부른다"
+    ],
+    [
+      "d3d8e97",
+      "fix: 지난 글에서 억지로 한글로 옮긴 외래어를 되돌린다"
+    ],
+    [
+      "387b9a3",
+      "docs: 자주 쓰는 외래어를 한글 말로 옮기지 않는 규칙을 모든 글에 넓힌다"
+    ],
+    [
+      "4ddab56",
+      "fix: 글의 \"우두머리\"를 \"보스\"로 고치고 표현 검사에 넣음"
+    ],
+    [
+      "b1f3005",
+      "fix: 쇼츠 첫 문장을 한 호흡에 읽히는 말로 쓰게 함"
+    ],
+    [
+      "313a645",
+      "fix: 속도만 빨라진 날은 쇼츠를 만들지 않게 판단 기준을 고침"
+    ],
+    [
+      "14bd171",
+      "asset: 더스크게이트 12월 25일 쇼츠를 다시 만들어 공개함"
+    ],
+    [
+      "29786a0",
+      "fix: 쇼츠에서 다시 나온 상자가 다른 상자 위를 지나가던 것을 고침"
+    ],
+    [
+      "f5507e7",
+      "docs: 지난 글 두 편의 영어 커밋 제목과 레포 이름 표기를 고침"
+    ],
+    [
+      "69185f4",
+      "fix: GitHub가 요청이 많다고 거절하면 기다렸다가 다시 물음"
+    ],
+    [
+      "eea013a",
+      "fix: 커밋 제목 영어 번역의 답 길이 상한을 2000토큰에서 8000토큰으로 올림"
+    ],
+    [
+      "54a54f6",
+      "chore: 스터디노트 두 채널의 다음에 할 것을 이번 주 값으로 고침"
+    ],
+    [
+      "3be5421",
+      "fix: 성과 탭 그래프에서 칸 이름과 평소 값이 점에 가려지던 것"
+    ],
+    [
+      "be85ec1",
+      "docs: 채널로그 11편과 포트폴리오 글 3편의 첫 문단을 다시 씀"
+    ],
+    [
+      "b40fc64",
+      "feat: 채널로그 첫 문단 원칙과 되풀이 검사를 넣음"
+    ],
+    [
+      "7c562ea",
+      "design: 채널로그 반응 표시를 무엇이 늘고 줄었는지로 적는다"
+    ],
+    [
+      "20d86b3",
+      "docs: 스터디노트 채널로그에 대화로 시작한 수고했어 릴스 이야기를 씀"
+    ]
+  ],
+  "commitsEn": [
+    [
+      "63f72ea",
+      "Merge: screenshots shown in titles are included in the post"
+    ],
+    [
+      "d1ef305",
+      "docs: added start screen and loading screen to the screenshot criteria"
+    ],
+    [
+      "8fd7e3c",
+      "feat: check whether a screenshot of the screen named in the post title is missing"
+    ],
+    [
+      "cf04003",
+      "asset: added screenshots to 20 past posts that lacked the screens named in their titles"
+    ],
+    [
+      "0262471",
+      "asset: added lantern screen screenshot to the Dusk Gate 12/25 post"
+    ],
+    [
+      "be0eaab",
+      "design: shortened the unreleased card name to Unreleased A"
+    ],
+    [
+      "33ddb06",
+      "design: channel and lab cards also start their bottom line with a status badge"
+    ],
+    [
+      "a89372f",
+      "fix: projects not touched by humans no longer show as active today on home"
+    ],
+    [
+      "e3537ef",
+      "design: home mixes project, channel, and lab cards by most recent activity"
+    ],
+    [
+      "37696b1",
+      "fix: intro sentence on the tablet English home no longer overflows the screen"
+    ],
+    [
+      "98dbe28",
+      "fix: aligned the numbers and metric name tops in the reaction line"
+    ],
+    [
+      "1201108",
+      "design: when the card count is odd, the most recently worked card takes the full first row"
+    ],
+    [
+      "aa6033a",
+      "chore: record of checking changes in the design principles document"
+    ],
+    [
+      "7a6bbd3",
+      "fix: aligned top/bottom margins of post diagrams and text positions in multi-line boxes"
+    ],
+    [
+      "82aeabc",
+      "fix: made top and bottom margins of source log and git log lines equal"
+    ],
+    [
+      "a949fc0",
+      "docs: changed Instagram post thumbnail to cover"
+    ],
+    [
+      "8bb0c7a",
+      "docs: re-checked all past posts for loanwords to translate and replaced them"
+    ],
+    [
+      "e509237",
+      "chore: unify on-screen text and code comments to use 'font'"
+    ],
+    [
+      "d73617a",
+      "fix: changed font style names in past posts and diagram text to 'font'"
+    ],
+    [
+      "b61cece",
+      "docs: do not translate 'font' into Korean in posts and scripts"
+    ],
+    [
+      "749e6ec",
+      "chore: in code comments and on-screen text, call them header, button, pixel"
+    ],
+    [
+      "d3d8e97",
+      "fix: reverted loanwords forcibly translated into Korean in past posts"
+    ],
+    [
+      "387b9a3",
+      "docs: extended the rule of not translating common loanwords into Korean to all posts"
+    ],
+    [
+      "4ddab56",
+      "fix: changed \"우두머리\" in posts to \"보스\" and added it to the expression check"
+    ],
+    [
+      "b1f3005",
+      "fix: wrote the first line of Shorts so it reads in one breath"
+    ],
+    [
+      "313a645",
+      "fix: adjusted the criteria so days with only speed increases don't produce Shorts"
+    ],
+    [
+      "14bd171",
+      "asset: remade and released the Dusk Gate December 25 Shorts"
+    ],
+    [
+      "29786a0",
+      "fix: fixed boxes reappearing in Shorts passing over other boxes"
+    ],
+    [
+      "f5507e7",
+      "docs: fixed English commit titles and repo name spelling in two past posts"
+    ],
+    [
+      "69185f4",
+      "fix: when GitHub rejects requests as too frequent, wait and then retry"
+    ],
+    [
+      "eea013a",
+      "fix: raised the answer length limit for English commit title translation from 2000 to 8000 tokens"
+    ],
+    [
+      "54a54f6",
+      "chore: updated next-steps of two Study Note channels to this week's values"
+    ],
+    [
+      "3be5421",
+      "fix: chart labels and usual values on the performance tab graph were hidden by dots"
+    ],
+    [
+      "be85ec1",
+      "docs: rewrote the first paragraphs of 11 Channel Log posts and 3 portfolio posts"
+    ],
+    [
+      "b40fc64",
+      "feat: added Channel Log first-paragraph principle and repetition check"
+    ],
+    [
+      "7c562ea",
+      "design: Channel Log reaction display now shows what increased and decreased"
+    ],
+    [
+      "20d86b3",
+      "docs: wrote the Study Note Channel Log story about the 'good job' Reels that started as a conversation"
+    ]
+  ],
+  "commitCount": 37,
+  "handle": "vibelog.space",
+  "captions": {
+    "ko": "vibelog 홈에서 프로젝트, 채널, 실험실 카드가 한 칸에 섞여 최근에 작업한 순서로 놓입니다. 9일 동안 손대지 않은 프로젝트가 오늘로 뜨던 날짜도 제가 남긴 커밋 기준으로 바꿨어요.",
+    "en": "The vibelog home now mixes project, channel, and lab cards in one section, ordered by my most recent work. A project untouched for 9 days showed as today, so dates now follow the last commit I made."
+  },
+  "hashtags": [
+    "#vibelog",
+    "#데브로그",
+    "#웹개발",
+    "#사이드프로젝트",
+    "#devlog",
+    "#webdev",
+    "#buildinpublic"
+  ],
+  "media": {
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.my7nup1o.poster.jpg?v=my7nxmvi",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.my7nup1o.ko.mp4?v=my7nxp78",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.my7nup1o.ko.sm.mp4?v=my7nxzhd",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.my7nup1o.en.poster.jpg?v=my7o0gw5",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.my7nup1o.en.mp4?v=my7o0jz2",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.my7nup1o.en.sm.mp4?v=my7o0tqv"
+  }
+}
