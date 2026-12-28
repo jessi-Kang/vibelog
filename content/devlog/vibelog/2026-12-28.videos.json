@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 0,
+    "src": "/media/vibelog/2026-12-28-home-cards.webp",
+    "srcEn": "/media/vibelog/2026-12-28-home-cards-en.webp",
+    "caption": "프로젝트와 채널이 섞여 놓인 홈 카드",
+    "captionEn": "Projects and channels mixed on the home page",
+    "alt": "홈의 카드 4장. 바이브 로그와 더스크게이트 카드 오른쪽 위에는 프로젝트, 그 아래 스터디노트 카드 2장에는 채널이라고 적혀 있고 맨 아래 줄에 상태와 마지막 날짜가 있다",
+    "altEn": "Four cards on the home page. Vibelog and Duskgate are labeled Project in the top-right corner, the two StudyNote cards below are labeled Channel, and each bottom row shows status and last date",
+    "width": 1078,
+    "height": 842,
+    "titleShot": true
+  }
+]
