@@ -35,7 +35,7 @@ export type LightboxMedia = (
       src: string;
       label: string;
       /** screen: 화면 안에 통째로 맞춘다(가로 캡처). 없으면 폰 캡처처럼 390 폭에 세로로 스크롤.
-       * screen은 원본이 화면보다 크면 확대 단추·그림 누르기로 크게 보고 끌어서(밀어서) 옮긴다 (12/21) */
+       * screen은 원본이 화면보다 크면 확대 버튼·그림 누르기로 크게 보고 끌어서(밀어서) 옮긴다 (12/21) */
       fit?: "screen";
       /** 원본을 받는 동안 먼저 띄울 작은 사본 — 원본이 크면 빈 화면이 길었다 */
       preview?: string;
@@ -119,7 +119,7 @@ export function MediaLightbox({
   // 마우스로 밀어 넘긴 뒤 떨어지는 클릭이 바탕 클릭(닫기)으로 읽히지 않게 한 번 삼킨다
   const swiped = useRef(false);
 
-  // 확대 (fit screen) — 원본이 맞춘 크기보다 충분히 크면 단추를 둔다. 누른 자리를 화면 가운데에 둔다
+  // 확대 (fit screen) — 원본이 맞춘 크기보다 충분히 크면 버튼을 둔다. 누른 자리를 화면 가운데에 둔다
   const screenFit = media.kind === "image" && media.fit === "screen" && !pages;
   const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
   const [fitW, setFitW] = useState(0);
@@ -200,7 +200,7 @@ export function MediaLightbox({
     };
   }, [onClose, pokeUi, go]);
 
-  // 데스크톱 팝업은 화면 높이의 85%로 띄운다 — 그 폭이 기기 화소로 640 이하면 작은 사본이 더 곱다.
+  // 데스크톱 팝업은 화면 높이의 85%로 띄운다 — 그 폭이 기기 픽셀로 640 이하면 작은 사본이 더 곱다.
   // 1080px 원본을 브라우저가 한 번에 두 배 넘게 줄이면 작은 글자가 들쭉날쭉했다 (10/11)
   const wantSmall =
     typeof window !== "undefined" &&

@@ -1,4 +1,4 @@
-/** 머리글 종 — 알림 목록(GET)과 읽음 표시(POST { ids } 또는 { all: true }) */
+/** 헤더 종 — 알림 목록(GET)과 읽음 표시(POST { ids } 또는 { all: true }) */
 import { listNotes, markRead } from "@/lib/comments";
 import { hasDb } from "@/lib/db";
 import { sameOrigin, viewer } from "@/lib/session";

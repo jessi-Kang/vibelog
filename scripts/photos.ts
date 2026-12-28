@@ -208,7 +208,7 @@ export async function toWebp(bytes: Buffer): Promise<{ webp: Buffer; width: numb
   try {
     const meta = await sharp(bytes, { limitInputPixels: 50_000_000 }).metadata();
     if (!meta.format || !["png", "jpeg", "webp"].includes(meta.format)) return null;
-    // rotate(): 카메라 방향 정보를 화소에 먼저 적용한다. 메타데이터는 sharp가 기본으로 옮기지 않는다
+    // rotate(): 카메라 방향 정보를 픽셀에 먼저 적용한다. 메타데이터는 sharp가 기본으로 옮기지 않는다
     const { data, info } = await sharp(bytes, { limitInputPixels: 50_000_000 }).rotate().toBuffer({ resolveWithObject: true });
     const scale = Math.min(1, MAX_SIDE / Math.max(info.width, info.height), Math.sqrt(MAX_AREA / (info.width * info.height)));
     const img = () => (scale < 1 ? sharp(data).resize({ width: Math.max(1, Math.floor(info.width * scale)) }) : sharp(data));

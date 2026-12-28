@@ -96,7 +96,7 @@ async function main() {
   const meta = await sharp(w.webp).metadata();
   say(red.includes("SECRET-ARTIST") && !w.webp.includes("SECRET-ARTIST") && !meta.exif && meta.format === "webp", "메타데이터를 지운다");
   const noise = await sharp(Buffer.from(Array.from({ length: 64 * 40 * 3 }, (_, i) => (i * 73) % 251)), { raw: { width: 64, height: 40, channels: 3 } }).png().toBuffer();
-  say((await sharp((await toWebp(noise))!.webp).raw().toBuffer()).equals(await sharp(noise).raw().toBuffer()), "작은 화면은 화소가 원본과 같다");
+  say((await sharp((await toWebp(noise))!.webp).raw().toBuffer()).equals(await sharp(noise).raw().toBuffer()), "작은 화면은 픽셀이 원본과 같다");
   const big = (await toWebp(await png("#123", 4000, 2000)))!;
   eq([big.width, big.height], [2000, 1000], "긴 변을 2,000px로 줄인다");
   eq([await toWebp(Buffer.from("../src/secret")), await toWebp(Buffer.from("<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'/>"))], [null, null], "그림이 아닌 파일과 SVG는 버린다");

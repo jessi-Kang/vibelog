@@ -52,7 +52,7 @@ const PATHS = {
   open: "M14 10l2 2l-2 2",
 };
 
-/** 탭 줄 맨 앞의 접기·펼치기 단추 — AsideLayout 안에서만 그린다 */
+/** 탭 줄 맨 앞의 접기·펼치기 버튼 — AsideLayout 안에서만 그린다 */
 export function AsideToggle() {
   const ctx = useContext(AsideContext);
   const { lang } = useLang();

@@ -47,7 +47,7 @@ function collect(): Sec[] {
   return secs.length >= 3 ? secs : [];
 }
 
-/** 고정 머리글 아래로 내릴 높이 — 섹션 제목이 머리글에 가리지 않게 */
+/** 고정 헤더 아래로 내릴 높이 — 섹션 제목이 헤더에 가리지 않게 */
 const HEADER_GAP = 72;
 
 export function JumpRail() {
@@ -85,7 +85,7 @@ export function JumpRail() {
     };
   }, [pathname]);
 
-  // 지금 읽는 섹션 — 제목이 머리글 바로 아래 줄을 지난 마지막 섹션. 끝까지 내렸으면 마지막 섹션.
+  // 지금 읽는 섹션 — 제목이 헤더 바로 아래 줄을 지난 마지막 섹션. 끝까지 내렸으면 마지막 섹션.
   // 화면 3분의 1로 잡았더니 점을 눌러 간 섹션이 짧으면 그다음 섹션 점이 켜졌다
   useEffect(() => {
     if (!secs.length) return;

@@ -294,7 +294,7 @@ const Full: React.FC<MotionSheetProps> = ({ script, timing, lang = "ko", fullEnd
 
 const fmtT = (sec: number) => `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
 
-/** 발행본과 같은 머리글·진행 막대·바닥글 (ShipIt과 같은 자리·크기) */
+/** 발행본과 같은 헤더·진행 막대·푸터 (ShipIt과 같은 자리·크기) */
 const Chrome: React.FC<{ th: ShortsTheme; script: ShortsScript; t: number; end: number }> = ({ th, script, t, end }) => (
   <>
     <div
@@ -845,7 +845,7 @@ const TableRow: React.FC<{ th: ShortsTheme; head?: boolean; i?: number; o?: numb
 );
 
 /** ⑦ 100줄이(33.8) 넘는 표 — 페이지를(35.84) 내리면 헤더가(37.04) 올라가(37.84) 무슨 칸인지(38.72) 모른다
- *  ⑧ 그래서(41.04) 머리글과 똑같은 줄을(42.24) 하나 더 만들어서(43.36) 내리는 동안(44.32) 메뉴 아래에(45.44) */
+ *  ⑧ 그래서(41.04) 헤더와 똑같은 줄을(42.24) 하나 더 만들어서(43.36) 내리는 동안(44.32) 메뉴 아래에(45.44) */
 const S78: React.FC<{ th: ShortsTheme; a: number }> = ({ th, a }) => {
   const Wd = useWords();
   const inB = P(a, 32.3, 0.6);

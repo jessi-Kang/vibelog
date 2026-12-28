@@ -53,7 +53,7 @@ function cleanMarksStrict(v: unknown, what: string) {
   });
 }
 
-/** 나란히 둘 때 조각 사이 간격(px) — 캡처 왼쪽 위 화소 색으로 채운다 */
+/** 나란히 둘 때 조각 사이 간격(px) — 캡처 왼쪽 위 픽셀 색으로 채운다 */
 const SPLIT_GAP = 24;
 
 /** 세로로 이어 붙은 캡처를 같은 높이 n조각으로 잘라 옆으로 나란히 둔 그림(JPEG)을 만든다 */

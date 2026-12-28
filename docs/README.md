@@ -21,7 +21,7 @@
 - `post-comments.html` · `comment-draft-error.html` — 댓글, AI 초안 실패 안내(A 채택)
 - `home-stats-size.html` — 홈 통계 줄 크기(A 채택)
 - `project-intro.html` · `project-intro-figures.html` · `project-page-intro.html` — 프로젝트 소개 글과 그 그림(B 채택)
-- `project-icons.html` · `project-icon-places.html` · `project-icon-default.html` · `project-colors.html` — 프로젝트 아이콘·놓는 자리·기본 아이콘(C 채택)·식별색. 쇼츠 머리글에 이름·아이콘을 넣던 ③은 10/11 되돌렸다
+- `project-icons.html` · `project-icon-places.html` · `project-icon-default.html` · `project-colors.html` — 프로젝트 아이콘·놓는 자리·기본 아이콘(C 채택)·식별색. 쇼츠 헤더에 이름·아이콘을 넣던 ③은 10/11 되돌렸다
 - `shorts-icons.html` — 쇼츠 아이콘 장면과 다이어그램 칸 아이콘
 - `art-styles.html` — 쇼츠 그림체(둥근 평면 한 색 채택, 종이 콜라주는 보관)
 

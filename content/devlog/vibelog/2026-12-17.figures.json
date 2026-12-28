@@ -464,7 +464,7 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "처음에는 쇼츠를 올리고 15초 뒤 표지를 한 번 요청해 표지가 비었고, 바꾼 뒤에는 매시간 작업이 표지를 다시 받아 채웁니다.",
+  "alt": "처음에는 쇼츠를 올리고 15초 뒤 썸네일을 한 번 요청해 썸네일이 비었고, 바꾼 뒤에는 매시간 작업이 썸네일을 다시 받아 채웁니다.",
   "altEn": "At first the site asked for the cover once, 15 seconds after the Short came in, and got none; now the hourly job fetches the cover again and fills it in.",
   "caption": "",
   "captionEn": "",
@@ -478,7 +478,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "표지를 한 번만 받으려다 비었던 흐름과, 매시간 작업이 다시 받아 채우는 흐름"
+     "text": "썸네일을 한 번만 받으려다 비었던 흐름과, 매시간 작업이 다시 받아 채우는 흐름"
     },
     {
      "tag": "text",
@@ -597,7 +597,7 @@
       "font-size": "15",
       "fill": "var(--color-warn)"
      },
-     "text": "표지 없음"
+     "text": "썸네일 없음"
     },
     {
      "tag": "text",
@@ -728,7 +728,7 @@
       "font-size": "15",
       "fill": "var(--color-accent)"
      },
-     "text": "표지 채움"
+     "text": "썸네일 채움"
     }
    ]
   },

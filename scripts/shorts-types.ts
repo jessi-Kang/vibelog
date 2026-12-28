@@ -146,7 +146,7 @@ export interface ShortsLine {
    */
   motif?: MotifName;
   /**
-   * 문장이 말하는 **대상 하나**를 보여 주는 Tabler 선 아이콘 — 머리글의 프로젝트 아이콘과
+   * 문장이 말하는 **대상 하나**를 보여 주는 Tabler 선 아이콘 — 헤더의 프로젝트 아이콘과
    * 같은 세트다 (docs/shorts-icons.html A안, 10/11). 모티프가 "어떤 모양의 일"이라면 아이콘은
    * "무엇"이다. 화면도 그림도 없을 때 모티프보다 먼저 쓴다. 대본은 이름 후보만 내고,
    * 세트에 실제로 있는 것만 좌표로 바꿔 여기 담는다 (scripts/icons.ts).
@@ -502,7 +502,7 @@ export function narrationPath(
 }
 
 /**
- * 쇼츠 머리글 오른쪽 템플릿 배지 글자. before-after는 "BEFORE AFTER"가 머리글 폭의 3분의 1을
+ * 쇼츠 헤더 오른쪽 템플릿 배지 글자. before-after는 "BEFORE AFTER"가 헤더 폭의 3분의 1을
  * 차지해 CHANGED로 바꿨다 (10/11). 나머지는 템플릿 이름 그대로 ("SHIP IT", "FAIL").
  */
 export function templateBadge(template: string): string {

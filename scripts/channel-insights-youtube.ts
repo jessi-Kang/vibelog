@@ -198,7 +198,7 @@ async function collectChannel(token: string, ch: Json, store: ChannelInsights, d
   if (chRows.size) {
     store.account.week = weekOf(chRows, toPt);
     store.account.weeks = { ...store.account.weeks, [day]: store.account.week };
-    // 같은 30일 표에서 30일 합도 낸다 — 성과 탭의 기간 단추 (12/19)
+    // 같은 30일 표에서 30일 합도 낸다 — 성과 탭의 기간 버튼 (12/19)
     store.account.month = weekOf(chRows, toPt, 30);
   }
 

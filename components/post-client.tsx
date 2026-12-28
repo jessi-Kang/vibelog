@@ -862,7 +862,7 @@ export function PostClient({
                 {p.image && (
                   <Image src={p.image} alt="" fill sizes={isWidePost(p) ? "400px" : "88px"} className="object-cover" />
                 )}
-                {/* 표지 위 표시는 게시물 탭·성과 카드와 같은 오른쪽 위 작은 원 — 가운데 큰 재생 단추가 표지 글자를 가렸다 */}
+                {/* 표지 위 표시는 게시물 탭·성과 카드와 같은 오른쪽 위 작은 원 — 가운데 큰 재생 버튼이 표지 글자를 가렸다 */}
                 {(isPlayable(p) || (p.slides?.length ?? p.count ?? 0) > 1) && (
                   <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/55 text-white">
                     {isPlayable(p) ? <PlayMark /> : <StackMark />}

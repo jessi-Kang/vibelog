@@ -21,7 +21,7 @@ export function videoKindName(p: Kindable, en: boolean): string {
   return en ? "Reel" : "릴스";
 }
 
-/** 재생 단추의 이름 — "#3 릴스 재생", "Play short #3" */
+/** 재생 버튼의 이름 — "#3 릴스 재생", "Play short #3" */
 export function playLabel(p: Kindable, en: boolean, n?: number): string {
   const kind = videoKindName(p, en);
   const num = n === undefined ? "" : `#${n}`;

@@ -590,7 +590,7 @@ export async function record(
   const browser = await chromium.launch({
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined,
     // 이 값이 없으면 headless Chromium은 화면 배율을 3으로 줘도 녹화 프레임을 390×844로만 낸다 (12/11 실측).
-    // 배치(CSS 폭 390)는 그대로고 그리는 화소만 3배가 된다
+    // 배치(CSS 폭 390)는 그대로고 그리는 픽셀만 3배가 된다
     args: [`--force-device-scale-factor=${SCALE}`],
   });
   const context = await browser.newContext({
@@ -921,8 +921,8 @@ export async function record(
         });
         focusY = at?.y;
         // 찾은 글자가 링크·버튼·메뉴 안이면 그 말을 하는 화면이 아니라 그 화면으로 가는 길이다 — 누르지
-        // 않는 한 쓰지 않는다. 화면 가운데로 올리지 못하고 끝에 붙어 있어도(페이지 맨 아래 바닥글 등) 같다.
-        // 12/10 apart 편은 바닥글 "버그 제보" 링크를 찾아(0.96) 문장과 관계없는 게임 목록이 나갔다
+        // 않는 한 쓰지 않는다. 화면 가운데로 올리지 못하고 끝에 붙어 있어도(페이지 맨 아래 푸터 등) 같다.
+        // 12/10 apart 편은 푸터 "버그 제보" 링크를 찾아(0.96) 문장과 관계없는 게임 목록이 나갔다
         if (at?.link && !stop.tap) missed ??= "링크 글자";
         else if (at && (at.y < 0.12 || at.y > 0.88)) missed ??= "화면 끝";
         await page.waitForTimeout(300);
