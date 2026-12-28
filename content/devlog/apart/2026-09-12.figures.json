@@ -224,7 +224,7 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "처음에는 서울 점수와 부산 점수가 모두 부산 순위표로 가서 서울 순위표의 점수가 사라졌고, 고친 뒤에는 각 점수가 자기 지역 순위표로 간다.",
+  "alt": "처음에는 서울 점수와 부산 점수가 모두 부산 랭킹으로 가서 서울 랭킹의 점수가 사라졌고, 고친 뒤에는 각 점수가 자기 지역 랭킹으로 간다.",
   "altEn": "At first, both Seoul and Busan scores went to the Busan board and the Seoul board lost its score; after the fix, each score goes to its own region's board.",
   "caption": "점수를 마지막 지역 하나에만 쌓지 않고 지역마다 쌓아요",
   "captionEn": "Scores build up in each region, not just the last one picked",
@@ -322,7 +322,7 @@
       "font-size": "16",
       "fill": "var(--color-muted)"
      },
-     "text": "서울 순위표"
+     "text": "서울 랭킹"
     },
     {
      "tag": "text",
@@ -358,7 +358,7 @@
       "font-size": "16",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "부산 순위표"
+     "text": "부산 랭킹"
     },
     {
      "tag": "line",
@@ -487,7 +487,7 @@
       "font-size": "16",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "서울 순위표"
+     "text": "서울 랭킹"
     },
     {
      "tag": "rect",
@@ -511,7 +511,7 @@
       "font-size": "16",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "부산 순위표"
+     "text": "부산 랭킹"
     },
     {
      "tag": "g",

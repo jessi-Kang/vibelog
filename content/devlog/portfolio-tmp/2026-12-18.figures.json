@@ -2,7 +2,7 @@
  {
   "section": "did",
   "after": 0,
-  "alt": "접는 방식을 고른 묶음에서 프로젝트가 한 줄씩 보이고, 펼친 줄은 성과 숫자와 Result, 인사이트가 먼저 보이며 Problem, Solution, Collaboration은 이름 줄만 보이는 모습입니다.",
+  "alt": "접는 방식을 고른 그룹에서 프로젝트가 한 줄씩 보이고, 펼친 줄은 성과 숫자와 Result, 인사이트가 먼저 보이며 Problem, Solution, Collaboration은 이름 줄만 보이는 모습입니다.",
   "altEn": "In a folded group each project is one row; an opened row shows key numbers, Result, and insight first, while Problem, Solution, and Collaboration appear as name rows only.",
   "caption": "",
   "captionEn": "",
@@ -16,7 +16,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "접힌 묶음에서 줄 하나를 펼치면 성과 숫자와 Result, 인사이트가 먼저 보이고 나머지 단계는 이름 줄로 접혀 있습니다"
+     "text": "접힌 그룹에서 줄 하나를 펼치면 성과 숫자와 Result, 인사이트가 먼저 보이고 나머지 단계는 이름 줄로 접혀 있습니다"
     },
     {
      "tag": "text",
@@ -27,7 +27,7 @@
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "접힌 묶음"
+     "text": "접힌 그룹"
     },
     {
      "tag": "rect",
@@ -616,7 +616,7 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "위치 표시에서 고치기 전에는 접힌 줄을 읽어도 별이 없었고, 고친 뒤에는 접힌 줄에 별이, 묶음에는 섹션보다 작은 점이 붙습니다.",
+  "alt": "위치 표시에서 고치기 전에는 접힌 줄을 읽어도 별이 없었고, 고친 뒤에는 접힌 줄에 별이, 그룹에는 섹션보다 작은 점이 붙습니다.",
   "altEn": "In the position marker, a folded row had no star before the fix; after it, folded rows get a star and each group gets a dot smaller than a section's.",
   "caption": "",
   "captionEn": "",
@@ -630,7 +630,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "고치기 전에는 접힌 줄에 별이 없었고, 고친 뒤에는 접힌 줄에 별과 묶음 점이 생긴 위치 표시"
+     "text": "고치기 전에는 접힌 줄에 별이 없었고, 고친 뒤에는 접힌 줄에 별과 그룹 점이 생긴 위치 표시"
     },
     {
      "tag": "text",
@@ -775,7 +775,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "묶음"
+     "text": "그룹"
     },
     {
      "tag": "polygon",

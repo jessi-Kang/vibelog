@@ -728,9 +728,9 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "짙은 색과 흐림은 배경을 가렸고, 흐림만 쓰니 경계가 보였고, 약하게 천천히 옅어지게 해서 풀린 순서 그림",
+  "alt": "짙은 색과 블러는 배경을 가렸고, 블러만 쓰니 경계가 보였고, 약하게 천천히 옅어지게 해서 풀린 순서 그림",
   "altEn": "Dark color plus blur covered the background, blur alone showed an edge, and a lighter, slowly fading blur fixed it",
-  "caption": "흐림은 가림, 경계, 풀림 순서로 고쳤어요",
+  "caption": "블러는 가림, 경계, 풀림 순서로 고쳤어요",
   "captionEn": "The blur was fixed in three steps: covered, edge, cleared",
   "node": {
    "tag": "svg",
@@ -742,7 +742,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "짙은 색과 흐림, 흐림만, 약하고 천천히 옅어지는 흐림 순으로 바꿔 문제를 풀었습니다"
+     "text": "짙은 색과 블러, 블러만, 약하고 천천히 옅어지는 블러 순으로 바꿔 문제를 풀었습니다"
     },
     {
      "tag": "rect",
@@ -766,7 +766,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "짙은 색 + 흐림"
+     "text": "짙은 색 + 블러"
     },
     {
      "tag": "line",
@@ -838,7 +838,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "흐림만"
+     "text": "블러만"
     },
     {
      "tag": "line",
