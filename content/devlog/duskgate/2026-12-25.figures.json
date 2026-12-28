@@ -352,7 +352,7 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "고치기 전에는 앱을 켜면 우두머리 그림 12개를 만든 뒤에 제목이 떴고, 고친 뒤에는 앱을 켜면 바로 제목이 뜨고 맵에 들어갈 때 그 맵의 우두머리 1개만 만든다.",
+  "alt": "고치기 전에는 앱을 켜면 보스 그림 12개를 만든 뒤에 제목이 떴고, 고친 뒤에는 앱을 켜면 바로 제목이 뜨고 맵에 들어갈 때 그 맵의 보스 1개만 만든다.",
   "altEn": "Before, launching built 12 boss images before the title appeared. After, launching goes straight to the title, and entering a map builds only that map's 1 boss.",
   "caption": "",
   "captionEn": "",
@@ -366,7 +366,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "우두머리 그림을 만드는 때를 앱을 켤 때에서 맵에 들어갈 때로 옮긴 흐름"
+     "text": "보스 그림을 만드는 때를 앱을 켤 때에서 맵에 들어갈 때로 옮긴 흐름"
     },
     {
      "tag": "text",
@@ -436,7 +436,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "우두머리 12개"
+     "text": "보스 12개"
     },
     {
      "tag": "path",
@@ -610,7 +610,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "우두머리 1개"
+     "text": "보스 1개"
     }
    ]
   },

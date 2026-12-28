@@ -581,7 +581,7 @@ export function itemAt(plan: StagePlan, id: string, t: number): StageItem {
 
 /**
  * 시각 t에 부품에 적을 글자. #은 숫자를 세기 시작한 뒤에만 숫자가 된다 — 세기 전부터 0을 적던 때는
- * "우두머리 0"처럼 틀린 말이 먼저 떴다. 세기 전에는 숫자 앞의 이름만 적고, 숫자로 시작하는 라벨은 비워 둔다
+ * "보스 0"처럼 틀린 말이 먼저 떴다. 세기 전에는 숫자 앞의 이름만 적고, 숫자로 시작하는 라벨은 비워 둔다
  */
 export function labelAt(plan: StagePlan, id: string, t: number): string | undefined {
   const label = itemLabel(itemAt(plan, id, t), plan.lang);
