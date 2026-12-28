@@ -54,7 +54,7 @@ export function splitResting<T>(items: T[], dateOf: (x: T) => string, today: str
 
 /**
  * 카드가 홀수면 한 줄을 다 쓰는 첫 카드(12/28) — 마지막 칸이 비지 않게 가장 최근에 작업한 것을 맨 앞으로 옮긴다.
- * 순서는 날짜만 봐서 같은 날이면 앞뒤가 정해지지 않고, 봇 커밋만 있는 날도 활동으로 센다. 그래서 작업 시각
+ * 순서는 날짜만 봐서 같은 날이면 앞뒤가 정해지지 않는다. 그래서 작업 시각
  * (workedAt)을 따로 본다. 시각이 없으면 원래 첫 카드를 그대로 쓴다. 짝수면 순서를 바꾸지 않는다
  */
 export function leadFirst<T>(items: T[], workedAt: (x: T) => string | undefined = () => undefined): T[] {

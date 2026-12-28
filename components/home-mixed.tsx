@@ -18,7 +18,7 @@ import { LEAD_SPAN, ProjectCard, RestList, cardPanel, type CardPanel, type Proje
 interface Item {
   /** 마지막 활동 날짜(KST) — 카드에 적히는 날짜라 순서도 이것이 먼저다 */
   date: string;
-  /** 마지막 작업 시각 — 같은 날끼리의 순서. 봇 커밋만 있는 프로젝트는 비어 있어 그날의 맨 뒤로 간다 */
+  /** 마지막 작업 시각 — 같은 날끼리의 순서. 비어 있으면 그날의 맨 뒤로 간다 */
   at?: string;
   rest: RestItem;
   card: (panel?: CardPanel) => ReactNode;

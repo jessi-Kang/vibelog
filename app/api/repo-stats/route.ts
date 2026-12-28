@@ -10,12 +10,12 @@ import { HEATMAP_DAYS, addDays, todayKst } from "@/lib/commit-hours";
 import { getProject } from "@/lib/content";
 import { hasDb } from "@/lib/db";
 import { viewer } from "@/lib/session";
-import { branchQuery, ghGet, humanTimesSince, humanTotal, repoOf } from "@/lib/github-server";
+import { humanTimesSince, humanTotal, repoOf } from "@/lib/github-server";
 
 export interface RepoStats {
   total: number;
   week: number;
-  /** 최신 커밋 시각 (ISO) */
+  /** 이번 주의 마지막 사람 커밋 시각 (ISO). 없으면 비우고, 화면은 저장된 날짜를 쓴다 (lib/last-work.ts) */
   latest?: string;
 }
 
@@ -35,18 +35,14 @@ export async function GET(req: Request) {
     // "이번 주"는 홈 통계·잔디와 같은 창 — 오늘 포함 7일, KST 자정 기준
     const weekStart = `${addDays(todayKst(), -(HEATMAP_DAYS - 1))}T00:00:00+09:00`;
     // 커밋 수는 사람 커밋만 — 홈 통계와 같은 기준 (lib/bot-commit.ts)
-    const [latestRes, week, total] = await Promise.all([
-      ghGet(`/repos/${repo}/commits?${branchQuery(project?.branch)}per_page=1`),
+    const [week, total] = await Promise.all([
       humanTimesSince(repo, weekStart, project?.branch),
       humanTotal(repo, project?.branch),
     ]);
-    const latest = (await latestRes.json()) as {
-      commit?: { committer?: { date?: string }; author?: { date?: string } };
-    }[];
     const body: RepoStats = {
       total,
       week: week.length,
-      latest: latest[0]?.commit?.committer?.date ?? latest[0]?.commit?.author?.date,
+      latest: [...week].sort().at(-1),
     };
     // 5분 — 홈 /api/commits와 같은 간격. 방문자 수와 무관하게 GitHub 요청이 일정하다
     return Response.json(body, {
