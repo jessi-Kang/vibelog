@@ -54,9 +54,10 @@ import {
   type ChannelState,
 } from "./channel-log";
 import { recentDevlogShapes } from "./recent-shapes";
+import { recentOpenings } from "./repeat-intro";
 import { headingsOf, postShapeHits, titlesBefore } from "./post-shape";
 import { checkSafety } from "./safety";
-import { highlightGate, shapeGate, styleGate } from "./session-gates";
+import { highlightGate, repeatGate, shapeGate, styleGate } from "./session-gates";
 import { writeRunSection } from "./run-log";
 import { channelFigures, channelImages, splitStacked } from "./channel-pictures";
 
@@ -108,7 +109,7 @@ async function pending(only?: string) {
     }
     if (m.reactions.length) console.log(`  반응 판정 ${m.reactions.length}개는 이 글에 함께 실린다 — "## 반응" 섹션과 reactionCaptionsEn(${m.reactions.length}개)이 필요하다`);
     console.log("\n---------- 재료 ----------");
-    console.log(buildChannelPrompt(m.name, m.platform, m.picked, date, recentChannelPosts(m.slug, date), recentDevlogShapes(date), m.reactions, m.worklog));
+    console.log(buildChannelPrompt(m.name, m.platform, m.picked, date, recentChannelPosts(m.slug, date), [...recentDevlogShapes(date), ...recentOpenings(m.slug, date)], m.reactions, m.worklog));
   }
   console.log("\n맥락 기준은 이 파일 맨 위 설명, 글 꼴·문장 규칙은 `npx tsx scripts/channel-source.ts rules`");
 }
@@ -175,6 +176,7 @@ async function post(slug: string, file: string) {
   const picTexts = [...images.flatMap((x) => [x.caption, x.captionEn ?? ""]), ...figures.flatMap((f) => [f.caption, f.captionEn, f.alt, f.altEn])].filter(Boolean);
   styleGate("채널로그", d.title, d.summary, d.ko, d.titleEn, d.summaryEn, d.en, ...captionsEn, ...reactionCaptionsEn, ...reactionIntentsEn, ...worklogEn, ...picTexts);
   highlightGate("채널로그", d.ko, d.en);
+  repeatGate("채널로그", "channel", slug, date, d.ko, d.en);
   shapeGate("채널로그", postShapeHits({ title: d.title, titleEn: d.titleEn, headings: headingsOf(d.ko) }, titlesBefore(date), titlesBefore(date, { en: true })));
   const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...captionsEn, ...m.reactions.map((r) => r.intent ?? ""), ...reactionCaptionsEn, ...reactionIntentsEn, ...worklogEn, ...picTexts].join("\n\n"));
   if (out.flags.length) throw new Error(`안전 검사에 걸렸습니다: ${out.flags.join(", ")} — 고쳐서 다시 올린다`);
