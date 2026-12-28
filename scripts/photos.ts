@@ -253,6 +253,12 @@ const SYSTEM = `당신은 "vibelog" 데브로그의 사진 편집자입니다. �
 
 ${STORY_PICTURE_RULE}
 
+## 제목이 가리키는 화면
+
+- 재료에 "제목이 가리키는 화면"이 있으면 그 화면이 보이는 사진을 가장 먼저 찾습니다. 있으면 그 화면을 말하는 문단
+  뒤에 놓고 titleShot을 true로 합니다. 글 한 편에 한 장만입니다.
+- 그 화면이 보이지 않는 사진에는 titleShot을 false로 둡니다. 비슷한 화면으로 대신하지 않습니다.
+
 ## alt와 caption
 
 - alt: 사진을 볼 수 없는 사람에게 무엇이 보이는지 말하는 한 문장. 반드시 씁니다.
@@ -270,17 +276,18 @@ ${plainExamples()}
 
 JSON 배열 하나만, 코드펜스 없이. 사진마다 하나씩 모두 냅니다:
 [{"photo": 1, "text": "사진 속 글자", "risk": [], "use": true, "section": "did", "after": 0,
-  "alt": "한 문장", "altEn": "one sentence", "caption": "한 줄 또는 빈 문자열", "captionEn": "one line or empty"},
+  "alt": "한 문장", "altEn": "one sentence", "caption": "한 줄 또는 빈 문자열", "captionEn": "one line or empty", "titleShot": false},
  {"photo": 2, "text": "", "risk": [], "use": false}]
 section은 did/why/fail/next, after는 본문에 적힌 문단 번호이고 사진은 그 문단 뒤에 놓입니다.`;
 
 const slot = (section: string, after: number) => `${section}:${after}`;
 
-function buildPrompt(title: string, s: FigureSections, shots: ReadyShot[], taken: Set<string>): string {
+function buildPrompt(title: string, s: FigureSections, shots: ReadyShot[], taken: Set<string>, titleScreen: string): string {
   const paras = (o: FigureSections["ko"]) =>
     FIG_SECTIONS.flatMap((k) => (o[k] ? [`### ${k}`, ...splitParas(o[k] ?? "").map((p, i) => `[${i}] ${p}`)] : [])).join("\n");
   return [
     `# ${title}`,
+    ...(titleScreen ? [`\n## 제목이 가리키는 화면\n${titleScreen}`] : []),
     "\n## 한국어 본문 (문단 번호 = after 값)",
     paras(s.ko),
     "\n## 영어 본문 (같은 문단 번호)",
@@ -327,6 +334,8 @@ export interface Pick {
   altEn: string;
   caption: string;
   captionEn: string;
+  /** 제목이 가리키는 화면의 사진인가 — 글마다 한 장만 */
+  titleShot: boolean;
 }
 
 const str = (v: unknown) => (typeof v === "string" ? v.replace(/[\u0000-\u0008\u000b-\u001f]/g, "").trim() : "");
@@ -388,7 +397,7 @@ export function parsePhotoReply(reply: string, count: number, s: FigureSections,
       continue;
     }
     used.add(slot(section, after));
-    picks.push({ index: n - 1, text: o.text, section, after, alt, altEn, caption, captionEn });
+    picks.push({ index: n - 1, text: o.text, section, after, alt, altEn, caption, captionEn, titleShot: o.titleShot === true && !picks.some((p) => p.titleShot) });
   }
   return { picks, dropped };
 }
@@ -412,7 +421,7 @@ async function uploadPhoto(webp: Buffer): Promise<string> {
   return url;
 }
 
-export async function choosePhotos(title: string, sections: FigureSections, taken: { section: string; after: number }[], deps: PhotoDeps): Promise<PhotoResult> {
+export async function choosePhotos(title: string, sections: FigureSections, taken: { section: string; after: number }[], deps: PhotoDeps, titleScreen = ""): Promise<PhotoResult> {
   const { shots, found, dropped } = await deps.collect();
   const ready: ReadyShot[] = [];
   for (const s of shots) {
@@ -425,7 +434,7 @@ export async function choosePhotos(title: string, sections: FigureSections, take
   const plain = (o: FigureSections["ko"]) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v && plainTerms(v)])) as FigureSections["ko"];
   const s = { ko: plain(sections.ko), en: plain(sections.en) };
   const busy = new Set(taken.map((t) => slot(t.section, t.after)));
-  const reply = await (deps.ask ?? askModel)(buildPrompt(title, s, ready, busy), ready);
+  const reply = await (deps.ask ?? askModel)(buildPrompt(title, s, ready, busy, titleScreen), ready);
   const parsed = parsePhotoReply(reply, ready.length, s, busy);
   for (const [k, n] of Object.entries(parsed.dropped)) add(dropped, k as DropKind, n);
 
@@ -455,7 +464,7 @@ export async function choosePhotos(title: string, sections: FigureSections, take
     const r = ready[p.index];
     try {
       const src = await (deps.upload ?? uploadPhoto)(r.webp);
-      photos.push({ kind: "image", section: p.section, after: p.after, src, alt: p.alt, altEn: p.altEn, caption: p.caption, captionEn: p.captionEn, width: r.width, height: r.height });
+      photos.push({ kind: "image", section: p.section, after: p.after, src, alt: p.alt, altEn: p.altEn, caption: p.caption, captionEn: p.captionEn, width: r.width, height: r.height, ...(titleScreen && p.titleShot ? { titleShot: true } : {}) });
     } catch {
       add(dropped, "upload");
     }

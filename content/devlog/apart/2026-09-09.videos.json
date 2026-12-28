@@ -1,0 +1,15 @@
+[
+  {
+    "kind": "image",
+    "section": "why",
+    "after": 0,
+    "src": "/media/apart/2026-09-09-home.webp",
+    "caption": "12월에 찍은 첫 화면이에요. 퀴즈가 여러 창구로 늘었습니다",
+    "captionEn": "The home screen in December, now with several quiz counters",
+    "alt": "아파트 감별사 첫 화면. \"처리할 감별 민원을 선택하세요\"라는 제목 아래에 감별 O/X, 이름 조립, 진짜 찾기 창구가 표로 놓여 있다",
+    "altEn": "The Apartment Authenticator home screen in Korean, styled as a civil office form that lists the quiz modes in a table",
+    "width": 1680,
+    "height": 1050,
+    "titleShot": true
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 1,
+    "src": "/media/duskgate/2026-12-25-lantern.webp",
+    "srcEn": "/media/duskgate/2026-12-25-lantern-en.webp",
+    "caption": "로딩 문구는 5가지 중 하나가 나와요",
+    "captionEn": "The line is one of five, picked at random",
+    "alt": "검은 화면 가운데에 불 켜진 작은 등불이 있고, 그 아래에 \"등불에 불씨를 옮기는 중\"이라는 문구와 점 3개가 있다",
+    "altEn": "A small lit lantern sits in the middle of a black screen, with the line \"Carrying an ember to the lantern\" and three dots below it",
+    "width": 1280,
+    "height": 720,
+    "titleShot": true
+  }
+]

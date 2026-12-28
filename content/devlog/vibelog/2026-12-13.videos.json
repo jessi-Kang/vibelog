@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 1,
+    "src": "/media/vibelog/2026-12-13-lab.webp",
+    "srcEn": "/media/vibelog/2026-12-13-lab-en.webp",
+    "caption": "12월 말 모습. 메모 6개로 랩로그 2편이 나왔어요",
+    "captionEn": "By late December it held 6 notes and 2 lab logs",
+    "alt": "실험실 주제 페이지. 왼쪽 카드에 메모와 랩로그 수, 다룬 도구가 있고 오른쪽 랩로그 탭에 글 두 편이 메모 캡처와 함께 있다",
+    "altEn": "A lab topic page: a card on the left with note and log counts, and a lab log tab on the right with two posts and their captures",
+    "width": 1680,
+    "height": 960,
+    "titleShot": true
+  }
+]

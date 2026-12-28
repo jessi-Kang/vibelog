@@ -1,0 +1,15 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 1,
+    "src": "/media/apart/2026-09-11-endless.webp",
+    "caption": "12월의 무한 감별. 진행 줄 맨 앞에 무한이 붙어요",
+    "captionEn": "Endless mode in December, labeled at the start of the progress row",
+    "alt": "무한 감별 화면. 가운데에 아파트 이름 하나가 크게 있고 아래에 진짜와 가짜 버튼이 있다. 위 줄에는 무한, 1번째, 연속 0, 최고 0이 적혀 있다",
+    "altEn": "The endless mode screen in Korean: one apartment name in large type with \"real\" and \"fake\" buttons below it",
+    "width": 1680,
+    "height": 1050,
+    "titleShot": true
+  }
+]

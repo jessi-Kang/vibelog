@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 1,
+    "src": "/media/vibelog/2026-12-16-search.webp",
+    "srcEn": "/media/vibelog/2026-12-16-search-en.webp",
+    "caption": "\"쇼츠\"를 찾은 결과",
+    "captionEn": "Results for \"shorts\"",
+    "alt": "홈 화면 위에 뜬 검색 팝업. \"쇼츠\"를 넣은 검색창 아래에 글 4편이 제목과 요약, 날짜와 함께 있고 찾은 단어가 민트색이다",
+    "altEn": "A search popup over the home page. Below a box with \"shorts\" typed in are four posts with titles and summaries, the matched word in mint",
+    "width": 1680,
+    "height": 1050,
+    "titleShot": true
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 2,
+    "src": "/media/vibelog/2026-12-25-side-story.webp",
+    "srcEn": "/media/vibelog/2026-12-25-side-story-en.webp",
+    "caption": "소제목 이야기와 오른쪽 목차",
+    "captionEn": "A side story and its entry in the contents",
+    "alt": "더스크게이트 글 화면. 본문에 \"등불지기는 6웨이브에 벌써 10레벨이었습니다\"라는 소제목과 캡처가 있고, 오른쪽 목차에 같은 소제목이 섹션 아래 들여 써 있다",
+    "altEn": "A Duskgate post with the subheading \"The lamp keeper hit level 10 by wave 6\" and a capture; the same subheading is indented under its section in the contents on the right",
+    "width": 1680,
+    "height": 1050,
+    "titleShot": true
+  }
+]

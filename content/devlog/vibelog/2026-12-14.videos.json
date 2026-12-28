@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 1,
+    "src": "/media/vibelog/2026-12-14-post-table.webp",
+    "srcEn": "/media/vibelog/2026-12-14-post-table-en.webp",
+    "caption": "최근 7일 값만 고른 표",
+    "captionEn": "The table, narrowed to the last 7 days",
+    "alt": "게시물별 값 표. 릴스 5개가 한 줄씩 있고 재생, 도달, 저장, 공유, 좋아요, 댓글 칸이 세로선으로 나뉘어 있다",
+    "altEn": "A table with one row for each of five reels and columns for plays, reach, saves, shares, likes and comments, separated by vertical lines",
+    "width": 1380,
+    "height": 680,
+    "titleShot": true
+  }
+]

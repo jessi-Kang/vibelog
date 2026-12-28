@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 1,
+    "src": "/media/vibelog/2026-12-12-channel-log.webp",
+    "srcEn": "/media/vibelog/2026-12-12-channel-log-en.webp",
+    "caption": "스터디노트의 채널로그 탭. 12월 말에는 7편이 있어요",
+    "captionEn": "The StudyNote channel log tab, 7 posts in by late December",
+    "alt": "스터디노트 채널 페이지. 왼쪽에 채널 소개 카드가 있고 오른쪽 채널로그 탭에 글 제목과 게시물 커버가 날짜 순으로 놓여 있다",
+    "altEn": "The StudyNote channel page: an info card on the left, and a channel log tab on the right listing posts by date with their cover images",
+    "width": 1680,
+    "height": 1050,
+    "titleShot": true
+  }
+]

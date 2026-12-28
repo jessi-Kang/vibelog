@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 0,
+    "src": "/media/vibelog/2026-10-20-phone-post.webp",
+    "srcEn": "/media/vibelog/2026-10-20-phone-post-en.webp",
+    "caption": "폰으로 연 더스크게이트 글",
+    "captionEn": "A Duskgate post opened on a phone",
+    "alt": "휴대폰 폭의 글 화면. 본문 문단의 글자가 오른쪽 끝까지 차 있고, 그 아래에 게임 맵 선택 캡처가 있다",
+    "altEn": "A post at phone width. The paragraph runs to the right edge of the column, with a game map capture below it",
+    "width": 780,
+    "height": 1040,
+    "titleShot": true
+  }
+]
