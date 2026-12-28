@@ -130,9 +130,12 @@ const count = (groups: SourceGroup[]) => groups.reduce((n, g) => n + g.rows.leng
 const Kind = ({ row }: { row: SourceRow }) =>
   row.kind ? <span className={`whitespace-nowrap text-xs ${row.tone ?? "text-muted"}`}>{row.kind}</span> : null;
 
-/** 반응 한 줄의 글 칸 — 지표 이름, 그 아래 형식과 게시물 제목 */
+/**
+ * 반응 한 줄의 글 칸 — 지표 이름, 그 아래 형식과 게시물 제목. 목록에서는 18px 숫자와 15px 이름의 윗선을 맞춘다.
+ * 기준선을 맞추면 숫자가 이름보다 1.5px 위로 솟았다 (12/28). 말풍선은 둘의 크기가 같아 기준선 그대로 둔다.
+ */
 const MetricText = ({ row, clamp = false }: { row: SourceRow; clamp?: boolean }) => (
-  <span className="flex min-w-0 flex-col gap-0.5">
+  <span className={`flex min-w-0 flex-col gap-0.5 ${clamp ? "" : "relative -top-[1.5px]"}`}>
     <span className={`text-ink-soft ${clamp ? "" : "transition-colors duration-150 group-hover:text-ink"}`}>{row.metric?.name}</span>
     <span className={`text-xs leading-normal text-muted [overflow-wrap:anywhere] ${clamp ? "line-clamp-1" : ""}`}>
       <span className="mr-1.5">{row.kind}</span>
@@ -183,7 +186,7 @@ export function SourcePeek({ label, groups, en, onAll }: { label: string; groups
  * 끝 줄이 12px 글자라 같은 값을 주면 위가 5px 넓었다 (12/28).
  */
 function Row({ row, line }: { row: SourceRow; line: boolean }) {
-  const cls = `group ${GRID_ROW} min-h-11 w-full text-left text-sm leading-normal ${row.metric ? "pb-[11.5px] pt-[9px]" : "py-[11.5px]"} ${line ? "border-b border-line" : ""}`;
+  const cls = `group ${GRID_ROW} min-h-11 w-full text-left text-sm leading-normal ${row.metric ? "pb-[10px] pt-[9px]" : "py-[11.5px]"} ${line ? "border-b border-line" : ""}`;
   const body = row.metric ? (
     <>
       <span className="text-lg font-bold leading-snug tabular-nums text-ink">{row.metric.value}</span>
