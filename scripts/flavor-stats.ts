@@ -25,6 +25,8 @@ type Stat = {
   shortShare: number;
   lenStdev: number;
   headingEcho: number;
+  maxRunInParagraph: number;
+  beforeNow: number;
 };
 
 const ROOTS = ["content/devlog", "content/channel", "content/lab", "content/lab-research"];
@@ -96,6 +98,27 @@ const headingEchoOf = (body: string) => {
   }).length;
 };
 
+/**
+ * 한 문단 안에서 같은 끝맺음이 이어진 가장 긴 문장 수 (12/29). maxRun은 문단과 섹션 경계를 넘어 세서, 소제목으로 끊긴
+ * 문장까지 이어진 것으로 나왔다. 지난 점검과 비교하려고 maxRun도 그대로 둔다.
+ */
+const maxRunInParagraphOf = (paragraphs: string[]) => {
+  let max = 0;
+  for (const p of paragraphs) {
+    let run = 0;
+    let prev: Ending | "" = "";
+    for (const e of sentencesOf(p).map(endingOf)) {
+      run = e === prev ? run + 1 : 1;
+      prev = e;
+      if (e !== "other") max = Math.max(max, run);
+    }
+  }
+  return max;
+};
+
+/** "전에는"·"지금은"으로 시작하거나 쉼표 뒤에 "지금은"을 이은 문장 수 (12/29). 말맛 규칙은 한 글에 둘까지다. */
+const beforeNowOf = (sentences: string[]) => sentences.filter((s) => /^(전에는|지금은)\s|,\s*지금은\s/.test(s)).length;
+
 export function flavorStat(file: string): Stat | null {
   const body = koBody(readFileSync(file, "utf8"));
   const paragraphs = paragraphsOf(body);
@@ -122,6 +145,8 @@ export function flavorStat(file: string): Stat | null {
     shortShare: lens.filter((l) => l <= 15).length / lens.length,
     lenStdev: Math.round(sd),
     headingEcho: headingEchoOf(body),
+    maxRunInParagraph: maxRunInParagraphOf(paragraphs),
+    beforeNow: beforeNowOf(ss),
   };
 }
 
@@ -139,12 +164,12 @@ if (process.argv[1]?.endsWith("flavor-stats.ts")) {
     const pct = (n: number) => `${Math.round(n * 100)}%`;
     for (const s of stats)
       console.log(
-        `${s.file}  문장 ${s.sentences} · 습니다 ${pct(s.hamnida / s.sentences)} · 해요 ${pct(s.haeyo / s.sentences)} · 질문 ${s.questions} · 같은 끝맺음 최장 ${s.maxRun} · 말투 바뀜 ${pct(s.switches / Math.max(1, s.pairs))}(번갈아 최장 ${s.maxZigzag}) · 짧은 문장 ${pct(s.shortShare)} · 길이 편차 ${s.lenStdev} · 소제목 되풀이 ${s.headingEcho}`,
+        `${s.file}  문장 ${s.sentences} · 습니다 ${pct(s.hamnida / s.sentences)} · 해요 ${pct(s.haeyo / s.sentences)} · 질문 ${s.questions} · 같은 끝맺음 최장 ${s.maxRun} · 말투 바뀜 ${pct(s.switches / Math.max(1, s.pairs))}(번갈아 최장 ${s.maxZigzag}) · 짧은 문장 ${pct(s.shortShare)} · 길이 편차 ${s.lenStdev} · 소제목 되풀이 ${s.headingEcho} · 문단 안 같은 끝맺음 최장 ${s.maxRunInParagraph} · 전에는/지금은 ${s.beforeNow}`,
       );
     const all = stats.reduce((a, s) => a + s.sentences, 0);
     const sum = (k: "hamnida" | "haeyo" | "questions" | "pairs" | "switches") => stats.reduce((a, s) => a + s[k], 0);
     console.log(
-      `\n합계 ${stats.length}편 · 문장 ${all} · 습니다 ${pct(sum("hamnida") / all)} · 해요 ${pct(sum("haeyo") / all)} · 질문 ${sum("questions")} · 같은 끝맺음 4문장 넘게 이은 글 ${stats.filter((s) => s.maxRun > 3).length}편 · 말투 바뀜 ${pct(sum("switches") / sum("pairs"))} · 한 문단에서 다섯 문장 넘게 번갈아 쓴 글 ${stats.filter((s) => s.maxZigzag > 5).length}편 · 소제목 되풀이 ${stats.reduce((a, s) => a + s.headingEcho, 0)}곳`,
+      `\n합계 ${stats.length}편 · 문장 ${all} · 습니다 ${pct(sum("hamnida") / all)} · 해요 ${pct(sum("haeyo") / all)} · 질문 ${sum("questions")} · 같은 끝맺음 4문장 넘게 이은 글 ${stats.filter((s) => s.maxRun > 3).length}편 · 말투 바뀜 ${pct(sum("switches") / sum("pairs"))} · 한 문단에서 다섯 문장 넘게 번갈아 쓴 글 ${stats.filter((s) => s.maxZigzag > 5).length}편 · 소제목 되풀이 ${stats.reduce((a, s) => a + s.headingEcho, 0)}곳 · 한 문단에서 같은 끝맺음 4문장 넘게 이은 글 ${stats.filter((s) => s.maxRunInParagraph > 3).length}편 · 전에는/지금은 3문장 넘게 쓴 글 ${stats.filter((s) => s.beforeNow > 2).length}편`,
     );
   }
 }

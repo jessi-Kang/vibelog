@@ -2,8 +2,8 @@
  {
   "section": "fail",
   "after": 1,
-  "alt": "사람이 남긴 커밋은 9일 전이고 그 뒤로 자동 수집 커밋만 올라와서, 마지막 푸시 기준으로는 오늘, 사람 커밋 기준으로는 9일 전이 되는 시간선",
-  "altEn": "A timeline where the last person's commit was 9 days ago and only automatic data commits came after, so the last push says today while the person's commit says 9 days ago",
+  "alt": "제가 남긴 커밋은 9일 전이고 그 뒤로 자동 수집 커밋만 올라와서, 마지막 푸시 기준으로는 오늘, 제 커밋 기준으로는 9일 전이 되는 시간선",
+  "altEn": "A timeline where my last commit was 9 days ago and only automatic data commits came after, so the last push says today while my commit says 9 days ago",
   "caption": "",
   "captionEn": "",
   "node": {
@@ -16,7 +16,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "마지막 푸시와 사람이 남긴 마지막 커밋이 가리키는 날짜가 다릅니다"
+     "text": "마지막 푸시와 제가 남긴 마지막 커밋이 가리키는 날짜가 다릅니다"
     },
     {
      "tag": "text",
@@ -27,7 +27,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "사람 커밋"
+     "text": "제 커밋"
     },
     {
      "tag": "text",
@@ -174,7 +174,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "사람 커밋: 9일 전"
+     "text": "제 커밋: 9일 전"
     }
    ]
   },
@@ -188,7 +188,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "The last push and the last commit a person made point to different dates"
+     "text": "The last push and my last commit point to different dates"
     },
     {
      "tag": "text",
@@ -199,7 +199,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "person's commit"
+     "text": "my commit"
     },
     {
      "tag": "text",
@@ -345,7 +345,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "person's commit: 9 days ago"
+     "text": "my commit: 9 days ago"
     }
    ]
   }
