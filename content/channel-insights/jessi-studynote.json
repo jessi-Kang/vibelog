@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T22:02:13.401Z",
+  "updatedAt": "2026-12-29T02:10:12.419Z",
   "account": {
     "days": {
       "2026-12-07": {
@@ -86,14 +86,14 @@
         "followers": 59
       },
       "2026-12-29": {
-        "reach": 0,
+        "reach": 19,
         "followers": 59
       }
     },
     "followers": 59,
     "week": {
-      "views": 375,
-      "reach": 323,
+      "views": 394,
+      "reach": 344,
       "interactions": 6,
       "engaged": 4,
       "likes": 5,
@@ -237,8 +237,8 @@
         "saves": 0
       },
       "2026-12-29": {
-        "views": 375,
-        "reach": 323,
+        "views": 394,
+        "reach": 344,
         "interactions": 6,
         "engaged": 4,
         "likes": 5,
@@ -247,8 +247,8 @@
       }
     },
     "month": {
-      "views": 7288,
-      "reach": 5460,
+      "views": 7307,
+      "reach": 5492,
       "interactions": 221,
       "engaged": 155,
       "likes": 102,
@@ -2518,6 +2518,23 @@
           "avgWatch": 5.4,
           "skipRate": 84.4,
           "at": "2026-12-28T22:02:13.401Z"
+        }
+      }
+    },
+    "Dhe615gAh_1": {
+      "type": "reel",
+      "postedAt": "2026-12-28T23:00:11.000Z",
+      "snaps": {
+        "2026-12-29": {
+          "views": 19,
+          "reach": 19,
+          "saved": 0,
+          "shares": 0,
+          "likes": 0,
+          "comments": 0,
+          "avgWatch": 3.2,
+          "skipRate": 83.3,
+          "at": "2026-12-29T02:10:12.419Z"
         }
       }
     }
