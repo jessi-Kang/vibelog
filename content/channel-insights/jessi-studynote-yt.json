@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T19:06:57.292Z",
+  "updatedAt": "2026-12-29T21:03:19.568Z",
   "account": {
     "days": {
       "2026-12-15": {
@@ -151,6 +151,9 @@
         "followers": 28
       },
       "2026-12-29": {
+        "followers": 28
+      },
+      "2026-12-30": {
         "followers": 28
       }
     },
@@ -307,6 +310,16 @@
         "comments": 3
       },
       "2026-12-29": {
+        "views": 395,
+        "engagedViews": 154,
+        "minutes": 228,
+        "subsGained": 2,
+        "subsLost": 0,
+        "likes": 5,
+        "shares": 0,
+        "comments": 3
+      },
+      "2026-12-30": {
         "views": 395,
         "engagedViews": 154,
         "minutes": 228,
