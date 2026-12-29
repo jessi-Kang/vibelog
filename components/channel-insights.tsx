@@ -753,6 +753,14 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
             { x: L + 4, y: by + 15 },
             { x: L + 4, y: by + 34 },
           ];
+          // 정해 둔 자리가 모두 점에 가리면 선에 가까운 높이부터, 오른쪽부터 빈자리를 찾는다 (12/29, 유튜브에서 값이 점 뒤에 묻혔다).
+          // 세로 기준선은 가로지르지 않고, 선 아래는 "둘 다 약함" 이름이 없는 왼쪽 칸만 쓴다
+          for (const dy of [-5, -8, -11, -14, -17, 15, 18, 21, 24, -20, -24, 34])
+            for (let sx = W - R - 4 - watchW; sx >= L + 4; sx -= 4) {
+              const inLeft = sx + watchW < bx - 4;
+              const yb = by + dy;
+              if ((inLeft || (dy < 0 && sx > bx + 4)) && yb > T + 48 && yb < H - B - 28) watchSpots.push({ x: sx, y: yb });
+            }
           const watchAt = watchSpots.find((c) => free(c.x, watchW, c.y - 4)) ?? watchSpots[0];
           return (
             <Svg w={W} h={H} label={`${en ? `${tw(t.reel, true)}s: ${t.yt ? "swiped away" : "3-second skip rate"} and average watch time` : `${reelKo} ${tw(t.skip, false)}과 평균 시청`}: ${pts.map((d) => `#${d.p.n} ${d.sx}% ${d.wy}${sec} ${en ? QUAD[d.q].en : QUAD[d.q].ko}`).join(", ")}`}>
@@ -821,18 +829,22 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
                   </text>
                 </>
               )}
+              {/* 밀어 낸 점과 원래 자리를 잇는 선 — 모든 원보다 먼저 그려 다른 번호를 덮지 않는다.
+                  조금 민 점은 선이 원 사이 티끌처럼 보이고(12/15), 원래 자리가 다른 원에 가리면 선이 가리키는 곳이 보이지 않아 긋지 않는다 (12/29) */}
               {pts.map((d, i) => {
                 const q = pos[i];
-                // 조금 민 점은 선이 원 사이 티끌처럼 보여 긋지 않는다 — 원래 자리가 원에서 6px 넘게 벗어날 때만 (12/15)
-                const moved = Math.hypot(q.cx - q.ox, q.cy - q.oy) > r + 6;
+                if (pos.some((c) => Math.hypot(c.cx - q.ox, c.cy - q.oy) <= r + 6)) return null;
                 return (
                   <g key={d.p.code} data-post={d.p.code}>
-                    {moved && (
-                      <>
-                        <line x1={q.ox} y1={q.oy} x2={q.cx} y2={q.cy} stroke={QUAD[d.q].color} strokeOpacity={0.7} />
-                        <circle cx={q.ox} cy={q.oy} r={2} fill={QUAD[d.q].color} />
-                      </>
-                    )}
+                    <line x1={q.ox} y1={q.oy} x2={q.cx} y2={q.cy} stroke={QUAD[d.q].color} strokeOpacity={0.7} />
+                    <circle cx={q.ox} cy={q.oy} r={2} fill={QUAD[d.q].color} />
+                  </g>
+                );
+              })}
+              {pts.map((d, i) => {
+                const q = pos[i];
+                return (
+                  <g key={d.p.code} data-post={d.p.code}>
                     <circle cx={q.cx} cy={q.cy} r={r} fill={QUAD[d.q].color} stroke="var(--color-panel)" strokeWidth={2}>
                       <desc>{`#${d.p.n} · ${en ? QUAD[d.q].en : QUAD[d.q].ko} · ${tw(t.skip, en)} ${d.sx}% · ${en ? "avg watch" : "평균 시청"} ${d.wy}${sec}`}</desc>
                     </circle>
