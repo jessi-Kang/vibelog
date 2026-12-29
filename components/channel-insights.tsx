@@ -753,6 +753,14 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
             { x: L + 4, y: by + 15 },
             { x: L + 4, y: by + 34 },
           ];
+          // 정해 둔 자리가 모두 점에 가리면 선에 가까운 높이부터, 오른쪽부터 빈자리를 찾는다 (12/29, 유튜브에서 값이 점 뒤에 묻혔다).
+          // 세로 기준선은 가로지르지 않고, 선 아래는 "둘 다 약함" 이름이 없는 왼쪽 칸만 쓴다
+          for (const dy of [-5, -8, -11, -14, -17, 15, 18, 21, 24, -20, -24, 34])
+            for (let sx = W - R - 4 - watchW; sx >= L + 4; sx -= 4) {
+              const inLeft = sx + watchW < bx - 4;
+              const yb = by + dy;
+              if ((inLeft || (dy < 0 && sx > bx + 4)) && yb > T + 48 && yb < H - B - 28) watchSpots.push({ x: sx, y: yb });
+            }
           const watchAt = watchSpots.find((c) => free(c.x, watchW, c.y - 4)) ?? watchSpots[0];
           return (
             <Svg w={W} h={H} label={`${en ? `${tw(t.reel, true)}s: ${t.yt ? "swiped away" : "3-second skip rate"} and average watch time` : `${reelKo} ${tw(t.skip, false)}과 평균 시청`}: ${pts.map((d) => `#${d.p.n} ${d.sx}% ${d.wy}${sec} ${en ? QUAD[d.q].en : QUAD[d.q].ko}`).join(", ")}`}>
