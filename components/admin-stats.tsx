@@ -646,7 +646,7 @@ function DetailBars({ title, rows, total }: { title: string; rows: { label: stri
         <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
           {rows.map((r) => (
             <li key={r.label} className="grid grid-cols-[minmax(0,46%)_1fr] items-center gap-3 text-xs">
-              <span className="truncate text-ink-soft" title={r.label}>
+              <span className="text-ink-soft">
                 {r.label}
               </span>
               <span className="flex items-center gap-2">
@@ -721,7 +721,7 @@ function PageDetailView({ row, days, titleId, onClose }: { row: PageRow; days: S
       {failed ? (
         <p className="m-0 text-sm text-muted">기록을 불러오지 못했습니다.</p>
       ) : !cur ? (
-        <p className="m-0 min-h-[240px] text-sm text-muted">불러오는 중</p>
+        <p className="m-0 min-h-[480px] text-sm text-muted">불러오는 중</p>
       ) : (
         <>
           <DetailBars title="읽은 깊이" total={cur.people} rows={[25, 50, 75, 100].map((p, i) => ({ label: p === 100 ? "끝까지" : `${p}% 지점`, n: cur.depth[i] }))} />
@@ -747,11 +747,13 @@ function PageDetailView({ row, days, titleId, onClose }: { row: PageRow; days: S
 function PagesScatter({ s }: { s: Stats }) {
   const [onlyPosts, setOnlyPosts] = useState(true);
   const [picked, setPicked] = useState<string | null>(null);
-  const [mock, setMock] = useState("a");
-  useEffect(() => setMock(new URLSearchParams(location.search).get("v") ?? "a"), []);
   const dialog = useRef<HTMLDialogElement>(null);
   const list = onlyPosts ? s.posts : s.pages;
   const open = list.find((p) => p.path === picked) ?? null;
+  const show = (path: string) => {
+    setPicked(path);
+    dialog.current?.showModal();
+  };
   // 점이 겹치면 뒤에 깔린 점이 안 보인다 — 점이나 아래 목록 줄에 올린 것을 맨 앞으로 꺼내 그린다 (12/19)
   const [hot, setHot] = useState<number | null>(null);
   const pages = list.slice(0, 8);
@@ -788,8 +790,6 @@ function PagesScatter({ s }: { s: Stats }) {
   const enough = pts.filter((p) => p.people > 10);
   const bestRead = enough.length >= 2 ? enough.reduce((a, b) => (b.read > a.read ? b : a)) : null;
   const most = pts[0];
-  // 넓은 화면의 오른쪽 칸은 비워 두지 않는다 — 고르기 전에는 1번
-  const shown = open ?? rows[0];
   const xStep = xm <= 180 ? 60 : xm <= 600 ? 120 : 300;
   return (
     <>
@@ -845,9 +845,9 @@ function PagesScatter({ s }: { s: Stats }) {
                 const cx = Math.min(w - pr - r, Math.max(pl + r, x(p.avg)));
                 const cy = Math.min(h - pb - r, Math.max(pt + r, y(p.read)));
                 return (
-                  <g key={p.path} onPointerEnter={() => setHot(i)} onPointerLeave={() => setHot(null)} className="cursor-default">
+                  <g key={p.path} onPointerEnter={() => setHot(i)} onPointerLeave={() => setHot(null)} onClick={() => show(p.path)} className="cursor-pointer">
                     <circle cx={cx} cy={cy} r={r} fill={SERIES[i]} opacity={hot === i ? 1 : 0.88} stroke={hot === i ? "var(--color-ink)" : undefined} strokeWidth={hot === i ? 1.5 : undefined}>
-                      <title>{p.label}</title>
+                      <title>{p.title ?? p.label}</title>
                     </circle>
                     <text x={cx} y={cy + 4} fontSize={w < 520 ? 10 : 11} fontWeight={700} fill="var(--color-bg)" textAnchor="middle">
                       {i + 1}
@@ -859,23 +859,16 @@ function PagesScatter({ s }: { s: Stats }) {
           );
         }}
       </Measured>
-      <div className={`mt-4 border-t border-line pt-3 ${mock === "a" ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-6" : ""}`}>
-        <ol className={`m-0 list-none p-0 ${mock === "a" ? "" : "grid grid-cols-1 gap-x-6 md:grid-cols-2"}`}>
+      <div className="mt-4 border-t border-line pt-3">
+        <ol className="m-0 grid list-none grid-cols-1 gap-x-6 p-0 md:grid-cols-2">
           {rows.map((p, i) => {
-            const on = mock === "a" && shown?.path === p.path;
             return (
               <li key={p.path} onPointerEnter={() => setHot(i)} onPointerLeave={() => setHot(null)} className="min-w-0">
                 <button
                   type="button"
-                  aria-expanded={mock === "a" ? open?.path === p.path : undefined}
-                  aria-haspopup={mock === "b" ? "dialog" : undefined}
-                  onClick={() => {
-                    if (mock === "b") {
-                      setPicked(p.path);
-                      dialog.current?.showModal();
-                    } else setPicked(picked === p.path ? null : p.path);
-                  }}
-                  className={`flex min-h-[56px] w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors duration-150 ${on ? (open ? "bg-panel2" : "lg:bg-panel2") : ""} ${hot === i ? "bg-panel2" : ""}`}
+                  aria-haspopup="dialog"
+                  onClick={() => show(p.path)}
+                  className={`flex min-h-[56px] w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors duration-150 ${hot === i ? "bg-panel2" : ""}`}
                 >
                   <NumBadge n={i + 1} color={SERIES[i] ?? "var(--color-muted)"} />
                   <span className="min-w-0 flex-1">
@@ -885,39 +878,26 @@ function PagesScatter({ s }: { s: Stats }) {
                       방문 {fmtNum(p.people)}, 평균 {duration(p.avg)}, 끝까지 {pctText(p.read)}
                     </span>
                   </span>
-                  {mock === "a" && <ChevronDown size={16} className={`flex-none text-muted transition-transform duration-150 motion-reduce:transition-none lg:hidden ${open?.path === p.path ? "rotate-180" : ""}`} />}
-                  <ChevronRight size={16} className={`flex-none text-muted ${mock === "a" ? "max-lg:hidden" : ""}`} />
+                  <ChevronRight size={16} className="flex-none text-muted" />
                 </button>
-                {mock === "a" && open?.path === p.path && (
-                  <div className="mb-3 mt-1 rounded-lg border border-line p-4 lg:hidden">
-                    <PageDetailView row={p} days={s.days} />
-                  </div>
-                )}
               </li>
             );
           })}
         </ol>
-        {mock === "a" && shown && (
-          <div className="rounded-lg border border-line p-[18px] max-lg:hidden">
-            <PageDetailView row={shown} days={s.days} />
+      </div>
+      <dialog
+        ref={dialog}
+        aria-labelledby="page-detail-title"
+        onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
+        onClose={() => setPicked(null)}
+        className="m-auto max-h-[86dvh] w-[min(560px,calc(100vw-24px))] overflow-y-auto overscroll-contain rounded-xl border border-line bg-panel p-0 text-ink backdrop:bg-bg-deep/70"
+      >
+        {open && (
+          <div className="p-[18px]">
+            <PageDetailView row={open} days={s.days} titleId="page-detail-title" onClose={() => dialog.current?.close()} />
           </div>
         )}
-      </div>
-      {mock === "b" && (
-        <dialog
-          ref={dialog}
-          aria-labelledby="page-detail-title"
-          onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
-          onClose={() => setPicked(null)}
-          className="m-auto max-h-[86dvh] w-[min(560px,calc(100vw-24px))] overflow-y-auto rounded-xl border border-line bg-panel p-0 text-ink backdrop:bg-bg-deep/70"
-        >
-          {open && (
-            <div className="p-[18px]">
-              <PageDetailView row={open} days={s.days} titleId="page-detail-title" onClose={() => dialog.current?.close()} />
-            </div>
-          )}
-        </dialog>
-      )}
+      </dialog>
       {s.funnel.visits >= MIN_READ && (
         <Read>
           가장 많이 열린 곳은 <b>1</b>번 {most.label}입니다.
