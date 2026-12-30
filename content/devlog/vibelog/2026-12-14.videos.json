@@ -12,5 +12,18 @@
     "width": 1380,
     "height": 680,
     "titleShot": true
+  },
+  {
+    "kind": "image",
+    "section": "why",
+    "after": 1,
+    "src": "/media/vibelog/2026-12-14-scatter.webp",
+    "srcEn": "/media/vibelog/2026-12-14-scatter-en.webp",
+    "caption": "12월 30일의 성과 탭. 왼쪽 목록에서 점 번호를 찾아요",
+    "captionEn": "The insights tab on Dec 30, with the dot numbers listed on the left",
+    "alt": "성과 탭의 산점도. 네 칸에 좋음, 훅 약함, 전개 약함, 둘 다 약함이 적혀 있고 번호가 적힌 점 14개가 찍혀 있다. 왼쪽에는 채널 소개 카드가 있고 그 아래로 번호별 게시물 목록이 시작된다",
+    "altEn": "A scatter plot split into four areas labeled Strong, Weak hook, Weak middle and Both weak, with 14 numbered dots. The channel card is on the left, with the list of posts by number starting below it",
+    "width": 1600,
+    "height": 1092
   }
 ]

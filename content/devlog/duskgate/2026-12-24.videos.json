@@ -60,5 +60,17 @@
     "altEn": "Six frost crystals in two rows. In the top row teal ice pillars grow with each level. In the bottom row a crystal sits in a blue glass lantern, and at level 3 the lid is off and leaning at the side",
     "width": 860,
     "height": 576
+  },
+  {
+    "kind": "image",
+    "section": "fail",
+    "after": 1,
+    "src": "/media/duskgate/2026-12-24-light-shafts.webp",
+    "caption": "한 점에서 퍼져 내려오는 헛간의 빛",
+    "captionEn": "Barn light fanning out from a single point",
+    "alt": "어두운 헛간 안의 전투 장면. 지붕에서 들어온 빛줄기가 비스듬히 퍼지며 세 층의 타워 위로 내려오고 바닥으로 갈수록 옅어진다",
+    "altEn": "A battle inside the dark barn. Shafts of light from the roof spread at an angle over towers on three floors and fade toward the ground",
+    "width": 1280,
+    "height": 720
   }
 ]
