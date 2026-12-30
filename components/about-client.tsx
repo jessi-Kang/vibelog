@@ -50,7 +50,7 @@ const HOW_FLOWS: HowFlow[] = [
     key: "channel",
     icon: "photo",
     source: { ko: "게시물 제작 기록", en: "Post making-of records" },
-    parts: { ko: "캡션 · 형식 · 하려던 것 · AI에게 준 지시문", en: "Caption · format · intent · instructions to the AI" },
+    parts: { ko: "캡션 · 형식 · 하려던 것 · AI에 준 프롬프트", en: "Caption · format · intent · instructions to the AI" },
     output: { ko: "채널로그", en: "Channel log" },
     extra: { ko: "게시물이 한 이야기로 묶이면", en: "Once posts tell one story" },
     outIcon: "notes",
@@ -86,7 +86,7 @@ const SECTIONS: Section[] = [
     title: { ko: "어떻게 돌아가나", en: "How it works" },
     body: [
       {
-        ko: "기록은 세 갈래로 들어옵니다. 코드를 만드는 프로젝트에서는 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약이 들어옵니다. GitHub 없이 AI와 같이 운영하는 SNS 채널에서는 게시물을 올릴 때마다 캡션과 게시물 형식, 만들 때 하려던 것, 콘텐츠를 만든 AI에게 준 지시문이 들어오고, 올린 게시물은 그때 바로 채널 페이지에 보입니다. 둘 다 아닌 기록은 실험실에 주제별로 모읍니다. 첫 주제는 AI랑 일하면서, 놀면서 알게 된 것들이고, 작업하던 AI 채팅에 남긴 한 줄 메모와 캡처, 그 메모에서 출발해 찾아본 리서치가 들어옵니다.",
+        ko: "기록은 세 갈래로 들어옵니다. 코드를 만드는 프로젝트에서는 커밋 메시지와 바뀐 파일, PR, 작업 세션 요약이 들어옵니다. GitHub 없이 AI와 같이 운영하는 SNS 채널에서는 게시물을 올릴 때마다 캡션과 게시물 형식, 만들 때 하려던 것, 콘텐츠를 만든 AI에 준 프롬프트가 들어오고, 올린 게시물은 그때 바로 채널 페이지에 보입니다. 둘 다 아닌 기록은 실험실에 주제별로 모읍니다. 첫 주제는 AI랑 일하면서, 놀면서 알게 된 것들이고, 작업하던 AI 채팅에 남긴 한 줄 메모와 캡처, 그 메모에서 출발해 찾아본 리서치가 들어옵니다.",
         en: "Records come in three ways. Projects that build code send commit messages, changed files, PRs and work-session summaries. Social channels I run with AI, without GitHub, send a record with every post: the caption, the format, what I meant to do with it, and the instructions I gave the AI that made it; the post itself shows up on the channel page right away. Records that are neither go to the lab, sorted by topic. The first topic is what I've learned working and playing with AI, and it gets the one-line notes and screenshots I leave in the AI chat I work in, plus research that starts from those notes.",
       },
       {
