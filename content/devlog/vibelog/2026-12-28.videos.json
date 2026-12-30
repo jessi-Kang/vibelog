@@ -1,8 +1,8 @@
 [
   {
     "kind": "image",
-    "section": "did",
-    "after": 0,
+    "section": "fail",
+    "after": 1,
     "src": "/media/vibelog/2026-12-28-home-cards.webp",
     "srcEn": "/media/vibelog/2026-12-28-home-cards-en.webp",
     "caption": "프로젝트와 채널이 섞여 놓인 홈 카드",

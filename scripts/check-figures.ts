@@ -59,7 +59,6 @@ const say = (ok: boolean, msg: string) => {
 console.log("저장된 삽화");
 let checked = 0;
 for (const ROOT_DIR of [DEVLOG, CHANNEL].filter((d) => fs.existsSync(d))) {
-  const byName = ROOT_DIR === CHANNEL;
   for (const repo of fs.readdirSync(ROOT_DIR)) {
     const dir = path.join(ROOT_DIR, repo);
     if (!fs.statSync(dir).isDirectory()) continue;
@@ -81,10 +80,8 @@ for (const ROOT_DIR of [DEVLOG, CHANNEL].filter((d) => fs.existsSync(d))) {
       const [ko, en] = raw.split(/<!--\s*en\s*-->/);
       const sectionText = (body: string, key: string): string => {
         const parts = body.split(/^##\s+/m).slice(1);
-        if (byName) return parts.find((p) => splitHeading(p.slice(0, p.indexOf("\n"))).key === key) ?? "";
-        const order = ["did", "why", "fail", "next"];
-        const i = order.indexOf(key);
-        return parts[i] ?? "";
+        // 이름으로 찾는다 — 섹션 순서가 글마다 다르다 (12/31)
+        return parts.find((p) => splitHeading(p.slice(0, p.indexOf("\n"))).key === key) ?? "";
       };
       for (const [i, fig] of figs.entries()) {
         const at = `${repo}/${date} #${i}`;

@@ -19,7 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { plainTerms } from "../lib/term-marker";
-import { openingProblems } from "./flavor-rule";
+import { openingProblems, structureProblems } from "./flavor-rule";
 
 const CONTENT = path.join(process.cwd(), "content");
 /** 비교하는 같은 폴더의 최근 글 수 */
@@ -133,7 +133,7 @@ export function fileRepeatHits(file: string): RepeatHit[] {
   const raw = fs.readFileSync(file, "utf8");
   if (/^intro: true$/m.test(raw)) return [];
   const [ko, en = ""] = split(raw.replace(/^---\n[\s\S]*?\n---\n/, ""));
-  return repeatIntroHits(m[1], m[2], m[3], ko, en);
+  return [...structureProblems(ko, en), ...repeatIntroHits(m[1], m[2], m[3], ko, en)];
 }
 
 /** 같은 채널 최근 글이 첫 문단을 어떻게 시작했는지 — 글을 쓰기 전에 넘겨 다른 방식으로 시작하게 한다 */
@@ -164,6 +164,10 @@ function selfTest(): number {
     ["짧은 단정 뒤 풀이", openingProblems("## 왜 | 시험\n같은 글이 계속 올라왔습니다. 두 커밋을 가리지 못했거든요.").length, 1],
     ["영어 At first", openingProblems("## Rabbit holes | Test\nAt first I only changed the order.").length, 1],
     ["한 문장에 담은 시작", openingProblems("## 삽질 포인트 | 시험\n덮지 않게 먼저 그려 보니 선의 끝이 가려졌습니다. 짧은 선만 보였어요.").length, 0],
+    ["섹션 순서는 자유", structureProblems("## 삽질 포인트 | 가\n나\n## 뭘 했나 | 다\n라\n## 그 밖의 소식\n마", "## Rabbit holes | A\nb\n## What I did | C\nd\n## Other news\ne").length, 0],
+    ["영어판 순서가 다르다", structureProblems("## 삽질 포인트 | 가\n나\n## 뭘 했나 | 다\n라", "## What I did | C\nd\n## Rabbit holes | A\nb").length, 1],
+    ["소식이 가운데", structureProblems("## 뭘 했나 | 다\n라\n## 그 밖의 소식\n마\n## 왜 | 가\n나", "").length, 1],
+    ["모르는 섹션 이름", structureProblems("## 뭘 했나 | 다\n라\n## 원인 | 가\n나", "").length, 1],
     ["소식은 보지 않는다", openingProblems("## 그 밖의 소식\n목록을 줄였습니다. 너무 길었거든요.").length, 0],
   ];
   const bad = cases.filter(([, got, want]) => got !== want);

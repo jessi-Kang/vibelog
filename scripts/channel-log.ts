@@ -41,7 +41,7 @@ import { titleWriteBlock } from "./post-shape";
 import { checkSafety, SafetyBlockError } from "./safety";
 import { holdLine, holdPost, publishHits } from "./style-hold";
 import { fmtTally, noteUsage, takeUsage } from "./usage";
-import { headingProblems, openingProblems, FLAVOR_RULE } from "./flavor-rule";
+import { headingProblems, openingProblems, FLAVOR_RULE, STRUCTURE_RULE } from "./flavor-rule";
 
 const CHANNEL_DIR = path.join(process.cwd(), "content", "channel");
 export const STATE_FILE = path.join(process.cwd(), "content", "channel-state.json");
@@ -238,7 +238,7 @@ AI로 콘텐츠를 만들고 올리는 일을 기록합니다.
 "## 왜" — 왜 그렇게 만들었나. 의도와 프롬프트에서 읽은 것. 지난 게시물과 다르게 만든 점이 있으면 여기에 —
   전에는 어떻게 만들었고 무엇이 아쉬웠는지를 먼저 쓰고, 이번에 바꾼 것으로 무엇이 나아지기를 바랐는지 씁니다.
   바꾼 것만 쓰면 무엇을 고치려 했는지 보이지 않습니다 (12/18).
-"## 반응" — 재료에 "반응 재료"가 있을 때만 씁니다 ("## 왜"와 "## 다음 할 것" 사이). 없으면 이 섹션을 쓰지 않습니다.
+"## 반응" — 재료에 "반응 재료"가 있을 때만 씁니다. 없으면 이 섹션을 쓰지 않습니다.
   앞서 올린 게시물이 올린 뒤 7일 동안 어땠는지를, 반응 재료에 적힌 숫자와 판정(잘됨·비슷함·빗나감)대로 씁니다.
   판정은 코드가 같은 형식 게시물의 평소 값과 비교해 이미 정했습니다 — 바꾸거나 새로 판정하지 않습니다.
   본문에는 "중앙값"·"잘됨"·"빗나갔습니다"(영어 median·missed)라고 쓰지 않습니다. 처음 읽는 사람은 무슨 뜻인지 모릅니다.
@@ -248,8 +248,8 @@ AI로 콘텐츠를 만들고 올리는 일을 기록합니다.
   게시물은 날짜와 캡션 첫머리로 짚습니다 (이 글 옆 번호는 이번 글의 게시물에만 붙습니다).
   판정을 말하는 문장 하나씩만 표시합니다: 잘됨은 ==문장==, 빗나감은 !!문장!!. 섹션 전체에서 많아야 3곳, 표시 안에는 굵게·링크를 넣지 않습니다.
   비슷함과 판정 없는 값에는 판정 표시를 하지 않습니다.
-"## 다음 할 것" — 의도나 기록에서 다음에 해 볼 것이 보이면 한두 문장. 없으면 섹션을 빼지 말고
-  "다음 게시물을 올린 뒤에 정합니다"처럼 짧게 씁니다. 소제목은 대상의 이름만, 할 일은 본문에서 한 번만 씁니다.
+"## 다음 할 것" — 의도나 기록에서 다음에 해 볼 것이 보이면 한두 문장. 없으면 섹션을 뺍니다.
+  소제목은 대상의 이름만, 할 일은 본문에서 한 번만 씁니다.
 영어(en)는 "## What I did", "## Why", "## Reactions", "## Next up". 영어판도 같은 자리에 같은 표시를 씁니다.
 
 ## 문장
@@ -277,6 +277,9 @@ ${HEADING_RULE}
 ${HIGHLIGHT_RULE}
 - "## 반응" 섹션은 이 형광펜 대신 위 판정 표시(==잘됨==·!!빗나감!!)만 씁니다. 잘됨·빗나감 판정이 하나도 없는 반응 섹션은
   다른 섹션처럼 읽을 곳 하나를 ==구절==로 칠합니다.
+
+${STRUCTURE_RULE}
+채널로그의 섹션은 "## 뭘 했나", "## 왜", "## 반응", "## 다음 할 것" 넷입니다. 반응 숫자가 이번 게시물을 바꾼 이유면 "## 반응"이나 "## 왜"가 먼저 올 수 있습니다.
 
 ${FLAVOR_RULE}
 
