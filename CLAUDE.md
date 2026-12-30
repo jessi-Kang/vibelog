@@ -86,6 +86,7 @@ scripts/run.ts              collect → generate → 파일 쓰기
 scripts/usage.ts            모든 Opus 호출의 토큰 합 — 홈 "지난 실행" 줄에 찍는다 (비용의 자)
 lib/run-log.ts              홈 "지난 실행"(content/run.json)의 갈래 — 데브로그·채널로그·랩로그. 줄마다 갈래를 달고, 실행은 자기 갈래의 줄만 바꾼다(scripts/run-log.ts의 writeRunSection) — 소개 글·쇼츠 다시 만들기가 run.json을 통째로 덮어 채널로그 줄이 사라지던 것을 막는다 (12/12). 새 갈래(랩로그 등)는 `RUN_LOGS`에 한 줄 더하고 그 실행이 writeRunSection을 부른다. 판은 줄이 있는 갈래만 "# 채널로그" 제목 줄과 함께 그리고, 데브로그뿐이면 제목 없이 그린다
 scripts/blob-cache.ts       쇼츠 대본 초안·내레이션 음성·화면 녹화를 Blob에 저장해 다시 쓴다 — 다시 만들기가 앞 단계에 비용을 또 들이지 않게
+scripts/short-review.ts     새로 만든 쇼츠를 숨긴 채 내보낸다 (12/31) — 관리자가 화면을 보고 눈 아이콘으로 공개한다. 발행돼 있던 편을 다시 만들면 상태를 그대로 둔다. `REVIEW_NEW_SHORTS`를 끄면 예전처럼 바로 공개된다
 scripts/shorts-gate.ts      밤 자동 실행이 쇼츠를 만들지 정한다 — 글 모델이 고른 shortWorthy(화면에서 달라진 것이 있는 날)와 같은 레포의 앞 쇼츠에서 7일. 다시 만들기는 거치지 않는다
 scripts/audio.ts            내레이션(eleven_v4, 실패하면 eleven_multilingual_v2)을 한 번에 읽히고 소리가 멎은 자리에 쉼을 넣는다 + 타이밍 (wholeTakeTiming·padNarration·holdGaps, 12/21 — 문장마다 따로 읽힐 때 목소리가 들떴다)
 scripts/art.ts              쇼츠 그림 — 둥근 평면·강조색 한 군데·투명 배경(OpenAI). 비슷한 그림은 Blob에서 다시 쓰고, 흐릿하면 지우고 새로 그린다 (art-try.yml로 시안)

@@ -208,7 +208,7 @@ export async function getAutomation(now = Date.now()): Promise<AutomationNow> {
   const ids = (lane: string) => LANES.find((l) => l.id === lane)!.steps.map((x) => x.id);
   const lanes = {
     dev: sum(ids("dev"), step("write").state === "done" ? (settled && wrote.length ? `글 ${wrote.length}편 발행` : "") : step("write").state === "skip" ? "글감이 없는 밤" : ""),
-    short: sum(ids("short"), step("rec").state === "done" ? "새 쇼츠 발행" : step("judge").state === "done" && settled && noShort?.includes("달라진 것이 없어") ? "화면에 달라진 것이 없어 건너뜀" : "건너뜀"),
+    short: sum(ids("short"), step("rec").state === "done" ? "새 쇼츠 만듦" : step("judge").state === "done" && settled && noShort?.includes("달라진 것이 없어") ? "화면에 달라진 것이 없어 건너뜀" : "건너뜀"),
     ch: sum(ids("ch"), step("post").text),
     lab: review.length ? `글 ${review.length}편이 검수를 기다림` : step("memo").text,
     ins: sum(ids("ins"), saved.yt ? `유튜브 새 값 ${whenText(saved.yt, now)}` : ""),
