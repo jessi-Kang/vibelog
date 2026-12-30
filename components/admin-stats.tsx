@@ -34,6 +34,7 @@ const TAB_LABEL: Record<string, string> = {
   worklog: "작업 기록",
   notes: "메모",
   research: "리서치",
+  design: "디자인 가이드",
 };
 
 // ── 숫자 ──────────────────────────────────────────────
