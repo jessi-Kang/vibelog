@@ -35,13 +35,37 @@ export const usableWorklog = (r: Pick<StoredChannelRecord, "caption" | "intent">
 /** 파일 이름 `<열쇠>-<무작위>.json`에서 열쇠 */
 const keyOf = (pathname: string) => pathname.split("/").pop()?.replace(/-[^-]+\.json$/, "") ?? "";
 
-/** hidden: "skip"(방문자)은 하나씩 숨긴 기록을 빼고, "mark"(관리자)는 hidden을 붙여 같이 준다 */
-export async function pendingWorklog(parent: string, hidden: "skip" | "mark" = "skip"): Promise<WorklogItem[]> {
-  const used = new Set(getDevlogs(parent, { all: true }).flatMap((d) => (d.channel?.worklog ?? []).map((w) => w.key)));
+/** 한 번 읽은 기록 — 고친 기록은 새 주소로 올라오므로(lib/channel-store.ts) 같은 주소의 내용은 바뀌지 않는다 */
+const readOnce = new Map<string, WorklogItem | null>();
+
+async function readRecord(url: string, channel: string): Promise<WorklogItem | null> {
+  const had = readOnce.get(url);
+  if (had !== undefined) return had;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(8_000) });
+    if (!res.ok) return null;
+    const r = (await res.json()) as StoredChannelRecord;
+    const ok = r?.channel === channel && typeof r.key === "string" && !Number.isNaN(Date.parse(String(r.postedAt))) && usableWorklog(r);
+    const item = ok ? recordToWorklog(r) : null;
+    readOnce.set(url, item);
+    return item;
+  } catch {
+    // 잠깐 못 읽은 것은 기억하지 않는다 — 다음 요청이 다시 읽는다
+    return null;
+  }
+}
+
+/** 글에 들어간 기록의 열쇠 */
+const usedKeys = (parent: string) => new Set(getDevlogs(parent, { all: true }).flatMap((d) => (d.channel?.worklog ?? []).map((w) => w.key)));
+
+/** 저장소에서 바로 읽은 기록 — 글에 들어간 것은 빼고, 하나씩 숨긴 것은 아직 거르지 않았다 */
+export async function readPendingWorklog(parent: string): Promise<WorklogItem[]> {
+  const channel = worklogSlug(parent);
+  const used = usedKeys(parent);
   const blobs: { pathname: string; url: string; uploadedAt: Date }[] = [];
   let cursor: string | undefined;
   do {
-    const page = await list({ prefix: `channels/${worklogSlug(parent)}/posts/`, cursor, limit: 1000 });
+    const page = await list({ prefix: `channels/${channel}/posts/`, cursor, limit: 1000 });
     blobs.push(...page.blobs);
     cursor = page.hasMore ? page.cursor : undefined;
   } while (cursor);
@@ -53,23 +77,23 @@ export async function pendingWorklog(parent: string, hidden: "skip" | "mark" = "
     const had = latest.get(k);
     if (!had || new Date(b.uploadedAt) > new Date(had.uploadedAt)) latest.set(k, b);
   }
-  const todo = [...latest.entries()].filter(([k]) => !used.has(k)).map(([, b]) => b).slice(-100);
-  const records = await Promise.all(
-    todo.map(async (b) => {
-      try {
-        const res = await fetch(b.url, { signal: AbortSignal.timeout(8_000) });
-        return res.ok ? ((await res.json()) as StoredChannelRecord) : null;
-      } catch {
-        return null;
-      }
-    }),
-  );
+  // 개수로 자르지 않는다 — 열쇠는 해시라 목록이 시간순이 아니어서, 100개로 자르면 아무 날짜의 기록이나 빠졌다 (12/31)
+  const records = await Promise.all([...latest.entries()].filter(([k]) => !used.has(k)).map(([, b]) => readRecord(b.url, channel)));
+  return records.filter((w): w is WorklogItem => w !== null);
+}
+
+/**
+ * hidden: "skip"(방문자)은 하나씩 숨긴 기록을 빼고, "mark"(관리자)는 hidden을 붙여 같이 준다.
+ * records에 앞서 읽어 둔 것(lib/worklog-cache.ts)을 넘기면 저장소를 읽지 않는다 — 글에 들어간 것과 숨긴 것은 지금 값으로 다시 거른다
+ */
+export async function pendingWorklog(parent: string, hidden: "skip" | "mark" = "skip", records?: WorklogItem[]): Promise<WorklogItem[]> {
+  const used = usedKeys(parent);
   const out: WorklogItem[] = [];
-  for (const r of records) {
-    if (!r || r.channel !== worklogSlug(parent) || typeof r.key !== "string" || Number.isNaN(Date.parse(String(r.postedAt))) || !usableWorklog(r)) continue;
-    const off = isHiddenWorklog(parent, r.key);
+  for (const w of records ?? (await readPendingWorklog(parent))) {
+    if (used.has(w.key)) continue;
+    const off = isHiddenWorklog(parent, w.key);
     if (off && hidden === "skip") continue;
-    out.push({ ...recordToWorklog(r), ...(off ? { hidden: true } : {}) });
+    out.push({ ...w, ...(off ? { hidden: true } : {}) });
   }
   // 관리자에게는 공개된 글이 쓴 기록 가운데 하나씩 숨긴 것도 준다 — 미리 그린 페이지에는 빠져 있어 다시 공개할 길이 없다
   if (hidden === "mark") {
