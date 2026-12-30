@@ -93,8 +93,10 @@ export const CaptureTrack: React.FC<{
     const r = m.text ? 12 : m.r * k;
     return (
       <React.Fragment key={j}>
-        <div style={{ position: "absolute", left: x, top: y, width: w, height: h, overflow: "hidden", borderRadius: r, background: th.panel, opacity: Math.min(1, p * 2) }}>
-          <Img src={src(f)} style={{ position: "absolute", left: -m.x * g, top: -m.y * g, width: f.w * g, maxWidth: "none", ...(m.text ? { filter: "brightness(1.4)" } : {}) }} />
+        <div style={{ position: "absolute", left: x, top: y, width: w, height: h, overflow: "hidden", borderRadius: r, background: m.bg ?? th.panel, opacity: Math.min(1, p * 2), ...(m.text ? { filter: "brightness(1.4)" } : {}) }}>
+          <div style={{ position: "absolute", inset: ((m.pad ?? 1) - 1) * g, overflow: "hidden" }}>
+            <Img src={src(f)} style={{ position: "absolute", left: -(m.x + (m.pad ?? 1) - 1) * g, top: -(m.y + (m.pad ?? 1) - 1) * g, width: f.w * g, maxWidth: "none" }} />
+          </div>
         </div>
         {/* 테두리는 조각 바깥에 둘러 안의 글자를 가리지 않는다 */}
         <div

@@ -31,7 +31,7 @@ export interface CaptureFrame {
   w: number;
   h: number;
   /** to는 앞으로 나올 때 차지할 자리 — 옆 글자를 덮지 않는 크기로 찍을 때 정한다 */
-  marks: (Box & { to: Box; r: number; text: boolean })[];
+  marks: (Box & { to: Box; r: number; text: boolean; /** 글자 둘레 여백 — 화면 대신 bg를 칠한다 */ pad?: number; bg?: string })[];
 }
 
 /** 문장이 보여 줄 캡처 — 대본이 화면과 가리킬 글자를 고르고, 캡처 단계가 shot을 채운다 */

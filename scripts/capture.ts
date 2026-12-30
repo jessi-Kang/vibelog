@@ -9,7 +9,8 @@ import path from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
 import { CAPTURE_AREA, type CaptureFrame, type CaptureMark, type LineCapture } from "./capture-types";
 import type { ShortsLine } from "./shorts-types";
-import type { StageCrop } from "./stage-plan";
+import sharp from "sharp";
+import type { StageCrop, StageItem } from "./stage-plan";
 
 const PAGE_CODE = fs.readFileSync(path.join(__dirname, "capture-page.js"), "utf8");
 /** 폰 폭과, 두 칸 배치를 보일 때의 폭 */
@@ -27,7 +28,7 @@ export interface CaptureJob {
   base: string;
   /** 화면의 시계를 이 시각에 맞춘다 — 지난 화면을 다시 찍을 때만 */
   now?: string;
-  /** 이웃을 더하지 않고 가리킨 것만 오려 낸다 — 무대에 놓는 조각 */
+  /** 이웃을 더하지 않고 첫 표시가 든 카드만 오려 낸다 — 무대에 놓는 조각. 둘째 표시는 그 안에서 표시할 글자다 */
   crop?: boolean;
 }
 
@@ -147,7 +148,7 @@ export class Capturer {
         const frameOf = (marks: CaptureMark[]) =>
           o.page.evaluate(([m, x]) => (window as unknown as { __cap: { frame: (m: unknown, x: unknown) => unknown } }).__cap.frame(m, x), [
             marks,
-            { ratioMin: RATIO_MIN, ratioMax: RATIO_MAX, margin: 10, growMax: 2.4, crop: !!job.crop },
+            { ratioMin: RATIO_MIN, ratioMax: RATIO_MAX, margin: 10, growMax: 2.4, crop: !!job.crop, cropMax: 1.2 },
           ] as const) as Promise<Framed>;
         const ok: { i: number; marks: CaptureMark[]; f: Extract<Framed, { clip: unknown }> }[] = [];
         for (const i of ids) {
@@ -175,6 +176,7 @@ export class Capturer {
           const name = `${ok[k].i}.${lang}.png`;
           const c = joint.clip;
           await o.page.screenshot({ path: path.join(outDir, name), fullPage: true, clip: { x: c.x, y: c.y, width: c.w, height: c.h } });
+          await centerInk(path.join(outDir, name), joint.marks);
           let at = 0;
           for (const x of ok.slice(k, end)) {
             shots.set(x.i, { ...shots.get(x.i), [lang]: { img: name, w: c.w, h: c.h, marks: joint.marks.slice(at, at + x.marks.length) } });
@@ -202,10 +204,43 @@ export class Capturer {
   }
 }
 
+/**
+ * 글자 표시를 찍힌 그림에 맞춰 옮긴다. 브라우저가 글자를 화면 픽셀에 맞춰 그리느라 계산한 자리와 1px 안쪽으로
+ * 어긋나는데, 여섯 배쯤 키워 보여 주면 위아래 여백이 다르게 보인다 (12/31). 그림에서 칠해진 줄을 찾아 가운데에 둔다.
+ */
+async function centerInk(file: string, marks: CaptureFrame["marks"]): Promise<void> {
+  const texts = marks.filter((m) => m.text && m.pad);
+  if (!texts.length) return;
+  const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const px = (x: number, y: number) => [0, 1, 2].map((c) => data[(y * info.width + x) * info.channels + c]);
+  for (const m of texts) {
+    // 옆 글자가 끼지 않게 글자 폭 안에서만 본다
+    const [l, r] = [Math.ceil((m.x + m.pad! - 0.5) * SCALE), Math.floor((m.x + m.w - m.pad! + 0.5) * SCALE)];
+    const [t, b] = [Math.max(0, Math.round(m.y * SCALE)), Math.min(info.height, Math.round((m.y + m.h) * SCALE))];
+    const back = px(Math.max(0, l), t);
+    const rows: number[] = [];
+    for (let y = t; y < b; y++) {
+      for (let x = Math.max(0, l); x < Math.min(info.width, r); x++) {
+        if (px(x, y).reduce((s, v, c) => s + Math.abs(v - back[c]), 0) > 90) {
+          rows.push(y);
+          break;
+        }
+      }
+    }
+    if (!rows.length) continue;
+    const move = (rows[0] + rows[rows.length - 1] + 1) / 2 / SCALE - (m.y + m.h / 2);
+    if (Math.abs(move) < 1.5) m.y += move;
+  }
+}
+
 const english = (m: CaptureMark): CaptureMark => ({ ...m, find: m.findEn || m.find, ...(m.in ? { in: m.inEn || m.in } : {}) });
 
 /** 무대 조각의 번호 — 문장 캡처의 번호와 겹치지 않게 띄운다 */
 const pieceId = (line: number, item: number) => 1000 + line * 10 + item;
+const pieceMarks = (s: NonNullable<StageItem["src"]>): CaptureMark[] => [
+  { find: s.find, findEn: s.findEn, box: true },
+  ...(s.mark ? [{ find: s.mark, findEn: s.markEn, in: s.find, inEn: s.findEn }] : []),
+];
 
 /**
  * 대본 한 편의 캡처와 무대 조각을 찍어 대본에 채운다. 찍힌 문장은 무대를 뺀다 — 화면은 하나만 맡는다.
@@ -216,7 +251,7 @@ export async function shootLines(cam: Capturer, lines: ShortsLine[], base: strin
   lines.forEach((l, i) => l.capture && jobs.set(i, { base, capture: l.capture }));
   lines.forEach((l, i) =>
     l.stage?.items.forEach((it, j) => {
-      if (!l.capture && it.src) jobs.set(pieceId(i, j), { base, crop: true, capture: { path: it.src.path, marks: [{ find: it.src.find, findEn: it.src.findEn, box: true }] } });
+      if (!l.capture && it.src) jobs.set(pieceId(i, j), { base, crop: true, capture: { path: it.src.path, marks: pieceMarks(it.src) } });
     }),
   );
   if (!jobs.size) return new Map();
@@ -226,7 +261,10 @@ export async function shootLines(cam: Capturer, lines: ShortsLine[], base: strin
     if (l.capture?.shot) delete l.stage;
     l.stage?.items.forEach((it, j) => {
       const shot = jobs.get(pieceId(i, j))?.capture.shot;
-      const crop = (f: CaptureFrame): StageCrop => ({ img: f.img, iw: f.w, x: 0, y: 0, w: f.w, h: f.h });
+      const crop = (f: CaptureFrame): StageCrop => {
+        const m = f.marks[0];
+        return { img: f.img, iw: f.w, x: 0, y: 0, w: f.w, h: f.h, ...(m ? { spot: { x: m.x, y: m.y, w: m.w, h: m.h, to: m.to, row: !m.text, pad: m.pad, bg: m.bg } } : {}) };
+      };
       if (it.kind !== "shot") return;
       if (shot) Object.assign(it, { crop: crop(shot.ko), cropEn: crop(shot.en) });
       else {
