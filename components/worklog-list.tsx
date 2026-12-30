@@ -11,7 +11,6 @@
  * /api/channel-worklog에서 받아 끼운다 — 게시물 탭처럼 받는 즉시 보인다. 관리자에게는 하나씩 숨긴 기록도
  * 눈 아이콘과 함께 섞는다. 캡처를 누르면 그 장부터 크게 본다.
  */
-import Image from "next/image";
 import Link from "@/components/intent-link";
 import {
   useCallback,
@@ -27,6 +26,7 @@ import { useLiveHidden } from "./live-hidden";
 import { VisibilityToggle } from "./visibility-toggle";
 import { ShareButton, useOpenParam } from "./share";
 import { codeParts, labeledSections, paragraphs, type SectionTone } from "@/lib/paragraphs";
+import { CaptureViewer } from "./capture-viewer";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { Arrow, ChevronDown, ChevronRight, EmptyState } from "./ui";
 import { byOrder, useSourceView } from "./source-view";
@@ -716,46 +716,26 @@ export function WorklogList({
                       </div>
                     )}
                     {imgs.length > 0 && (
-                      <div className="flex flex-wrap gap-2">
-                        {imgs.map((src, i) => (
-                          <button
-                            key={src}
-                            type="button"
-                            onClick={() =>
-                              setMedia({
-                                kind: "image",
-                                src,
-                                label: en
-                                  ? `View capture ${i + 1}: ${label}`
-                                  : `캡처 ${i + 1} 크게 보기: ${label}`,
-                                fit: "screen",
-                                ...(imgs.length > 1
-                                  ? {
-                                      slides: imgs.map((image) => ({ image })),
-                                      start: i,
-                                    }
-                                  : {}),
-                              })
-                            }
-                            aria-label={
-                              en
-                                ? `View capture ${i + 1}`
-                                : `캡처 ${i + 1} 크게 보기`
-                            }
-                            className="block max-w-full flex-none cursor-zoom-in overflow-hidden rounded-sm border border-line bg-panel2 p-0 transition-colors duration-150 hover:border-line-strong"
-                          >
-                            {/* 캡처는 원래 비율 그대로 — 정사각형으로 자르면 화면 대부분이 잘리고 옆이 비었다 */}
-                            <Image
-                              src={src}
-                              alt=""
-                              width={0}
-                              height={0}
-                              sizes="(min-width: 768px) 480px, 90vw"
-                              className="block h-auto max-h-40 w-auto max-w-full md:max-h-52"
-                            />
-                          </button>
-                        ))}
-                      </div>
+                      <CaptureViewer
+                        images={imgs}
+                        en={en}
+                        onOpen={(i) =>
+                          setMedia({
+                            kind: "image",
+                            src: imgs[i],
+                            label: en
+                              ? `View capture ${i + 1}: ${label}`
+                              : `캡처 ${i + 1} 크게 보기: ${label}`,
+                            fit: "screen",
+                            ...(imgs.length > 1
+                              ? {
+                                  slides: imgs.map((image) => ({ image })),
+                                  start: i,
+                                }
+                              : {}),
+                          })
+                        }
+                      />
                     )}
                     {w.logDate && (
                       <Link
