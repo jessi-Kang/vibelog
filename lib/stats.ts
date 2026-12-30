@@ -35,6 +35,29 @@ export type DayRow = {
 
 export type Totals = Omit<DayRow, "date" | "post">;
 
+export type PageRow = { path: string; label: string; title?: string; views: number; people: number; sec: number; leaves: number; ends: number };
+
+/** 페이지 하나를 눌렀을 때 — 어디서 왔고, 어디까지 읽었고, 읽은 뒤 어디로 갔나 (12/30) */
+export type PageDetail = {
+  path: string;
+  label: string;
+  title?: string;
+  people: number;
+  views: number;
+  sec: number;
+  leaves: number;
+  /** 25·50·75·100% 지점을 지난 방문 수 */
+  depth: [number, number, number, number];
+  /** 같은 기간 글 전체 — 글일 때만 비교한다 */
+  avg: { sec: number; end: number } | null;
+  from: { label: string; n: number; inside: boolean }[];
+  /** path가 없으면 이 페이지에서 나간 것 */
+  next: { label: string; path?: string; n: number }[];
+  media: number;
+  shares: number;
+  outs: number;
+};
+
 export type Stats = {
   days: StatRange;
   from: string;
@@ -45,13 +68,17 @@ export type Stats = {
   funnel: { visits: number; multi: number; post: number; half: number; end: number };
   ctr: { at: string; label: string; imp: number; click: number }[];
   heat: number[][]; // [월..일][0..23시] 방문 수
-  pages: { path: string; label: string; views: number; people: number; sec: number; leaves: number; ends: number }[];
+  pages: PageRow[];
+  /** 글만 — 데브로그·채널로그·랩로그·소개 글 (12/30) */
+  posts: PageRow[];
   media: { id: string; kind: string; label: string; opens: number; p25: number; p50: number; p75: number; p100: number }[];
   tabs: { key: string; n: number }[];
   shares: { key: string; n: number }[];
   search: { open: number; picked: number };
   lang: { switched: number; startEn: number; sessions: number };
 };
+
+type Db = Awaited<ReturnType<typeof trackDb>>;
 
 const TZ = "Asia/Seoul";
 const SEC_CAP = 1800;
@@ -175,6 +202,10 @@ function labeler(): (path: string) => string {
   };
 }
 
+function postTitles(): Map<string, string> {
+  return new Map(getDevlogs(undefined, { all: true }).map((d) => [postPath(d), d.title]));
+}
+
 function mediaLabel(id: string, kind: string, label: (p: string) => string): string {
   if (id.startsWith("/")) {
     const base = label(id);
@@ -204,22 +235,41 @@ export function isStatRange(v: unknown): v is StatRange {
   return STAT_RANGES.includes(Number(v) as StatRange);
 }
 
+/** 기간의 날 수 — 전체는 첫 기록 날부터 센다. 비교할 앞 기간이 없으므로 앞 기간은 비운다 */
+async function rangeDays(s: Db, range: StatRange): Promise<number> {
+  if (range !== 0) return range;
+  const [first] = await s`select (min(at) at time zone ${TZ})::date::text d from counted_events`;
+  const d = first?.d as string | undefined;
+  return d ? Math.min(ALL_CAP, Math.max(1, Math.round((Date.parse(`${kstDate(0)}T00:00:00Z`) - Date.parse(`${d}T00:00:00Z`)) / 86_400_000) + 1)) : 1;
+}
+
+/** 많이 열린 페이지 12개 */
+function pageRows(s: Db, start: Date, onlyPosts: boolean) {
+  return s`
+      with pv as (
+        select path, count(*)::int views, count(distinct sid)::int people from counted_events
+        where name = 'view' and at >= ${start} ${onlyPosts ? s`and path like '/p/%'` : s``} group by path order by views desc limit 12),
+      lv as (
+        select path, sum(least(greatest((props->>'sec')::numeric, 0), ${SEC_CAP}))::float sec, count(*)::int c
+        from counted_events where name = 'leave' and at >= ${start} and props ? 'sec' and path in (select path from pv) group by path),
+      dv as (
+        select path, count(distinct sid)::int ends from counted_events
+        where name = 'depth' and props->>'pct' = '100' and at >= ${start} and path in (select path from pv) group by path)
+      select pv.path, pv.views, pv.people, coalesce(lv.sec, 0)::float sec, coalesce(lv.c, 0)::int leaves, coalesce(dv.ends, 0)::int ends
+      from pv left join lv using (path) left join dv using (path) order by pv.views desc`;
+}
+
 export async function getStats(range: StatRange): Promise<Stats | null> {
   if (!hasDb()) return null;
   const s = await trackDb();
   const to = kstDate(0);
-  // 전체는 첫 기록 날부터 센다. 비교할 앞 기간이 없으므로 앞 기간은 비운다
-  let days: number = range;
-  if (range === 0) {
-    const [first] = await s`select (min(at) at time zone ${TZ})::date::text d from counted_events`;
-    const d = first?.d as string | undefined;
-    days = d ? Math.min(ALL_CAP, Math.max(1, Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${d}T00:00:00Z`)) / 86_400_000) + 1)) : 1;
-  }
+  const days = await rangeDays(s, range);
   const from = kstDate(days - 1);
   const pfrom = range === 0 ? from : kstDate(days * 2 - 1);
   const start = kstStart(from);
   const pstart = kstStart(pfrom);
   const label = labeler();
+  const titles = postTitles();
   const pubs = publishDays();
   const dayList = (a: string, count: number) =>
     Array.from({ length: count }, (_, i) => new Date(kstStart(a).getTime() + i * 86_400_000 + 9 * 3600_000).toISOString().slice(0, 10));
@@ -235,6 +285,7 @@ export async function getStats(range: StatRange): Promise<Stats | null> {
     ctr: [],
     heat: Array.from({ length: 7 }, () => Array(24).fill(0)),
     pages: [],
+    posts: [],
     media: [],
     tabs: [],
     shares: [],
@@ -242,7 +293,7 @@ export async function getStats(range: StatRange): Promise<Stats | null> {
     lang: { switched: 0, startEn: 0, sessions: 0 },
   };
 
-  const [visitDays, viewDays, leaveDays, readDays, sources, funnel, ctr, heat, pages, media, misc] = await Promise.all([
+  const [visitDays, viewDays, leaveDays, readDays, sources, funnel, ctr, heat, pages, posts, media, misc] = await Promise.all([
     s`
       with v as (select sid, min(at) f, count(*) c from counted_events where name = 'view' and at >= ${pstart} group by sid)
       select (f at time zone ${TZ})::date::text d, count(*)::int visits, count(*) filter (where c = 1)::int single
@@ -289,18 +340,8 @@ export async function getStats(range: StatRange): Promise<Stats | null> {
       with v as (select sid, min(at) f from counted_events where name = 'view' and at >= ${start} group by sid)
       select extract(isodow from f at time zone ${TZ})::int dow, extract(hour from f at time zone ${TZ})::int hr, count(*)::int c
       from v group by 1, 2`,
-    s`
-      with pv as (
-        select path, count(*)::int views, count(distinct sid)::int people from counted_events
-        where name = 'view' and at >= ${start} group by path order by views desc limit 12),
-      lv as (
-        select path, sum(least(greatest((props->>'sec')::numeric, 0), ${SEC_CAP}))::float sec, count(*)::int c
-        from counted_events where name = 'leave' and at >= ${start} and props ? 'sec' and path in (select path from pv) group by path),
-      dv as (
-        select path, count(distinct sid)::int ends from counted_events
-        where name = 'depth' and props->>'pct' = '100' and at >= ${start} and path in (select path from pv) group by path)
-      select pv.path, pv.views, pv.people, coalesce(lv.sec, 0)::float sec, coalesce(lv.c, 0)::int leaves, coalesce(dv.ends, 0)::int ends
-      from pv left join lv using (path) left join dv using (path) order by pv.views desc`,
+    pageRows(s, start, false),
+    pageRows(s, start, true),
     s`
       with o as (
         select props->>'kind' kind, props->>'id' id, count(distinct sid)::int opens from counted_events
@@ -364,6 +405,17 @@ export async function getStats(range: StatRange): Promise<Stats | null> {
   const heatGrid = Array.from({ length: 7 }, () => Array<number>(24).fill(0));
   for (const r of heat) heatGrid[n(r.dow) - 1][n(r.hr)] = n(r.c);
 
+  const toRow = (r: Record<string, unknown>): PageRow => ({
+    path: String(r.path),
+    label: label(String(r.path)),
+    title: titles.get(String(r.path)),
+    views: n(r.views),
+    people: n(r.people),
+    sec: n(r.sec),
+    leaves: n(r.leaves),
+    ends: n(r.ends),
+  });
+
   const f = funnel[0] ?? {};
   const pick = (g: string) => misc.filter((r) => r.g === g);
   const one = (g: string) => n(pick(g)[0]?.c);
@@ -379,15 +431,8 @@ export async function getStats(range: StatRange): Promise<Stats | null> {
       .map((r) => ({ at: String(r.place), label: AT_LABEL[String(r.place)] ?? String(r.place), imp: n(r.imp), click: n(r.click) }))
       .sort((a, b) => b.imp - a.imp),
     heat: heatGrid,
-    pages: pages.map((r) => ({
-      path: String(r.path),
-      label: label(String(r.path)),
-      views: n(r.views),
-      people: n(r.people),
-      sec: n(r.sec),
-      leaves: n(r.leaves),
-      ends: n(r.ends),
-    })),
+    pages: pages.map(toRow),
+    posts: posts.map(toRow),
     media: media.map((r) => ({
       id: String(r.id),
       kind: String(r.kind),
@@ -406,5 +451,80 @@ export async function getStats(range: StatRange): Promise<Stats | null> {
       .sort((a, b) => b.n - a.n),
     search: { open: one("search_open"), picked: one("search_pick") },
     lang: { switched: one("lang"), startEn: one("start_en"), sessions: one("sessions") },
+  };
+}
+
+/** 받을 수 있는 주소인가 — 사이트 안 주소 꼴만 */
+export function isPagePath(v: unknown): v is string {
+  return typeof v === "string" && v.length <= 200 && /^\/[\w\-./%]*$/.test(v);
+}
+
+export async function getPageDetail(path: string, range: StatRange): Promise<PageDetail | null> {
+  if (!hasDb()) return null;
+  const s = await trackDb();
+  const start = kstStart(kstDate((await rangeDays(s, range)) - 1));
+  const label = labeler();
+  const isPost = path.startsWith("/p/");
+  const [sums, avg, from, next] = await Promise.all([
+    s`
+      select count(*) filter (where name = 'view')::int views, count(distinct sid) filter (where name = 'view')::int people,
+        coalesce(sum(least(greatest((props->>'sec')::numeric, 0), ${SEC_CAP})) filter (where name = 'leave' and props ? 'sec'), 0)::float sec,
+        count(*) filter (where name = 'leave' and props ? 'sec')::int leaves,
+        count(distinct sid) filter (where name = 'depth' and props->>'pct' = '25')::int d25,
+        count(distinct sid) filter (where name = 'depth' and props->>'pct' = '50')::int d50,
+        count(distinct sid) filter (where name = 'depth' and props->>'pct' = '75')::int d75,
+        count(distinct sid) filter (where name = 'depth' and props->>'pct' = '100')::int d100,
+        count(distinct sid) filter (where name = 'media_open')::int media,
+        count(*) filter (where name = 'share')::int shares, count(*) filter (where name = 'out')::int outs
+      from counted_events where path = ${path} and at >= ${start}`,
+    s`
+      with pv as (select distinct sid, path from counted_events where name = 'view' and path like '/p/%' and at >= ${start}),
+      pe as (select distinct sid, path from counted_events where name = 'depth' and props->>'pct' = '100' and path like '/p/%' and at >= ${start})
+      select
+        (select avg(least(greatest((props->>'sec')::numeric, 0), ${SEC_CAP}))::float from counted_events
+          where name = 'leave' and props ? 'sec' and path like '/p/%' and at >= ${start}) sec,
+        (select count(pe.sid)::float / nullif(count(*), 0) from pv left join pe using (sid, path)) ended`,
+    // 사이트 안에서 옮겨 온 것은 앞 페이지, 방문의 첫 페이지면 들어온 곳. 새로 고침은 세지 않는다
+    s`
+      with v as (
+        select sid, path, props->>'from' prev, row_number() over (partition by sid order by at, id) i
+        from counted_events where name = 'view' and at >= ${start}),
+      ss as (
+        select distinct on (sid) sid, coalesce(nullif(props->>'utm_source', ''), props->>'ref', '') src
+        from counted_events where name = 'session' order by sid, at)
+      select v.prev, case when coalesce(v.prev, '') = '' then coalesce(ss.src, '') end src, count(distinct v.sid)::int c
+      from v left join ss using (sid)
+      where v.path = ${path} and (coalesce(v.prev, '') <> '' or v.i = 1) group by 1, 2`,
+    s`
+      with v as (
+        select sid, path, lead(path) over (partition by sid order by at, id) nxt
+        from counted_events where name = 'view' and at >= ${start})
+      select nxt, count(distinct sid)::int c from v where path = ${path} and nxt is distinct from path group by 1`,
+  ]);
+  const r = sums[0] ?? {};
+  const merge = <T extends { label: string; n: number }>(rows: T[]): T[] => {
+    const m = new Map<string, T>();
+    for (const x of rows) {
+      const cur = m.get(x.label);
+      if (cur) cur.n += x.n;
+      else m.set(x.label, { ...x });
+    }
+    return [...m.values()].sort((a, b) => b.n - a.n).slice(0, 5);
+  };
+  return {
+    path,
+    label: label(path),
+    title: isPost ? postTitles().get(path) : undefined,
+    people: n(r.people),
+    views: n(r.views),
+    sec: n(r.sec),
+    leaves: n(r.leaves),
+    depth: [n(r.d25), n(r.d50), n(r.d75), n(r.d100)],
+    avg: isPost ? { sec: n(avg[0]?.sec), end: n(avg[0]?.ended) } : null,
+    from: merge(from.map((x) => (x.prev ? { label: label(String(x.prev)), n: n(x.c), inside: true } : { label: sourceLabel(String(x.src ?? "")), n: n(x.c), inside: false }))),
+    next: merge(next.map((x) => (x.nxt ? { label: label(String(x.nxt)), path: String(x.nxt), n: n(x.c) } : { label: "사이트를 나감", n: n(x.c) }))),
+    media: n(r.media),
+    shares: n(r.shares),
+    outs: n(r.outs),
   };
 }
