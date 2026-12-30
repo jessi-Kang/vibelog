@@ -19,7 +19,8 @@ export function MarkedMedia({ video, label }: { video: PostVideo; label: string 
   const { lang } = useLang();
   const marks = video.marks ?? [];
   const shown = marks.filter((m) => video.kind === "image" || ((m.from ?? 0) <= t && t <= (m.to ?? Infinity)));
-  const cls = "block h-auto max-h-[70vh] w-auto max-w-full rounded-md bg-bg";
+  // 가는 선은 캡처의 끝을 알린다 — 사이트 화면을 찍은 캡처는 바탕이 회색 판과 거의 같아 어디까지가 그림인지 보이지 않았다 (12/31)
+  const cls = "block h-auto max-h-[70vh] w-auto max-w-full rounded-md bg-bg ring-1 ring-line-strong";
   // 사진 칸의 폭 — 칸을 다 채우되 원본보다 키우지 않고, 세로로 긴 사진은 화면 높이의 70%까지만. 그림에 w-auto를 주면
   // 브라우저가 받은 사본의 배율로 폭을 정해 1280에서 634px 칸에 567px로 작게 그려졌다 (12/22)
   const fit = { width: `min(100%, ${video.width}px, calc(70vh * ${(video.width / video.height).toFixed(4)}))` };
@@ -36,7 +37,7 @@ export function MarkedMedia({ video, label }: { video: PostVideo; label: string 
           className="block w-full cursor-zoom-in rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {/* 캡처 원본(가로 2천 px 안팎)을 폰에도 그대로 보내던 것을 칸 폭에 맞춰 줄여 받는다 (12/15). 크게 보기는 원본 */}
-          <Image src={video.src} width={video.width} height={video.height} alt="" sizes="(min-width: 768px) 680px, 100vw" className="block h-auto w-full rounded-md bg-bg" style={style} />
+          <Image src={video.src} width={video.width} height={video.height} alt="" sizes="(min-width: 768px) 680px, 100vw" className="block h-auto w-full rounded-md bg-bg ring-1 ring-line-strong" style={style} />
         </button>
       ) : (
         <video

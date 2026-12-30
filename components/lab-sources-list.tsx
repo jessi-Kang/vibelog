@@ -128,7 +128,7 @@ function NoteDialog({ note: n, topic, onClose }: { note: Note; topic: string; on
                 type="button"
                 onClick={() => setMedia({ kind: "image", src: n.image!, label: text, fit: "screen", marks: n.marks, width: n.width, height: n.height })}
                 aria-label={n.imageCredit ? (en ? "View image" : "그림 크게 보기") : en ? "View screenshot" : "캡처 크게 보기"}
-                className="relative block w-full cursor-zoom-in overflow-hidden rounded-sm bg-panel2 p-0"
+                className="relative block w-full cursor-zoom-in overflow-hidden rounded-sm bg-panel2 p-0 ring-1 ring-line-strong"
                 style={{ aspectRatio: ratio }}
               >
                 <Image src={n.image} alt="" fill sizes="(min-width: 768px) 720px, 100vw" className="object-contain" />
@@ -218,7 +218,7 @@ export function LabNotesList({ topic, notes: publicNotes }: { topic: string; not
                 <HighlightText text={en ? (n.textEn ?? n.text) : n.text} />
               </span>
               {n.image && (
-                <span className="relative mt-auto block aspect-[16/9] w-full overflow-hidden rounded-sm bg-panel2">
+                <span className="relative mt-auto block aspect-[16/9] w-full overflow-hidden rounded-sm bg-panel2 ring-1 ring-line-strong">
                   <Image src={n.image} alt="" fill sizes="(min-width: 1280px) 300px, (min-width: 768px) 45vw, 100vw" className="object-cover object-top" />
                 </span>
               )}
