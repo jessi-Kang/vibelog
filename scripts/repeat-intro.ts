@@ -7,6 +7,7 @@
  *
  *  - 채널로그: "뭘 했나"의 첫 문장이 어디에 무엇을 올렸다는 말인 것
  *  - 채널로그: 채널이 무엇인지 말하는 문장과, 해설이 일본어라는 것처럼 늘 같은 사실을 말하는 문장
+ *  - 모든 글: 섹션 첫 문장이 되풀이하는 틀 — 삽질을 "처음에는"으로 열기, 짧은 단정 뒤에 풀이 (flavor-rule.ts openingProblems, 12/30)
  *  - 모든 글: "뭘 했나"의 문장이 같은 폴더(채널은 이름이 같은 다른 플랫폼 채널까지) 최근 글의 문장과 거의 같은 것
  *
  * 걸린 글은 밤 실행이면 숨긴 채 쓰고(scripts/style-hold.ts), 세션이 올리는 글과 pre-commit은 거절한다.
@@ -18,6 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { plainTerms } from "../lib/term-marker";
+import { openingProblems } from "./flavor-rule";
 
 const CONTENT = path.join(process.cwd(), "content");
 /** 비교하는 같은 폴더의 최근 글 수 */
@@ -108,7 +110,7 @@ export function postsBefore(kind: string, slug: string, date: string, n = RECENT
 }
 
 export function repeatIntroHits(kind: string, slug: string, date: string, ko: string, en = "", before = postsBefore(kind, slug, date)): RepeatHit[] {
-  const out: RepeatHit[] = [];
+  const out: RepeatHit[] = [...openingProblems(ko), ...openingProblems(en)];
   for (const [text, side, rules] of [[ko, 0, CHANNEL_INTRO], [en, 1, CHANNEL_INTRO_EN]] as const) {
     const intro = kind === "channel" ? sentences(text).filter((s) => !CHANGED.test(s) && rules.some((r) => r.test(s))) : [];
     for (const s of intro)
@@ -158,6 +160,11 @@ function selfTest(): number {
     ["단어 뜻", run("channel", "일본어로는 「予定ある？」라고 묻습니다.", "In Japanese you'd ask 「予定ある？」."), 0],
     ["지난 글과 같은 문장", run("devlog", "이 서비스는 받은 사람마다 따로 준 링크로만 열립니다.", "It opens only through links sent to each person.", prev), 2],
     ["지난 글과 다른 문장", run("devlog", "링크를 열면 인사 화면이 먼저 나옵니다.", "The link opens on a greeting.", prev), 0],
+    ["삽질을 처음에는으로 시작", openingProblems("## 삽질 포인트 | 시험\n처음에는 순서만 바꿨습니다. 먼저 그리면 덮지 않으니까요.").length, 1],
+    ["짧은 단정 뒤 풀이", openingProblems("## 왜 | 시험\n같은 글이 계속 올라왔습니다. 두 커밋을 가리지 못했거든요.").length, 1],
+    ["영어 At first", openingProblems("## Rabbit holes | Test\nAt first I only changed the order.").length, 1],
+    ["한 문장에 담은 시작", openingProblems("## 삽질 포인트 | 시험\n덮지 않게 먼저 그려 보니 선의 끝이 가려졌습니다. 짧은 선만 보였어요.").length, 0],
+    ["소식은 보지 않는다", openingProblems("## 그 밖의 소식\n목록을 줄였습니다. 너무 길었거든요.").length, 0],
   ];
   const bad = cases.filter(([, got, want]) => got !== want);
   for (const [name, got, want] of bad) console.error(`${name}: ${want}개여야 하는데 ${got}개`);
