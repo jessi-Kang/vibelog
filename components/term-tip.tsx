@@ -16,6 +16,7 @@
  *   단어 밖이 된다.
  * - 본문 칼럼의 overflow에 잘리지 않게 body에 띄우고(fixed), 스크롤하면 따라간다.
  */
+import { fitBubble, onFontsLoaded } from "@/lib/fit-bubble";
 import { track } from "@/lib/track";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -23,7 +24,8 @@ import { createPortal } from "react-dom";
 const OPEN_EVENT = "vl-term-open";
 /** 화면 가장자리에서 띄울 거리 — 페이지 여백과 같다 */
 const EDGE = 16;
-const GAP = 9;
+/** 줄 높이를 읽지 못할 때 글자에서 띄울 거리 */
+const GAP = 5;
 /** 말풍선 안쪽 여백 + 테두리 — 글 시작을 용어 첫 글자에 맞출 때 이만큼 왼쪽으로 뺀다 */
 const INSET = 13;
 /** 꼬리가 둥근 모서리에 걸리지 않게 둘 거리 */
@@ -52,24 +54,30 @@ export function TermTip({ note, children }: { note: string; children?: ReactNode
     const rg = document.createRange();
     rg.selectNodeContents(b);
     const r = rg.getClientRects()[0] ?? b.getBoundingClientRect();
+    // 옆줄 글자의 끝까지 덮는다. 9px 띄우던 때는 윗줄 글자의 아랫부분만 말풍선 밑으로 삐져나와
+    // 잘린 것처럼 보였다 (12/31). 글자 높이를 뺀 줄 사이만큼만 띄우면 옆줄이 통째로 가려진다.
+    const between = parseFloat(getComputedStyle(b).lineHeight) - r.height;
+    const gap = between > 0 ? Math.min(between, GAP) : GAP;
     const vw = document.documentElement.clientWidth;
     const w = t.offsetWidth;
     const h = t.offsetHeight;
     const center = r.left + r.width / 2;
     const left = Math.max(EDGE, Math.min(r.left - INSET, vw - EDGE - w));
     const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
-    const below = r.top - GAP - h < Math.max(headerBottom, 0) + 4;
+    const below = r.top - gap - h < Math.max(headerBottom, 0) + 4;
     setPos({
       left,
-      top: below ? r.bottom + GAP : r.top - GAP - h,
+      top: below ? r.bottom + gap : r.top - gap - h,
       arrow: Math.max(ARROW_MIN, Math.min(center - left, w - ARROW_MIN)),
       below,
     });
   }, []);
 
   useLayoutEffect(() => {
-    if (open) place();
-    else setPos(null);
+    if (open) {
+      if (tip.current) fitBubble(tip.current);
+      place();
+    } else setPos(null);
   }, [open, place]);
 
   useEffect(() => {
@@ -87,17 +95,23 @@ export function TermTip({ note, children }: { note: string; children?: ReactNode
         btn.current?.focus();
       }
     };
+    const refit = () => {
+      if (tip.current) fitBubble(tip.current);
+      place();
+    };
+    const offFonts = onFontsLoaded(refit);
     window.addEventListener(OPEN_EVENT, onOther);
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
     window.addEventListener("scroll", place, { passive: true });
-    window.addEventListener("resize", place);
+    window.addEventListener("resize", refit);
     return () => {
+      offFonts();
       window.removeEventListener(OPEN_EVENT, onOther);
       document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("scroll", place);
-      window.removeEventListener("resize", place);
+      window.removeEventListener("resize", refit);
     };
   }, [open, id, place]);
 
@@ -152,10 +166,10 @@ export function TermTip({ note, children }: { note: string; children?: ReactNode
             <span
               aria-hidden
               style={{ left: pos?.arrow ?? 0 }}
-              className={`absolute block size-2.5 -translate-x-1/2 rotate-45 bg-panel2 ${
+              className={`absolute block size-2 -translate-x-1/2 rotate-45 bg-panel2 ${
                 pos?.below
-                  ? "-top-[6px] border-l border-t border-line-strong"
-                  : "-bottom-[6px] border-b border-r border-line-strong"
+                  ? "-top-[5px] border-l border-t border-line-strong"
+                  : "-bottom-[5px] border-b border-r border-line-strong"
               }`}
             />
           </span>,
