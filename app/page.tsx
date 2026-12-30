@@ -18,7 +18,11 @@ import {
   getRecordTimes,
   getRunLog,
 } from "@/lib/content";
+import { workSnapshot } from "@/lib/channel-snapshot";
 import { postPath } from "@/lib/post-id";
+
+/** 5분마다 새로 그려 작업 기록 수를 처음부터 넣는다 — 브라우저가 받을 때까지 "—"가 2초쯤 보였다 (12/31) */
+export const revalidate = 300;
 
 const RECENT_MAX = 5;
 
@@ -27,7 +31,7 @@ function todayKST(): string {
   return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
-export default function Home() {
+export default async function Home() {
   // 숨긴 프로젝트는 이름 없는 "미공개 A" 카드로 섞여 나온다 — 무언가 만들고 있다는 건 보이게
   const projects = getProjectCards();
   const devlogs = getDevlogs();
@@ -176,6 +180,7 @@ export default function Home() {
           records={getRecordTimes()}
           hours={commitHours}
           buildDate={todayKST()}
+          workTimes={await workSnapshot()}
         />
       </section>
 

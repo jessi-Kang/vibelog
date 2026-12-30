@@ -29,6 +29,7 @@ import {
   type LiveCounts,
   type PostMark,
 } from "@/lib/commit-hours";
+import { freshAfter } from "@/lib/fresh-fetch";
 import { fmtNum } from "@/lib/format";
 import { CommitHeatmap } from "./commit-heatmap";
 import { T } from "./lang";
@@ -67,6 +68,7 @@ export function HomeStats({
   hours,
   buildDate,
   records,
+  workTimes,
 }: {
   sources: FactSource[];
   /** 갈래별 원료·글의 날짜 — 최근 7일로 센다 (lib/content.ts getRecordTimes) */
@@ -74,6 +76,8 @@ export function HomeStats({
   hours: CommitHours;
   /** 빌드 시점의 오늘(KST) — 마운트 전 첫 렌더용 (홈은 정적 빌드다) */
   buildDate: string;
+  /** 페이지를 그릴 때 읽은 작업 기록의 시각 — 못 읽었으면 없다 (lib/channel-snapshot.ts) */
+  workTimes?: string[];
 }) {
   const [today, setToday] = useState(buildDate);
   const [live, setLive] = useState<LiveCounts | null>(null);
@@ -82,7 +86,8 @@ export function HomeStats({
 
   useEffect(() => {
     let dead = false;
-    const load = async () => {
+    let again: ReturnType<typeof setTimeout> | undefined;
+    const load = async (retry = true) => {
       try {
         const res = await fetch("/api/commits");
         if (!res.ok) return;
@@ -90,6 +95,8 @@ export function HomeStats({
         // 서버가 못 셌으면 error만 온다 — 그때는 저장값을 그대로 쓴다
         if (dead || !("today" in data)) return;
         setLive(data);
+        // 자정이 지난 뒤 첫 방문은 어제 센 값을 받는다 — 서버가 다시 세는 3초쯤 뒤에 한 번 더 받는다 (12/31)
+        if (retry && data.date !== todayKst()) again = setTimeout(() => void load(false), 4_000);
       } catch {
         // 오프라인 — 저장값 폴백 유지
       }
@@ -99,22 +106,26 @@ export function HomeStats({
     const id = setInterval(() => void load(), 5 * 60_000);
     return () => {
       dead = true;
+      clearTimeout(again);
       clearInterval(id);
     };
   }, []);
 
   // 채널 작업 기록 — 게시물이 나오지 않은 날에도 한 일이 잔디에 보이게 커밋처럼 더한다 (12/30, lib/channel-work.ts)
   // 받기 전이나 못 받았을 때는 null — 통계 칸이 0이라고 말하지 않게
-  const [works, setWorks] = useState<PostMark[] | null>(null);
+  const [works, setWorks] = useState<PostMark[] | null>(() => workTimes?.map((at) => ({ at })) ?? null);
   useEffect(() => {
     let dead = false;
     const load = () =>
-      fetch("/api/channel-work")
-        .then((r) => (r.ok ? (r.json() as Promise<{ times?: string[] }>) : null))
-        .then((d) => {
-          if (!dead && Array.isArray(d?.times)) setWorks(d.times.map((at) => ({ at })));
-        })
-        .catch(() => {});
+      freshAfter(
+        (fresh) =>
+          fetch(`/api/channel-work${fresh ? "?fresh=1" : ""}`)
+            .then((r) => (r.ok ? (r.json() as Promise<{ times?: string[]; stale?: boolean }>) : null))
+            .catch(() => null),
+        (d) => {
+          if (!dead && Array.isArray(d.times)) setWorks(d.times.map((at) => ({ at })));
+        },
+      );
     void load();
     const id = setInterval(() => void load(), 5 * 60_000);
     return () => {

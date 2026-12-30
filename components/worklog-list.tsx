@@ -28,8 +28,9 @@ import { ShareButton, useOpenParam } from "./share";
 import { codeParts, labeledSections, paragraphs, type SectionTone } from "@/lib/paragraphs";
 import { CaptureViewer } from "./capture-viewer";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
-import { Arrow, ChevronDown, ChevronRight, EmptyState, SMALL_BTN } from "./ui";
+import { AlertNote, Arrow, ChevronDown, ChevronRight, EmptyState, SMALL_BTN } from "./ui";
 import { byOrder, useSourceView } from "./source-view";
+import { freshAfter } from "@/lib/fresh-fetch";
 import { sharedFetch } from "@/lib/shared-fetch";
 import { postPath } from "@/lib/post-id";
 import {
@@ -45,7 +46,7 @@ const PAGE = 40;
 /** 서버가 CDN에 1분 두므로 그만큼 지나면 다시 받는다 */
 const share = sharedFetch<LiveWorklog | null>(60_000);
 
-/** stale은 서버가 1분 넘게 전에 읽어 둔 값 — fresh로 한 번 더 받는다 (lib/worklog-cache.ts) */
+/** stale은 서버가 1분 넘게 전에 읽어 둔 값 — fresh로 한 번 더 받는다 (lib/kept.ts) */
 type LiveWorklog = { items: WorklogItem[]; stale: boolean };
 
 function loadLiveWorklog(
@@ -70,32 +71,32 @@ function loadLiveWorklog(
   );
 }
 
-/** 아직 글에 들어가지 않은 기록 — known(페이지에 이미 그린 것)은 뺀다. 관리자면 숨긴 기록까지 */
+/** 아직 글에 들어가지 않은 기록 — known(페이지에 이미 그린 것)은 뺀다. 관리자면 숨긴 기록까지. 받기 전에는 items가 없다 */
 export function useLiveWorklog(
   slug: string | undefined,
   known: Pick<WorklogItem, "key">[] = [],
-): WorklogItem[] {
+): { items?: WorklogItem[]; failed: boolean } {
   const priv = usePrivate();
   const admin = Boolean(priv);
-  const [items, setItems] = useState<WorklogItem[]>([]);
+  const [items, setItems] = useState<WorklogItem[]>();
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (!slug) return;
     let dead = false;
-    void (async () => {
-      // 읽어 둔 값을 먼저 그리고, 지난 값이면 새 값으로 바꾼다. 못 받았으면 앞서 그린 것을 그대로 둔다
-      const first = await loadLiveWorklog(slug, { all: admin });
-      if (dead) return;
-      if (first) setItems(first.items);
-      if (!first?.stale) return;
-      const next = await loadLiveWorklog(slug, { all: admin, fresh: true });
-      if (!dead && next) setItems(next.items);
-    })();
+    void freshAfter(
+      (fresh) => loadLiveWorklog(slug, { all: admin, fresh }),
+      (d) => {
+        if (!dead) setItems(d.items);
+      },
+    ).then((ok) => {
+      if (!dead) setFailed(!ok);
+    });
     return () => {
       dead = true;
     };
   }, [slug, admin]);
   const seen = new Set(known.map((k) => k.key));
-  return items.filter((w) => !seen.has(w.key));
+  return { items: items?.filter((w) => !seen.has(w.key)), failed };
 }
 
 /** 종류 뱃지 색 — git log 커밋 타입과 같다: 고침 주황(fix), 새로 만듦 민트(feat), 나머지 회색 */
@@ -396,10 +397,10 @@ export function WorklogList({
   const priv = usePrivate();
   const admin = Boolean(priv) || privateView;
   const live = useLiveHidden();
-  const fresh = useLiveWorklog(slug, published);
+  const { items: fresh, failed } = useLiveWorklog(slug, published);
   const all = useMemo(() => {
     const byKey = new Map<string, WorklogItem>();
-    for (const w of [...published, ...fresh])
+    for (const w of [...published, ...(fresh ?? [])])
       if (!byKey.has(w.key)) byKey.set(w.key, w);
     return [...byKey.values()]
       .map((w) =>
@@ -519,7 +520,16 @@ export function WorklogList({
     });
   };
 
+  // 받기 전에 "아직 없습니다"나 글에 들어간 옛 기록만 그리면 그것이 전부로 보인다 — 받는 중과 못 받은 것을 말한다 (12/31)
+  const state = failed ? (
+    <AlertNote className="text-muted">
+      {en ? "Couldn't load the latest entries. Try again shortly." : "최근 기록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요."}
+    </AlertNote>
+  ) : !fresh ? (
+    <p className="m-0 text-sm text-muted">{en ? "Loading latest entries" : "최근 기록을 불러오는 중"}</p>
+  ) : null;
   if (all.length === 0) {
+    if (state) return state;
     return (
       <EmptyState
         fill
@@ -577,6 +587,7 @@ export function WorklogList({
   );
   return (
     <section ref={listRef} className="flex flex-col">
+      {state && <div className="pb-6">{state}</div>}
       {/* 날짜를 골라 내려가도 고르기 줄이 보이게 헤더(폰 52px·넓은 화면 57px) 아래에 붙인다 */}
       <div className="sticky top-[52px] z-10 -mt-3 bg-bg pb-3 pt-3 md:top-[57px]">
         <div className="flex items-center gap-3">
