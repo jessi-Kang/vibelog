@@ -2,7 +2,7 @@
   {
     "kind": "image",
     "section": "did",
-    "after": 1,
+    "after": 0,
     "src": "/media/duskgate/2026-12-25-lantern.webp",
     "srcEn": "/media/duskgate/2026-12-25-lantern-en.webp",
     "caption": "로딩 문구는 5가지 중 하나가 나와요",
@@ -22,7 +22,7 @@
   {
     "kind": "image",
     "section": "fail",
-    "after": 3,
+    "after": 6,
     "src": "/media/duskgate/2026-12-25-spider.webp",
     "caption": "새로 그린 네 번째 맵의 거미",
     "captionEn": "The redrawn spider from the fourth map",

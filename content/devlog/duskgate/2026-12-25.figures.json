@@ -1,15 +1,15 @@
 [
  {
   "section": "did",
-  "after": 0,
-  "alt": "앱을 켜고 제목이 뜨기까지 걸린 시간을 고치기 전과 후로 비교한 막대 그림. 테스트용 브라우저에서는 2.9초에서 1.1초로, 느린 기기 흉내에서는 11.5초에서 2.8초로 줄었다.",
-  "altEn": "Bar chart comparing time to reach the title before and after: 2.9s to 1.1s in a test browser, and 11.5s to 2.8s on a simulated slow device.",
+  "after": 1,
+  "alt": "느린 기기와 비슷한 환경에서 게임을 켜고 제목이 나올 때까지 걸린 시간. 고치기 전 11.5초에서 고친 뒤 2.8초로 줄었습니다.",
+  "altEn": "Time from launch to the title in a setup close to a slow device: 11.5s before the fix, 2.8s after.",
   "caption": "",
   "captionEn": "",
   "node": {
    "tag": "svg",
    "attrs": {
-    "viewBox": "0 0 390 230",
+    "viewBox": "0 0 390 120",
     "role": "img"
    },
    "children": [
@@ -27,7 +27,7 @@
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "테스트용 브라우저"
+     "text": "느린 기기와 비슷한 환경"
     },
     {
      "tag": "text",
@@ -45,7 +45,7 @@
      "attrs": {
       "x": "50",
       "y": "44",
-      "width": "81",
+      "width": "320",
       "height": "24",
       "rx": "3",
       "fill": "var(--color-panel2)",
@@ -55,13 +55,14 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "139",
+      "x": "362",
       "y": "61",
+      "text-anchor": "end",
       "font-family": "var(--font-mono)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "2.9초"
+     "text": "11.5초"
     },
     {
      "tag": "text",
@@ -79,85 +80,6 @@
      "attrs": {
       "x": "50",
       "y": "76",
-      "width": "31",
-      "height": "24",
-      "rx": "3",
-      "fill": "var(--color-accent)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "89",
-      "y": "93",
-      "font-family": "var(--font-mono)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "1.1초"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "20",
-      "y": "142",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "느린 기기 흉내"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "20",
-      "y": "171",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "전"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "50",
-      "y": "154",
-      "width": "320",
-      "height": "24",
-      "rx": "3",
-      "fill": "var(--color-panel2)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "362",
-      "y": "171",
-      "text-anchor": "end",
-      "font-family": "var(--font-mono)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "11.5초"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "20",
-      "y": "203",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "후"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "50",
-      "y": "186",
       "width": "78",
       "height": "24",
       "rx": "3",
@@ -168,7 +90,7 @@
      "tag": "text",
      "attrs": {
       "x": "136",
-      "y": "203",
+      "y": "93",
       "font-family": "var(--font-mono)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
@@ -180,7 +102,7 @@
   "nodeEn": {
    "tag": "svg",
    "attrs": {
-    "viewBox": "0 0 390 230",
+    "viewBox": "0 0 390 120",
     "role": "img"
    },
    "children": [
@@ -198,7 +120,7 @@
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "Test browser"
+     "text": "Close to a slow device"
     },
     {
      "tag": "text",
@@ -216,7 +138,7 @@
      "attrs": {
       "x": "80",
       "y": "44",
-      "width": "73",
+      "width": "290",
       "height": "24",
       "rx": "3",
       "fill": "var(--color-panel2)",
@@ -226,13 +148,14 @@
     {
      "tag": "text",
      "attrs": {
-      "x": "161",
+      "x": "362",
       "y": "61",
+      "text-anchor": "end",
       "font-family": "var(--font-mono)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "2.9s"
+     "text": "11.5s"
     },
     {
      "tag": "text",
@@ -250,85 +173,6 @@
      "attrs": {
       "x": "80",
       "y": "76",
-      "width": "28",
-      "height": "24",
-      "rx": "3",
-      "fill": "var(--color-accent)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "116",
-      "y": "93",
-      "font-family": "var(--font-mono)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "1.1s"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "20",
-      "y": "142",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "Simulated slow device"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "20",
-      "y": "171",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Before"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "80",
-      "y": "154",
-      "width": "290",
-      "height": "24",
-      "rx": "3",
-      "fill": "var(--color-panel2)",
-      "stroke": "var(--color-line-strong)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "362",
-      "y": "171",
-      "text-anchor": "end",
-      "font-family": "var(--font-mono)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "11.5s"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "20",
-      "y": "203",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "After"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "80",
-      "y": "186",
       "width": "71",
       "height": "24",
       "rx": "3",
@@ -339,7 +183,7 @@
      "tag": "text",
      "attrs": {
       "x": "159",
-      "y": "203",
+      "y": "93",
       "font-family": "var(--font-mono)",
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
@@ -351,9 +195,9 @@
  },
  {
   "section": "fail",
-  "after": 0,
-  "alt": "고치기 전에는 앱을 켜면 보스 그림 12개를 만든 뒤에 제목이 떴고, 고친 뒤에는 앱을 켜면 바로 제목이 뜨고 맵에 들어갈 때 그 맵의 보스 1개만 만든다.",
-  "altEn": "Before, launching built 12 boss images before the title appeared. After, launching goes straight to the title, and entering a map builds only that map's 1 boss.",
+  "after": 1,
+  "alt": "고치기 전에는 게임을 켜면 보스 12개를 만든 뒤에 제목이 나왔고, 고친 뒤에는 바로 제목이 나오고 맵에 들어갈 때 그 맵의 보스만 만듭니다.",
+  "altEn": "Before, launching built 12 bosses before the title appeared. After, the title comes right up, and entering a map builds only that map's boss.",
   "caption": "",
   "captionEn": "",
   "node": {
@@ -366,7 +210,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "보스 그림을 만드는 때를 앱을 켤 때에서 맵에 들어갈 때로 옮긴 흐름"
+     "text": "보스 그림을 만드는 때를 게임을 켤 때에서 맵에 들어갈 때로 옮긴 흐름"
     },
     {
      "tag": "text",
@@ -401,7 +245,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "앱 켜기"
+     "text": "게임 켜기"
     },
     {
      "tag": "path",
@@ -516,7 +360,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "앱 켜기"
+     "text": "게임 켜기"
     },
     {
      "tag": "path",
@@ -610,7 +454,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "보스 1개"
+     "text": "그 맵의 보스"
     }
    ]
   },
@@ -868,7 +712,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "1 boss"
+     "text": "Its boss"
     }
    ]
   }
