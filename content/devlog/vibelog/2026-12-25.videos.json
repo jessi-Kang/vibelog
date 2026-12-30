@@ -1,8 +1,8 @@
 [
   {
     "kind": "image",
-    "section": "did",
-    "after": 2,
+    "section": "fail",
+    "after": 3,
     "src": "/media/vibelog/2026-12-25-side-story.webp",
     "srcEn": "/media/vibelog/2026-12-25-side-story-en.webp",
     "caption": "소제목 이야기와 오른쪽 목차",
