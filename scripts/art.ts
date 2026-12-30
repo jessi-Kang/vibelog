@@ -353,7 +353,7 @@ export async function generateArt(repo: string, date: string): Promise<void> {
     .map((l, index) => ({ l, index }))
     .filter(
       ({ l }) =>
-        l.art && !["hook", "end", "fail"].includes(l.scene) && !l.diagram && !l.screen && !l.find,
+        l.art && !["hook", "end", "fail"].includes(l.scene) && !l.diagram && !l.capture?.shot && !l.screen && !l.find,
     );
   if (targets.length === 0) {
     console.log("[art] 대본에 art 묘사가 없음 — 건너뜀");

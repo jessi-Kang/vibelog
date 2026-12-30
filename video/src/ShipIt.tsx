@@ -29,7 +29,7 @@ import { StageScene, type StageBlock } from "./Stage";
 import { BoardScene, type BoardEvent } from "./Board";
 import { Enter, enterEffects } from "./Enter";
 import { TapPhone } from "./TapPhone";
-import { CaptureTrack, type CaptureShot } from "./Capture";
+import { CaptureTrack } from "./Capture";
 import {
   ArtCard,
   Background,
@@ -66,8 +66,6 @@ export type ShipItProps = {
   boardMotion?: "camera" | "expand";
   /** 레포가 고른 테마 이름 (vibelog.json "theme") — 없으면 terminal */
   theme?: string | null;
-  /** 문장마다 보여 줄 캡처 (Capture.tsx) — 캡처가 있는 문장은 캡처, 없는 문장은 무대가 화면을 맡는다 */
-  captures?: CaptureShot[] | null;
   /** 화면별 녹화 구간 (readyAt 기준 초) — 문장의 screen과 매칭. 없으면 시간순 */
   segments?:
     | {
@@ -98,7 +96,9 @@ type Kind =
   | "diagram"
   | "plain"
   | "board"
-  | "stage";
+  | "stage"
+  /** 실제 화면 캡처 — 그리는 일은 문장을 넘어 이어지는 CaptureTrack이 맡고, 이 칸은 자리만 차지한다 */
+  | "capture";
 
 interface Seg {
   kind: Kind;
@@ -330,7 +330,10 @@ export function buildSegments(
     // 무대(움직임 연출)가 있는 문장은 녹화·다이어그램·그림보다 무대를 그린다 — 훅·삽질 카드·끝 카드는 제 장면 그대로.
     // 이어진 무대 문장은 한 블록이 되어 같은 부품이 다시 들어오지 않고 이어진다
     const stageLine = !!line?.stage?.items?.length && kind !== "hook" && kind !== "end";
-    if (stageLine && prevRaw?.kind === "stage") {
+    if (line?.capture?.shot && kind !== "hook") {
+      // 캡처가 있는 문장은 캡처가 화면을 맡는다. 마지막 문장도 캡처를 다 보여 준 뒤 끝 카드로 넘어간다
+      if (prevRaw?.kind !== "capture") raw.push({ kind: "capture", from: raw.length === 0 ? 0 : from });
+    } else if (stageLine && prevRaw?.kind === "stage") {
       prevRaw.stageLines!.push(s.index);
     } else if (stageLine) {
       raw.push({ kind: "stage", from: raw.length === 0 ? 0 : from, stageLines: [s.index] });
@@ -425,7 +428,8 @@ export function buildSegments(
   }
   if (raw.length === 0) raw.push({ kind: "end", from: 0 });
   if (raw[raw.length - 1].kind !== "end") {
-    raw.push({ kind: "end", from: Math.max(0, total - 3) });
+    // 캡처로 끝나는 편은 마지막 표시를 볼 틈을 조금 더 준다
+    raw.push({ kind: "end", from: Math.max(0, total - 3 + (raw[raw.length - 1].kind === "capture" ? 0.2 : 0)) });
   }
   const segs: Seg[] = [];
   let phoneTime = 0;
@@ -536,7 +540,6 @@ export const ShipIt: React.FC<ShipItProps> = ({
   boardMotion,
   theme = null,
   segments = null,
-  captures = null,
 }) => {
   const th = getTheme(theme);
   const frame = useCurrentFrame();
@@ -626,9 +629,6 @@ export const ShipIt: React.FC<ShipItProps> = ({
     script.day ?? 0,
   );
 
-  // 캡처로 가는 편은 마지막 문장까지 화면을 보여 주고, 말이 끝난 뒤 끝 카드로 넘어간다
-  const endAt = timing.duration + offset + 0.2;
-
   // 헤더 크기 — 42px로 키웠다가 예전 30px로 되돌렸다 (10/11 결정).
   // 데스크톱 카드에서 작게 보일 때의 뭉개짐은 작게 줄인 썸네일·영상 사본이 맡는다
   const EB = { fs: 30, ls: "0.08em" };
@@ -642,7 +642,7 @@ export const ShipIt: React.FC<ShipItProps> = ({
         const effect = seg.from > 0 ? effects[i] : "none";
         const opacity = effect === "none" ? opacityOf(seg) : fadeOutOf(seg);
         if (opacity <= 0 || t < seg.from) return null;
-        if (captures && !["cold", "hook", "stage"].includes(seg.kind)) return null;
+        if (seg.kind === "capture") return null;
         return (
           <AbsoluteFill key={i} style={{ opacity }}>
             <Enter effect={effect} local={t - seg.from} fps={fps} th={th}>
@@ -793,12 +793,7 @@ export const ShipIt: React.FC<ShipItProps> = ({
         );
       })}
 
-      {captures && (
-        <>
-          <CaptureTrack shots={captures} timing={timing} offset={offset} end={endAt} lang={lang} th={th} />
-          {t >= endAt && <EndCard script={script} th={th} sceneStartSec={endAt} />}
-        </>
-      )}
+      <CaptureTrack script={script} lang={lang} timing={timing} offset={offset} end={segs[segs.length - 1].from} th={th} />
 
       {/* eyebrow — VIBELOG · DAY NN / 템플릿 배지. 프로젝트 이름·아이콘으로 바꿨다가 되돌렸다:
           42px로 키우자 이름·DAY·배지가 한 줄에 빽빽했고 긴 이름은 잘렸다 (10/11) */}
@@ -849,9 +844,9 @@ export const ShipIt: React.FC<ShipItProps> = ({
           첫 실전 회차에서 바로 드러났다 — vibelog 편의 stack 막대 한가운데에
           "1개"가, apart 편의 gate 위에 "3,151건"이 얹혔다. 같은 자리를 쓰는
           장면이 하나 늘었으면 이 목록도 같이 늘어야 한다. 12/27 무대를 더했다 —
-          숫자를 세는 카드 위에 "12개"가 겹쳐 나왔다. */}
+          숫자를 세는 카드 위에 "12개"가 겹쳐 나왔다. 캡처도 화면 가운데를 쓴다. */}
       {script.lines.map((l, i) => {
-        if (!l.stat || l.scene === "hook" || l.stage || l.diagram || l.motif || l.icon) return null;
+        if (!l.stat || l.scene === "hook" || l.stage || l.capture?.shot || l.diagram || l.motif || l.icon) return null;
         const sent = timing.sentences.find((x) => x.index === i);
         if (!sent) return null;
         const statAt = statStartOf(script, sent, lang);

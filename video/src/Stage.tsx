@@ -14,6 +14,7 @@ import {
   actionAt,
   along,
   COUNT_SEC,
+  cropOf,
   LABEL_GAP,
   LABEL_H,
   linksAt,
@@ -411,8 +412,8 @@ const Card: React.FC<PartProps> = ({ th, r, it, t, plan }) => {
 };
 
 /** 실제 화면에서 오려 낸 조각 */
-const Shot: React.FC<PartProps> = ({ r, it }) => {
-  const c = it.crop;
+const Shot: React.FC<PartProps> = ({ r, it, plan }) => {
+  const c = cropOf(it, plan.lang);
   if (!c) return null;
   const k = r.w / c.w;
   return <Img src={staticFile(c.img)} style={{ position: "absolute", left: -c.x * k, top: -c.y * k, width: c.iw * k, maxWidth: "none" }} />;
@@ -472,7 +473,10 @@ export const StageScene: React.FC<{
         if (!r0 || o <= 0.005) return null;
         const gone = eraseAt(plan, it.id, t);
         const sk = 1 - 0.3 * (gone?.shrink ?? 0);
-        const r = { ...r0, w: r0.w * sk, h: r0.h * sk };
+        const c = it.kind === "shot" ? cropOf(it, lang) : undefined;
+        const w = r0.w * sk;
+        // 화면 조각은 그림 높이까지만 — 다른 조각으로 바뀌며 칸이 줄어드는 동안 그림 아래가 비어 보이지 않게 한다
+        const r = { ...r0, w, h: Math.min(r0.h * sk, c ? ((w - 2 * BORDER) * c.h) / c.w + 2 * BORDER : Infinity) };
         const Part = PARTS[it.kind];
         const lit =
           actionAt(plan, it.id, "mark", t, 0.3) > 0.5 ||

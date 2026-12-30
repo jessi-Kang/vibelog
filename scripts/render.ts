@@ -12,6 +12,7 @@ import { dropBadStages, renderStageProblems } from "./stage-plan";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { localCaptures } from "./capture";
 import { mux } from "./mux";
 import { musicPath, resolveMusic } from "./audio";
 import {
@@ -141,6 +142,7 @@ export async function renderShort(
   }
 
   settleStages(script, timing, lang);
+  await localCaptures(script.lines, publicDir);
 
   const propsFile = path.join(publicDir, `props.${lang}.json`);
   fs.writeFileSync(
