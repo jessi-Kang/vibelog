@@ -2,9 +2,9 @@
  {
   "section": "did",
   "after": 0,
-  "alt": "같은 지시문을 처음 보낼 때와 다음부터 드는 몫을 막대 길이로 비교한 그림",
+  "alt": "같은 프롬프트를 처음 보낼 때와 다음부터 드는 몫을 막대 길이로 비교한 그림",
   "altEn": "Two bars comparing the cost of the same instructions on the first call and on later calls",
-  "caption": "같은 지시문은 한 번만 보내고, 다음부터는 10분의 1 값이에요",
+  "caption": "같은 프롬프트는 한 번만 보내고, 다음부터는 10분의 1 값이에요",
   "captionEn": "The same instructions are sent once, and after that they cost a tenth",
   "node": {
    "tag": "svg",
@@ -16,7 +16,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "같은 지시문을 재사용하면 다음부터는 10분의 1 몫이 된다"
+     "text": "같은 프롬프트를 재사용하면 다음부터는 10분의 1 몫이 된다"
     },
     {
      "tag": "text",
@@ -27,7 +27,7 @@
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "매일 밤 보내는 같은 지시문"
+     "text": "매일 밤 보내는 같은 프롬프트"
     },
     {
      "tag": "rect",
