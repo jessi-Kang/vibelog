@@ -43,6 +43,8 @@ export interface StageCrop {
   y: number;
   w: number;
   h: number;
+  /** 조각 안에서 테두리를 두를 자리. row면 목록의 그 줄이라 처음부터 두르고, 글자면 문서가 닿거나 mark 동작이 있을 때 두른다 */
+  spot?: { x: number; y: number; w: number; h: number; /** 켜질 때 커지며 차지할 자리 */ to?: { x: number; y: number; w: number; h: number }; row?: boolean; /** 글자 둘레 여백과 그 자리에 칠할 바탕색 */ pad?: number; bg?: string };
 }
 
 /** 그 언어의 조각 */
@@ -77,7 +79,7 @@ export interface StageItem {
   /** 영어 화면에서 오려 낸 조각 — 없으면 crop을 쓴다 */
   cropEn?: StageCrop;
   /** kind가 shot일 때 어느 화면의 어느 카드인지 — 카드에 보이는 글자로 적는다 (scripts/capture.ts가 찍는다) */
-  src?: { path: string; find: string; findEn?: string };
+  src?: { path: string; find: string; findEn?: string; /** 카드 안에서 바뀌는 글자 */ mark?: string; markEn?: string };
   /** 처음부터 이 부품 안에 담겨 있다 — 그 부품이 들어올 때 같이 들어온다 */
   in?: string;
 }
@@ -272,8 +274,10 @@ export function layoutRow(items: StageItem[], lang: "ko" | "en", wide = true): M
 const MAX_SCALE_COL = [0, 1.9, 1.5, 1.0, 1.05];
 const COL_GAP_WIDE = 240;
 export function layoutColumn(items: StageItem[], lang: "ko" | "en", wide = true): Map<string, Rect> {
-  const COL_GAP = wide ? COL_GAP_WIDE : GAP_TIGHT;
   const n = items.length;
+  // 화면 조각은 글자를 읽어야 해서 다른 부품과 함께 작아지지 않게 한다 — 나머지 부품을 먼저 줄이고 셋이면 사이도 좁힌다
+  const mixed = items.some((i) => i.kind === "shot") && items.some((i) => i.kind !== "shot");
+  const COL_GAP = !wide ? GAP_TIGHT : mixed && n === 3 ? GAP_ROW : COL_GAP_WIDE;
   if (n < 2 || n > 3) return layoutRow(items, lang);
   const out = new Map<string, Rect>();
   const lab = (it: StageItem) => (itemLabel(it, lang) && it.kind !== "card" ? LABEL_GAP + LABEL_H : 0);
@@ -283,13 +287,22 @@ export function layoutColumn(items: StageItem[], lang: "ko" | "en", wide = true)
   for (const it of items) s = Math.min(s, avail / Math.max(baseOf(it, lang).w, it.kind === "card" ? 0 : labelWidth(itemLabel(it, lang))));
   s = Math.min(s, (availH - items.reduce((a, it) => a + lab(it), 0)) / items.reduce((a, it) => a + baseOf(it, lang).h, 0));
   s = Math.max(MIN_SCALE, s);
-  const totalH = items.reduce((a, it) => a + baseOf(it, lang).h * s + lab(it), 0) + COL_GAP * (n - 1);
+  let shot = s;
+  if (mixed) {
+    const room = availH - items.reduce((a, it) => a + lab(it), 0);
+    const sum = (on: boolean) => items.filter((i) => (i.kind === "shot") === on).reduce((a, it) => a + baseOf(it, lang).h, 0);
+    const rest = 0.75;
+    shot = Math.max(s, Math.min(n === 3 ? 1.15 : avail / BASE.shot.w, (room - sum(false) * rest) / sum(true)));
+    s = Math.max(MIN_SCALE, Math.min(MAX_SCALE_COL[n], (room - sum(true) * shot) / sum(false)));
+  }
+  const scale = (it: StageItem) => (it.kind === "shot" ? shot : s);
+  const totalH = items.reduce((a, it) => a + baseOf(it, lang).h * scale(it) + lab(it), 0) + COL_GAP * (n - 1);
   // 키가 크면 가운데보다 헤더 쪽으로 올려 자막 자리를 비운다
   let top = Math.max(STAGE.top, Math.min(STAGE.cy - totalH / 2, STAGE.bottom - totalH));
   for (const it of items) {
     const b = baseOf(it, lang);
-    const h = b.h * s;
-    out.set(it.id, { x: STAGE.cx, y: top + h / 2, w: b.w * s, h });
+    const h = b.h * scale(it);
+    out.set(it.id, { x: STAGE.cx, y: top + h / 2, w: b.w * scale(it), h });
     top += h + lab(it) + COL_GAP;
   }
   return out;
@@ -458,6 +471,13 @@ export function planStage(
     const s = spans.get(id);
     if (s?.length && s[s.length - 1][1] === Infinity) s[s.length - 1][1] = t;
   };
+  // 보내는 부품은 받는 부품의 앞(왼쪽·위)에 둔다 — 원인이 아래, 결과가 위에 놓여 화살표가 거꾸로 올라가 보였다 (12/31).
+  // 이미 놓인 둘의 자리는 바꾸지 않는다. 서로 지나쳐 겹치기 때문이다
+  const place = (id: string) => {
+    const to = pairs.filter(([a, b]) => a === id && !pairs.some(([x, y]) => x === b && y === a)).map(([, b]) => order.indexOf(b)).filter((i) => i >= 0);
+    if (to.length) order.splice(Math.min(...to), 0, id);
+    else order.push(id);
+  };
   const lineStarts: number[] = [];
   const needs = new Map<number, number>();
   let from = Infinity;
@@ -546,7 +566,7 @@ export function planStage(
     // 확대는 그 부품만 이야기하는 동안이다 — 다른 부품이 나오는 문장까지 이어지면 새 부품이 확대된 부품 뒤에 숨는다 (12/27)
     const unfocus = !!focus && (!order.includes(focus) || want.some((id) => id !== focus));
     if (unfocus) focus = undefined;
-    for (const id of want) if (!order.includes(id) && !enteringLater.has(id)) (order.push(id), open(id, t0));
+    for (const id of want) if (!order.includes(id) && !enteringLater.has(id)) (place(id), open(id, t0));
     if (swapAt === undefined && (order.join() !== before || dir !== prevDir || relabeled || unfocus || !layouts.length)) push(t0);
     for (const e of beats) {
       if (e === first && swapAt !== undefined) leave(e.t);
@@ -560,7 +580,7 @@ export function planStage(
         const src = e.beat.to && order.includes(e.beat.to) ? e.beat.to : undefined;
         // 다른 부품에서 나오는 것은 그 부품 바로 옆에 — 사이에 다른 부품이 있으면 그 위를 지나간다
         if (src) order.splice(order.indexOf(src) + 1, 0, id);
-        else order.push(id);
+        else place(id);
         open(id, e.t);
         for (const x of want) if (held.get(x) === id && !order.includes(x)) (order.push(x), open(x, e.t));
         if (src && emerge(id, src, e.t)) (emerged.add(`${id}@${e.t}`), push(e.t + 0.05));
@@ -661,6 +681,15 @@ export function rectAt(plan: StagePlan, id: string, t: number): Rect | undefined
 export function inLine(plan: StagePlan, e: StageEvent, t: number): number {
   const next = plan.lineStarts.find((x) => x > e.t + 0.01);
   return next === undefined ? 1 : 1 - glide((t - next) / 0.3);
+}
+/** 문서가 닿아 카드 안 글자를 켜는 정도 0→1. 닿자마자 문장이 끝나면 켜지다 바로 꺼져 깜빡이므로 켜지 않는다 */
+export function arrivalAt(plan: StagePlan, id: string, t: number): number {
+  const lit = (e: StageEvent) => {
+    const at = e.t + SEND_SEC;
+    const next = plan.lineStarts.find((x) => x > e.t + 0.01) ?? plan.to;
+    return next - at < 0.8 ? 0 : c01((t - at) / 0.3) * inLine(plan, e, t);
+  };
+  return Math.max(0, ...plan.events.filter((e) => e.beat.do === "send" && e.beat.to === id).map(lit));
 }
 /** 이 부품이 지금 무엇을 담고 있나 */
 export const holdsAt = (plan: StagePlan, id: string, t: number) => !![...plan.layouts].reverse().find((l) => l.t <= t && l.visible.has(id))?.held?.has(id);
@@ -866,7 +895,8 @@ export function validStage(raw: unknown, resolve: (path: string) => string | nul
       const path = resolve(str(o.path, 200) ?? "");
       const find = str(o.find, 80);
       const findEn = str(o.findEn, 80);
-      if (path && find) src = { path, find, ...(findEn ? { findEn } : {}) };
+      const [mark, markEn] = [str(o.mark, 40), str(o.markEn, 40)];
+      if (path && find) src = { path, find, ...(findEn ? { findEn } : {}), ...(mark ? { mark } : {}), ...(mark && markEn ? { markEn } : {}) };
       // 찍을 곳을 모르면 이름만 적은 글자 카드로 둔다
       else kind = "card";
     }
