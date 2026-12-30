@@ -11,6 +11,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { begin, end, stepLogOn } from "./step-log";
 import { shortcode } from "../lib/channel-insights";
 import type { ChannelSearch, SearchSums } from "../lib/channel-search";
 import { checkSafetyMany } from "./safety";
@@ -162,8 +163,14 @@ async function main(): Promise<void> {
 }
 
 if (process.argv[1]?.endsWith("channel-search.ts")) {
-  main().catch((e) => {
-    // 검색 값을 못 읽어도 밤 발행은 계속한다
-    console.log(`search · 실패: ${e instanceof Error ? e.message.slice(0, 120) : "알 수 없음"}`);
-  });
+  // 관리자 자동화 화면에 결과를 남긴다 (scripts/step-log.ts). 받은 값이 하나도 없으면 실패로 적는다
+  stepLogOn();
+  begin("gs")
+    .then(main)
+    .then(() => end(ok > 0 ? "ok" : "fail"))
+    .catch(async (e) => {
+      // 성과 값을 못 읽어도 밤 발행은 계속한다
+      console.log(`search · 실패: ${e instanceof Error ? e.message.slice(0, 120) : "알 수 없음"}`);
+      await end("fail");
+    });
 }
