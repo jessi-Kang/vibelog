@@ -10,6 +10,7 @@
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { headingProblems } from "./flavor-rule";
 
 type Ending = "hamnida" | "haeyo" | "other";
 type Stat = {
@@ -85,20 +86,6 @@ const zigzagOf = (paragraphs: string[]) => {
 };
 
 /**
- * 소제목이 바로 아래 첫 문장과 같은 말인 섹션 수 (12/25). 소제목의 단어(앞 두 글자, 셋 이상) 80%가 첫 문장에
- * 다시 나오면 센다. 할 일을 적는 "다음 할 것"은 짧아서 겹치기 쉬워 뺀다.
- */
-const headingEchoOf = (body: string) => {
-  const words = (s: string) => (s.match(/[가-힣A-Za-z0-9]+/g) ?? []).filter((w) => w.length > 1).map((w) => w.slice(0, 2));
-  return [...body.matchAll(/^## ([^\n|]+?) \| ([^\n]+)\n+([^\n]+)/gm)].filter(([, name, heading, para]) => {
-    if (name.trim() === "다음 할 것") return false;
-    const want = words(heading);
-    const first = new Set(words(sentencesOf(para)[0] ?? ""));
-    return want.length >= 3 && want.filter((w) => first.has(w)).length / want.length >= 0.8;
-  }).length;
-};
-
-/**
  * 한 문단 안에서 같은 끝맺음이 이어진 가장 긴 문장 수 (12/29). maxRun은 문단과 섹션 경계를 넘어 세서, 소제목으로 끊긴
  * 문장까지 이어진 것으로 나왔다. 지난 점검과 비교하려고 maxRun도 그대로 둔다.
  */
@@ -144,7 +131,7 @@ export function flavorStat(file: string): Stat | null {
     ...zigzagOf(paragraphs),
     shortShare: lens.filter((l) => l <= 15).length / lens.length,
     lenStdev: Math.round(sd),
-    headingEcho: headingEchoOf(body),
+    headingEcho: headingProblems(body).length,
     maxRunInParagraph: maxRunInParagraphOf(paragraphs),
     beforeNow: beforeNowOf(ss),
   };

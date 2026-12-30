@@ -4,6 +4,7 @@
  */
 import { findStyleHits } from "./korean-style";
 import { findEnglishHits } from "./english-style";
+import { headingProblems } from "./flavor-rule";
 import { postShapeHits } from "./post-shape";
 import { repeatIntroHits } from "./repeat-intro";
 import { highlightGaps, highlightProblems } from "./highlight-gap";
@@ -19,6 +20,12 @@ export function styleGate(what: string, ...texts: (string | undefined)[]) {
 /** 제목·소제목 꼴 검사(scripts/post-shape.ts) — 글은 앞선 글 제목과 비교하고, 리서치는 TITLE_RULE 꼴만 본다 (12/17) */
 export function shapeGate(what: string, hits: ReturnType<typeof postShapeHits>) {
   if (hits.length) throw new Error(`${what} 제목·소제목이 꼴 검사에 걸렸습니다 — 고쳐서 다시 올린다\n${hits.map((h) => `「${h.match}」 ${h.sentence}\n  → ${h.rule.why}`).join("\n")}`);
+}
+
+/** 소제목과 본문이 같은 말을 두 번 하는 곳, 조건을 걸고 뜻밖의 결과를 붙인 소제목 (scripts/flavor-rule.ts headingProblems, 12/30) */
+export function headingGate(what: string, ko: string) {
+  const problems = headingProblems(ko);
+  if (problems.length) throw new Error(`${what} 소제목을 고쳐서 다시 올린다\n${problems.map((p) => `${p.sentence}\n  → ${p.why}`).join("\n")}`);
 }
 
 /** 글마다 되풀이되는 첫 문단(scripts/repeat-intro.ts) — 채널 소개, "~에 ~를 올렸습니다"로 시작하기, 지난 글과 같은 문장 (12/28) */

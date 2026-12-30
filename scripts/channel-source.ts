@@ -57,7 +57,7 @@ import { recentDevlogShapes } from "./recent-shapes";
 import { recentOpenings } from "./repeat-intro";
 import { headingsOf, postShapeHits, titlesBefore } from "./post-shape";
 import { checkSafety } from "./safety";
-import { highlightGate, repeatGate, shapeGate, styleGate } from "./session-gates";
+import { headingGate, highlightGate, repeatGate, shapeGate, styleGate } from "./session-gates";
 import { writeRunSection } from "./run-log";
 import { channelFigures, channelImages, splitStacked } from "./channel-pictures";
 
@@ -177,6 +177,7 @@ async function post(slug: string, file: string) {
   styleGate("채널로그", d.title, d.summary, d.ko, d.titleEn, d.summaryEn, d.en, ...captionsEn, ...reactionCaptionsEn, ...reactionIntentsEn, ...worklogEn, ...picTexts);
   highlightGate("채널로그", d.ko, d.en);
   repeatGate("채널로그", "channel", slug, date, d.ko, d.en);
+  headingGate("채널로그", d.ko);
   shapeGate("채널로그", postShapeHits({ title: d.title, titleEn: d.titleEn, headings: headingsOf(d.ko) }, titlesBefore(date), titlesBefore(date, { en: true })));
   const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...captionsEn, ...m.reactions.map((r) => r.intent ?? ""), ...reactionCaptionsEn, ...reactionIntentsEn, ...worklogEn, ...picTexts].join("\n\n"));
   if (out.flags.length) throw new Error(`안전 검사에 걸렸습니다: ${out.flags.join(", ")} — 고쳐서 다시 올린다`);

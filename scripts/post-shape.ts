@@ -9,6 +9,7 @@
  *  - 제목의 끝맺음(마지막 단어)이나 틀("~게 했습니다", "~던 것을 고쳤습니다")이 최근 제목 8편 중 2편 이상과 같은가
  *    — 방문자는 홈에서 모든 프로젝트·채널·실험실의 글을 한 줄로 보므로 갈래를 가리지 않는다
  *  - 한 글의 소제목 셋 이상이 같은 단어로 끝나는가
+ *  - 소제목과 아래 본문이 같은 말을 두 번 하는가 (12/30, 파일을 검사할 때만. 밤 실행은 글을 숨기지 않고 다시 쓰기에서 고친다)
  *
  * 밤 실행은 걸린 글을 표현 검사와 같이 숨긴 채 쓰고(scripts/style-hold.ts), 세션이 올리는 랩로그·리서치와
  * 손으로 새로 올리는 content/ 글(pre-commit)은 거절한다. 글을 쓰기 전에는 많이 쓴 끝맺음을 지시문에 넣는다.
@@ -19,6 +20,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { headingProblems } from "./flavor-rule";
 import type { StyleHit } from "./korean-style";
 
 const CONTENT = path.join(process.cwd(), "content");
@@ -213,7 +215,11 @@ export function postShapeHits(post: { title: string; titleEn?: string; headings?
 export function fileShapeHits(file: string): StyleHit[] {
   const p = readPost(file);
   if (!p) return [];
-  return postShapeHits(p, titlesBefore(p.date, { file, at: p.at }), titlesBefore(p.date, { file, at: p.at, en: true }));
+  const ko = matter(fs.readFileSync(file, "utf8")).content.split("<!-- en -->")[0];
+  const echoes = headingProblems(ko).map(
+    (h): StyleHit => ({ rule: { id: "소제목", re: /./, level: "strong", why: h.why }, match: h.sentence, sentence: "", line: 1 }),
+  );
+  return [...postShapeHits(p, titlesBefore(p.date, { file, at: p.at }), titlesBefore(p.date, { file, at: p.at, en: true })), ...echoes];
 }
 
 /** 글 지시문에 넣는 줄 — 최근 제목에서 많이 쓴 끝맺음·틀을 미리 알려 준다 */
