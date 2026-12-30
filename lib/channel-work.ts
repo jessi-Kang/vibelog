@@ -8,6 +8,7 @@
  * 숨긴 채널과 숨긴 기록도 센다. 숨긴 프로젝트의 커밋처럼 시각만 나가고 이름과 문장은 나가지 않는다.
  */
 import { list } from "@vercel/blob";
+import { readBlobJson } from "./blob-json";
 import type { StoredChannelRecord } from "./channel-record";
 import { allChannels, channelOf } from "./channels";
 import { worklogSlug } from "./worklog";
@@ -48,16 +49,7 @@ export async function channelWorkTimes(since: string): Promise<string[]> {
         for (const b of page.blobs) if (b.pathname.endsWith(".json") && b.uploadedAt.getTime() >= uploadedFrom) urls.push(b.url);
         cursor = page.hasMore ? page.cursor : undefined;
       } while (cursor);
-      return Promise.all(
-        urls.map(async (url) => {
-          try {
-            const res = await fetch(url, { signal: AbortSignal.timeout(8_000) });
-            return res.ok ? ((await res.json()) as WorkRecord) : null;
-          } catch {
-            return null;
-          }
-        }),
-      );
+      return Promise.all(urls.map((url) => readBlobJson<WorkRecord>(url)));
     }),
   );
   return workTimes(records.flat().filter((r): r is WorkRecord => typeof r?.key === "string"), since);

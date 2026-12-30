@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import type { ChannelCard, ChannelPostRef, LabCard, LabNoteRef, Project, RunLog, ShortsMeta } from "@/lib/content";
 import type { LabResearchCard, PendingNote } from "@/lib/lab-sources";
 import { sharedFetch } from "@/lib/shared-fetch";
+import { ownBrowser } from "@/lib/track";
 import { fetchNotes } from "./notify-bell";
 import { readCache, writeCache } from "@/lib/session-cache";
 import { useLang } from "./lang";
@@ -58,6 +59,8 @@ export interface PrivateData {
   /** 숨긴 실험실 주제와 글을 숨긴 공개 주제의 칸 — 채널 칸과 같다 */
   lab?: (LabCard & { hiddenTopic?: boolean })[];
   run: RunLog | null;
+  /** 앞서 읽어 둔 값 — 새 값을 한 번 더 받는다 (lib/kept.ts) */
+  stale?: boolean;
 }
 
 let last: PrivateData | null = null;
@@ -65,23 +68,38 @@ let last: PrivateData | null = null;
  * 올린 메모가 새로 고치기 전까지 실험실에 나오지 않았다 (12/14) */
 const share = sharedFetch<PrivateData | null>(20_000);
 
+const listeners = new Set<(d: PrivateData | null) => void>();
+
+const fetchPrivate = (fresh = false): Promise<PrivateData | null> =>
+  fetch(`/api/private${fresh ? "?fresh=1" : ""}`, { cache: "no-store" }).then((r) => (r.ok ? (r.json() as Promise<PrivateData>) : r.status === 404 ? null : last));
+
+function keep(d: PrivateData | null) {
+  last = d;
+  writeCache("private", d);
+}
+
 function load(): Promise<PrivateData | null> {
   return share("private", () =>
-    fetchNotes()
+    // 관리자로 로그인한 적이 있는 브라우저는 알림 답을 기다리지 않고 바로 묻는다 — 로그아웃했으면 404가 온다 (12/31)
+    (ownBrowser() ? Promise.resolve({ admin: true }) : fetchNotes())
       .then((n) =>
         // 알림 요청이 실패했으면(null) 관리자가 아니라고 정하지 않는다 — 앞서 받은 값을 그대로 둔다
         !n
           ? (last ?? readCache<PrivateData>("private"))
           : n.admin
-            ? fetch("/api/private", { cache: "no-store" }).then((r) =>
-                r.ok ? (r.json() as Promise<PrivateData>) : r.status === 404 ? null : last,
-              )
+            ? fetchPrivate()
             : null,
       )
       .catch(() => last)
       .then((d) => {
-        last = d;
-        writeCache("private", d);
+        keep(d);
+        if (d?.stale)
+          void fetchPrivate(true)
+            .then((next) => {
+              keep(next);
+              for (const l of listeners) l(next);
+            })
+            .catch(() => {});
         return d;
       }),
   );
@@ -100,8 +118,10 @@ export function usePrivate(): PrivateData | null {
     void load().then((d) => {
       if (!dead) setData(d);
     });
+    listeners.add(setData);
     return () => {
       dead = true;
+      listeners.delete(setData);
     };
   }, []);
   return data;

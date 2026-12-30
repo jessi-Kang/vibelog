@@ -42,16 +42,20 @@ export async function GET() {
     // 하루 50개씩 끼어 이번 주가 584개, 잔디가 새벽까지 칠해졌다 (10/16).
     // 한 주치 시각 목록 하나에서 오늘 줄과 이번 주 수를 같이 센다
     // 한 레포를 못 읽어도(토큰 권한·비공개) 나머지는 센다 — 하나 때문에 통계 전체가 저장값으로 떨어지지 않게
+    let failed = 0;
     const week = (
       await Promise.all(
         repos.map(({ repo, branch }) =>
           humanTimesSince(repo, weekStart, branch).catch((e) => {
             console.error(`[commits] ${repo}: ${e instanceof Error ? e.message : e}`);
+            failed++;
             return [] as string[];
           }),
         ),
       )
     ).flat();
+    // 하나도 못 읽었으면 0이 아니라 "못 셌다"이다 — 0을 내면 화면의 저장값이 0으로 바뀐다 (12/31)
+    if (repos.length > 0 && failed === repos.length) throw new Error("레포를 하나도 읽지 못했습니다");
     const todayStart = new Date(midnight).getTime();
     const times = week.filter((t) => new Date(t).getTime() >= todayStart);
     const body: LiveCounts = {

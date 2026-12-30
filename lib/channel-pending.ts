@@ -9,6 +9,7 @@
  * 여기서는 공개된 게시물에 이미 있는 것(주소·시각·사본 그림·영상·캡션 첫 줄)만 골라 내보낸다.
  */
 import { list } from "@vercel/blob";
+import { readBlobJson } from "./blob-json";
 import { recordKey, type StoredChannelRecord } from "./channel-record";
 import { blobImage, getDevlogs, type ChannelPostRef } from "./content";
 import { platformUrl } from "./channels";
@@ -40,13 +41,29 @@ export function pendingPost(r: StoredChannelRecord): ChannelPostRef {
 /** 같은 게시물인가 — 주소가 있으면 주소로, 없으면 올린 시각으로 */
 export const postId = (p: Pick<ChannelPostRef, "permalink" | "postedAt">) => p.permalink ?? p.postedAt;
 
-/**
- * hidden: "skip"(기본)은 관리자가 하나씩 숨긴 게시물을 빼고, "only"는 그것만 준다 (관리자 화면 — app/api/private)
- */
-export async function pendingChannelPosts(slug: string, hidden: "skip" | "only" = "skip"): Promise<ChannelPostRef[]> {
-  // 글에 이미 들어간 게시물 — 숨긴 글 것도 뺀다 (관리자에게는 /api/private가 따로 준다)
-  const logged = getDevlogs(slug, { all: true }).flatMap((d) => d.channel?.posts ?? []);
-  const seen = new Set(logged.map(postId));
+/** 저장소에서 읽은 게시물 한 건 — link는 기록에 적힌 주소 그대로 (숨김과 지운 게시물을 가릴 때만 쓰고 내보내지 않는다) */
+export interface PendingRecord {
+  post: ChannelPostRef;
+  link?: string;
+}
+
+/** 글에 이미 들어간 게시물 — 숨긴 글 것도 뺀다 (관리자에게는 /api/private가 따로 준다) */
+const loggedPosts = (slug: string) => getDevlogs(slug, { all: true }).flatMap((d) => d.channel?.posts ?? []);
+
+/** 한 번 읽은 기록 — 고친 기록은 새 주소로 올라오므로(lib/channel-store.ts) 같은 주소의 내용은 바뀌지 않는다 */
+const readOnce = new Map<string, StoredChannelRecord>();
+
+async function readRecord(url: string): Promise<StoredChannelRecord | null> {
+  const had = readOnce.get(url);
+  if (had) return had;
+  const r = await readBlobJson<StoredChannelRecord>(url);
+  if (r) readOnce.set(url, r);
+  return r;
+}
+
+/** 저장소에서 바로 읽은 게시물 — 글에 들어간 것은 빼고, 하나씩 숨긴 것은 아직 거르지 않았다 */
+export async function readPendingPosts(slug: string): Promise<PendingRecord[]> {
+  const logged = loggedPosts(slug);
   const loggedKeys = new Set(logged.filter((p) => p.permalink).map((p) => recordKey({ permalink: p.permalink, postedAt: p.postedAt, caption: "" })));
 
   const blobs: { pathname: string; url: string }[] = [];
@@ -58,22 +75,24 @@ export async function pendingChannelPosts(slug: string, hidden: "skip" | "only" 
   } while (cursor);
 
   // 글에 들어간 기록은 열어 보지 않는다 — 기록이 쌓여도 요청마다 읽는 파일은 아직 글이 안 된 것뿐이다
-  const todo = blobs.filter((b) => b.pathname.endsWith(".json") && !loggedKeys.has(keyOf(b.pathname))).slice(-50);
-  const records = await Promise.all(
-    todo.map(async (b) => {
-      try {
-        const res = await fetch(b.url, { signal: AbortSignal.timeout(8_000) });
-        return res.ok ? ((await res.json()) as StoredChannelRecord) : null;
-      } catch {
-        return null;
-      }
-    }),
-  );
+  // 개수로 자르지 않는다 — 열쇠가 해시라 목록이 시간순이 아니어서, 50개로 자르면 아무 게시물이나 빠진다 (12/31)
+  const todo = blobs.filter((b) => b.pathname.endsWith(".json") && !loggedKeys.has(keyOf(b.pathname)));
+  const records = await Promise.all(todo.map((b) => readRecord(b.url)));
+  return records
+    .filter((r): r is StoredChannelRecord => r !== null && r.channel === slug && typeof r.postedAt === "string")
+    .map((r) => ({ post: pendingPost(r), ...(r.permalink ? { link: r.permalink } : {}) }));
+}
+
+/**
+ * hidden: "skip"(기본)은 관리자가 하나씩 숨긴 게시물을 빼고, "only"는 그것만 준다 (관리자 화면 — app/api/private).
+ * records에 앞서 읽어 둔 것(lib/kept.ts)을 넘기면 저장소를 읽지 않는다 — 글에 들어간 것과 숨긴 것은 지금 값으로 다시 거른다
+ */
+export async function pendingChannelPosts(slug: string, hidden: "skip" | "only" = "skip", records?: PendingRecord[]): Promise<ChannelPostRef[]> {
+  const seen = new Set(loggedPosts(slug).map(postId));
   const out = new Map<string, ChannelPostRef>();
-  for (const r of records) {
-    if (!r || r.channel !== slug || typeof r.postedAt !== "string" || isRemovedPost(slug, r.permalink)) continue;
-    if (isHiddenChannelPost(slug, shortcode(r.permalink)) !== (hidden === "only")) continue;
-    const p = pendingPost(r);
+  for (const { post: p, link } of records ?? (await readPendingPosts(slug))) {
+    if (isRemovedPost(slug, link)) continue;
+    if (isHiddenChannelPost(slug, shortcode(link)) !== (hidden === "only")) continue;
     if (Number.isNaN(Date.parse(p.postedAt)) || seen.has(postId(p))) continue;
     // 다시 뜬 기록과 옛 기록이 잠깐 같이 있으면 사본이 있는 쪽을 쓴다 (channel-media-repair.ts)
     const prev = out.get(postId(p));

@@ -21,6 +21,7 @@ import { ChannelPostsGrid, POST_KINDS, postKind, type GridPost } from "./channel
 import { ShortsGrid } from "./shorts-grid";
 import { HiddenCount, usePrivate, type PrivateDevlog } from "./private-data";
 import { livePostId, useLiveChannelPosts } from "./live-channel-posts";
+import { useChannelSnapshot } from "./channel-snapshot";
 import { useLiveWorklog } from "./worklog-list";
 
 export type HiddenKind = "logs" | "dayLogs" | "channelPosts" | "shorts" | "labNotes" | "labResearch" | "worklog";
@@ -31,7 +32,9 @@ function useHidden(repo: string, on: boolean, live = false) {
   const priv = usePrivate();
   const fresh = useLiveChannelPosts(live ? repo : undefined);
   // 작업 기록 — 아직 글에 들어가지 않은 것. 페이지에 이미 그린 기록은 받은 목록에 없다 (lib/worklog-pending.ts)
-  const worklog = useLiveWorklog(live ? repo : undefined);
+  // 받기 전 숫자는 페이지를 그릴 때 센 것 — 0에서 시작하면 탭 숫자가 1–2초 뒤에 크게 바뀌었다 (12/31)
+  const snap = useChannelSnapshot();
+  const worklog = useLiveWorklog(live ? repo : undefined).items?.length ?? (live ? snap?.worklog : undefined) ?? 0;
   const posts: PrivateDevlog[] = on ? (priv?.devlogs ?? []).filter((d) => d.repo === repo && d.hiddenBy === "post") : [];
   const shorts: ShortsMeta[] = on ? (priv?.shorts ?? []).filter((s) => s.repo === repo && (s.hiddenBy === "post" || s.hiddenBy === "short")) : [];
   // 하나씩 숨긴 게시물 — 글째 숨긴 것은 posts가 이미 담는다
@@ -43,7 +46,7 @@ function useHidden(repo: string, on: boolean, live = false) {
   const labNotes = (pend?.notes.length ?? 0) + (on ? (priv?.hiddenLabNotes ?? []).filter((n) => n.repo === repo).length : 0);
   const count = (kind: HiddenKind) =>
     kind === "worklog"
-      ? worklog.length
+      ? worklog
       : kind === "labNotes"
       ? labNotes
       : kind === "labResearch"

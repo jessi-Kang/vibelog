@@ -4,6 +4,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ChannelView } from "@/components/channel-view";
+import { channelSnapshot } from "@/lib/channel-snapshot";
 import { getDevlogs } from "@/lib/content";
 import { allChannels, channelOf } from "@/lib/channels";
 import { isHiddenChannel } from "@/lib/visibility";
@@ -15,8 +16,9 @@ interface Props {
 }
 
 export const dynamicParams = false;
-// 디자인 가이드 탭은 다른 레포의 문서를 읽는다 — 10분마다 새로 그려 그 레포 커밋이 배포 없이 반영된다
-export const revalidate = 600;
+// 5분마다 새로 그려 새 게시물과 작업 기록 수를 처음부터 맞게 넣는다 (lib/channel-snapshot.ts, 12/31).
+// 디자인 가이드 탭이 읽는 다른 레포의 문서는 10분 보관이 따로 있다 (lib/design-docs.ts)
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return allChannels()
@@ -53,5 +55,5 @@ export default async function ChannelTabPage({ params }: Props) {
   const f = find(slug, tab);
   if (!f) notFound();
   const designDocs = tab === "design" ? await getDesignDocs(slug) : undefined;
-  return <ChannelView channel={f.c} logs={getDevlogs(slug).filter((d) => d.channel)} tab={tab} designDocs={designDocs} />;
+  return <ChannelView channel={f.c} snapshot={await channelSnapshot(slug)} logs={getDevlogs(slug).filter((d) => d.channel)} tab={tab} designDocs={designDocs} />;
 }

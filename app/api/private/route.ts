@@ -10,7 +10,9 @@
 import { type ChannelPostRef, type LabNoteInfo, fmtShort, inReview, getChannelCards, getDevlogs, getLabCards, getProjects, getRunLog, getShorts } from "@/lib/content";
 import { isHiddenChannel, isHiddenChannelPost, isHiddenLabNote, isHiddenLabTopic, isHiddenPost, isHiddenShort, overrideOf } from "@/lib/visibility";
 import { shortcode } from "@/lib/channel-insights";
-import { pendingChannelPosts } from "@/lib/channel-pending";
+import { pendingChannelPosts, readPendingPosts } from "@/lib/channel-pending";
+import { kept, wantsFresh } from "@/lib/kept";
+import { readPending, readReviewLogs } from "@/lib/lab-blob";
 import { hasBlob } from "@/lib/channel-store";
 import { allChannels } from "@/lib/channels";
 import { allLabTopics } from "@/lib/lab";
@@ -24,22 +26,38 @@ import { viewer } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+// 저장소 읽기 셋 — 앞서 읽어 둔 값을 먼저 주고 지난 값이면 브라우저가 `?fresh=1`로 한 번 더 받는다 (lib/kept.ts, 12/31)
+const keptReviews = kept("lab-review", 20, () => readReviewLogs());
+const keptSources = kept("lab-pending", 20, (topic: string) => readPending(topic));
+const keptPosts = kept("private-posts", 60, readPendingPosts);
+
+export async function GET(req: Request) {
   const v = hasDb() ? await viewer() : null;
   if (!v?.isAdmin) return new Response(null, { status: 404, headers: { "cache-control": "private, no-store" } });
 
   const all = { all: true };
+  const fresh = wantsFresh(req);
+  let stale = false;
+  const take = async <T,>(p: Promise<{ value: T; stale: boolean }>): Promise<T> => {
+    const k = await p;
+    stale ||= k.stale;
+    return k.value;
+  };
   // Blob을 읽는 셋은 서로 기다리지 않게 먼저 띄운다 — 차례로 읽던 때는 관리자 화면이 몇 초씩 늦게 채워졌다 (12/14)
-  const reviewsP = reviewLogs();
+  const reviewsP = reviewLogs(() => take(keptReviews([], fresh)));
   // 주제마다 Blob 소스 읽기는 검수 중인 글을 기다리지 않고 바로 시작한다
   const labPendingP = Promise.all(
-    allLabTopics().map(async (t) => [t.slug, await pendingSources(t.slug, reviewsP).catch(() => ({ notes: [], research: [] }))] as const),
+    allLabTopics().map(async (t) => [t.slug, await pendingSources(t.slug, reviewsP, (topic) => take(keptSources([topic], fresh))).catch(() => ({ notes: [], research: [] }))] as const),
   ).then((x) => Object.fromEntries(x));
   const pendingPostsP = hasBlob()
     ? Promise.all(
         allChannels()
           .filter((c) => !isHiddenChannel(c.slug) && !c.slug.startsWith("test-"))
-          .map((c) => pendingChannelPosts(c.slug, "only").then((ps) => ps.map((p) => ({ ...p, repo: c.slug })), () => [])),
+          .map((c) =>
+            take(keptPosts([c.slug], fresh))
+              .then((records) => pendingChannelPosts(c.slug, "only", records))
+              .then((ps) => ps.map((p) => ({ ...p, repo: c.slug })), () => []),
+          ),
       ).then((x) => x.flat())
     : Promise.resolve([]);
   const projects = getProjects(all)
@@ -141,7 +159,7 @@ export async function GET() {
   // 아직 공개된 랩로그에 들어가지 않은 실험실 소스 — 채팅에서 받아 Blob에 적은 즉시 관리자에게만 보인다 (12/13)
   const labPending = await labPendingP;
   return Response.json(
-    { projects, devlogs, shorts, channels, lab, hiddenChannelPosts, hiddenLabNotes, labPending, run: getRunLog(all) },
+    { projects, devlogs, shorts, channels, lab, hiddenChannelPosts, hiddenLabNotes, labPending, run: getRunLog(all), stale },
     { headers: { "cache-control": "private, no-store" } },
   );
 }

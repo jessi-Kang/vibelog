@@ -6,6 +6,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ChannelView } from "@/components/channel-view";
+import { channelSnapshot } from "@/lib/channel-snapshot";
 import { getDevlogs } from "@/lib/content";
 import { channelOf } from "@/lib/channels";
 import { hasDb } from "@/lib/db";
@@ -21,5 +22,5 @@ export default async function PrivateChannelPage({ params }: { params: Promise<{
   const { slug } = await params;
   const channel = channelOf(slug);
   if (!channel || !isHiddenChannel(slug)) notFound();
-  return <ChannelView channel={channel} logs={getDevlogs(slug, { all: true }).filter((d) => d.channel)} hidden />;
+  return <ChannelView channel={channel} snapshot={await channelSnapshot(slug)} logs={getDevlogs(slug, { all: true }).filter((d) => d.channel)} hidden />;
 }

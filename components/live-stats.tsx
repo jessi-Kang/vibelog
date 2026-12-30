@@ -8,27 +8,30 @@
 import { useEffect, useState } from "react";
 import type { RepoStats } from "@/app/api/repo-stats/route";
 import { fmtNum, humanizeLastActive } from "@/lib/format";
+import { freshAfter } from "@/lib/fresh-fetch";
 import { sharedFetch } from "@/lib/shared-fetch";
 import { useLang } from "./lang";
 
 /** 서버 캐시와 같은 5분 — 지나면 페이지를 옮길 때 다시 받는다 */
-const share = sharedFetch<RepoStats>(5 * 60_000);
+const share = sharedFetch<RepoStats | null>(5 * 60_000);
 
-async function fetchStats(slug: string): Promise<RepoStats> {
-  const res = await fetch(`/api/repo-stats?slug=${encodeURIComponent(slug)}`);
-  if (!res.ok) throw new Error(`repo-stats ${res.status}`);
-  return (await res.json()) as RepoStats;
+/** 못 받으면 null — 저장값을 그대로 쓴다 */
+function loadStats(slug: string, fresh: boolean): Promise<RepoStats | null> {
+  const query = `slug=${encodeURIComponent(slug)}${fresh ? "&fresh=1" : ""}`;
+  return share(query, () =>
+    fetch(`/api/repo-stats?${query}`)
+      .then((r) => (r.ok ? (r.json() as Promise<RepoStats>) : null))
+      .catch(() => null),
+  );
 }
 
 function useRepoStats(slug: string): RepoStats | null {
   const [stats, setStats] = useState<RepoStats | null>(null);
   useEffect(() => {
     let dead = false;
-    share(slug, () => fetchStats(slug))
-      .then((s) => {
-        if (!dead) setStats(s);
-      })
-      .catch(() => {}); // 실패한 요청은 sharedFetch가 지워 다음 방문에서 다시 묻는다
+    void freshAfter((fresh) => loadStats(slug, fresh), (s) => {
+      if (!dead) setStats(s);
+    });
     return () => {
       dead = true;
     };

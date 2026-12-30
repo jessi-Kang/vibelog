@@ -30,6 +30,8 @@ import { isRemovedCode } from "@/lib/channel-removed";
 import { WorklogList } from "@/components/worklog-list";
 import { worklogSlug, type WorklogItem } from "@/lib/worklog";
 import type { ChannelPostRef, DevlogEntry } from "@/lib/content";
+import { ChannelSnapshotProvider } from "@/components/channel-snapshot";
+import type { ChannelSnapshot } from "@/lib/channel-snapshot";
 import { DesignGuide } from "@/components/design-guide";
 import { hasDesignDocs, type DesignDoc } from "@/lib/design-docs";
 
@@ -40,6 +42,7 @@ export function ChannelView({
   hidden = false,
   tab,
   designDocs,
+  snapshot,
 }: {
   channel: ChannelInfo;
   logs: DevlogEntry[];
@@ -47,6 +50,8 @@ export function ChannelView({
   tab?: string;
   /** 디자인 가이드 탭 주소에서만 서버가 미리 읽어 넣는다 — 다른 탭에서는 탭을 열 때 받는다 */
   designDocs?: DesignDoc[];
+  /** 글이 안 된 새 게시물과 작업 기록 수 — 페이지를 그릴 때 읽은 것 */
+  snapshot?: ChannelSnapshot;
 }) {
   // 숨긴 채널은 관리자 전용 주소(/private/channels/<slug>)에서 열리고, 글도 /private/p/…로 간다
   const href = (d: DevlogEntry) => (hidden ? `/private${postPath(d)}` : postPath(d));
@@ -190,6 +195,7 @@ export function ChannelView({
 
   return (
     <PageContainer>
+      <ChannelSnapshotProvider value={snapshot}>
       <AsideLayout
         asideClassName="lg:flex lg:flex-col lg:gap-4"
         aside={
@@ -257,6 +263,7 @@ export function ChannelView({
           ]}
         />
       </AsideLayout>
+      </ChannelSnapshotProvider>
     </PageContainer>
   );
 }

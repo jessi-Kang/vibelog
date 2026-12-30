@@ -10,6 +10,7 @@ import type { ChannelPostRef } from "@/lib/content";
 import type { LiveStats } from "@/lib/channel-live";
 import { shortcode } from "@/lib/channel-insights";
 import { fmtNum } from "@/lib/format";
+import { freshAfter } from "@/lib/fresh-fetch";
 import { sharedFetch } from "@/lib/shared-fetch";
 import { useLang } from "./lang";
 import { useLiveChannelPosts } from "./live-channel-posts";
@@ -17,19 +18,24 @@ import { useLiveHidden } from "./live-hidden";
 import { usePrivate } from "./private-data";
 
 const POST_COLOR = ["var(--color-line-strong)", "var(--color-post-1)", "var(--color-post-2)", "var(--color-post-3)", "var(--color-post-4)"];
-const share = sharedFetch<LiveStats | null>(60_000);
+const share = sharedFetch<(Partial<LiveStats> & { stale?: boolean }) | null>(60_000);
 
 function useLiveStats(slug: string): LiveStats | null | undefined {
   const [stats, setStats] = useState<LiveStats | null | undefined>(undefined);
   useEffect(() => {
     let dead = false;
-    void share(slug, () =>
-      fetch(`/api/channel-live/${encodeURIComponent(slug)}`)
-        .then((r): Promise<Partial<LiveStats>> | Partial<LiveStats> => (r.ok ? r.json() : {}))
-        .then((d) => (typeof d.at === "string" && Array.isArray(d.videos) ? (d as LiveStats) : null))
-        .catch(() => null),
-    ).then((d) => {
-      if (!dead) setStats(d);
+    const load = (fresh: boolean) => {
+      const path = `${encodeURIComponent(slug)}${fresh ? "?fresh=1" : ""}`;
+      return share(path, () =>
+        fetch(`/api/channel-live/${path}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null),
+      );
+    };
+    void freshAfter(load, (d) => {
+      if (!dead) setStats(typeof d.at === "string" && Array.isArray(d.videos) ? (d as LiveStats) : null);
+    }).then((ok) => {
+      if (!dead && !ok) setStats(null);
     });
     return () => {
       dead = true;
