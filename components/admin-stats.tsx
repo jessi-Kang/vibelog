@@ -6,9 +6,9 @@
  * 읽은 문장은 값이 적을 때(방문 20 미만 등) 쓰지 않는다 — 적은 값으로 단정하지 않으려고.
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import type { DayRow, Stats, StatRange } from "@/lib/stats";
+import type { DayRow, PageDetail, PageRow, Stats, StatRange } from "@/lib/stats";
 import { fmtNum } from "@/lib/format";
-import { ChevronDown, InfoIcon, SEG_WRAP, segBtn } from "./ui";
+import { Arrow, ChevronDown, ChevronRight, InfoIcon, SEG_WRAP, XMark, segBtn } from "./ui";
 
 const RANGES: StatRange[] = [7, 30, 90, 0];
 const MIN_READ = 20; // 읽은 문장을 쓰는 최소 방문 수
@@ -637,12 +637,145 @@ function Heat({ s }: { s: Stats }) {
 
 // ── 페이지 산점도 ─────────────────────────────────────
 
+/** 눌러서 보는 페이지 하나의 기록 — 어디서 왔고, 어디까지 읽었고, 읽은 뒤 어디로 갔나 (12/30) */
+function DetailBars({ title, rows, total }: { title: string; rows: { label: string; n: number; href?: string }[]; total: number }) {
+  return (
+    <div className="min-w-0">
+      <h4 className="m-0 mb-2 text-sm font-semibold text-ink">{title}</h4>
+      {rows.length ? (
+        <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+          {rows.map((r) => (
+            <li key={r.label} className="grid grid-cols-[minmax(0,46%)_1fr] items-center gap-3 text-xs">
+              <span className="text-ink-soft">
+                {r.label}
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="h-2 flex-1 overflow-hidden rounded bg-line">
+                  <span className="block h-full rounded bg-accent" style={{ width: `${Math.min(1, ratio(r.n, total)) * 100}%` }} />
+                </span>
+                <span className="w-9 flex-none text-right tabular-nums text-ink">{pctText(Math.min(1, ratio(r.n, total)))}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="m-0 text-xs text-muted">없음</p>
+      )}
+    </div>
+  );
+}
+
+function PageDetailView({ row, days, titleId, onClose }: { row: PageRow; days: StatRange; titleId?: string; onClose?: () => void }) {
+  const [d, setD] = useState<PageDetail | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    setFailed(false);
+    fetch(`/api/private/stats?days=${days}&page=${encodeURIComponent(row.path)}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((j: PageDetail) => alive && setD(j))
+      .catch(() => alive && setFailed(true));
+    return () => {
+      alive = false;
+    };
+  }, [row.path, days]);
+  const sec = ratio(row.sec, row.leaves);
+  const end = ratio(row.ends, row.people);
+  const cur = d?.path === row.path ? d : null;
+  // 연 사람이 적으면 평균과 비교하지 않는다 — 한두 명이 오래 본 것을 잘된 글로 읽게 된다
+  const avg = row.people >= 10 ? cur?.avg : null;
+  const cells: [string, string, string | null, boolean][] = [
+    ["방문", fmtNum(row.people), null, true],
+    ["평균 본 시간", duration(sec), avg ? `글 평균 ${duration(avg.sec)}` : null, !avg || sec >= avg.sec],
+    ["끝까지 읽음", pctText(end), avg ? `글 평균 ${pctText(avg.end)}` : null, !avg || end >= avg.end],
+  ];
+  return (
+    <div className="flex min-w-0 flex-col gap-5">
+      <div>
+        <div className="flex items-start justify-between gap-3">
+          <h3 id={titleId} className="m-0 text-base font-semibold leading-[1.5] text-ink">
+            {row.title ?? row.label}
+          </h3>
+          {onClose && (
+            <button type="button" onClick={onClose} aria-label="닫기" className="hit relative mt-0.5 flex size-6 flex-none items-center justify-center rounded text-muted hover:text-ink">
+              <XMark size={18} />
+            </button>
+          )}
+        </div>
+        <div className="mt-0.5 flex flex-wrap items-center gap-x-4 text-xs text-muted">
+          {row.title && <span>{row.label}</span>}
+          <a href={row.path} target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center gap-1 text-accent hover:underline">
+            페이지 열기 <Arrow dir="out" />
+          </a>
+        </div>
+        <dl className="m-0 mt-1 grid grid-cols-3 rounded-lg border border-line">
+          {cells.map(([name, value, cmp, good], i) => (
+            <div key={name} className={`min-w-0 border-line px-2.5 py-3 md:px-3 ${i ? "border-l" : ""}`}>
+              <dt className="text-xs text-ink-soft">{name}</dt>
+              <dd className={`m-0 mt-0.5 whitespace-nowrap text-base font-bold tabular-nums md:text-lg ${good ? "text-ink" : "text-warn"}`}>{value}</dd>
+              {cmp && <dd className="m-0 text-xs text-muted">{cmp}</dd>}
+            </div>
+          ))}
+        </dl>
+      </div>
+      {failed ? (
+        <p className="m-0 text-sm text-muted">기록을 불러오지 못했습니다.</p>
+      ) : !cur ? (
+        <p className="m-0 min-h-[480px] text-sm text-muted">불러오는 중</p>
+      ) : (
+        <>
+          <DetailBars title="읽은 깊이" total={cur.people} rows={[25, 50, 75, 100].map((p, i) => ({ label: p === 100 ? "끝까지" : `${p}% 지점`, n: cur.depth[i] }))} />
+          <DetailBars title="들어온 곳" total={cur.people} rows={cur.from} />
+          <DetailBars title="읽은 뒤 간 곳" total={cur.people} rows={cur.next} />
+          <p className="m-0 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-3 text-xs text-ink-soft [&_b]:ml-1 [&_b]:font-semibold [&_b]:tabular-nums [&_b]:text-ink">
+            <span>
+              영상·사진 연 방문<b>{fmtNum(cur.media)}</b>
+            </span>
+            <span>
+              공유<b>{fmtNum(cur.shares)}</b>
+            </span>
+            <span>
+              바깥 링크 누름<b>{fmtNum(cur.outs)}</b>
+            </span>
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
+
 function PagesScatter({ s }: { s: Stats }) {
+  const [onlyPosts, setOnlyPosts] = useState(true);
+  const [picked, setPicked] = useState<string | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const list = onlyPosts ? s.posts : s.pages;
+  const open = list.find((p) => p.path === picked) ?? null;
+  const show = (path: string) => {
+    setPicked(path);
+    dialog.current?.showModal();
+  };
   // 점이 겹치면 뒤에 깔린 점이 안 보인다 — 점이나 아래 목록 줄에 올린 것을 맨 앞으로 꺼내 그린다 (12/19)
   const [hot, setHot] = useState<number | null>(null);
-  const pages = s.pages.slice(0, 8);
-  if (!pages.length) return <Empty />;
-  const pts = pages.map((p) => ({ ...p, avg: ratio(p.sec, p.leaves), read: ratio(p.ends, p.people) }));
+  const pages = list.slice(0, 8);
+  const toggle = (
+    <div role="group" aria-label="보는 페이지" className={`${SEG_WRAP} mb-4`}>
+      {[true, false].map((v) => (
+        <button key={String(v)} type="button" aria-pressed={onlyPosts === v} onClick={() => setOnlyPosts(v)} className={segBtn(onlyPosts === v)}>
+          {v ? "글" : "전체 페이지"}
+        </button>
+      ))}
+    </div>
+  );
+  if (!pages.length)
+    return (
+      <>
+        {toggle}
+        <Empty />
+      </>
+    );
+  // 점은 많이 열린 8개까지, 목록은 12개까지
+  const rows = list.map((p) => ({ ...p, avg: ratio(p.sec, p.leaves), read: ratio(p.ends, p.people) }));
+  const pts = rows.slice(0, 8);
   const allSec = pts.reduce((a, p) => a + p.sec, 0);
   const allLeaves = pts.reduce((a, p) => a + p.leaves, 0);
   const ax = ratio(allSec, allLeaves);
@@ -654,12 +787,13 @@ function PagesScatter({ s }: { s: Stats }) {
   const xm = Math.max(60, Math.ceil((Math.max(...pts.map((p) => p.avg), ax) * 1.15) / 60) * 60);
   const ym = Math.min(1, Math.max(0.2, Math.ceil((Math.max(...pts.map((p) => p.read), ay) * 1.1) / 0.2) * 0.2));
   const maxViews = Math.max(...pts.map((p) => p.views));
-  const enough = pts.filter((p) => p.people >= 10);
+  const enough = pts.filter((p) => p.people > 10);
   const bestRead = enough.length >= 2 ? enough.reduce((a, b) => (b.read > a.read ? b : a)) : null;
   const most = pts[0];
   const xStep = xm <= 180 ? 60 : xm <= 600 ? 120 : 300;
   return (
     <>
+      {toggle}
       <Measured minH={240}>
         {(w) => {
           const h = w < 520 ? 240 : 300;
@@ -711,9 +845,9 @@ function PagesScatter({ s }: { s: Stats }) {
                 const cx = Math.min(w - pr - r, Math.max(pl + r, x(p.avg)));
                 const cy = Math.min(h - pb - r, Math.max(pt + r, y(p.read)));
                 return (
-                  <g key={p.path} onPointerEnter={() => setHot(i)} onPointerLeave={() => setHot(null)} className="cursor-default">
+                  <g key={p.path} onPointerEnter={() => setHot(i)} onPointerLeave={() => setHot(null)} onClick={() => show(p.path)} className="cursor-pointer">
                     <circle cx={cx} cy={cy} r={r} fill={SERIES[i]} opacity={hot === i ? 1 : 0.88} stroke={hot === i ? "var(--color-ink)" : undefined} strokeWidth={hot === i ? 1.5 : undefined}>
-                      <title>{p.label}</title>
+                      <title>{p.title ?? p.label}</title>
                     </circle>
                     <text x={cx} y={cy + 4} fontSize={w < 520 ? 10 : 11} fontWeight={700} fill="var(--color-bg)" textAnchor="middle">
                       {i + 1}
@@ -725,38 +859,59 @@ function PagesScatter({ s }: { s: Stats }) {
           );
         }}
       </Measured>
-      <ol className="m-0 mt-3 grid list-none grid-cols-1 gap-x-4 gap-y-1.5 p-0 text-xs text-ink-soft md:grid-cols-2">
-        {pts.map((p, i) => (
-          <li
-            key={p.path}
-            onPointerEnter={() => setHot(i)}
-            onPointerLeave={() => setHot(null)}
-            className={`-mx-1.5 flex min-w-0 items-baseline gap-2 rounded px-1.5 py-0.5 transition-colors duration-150 ${hot === i ? "bg-panel2" : ""}`}
-          >
-            <NumBadge n={i + 1} color={SERIES[i]} />
-            <span className="min-w-0">
-              <span className="text-ink">{p.label}</span>{" "}
-              <span className="tabular-nums">
-                열기 {fmtNum(p.views)} · {mmss(p.avg)} · {pctText(p.read)}
-              </span>
-            </span>
-          </li>
-        ))}
-      </ol>
+      <div className="mt-4 border-t border-line pt-3">
+        <ol className="m-0 grid list-none grid-cols-1 gap-x-6 p-0 md:grid-cols-2">
+          {rows.map((p, i) => {
+            return (
+              <li key={p.path} onPointerEnter={() => setHot(i)} onPointerLeave={() => setHot(null)} className="min-w-0">
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => show(p.path)}
+                  className={`flex min-h-[56px] w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors duration-150 ${hot === i ? "bg-panel2" : ""}`}
+                >
+                  <NumBadge n={i + 1} color={SERIES[i] ?? "var(--color-muted)"} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm text-ink">{p.title ?? p.label}</span>
+                    {p.title && <span className="block truncate text-xs text-muted">{p.label}</span>}
+                    <span className="block truncate text-xs tabular-nums text-ink-soft">
+                      방문 {fmtNum(p.people)}, 평균 {duration(p.avg)}, 끝까지 {pctText(p.read)}
+                    </span>
+                  </span>
+                  <ChevronRight size={16} className="flex-none text-muted" />
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+      <dialog
+        ref={dialog}
+        aria-labelledby="page-detail-title"
+        onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
+        onClose={() => setPicked(null)}
+        className="m-auto max-h-[86dvh] w-[min(560px,calc(100vw-24px))] overflow-y-auto overscroll-contain rounded-xl border border-line bg-panel p-0 text-ink backdrop:bg-bg-deep/70"
+      >
+        {open && (
+          <div className="p-[18px]">
+            <PageDetailView row={open} days={s.days} titleId="page-detail-title" onClose={() => dialog.current?.close()} />
+          </div>
+        )}
+      </dialog>
       {s.funnel.visits >= MIN_READ && (
         <Read>
           가장 많이 열린 곳은 <b>1</b>번 {most.label}입니다.
           {bestRead && (
             <>
               {" "}
-              끝까지 읽은 비율은 <b>{pts.indexOf(bestRead) + 1}</b>번이 {pctText(bestRead.read)}로 가장 높습니다.
+              방문이 10번 넘은 것 중 끝까지 읽은 비율은 <b>{pts.indexOf(bestRead) + 1}</b>번이 {pctText(bestRead.read)}로 가장 높습니다.
             </>
           )}
         </Read>
       )}
       <Raw
         head={["번호", "페이지", "열기", "평균 시간", "끝까지"]}
-        rows={s.pages.map((p, i) => [i + 1, p.label, p.views, mmss(ratio(p.sec, p.leaves)), pctText(ratio(p.ends, p.people))])}
+        rows={list.map((p, i) => [i + 1, p.title ?? p.label, p.views, mmss(ratio(p.sec, p.leaves)), pctText(ratio(p.ends, p.people))])}
         hideXs={[0]}
       />
     </>
