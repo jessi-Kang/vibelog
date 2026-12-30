@@ -15,7 +15,8 @@
  */
 
 import { safeIcon, type ProjectIcon } from "../lib/project-icon";
-import { stageNeeds, type ShortsStage } from "./stage-plan";
+import { captureNeeds, type LineCapture } from "./capture-types";
+import { stageNeeds, wordIndex, type ShortsStage } from "./stage-plan";
 
 export type ShortsTemplate = "ship-it" | "fail" | "before-after";
 
@@ -164,6 +165,12 @@ export interface ShortsLine {
    * 화면 녹화가 문장과 맞지 않는 화면을 잡고, 그림 한 장을 띄워 둔 채 말하는 시간이 길어 심심했다 (12/22)
    */
   stage?: ShortsStage;
+  /**
+   * 실제 화면 캡처 — 이 문장이 말하는 카드나 줄을 사이트에서 찍어 보여 주고, 말하는 순간 가리킨다
+   * (scripts/capture.ts, video/src/Capture.tsx). 눈으로 보면 아는 일은 캡처, 보이지 않는 원인·숫자는 무대가 맡는다.
+   * shot이 있으면 다른 그림보다 앞선다. 훅에는 두지 않는다 (12/31)
+   */
+  capture?: LineCapture;
 }
 
 /**
@@ -873,7 +880,12 @@ export function holdGaps(lines: ShortsLine[], timing: ShortsTiming): number[] {
       sameDiagram(a?.diagram, b?.diagram) || (!a?.diagram && !b?.diagram && !!a?.motif && a.motif === b?.motif);
     const drawn = sameNext ? 0 : sceneDrawnSec(lines[s.index] ?? {});
     const read = drawn ? Math.max(0, drawn + READ_SEC + FADE_SEC - (next.start - s.start)) : 0;
-    const act = Math.max(0, (needs.get(s.index) ?? 0) - next.start);
+    // 캡처 문장은 가리킨 것을 알아볼 시간까지 둔다
+    const shot = a?.capture?.shot?.[timing.lang];
+    const at = timing.lang === "en" ? (a?.capture?.atEn ?? a?.capture?.at) : a?.capture?.at;
+    const word = shot && at ? s.words[wordIndex(s.words, at)] : undefined;
+    const seen = shot ? captureNeeds(s.start, word?.start, shot.marks.length) : 0;
+    const act = Math.max(0, Math.max(needs.get(s.index) ?? 0, seen) - next.start);
     return Math.min(GAP_MAX, Math.max(pause, read, act));
   });
   // 한 편 전체 상한 — 큰 틈부터 깎지 않고 같은 비율로 줄인다

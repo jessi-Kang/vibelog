@@ -343,7 +343,11 @@ async function buildShorts(
   await begin("rec");
   const live = isPublicStatus(getProjectMeta(repo).status);
   const demoUrl = live ? script.demo.url || (await resolveHomepage(repo)) : "";
-  if (!live) {
+  // 캡처와 무대로 그리는 편은 녹화를 쓰지 않는다 — 녹화 화면을 고른 지난 대본만 찍는다
+  const recorded = script.lines.some((l) => l.screen || l.find) || !script.lines.some((l) => l.capture || l.stage);
+  if (!recorded) {
+    console.log("[shorts] 녹화 화면을 쓰는 문장이 없어 녹화하지 않습니다");
+  } else if (!live) {
     console.log("[shorts] 정식 공개 전 — 화면을 녹화하지 않습니다");
   } else if (demoUrl) {
     // 언어별로 따로 녹화 — 사이트를 그 언어 모드로 켜서, 영어 영상에

@@ -32,7 +32,21 @@ export const STAGE_KINDS = [
   "code", // 코드 창
   "card", // 글자 카드 — label을 크게 쓴다
 ] as const;
-export type StageKind = (typeof STAGE_KINDS)[number];
+/** shot은 실제 화면에서 오려 낸 조각이다 — 캡처를 찍은 쪽이 자리를 넣으므로 대본이 고르는 목록(STAGE_KINDS)에는 없다 */
+export type StageKind = (typeof STAGE_KINDS)[number] | "shot";
+
+/** 캡처에서 오려 낼 자리 — 단위는 캡처의 화면 폭(iw) 기준 px */
+export interface StageCrop {
+  img: string;
+  iw: number;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** 그 언어의 조각 */
+export const cropOf = (it: StageItem, lang: "ko" | "en"): StageCrop | undefined => (lang === "en" ? (it.cropEn ?? it.crop) : it.crop);
 
 export const STAGE_ACTIONS = [
   "enter", // 들어온다 (다른 부품은 비켜서 묶음이 가운데에 다시 선다)
@@ -58,6 +72,12 @@ export interface StageItem {
   /** 부품 아래(card는 안) 짧은 글자 — 6자 안팎. count면 #이 숫자 자리 ("#분") */
   label?: string;
   labelEn?: string;
+  /** kind가 shot일 때 그릴 조각 */
+  crop?: StageCrop;
+  /** 영어 화면에서 오려 낸 조각 — 없으면 crop을 쓴다 */
+  cropEn?: StageCrop;
+  /** kind가 shot일 때 어느 화면의 어느 카드인지 — 카드에 보이는 글자로 적는다 (scripts/capture.ts가 찍는다) */
+  src?: { path: string; find: string; findEn?: string };
   /** 처음부터 이 부품 안에 담겨 있다 — 그 부품이 들어올 때 같이 들어온다 */
   in?: string;
 }
@@ -110,6 +130,7 @@ export const BASE: Record<StageKind, { w: number; h: number }> = {
   chart: { w: 360, h: 270 },
   code: { w: 420, h: 300 },
   card: { w: 360, h: 150 },
+  shot: { w: 640, h: 280 },
 };
 export const LABEL_H = 48;
 export const LABEL_GAP = 22;
@@ -192,6 +213,8 @@ export const CARD_FONT = 0.34;
 export const CARD_PAD = 0.5;
 export function baseOf(it: StageItem, lang: "ko" | "en", value?: number): { w: number; h: number } {
   const b = BASE[it.kind];
+  const crop = cropOf(it, lang);
+  if (it.kind === "shot" && crop) return { w: b.w, h: (b.w * crop.h) / crop.w };
   if (it.kind !== "card") return b;
   const raw = itemLabel(it, lang) ?? "";
   // 숫자가 올라가는 카드는 끝 값의 자릿수로 잰다 — 올라가는 동안 폭이 바뀌지 않는다
@@ -457,7 +480,7 @@ export function planStage(
       const old = items.get(it.id);
       const now = { ...old, ...it };
       items.set(it.id, now);
-      if (old && order.includes(it.id) && (itemLabel(old, lang) !== itemLabel(now, lang) || old.kind !== now.kind)) relabeled = true;
+      if (old && order.includes(it.id) && (itemLabel(old, lang) !== itemLabel(now, lang) || old.kind !== now.kind || old.crop !== now.crop)) relabeled = true;
     }
     const beats = (stage.beats ?? [])
       .filter((b) => items.has(b.item) && (!NEEDS_TO.has(b.do) || (b.to && items.has(b.to))))
@@ -810,7 +833,7 @@ export function stageContractProblems(stage: ShortsStage, ko: string, en: string
   if (!stage.items.length) out.push("부품이 없음");
   if (stage.items.length > 4) out.push("부품이 넷보다 많음");
   for (const it of stage.items) {
-    if (!(STAGE_KINDS as readonly string[]).includes(it.kind)) out.push(`모르는 부품 ${it.kind}`);
+    if (it.kind !== "shot" && !(STAGE_KINDS as readonly string[]).includes(it.kind)) out.push(`모르는 부품 ${it.kind}`);
     if ((it.label?.length ?? 0) > 10) out.push(`라벨이 김: ${it.label}`);
   }
   const koW = ko.split(/\s+/).map((text) => ({ text }));
@@ -825,8 +848,11 @@ export function stageContractProblems(stage: ShortsStage, ko: string, en: string
   return out;
 }
 
-/** 대본 모델이 낸 무대를 계약에 맞는 것만 남긴다 — 모르는 종류·동작, 없는 부품을 가리킨 동작은 뺀다 */
-export function validStage(raw: unknown): ShortsStage | undefined {
+/**
+ * 대본 모델이 낸 무대를 계약에 맞는 것만 남긴다 — 모르는 종류·동작, 없는 부품을 가리킨 동작은 뺀다.
+ * resolve는 화면 조각(shot)의 경로를 사이트에 있는 경로로 맞춘다 — 없으면 조각을 받지 않는다
+ */
+export function validStage(raw: unknown, resolve: (path: string) => string | null = () => null): ShortsStage | undefined {
   if (!raw || typeof raw !== "object") return undefined;
   const r = raw as { items?: unknown; beats?: unknown; layout?: unknown };
   const str = (v: unknown, n: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, n) : undefined);
@@ -834,12 +860,21 @@ export function validStage(raw: unknown): ShortsStage | undefined {
   for (const x of Array.isArray(r.items) ? r.items : []) {
     const o = x as Record<string, unknown>;
     const id = str(o?.id, 24);
-    const kind = o?.kind as StageKind;
-    if (!id || !(STAGE_KINDS as readonly string[]).includes(kind) || items.some((i) => i.id === id)) continue;
+    let kind = o?.kind as StageKind;
+    let src: StageItem["src"];
+    if (kind === "shot") {
+      const path = resolve(str(o.path, 200) ?? "");
+      const find = str(o.find, 80);
+      const findEn = str(o.findEn, 80);
+      if (path && find) src = { path, find, ...(findEn ? { findEn } : {}) };
+      // 찍을 곳을 모르면 이름만 적은 글자 카드로 둔다
+      else kind = "card";
+    }
+    if (!id || (kind !== "shot" && !(STAGE_KINDS as readonly string[]).includes(kind)) || items.some((i) => i.id === id)) continue;
     const label = str(o.label, 14);
     const labelEn = str(o.labelEn, 22);
     const inside = str(o.in, 24);
-    items.push({ id, kind, ...(label ? { label } : {}), ...(labelEn ? { labelEn } : {}), ...(inside && inside !== id ? { in: inside } : {}) });
+    items.push({ id, kind, ...(label ? { label } : {}), ...(labelEn ? { labelEn } : {}), ...(inside && inside !== id ? { in: inside } : {}), ...(src ? { src } : {}) });
   }
   if (!items.length) return undefined;
   const ids = new Set(items.slice(0, 4).map((i) => i.id));
@@ -925,7 +960,7 @@ export function renderStageProblems(script: Pick<ShortsScript, "lines">, timing:
 }
 
 /** 무대 말고 대신 그릴 것이 있는 문장인가 */
-export const hasStageAlt = (l: ShortsLine): boolean => !!(l.screen || l.find || l.diagram || l.art || l.icon || l.motif);
+export const hasStageAlt = (l: ShortsLine): boolean => !!(l.capture?.shot || l.screen || l.find || l.diagram || l.art || l.icon || l.motif);
 
 /**
  * 걸린 문장의 무대를 빼서 대본이 같이 낸 다른 그림으로 그리게 한다(lines를 고친다). 한 문장을 빼면 앞뒤 문장의

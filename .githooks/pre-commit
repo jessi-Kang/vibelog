@@ -54,6 +54,10 @@ fi
 if git diff --cached --name-only --diff-filter=AM | grep -qE '^scripts/(stage-plan|check-stage|render|script|shorts)\.ts$|^video/src/Stage\.tsx$'; then
   npx --no-install tsx scripts/check-stage.ts || exit 1
 fi
+# 쇼츠 캡처의 찍는 범위나 가리키는 자리를 고치면 고정 화면으로 찍어 본다 (scripts/check-capture.ts, 12/31)
+if git diff --cached --name-only --diff-filter=AM | grep -qE '^scripts/(capture(-types|-page)?|check-capture|script)\.(ts|js)$'; then
+  npx --no-install tsx scripts/check-capture.ts || exit 1
+fi
 # 레포 설명 문단 고르기를 고치면 고정 답 검사를 거친다 (scripts/check-repo-docs.ts, 12/25)
 if git diff --cached --name-only --diff-filter=AM | grep -qE '^scripts/(check-)?repo-docs\.ts$'; then
   npx --no-install tsx scripts/check-repo-docs.ts || exit 1

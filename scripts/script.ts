@@ -23,6 +23,8 @@ import matter from "gray-matter";
 import { plainTerms } from "../lib/term-marker";
 import { pickIcon } from "./icons";
 import { dropBadStages, previewStageProblems, STAGE_ACTIONS, STAGE_KINDS, validStage, type ShortsStage } from "./stage-plan";
+import { Capturer, shootLines, storeCaptures } from "./capture";
+import { validCapture, type LineCapture } from "./capture-types";
 import type { ProjectIcon } from "../lib/project-icon";
 import {
   type DiagramSpec,
@@ -32,6 +34,7 @@ import {
   MOTIFS,
   MUSIC_MOODS,
   SHORTS_THEMES,
+  shortsDir,
   shortsJsonPath,
   type ShortsLine,
   type ShortsScript,
@@ -245,7 +248,10 @@ ${englishRulesForPrompt()}
   "글이 사라졌다"처럼 짧아도 자연스러운 구로). 각각의 영어판 beforeEn·afterEn·titleEn도 반드시 채운다 — 영문 영상에 그대로 표시된다.
 - captions: 유튜브/인스타 설명문 (ko/en 각 1~2문장 + 줄바꿈 없이).
 - hashtags: 5~8개, # 포함, 한국어·영어 섞어서.
-- **stage: 본문 문장(build·demo·fail·next)은 모두 움직임 연출(무대)로 그린다.** hook·end에는 넣지 않는다.
+- **본문 문장(build·demo·fail·next)은 실제 화면 캡처(capture)나 움직임 연출(무대, stage)로 그린다.**
+  눈으로 보면 아는 일은 캡처, 화면에 안 보이는 원인·숫자·순서는 무대다. 한 편을 캡처만으로도, 무대만으로도 채우지 않는다.
+  캡처는 요청에 "사이트 화면" 목록이 있을 때만 쓴다 — 고르는 법은 그 목록 아래에 있다. 목록이 없으면 모두 무대로 그린다.
+- **stage: 무대 고르는 법.** hook·end에는 넣지 않는다.
   한 문장(4–6초) 동안 그림 하나를 띄워 두면 심심하다. 문장이 단어를 말하는 순간에 맞춰 부품이 들어오고,
   보내고, 커지고, 잠기고, 숫자가 올라가야 한다. 배치·크기·가운데 맞춤은 코드가 정한다 — 좌표는 쓰지 않는다.
   items: 이 문장 동안 보일 부품 1–4개 {"id","kind","label","labelEn","in"}. in은 처음부터 다른 부품 안에 담겨 있을 때 그 부품 id.
@@ -267,8 +273,8 @@ ${englishRulesForPrompt()}
   문장이 시작할 때 화면이 비지 않게, 앞 문장에서 이어지는 부품 하나는 enter 없이 둔다.
   문장이 말하는 것을 그대로 옮긴다: "서버가 GitHub에서 문서를 받아 와 탭에 띄워요" → repo(box)·server·tab(browser),
   beats: 서버가→server enter, GitHub에서→repo에서 server로 send, 탭에→tab enter, 띄워요→server에서 tab으로 send.
-  화면(screen/find)·diagram·art·icon·motif는 무대가 못 그려질 때 대신 나갈 것으로 하나 같이 넣어 둔다.
-- **art: 화면도 그림(diagram)도 없는 문장이 무언가 하나를 크게 보여 줘야 할 때.** 그 문장을 은유하는
+  diagram·art·icon·motif는 무대가 못 그려질 때 대신 나갈 것으로 하나 같이 넣어 둔다.
+- **art: 캡처도 그림(diagram)도 없는 문장이 무언가 하나를 크게 보여 줘야 할 때.** 그 문장을 은유하는
   일러스트를 영어 한 문장으로 묘사한다 (예: "a tiny robot stacking building blocks into a tower").
   구체적 사물 하나 중심, 은유는 문장 내용에서. 글자·로고·UI 스크린샷 묘사 금지. **색·재질(금빛, 나무, 벨벳)·빛(조명,
   따뜻한 빛)·분위기는 쓰지 않는다** — 그림체와 색은 따로 정해져 있어 묘사에 색을 넣으면 그쪽이 깨진다. build·demo·next 장면에서만
@@ -276,11 +282,11 @@ ${englishRulesForPrompt()}
   무엇인지를 보여 준다. 개수 제한은 없다. 그림은 만들다 실패할 수 있으니 art를 쓴 문장에도 icon이나
   motif를 하나 같이 넣는다 (실패하면 그쪽이 나온다).
 - **아이콘 장면은 화면 가운데 판 위 아이콘 하나라, 이어서 쓰면 같은 화면이 반복된다.** 사이트 화면에서
-  보여 줄 수 있는 것(목록, 테마, 버튼, 카드)을 말하는 문장은 아이콘보다 screen·find를 먼저 고른다.
-  "다음 할 것"도 이미 있는 화면을 가리킬 수 있으면 화면으로 보여 준다.
+  보여 줄 수 있는 것(목록, 테마, 버튼, 카드)을 말하는 문장은 아이콘보다 캡처를 먼저 고른다.
+  "다음 할 것"도 이미 있는 화면을 가리킬 수 있으면 캡처로 보여 준다.
 - **diagram: 화면으로는 못 보여주는 "원리"를 그림으로.** 원인·구조·전후를
   말로만 설명하는 문장(주로 fail의 원인, build의 해결 방식)에 붙인다.
-  화면 녹화로 보여줄 수 있는 것(기능·동작)에는 붙이지 않는다 — 그건 demo다.
+  캡처로 보여줄 수 있는 것에는 붙이지 않는다 — 그건 demo다.
   개수 제한은 없다 — 그림이 내용을 더 잘 설명하면 여러 개 써도 된다.
   기준은 개수가 아니라 문장이다: 원리·구조·전후를 말로만 설명하는 문장에는
   붙이고, 화면으로 보여줄 수 있는 것에는 붙이지 않는다 (그건 demo다).
@@ -312,7 +318,7 @@ ${englishRulesForPrompt()}
   2–3개를 배열로 낸다 (예: "검사가 저절로 돕니다" → ["shield-check","checklist"]). build·demo·next
   장면에서만. motif보다 먼저 고른다 — 아이콘은 "무엇", 모티프는 "어떤 모양의 일"이다. 대상이 없고
   반복·기다림 같은 모양만 있으면 icon을 비우고 motif를 쓴다. 영어 소문자와 하이픈만.
-- **motif: 마지막 수단.** 화면(screen/find)도 그림(diagram)도 아이콘(icon)도 못 고른 문장에만
+- **motif: 마지막 수단.** 캡처도 그림(diagram)도 아이콘(icon)도 못 고른 문장에만
   붙인다. build·demo·next 장면에서만 쓴다 (hook·end·fail은 제 카드가 그 자리를
   쓰므로 붙여도 안 나온다). 라벨 없는 아이콘 하나가 뜬다 — 설명이 아니라 문장의 **모양**이다.
   보여줄 화면이 있으면 화면이 이기고, 설명할 원리가 있으면 diagram이 이긴다.
@@ -322,7 +328,7 @@ ${MOTIF_MENU}
   (그럼 그 문장은 다시 쓰게 된다).
 
 반드시 아래 JSON 하나만 출력 (코드펜스 없이):
-{"template":"ship-it","music":"ship-it","lines":[{"scene":"hook","ko":"...","en":"...","keywords":["..."],"keywordsEn":["..."],"koLines":["...","..."],"enLines":["...","..."],"stat":"16개","art":"...","screen":"/","find":"오늘 커밋","findEn":"commits today","shot":"focus","tap":"","tapEn":"","icon":["...","..."],"motif":"loop","diagram":{"kind":"fork","labels":["...","...","..."],"labelsEn":["...","...","..."],"pick":2,"icons":["...",null,"..."]},"stage":{"items":[{"id":"doc","kind":"doc","label":"...","labelEn":"..."}],"beats":[{"at":"...","atEn":"...","do":"enter","item":"doc"}]}}],
+{"template":"ship-it","music":"ship-it","lines":[{"scene":"hook","ko":"...","en":"...","keywords":["..."],"keywordsEn":["..."],"koLines":["...","..."],"enLines":["...","..."],"stat":"16개","art":"...","capture":{"path":"/","marks":[{"find":"오늘 커밋","findEn":"commits today"}],"at":"...","atEn":"..."},"icon":["...","..."],"motif":"loop","diagram":{"kind":"fork","labels":["...","...","..."],"labelsEn":["...","...","..."],"pick":2,"icons":["...",null,"..."]},"stage":{"items":[{"id":"doc","kind":"doc","label":"...","labelEn":"..."}],"beats":[{"at":"...","atEn":"...","do":"enter","item":"doc"}]}}],
  "failCard":{"title":"...","titleEn":"...","before":"...","after":"...","beforeEn":"...","afterEn":"..."},
  "captions":{"ko":"...","en":"..."},"hashtags":["#..."]}`;
 
@@ -357,7 +363,7 @@ export function applyReplace(original: unknown, answer: Record<string, unknown>)
 }
 
 /** 화면·그림을 정하는 필드 — 이 중 하나라도 있으면 빈 화면이 아니다 (blankScenes와 같은 기준) */
-const VISUAL_KEYS = ["screen", "find", "findEn", "shot", "tap", "tapEn", "diagram", "icon", "motif", "art", "stage"] as const;
+const VISUAL_KEYS = ["screen", "find", "findEn", "shot", "tap", "tapEn", "diagram", "icon", "motif", "art", "stage", "capture"] as const;
 
 /**
  * 문장을 고쳐 받을 때 화면·그림 지정을 빠뜨리면 원래 문장의 것을 이어받는다.
@@ -540,8 +546,8 @@ function lineSplit(key: "koLines" | "enLines", raw: unknown, text: string): Reco
   return lineStarts(text.split(/\s+/), lines) ? { [key]: lines } : {};
 }
 
-/** screens가 거짓이면(live 전) 화면을 가리키는 필드를 모두 버린다 — 모델이 지시를 어겨도 녹화로 이어지지 않게 */
-function validateLines(raw: unknown, screenPaths: Set<string>, screens = true): ShortsLine[] {
+/** shotPaths는 캡처를 찍을 수 있는 화면이다 — 정식 공개 전이면 비어 있어, 모델이 지시를 어겨도 찍으러 가지 않는다 */
+function validateLines(raw: unknown, shotPaths: Set<string>): ShortsLine[] {
   if (!Array.isArray(raw) || raw.length < 4) {
     throw new Error("lines가 너무 적습니다");
   }
@@ -610,37 +616,17 @@ function validateLines(raw: unknown, screenPaths: Set<string>, screens = true): 
       ...(typeof l.statEn === "string" && /\d/.test(l.statEn)
         ? { statEn: l.statEn }
         : {}),
-      // 데모 화면 지정 — 실존 화면 목록에 있는 경로만 통과
-      ...(typeof l.screen === "string" && resolveScreen(l.screen, screenPaths)
-        ? { screen: resolveScreen(l.screen, screenPaths)! }
-        : {}),
-      // 화면의 어디를 보여줄지 — 문장이 말하는 것. **screen과 독립이다.**
-      // 경로는 힌트일 뿐이고 녹화기가 find만으로 사이트를 돌며 그 화면을
-      // 찾아낸다 (record.ts). screen이 있을 때만 통과시키던 탓에, 경로를 적지
-      // 않고 find만 고른 문장은 가리킬 것을 잃고 카드로 떨어졌다.
-      ...(screens && typeof l.find === "string" && l.find.trim()
-        ? { find: l.find.trim().slice(0, 30) }
-        : {}),
-      ...(screens && typeof l.findEn === "string" && l.findEn.trim()
-        ? { findEn: l.findEn.trim().slice(0, 30) }
-        : {}),
-      // 연출은 내용이 정한다 (로테이션 폐지)
-      ...(screens && (l.shot === "whole" || l.shot === "focus" || l.shot === "compare")
-        ? { shot: l.shot }
-        : {}),
-      // 누를 링크 — 화면을 고른 문장만 (어느 화면에서 누르는지 모르면 녹화기가 엉뚱한 곳을 누른다)
-      ...(screens && typeof l.tap === "string" && l.tap.trim() && typeof l.screen === "string" && resolveScreen(l.screen, screenPaths)
-        ? { tap: l.tap.trim().slice(0, 40) }
-        : {}),
-      ...(screens && typeof l.tapEn === "string" && l.tapEn.trim() && typeof l.tap === "string" && l.tap.trim()
-        && typeof l.screen === "string" && resolveScreen(l.screen, screenPaths)
-        ? { tapEn: l.tapEn.trim().slice(0, 40) }
-        : {}),
       // 무대(움직임 연출) — 계약에 맞는 부품·동작만. 훅·끝 카드는 제 장면이 있어 받지 않는다
       ...((): { stage?: ShortsStage } => {
         if (HAS_OWN_CARD.has(l.scene)) return {};
-        const st = validStage(l.stage);
+        const st = validStage(l.stage, (p) => resolveScreen(p, shotPaths));
         return st ? { stage: st } : {};
+      })(),
+      // 실제 화면 캡처 — 목록에 있는 화면만. 훅에는 두지 않는다 (글자가 화면을 채운다)
+      ...((): { capture?: LineCapture } => {
+        if (l.scene === "hook") return {};
+        const c = validCapture(l.capture, (p) => resolveScreen(p, shotPaths));
+        return c ? { capture: c } : {};
       })(),
       // 다이어그램 — 어휘에 있고 라벨 수가 맞는 것만 (자유 작도 금지)
       ...((): { diagram?: DiagramSpec } => {
@@ -725,7 +711,7 @@ export function capCoverage(
 /**
  * 아무것도 못 보여주는 문장을 찾는다 — **이건 장애다.**
  *
- * 화면(screen/find)도 그림(diagram)도 없는 문장은 배경과 자막만 뜬 빈 화면으로
+ * 캡처도 무대도 그림도 없는 문장은 배경과 자막만 뜬 빈 화면으로
  * 나간다. 경고만 남기면 아무도 안 보고 그대로 발행된다.
  *
  * 그래서 대본을 받으면 여기서 막는다 — 한 번은 이 문장들을 골라 다시 쓰게 하고,
@@ -738,7 +724,7 @@ export function capCoverage(
  * 뿐이어서, 그 문장이 말하는 것을 보여주지는 않는다. 이 예외 때문에 "미리보기
  * 도장이 얼룩처럼 번졌습니다" 같은 문장이 화면도 그림도 없이 통과했고, 정작
  * 도장은 옆 문장(게임 설명)이 가리킨 화면에 딸려 나왔다. 삽질 문장도 둘 중
- * 하나를 고른다 — 그것을 화면에서 가리키거나(find), 원인을 그린다(diagram).
+ * 하나를 고른다 — 그것을 캡처로 가리키거나, 원인을 그린다(무대, diagram).
  * failCard는 콜드오픈 재료로 그대로 쓴다.
  */
 const HAS_OWN_CARD = new Set(["hook", "end"]);
@@ -747,57 +733,21 @@ const HAS_OWN_CARD = new Set(["hook", "end"]);
  *  (video/src/ShipIt.tsx kindOf와 같은 규칙). */
 const MOTIF_SCENES = new Set(["build", "demo", "next"]);
 
-/** 화면·다이어그램·그림 없이 아이콘·모티프만 있는 문장 */
+/** 캡처·다이어그램·그림 없이 아이콘·모티프만 있는 문장 */
 const graphicOnly = (l: ShortsLine) =>
-  !HAS_OWN_CARD.has(l.scene) && !l.stage && !l.screen && !l.find && !l.diagram && !l.art && !!(l.icon || l.motif);
+  !HAS_OWN_CARD.has(l.scene) && !l.capture && !l.stage && !l.diagram && !l.art && !!(l.icon || l.motif);
 
 /** 바로 앞 문장도 아이콘·모티프만 있는 문장들 (둘째부터) */
 export function graphicRuns(lines: ShortsLine[]): ShortsLine[] {
   return lines.filter((l, i) => i > 0 && graphicOnly(l) && graphicOnly(lines[i - 1]));
 }
 
-/**
- * 같은 화면을 두 번 보여 주게 될 문장 — 녹화 전에, 대본만 보고 찾는다.
- *
- * 녹화 뒤에 도는 `checkDemoScreens`(check-screens.ts)와 같은 판정이다. 같은
- * 화면(screen)에 정류장이 둘 이상인데 그중 하나가 화면 전체(find 없음, 또는
- * shot "whole")면, 나머지는 그 안의 한 곳이라 같은 화면이 비율만 바꿔 두 번
- * 나온다. 그 검사는 영상을 다 만들어 올린 뒤에 돌아 기록만 남겼고, 그사이
- * 12/10 apart 편은 40초 중 27초가 홈이었다(확대 한 번, 전체 한 번). 목소리를
- * 사기 전에 여기서 잡아 같은 한 번의 다시 쓰기에 합친다.
- *
- * 정류장은 녹화와 같은 열쇠(screen + find)로 묶는다 — 같은 열쇠의 문장은 이미 한
- * 정류장이다. screen 없이 find만 있는 문장은 녹화기가 화면을 찾으므로 여기서는
- * 어느 화면인지 모른다 — 보지 않는다. 돌려주는 것은 그 화면의 **둘째 정류장부터**의
- * 문장들이다 (첫 정류장은 그대로 둔다).
- */
-export function repeatedScreens(lines: ShortsLine[]): ShortsLine[] {
-  const byPath = new Map<string, { key: string; whole: boolean; lines: ShortsLine[] }[]>();
-  for (const l of lines) {
-    if (HAS_OWN_CARD.has(l.scene) || !l.screen) continue;
-    const p = l.screen.split("?")[0];
-    const key = l.find ?? "";
-    const stops = byPath.get(p) ?? [];
-    const st = stops.find((s) => s.key === key);
-    if (st) st.lines.push(l);
-    else stops.push({ key, whole: !l.find || l.shot === "whole", lines: [l] });
-    byPath.set(p, stops);
-  }
-  const out: ShortsLine[] = [];
-  for (const stops of byPath.values()) {
-    if (stops.length < 2 || !stops.some((s) => s.whole)) continue;
-    for (const s of stops.slice(1)) out.push(...s.lines);
-  }
-  return lines.filter((l) => out.includes(l));
-}
-
 export function blankScenes(lines: ShortsLine[]): ShortsLine[] {
   return lines.filter(
     (l) =>
       !HAS_OWN_CARD.has(l.scene) &&
+      !l.capture &&
       !l.stage &&
-      !l.screen &&
-      !l.find &&
       !l.diagram &&
       !l.icon &&
       !l.motif &&
@@ -807,18 +757,29 @@ export function blankScenes(lines: ShortsLine[]): ShortsLine[] {
 
 /**
  * 무대(움직임 연출)가 빠졌거나 화면 규칙을 어기는 본문 문장 (12/22).
- * 본문 문장은 모두 무대를 그린다 — 화면 녹화가 문장과 맞지 않는 화면을 잡고, 그림 한 장을 띄워 둔 채 오래 말해
+ * 캡처가 없는 본문 문장은 무대를 그린다 — 화면 녹화가 문장과 맞지 않는 화면을 잡고, 그림 한 장을 띄워 둔 채 오래 말해
  * 심심했다. 단어 시각 없이 대본만 보고 한 편을 이어서 배치해 보며, 렌더 전 검사(renderStageProblems)와 같은 계산이다
  */
 export function stageIssues(lines: ShortsLine[]): { line: ShortsLine; problems: string[] }[] {
   const out: { line: ShortsLine; problems: string[] }[] = [];
   const bad = previewStageProblems(lines);
   lines.forEach((l, i) => {
-    if (HAS_OWN_CARD.has(l.scene)) return;
+    if (HAS_OWN_CARD.has(l.scene) || l.capture) return;
     const p = l.stage ? bad.get(i) : ["무대(stage)가 없음"];
     if (p?.length) out.push({ line: l, problems: p });
   });
   return out;
+}
+
+/**
+ * 캡처와 무대가 섞이지 않은 편 (12/31). 무대만으로 채운 편은 사이트가 한 번도 나오지 않아 무엇을 말하는지 알기 어려웠고,
+ * 캡처만으로 채운 편은 보이지 않는 원인까지 화면으로 때웠다. 본문이 네 문장이 안 되면 보지 않는다
+ */
+export function captureMix(lines: ShortsLine[]): "none" | "all" | null {
+  const body = lines.filter((l) => !HAS_OWN_CARD.has(l.scene));
+  if (body.length < 4) return null;
+  const n = body.filter((l) => l.capture).length;
+  return n === 0 ? "none" : n === body.length ? "all" : null;
 }
 
 /**
@@ -991,9 +952,62 @@ export function takeListenCheck(repo: string, date: string): Readability | undef
   return r;
 }
 
+/** 캡처를 찍을 수 있는 화면 하나 — 카드와 줄마다 실제로 보이는 글자 */
+interface SiteView {
+  path: string;
+  label: string;
+  ko: string[];
+  en: string[];
+}
+
+/** 캡처 고르는 법 — 화면 목록과 함께 넘긴다 */
+function captureGuide(views: SiteView[]): string {
+  return [
+    "사이트 화면 (경로 — 이름, 그 아래는 화면에 보이는 카드와 줄. 한 줄이 카드나 줄 하나이고 |로 나뉜 것이 그 안의 글자):",
+    ...views.flatMap((v) => [
+      `${v.path} — ${v.label}`,
+      ...v.ko.map((x) => `  ${x}`),
+      ...(v.en.length && v.en.join() !== v.ko.join() ? ["  (영어 화면)", ...v.en.map((x) => `  ${x}`)] : ["  (영어 화면도 글자가 같다)"]),
+    ]),
+    "",
+    "**capture: 그 문장이 말하는 카드나 글자를 사이트에서 찍어 크게 보여 주고, 말하는 순간 테두리로 가리킨다.**",
+    '  {"path","marks":[{"find","findEn","in","inEn","box"}],"at","atEn","wide"}',
+    "- path는 위 목록의 경로만 쓴다.",
+    "- marks는 가리킬 것 1–3개다. find는 위 목록에 있는 글자를 그대로 옮긴다(findEn은 영어 화면의 글자). 목록에 없는 글자를 지어내지 않는다.",
+    "  같은 글자가 여러 카드에 있으면 in에 그 카드에만 있는 다른 글자(보통 제목)를 적는다.",
+    "  글자 하나가 아니라 카드나 줄 전체를 말하는 문장이면 box를 true로 둔다.",
+    "  찍는 범위는 가리킨 카드와 바로 옆 카드다. marks가 여럿이면 붙어 있는 카드에서 고른다 — 멀리 떨어져 있으면 함께 찍히지 않는다.",
+    "- **문장이 말하는 바로 그것을 가리킨다.** 날짜를 말하면 날짜를, 버튼을 말하면 버튼을 가리킨다. 비슷한 화면을 배경처럼 붙이지 않는다.",
+    "- at은 ko 문장에서, atEn은 en 문장에서 가리킨 것을 말하는 단어다. 그 단어에서 표시가 켜진다.",
+    "- wide는 카드가 두 칸으로 놓인 모양을 말할 때만 true다. 글자가 작아지므로 다른 때는 쓰지 않는다.",
+    "- 찍을 수 있는 것은 지금 사이트뿐이다. 전의 모습(\"전에는 ~\")과 지금 화면에 없는 것은 무대로 그린다.",
+    "- 이어진 두세 문장이 같은 화면의 옆 카드를 말하면 같은 path를 쓴다. 화면이 그대로 있고 가리키는 곳만 옮겨 간다.",
+    "- 본문 문장의 절반 안팎이 캡처다. 원인, 숫자가 나온 이유, 자동 실행처럼 눈에 안 보이는 일은 무대로 그린다. 비율을 맞추려고 문장과 다른 화면을 붙이지 않는다.",
+    "- end 문장도 화면에 보이는 지금 모습을 말하면 capture를 넣는다. hook에는 넣지 않는다.",
+    "- capture를 넣은 문장에도 못 찍을 때 대신 나갈 것(stage·diagram·icon·motif 중 하나)을 같이 넣는다.",
+    "",
+    '**무대의 부품으로도 실제 화면 조각을 쓴다.** 무대에서 사이트의 카드를 말할 때는 kind를 "shot"으로 두고 path·find·findEn을 적는다:',
+    '  {"id":"card","kind":"shot","label":"...","labelEn":"...","path":"/","find":"그 카드의 제목","findEn":"..."}',
+    "  그 글자가 든 카드가 그대로 오려져 부품이 된다. 이름만 적은 빈 card보다 무엇인지 바로 보인다.",
+  ].join("\n");
+}
+
 export async function generateScript(
   repo: string,
   date: string,
+): Promise<ShortsScript> {
+  const cam = new Capturer();
+  try {
+    return await writeScript(repo, date, cam);
+  } finally {
+    await cam.close();
+  }
+}
+
+async function writeScript(
+  repo: string,
+  date: string,
+  cam: Capturer,
 ): Promise<ShortsScript> {
   const devlogFile = path.join(
     process.cwd(),
@@ -1042,6 +1056,29 @@ export async function generateScript(
     );
   }
 
+  // 캡처를 찍을 화면에 실제로 보이는 글자 — 대본이 가리킬 글자를 지어내지 않게 하는 근거다.
+  // 그림 한 장짜리 화면(링크 미리보기 카드)은 가리킬 글자가 없어 뺀다
+  const views: SiteView[] = (
+    await Promise.all(
+      screens
+        .filter((sc) => !sc.path.includes("?") && !sc.path.includes("opengraph-image"))
+        .map(async (sc) => {
+          const max = sc.path === "/" ? 24 : 14;
+          const [ko, en] = await Promise.all([cam.outline(demoUrl, sc.path, "ko", max), cam.outline(demoUrl, sc.path, "en", max)]);
+          return { path: sc.path, label: sc.label, ko, en };
+        }),
+    )
+  ).filter((v) => v.ko.length > 0);
+  if (live) console.log(`[script] 캡처할 수 있는 화면 ${views.length}개`);
+  const shotPaths = new Set(views.map((v) => v.path));
+  const shotDir = path.join(process.cwd(), shortsDir(repo), `${date}.shots`);
+  /** 캡처를 찍어 대본에 채운다. 못 찍은 캡처는 빼고 이유를 돌려준다 — 그 문장은 같이 낸 다른 그림으로 그린다 */
+  const shoot = async (ls: ShortsLine[]): Promise<Map<number, string[]>> => {
+    const bad = views.length ? await shootLines(cam, ls, demoUrl, shotDir) : new Map<number, string[]>();
+    for (const l of ls) if (!l.capture?.shot) delete l.capture;
+    return bad;
+  };
+
   const client = new Anthropic();
   // 모든 프로젝트의 최근 편이 어떻게 시작하고 끝났는지 — 쇼츠 끝 문장 50편 중 19편이 "이제"로 시작했다 (12/11)
   const shapes = recentShortsShapes(date);
@@ -1059,68 +1096,9 @@ export async function generateScript(
       }`;
     })(),
     !live
-      ? "배포 URL: (정식 공개 전 — 사이트 화면을 보여 주지 않는다. 모든 문장에 screen·find·shot을 넣지 말고, 대본·자막에 사이트 주소도 쓰지 않는다. 문장마다 diagram·art·icon·motif 중 맞는 것으로 채운다)"
+      ? "배포 URL: (정식 공개 전 — 사이트 화면을 보여 주지 않는다. capture와 무대의 shot 부품을 쓰지 말고, 대본·자막에 사이트 주소도 쓰지 않는다. 문장마다 diagram·art·icon·motif 중 맞는 것으로 채운다)"
       : `배포 URL: ${demoUrl || "(없음 — demo 장면에서는 화면 이야기를 짧게)"}`,
-    ...(screens.length >= 2
-      ? [
-          [
-            "이 사이트의 화면과 **거기 보이는 글자** (경로 — 이름 — 보이는 것):",
-            ...screens.map(
-              (sc) =>
-                `  ${sc.path} — ${sc.label}${sc.sees.length ? ` — ${sc.sees.slice(0, 6).join(" / ")}` : ""}`,
-            ),
-            "",
-            "**화면을 보여줄 문장에는 find를 넣어라 — 그 문장이 말하는 것을",
-            "화면에서 찾을 말로.** 경로(screen)는 힌트일 뿐이고 안 넣어도 된다:",
-            "녹화기가 사이트를 돌며 그 말이 있는 화면을 직접 찾아 거기를 찍는다.",
-            "- find는 문장이 말하는 그것을 가리키는 짧은 말. 위 '보이는 것'에",
-            "  있으면 그 글자를 그대로 쓰는 게 가장 정확하다 (그 목록은 화면에",
-            "  한 번만 나오는 말만 담았다 — 여러 곳에 있는 말은 가리킬 수 없다).",
-            '- **find는 shot이 "focus"일 때만 넣는다.** find는 화면의 한 곳에',
-            '  테두리를 얹으라는 뜻이다. 화면 전체를 말하는 문장("whole")에',
-            "  넣으면 문장은 전체를 말하는데 그림은 버튼 하나를 가리킨다.",
-            "  전체를 말하는 문장은 screen만 넣는다.",
-            "- 글자 없는 그림(도장·그래프·지도 같은 것)을 말하는 문장이면 그것을",
-            "  부르는 말을 그대로 적는다 — 녹화기가 접근 이름과 크기로 찾는다.",
-            "- 화면에서 보여줄 것이 아니라 원리·구조를 말하는 문장이면 find를",
-            "  비우고 diagram을 붙인다. 둘 다 아니면 둘 다 비운다.",
-            "- screen을 넣을 때는 목록에 있는 경로만. 문장과 맞는 화면이 없으면",
-            "  비워 둔다 — 엉뚱한 화면이 도는 것이 가장 나쁘다.",
-            "- 두 문장이 같은 것을 가리키게 하지 마라. 문장마다 다른 것을 본다.",
-            "- **shot도 정한다** (연출을 내용이 정한다):",
-            '  "focus" = 화면의 한 곳을 이야기할 때 (find와 함께. 크게 붙잡는다),',
-            '  "whole" = 화면 전체의 인상·흐름을 이야기할 때,',
-            '  "compare" = 두 화면을 비교하는 문장일 때 (폰 두 대).',
-            "  매 편 같은 순서로 돌리지 마라. 문장이 무엇을 말하는지로만 고른다.",
-            "- **tap: 눌러서 화면이 바뀌는 것을 말하는 문장이면** 그 화면(screen)에서 누를 링크나 버튼의",
-            "  보이는 글자를 적는다 (tapEn은 영어 화면의 글자). 녹화기가 실제로 눌러 바뀐 화면까지 찍는다.",
-            "  같은 사이트 안의 링크(글 제목, 메뉴, 탭, '전체 →')나 화면 안 버튼(게임에서 답 고르기,",
-            "  펼치기)이 된다. 로그인·입력·보내기·삭제·결제 버튼은 누르지 않는다. 녹화는 서버에 아무것도",
-            "  쓰지 못하게 막혀 있어, 저장해야 결과가 나오는 버튼은 누른 뒤 화면이 나가지 않는다.",
-            "  screen이 있는 문장에만, 한 편에 한두 문장만 쓴다. shot은 whole.",
-            "- **화면을 못 고른 문장에는 diagram을 붙여라.** 화면도 그림도 없으면",
-            "  자막만 뜬 빈 화면이 나간다. 그 문장이 말하는 구조·변화·모음을",
-            "  다섯 종류 중 하나로 옮긴다. 문장 내용에 맞는 것만 — 빈 화면을",
-            "  메우려고 아무 그림이나 붙이면 그게 더 나쁘다.",
-            "- 목록에 **링크 미리보기 카드**가 있으면, 공유·미리보기·링크를",
-            "  말하는 문장은 그 화면을 고른다. 사이트 페이지가 아니라 공유할 때",
-            "  뜨는 그림이지만 사이트가 제 주소로 서비스하므로 녹화할 수 있다 —",
-            "  그 그림에 대해 말하는 문장이 가리킬 수 있는 유일한 화면이다.",
-            "  **그림 한 장이라 가리킬 글자가 없다 — find를 비우고 shot은",
-            '  "whole"로 둔다.** 카드 안의 무엇을 말하는 문장이어도 그렇다.',
-            "- **같은 화면을 두 문장 넘게 쓰지 마라.** 같은 페이지가 비율만",
-            "  달리 되풀이되면 볼 것이 없는 영상이 된다. 쓸 화면이 모자라면",
-            "  그 문장에 diagram을 붙이는 게 낫다.",
-            "- **삽질(fail) 문장도 예외가 아니다.** 삽질 카드는 문제·해결을 적은",
-            "  제목 카드일 뿐이어서 그 문장이 말하는 것을 보여주지 못한다.",
-            "  증상이 화면에 보이는 것이면 find로 가리키고(글자가 없는 도장·그림도",
-            "  부르는 말을 적으면 녹화기가 찾는다), 눈에 안 보이는 원인이면",
-            "  diagram을 붙인다. 도장 이야기를 하는데 도장이 한 번도 안 나오면",
-            "  영상이 실패한 것이다.",
-            '- 마지막 "다음 할 것" 문장도 매 편 같은 마무리가 되지 않게 한다.',
-          ].join("\n"),
-        ]
-      : []),
+    ...(views.length ? [captureGuide(views)] : []),
     ...(shapes.length ? [repeatWriteBlock(shapes, "영상")] : []),
     `데브로그 제목: ${data.title ?? ""}`,
     "데브로그 본문:",
@@ -1154,18 +1132,17 @@ export async function generateScript(
   cutCheck(response, "대본");
   const text = readText(response);
   let parsed = parseJson(text);
-  let lines = validateLines(
-    parsed.lines,
-    new Set(screens.map((sc) => sc.path)),
-    live,
-  );
+  let lines = validateLines(parsed.lines, shotPaths);
+  // 목소리를 만들기 전에 찍어 본다 — 화면에서 못 찾은 글자는 같은 한 번의 다시 쓰기에서 고친다
+  const shotBad = await shoot(lines);
 
-  // 두 가지를 본다. 빈 화면이 될 문장(화면도 그림도 없음)과, 처음 듣는 사람이
+  // 두 가지를 본다. 빈 화면이 될 문장(캡처도 그림도 없음)과, 처음 듣는 사람이
   // 알아듣기 막히는 문장. 하나라도 있으면 둘을 합쳐 **한 번** 다시 쓰게 한다.
   // 고쳐 오면 그걸 쓰고, 빈 화면이 그래도 남으면 던진다 — 영상을 만들지 않는다.
   // 듣기 검사는 실패해도 영상을 막지 않는다 (검사를 못 한 것이지 대본이 틀린 게 아니다).
   const title = String(data.title ?? "");
-  let blanks = blankScenes(lines);
+  // 캡처를 못 찍은 문장은 그 이유로 한 번만 묻는다
+  let blanks = blankScenes(lines).filter((l) => !shotBad.has(lines.indexOf(l)));
   // 훅 길이 — "20자 안팎"을 지시문에만 적어 두었더니 26자 훅이 나가 화면에 네 줄로 꽉 찼다
   // (lie-detective 10/10). 넘친 훅은 같은 한 번의 다시 쓰기에 합친다
   const longHooks = (ls: ShortsLine[]) => ls.filter((l) => l.scene === "hook" && [...l.ko].length > HOOK_MAX);
@@ -1177,12 +1154,12 @@ export async function generateScript(
   // 아이콘·모티프만 있는 장면이 연달아 오는 문장 — 가운데 그림 하나가 이어져 같은 화면처럼 보였다
   // (10/11 vibelog). 같은 한 번의 다시 쓰기에 합친다
   let runs = graphicRuns(lines);
-  // 같은 화면을 비율만 바꿔 두 번 보여 줄 문장 — 정식 공개 전이면 화면을 쓰지 않으니 볼 것이 없다
-  let repeats = live ? repeatedScreens(lines) : [];
+  // 캡처와 무대가 섞이지 않은 편 — 찍을 화면이 없으면 보지 않는다
+  let mix = views.length && !shotBad.size ? captureMix(lines) : null;
   // 자막이 두 줄에 안 드는 문장 (overflowCaptions) — 같은 한 번의 다시 쓰기에 합친다
   let wides = overflowCaptions(lines);
   // 무대가 빠졌거나 화면 규칙(잘림·가운데·자막 자리·겹침)을 어기는 본문 문장 — 같은 한 번의 다시 쓰기에 합친다
-  const stageBad = stageIssues(lines);
+  const stageBad = stageIssues(lines).filter((b) => !shotBad.has(lines.indexOf(b.line)));
   let stageLeft = new Map<number, string[]>();
   // 듣기 검사가 고른 문장이 대본의 몇 번째인지 — 검사 모델이 문장을 조금 다르게 옮겨 올 수 있다
   const lineOf = (sentence: string): number => {
@@ -1219,7 +1196,7 @@ export async function generateScript(
     console.warn(`[listen] 영어 듣기 검사 실패 — 영상은 막지 않는다:`, (err as Error).message);
   }
   if (wides.length > 0) console.warn(`[script] 자막이 두 줄에 안 드는 문장 ${wides.length}개 — 다시 씁니다`);
-  if (blanks.length > 0 || unclear.length > 0 || unclearEn.length > 0 || wides.length > 0 || longs.length > 0 || runs.length > 0 || extras.length > 0 || repeats.length > 0 || stageBad.length > 0) {
+  if (blanks.length > 0 || unclear.length > 0 || unclearEn.length > 0 || wides.length > 0 || longs.length > 0 || runs.length > 0 || extras.length > 0 || shotBad.size > 0 || mix || stageBad.length > 0) {
     if (stageBad.length > 0) console.warn(`[script] 무대를 다시 쓸 문장 ${stageBad.length}개: ${stageBad.map((b) => `#${lines.indexOf(b.line)}`).join(", ")}`);
     if (blanks.length > 0) {
       // 문장은 적지 않는다 — 공개 로그이고 안전 검사 전의 대본이다
@@ -1228,23 +1205,20 @@ export async function generateScript(
     const ask: string[] = [];
     if (blanks.length > 0) {
       ask.push(
-        "아래 문장들은 화면(screen/find)도 그림(diagram)도 없어 배경과 자막만",
+        "아래 문장들은 캡처도 무대도 그림도 없어 배경과 자막만",
         "뜬 빈 화면으로 나갑니다. 이건 영상 장애입니다.",
         ...blanks.map((l) => `  - #${lines.indexOf(l)} [${l.scene}] ${l.ko}`),
         "",
         "각 문장에 대해 하나를 고르세요 —",
-        ...(live
-          ? [
-              "① 그 문장이 화면에서 보여줄 만한 것을 말한다면 find(+필요하면 screen,",
-              "   shot)를 넣는다. find는 그 문장이 말하는 것을 화면에서 찾을 말입니다.",
-            ]
-          : ["① (정식 공개 전이라 사이트 화면은 쓰지 않는다 — screen·find를 넣지 않는다)"]),
+        views.length
+          ? "① 화면 목록에 있는 것을 말한다면 capture를, 아니면 stage를 넣는다."
+          : "① stage를 넣는다 (사이트 화면은 쓰지 않는다).",
         "② 원리·구조·전후를 말한다면 diagram을 넣는다 (다섯 종류, 개수 제한 없음).",
         "③ 둘 다 아니고 무언가 하나를 크게 보여 줘야 하면 art(은유 그림 묘사, 영어 한 문장)를 넣고,",
         "   실패할 때를 위해 icon이나 motif도 하나 같이 넣는다.",
         "   그것도 아니지만 문장의 **모양**이 아래 어휘 중 하나와 맞으면",
         "   icon(대상 하나를 보여 주는 Tabler 아이콘 이름 후보 배열)이나 motif를 넣는다",
-        "   (대상이 분명하면 icon, 모양만 있으면 motif. 화면·그림·art가 있으면 그쪽이 이긴다).",
+        "   (대상이 분명하면 icon, 모양만 있으면 motif. 캡처·그림·art가 있으면 그쪽이 이긴다).",
         MOTIF_MENU,
         "④ 셋 다 정말 아니라면 그 문장 자체를 바꾸거나 빼세요 — 보여줄 것이",
         "   없는 문장은 영상에 자리가 없습니다.",
@@ -1264,30 +1238,27 @@ export async function generateScript(
         "아래 문장은 바로 앞 문장처럼 아이콘이나 모티프만 있어, 화면 가운데 그림 하나가 연달아 나옵니다.",
         ...runs.map((l) => `  - #${lines.indexOf(l)} [${l.scene}] ${l.ko}`),
         "",
-        ...(live
-          ? [
-              "되도록 화면(screen/find)·다이어그램·그림(art) 중 하나로 바꾸세요. 사이트에서 보여 줄 수 있는 것을",
-              "말하면 화면을, 원리를 말하면 다이어그램을 고릅니다. 정말 그럴 것이 없으면 그대로 둡니다 — 억지로 맞지 않는",
-              "화면을 붙이지 않습니다.",
-            ]
-          : [
-              "되도록 다이어그램이나 그림(art)으로 바꾸세요 (정식 공개 전이라 사이트 화면은 쓰지 않습니다).",
-              "원리를 말하면 다이어그램을 고릅니다. 정말 그럴 것이 없으면 그대로 둡니다.",
-            ]),
+        `되도록 ${views.length ? "캡처(capture)·" : ""}무대(stage)·다이어그램·그림(art) 중 하나로 바꾸세요. 원리를 말하면 무대나 다이어그램을 고릅니다.`,
+        "정말 그럴 것이 없으면 그대로 둡니다 — 억지로 맞지 않는 화면을 붙이지 않습니다.",
         "",
       );
     }
-    if (repeats.length > 0) {
-      console.warn(`[script] 같은 화면 반복 ${repeats.length}문장 — 다시 씁니다: ${repeats.map((l) => `#${lines.indexOf(l)} ${l.scene}`).join(", ")}`);
+    if (shotBad.size > 0) {
+      console.warn(`[script] 캡처를 못 찍은 문장 ${shotBad.size}개 — 다시 씁니다: ${[...shotBad.keys()].map((i) => `#${i}`).join(", ")}`);
       ask.push(
-        "아래 문장은 앞 문장이 이미 보여 준 화면(screen)을 다시 고릅니다. 한쪽은 화면 전체, 다른 쪽은 그 안의 한 곳이라",
-        "영상에서는 같은 화면이 크기만 바뀌어 두 번 나옵니다.",
-        ...repeats.map((l) => `  - #${lines.indexOf(l)} [${l.scene}] ${l.ko} (screen ${l.screen}${l.find ? `, find "${l.find}"` : ""})`),
+        "아래 문장의 캡처를 사이트에서 찍지 못했습니다.",
+        ...[...shotBad].map(([i, why]) => `  - #${i} [${lines[i].scene}] ${lines[i].ko} — ${why.join(" / ")}`),
         "",
-        "각 문장에 대해 하나를 고르세요 —",
-        "① 다른 화면에서 보여 줄 수 있는 것을 말한다면 다른 screen(+find)을 고릅니다.",
-        "② 원리·구조·전후를 말한다면 screen·find를 빼고 diagram을 넣습니다. 무언가 하나를 크게 보여 줄 자리면 art를 넣습니다.",
-        "③ 앞 문장과 정말 같은 것을 이어서 말한다면 앞 문장과 똑같은 screen·find·shot을 씁니다 — 한 화면이 끊기지 않고 이어집니다.",
+        "화면 목록에 있는 글자를 그대로 옮겨 capture를 고치거나, 목록에 없는 것을 말하는 문장이면 capture를 빼고 stage를 넣으세요.",
+        "대신 나갈 그림(stage·diagram·icon·motif 중 하나)도 꼭 같이 넣습니다.",
+        "",
+      );
+    }
+    if (mix) {
+      ask.push(
+        mix === "none"
+          ? "본문에 캡처가 하나도 없어 사이트가 한 번도 나오지 않습니다. 화면 목록에 있는 카드나 글자를 말하는 문장을 골라 capture를 넣으세요. 맞는 문장이 없으면 그대로 둡니다."
+          : "본문이 모두 캡처입니다. 화면에 안 보이는 원인이나 숫자, 순서를 말하는 문장을 한둘 골라 capture를 빼고 stage를 넣으세요. 그런 문장이 없으면 그대로 둡니다.",
         "",
       );
     }
@@ -1307,7 +1278,7 @@ export async function generateScript(
         ...extras.map((l) => `  - #${lines.indexOf(l)} [hook] ${l.ko}`),
         "",
         "이 문장을 빼거나, 다음 장면(build·fail) 문장으로 바꾸세요. 다음 장면으로 옮기면 그 장면 문장처럼",
-        "화면(screen/find)·다이어그램·그림(art) 중 하나를 붙입니다 — 아무것도 없으면 빈 화면이 됩니다.",
+        "캡처·무대·다이어그램·그림(art) 중 하나를 붙입니다 — 아무것도 없으면 빈 화면이 됩니다.",
         "첫 hook 문장만으로 무슨 일이 났는지 통하지 않으면 첫 문장도 함께 고칩니다.",
         "",
       );
@@ -1378,19 +1349,21 @@ export async function generateScript(
     noteUsage("script", retry.usage);
     cutCheck(retry, "다시 쓴 대본");
     parsed = { ...parsed, lines: applyReplace(parsed.lines, parseJson(readText(retry))) };
-    lines = validateLines(parsed.lines, new Set(screens.map((sc) => sc.path)), live);
+    lines = validateLines(parsed.lines, shotPaths);
+    const missed = await shoot(lines);
+    if (missed.size > 0) console.warn(`[script] 캡처를 아직 못 찍어 다른 그림으로 그리는 문장 ${missed.size}개`);
+    mix = views.length ? captureMix(lines) : null;
+    if (mix) console.warn(`[script] ${mix === "none" ? "캡처가 하나도 없는" : "본문이 모두 캡처인"} 편입니다`);
     blanks = blankScenes(lines);
     longs = longHooks(lines);
     runs = graphicRuns(lines);
     extras = extraHooks(lines);
-    repeats = live ? repeatedScreens(lines) : [];
-    // 그래도 규칙을 어기는 무대는 다른 그림(화면·다이어그램·그림·아이콘)으로 내려간다. 다른 그림도 없으면 아래에서 멈춘다
+    // 그래도 규칙을 어기는 무대는 다른 그림(다이어그램·그림·아이콘)으로 내려간다. 다른 그림도 없으면 아래에서 멈춘다
     const fixed = dropBadStages(lines, () => previewStageProblems(lines));
     stageLeft = fixed.left;
     if (fixed.dropped.size > 0) console.warn(`[script] 무대가 아직 규칙에 안 맞아 다른 그림으로 바꾼 문장 ${fixed.dropped.size}개`);
     wides = overflowCaptions(lines);
     if (wides.length > 0) console.warn(`[script] 자막이 아직 두 줄에 안 드는 문장 ${wides.length}개 (${wides.map((w) => `#${w.index} ${w.lang}`).join(", ")})`);
-    if (repeats.length > 0) console.warn(`[script] 같은 화면 반복이 아직 ${repeats.length}문장입니다 — 녹화 뒤 검사가 실행 기록에 남긴다`);
     if (extras.length > 0) console.warn(`[script] 훅이 아직 ${extras.length + 1}문장입니다`);
     if (longs.length > 0) console.warn(`[script] 훅이 아직 ${HOOK_MAX}자를 넘습니다 (${longs.length}문장) — 렌더가 글자를 줄여 받는다`);
     if (unclear.length > 0) {
@@ -1490,6 +1463,8 @@ export async function generateScript(
   const styleLeft = strongStyleHits(...script.lines.flatMap((l) => [l.ko, l.en]), script.captions.ko, script.captions.en);
   if (styleLeft.length) throw new StyleBlockError("쇼츠", styleLeft.length);
 
+  // 찍은 화면을 저장해 두고 주소를 대본에 적는다 — 다시 만들어도 그날 화면이 나간다
+  await storeCaptures(script.lines, shotDir, `${repo}/${date}`);
   const out = path.join(process.cwd(), shortsJsonPath(repo, date));
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, JSON.stringify(script, null, 2) + "\n");
