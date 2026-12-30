@@ -8,6 +8,7 @@
  * 산점도는 릴스 5개부터, 요일·시간 칸은 7일 값이 있는 게시물 20개부터, 팔로워 선은 7일 치부터.
  * 식별색은 최근 게시물 4개에만 주고(--color-post-1..4), 그보다 오래된 게시물은 회색이다 — 색을 돌려 쓰지 않는다.
  */
+import { fitBubble, onFontsLoaded } from "@/lib/fit-bubble";
 import { captionTitle } from "@/lib/caption-title";
 import { PhraseText } from "./phrase-text";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
@@ -1339,8 +1340,14 @@ function HoverBubble({ tip }: { tip: Tip | null }) {
   const [left, setLeft] = useState<number | null>(null);
   useEffect(() => {
     if (!tip || !ref.current) return setLeft(null);
-    const w = ref.current.offsetWidth;
-    setLeft(Math.min(Math.max(16, tip.x - w / 2), window.innerWidth - 16 - w));
+    const place = () => {
+      if (!ref.current) return;
+      fitBubble(ref.current);
+      const w = ref.current.offsetWidth;
+      setLeft(Math.min(Math.max(16, tip.x - w / 2), window.innerWidth - 16 - w));
+    };
+    place();
+    return onFontsLoaded(place);
   }, [tip]);
   if (!tip || typeof document === "undefined") return null;
   return createPortal(

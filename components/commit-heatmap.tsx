@@ -14,6 +14,7 @@
  * 계산(lib/commit-hours)에서 나온다. 합계·최대가 옆 통계 줄과 다른 값으로
  * 적히던 사고의 교훈이다.
  */
+import { fitBubble, onFontsLoaded } from "@/lib/fit-bubble";
 import { postCells, type HourCell, type PostMark } from "@/lib/commit-hours";
 import { fmtNum } from "@/lib/format";
 import { useLang } from "./lang";
@@ -105,14 +106,19 @@ export function CommitHeatmap({
     if (!picked || !grid || !tip) return setTipPos(null);
     const cell = grid.children[picked.row]?.children[picked.c.hour] as HTMLElement | undefined;
     if (!cell) return setTipPos(null);
-    const g = grid.getBoundingClientRect();
-    const r = cell.getBoundingClientRect();
-    const w = tip.offsetWidth;
-    const center = r.left - g.left + r.width / 2;
-    setTipPos({
-      left: Math.min(Math.max(center - w / 2, 0), g.width - w),
-      top: r.top - g.top - tip.offsetHeight - 6,
-    });
+    const place = () => {
+      const g = grid.getBoundingClientRect();
+      const r = cell.getBoundingClientRect();
+      fitBubble(tip);
+      const w = tip.offsetWidth;
+      const center = r.left - g.left + r.width / 2;
+      setTipPos({
+        left: Math.min(Math.max(center - w / 2, 0), g.width - w),
+        top: r.top - g.top - tip.offsetHeight - 6,
+      });
+    };
+    place();
+    return onFontsLoaded(place);
   }, [picked, lang]);
 
   return (
