@@ -125,18 +125,18 @@ export function forcedPublicNotes(topic: string): LabNoteRef[] {
 }
 
 /** 검수 중인 랩로그 — Blob에 있는 것. 레포에 reviewUntil이 남은 글(12/13 전 방식)도 같이 센다 */
-export async function reviewLogs(): Promise<DevlogEntry[]> {
+export async function reviewLogs(read: () => ReturnType<typeof readReviewLogs> = readReviewLogs): Promise<DevlogEntry[]> {
   const fromBlob = hasBlob()
-    ? (await readReviewLogs().catch(() => [])).map((x) => parseDevlogRaw(x.text, x.topic, `${x.date}.md`, { dayNo: 0, blob: true })).filter((e) => e.lab && e.date)
+    ? (await read().catch(() => [])).map((x) => parseDevlogRaw(x.text, x.topic, `${x.date}.md`, { dayNo: 0, blob: true })).filter((e) => e.lab && e.date)
     : [];
   const fromRepo = getDevlogs(undefined, { all: true }).filter((d) => d.lab && inReview(d));
   return [...fromBlob, ...fromRepo.filter((d) => !fromBlob.some((b) => b.repo === d.repo && b.date === d.date))];
 }
 
 /** Blob의 공개 전 소스 원문 — 한 주제 */
-async function blobSources(topic: string): Promise<{ notes: LabNoteRef[]; research: LabResearch[] }> {
+async function blobSources(topic: string, read: (topic: string) => ReturnType<typeof readPending>): Promise<{ notes: LabNoteRef[]; research: LabResearch[] }> {
   if (!hasBlob()) return { notes: [], research: [] };
-  const items = await readPending(topic).catch(() => []);
+  const items = await read(topic).catch(() => []);
   const notes: LabNoteRef[] = [];
   const research: LabResearch[] = [];
   for (const x of items) {
@@ -181,9 +181,11 @@ export async function pendingResearch(topic: string, id: string): Promise<LabRes
 export async function pendingSources(
   topic: string,
   reviews?: DevlogEntry[] | Promise<DevlogEntry[]>,
+  /** 앞서 읽어 둔 원문을 줄 때 (app/api/private) */
+  read: (topic: string) => ReturnType<typeof readPending> = readPending,
 ): Promise<{ notes: PendingNote[]; research: LabResearchCard[] }> {
   // Blob 소스와 검수 중인 글은 서로 기다리지 않게 같이 읽는다 (12/14)
-  const blobP = blobSources(topic);
+  const blobP = blobSources(topic, read);
   const used = usedBy(topic, false);
   // 방문자에게 이미 보이는 것 — 공개된 글이 쓴 것(숨기지 않은 것)과 "공개"를 눌러 레포로 옮겨진 것
   const pub = new Set([
