@@ -29,6 +29,21 @@ export function textWidth(text: string, size: number, weight = 700, family = FON
   return ctx.measureText(text).width;
 }
 
+/**
+ * 상자 안 글자를 눈에 보이는 가운데로 옮기는 거리(px, 위로 음수) (12/31).
+ * 줄 상자는 받침과 꼬리 자리까지 세어 가운데를 잡는다. 소문자 이름은 몸통이 그보다 아래에 앉아 주소 버튼의
+ * 위 여백이 아래보다 9px 넓었다. 한글은 "가", 소문자는 "x", 대문자와 숫자는 "H"의 몸통 가운데를 맞춘다 —
+ * 글자마다 재면 g·p가 든 이름과 안 든 이름이 나란히 놓일 때 줄이 어긋난다.
+ */
+export function inkShift(text: string, size: number, weight = 700, family = FONT_SANS): number {
+  if (typeof document === "undefined") return 0;
+  ctx ??= document.createElement("canvas").getContext("2d");
+  if (!ctx) return 0;
+  ctx.font = `${weight} ${size}px ${family}`;
+  const m = ctx.measureText(/[가-힯]/.test(text) ? "가" : /[a-z]/.test(text) ? "x" : "H");
+  return (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent - m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) / 2;
+}
+
 export type Fit = { size: number; lines: string[] };
 
 export function fitLines(text: string, base: number, width: number, weight = 700): Fit {
@@ -67,7 +82,7 @@ export function fitLines(text: string, base: number, width: number, weight = 700
 
 /** fitLines가 정한 줄대로 쓴다 — 브라우저가 다시 접지 않게 줄마다 nowrap */
 export const Fitted: React.FC<{ fit: Fit }> = ({ fit }) => (
-  <span style={{ whiteSpace: "nowrap" }}>
+  <span style={{ whiteSpace: "nowrap", position: "relative", top: inkShift(fit.lines.join(" "), fit.size) }}>
     {fit.lines.map((line, i) => (
       <React.Fragment key={i}>
         {i > 0 && <br />}

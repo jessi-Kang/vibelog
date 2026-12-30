@@ -10,7 +10,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { evenRows, hookLayout } from "./fit-label";
+import { evenRows, hookLayout, inkShift } from "./fit-label";
 import {
   lineStarts,
   templateBadge,
@@ -807,15 +807,11 @@ export const EndCard: React.FC<{
           ...rise(0.5),
         }}
       >
-        {script.handle}{" "}
-        <span
-          style={{
-            display: "inline-block",
-            transform: `translateX(${nudge}px)`,
-          }}
-        >
-          →
-        </span>
+        <span style={{ position: "relative", top: inkShift(script.handle, 40, 900) }}>{script.handle}</span>
+        {/* 화살표는 글자로 쓰지 않는다 — 폰트의 화살표는 글자 몸통보다 높이 앉는다. 상자 가운데에 선으로 그린다 */}
+        <svg width={40} height={40} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" style={{ transform: `translateX(${nudge}px)` }}>
+          <path d="M4 12h16M14 6l6 6-6 6" />
+        </svg>
       </div>
     </div>
   );
