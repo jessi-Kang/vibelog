@@ -1,0 +1,488 @@
+"use client";
+/**
+ * 자동화 화면 (12/30, 시안 v2) — 관리자만 본다. 값은 /api/private/automation(lib/automation-server.ts), 흐름 정의는 lib/automation.ts.
+ *
+ * 넓은 화면(1140부터)은 한 장의 흐름도, 그보다 좁으면 갈래마다 접고 펴는 칸이다.
+ * 선은 가로와 세로만 쓰고 꺾는 곳은 모두 반지름 12의 1/4 원, 세로는 도착 단계 30px 앞 한 줄에 둔다 — 자유 곡선으로
+ * 이은 첫 시안은 갈래가 갈리고 모이는 자리마다 휘는 모양이 달랐다.
+ */
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { CLAUDE_TASKS, LANES, whenText, type AutomationNow, type LaneDef, type StepDef, type StepNow, type StepState } from "@/lib/automation";
+import { STEP_ICONS, type StepIcon } from "@/lib/automation-icons";
+import { ChevronDown } from "./ui";
+import { VisibilityToggle } from "./visibility-toggle";
+
+const REFRESH = 60_000;
+
+// ── 그림의 치수 ────────────────────────────────────────
+const COL = 112;
+const LEFT = 210;
+const TOP = 28;
+const ROW = 104;
+const BLOCK = 92;
+const HALF = 22; // 단계 칸 한 변 44의 절반
+const HALF_ME = 24; // 내가 하는 단계는 지름 48의 원
+const BEND = 12;
+const STOP = 30;
+const WIDTH = 1054;
+const DEPLOY_X = 992;
+const POP = 320;
+
+type At = { x: number; y: number };
+const PLACE = (() => {
+  const pos: Record<string, At> = {};
+  const heads: number[] = [];
+  let y = 0;
+  for (const l of LANES) {
+    heads.push(y + TOP);
+    for (const s of l.steps) pos[s.id] = { x: LEFT + s.x * COL, y: y + TOP + HALF + s.y * ROW };
+    y += TOP * 2 + BLOCK + (l.rows - 1) * ROW;
+  }
+  const rules = LANES.map((_, i) => heads[i] - TOP).slice(1);
+  return { pos, heads, rules, height: y, deploy: { x: DEPLOY_X, y: pos.cw.y } };
+})();
+
+function route(x1: number, y1: number, x2: number, y2: number): string {
+  if (y1 === y2) return `M${x1} ${y1}H${x2}`;
+  const b = x2 - STOP;
+  const d = y2 > y1 ? 1 : -1;
+  const cw = d > 0 ? 1 : 0;
+  return `M${x1} ${y1}H${b - BEND}A${BEND} ${BEND} 0 0 ${cw} ${b} ${y1 + d * BEND}V${y2 - d * BEND}A${BEND} ${BEND} 0 0 ${1 - cw} ${b + BEND} ${y2}H${x2}`;
+}
+
+const STEPS = LANES.flatMap((l) => l.steps);
+const defOf = Object.fromEntries(STEPS.map((s) => [s.id, s])) as Record<string, StepDef>;
+const half = (s: StepDef) => (s.who === "me" ? HALF_ME : HALF);
+
+/** 지나온 길인가 — 앞 단계가 끝났고 뒤 단계도 시작했을 때. 배포로 가는 선은 마지막 단계가 끝났을 때 */
+function passed(from: StepState, to?: StepState): boolean {
+  const off = (x: StepState) => x === "skip" || x === "wait";
+  return to === undefined ? from === "done" : from !== "bad" && !off(from) && !off(to);
+}
+
+const EDGES = STEPS.flatMap((a) =>
+  a.to.map((t) => {
+    const b = defOf[t];
+    const p = PLACE.pos[a.id];
+    const q = b ? PLACE.pos[b.id] : PLACE.deploy;
+    return { from: a.id, to: b?.id, d: route(p.x + half(a), p.y, q.x - (b ? half(b) : HALF), q.y) };
+  }),
+);
+
+// ── 상태의 모양과 말 ────────────────────────────────────
+const BOX: Record<StepState, string> = {
+  done: "border-ink-soft bg-panel2 text-ink",
+  run: "border-preview bg-panel text-preview shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-preview)_16%,transparent)]",
+  ask: "border-warn bg-warn text-bg-deep shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-warn)_20%,transparent)]",
+  bad: "border-danger bg-panel text-danger shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-danger)_16%,transparent)]",
+  skip: "border-dashed border-line-strong bg-panel text-muted",
+  wait: "border-line-strong bg-panel text-muted",
+};
+const TONE: Record<StepState, string> = { done: "text-muted", run: "text-preview", ask: "text-warn", bad: "text-danger", skip: "text-muted", wait: "text-muted" };
+const WORD: Record<StepState, string> = { done: "끝남", run: "도는 중", ask: "확인 대기", bad: "실패", skip: "건너뜀", wait: "대기" };
+const WHO = { auto: "자동", claude: "Claude", me: "나" } as const;
+
+const LEGEND: [string, string][] = [
+  ["끝남", "border-ink-soft bg-panel2"],
+  ["도는 중", "border-preview"],
+  ["내 확인 대기", "border-warn bg-warn"],
+  ["실패", "border-danger"],
+  ["건너뜀", "border-dashed border-muted"],
+  ["내가 하는 단계", "border-ink-soft !rounded-full"],
+];
+
+const label = (s: StepNow, now: number) => (s.state === "done" && s.at ? whenText(s.at, now) : WORD[s.state]);
+
+function Icon({ name }: { name: StepIcon }) {
+  return (
+    <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="block flex-none">
+      {STEP_ICONS[name].map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </svg>
+  );
+}
+
+function Box({ def, state, className = "" }: { def: { icon: StepIcon; who: StepDef["who"] }; state: StepState; className?: string }) {
+  const me = def.who === "me";
+  return (
+    <span className={`relative grid flex-none place-items-center border-[1.5px] ${me ? "-m-[2px] h-[48px] w-[48px] rounded-full" : "h-[44px] w-[44px] rounded-[10px]"} ${BOX[state]} ${className}`}>
+      <Icon name={def.icon} />
+    </span>
+  );
+}
+
+function ReviewButtons({ step }: { step: StepNow }) {
+  if (!step.review) return null;
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Link
+        href={step.review.href}
+        className="flex h-[44px] items-center whitespace-nowrap rounded-md bg-warn px-4 text-md font-semibold leading-none text-bg-deep transition-colors duration-150 hover:bg-warn/90"
+      >
+        글 보기
+      </Link>
+      <VisibilityToggle kind="post" id={step.review.id} hidden name={{ ko: step.review.title }} text="바로 공개" />
+    </div>
+  );
+}
+
+// ── 넓은 화면: 흐름도 ───────────────────────────────────
+function Canvas({ data, now }: { data: AutomationNow; now: number }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const buttons = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  useEffect(() => {
+    if (!open) return;
+    const down = (e: PointerEvent) => {
+      const t = e.target as Element;
+      if (!t.closest("[data-step], [data-pop]")) setOpen(null);
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      setOpen(null);
+      buttons.current[open]?.focus();
+    };
+    document.addEventListener("pointerdown", down);
+    document.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("pointerdown", down);
+      document.removeEventListener("keydown", key);
+    };
+  }, [open]);
+
+  const st = (id: string) => data.steps[id].state;
+  const edges = EDGES.map((e) => ({ ...e, run: Boolean(e.to && st(e.to) === "run"), on: passed(st(e.from), e.to ? st(e.to) : undefined) }))
+    // 지나온 길을 위에 그린다 — 갈래가 모이는 자리에서 어두운 선이 밝은 선을 덮지 않게
+    .sort((a, b) => Number(a.on) + Number(a.run) - Number(b.on) - Number(b.run));
+
+  return (
+    <div ref={root} className="relative hidden rounded-lg border border-line bg-bg-deep min-[1140px]:block" style={{ height: PLACE.height + 2 }}>
+      <svg width={WIDTH} height={PLACE.height} aria-hidden className="absolute left-0 top-0">
+        {PLACE.rules.map((y) => (
+          <path key={y} d={`M20 ${y}H${DEPLOY_X - HALF - STOP - 20}`} stroke="var(--color-panel2)" />
+        ))}
+        {edges.map((e) => (
+          <path
+            key={`${e.from}-${e.to ?? "deploy"}`}
+            d={e.d}
+            fill="none"
+            strokeWidth={1.5}
+            stroke={e.run ? "var(--color-preview)" : e.on ? "var(--color-ink-soft)" : "var(--color-line-strong)"}
+            strokeDasharray={e.run ? "5 4" : undefined}
+          />
+        ))}
+      </svg>
+      {LANES.map((l, i) => (
+        <section key={l.id} aria-label={l.name}>
+          <div className="absolute left-5 w-[124px]" style={{ top: PLACE.heads[i] }}>
+            <h3 className="m-0 text-md font-semibold leading-[1.4] text-ink">{l.name}</h3>
+            <p className="m-0 mt-0.5 text-xs leading-normal text-muted">{l.when}</p>
+            <p className="m-0 mt-2 text-xs leading-normal text-ink-soft">{data.lanes[l.id]}</p>
+          </div>
+          {l.steps.map((s) => {
+            const n = data.steps[s.id];
+            const p = PLACE.pos[s.id];
+            const dim = n.state === "wait" || n.state === "skip";
+            return (
+              <div key={s.id}>
+                <button
+                  ref={(el) => {
+                    buttons.current[s.id] = el;
+                  }}
+                  type="button"
+                  data-step={s.id}
+                  aria-expanded={open === s.id}
+                  aria-label={`${s.name}, ${WHO[s.who]}, ${WORD[n.state]}`}
+                  onClick={() => setOpen(open === s.id ? null : s.id)}
+                  className="group absolute flex w-[108px] cursor-pointer flex-col items-center rounded-md text-center"
+                  style={{ left: p.x - 54, top: p.y - HALF }}
+                >
+                  <Box def={s} state={n.state} className={`transition-colors duration-150 ${dim || n.state === "done" ? "group-hover:border-ink group-hover:text-ink" : ""} ${open === s.id && (dim || n.state === "done") ? "!border-ink !text-ink" : ""}`} />
+                  <span className={`mt-2 whitespace-nowrap text-md leading-[1.35] ${dim ? "text-muted" : "font-semibold text-ink"}`}>{s.name}</span>
+                  <span className={`whitespace-nowrap text-xs leading-[18px] tabular-nums ${TONE[n.state]}`}>
+                    {s.who !== "auto" && <span className={`mr-[5px] ${n.state === "ask" ? "" : "text-ink-soft"}`}>{WHO[s.who]}</span>}
+                    {label(n, now)}
+                  </span>
+                </button>
+                {open === s.id && <Pop def={s} n={n} now={now} at={p} />}
+              </div>
+            );
+          })}
+        </section>
+      ))}
+      <div className="absolute flex w-[108px] flex-col items-center text-center" style={{ left: DEPLOY_X - 54, top: PLACE.deploy.y - HALF }}>
+        <span
+          className={`grid h-[44px] w-[44px] place-items-center rounded-[10px] border-[1.5px] ${data.deploy.state === "done" ? "border-accent bg-panel2 text-accent" : BOX[data.deploy.state]}`}
+        >
+          <Icon name="world" />
+        </span>
+        <span className="mt-2 whitespace-nowrap text-md font-semibold leading-[1.35] text-ink">사이트 배포</span>
+        <span className={`whitespace-nowrap text-xs leading-[18px] tabular-nums ${TONE[data.deploy.state]}`}>{label({ ...data.deploy, text: "" }, now)}</span>
+      </div>
+    </div>
+  );
+}
+
+/** 단계 아래 말풍선 — 그림 밖으로 나가지 않게 옆으로 밀고, 꼬리는 단계 가운데를 가리킨다 */
+function Pop({ def, n, now, at }: { def: StepDef; n: StepNow; now: number; at: At }) {
+  const left = Math.min(Math.max(at.x - POP / 2, 8), WIDTH - POP - 8);
+  const style: CSSProperties = { left, top: at.y + HALF + 8 + 20 + 18 + 12, width: POP };
+  return (
+    <div data-pop role="group" aria-label={def.name} className="absolute z-[3] rounded-lg border border-line-strong bg-panel2 p-4 text-left" style={style}>
+      <span aria-hidden className="absolute -top-[7px] h-3 w-3 rotate-45 border-l border-t border-line-strong bg-panel2" style={{ left: at.x - left - 7 }} />
+      <h4 className="m-0 text-md font-semibold leading-[1.4] text-ink">{n.review?.title ?? def.name}</h4>
+      <dl className="m-0 mt-3 grid grid-cols-[56px_1fr] gap-x-2 gap-y-1 text-xs leading-[18px] tabular-nums">
+        <Row k="담당">{WHO[def.who]}</Row>
+        <Row k="상태">
+          <span className={n.state === "done" ? "" : TONE[n.state]}>{WORD[n.state]}</span>
+          {n.at && (n.state === "done" || n.state === "bad") ? ` ${whenText(n.at, now)}` : ""}
+        </Row>
+        {n.text && <Row k={n.state === "ask" ? "다음" : "결과"}>{n.text}</Row>}
+        {n.next && <Row k="다음">{whenText(n.next, now, true)}</Row>}
+      </dl>
+      {n.review && (
+        <div className="mt-4">
+          <ReviewButtons step={n} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Row({ k, children }: { k: string; children: ReactNode }) {
+  return (
+    <>
+      <dt className="text-muted">{k}</dt>
+      <dd className="m-0 min-w-0 text-ink [overflow-wrap:anywhere]">{children}</dd>
+    </>
+  );
+}
+
+// ── 좁은 화면: 갈래마다 한 칸 ────────────────────────────
+function Lane({ lane, data, now, startOpen }: { lane: LaneDef; data: AutomationNow; now: number; startOpen: boolean }) {
+  const [open, setOpen] = useState(startOpen);
+  const ask = lane.steps.some((s) => data.steps[s.id].state === "ask");
+  // 여러 곳에서 모이는 원료 단계는 들여쓰고 왼쪽 줄기로 잇는다
+  const src = lane.steps.filter((s) => s.x === 0 && lane.steps.some((o) => o !== s && o.x === 0));
+  const rest = lane.steps.filter((s) => !src.includes(s));
+  const st = (s: StepDef) => data.steps[s.id].state;
+  return (
+    <section className={`rounded-lg border bg-panel ${ask ? "border-warn" : "border-line"}`}>
+      <h3 className="m-0">
+        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex w-full cursor-pointer items-center gap-3 rounded-lg p-4 text-left">
+          <span className="min-w-0 flex-1">
+            <span className="flex flex-wrap items-baseline gap-x-2">
+              <span className="text-md font-semibold leading-[1.4] text-ink">{lane.name}</span>
+              <span className="text-xs font-normal leading-normal text-muted">{lane.when}</span>
+            </span>
+            <span className={`mt-1 block text-md font-normal leading-normal ${ask ? "text-warn" : "text-ink-soft"}`}>{data.lanes[lane.id]}</span>
+          </span>
+          <ChevronDown size={20} className={`text-muted transition-transform duration-150 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
+        </button>
+      </h3>
+      {open && (
+        <ol className="m-0 flex list-none flex-col border-t border-line p-4">
+          {[...src, ...rest].map((s, i, all) => {
+            const n = data.steps[s.id];
+            const inSrc = src.includes(s);
+            const next = inSrc ? rest[0] : all[i + 1];
+            const on = next ? passed(n.state, st(next)) : false;
+            const run = next ? st(next) === "run" : false;
+            const tone = (lit: boolean) => `${run ? "border-dashed border-preview" : lit ? "border-ink-soft" : "border-line-strong"} ${lit || run ? "z-[1]" : ""}`;
+            const line = tone(on);
+            const trunk = tone(inSrc && src.slice(0, i + 1).some((o) => passed(st(o), st(rest[0]))));
+            const dim = n.state === "wait" || n.state === "skip";
+            const gap = i === 0 ? "" : inSrc ? "mt-3" : "mt-6";
+            return (
+              <li key={s.id} className={`relative flex min-h-[44px] gap-3 ${gap} ${inSrc ? "ml-[44px]" : ""}`}>
+                {next &&
+                  (inSrc ? (
+                    // 가로로 나와 반지름 12로 꺾이고, 줄기는 다음 원료의 꺾인 자리까지 잇는다
+                    <>
+                      <span aria-hidden className={`absolute -left-[22.75px] top-[21.25px] h-[12.75px] w-[22.75px] rounded-tl-[12px] border-l-[1.5px] border-t-[1.5px] ${line}`} />
+                      <span aria-hidden className={`absolute -left-[22.75px] top-[34px] border-l-[1.5px] ${trunk} ${i === src.length - 1 ? "-bottom-6" : "-bottom-[46px]"}`} />
+                    </>
+                  ) : (
+                    <span aria-hidden className={`absolute -bottom-6 left-[21.25px] top-[44px] border-l-[1.5px] ${line}`} />
+                  ))}
+                <Box def={s} state={n.state} className="z-[2]" />
+                <div className="min-w-0 flex-1 pt-px">
+                  <div className={`text-md leading-[1.35] ${dim ? "text-muted" : "font-semibold text-ink"}`}>{s.name}</div>
+                  <div className={`text-md leading-[1.45] ${dim ? "text-muted" : "text-ink-soft"}`}>{n.text}</div>
+                  {n.review && (
+                    <div className="mt-3">
+                      <ReviewButtons step={n} />
+                    </div>
+                  )}
+                </div>
+                <div className={`flex-none text-right text-xs leading-5 tabular-nums ${TONE[n.state]}`}>
+                  <div>{label(n, now)}</div>
+                  {s.who !== "auto" && <div className={n.state === "ask" ? "" : "text-ink-soft"}>{WHO[s.who]}</div>}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </section>
+  );
+}
+
+// ── 위쪽 숫자와 아래 두 칸 ───────────────────────────────
+function Kpi({ name, count, tone, what }: { name: string; count: number; tone: string; what?: string }) {
+  return (
+    <div className="border-line px-3 py-3 [&:not(:first-child)]:border-l md:px-5 md:py-4">
+      <div className="text-xs leading-normal text-muted">{name}</div>
+      <div className="flex items-baseline gap-2">
+        <span className={`text-xl leading-[1.35] tabular-nums ${count ? `font-bold ${tone}` : "text-muted"}`}>{count}</span>
+        {count > 0 && what && <span className={`hidden min-w-0 text-md leading-normal min-[1140px]:inline ${tone}`}>{what}</span>}
+      </div>
+    </div>
+  );
+}
+
+function Panel({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="rounded-lg border border-line bg-panel px-4 pb-1 pt-4 md:px-5 md:pb-2 md:pt-5">
+      <h2 className="m-0 mb-1 text-md font-semibold leading-[1.4] text-ink">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+const ROW_CLASS = "flex items-baseline gap-3 border-t border-line py-3 text-md leading-normal text-ink-soft first:border-0";
+
+function Body({ data }: { data: AutomationNow }) {
+  const now = Date.parse(data.now);
+  const by = (state: StepState) => STEPS.filter((s) => data.steps[s.id].state === state);
+  const ask = by("ask");
+  const run = by("run");
+  // 실패는 오늘 기록에서 센다 — 흐름에 없는 정기 점검과 워크플로의 실패도 같은 자리에 적힌다
+  const bad = data.log.filter((l) => l.bad);
+  const laneOf = (s: StepDef) => LANES.find((l) => l.steps.includes(s))!;
+  const busy = LANES.filter((l) => l.steps.some((s) => ["ask", "run", "bad"].includes(data.steps[s.id].state)));
+  const opened = busy.length ? busy : [LANES[0]];
+  return (
+    <>
+      <div className="grid grid-cols-3 rounded-lg border border-line bg-panel min-[1140px]:grid-cols-[1fr_1fr_1fr_1.5fr]">
+        <Kpi name="내 확인 대기" count={ask.length} tone="text-warn" what={ask[0] && `${laneOf(ask[0]).name} ${ask[0].name}`} />
+        <Kpi name="도는 중" count={run.length} tone="text-preview" what={run[0]?.name} />
+        <Kpi name="오늘 실패" count={bad.length} tone="text-danger" />
+        <div className="col-span-3 border-t border-line px-3 py-3 md:px-5 md:py-4 min-[1140px]:col-span-1 min-[1140px]:border-l min-[1140px]:border-t-0">
+          <div className="text-xs leading-normal text-muted">다음 실행</div>
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <span className="text-xl font-bold leading-[1.35] tabular-nums text-ink">{whenText(data.next.at, now, true)}</span>
+            <span className="min-w-0 text-md leading-normal text-ink-soft">{data.next.name}</span>
+          </div>
+        </div>
+      </div>
+
+      {data.missing.length > 0 && <p className="m-0 text-md text-warn">읽지 못한 것: {data.missing.join(", ")}</p>}
+
+      <section aria-labelledby="flow">
+        <div className="mb-3 flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-4">
+          <h2 id="flow" className="m-0 text-md font-semibold leading-[1.4] text-ink">
+            흐름
+          </h2>
+          <ul className="m-0 grid list-none grid-cols-[repeat(3,auto)] justify-start gap-x-5 gap-y-1 p-0 md:flex md:flex-wrap md:gap-x-4">
+            {LEGEND.map(([t, c]) => (
+              <li key={t} className="flex items-center gap-1.5 text-xs leading-[18px] text-muted">
+                <span aria-hidden className={`h-2.5 w-2.5 flex-none rounded-[3px] border-[1.5px] ${c}`} />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Canvas data={data} now={now} />
+        <div className="grid items-start gap-3 md:grid-cols-2 min-[1140px]:hidden">
+          {LANES.map((l) => (
+            <Lane key={l.id} lane={l} data={data} now={now} startOpen={opened.includes(l)} />
+          ))}
+        </div>
+      </section>
+
+      <div className="grid items-start gap-3 md:grid-cols-2">
+        <Panel title="오늘 기록">
+          <ol className="m-0 list-none p-0">
+            {data.log.length === 0 && <li className={ROW_CLASS}>아직 없습니다.</li>}
+            {data.log.map((l) => (
+              <li key={`${l.at}${l.text}`} className={ROW_CLASS}>
+                <time dateTime={l.at} className="w-9 flex-none text-xs tabular-nums text-muted">
+                  {whenText(l.at, now)}
+                </time>
+                <span className={`min-w-0 flex-1 [overflow-wrap:anywhere] ${l.bad ? "text-danger" : ""}`}>{l.text}</span>
+                {l.claude && <span className="flex-none text-xs text-muted">Claude</span>}
+              </li>
+            ))}
+          </ol>
+        </Panel>
+        <Panel title="Claude 정기 점검">
+          <ul className="m-0 list-none p-0">
+            {data.checks.map((c) => {
+              const t = CLAUDE_TASKS.find((x) => x.id === c.id)!;
+              return (
+                <li key={c.id} className={ROW_CLASS}>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-ink">{t.name}</div>
+                    <div className="text-xs leading-normal text-muted">{t.when}</div>
+                    {c.text && <div className={`mt-1 ${c.ok ? "" : "text-danger"}`}>{c.text}</div>}
+                  </div>
+                  <div className="flex-none text-right text-xs leading-normal tabular-nums text-muted">
+                    {c.last ? `지난 실행 ${whenText(c.last, now)}` : "지난 기록 없음"}
+                    <br />
+                    다음 {whenText(c.next, now, true)}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </Panel>
+      </div>
+    </>
+  );
+}
+
+export function Automation() {
+  const [data, setData] = useState<AutomationNow | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  const load = useCallback(async () => {
+    try {
+      const r = await fetch("/api/private/automation", { cache: "no-store" });
+      if (!r.ok) throw new Error(String(r.status));
+      setData((await r.json()) as AutomationNow);
+      setFailed(false);
+    } catch {
+      setFailed(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    void load();
+    // 보고 있는 동안만 다시 받는다
+    const tick = () => {
+      if (document.visibilityState === "visible") void load();
+    };
+    const t = setInterval(tick, REFRESH);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, [load]);
+
+  return (
+    <div className="flex flex-col gap-6 md:gap-8">
+      <div className="flex flex-col gap-4">
+        <h1 className="m-0 text-xl font-bold leading-[1.35] text-ink">자동화</h1>
+        <div role="status" className={failed || !data ? "text-md text-ink-soft" : "sr-only"}>
+          {failed ? (data ? "새 값을 받지 못했습니다. 아래는 마지막으로 받은 값입니다." : "불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.") : data ? "" : "불러오는 중"}
+        </div>
+      </div>
+      {data && <Body data={data} />}
+    </div>
+  );
+}

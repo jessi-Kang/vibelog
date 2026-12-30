@@ -113,6 +113,15 @@ export function AdminMenu() {
           >
             {en ? "Visit stats" : "방문 기록"}
           </Link>
+          {/* 자동화가 어느 단계까지 갔는지 흐름도로 (app/private/automation, 12/30) */}
+          <Link
+            href="/private/automation"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="flex min-h-[44px] cursor-pointer items-center whitespace-nowrap rounded-sm px-3 text-left text-sm text-ink-soft transition-colors duration-150 hover:bg-line hover:text-ink focus-visible:bg-line"
+          >
+            {en ? "Automation" : "자동화"}
+          </Link>
           <button
             type="button"
             role="menuitem"

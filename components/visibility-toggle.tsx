@@ -77,6 +77,7 @@ export function VisibilityToggle({
   className = "",
   size = "md",
   name,
+  text,
 }: {
   kind: VisibilityKind;
   id: string;
@@ -85,6 +86,8 @@ export function VisibilityToggle({
   size?: "sm" | "md" | "lg";
   /** 확인 창에 쓸 대상 이름 — 글 제목, 프로젝트·채널·주제 이름, 메모 첫머리 */
   name?: { ko: string; en?: string };
+  /** 눈 아이콘 대신 글자 버튼으로 — 자동화 화면의 "바로 공개" (components/automation.tsx) */
+  text?: string;
 }) {
   const { lang } = useLang();
   const en = lang === "en";
@@ -170,7 +173,7 @@ export function VisibilityToggle({
         disabled={busy || pending !== null}
         aria-label={label}
         title={label}
-        className={`hit relative grid cursor-pointer place-items-center transition-colors duration-150 disabled:cursor-default ${
+        className={text ? "h-[44px] cursor-pointer whitespace-nowrap rounded-md border border-line-strong px-4 font-sans text-md font-semibold leading-none text-ink transition-colors duration-150 hover:bg-line disabled:cursor-default disabled:text-muted" : `hit relative grid cursor-pointer place-items-center transition-colors duration-150 disabled:cursor-default ${
           size === "lg" ? "h-9 w-9 rounded-md border bg-panel/95 md:h-13 md:w-13 md:rounded-lg" : size === "sm" ? "h-[22px] w-[22px] rounded-md" : "h-[30px] w-[30px] rounded-lg"
         } ${
           // 팝업(lg)은 영상·사진 위에 떠서 판이 있어야 보인다. 나머지 자리는 테두리 없이 아이콘만 둔다 (12/18)
@@ -179,11 +182,11 @@ export function VisibilityToggle({
             : shownHidden ? "text-warn hover:text-warn/80" : "text-muted hover:text-ink"
         } ${pending !== null || busy ? "opacity-50" : ""}`}
       >
-        {shownHidden ? <EyeOff size={size === "lg" ? 20 : size === "sm" ? 13 : 16} /> : <Eye size={size === "lg" ? 20 : size === "sm" ? 13 : 16} />}
+        {text ? (pending !== null ? (en ? "Publishing" : "공개하는 중") : text) : shownHidden ? <EyeOff size={size === "lg" ? 20 : size === "sm" ? 13 : 16} /> : <Eye size={size === "lg" ? 20 : size === "sm" ? 13 : 16} />}
       </button>
       {/* 바꾸는 중에는 옅은 아이콘만으로는 무슨 일인지 알 수 없었다 (12/15) — 반영을 기다린다는 것을 글자로도.
           팝업 안(lg)은 바로 반영되는 것들이라 두지 않는다 */}
-      {pending !== null && size !== "lg" && (
+      {pending !== null && size !== "lg" && !text && (
         // 버튼 아래 말풍선으로 띄운다 — 줄 안에 글자로 두던 때는 320 화면 소개 카드에서 제목 칸이 좁아져 이름이 글자마다 꺾였다 (12/18).
         // 공유 버튼의 "링크를 복사했습니다"와 같은 자리·모양
         <span aria-hidden className="pointer-events-none absolute right-0 top-full z-20 mt-1.5 whitespace-nowrap rounded-md border border-line-strong bg-panel2 px-2 py-1 font-sans text-xs font-medium text-ink">
