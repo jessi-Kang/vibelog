@@ -43,21 +43,30 @@ import { ev, track } from "@/lib/track";
 
 const PAGE = 40;
 /** 서버가 CDN에 1분 두므로 그만큼 지나면 다시 받는다 */
-const share = sharedFetch<WorklogItem[]>(60_000);
+const share = sharedFetch<LiveWorklog | null>(60_000);
 
-export function loadLiveWorklog(
+/** stale은 서버가 1분 넘게 전에 읽어 둔 값 — fresh로 한 번 더 받는다 (lib/worklog-cache.ts) */
+type LiveWorklog = { items: WorklogItem[]; stale: boolean };
+
+function loadLiveWorklog(
   slug: string,
-  all = false,
-): Promise<WorklogItem[]> {
-  return share(`${slug}${all ? "?all" : ""}`, () =>
-    fetch(
-      `/api/channel-worklog/${encodeURIComponent(slug)}${all ? "?all=1" : ""}`,
-    )
+  { all = false, fresh = false } = {},
+): Promise<LiveWorklog | null> {
+  const q = [all && "all=1", fresh && "fresh=1"].filter(Boolean).join("&");
+  const path = `${encodeURIComponent(slug)}${q ? `?${q}` : ""}`;
+  return share(path, () =>
+    fetch(`/api/channel-worklog/${path}`)
       .then((r) =>
-        r.ok ? (r.json() as Promise<{ items?: WorklogItem[] }>) : { items: [] },
+        r.ok
+          ? (r.json() as Promise<{ items?: WorklogItem[]; stale?: boolean }>)
+          : null,
       )
-      .then((d) => (Array.isArray(d.items) ? d.items : []))
-      .catch(() => []),
+      .then((d) =>
+        Array.isArray(d?.items)
+          ? { items: d.items, stale: Boolean(d.stale) }
+          : null,
+      )
+      .catch(() => null),
   );
 }
 
@@ -72,9 +81,15 @@ export function useLiveWorklog(
   useEffect(() => {
     if (!slug) return;
     let dead = false;
-    void loadLiveWorklog(slug, admin).then((d) => {
-      if (!dead) setItems(d);
-    });
+    void (async () => {
+      // 읽어 둔 값을 먼저 그리고, 지난 값이면 새 값으로 바꾼다. 못 받았으면 앞서 그린 것을 그대로 둔다
+      const first = await loadLiveWorklog(slug, { all: admin });
+      if (dead) return;
+      if (first) setItems(first.items);
+      if (!first?.stale) return;
+      const next = await loadLiveWorklog(slug, { all: admin, fresh: true });
+      if (!dead && next) setItems(next.items);
+    })();
     return () => {
       dead = true;
     };
