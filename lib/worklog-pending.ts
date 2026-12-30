@@ -6,6 +6,7 @@
  * 문장 검사(lib/worklog-check.ts)에 걸린 기록은 관리자에게도 주지 않는다: 받기 전에 걸렀어야 할 것이고, 고쳐 다시 보내면 새 기록이 된다.
  */
 import { list } from "@vercel/blob";
+import { readBlobJson } from "./blob-json";
 import type { StoredChannelRecord } from "./channel-record";
 import { blobImage, getDevlogs } from "./content";
 import { isHiddenWorklog } from "./visibility";
@@ -41,18 +42,11 @@ const readOnce = new Map<string, WorklogItem | null>();
 async function readRecord(url: string, channel: string): Promise<WorklogItem | null> {
   const had = readOnce.get(url);
   if (had !== undefined) return had;
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(8_000) });
-    if (!res.ok) return null;
-    const r = (await res.json()) as StoredChannelRecord;
-    const ok = r?.channel === channel && typeof r.key === "string" && !Number.isNaN(Date.parse(String(r.postedAt))) && usableWorklog(r);
-    const item = ok ? recordToWorklog(r) : null;
-    readOnce.set(url, item);
-    return item;
-  } catch {
-    // 잠깐 못 읽은 것은 기억하지 않는다 — 다음 요청이 다시 읽는다
-    return null;
-  }
+  const r = await readBlobJson<StoredChannelRecord>(url);
+  const ok = r?.channel === channel && typeof r.key === "string" && !Number.isNaN(Date.parse(String(r.postedAt))) && usableWorklog(r);
+  const item = ok ? recordToWorklog(r) : null;
+  readOnce.set(url, item);
+  return item;
 }
 
 /** 글에 들어간 기록의 열쇠 */
@@ -84,7 +78,7 @@ export async function readPendingWorklog(parent: string): Promise<WorklogItem[]>
 
 /**
  * hidden: "skip"(방문자)은 하나씩 숨긴 기록을 빼고, "mark"(관리자)는 hidden을 붙여 같이 준다.
- * records에 앞서 읽어 둔 것(lib/worklog-cache.ts)을 넘기면 저장소를 읽지 않는다 — 글에 들어간 것과 숨긴 것은 지금 값으로 다시 거른다
+ * records에 앞서 읽어 둔 것(lib/kept.ts)을 넘기면 저장소를 읽지 않는다 — 글에 들어간 것과 숨긴 것은 지금 값으로 다시 거른다
  */
 export async function pendingWorklog(parent: string, hidden: "skip" | "mark" = "skip", records?: WorklogItem[]): Promise<WorklogItem[]> {
   const used = usedKeys(parent);
