@@ -41,7 +41,7 @@ import { titleWriteBlock } from "./post-shape";
 import { checkSafety, SafetyBlockError } from "./safety";
 import { holdLine, holdPost, publishHits } from "./style-hold";
 import { fmtTally, noteUsage, takeUsage } from "./usage";
-import { FLAVOR_RULE } from "./flavor-rule";
+import { headingProblems, FLAVOR_RULE } from "./flavor-rule";
 
 const CHANNEL_DIR = path.join(process.cwd(), "content", "channel");
 export const STATE_FILE = path.join(process.cwd(), "content", "channel-state.json");
@@ -249,7 +249,7 @@ AI로 콘텐츠를 만들고 올리는 일을 기록합니다.
   판정을 말하는 문장 하나씩만 표시합니다: 잘됨은 ==문장==, 빗나감은 !!문장!!. 섹션 전체에서 많아야 3곳, 표시 안에는 굵게·링크를 넣지 않습니다.
   비슷함과 판정 없는 값에는 판정 표시를 하지 않습니다.
 "## 다음 할 것" — 의도나 기록에서 다음에 해 볼 것이 보이면 한두 문장. 없으면 섹션을 빼지 말고
-  "다음 게시물을 올린 뒤에 정합니다"처럼 짧게 씁니다.
+  "다음 게시물을 올린 뒤에 정합니다"처럼 짧게 씁니다. 소제목은 대상의 이름만, 할 일은 본문에서 한 번만 씁니다.
 영어(en)는 "## What I did", "## Why", "## Reactions", "## Next up". 영어판도 같은 자리에 같은 표시를 씁니다.
 
 ## 문장
@@ -385,7 +385,8 @@ export async function writeChannelPost(name: string, platform: string, records: 
   noteUsage("channel", first.usage);
   const firstText = textOf(first.content);
   const draft = parseJson(firstText);
-  const reviewed = await reviewReadability(draft, shapes).catch(() => []);
+  // 소제목과 본문이 같은 말을 두 번 하는 곳도 같은 한 번의 다시 쓰기에서 고친다 (12/30)
+  const reviewed = [...headingProblems(draft.ko), ...(await reviewReadability(draft, shapes).catch(() => []))];
   const unclear = mergeUnclear(reviewed, styleUnclear(`${draft.title}\n${draft.summary ?? ""}\n${plainTerms(draft.ko)}`));
   // 표현 목록에만 걸린 글은 모델로 다시 쓰지 않는다 — 다시 쓰기는 Opus 비용이 든다. 걸린 채로 두면
   // run.ts가 글을 숨긴 채 쓰고 세션이 고쳐 공개한다(scripts/style-hold.ts). 다른 이유로 다시 쓸 때는 같이 고친다

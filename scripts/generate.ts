@@ -14,7 +14,7 @@ import { englishRulesForPrompt } from "./english-style";
 import { plainExamples, plainReviewItems, plainWriteRules } from "./plain-meaning";
 import { recentDevlogShapes, REPEAT_TAG, repeatReviewBlock, repeatWriteBlock } from "./recent-shapes";
 import { titleWriteBlock } from "./post-shape";
-import { ALL_COMMITS_RULE, FLAVOR_RULE, newsTooLong, SIDE_STORIES_RULE, storyProblems } from "./flavor-rule";
+import { ALL_COMMITS_RULE, FLAVOR_RULE, newsTooLong, headingProblems, SIDE_STORIES_RULE, storyProblems } from "./flavor-rule";
 
 export type { Readability, Unclear };
 import { MAX_PRS, type RepoActivity } from "./collect";
@@ -58,7 +58,10 @@ export const HEADING_RULE = `## 소제목
   그 섹션 전체가 다루는 범위, 해결한 방법)을 짚습니다.
   ✗ "## 뭘 했나 | 한 판이 끝나면 친구에게 도전장을 보냅니다" + 첫 문장 "한 판이 끝나면 친구에게 도전장을 보낼 수 있습니다."
   ○ "## 뭘 했나 | 세 게임에 붙은 도전장"
-  다 쓴 뒤 섹션마다 소제목과 첫 문장을 나란히 읽고, 같은 단어가 대부분이면 소제목을 다시 씁니다. 영어도 같습니다.
+  "다음 할 것"도 같습니다. 할 일을 소제목과 본문에 두 번 쓰지 않습니다.
+- 조건을 걸고 뜻밖의 결과를 붙이지 않습니다. 화면에서 본 것을 그대로 씁니다.
+  ✗ "순서만 바꾸니 끝이 안 보이는 선이 나왔습니다"  ○ "두 원 사이에 보인 짧은 선"
+- 다 쓴 뒤 섹션마다 소제목과 첫 문장을 나란히 읽고, 같은 단어가 대부분이면 소제목을 다시 씁니다. 영어도 같습니다.
 - 한 줄, 25자 안팎. 마침표·물음표·느낌표·따옴표·굵게를 쓰지 않습니다.
 - 질문으로 궁금하게 만들거나("왜 이렇게 됐을까") 결론을 숨기지 않습니다. 일어난 일을 그대로 씁니다.
 - 소제목끼리 같은 꼴로 끝나지 않게 합니다 (모두 "~한 이유", 모두 "~했습니다").
@@ -187,9 +190,9 @@ const SYSTEM = `당신은 "vibelog"의 데브로그 작성자입니다. 바이�
   ○ "아파트 이름을 맞히는 하루 10문제 퀴즈를 만들었습니다. 기획 문서부터 돌아가는
      웹사이트까지 하루에 갔습니다."
 - 왜: 쓰는 사람에게 무엇이 불편했는지, 무엇이 문제였는지. 동작 원리 설명이 아닙니다.
-- 삽질 포인트: "이게 안 됐다 → 알고 보니 이래서였다 → 이렇게 풀었다" 순서로 짧게.
+- 삽질 포인트: 무엇이 안 됐는지, 왜 그랬는지, 어떻게 풀었는지를 일어난 순서대로 짧게.
   재료에 삽질이 없으면 "특별한 삽질은 없었습니다." 한 줄.
-- 다음 할 것: 한두 문장.
+- 다음 할 것: 한두 문장. 소제목은 대상의 이름만, 할 일은 본문에서 한 번만 씁니다(아래 "말맛").
 - 그 밖의 소식 (줄기에 들지 않은 커밋이 있으면, 맨 끝 "다음 할 것" 다음 — 본문 이야기가 끊기지 않게): 줄기 이야기에 못 담은 커밋을 소식으로 씁니다.
   가볍게 훑는 나머지 이야기라 섹션 전체가 본문 네 섹션의 3분의 1을 넘지 않고, 소식은 5개까지입니다(아래 "커밋을 다 씁니다").
   소식마다 한 문단, 두 문장까지.
@@ -582,6 +585,8 @@ export async function generateDevlog(
   if (newsWhy) reviewed.unshift({ sentence: "## 그 밖의 소식", why: newsWhy });
   // 본문에 더한 이야기의 개수, 길이, 한·영 짝도 같은 한 번의 다시 쓰기에서 맞춘다
   reviewed.unshift(...storyProblems(draft.ko, draft.en));
+  // 소제목과 본문이 같은 말을 두 번 하는 곳 (12/30)
+  reviewed.unshift(...headingProblems(draft.ko));
   const unclear = mergeUnclear(grounded ?? [], mergeUnclear(reviewed, styleUnclear(`${draft.title}\n${draft.summary ?? ""}\n${plainTerms(draft.ko)}`)));
   // 표현 목록에만 걸린 글은 모델로 다시 쓰지 않는다 — 다시 쓰기는 Opus 비용이 든다. 걸린 채로 두면
   // run.ts가 글을 숨긴 채 쓰고 세션이 고쳐 공개한다(scripts/style-hold.ts). 다른 이유로 다시 쓸 때는 같이 고친다

@@ -86,6 +86,16 @@ export const FLAVOR_RULE = `## 말맛 — 한 가지 말투로 굳지 않게
 - 소제목에 장면을 담아도 됩니다("15초는 너무 일렀습니다"). 삽질 섹션은 그때 본 증상을 소제목에 쓰고,
   본문은 증상을 다시 말하지 않고 그다음에 본 것이나 해 본 것부터 시작합니다. 단어를 바꿔도 같은 일이면 되풀이입니다. 질문 꼴과 결론 숨기기는 소제목 규칙대로 쓰지 않습니다.
 - "다음 할 것"을 글마다 "~는지 보겠습니다"로 맺지 않습니다. 무엇을 할 차례인지 그대로 씁니다.
+  소제목에는 무엇을 두고 하는 이야기인지 이름만 쓰고, 할 일은 본문에서 한 번만 말합니다. 읽는 사람이 보거나 쓰는 것을
+  먼저 쓰고, 오늘 밤 실행을 확인하는 일처럼 만드는 쪽만 아는 일로 채우지 않습니다.
+  ✗ "## 다음 할 것 | 배포 뒤 댓글을 하나 올려 봅니다" + "배포한 뒤 댓글을 하나 올려 확인하겠습니다."
+  ○ "## 다음 할 것 | 실제 사이트의 댓글" + 같은 본문
+- 고친 과정을 쓸 때 부품의 번호와 움직임을 하나씩 중계하지 않습니다. 왜 그렇게 해 봤는지, 화면에 무엇이 보였는지,
+  그것을 보고 무엇을 알 수 없었는지를 차례로 씁니다.
+  ✗ "순서를 바꾸자 3번 칸이 4번 칸 밑으로 들어가 글자는 보였습니다. 다만 끝이 가려져 여전히 알 수 없었어요."
+  ○ "먼저 그리면 글자를 덮지 않으니 순서를 바꿔 봤습니다. 그랬더니 칸의 끝이 가려져, 어디까지가 3번인지 알 수 없었어요."
+- 문장의 주어가 그 일을 정말 하는지 봅니다. 글은 문장을 쓰지 않고, 열어 보는 것으로는 횟수를 알 수 없습니다.
+  ✗ "오늘 글이 비교를 몇 번 쓰는지 열어 봅니다."  ○ "오늘 글에 비교하는 문장이 몇 번 나오는지 봅니다."
 - 계속 막는 것: 빗댄 말, "알고 보니"·"A가 아니라 B" 같은 숨겼다 밝히는 틀, 격언 같은 마무리, "결국"으로
   묶기, 느낌표, 과장. 말맛은 일어난 일을 더 또렷하게 할 때만 씁니다.
 - 영어판(en)은 한국어를 옮기지 않고 같은 사실로 영어 글을 따로 씁니다. 줄임꼴(it's, didn't)과 짧은 문장을
@@ -168,6 +178,40 @@ export function storyProblems(ko: string, en: string): { sentence: string; why: 
   }
   const enCount = bodyStories(en).stories.length;
   if (enCount !== stories.length) out.push({ sentence: "본문에 더한 이야기", why: `한국어 글에는 이야기가 ${stories.length}개인데 영어 글에는 ${enCount}개입니다. 같은 자리에 같은 수로 맞추세요.` });
+  return out;
+}
+
+/**
+ * 소제목과 본문이 같은 말인 곳 (12/30). 12/29 글은 "다음 할 것"의 소제목과 본문이 같은 일을 두 번 말했다. 재는 자(flavor-stats)가
+ * 이 섹션을 빼고 봤고, 막는 곳도 없었다. 지난 글 79편의 "다음 할 것"도 소제목의 단어 대부분이 본문에 다시 나왔다.
+ *
+ * - 모든 섹션: 소제목의 단어(앞 두 글자, 셋 이상) 80%가 첫 문장에 다시 나온다
+ * - 다음 할 것: 소제목이 할 일을 말하는 문장이다("~합니다", "~는지"). 바로 아래 본문이 할 일을 다시 말하게 되고,
+ *   단어를 바꿔 되풀이하면 단어 비교로는 찾지 못한다(12/29 글이 그랬다). 대상의 이름만 쓴다
+ * - 소제목이 "~만 ~하니 ~가 나왔습니다" 꼴이다: 조건을 걸어 놓고 뜻밖의 결과를 붙인다
+ */
+export function headingProblems(md: string): { sentence: string; why: string }[] {
+  const words = (s: string) => (s.match(/[가-힣A-Za-z0-9]+/g) ?? []).filter((w) => w.length > 1).map((w) => (/[가-힣]/.test(w) ? w.slice(0, 2) : w.toLowerCase()));
+  const out: { sentence: string; why: string }[] = [];
+  for (const block of md.split(/^(?=##{1,2} )/m)) {
+    const m = block.match(/^(##|###) ([^\n]+)\n+([\s\S]*)/);
+    if (!m) continue;
+    const [name, titled] = m[2].split(" | ");
+    const heading = titled ?? (m[1] === "###" ? name : "");
+    const body = m[3].trim();
+    if (!heading || !body) continue;
+    const want = words(heading);
+    const share = (text: string) => {
+      const have = new Set(words(text));
+      return want.filter((w) => have.has(w)).length / want.length;
+    };
+    const first = body.split(/(?<=[.?!])\s/)[0];
+    const next = name.trim() === "다음 할 것";
+    if ((want.length >= 3 && share(first) >= 0.8) || (next && /(니다|요|는지)$/.test(heading.trim())))
+      out.push({ sentence: m[1] + " " + heading, why: "소제목과 아래 본문이 같은 말을 두 번 합니다. 소제목에는 무엇을 두고 하는 이야기인지 이름만 쓰고, 할 일이나 달라진 것은 본문에서 한 번만 말하세요." });
+    if (/만 [가-힣]+(자|니까?) .*(니다|요)$/.test(heading.trim()))
+      out.push({ sentence: m[1] + " " + heading, why: "조건을 걸고 뜻밖의 결과를 붙인 소제목입니다. 화면에서 본 것을 그대로 쓰세요(\"두 원 사이에 보인 짧은 선\")." });
+  }
   return out;
 }
 

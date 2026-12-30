@@ -48,7 +48,7 @@ import { deleteLab, listLab, LAB_PENDING, LAB_REVIEW, putPendingMedia, putPendin
 import { countNotes, labPostText, LAB_STATE_FILE, loadSources, MIN_LAB_NOTES, pickLabWindow, type GeneratedLab, type LabState } from "./lab-log";
 import { checkSafety } from "./safety";
 import { headingsOf, postShapeHits, titlesBefore } from "./post-shape";
-import { highlightGate, repeatGate, shapeGate, styleGate } from "./session-gates";
+import { headingGate, highlightGate, repeatGate, shapeGate, styleGate } from "./session-gates";
 import { writeRunSection } from "./run-log";
 import { parseResearch, RESEARCH_ID_RE } from "../lib/lab-research";
 import { allLabTopics } from "../lib/lab";
@@ -87,6 +87,7 @@ async function research(topic: string, file: string) {
   styleGate("리서치", String(data.title ?? ""), String(data.summary ?? ""), String(data.question ?? ""), content, typeof data.titleEn === "string" ? data.titleEn : undefined, ...(Array.isArray(data.images) ? data.images.map((x: { caption?: string }) => x?.caption) : []));
   const [ko, en] = content.split("<!-- en -->");
   highlightGate("리서치", ko, en);
+  headingGate("리서치", ko);
   shapeGate("리서치", postShapeHits({ title: String(data.title ?? ""), headings: headingsOf(content) }, []));
   data.at = typeof data.at === "string" ? data.at : new Date().toISOString();
   data.id = typeof data.id === "string" && RESEARCH_ID_RE.test(data.id) ? data.id : `r-${stamp(new Date(String(data.at)))}-${rand()}`;
@@ -145,6 +146,7 @@ async function post(topic: string, file: string) {
   styleGate("랩로그", d.title, d.summary, d.ko, d.titleEn, d.summaryEn, d.en, ...images.map((x) => x.caption));
   highlightGate("랩로그", d.ko, d.en);
   repeatGate("랩로그", "lab", topic, date, d.ko, d.en);
+  headingGate("랩로그", d.ko);
   shapeGate("랩로그", postShapeHits({ title: d.title, titleEn: d.titleEn, headings: headingsOf(d.ko) }, titlesBefore(date), titlesBefore(date, { en: true })));
   const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...images.map((x) => `${x.caption}\n${x.captionEn ?? ""}`)].join("\n\n"));
   if (out.flags.length) throw new Error(`안전 검사에 걸렸습니다: ${out.flags.join(", ")} — 고쳐서 다시 올린다`);
