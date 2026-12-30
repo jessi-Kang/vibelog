@@ -21,6 +21,7 @@ import { generateAudio } from "./audio";
 import { blobDel, blobGet, blobPut } from "./blob-cache";
 import { record } from "./record";
 import { findReadyAt, recordingBase } from "./recording-ready";
+import { begin } from "./step-log";
 import { posterAtSec, renderShort, settleStages } from "./render";
 import { writeRunSection } from "./run-log";
 import { makeSmall } from "./small-video";
@@ -294,6 +295,7 @@ async function buildShorts(
   { newScript = true, scriptOnly = false }: { newScript?: boolean; scriptOnly?: boolean },
 ): Promise<void> {
   let script: ShortsScript;
+  await begin("script");
   if (newScript) {
     console.log(`[shorts] ${repo}/${date} 대본 생성`);
     // 대본 생성은 발행된 쇼츠 JSON을 덮어쓴다. 대본만 쓰는 실행은 영상(media)이 없는 그 파일이
@@ -325,6 +327,7 @@ async function buildShorts(
 
   // 생성 그림 — 하나를 크게 보여 줄 문장마다 (10/11, 둥근 평면 · 강조색 한 가지, 투명 배경).
   // 키가 없거나 실패하면 그 문장은 함께 고른 아이콘·모티프로 간다
+  await begin("voice");
   await generateArt(repo, date);
 
   console.log(`[shorts] 내레이션·음악 생성`);
@@ -337,6 +340,7 @@ async function buildShorts(
 
   // live 전 사이트는 녹화하지 않는다 (10/23) — 대본도 화면을 고르지 않는다 (script.ts).
   // 지난 대본을 다시 렌더할 때도 같다: 화면을 고른 문장은 플레이스홀더로 나간다
+  await begin("rec");
   const live = isPublicStatus(getProjectMeta(repo).status);
   const demoUrl = live ? script.demo.url || (await resolveHomepage(repo)) : "";
   if (!live) {

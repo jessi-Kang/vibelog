@@ -13,6 +13,7 @@ import { publishedAt } from "./published-at";
 import { checkDevlogs } from "./check-markdown";
 import fs from "node:fs";
 import path from "node:path";
+import * as step from "./step-log";
 import matter from "gray-matter";
 import { collectRepoDocs } from "./repo-docs";
 import { MIN_HUMAN_COMMITS, collect, getCommits, getMergedPRs, getOwner, getReadme, HOURS_DAYS, isMaterialCommit, type RepoActivity, type State } from "./collect";
@@ -975,6 +976,9 @@ async function main(): Promise<void> {
     kind?: "cmd" | "ok" | "fail";
   }[] = [{ text: "npx tsx scripts/run.ts", kind: "cmd" }];
 
+  // 지금 어느 단계인지 관리자 자동화 화면에 남긴다 (scripts/step-log.ts)
+  if (!collectOnly) step.stepLogOn();
+  await step.begin("commit");
   const activities = await collect(state, date);
   runLines.push({
     text: `collect  · ${activities.length} repos, ${activities.filter((a) => a.hasActivity).length} active`,
@@ -1017,6 +1021,8 @@ async function main(): Promise<void> {
     console.log(JSON.stringify(activities, null, 2));
     return;
   }
+
+  await step.end();
 
   let failed = 0;
   const published: string[] = [];
@@ -1106,9 +1112,11 @@ async function main(): Promise<void> {
     } else {
       try {
         // 안전 검사 ① — 커밋·PR·세션 요약을 AI에게 넘기기 전에 본다 (scripts/safety.ts)
+        await step.begin("safe");
         const input = await screenInput({ ...a, docs: await collectRepoDocs(octokit, a.owner, a.repo, a.commits) });
         runLines.push(input.line);
         if (!input.material) continue; // 걸러 내고 나니 글을 쓸 만큼 안 남았다 — 다음 밤에 다시 본다
+        await step.begin("write");
         const devlog = await generateDevlog(input.material, date, postContext(recentPosts(a.repo, date), date));
         // 안전 검사 ② — 완성된 글을 발행하기 전에 본다. 걸리면 그날 글을 올리지 않는다
         const out = await checkSafety([devlog.title, devlog.titleEn, devlog.summary ?? "", devlog.summaryEn ?? "", devlog.ko, devlog.en].join("\n\n"));
@@ -1145,9 +1153,12 @@ async function main(): Promise<void> {
         runLines.push(groundLine(`${a.repo}/${date}`, devlog.grounding));
         // 숨겨 둔 글은 쇼츠를 만들지 않는다 — 대본이 걸린 문장을 그대로 옮긴다
         if (!styleLeft.length) published.push(a.repo);
+        await step.begin("fig");
         await writeFigures(a.repo, date, devlog, runLines);
         await writePhotos(octokit, date, devlog, input.material, runLines);
+        await step.end();
       } catch (err) {
+        await step.end("fail");
         if (err instanceof SafetyBlockError) {
           // 무엇이 걸렸는지 종류만 남긴다 — 실행 기록은 홈에 공개된다
           console.warn(`- ${a.repo}/${date} ${err.message}`);
@@ -1179,6 +1190,8 @@ async function main(): Promise<void> {
       daySince: a.since,
     };
   }
+
+  await step.end();
 
   // 채널 — 채널 목록과 잔디용 게시물 시각만 고친다 (scripts/channel-log.ts). 채널로그 글은 맥락이 묶일 때
   // 세션이 쓴다(scripts/channel-source.ts, 12/19). 실패해도 레포 글·쇼츠를 막지 않고,
@@ -1236,7 +1249,9 @@ async function main(): Promise<void> {
   } else {
     for (const repo of published) {
       // 만들 만한 날인지 먼저 본다 — 대본·목소리·그림에 돈을 쓰기 전이다 (scripts/shorts-gate.ts)
+      await step.begin("judge");
       const gate = shortsGate(repo, date);
+      await step.end();
       if (!gate.make) {
         console.log(`- ${repo} ${gate.reason}`);
         runLines.push({ text: `skip     · ${repo} ${gate.reason}`, textEn: `skip     · ${repo} ${gate.reasonEn}` });
@@ -1244,6 +1259,7 @@ async function main(): Promise<void> {
       }
       try {
         await runShorts(repo, date);
+        await step.end();
         const scriptUsed = takeUsage("script");
         runLines.push({
           text: `shorts   · ${repo}/${date} (ko, en) · 대본 ${fmtTally(scriptUsed)}`,
@@ -1264,6 +1280,8 @@ async function main(): Promise<void> {
           );
         }
       } catch (err) {
+        // 녹화할 화면이 없어 멈춘 것은 실패가 아니다
+        await step.end(err instanceof NoScreensError ? "ok" : "fail");
         if (err instanceof SafetyBlockError) {
           console.warn(`- ${repo} ${err.message}`);
           runLines.push({

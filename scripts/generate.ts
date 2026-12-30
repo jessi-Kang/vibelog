@@ -7,6 +7,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { noteUsage } from "./usage";
 import { createInOrder, HAIKU_MODELS, streamMessage } from "./models";
+import { begin } from "./step-log";
 import { askReader, mergeUnclear, styleUnclear, type Readability, type Unclear } from "./readability";
 import { plainTerms } from "../lib/term-marker";
 import { CORE_TERMS_REVIEW, CORE_TERMS_RULE, styleRulesForPrompt } from "./korean-style";
@@ -570,6 +571,7 @@ export async function generateDevlog(
   // 두 가지를 합친다: 처음 읽는 사람 역할의 모델이 막힌 문장과, 목록에 있는
   // 어색한 표현이 든 문장(모델 없이 찾는다). 검사 모델이 실패해도 목록 검사는 남는다.
   let reviewError: string | undefined;
+  await begin("read");
   const reviewed = await reviewReadability(draft, ctx?.shapes).catch((err: Error) => {
     reviewError = err.message;
     return [] as Unclear[];
