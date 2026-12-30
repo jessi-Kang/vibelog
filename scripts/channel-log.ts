@@ -4,7 +4,7 @@
  * 기록은 게시물을 올리는 자동화(Zapier 등)가 `/api/channel`로 보내 Blob에 쌓인다 (lib/channel-store.ts).
  * **글은 개수가 아니라 맥락이 묶일 때 Claude 세션이 직접 쓴다** (12/19, scripts/channel-source.ts) — 랩로그와 같다.
  * 게시물 3개가 모이면 API(Opus)로 쓰던 때는 서로 이어지지 않는 게시물도 개수만 차면 한 글이 됐고, 글마다
- * 멤버십과 따로 API 비용이 들었다. 그래서 밤 실행(run.ts)은 여기서 채널 목록과 잔디용 게시물 시각만 고치고
+ * 멤버십과 따로 API 비용이 들었다. 그래서 밤 실행(run.ts)은 여기서 채널 목록과 최근 게시물 시각만 고치고
  * 글을 쓰지 않는다. 모델(writeChannelPost)로는 손으로 띄운 `logs` 입력에서만 쓴다.
  * 세션이 쓰든 모델이 쓰든 재료는 같은 함수(channelMaterials)에서 나온다: 지난 글 뒤의 게시물과 지난 글이 미룬
  * 게시물, 같은 무렵의 작업 기록, 7일 값이 생긴 앞 게시물의 반응 판정.
@@ -45,7 +45,7 @@ import { headingProblems, openingProblems, FLAVOR_RULE } from "./flavor-rule";
 
 const CHANNEL_DIR = path.join(process.cwd(), "content", "channel");
 export const STATE_FILE = path.join(process.cwd(), "content", "channel-state.json");
-/** 최근 게시물 시각 — 홈 잔디의 밑줄. 채널로그 글이 되기 전(게시물 3개가 모이기 전)의 게시물도 담는다 */
+/** 최근 게시물 시각 — 채널 카드의 순서와 마지막 게시물 날짜에 쓴다. 채널로그 글이 되기 전(게시물 3개가 모이기 전)의 게시물도 담는다 */
 export const ACTIVITY_FILE = path.join(process.cwd(), "content", "channel-activity.json");
 const ACTIVITY_DAYS = 8;
 export const CHANNELS_FILE = path.join(process.cwd(), "content", "channels.json");
@@ -185,7 +185,7 @@ export async function loadRecords(): Promise<StoredChannelRecord[]> {
       const res = await fetch(b.url, { signal: AbortSignal.timeout(15_000) });
       if (!res.ok) continue;
       const r = (await res.json()) as StoredChannelRecord;
-      // 플랫폼에서 지운 게시물과 관리자가 숨긴 게시물은 글 재료·잔디에 넣지 않는다
+      // 플랫폼에서 지운 게시물과 관리자가 숨긴 게시물은 글 재료와 최근 게시물 시각에 넣지 않는다
       // (content/channel-removed.json, content/visibility.json의 cpost)
       if (typeof r?.channel === "string" && typeof r.receivedAt === "string" && !isRemovedPost(r.channel, r.permalink) && !isHiddenChannelPost(r.channel, shortcode(r.permalink))) out.push(r);
     } catch {
@@ -593,7 +593,7 @@ export async function updateChannels(records: StoredChannelRecord[]): Promise<vo
 }
 
 /**
- * 밤 실행의 채널 단계 — 채널 목록과 잔디용 게시물 시각을 고치고, 글이 안 된 게시물 수를 실행 기록에 남긴다.
+ * 밤 실행의 채널 단계 — 채널 목록과 최근 게시물 시각을 고치고, 글이 안 된 게시물 수를 실행 기록에 남긴다.
  * 글은 세션이 맥락을 보고 쓴다(scripts/channel-source.ts). write가 참일 때만(손으로 띄운 `logs` 입력) 모델이 쓴다 —
  * 그때는 글이 안 된 게시물을 전부 한 글로 묶는다. 실행 기록 줄을 runLines에 더하고, 실패해도 던지지 않는다
  */
@@ -625,7 +625,7 @@ export async function runChannelLogs(date: string, runLines: RunLine[], opts: { 
     groups.set(r.channel, [...(groups.get(r.channel) ?? []), r]);
   }
 
-  // 홈 잔디는 최근 7일만 그린다 — 하루 여유를 두고 8일치 시각만 적는다. 캡션·주소는 적지 않는다
+  // 채널 카드는 최근 7일 활동을 본다 — 하루 여유를 두고 8일치 시각만 적는다. 캡션·주소는 적지 않는다
   const cutoff = Date.now() - ACTIVITY_DAYS * 86_400_000;
   const activity: Record<string, string[]> = {};
   for (const [slug, all] of groups) {

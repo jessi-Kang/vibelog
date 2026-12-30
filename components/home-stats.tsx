@@ -32,7 +32,6 @@ import {
 import { fmtNum } from "@/lib/format";
 import { CommitHeatmap } from "./commit-heatmap";
 import { T } from "./lang";
-import { loadLiveChannelPosts } from "./live-channel-posts";
 import { usePrivate } from "./private-data";
 import type { RecordTimes } from "@/lib/content";
 
@@ -67,14 +66,11 @@ export function HomeStats({
   sources,
   hours,
   buildDate,
-  posts = [],
   records,
 }: {
   sources: FactSource[];
   /** 갈래별 원료·글의 날짜 — 최근 7일로 센다 (lib/content.ts getRecordTimes) */
   records: RecordTimes;
-  /** 채널 게시물 — 잔디의 그 시간 칸에 밑줄로 */
-  posts?: PostMark[];
   hours: CommitHours;
   /** 빌드 시점의 오늘(KST) — 마운트 전 첫 렌더용 (홈은 정적 빌드다) */
   buildDate: string;
@@ -107,7 +103,7 @@ export function HomeStats({
     };
   }, []);
 
-  // 채널 작업 — 게시물이 나오지 않은 날에도 한 일이 잔디에 보이게 커밋처럼 더한다 (12/30, lib/channel-work.ts)
+  // 채널 작업 기록 — 게시물이 나오지 않은 날에도 한 일이 잔디에 보이게 커밋처럼 더한다 (12/30, lib/channel-work.ts)
   // 받기 전이나 못 받았을 때는 null — 통계 칸이 0이라고 말하지 않게
   const [works, setWorks] = useState<PostMark[] | null>(null);
   useEffect(() => {
@@ -139,19 +135,7 @@ export function HomeStats({
     [hours, today, fresh],
   );
 
-  // 새 게시물 — 채널로그 글이 되기 전 게시물은 밤 실행 전까지 빌드에 없다. 채널 페이지와 같은 요청을 받아 더한다
-  const [livePosts, setLivePosts] = useState<string[]>([]);
-  useEffect(() => {
-    let dead = false;
-    void Promise.all(records.channels.map(loadLiveChannelPosts)).then((lists) => {
-      if (!dead) setLivePosts(lists.flat().map((p) => p.postedAt));
-    });
-    return () => {
-      dead = true;
-    };
-  }, [records.channels]);
-
-  // 관리자 화면은 숨긴 것까지 센다 — 숨긴 글, 하나씩 숨긴 게시물·메모, 아직 공개된 랩로그에 들어가지 않은 메모·리서치
+  // 관리자 화면은 숨긴 것까지 센다 — 숨긴 글, 하나씩 숨긴 메모, 아직 공개된 랩로그에 들어가지 않은 메모·리서치
   const priv = usePrivate();
 
   /**
@@ -169,21 +153,14 @@ export function HomeStats({
   const hiddenOf = (kind: "devlog" | "channel" | "lab") =>
     hiddenLogs.filter((d) => (chanSlugs.has(d.repo) || d.channelPosts ? "channel" : labSlugs.has(d.repo) || d.until ? "lab" : "devlog") === kind).length;
 
-  const postTimes = [
-    ...records.posts,
-    ...livePosts,
-    ...(priv?.hiddenChannelPosts ?? []).map((p) => p.postedAt),
-    ...hiddenLogs.flatMap((d) => (d.channelPosts ?? []).map((p) => p.postedAt)),
-  ];
   const noteTimes = [
     ...records.notes,
     ...(priv?.hiddenLabNotes ?? []).map((n) => n.at),
     ...Object.values(priv?.labPending ?? {}).flatMap((p) => [...p.notes.map((n) => n.at), ...p.research.map((r) => r.at)]),
   ];
 
-  // 잔디도 같은 원료로 칠한다 — 같은 게시물이 빌드 기록과 새 게시물 양쪽에 있을 수 있어 시각으로 한 번만
+  // 잔디도 같은 원료로 칠한다. 글은 공개 목록과 숨긴 글 양쪽에 있을 수 있어 시각으로 한 번만
   const uniq = (list: string[]) => [...new Set(list.filter((t) => !Number.isNaN(new Date(t).getTime())).map((t) => new Date(t).toISOString()))];
-  const heatPosts = uniq([...posts.map((p) => p.at), ...postTimes]).map((at) => ({ at }));
   // 메모는 겹쳐 오는 길이 없다(공개 메모·숨긴 메모·공개 전 메모가 서로 다른 곳에서 온다) — 한꺼번에 올린 메모는
   // 시각이 같아서, 시각으로 한 번만 세던 때는 8개가 5개로 나왔다 (12/15)
   const heatNotes = noteTimes.filter((t) => !Number.isNaN(new Date(t).getTime())).map((at) => ({ at }));
@@ -222,7 +199,7 @@ export function HomeStats({
         </div>
       </div>
       <div className="md:w-[56%] md:flex-none lg:w-[552px]">
-        <CommitHeatmap rows={grid.rows} days={HEATMAP_DAYS} posts={heatPosts} notes={heatNotes} works={works ?? []} logs={heatLogs} />
+        <CommitHeatmap rows={grid.rows} days={HEATMAP_DAYS} notes={heatNotes} works={works ?? []} logs={heatLogs} />
       </div>
     </div>
   );

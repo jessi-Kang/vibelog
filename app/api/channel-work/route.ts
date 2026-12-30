@@ -1,5 +1,5 @@
 /**
- * 최근 7일 채널 작업의 시각 (GET) — 홈 잔디가 커밋과 함께 칸 색에 더한다 (lib/channel-work.ts).
+ * 최근 7일 채널 작업 기록의 시각 (GET) — 홈 잔디가 커밋과 함께 칸 색에 더한다 (lib/channel-work.ts).
  * 시각만 준다. 기록의 문장과 채널 이름은 내보내지 않는다. /api/commits처럼 CDN에 5분 둔다.
  */
 import { hasBlob } from "@/lib/channel-store";

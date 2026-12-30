@@ -51,18 +51,15 @@ const LOG_FILL = [
 export function CommitHeatmap({
   rows,
   days,
-  posts = [],
   notes = [],
   works = [],
   logs = [],
 }: {
   rows: HourCell[][];
   days: number;
-  /** 채널 게시물 — 칸 색에 더한다 */
-  posts?: PostMark[];
   /** 실험실 메모·리서치 — 칸 색에만 더한다 (12/13) */
   notes?: PostMark[];
-  /** 채널 작업(작업 기록) — 칸 색에만 더한다 (12/30) */
+  /** 채널 작업 기록 — 칸 색에만 더한다 (12/30) */
   works?: PostMark[];
   /** 글(데브로그·채널로그·랩로그)이 나온 시각 — 그 칸을 흰 계열로 칠한다. 글은 합에 더하지 않는다 */
   logs?: PostMark[];
@@ -79,29 +76,26 @@ export function CommitHeatmap({
   const unpick = useCallback(() => setPicked(null), []);
   const inGrid = useCallback((t: Element) => !!gridRef.current?.contains(t), []);
   useDismiss(!!picked, unpick, inGrid);
-  const marks = useMemo(() => postCells(posts), [posts]);
-  const marksOf = (c: HourCell) => marks.get(`${c.date}|${c.hour}`) ?? [];
   const noteCells = useMemo(() => postCells(notes), [notes]);
   const notesOf = (c: HourCell) => (noteCells.get(`${c.date}|${c.hour}`) ?? []).length;
   const workCells = useMemo(() => postCells(works), [works]);
   const worksOf = (c: HourCell) => (workCells.get(`${c.date}|${c.hour}`) ?? []).length;
   const logCells = useMemo(() => postCells(logs), [logs]);
   const logsOf = (c: HourCell) => (logCells.get(`${c.date}|${c.hour}`) ?? []).length;
-  // 칸 색은 그 시간에 남긴 기록의 합 — 커밋·게시물·메모에 채널 작업을 더한다 (12/30).
-  // 게시물만 세던 때는 채널에서 하루 종일 만들고 고쳐도 올린 게시물이 없으면 칸이 비었다
-  const total = (c: HourCell) => c.count + marksOf(c).length + notesOf(c) + worksOf(c);
+  // 칸 색은 그 시간에 남긴 기록의 합 — 통계 칸 윗줄과 같은 커밋, 작업 기록, 메모다 (12/30).
+  // 채널을 게시물로 세던 때는 하루 종일 만들고 고쳐도 올린 게시물이 없으면 칸이 비었다
+  const total = (c: HourCell) => c.count + worksOf(c) + notesOf(c);
 
   const label = (c: HourCell) => {
     const [, m, d] = c.date.split("-");
-    const n = marksOf(c).length;
     const k = notesOf(c);
     const w = worksOf(c);
     const g = logsOf(c);
     // 커밋이 없는 칸에 다른 기록이 있으면 "커밋 0개"를 적지 않는다
-    const none = !n && !k && !w && !g;
+    const none = !k && !w && !g;
     return lang === "ko"
-      ? `${Number(m)}월 ${Number(d)}일 ${c.hour}시${none || c.count ? ` · 커밋 ${fmtNum(c.count)}개` : ""}${n ? ` · 게시물 ${n}개` : ""}${k ? ` · 메모 ${k}개` : ""}${w ? ` · 채널 작업 ${w}개` : ""}${g ? ` · 글 ${g}편` : ""}`
-      : `${m}/${d} ${c.hour}:00${none || c.count ? ` · ${fmtNum(c.count)} commits` : ""}${n ? ` · ${n} post${n === 1 ? "" : "s"}` : ""}${k ? ` · ${k} note${k === 1 ? "" : "s"}` : ""}${w ? ` · ${w} channel task${w === 1 ? "" : "s"}` : ""}${g ? ` · ${g} log${g === 1 ? "" : "s"}` : ""}`;
+      ? `${Number(m)}월 ${Number(d)}일 ${c.hour}시${none || c.count ? ` · 커밋 ${fmtNum(c.count)}개` : ""}${w ? ` · 작업 기록 ${w}개` : ""}${k ? ` · 메모 ${k}개` : ""}${g ? ` · 글 ${g}편` : ""}`
+      : `${m}/${d} ${c.hour}:00${none || c.count ? ` · ${fmtNum(c.count)} commits` : ""}${w ? ` · ${w} work log ${w === 1 ? "entry" : "entries"}` : ""}${k ? ` · ${k} note${k === 1 ? "" : "s"}` : ""}${g ? ` · ${g} log${g === 1 ? "" : "s"}` : ""}`;
   };
 
   // 말풍선 자리 — 고른 칸 바로 위 가운데에 두되 잔디 폭 밖으로 나가지 않게 양끝에서 멈춘다
@@ -127,8 +121,8 @@ export function CommitHeatmap({
       // 합계는 안 읽는다 — 바로 옆 통계 줄이 같은 숫자를 이미 말한다
       aria-label={
         lang === "ko"
-          ? `최근 ${days}일 기록 격자 — 커밋과 게시물, 메모, 채널 작업이 많을수록 진하고 글이 나온 칸은 흰색, 가로 24시간, 세로 하루`
-          : `activity grid, last ${days} days — commits, posts, notes and channel work, white where a log went up, 24 hours across, one day per row`
+          ? `최근 ${days}일 기록 격자 — 커밋과 작업 기록, 메모가 많을수록 진하고 글이 나온 칸은 흰색, 가로 24시간, 세로 하루`
+          : `activity grid, last ${days} days — commits, work log and notes, white where a log went up, 24 hours across, one day per row`
       }
     >
       <div className="relative">
