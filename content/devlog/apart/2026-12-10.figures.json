@@ -379,7 +379,7 @@
  },
  {
   "section": "fail",
-  "after": 0,
+  "after": 1,
   "alt": "고치기 전에는 다시 보낸 제보도 받았지만, 고친 뒤에는 서버가 쓴 번호를 적어 두고 같은 번호를 거절하는 모습",
   "altEn": "Before the fix a resent report was accepted; after it, the server logs used numbers and rejects a repeated one",
   "caption": "브라우저에 지우라고 맡기지 않고 서버가 쓴 번호를 직접 적어 둬요",
