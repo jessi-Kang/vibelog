@@ -25,6 +25,7 @@ import { begin } from "./step-log";
 import { posterAtSec, renderShort, settleStages } from "./render";
 import { writeRunSection } from "./run-log";
 import { makeSmall } from "./small-video";
+import { hideNewShort } from "./short-review";
 import {
   overflowCaptions,
   segmentsJsonPath,
@@ -278,7 +279,9 @@ export async function runShorts(
     publishedFiles(repo, date).map((f) => [f, fs.existsSync(f) ? fs.readFileSync(f) : null] as const),
   );
   try {
-    await buildShorts(repo, date, opts);
+    const before = snapshot.get(path.join(process.cwd(), shortsJsonPath(repo, date)));
+    const wasPublished = Boolean(before && (JSON.parse(before.toString("utf8")) as ShortsScript).media?.ko);
+    await buildShorts(repo, date, { ...opts, wasPublished });
   } catch (err) {
     for (const [f, data] of snapshot) {
       if (data) fs.writeFileSync(f, data);
@@ -292,7 +295,7 @@ export async function runShorts(
 async function buildShorts(
   repo: string,
   date: string,
-  { newScript = true, scriptOnly = false }: { newScript?: boolean; scriptOnly?: boolean },
+  { newScript = true, scriptOnly = false, wasPublished }: { newScript?: boolean; scriptOnly?: boolean; wasPublished: boolean },
 ): Promise<void> {
   let script: ShortsScript;
   await begin("script");
@@ -426,6 +429,8 @@ async function buildShorts(
   if (Object.keys(media).length > 0) {
     const jsonPath = path.join(process.cwd(), shortsJsonPath(repo, date));
     const saved: ShortsScript = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+    // 새 편은 숨긴 채 내보내고 관리자가 보고 공개한다 (short-review.ts)
+    if (hideNewShort(repo, date, wasPublished)) console.log(`[shorts] ${repo}/${date} 숨김으로 내보냅니다 — 관리자 화면에서 확인한 뒤 공개`);
     saved.media = media;
     fs.writeFileSync(jsonPath, JSON.stringify(saved, null, 2) + "\n");
   }
