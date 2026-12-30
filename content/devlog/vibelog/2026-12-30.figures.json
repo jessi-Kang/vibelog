@@ -1,0 +1,1004 @@
+[
+ {
+  "section": "did",
+  "after": 2,
+  "alt": "고치기 전에는 카드가 위, 레포가 아래에 놓여 화살표가 카드에서 레포로 향했고, 고친 뒤에는 레포가 위에서 아래의 카드로 화살표를 보냅니다",
+  "altEn": "Before the fix the card sat on top and the arrow ran from the card down to the repo, and after the fix the repo sits on top and sends the arrow down to the card",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 240",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "화살표를 보내는 레포를 카드보다 위에 놓도록 바꾼 전과 후"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "16",
+      "x2": "195",
+      "y2": "226",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "102.5",
+      "y": "32",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "전"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "287.5",
+      "y": "32",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "후"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "42.5",
+      "y": "50",
+      "width": "120",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "102.5",
+      "y": "77",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "카드 (결과)"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "42.5",
+      "y": "170",
+      "width": "120",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "102.5",
+      "y": "197",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "레포 (원인)"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M102.5 100 V162",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M96 155 L102.5 163 L109 155",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "227.5",
+      "y": "50",
+      "width": "120",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "287.5",
+      "y": "77",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "레포 (원인)"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "227.5",
+      "y": "170",
+      "width": "120",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "287.5",
+      "y": "197",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "카드 (결과)"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M287.5 100 V162",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M281 155 L287.5 163 L294 155",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 240",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Before and after placing the repo, which sends the arrow, above the card"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "195",
+      "y1": "16",
+      "x2": "195",
+      "y2": "226",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "102.5",
+      "y": "32",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Before"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "287.5",
+      "y": "32",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "After"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "37.5",
+      "y": "50",
+      "width": "130",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "102.5",
+      "y": "77",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Card (result)"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "37.5",
+      "y": "170",
+      "width": "130",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "102.5",
+      "y": "197",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Repo (cause)"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M102.5 100 V162",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M96 155 L102.5 163 L109 155",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "222.5",
+      "y": "50",
+      "width": "130",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "287.5",
+      "y": "77",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Repo (cause)"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "222.5",
+      "y": "170",
+      "width": "130",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "287.5",
+      "y": "197",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Card (result)"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M287.5 100 V162",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M281 155 L287.5 163 L294 155",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "section": "did",
+  "after": 6,
+  "alt": "전에는 올린 게시물만 홈 잔디와 통계 칸에 더해졌고, 바꾼 뒤에는 커밋과 작업 기록이 함께 더해집니다",
+  "altEn": "Before, only published posts fed the home grass and stats box, and now commits and work log entries feed them together",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 270",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "홈 잔디와 통계 칸에 더하는 기록이 올린 게시물에서 커밋과 작업 기록으로 바뀐 전과 후"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "30",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "전"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "44",
+      "width": "160",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "71",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "올린 게시물"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M186 66 H224",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M218 60 L226 66 L218 72",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "232",
+      "y": "44",
+      "width": "138",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "301",
+      "y": "71",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "잔디와 통계 칸"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "20",
+      "y1": "108",
+      "x2": "370",
+      "y2": "108",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "136",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "후"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "150",
+      "width": "160",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "177",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "커밋"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "206",
+      "width": "160",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "233",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "작업 기록"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M186 172 H204 V200 H224",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M186 228 H204 V200",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M218 194 L226 200 L218 206",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "232",
+      "y": "178",
+      "width": "138",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "301",
+      "y": "205",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "잔디와 통계 칸"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 270",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Before and after the home grass and stats box switched from published posts to commits and work log entries"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "30",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Before"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "44",
+      "width": "160",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "71",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Published posts"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M186 66 H224",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M218 60 L226 66 L218 72",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "232",
+      "y": "44",
+      "width": "138",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "301",
+      "y": "71",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Grass and stats"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "20",
+      "y1": "108",
+      "x2": "370",
+      "y2": "108",
+      "stroke": "var(--color-line)",
+      "stroke-width": "1"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "136",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "After"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "150",
+      "width": "160",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "177",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Commits"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "206",
+      "width": "160",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "100",
+      "y": "233",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Work log"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M186 172 H204 V200 H224",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M186 228 H204 V200",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M218 194 L226 200 L218 206",
+      "fill": "none",
+      "stroke": "var(--color-accent)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "232",
+      "y": "178",
+      "width": "138",
+      "height": "44",
+      "rx": "6",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "301",
+      "y": "205",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Grass and stats"
+    }
+   ]
+  }
+ },
+ {
+  "section": "did",
+  "after": 8,
+  "alt": "말투 규칙이 5,000자까지 길어졌다가 720자로 줄어든 길이를 막대로 비교한 그림",
+  "altEn": "Bars comparing the tone rules at 5,000 characters and after being cut to 720 characters",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 170",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "글 프롬프트의 말투 규칙 길이를 5,000자와 720자로 비교한 막대"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "63",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "늘어난 규칙"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "126",
+      "y": "40",
+      "width": "244",
+      "height": "36",
+      "rx": "4",
+      "fill": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "360",
+      "y": "63",
+      "text-anchor": "end",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink)"
+     },
+     "text": "5,000자"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "127",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "줄인 규칙"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "126",
+      "y": "104",
+      "width": "35",
+      "height": "36",
+      "rx": "4",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "171",
+      "y": "127",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "720자"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 170",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "Bars comparing the length of the tone rules in the writing prompt at 5,000 and 720 characters"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "63",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Grown rules"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "126",
+      "y": "40",
+      "width": "244",
+      "height": "36",
+      "rx": "4",
+      "fill": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "360",
+      "y": "63",
+      "text-anchor": "end",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink)"
+     },
+     "text": "5,000 chars"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "127",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Cut rules"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "126",
+      "y": "104",
+      "width": "35",
+      "height": "36",
+      "rx": "4",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "171",
+      "y": "127",
+      "font-family": "var(--font-mono)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "720 chars"
+    }
+   ]
+  }
+ }
+]
