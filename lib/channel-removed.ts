@@ -1,6 +1,6 @@
 /**
  * 플랫폼에서 지운 채널 게시물 — content/channel-removed.json에 채널별 게시물 코드(인스타 주소의 /reel/<코드>/)를 적는다.
- * 받은 기록(Blob)은 그대로 남아도 게시물 탭·채널로그 재료·잔디·성과에서 빠진다.
+ * 받은 기록(Blob)은 그대로 남아도 게시물 탭·채널로그 재료·성과에서 빠진다.
  * 인스타에서 지운 릴스가 게시물 탭에 남아 있었다 (12/13).
  */
 import removed from "../content/channel-removed.json";
