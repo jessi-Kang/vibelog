@@ -10,6 +10,9 @@
     "altEn": "The top of the endless mode screen in Korean, with three red squares at the right end of the progress row and an apartment name below",
     "width": 880,
     "height": 640,
-    "titleShot": true
+    "titleShot": true,
+    "marks": [
+      { "x": 0.841, "y": 0.373, "w": 0.062, "h": 0.029 }
+    ]
   }
 ]

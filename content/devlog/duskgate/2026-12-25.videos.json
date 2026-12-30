@@ -11,7 +11,13 @@
     "altEn": "A small lit lantern sits in the middle of a black screen, with the line \"Carrying an ember to the lantern\" and three dots below it",
     "width": 1280,
     "height": 720,
-    "titleShot": true
+    "titleShot": true,
+    "marks": [
+      { "x": 0.293, "y": 0.605, "w": 0.412, "h": 0.075 }
+    ],
+    "marksEn": [
+      { "x": 0.216, "y": 0.605, "w": 0.566, "h": 0.075 }
+    ]
   },
   {
     "kind": "image",
@@ -23,6 +29,7 @@
     "alt": "종탑 안 다리 위에 선 큰 거미. 종처럼 둥근 갈색 몸 위에 이끼가 덮여 있고 가늘고 긴 다리가 앞뒤로 뻗어 있다",
     "altEn": "A large spider standing on a walkway in the bell tower, with a round, bell-like brown body, moss on its back and long thin legs",
     "width": 1200,
-    "height": 800
+    "height": 800,
+    "whole": true
   }
 ]

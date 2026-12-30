@@ -10,6 +10,7 @@
     "altEn": "The guide screen in Korean, with frequently asked questions about the game, its modes and where the apartment names come from",
     "width": 1680,
     "height": 1050,
-    "titleShot": true
+    "titleShot": true,
+    "whole": true
   }
 ]

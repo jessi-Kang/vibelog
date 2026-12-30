@@ -10,6 +10,9 @@
     "altEn": "The Apartment Authenticator home screen in Korean, styled as a civil office form that lists the quiz modes in a table",
     "width": 1680,
     "height": 1050,
-    "titleShot": true
+    "titleShot": true,
+    "marks": [
+      { "x": 0.445, "y": 0.62, "w": 0.42, "h": 0.38 }
+    ]
   }
 ]

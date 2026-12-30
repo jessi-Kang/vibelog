@@ -11,7 +11,15 @@
     "altEn": "The Design guide tab on the StudyNote page, with buttons for design principles and design system, the version and update date, and a folded table of contents",
     "width": 1680,
     "height": 560,
-    "titleShot": true
+    "titleShot": true,
+    "marks": [
+      { "x": 0.37, "y": 0.49, "w": 0.185, "h": 0.115 },
+      { "x": 0.777, "y": 0.51, "w": 0.152, "h": 0.075 }
+    ],
+    "marksEn": [
+      { "x": 0.367, "y": 0.49, "w": 0.258, "h": 0.115 },
+      { "x": 0.775, "y": 0.51, "w": 0.155, "h": 0.075 }
+    ]
   },
   {
     "kind": "image",
@@ -24,6 +32,9 @@
     "alt": "디자인 시스템 문서의 색 표 위로 오른쪽 섹션 목록이 펼쳐져 있다. 문서 제목은 굵고 그 아래 섹션 이름은 들여 써 있으며 모두 한 줄에 들어간다",
     "altEn": "The section list opened over a color table in the design system document. Document titles are bold, section names are indented under them, and each fits on one line",
     "width": 1595,
-    "height": 1322
+    "height": 1322,
+    "marks": [
+      { "x": 0.741, "y": 0.047, "w": 0.249, "h": 0.938 }
+    ]
   }
 ]

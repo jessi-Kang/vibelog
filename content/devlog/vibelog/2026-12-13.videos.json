@@ -11,6 +11,12 @@
     "altEn": "A lab topic page: a card on the left with note and log counts, and a lab log tab on the right with two posts and their captures",
     "width": 1680,
     "height": 960,
-    "titleShot": true
+    "titleShot": true,
+    "marks": [
+      { "x": 0.395, "y": 0.193, "w": 0.113, "h": 0.052 }
+    ],
+    "marksEn": [
+      { "x": 0.399, "y": 0.193, "w": 0.128, "h": 0.052 }
+    ]
   }
 ]

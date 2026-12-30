@@ -11,6 +11,9 @@
     "altEn": "A post at phone width. The paragraph runs to the right edge of the column, with a game map capture below it",
     "width": 780,
     "height": 1040,
-    "titleShot": true
+    "titleShot": true,
+    "marks": [
+      { "x": 0.045, "y": 0.178, "w": 0.86, "h": 0.197 }
+    ]
   }
 ]
