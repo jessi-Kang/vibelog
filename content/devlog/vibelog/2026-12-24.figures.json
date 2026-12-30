@@ -1,740 +1,718 @@
 [
- {
-  "section": "did",
-  "after": 1,
-  "alt": "더스크게이트 카드는 312px, 옆 카드는 192px로 높이가 달랐는데, 고친 뒤 두 카드가 모두 192px입니다.",
-  "altEn": "Duskgate's card was 312px tall next to a 192px card, and after the fix both cards are 192px.",
-  "caption": "",
-  "captionEn": "",
-  "node": {
-   "tag": "svg",
-   "attrs": {
-    "viewBox": "0 0 390 320",
-    "role": "img"
-   },
-   "children": [
-    {
-     "tag": "title",
-     "attrs": {},
-     "text": "더스크게이트 카드가 312px에서 192px로 줄어 옆 카드와 높이가 같아진 모습"
+  {
+    "section": "did",
+    "after": 0,
+    "alt": "전에는 설명이 3문장인 더스크게이트 카드가 길어서 옆 카드의 아래쪽이 비었고, 첫 문장만 표시한 뒤에는 두 카드의 높이가 줄었습니다.",
+    "altEn": "Before, Duskgate's 3-sentence description stretched its card and left the neighbor's bottom empty; showing only the first sentence made both cards shorter.",
+    "caption": "",
+    "captionEn": "",
+    "node": {
+      "tag": "svg",
+      "attrs": {
+        "viewBox": "0 0 390 320",
+        "role": "img"
+      },
+      "children": [
+        {
+          "tag": "title",
+          "attrs": {},
+          "text": "설명이 긴 카드 때문에 옆 카드 아래가 비던 모습과 첫 문장만 남긴 모습"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "20",
+            "y": "103",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-muted)"
+          },
+          "text": "전"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "50",
+            "y": "20",
+            "width": "150",
+            "height": "156",
+            "rx": "6",
+            "fill": "var(--color-panel)",
+            "stroke": "var(--color-line-strong)",
+            "stroke-width": "1.5"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "64",
+            "y": "46",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-ink-soft)"
+          },
+          "text": "더스크게이트"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "64",
+            "y": "162",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-muted)"
+          },
+          "text": "설명 3문장"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "220",
+            "y": "20",
+            "width": "150",
+            "height": "156",
+            "rx": "6",
+            "fill": "var(--color-panel)",
+            "stroke": "var(--color-line-strong)",
+            "stroke-width": "1.5"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "234",
+            "y": "46",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-ink-soft)"
+          },
+          "text": "옆 카드"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "234",
+            "y": "162",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-warn)"
+          },
+          "text": "빈 공간"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "20",
+            "y": "259",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-muted)"
+          },
+          "text": "후"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "50",
+            "y": "206",
+            "width": "150",
+            "height": "96",
+            "rx": "6",
+            "fill": "var(--color-panel)",
+            "stroke": "var(--color-accent)",
+            "stroke-width": "1.5"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "64",
+            "y": "232",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-ink-soft)"
+          },
+          "text": "더스크게이트"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "64",
+            "y": "288",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-accent)"
+          },
+          "text": "첫 문장만"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "220",
+            "y": "206",
+            "width": "150",
+            "height": "96",
+            "rx": "6",
+            "fill": "var(--color-panel)",
+            "stroke": "var(--color-line-strong)",
+            "stroke-width": "1.5"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "234",
+            "y": "232",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-ink-soft)"
+          },
+          "text": "옆 카드"
+        }
+      ]
     },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "20",
-      "y": "103",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "전"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "50",
-      "y": "20",
-      "width": "150",
-      "height": "156",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "64",
-      "y": "46",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "더스크게이트"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "64",
-      "y": "162",
-      "font-family": "var(--font-mono)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "312px"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "220",
-      "y": "20",
-      "width": "150",
-      "height": "96",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "234",
-      "y": "46",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "옆 카드"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "234",
-      "y": "102",
-      "font-family": "var(--font-mono)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "192px"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "20",
-      "y": "259",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "후"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "50",
-      "y": "206",
-      "width": "150",
-      "height": "96",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-accent)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "64",
-      "y": "232",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "더스크게이트"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "64",
-      "y": "288",
-      "font-family": "var(--font-mono)",
-      "font-size": "15",
-      "fill": "var(--color-accent)"
-     },
-     "text": "192px"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "220",
-      "y": "206",
-      "width": "150",
-      "height": "96",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "234",
-      "y": "232",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "옆 카드"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "234",
-      "y": "288",
-      "font-family": "var(--font-mono)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "192px"
+    "nodeEn": {
+      "tag": "svg",
+      "attrs": {
+        "viewBox": "0 0 390 320",
+        "role": "img"
+      },
+      "children": [
+        {
+          "tag": "title",
+          "attrs": {},
+          "text": "A long description leaves the neighbor half empty; with the first sentence only, both cards are short"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "16",
+            "y": "103",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-muted)"
+          },
+          "text": "Before"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "76",
+            "y": "20",
+            "width": "134",
+            "height": "156",
+            "rx": "6",
+            "fill": "var(--color-panel)",
+            "stroke": "var(--color-line-strong)",
+            "stroke-width": "1.5"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "90",
+            "y": "46",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-ink-soft)"
+          },
+          "text": "Duskgate"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "90",
+            "y": "162",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-muted)"
+          },
+          "text": "3 sentences"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "236",
+            "y": "20",
+            "width": "134",
+            "height": "156",
+            "rx": "6",
+            "fill": "var(--color-panel)",
+            "stroke": "var(--color-line-strong)",
+            "stroke-width": "1.5"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "250",
+            "y": "46",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-ink-soft)"
+          },
+          "text": "Neighbor"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "250",
+            "y": "162",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-warn)"
+          },
+          "text": "Empty space"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "16",
+            "y": "259",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-muted)"
+          },
+          "text": "After"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "76",
+            "y": "206",
+            "width": "134",
+            "height": "96",
+            "rx": "6",
+            "fill": "var(--color-panel)",
+            "stroke": "var(--color-accent)",
+            "stroke-width": "1.5"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "90",
+            "y": "232",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-ink-soft)"
+          },
+          "text": "Duskgate"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "90",
+            "y": "288",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-accent)"
+          },
+          "text": "First only"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "236",
+            "y": "206",
+            "width": "134",
+            "height": "96",
+            "rx": "6",
+            "fill": "var(--color-panel)",
+            "stroke": "var(--color-line-strong)",
+            "stroke-width": "1.5"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "250",
+            "y": "232",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-ink-soft)"
+          },
+          "text": "Neighbor"
+        }
+      ]
     }
-   ]
   },
-  "nodeEn": {
-   "tag": "svg",
-   "attrs": {
-    "viewBox": "0 0 390 320",
-    "role": "img"
-   },
-   "children": [
-    {
-     "tag": "title",
-     "attrs": {},
-     "text": "Duskgate's card shrinks from 312px to 192px and matches its neighbor's height"
+  {
+    "section": "why",
+    "after": 1,
+    "alt": "카드 맨 아래 줄에서 언어 뒤에 붙은 날짜가 카드 끝을 넘어 잘렸고, 고친 뒤에는 언어을 빼서 날짜가 카드 안에 다 들어갑니다.",
+    "altEn": "On the card's bottom line the date after the language ran past the card edge and got cut, and after the fix the language is dropped so the date fits inside the card.",
+    "caption": "점선 부분이 카드 끝을 넘어가 잘린 날짜예요",
+    "captionEn": "The dashed part of the date falls past the card edge",
+    "node": {
+      "tag": "svg",
+      "attrs": {
+        "viewBox": "0 0 390 190",
+        "role": "img"
+      },
+      "children": [
+        {
+          "tag": "title",
+          "attrs": {},
+          "text": "언어 뒤의 날짜가 카드 끝에서 잘리던 줄과, 언어을 빼서 날짜가 다 보이는 줄"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "20",
+            "y": "57",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-muted)"
+          },
+          "text": "전"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "50",
+            "y": "30",
+            "width": "270",
+            "height": "44",
+            "rx": "6",
+            "fill": "var(--color-panel)",
+            "stroke": "var(--color-line-strong)",
+            "stroke-width": "1.5"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "58",
+            "y": "38",
+            "width": "208",
+            "height": "28",
+            "rx": "4",
+            "fill": "var(--color-panel2)"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "162",
+            "y": "57",
+            "text-anchor": "middle",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-ink-soft)"
+          },
+          "text": "언어"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "274",
+            "y": "38",
+            "width": "92",
+            "height": "28",
+            "rx": "4",
+            "fill": "none",
+            "stroke": "var(--color-warn)",
+            "stroke-width": "1.5",
+            "stroke-dasharray": "4 3"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "320",
+            "y": "57",
+            "text-anchor": "middle",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-warn)"
+          },
+          "text": "날짜"
+        },
+        {
+          "tag": "line",
+          "attrs": {
+            "x1": "320",
+            "y1": "24",
+            "x2": "320",
+            "y2": "80",
+            "stroke": "var(--color-warn)",
+            "stroke-width": "1.5"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "320",
+            "y": "100",
+            "text-anchor": "middle",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-muted)"
+          },
+          "text": "카드 끝"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "20",
+            "y": "151",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-muted)"
+          },
+          "text": "후"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "50",
+            "y": "124",
+            "width": "270",
+            "height": "44",
+            "rx": "6",
+            "fill": "var(--color-panel)",
+            "stroke": "var(--color-line-strong)",
+            "stroke-width": "1.5"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "58",
+            "y": "132",
+            "width": "90",
+            "height": "28",
+            "rx": "4",
+            "fill": "none",
+            "stroke": "var(--color-accent)",
+            "stroke-width": "1.5"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "103",
+            "y": "151",
+            "text-anchor": "middle",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-accent)"
+          },
+          "text": "날짜"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "156",
+            "y": "132",
+            "width": "156",
+            "height": "28",
+            "rx": "4",
+            "fill": "none",
+            "stroke": "var(--color-line-strong)",
+            "stroke-width": "1.5",
+            "stroke-dasharray": "4 3"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "234",
+            "y": "151",
+            "text-anchor": "middle",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-muted)"
+          },
+          "text": "언어 뺌"
+        }
+      ]
     },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "16",
-      "y": "103",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "Before"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "76",
-      "y": "20",
-      "width": "134",
-      "height": "156",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "90",
-      "y": "46",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Duskgate"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "90",
-      "y": "162",
-      "font-family": "var(--font-mono)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "312px"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "236",
-      "y": "20",
-      "width": "134",
-      "height": "96",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "250",
-      "y": "46",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Neighbor"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "250",
-      "y": "102",
-      "font-family": "var(--font-mono)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "192px"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "16",
-      "y": "259",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "After"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "76",
-      "y": "206",
-      "width": "134",
-      "height": "96",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-accent)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "90",
-      "y": "232",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Duskgate"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "90",
-      "y": "288",
-      "font-family": "var(--font-mono)",
-      "font-size": "15",
-      "fill": "var(--color-accent)"
-     },
-     "text": "192px"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "236",
-      "y": "206",
-      "width": "134",
-      "height": "96",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "250",
-      "y": "232",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Neighbor"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "250",
-      "y": "288",
-      "font-family": "var(--font-mono)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "192px"
+    "nodeEn": {
+      "tag": "svg",
+      "attrs": {
+        "viewBox": "0 0 390 190",
+        "role": "img"
+      },
+      "children": [
+        {
+          "tag": "title",
+          "attrs": {},
+          "text": "A line where the date after the language got cut at the card edge, and a line where the language is dropped and the date shows in full"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "16",
+            "y": "57",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-muted)"
+          },
+          "text": "Before"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "76",
+            "y": "30",
+            "width": "244",
+            "height": "44",
+            "rx": "6",
+            "fill": "var(--color-panel)",
+            "stroke": "var(--color-line-strong)",
+            "stroke-width": "1.5"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "84",
+            "y": "38",
+            "width": "182",
+            "height": "28",
+            "rx": "4",
+            "fill": "var(--color-panel2)"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "175",
+            "y": "57",
+            "text-anchor": "middle",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-ink-soft)"
+          },
+          "text": "Language"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "274",
+            "y": "38",
+            "width": "92",
+            "height": "28",
+            "rx": "4",
+            "fill": "none",
+            "stroke": "var(--color-warn)",
+            "stroke-width": "1.5",
+            "stroke-dasharray": "4 3"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "320",
+            "y": "57",
+            "text-anchor": "middle",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-warn)"
+          },
+          "text": "Date"
+        },
+        {
+          "tag": "line",
+          "attrs": {
+            "x1": "320",
+            "y1": "24",
+            "x2": "320",
+            "y2": "80",
+            "stroke": "var(--color-warn)",
+            "stroke-width": "1.5"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "320",
+            "y": "100",
+            "text-anchor": "middle",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-muted)"
+          },
+          "text": "Card edge"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "16",
+            "y": "151",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-muted)"
+          },
+          "text": "After"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "76",
+            "y": "124",
+            "width": "244",
+            "height": "44",
+            "rx": "6",
+            "fill": "var(--color-panel)",
+            "stroke": "var(--color-line-strong)",
+            "stroke-width": "1.5"
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "84",
+            "y": "132",
+            "width": "90",
+            "height": "28",
+            "rx": "4",
+            "fill": "none",
+            "stroke": "var(--color-accent)",
+            "stroke-width": "1.5"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "129",
+            "y": "151",
+            "text-anchor": "middle",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-accent)"
+          },
+          "text": "Date"
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": "182",
+            "y": "132",
+            "width": "130",
+            "height": "28",
+            "rx": "4",
+            "fill": "none",
+            "stroke": "var(--color-line-strong)",
+            "stroke-width": "1.5",
+            "stroke-dasharray": "4 3"
+          }
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": "247",
+            "y": "151",
+            "text-anchor": "middle",
+            "font-family": "var(--font-sans)",
+            "font-size": "15",
+            "fill": "var(--color-muted)"
+          },
+          "text": "Language cut"
+        }
+      ]
     }
-   ]
   }
- },
- {
-  "section": "fail",
-  "after": 0,
-  "alt": "카드 맨 아래 줄에서 스택 뒤에 붙은 날짜가 카드 끝을 넘어 잘렸고, 고친 뒤에는 스택을 빼서 날짜가 카드 안에 다 들어갑니다.",
-  "altEn": "On the card's bottom line the date after the stack ran past the card edge and got cut, and after the fix the stack is dropped so the date fits inside the card.",
-  "caption": "점선 부분이 카드 끝을 넘어가 잘린 날짜예요",
-  "captionEn": "The dashed part of the date falls past the card edge",
-  "node": {
-   "tag": "svg",
-   "attrs": {
-    "viewBox": "0 0 390 190",
-    "role": "img"
-   },
-   "children": [
-    {
-     "tag": "title",
-     "attrs": {},
-     "text": "스택 뒤의 날짜가 카드 끝에서 잘리던 줄과, 스택을 빼서 날짜가 다 보이는 줄"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "20",
-      "y": "57",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "전"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "50",
-      "y": "30",
-      "width": "270",
-      "height": "44",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "58",
-      "y": "38",
-      "width": "208",
-      "height": "28",
-      "rx": "4",
-      "fill": "var(--color-panel2)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "162",
-      "y": "57",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "스택"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "274",
-      "y": "38",
-      "width": "92",
-      "height": "28",
-      "rx": "4",
-      "fill": "none",
-      "stroke": "var(--color-warn)",
-      "stroke-width": "1.5",
-      "stroke-dasharray": "4 3"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "320",
-      "y": "57",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-warn)"
-     },
-     "text": "날짜"
-    },
-    {
-     "tag": "line",
-     "attrs": {
-      "x1": "320",
-      "y1": "24",
-      "x2": "320",
-      "y2": "80",
-      "stroke": "var(--color-warn)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "320",
-      "y": "100",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "카드 끝"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "20",
-      "y": "151",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "후"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "50",
-      "y": "124",
-      "width": "270",
-      "height": "44",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "58",
-      "y": "132",
-      "width": "90",
-      "height": "28",
-      "rx": "4",
-      "fill": "none",
-      "stroke": "var(--color-accent)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "103",
-      "y": "151",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-accent)"
-     },
-     "text": "날짜"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "156",
-      "y": "132",
-      "width": "156",
-      "height": "28",
-      "rx": "4",
-      "fill": "none",
-      "stroke": "var(--color-line-strong)",
-      "stroke-width": "1.5",
-      "stroke-dasharray": "4 3"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "234",
-      "y": "151",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "스택 뺌"
-    }
-   ]
-  },
-  "nodeEn": {
-   "tag": "svg",
-   "attrs": {
-    "viewBox": "0 0 390 190",
-    "role": "img"
-   },
-   "children": [
-    {
-     "tag": "title",
-     "attrs": {},
-     "text": "A line where the date after the stack got cut at the card edge, and a line where the stack is dropped and the date shows in full"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "16",
-      "y": "57",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "Before"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "76",
-      "y": "30",
-      "width": "244",
-      "height": "44",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "84",
-      "y": "38",
-      "width": "182",
-      "height": "28",
-      "rx": "4",
-      "fill": "var(--color-panel2)"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "175",
-      "y": "57",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "Stack"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "274",
-      "y": "38",
-      "width": "92",
-      "height": "28",
-      "rx": "4",
-      "fill": "none",
-      "stroke": "var(--color-warn)",
-      "stroke-width": "1.5",
-      "stroke-dasharray": "4 3"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "320",
-      "y": "57",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-warn)"
-     },
-     "text": "Date"
-    },
-    {
-     "tag": "line",
-     "attrs": {
-      "x1": "320",
-      "y1": "24",
-      "x2": "320",
-      "y2": "80",
-      "stroke": "var(--color-warn)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "320",
-      "y": "100",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "Card edge"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "16",
-      "y": "151",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "After"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "76",
-      "y": "124",
-      "width": "244",
-      "height": "44",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "84",
-      "y": "132",
-      "width": "90",
-      "height": "28",
-      "rx": "4",
-      "fill": "none",
-      "stroke": "var(--color-accent)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "129",
-      "y": "151",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-accent)"
-     },
-     "text": "Date"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "182",
-      "y": "132",
-      "width": "130",
-      "height": "28",
-      "rx": "4",
-      "fill": "none",
-      "stroke": "var(--color-line-strong)",
-      "stroke-width": "1.5",
-      "stroke-dasharray": "4 3"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "247",
-      "y": "151",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "Stack dropped"
-    }
-   ]
-  }
- }
 ]
