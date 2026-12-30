@@ -5,6 +5,7 @@
  * "뭘 했나 / 왜 / 삽질 포인트 / 다음 할 것" 구조.
  */
 import Anthropic from "@anthropic-ai/sdk";
+import { cleanBodyScreens } from "./title-shot";
 import { noteUsage } from "./usage";
 import { createInOrder, HAIKU_MODELS, streamMessage } from "./models";
 import { begin } from "./step-log";
@@ -40,6 +41,8 @@ export interface GeneratedDevlog {
   stories?: string[][];
   /** 제목이 가리키는 화면의 이름 — 비어 있지 않으면 그 화면의 캡처가 글에 있어야 한다 (scripts/title-shot.ts) */
   titleScreen?: string;
+  /** 본문 대목마다 [소제목, 그 대목이 말하는 화면] — 화면이 있으면 그 대목에 캡처가 있어야 한다 (scripts/title-shot.ts) */
+  bodyScreens?: string[][];
 }
 
 /**
@@ -283,6 +286,15 @@ ${HIGHLIGHT_RULE}
 뜨는 화면, 겉모습은 그대로이고 속도만 달라진 화면도 적습니다. 커밋 메시지가 쓴 이름으로만 부릅니다.
 빈 문자열로 두는 날: 제목이 화면에 보이지 않는 일(검사, 규칙, 자동 실행의 순서)을 말하거나, 만든 영상이나 소리를 말할 때.
 
+## bodyScreens
+본문을 대목으로 나눠 대목마다 ["소제목", "화면 이름"]을 글에 나온 순서대로 적습니다. 대목은 "뭘 했나", "왜", "삽질 포인트"
+섹션과 "### " 이야기 하나하나입니다. 소제목은 한국어 본문에 쓴 글자 그대로 적습니다(섹션은 " | " 뒤의 말).
+- 화면 이름: 그 대목이 설명하는 모습을 지금 열어 볼 수 있는 화면입니다. 새 화면, 바뀐 모습, 누르는 방법처럼 글로 읽는
+  것보다 한 번 보면 빨리 아는 대목에 적습니다. 이 화면의 캡처를 그 대목에 넣습니다.
+- 빈 문자열: 화면에 보이지 않는 일(순서, 규칙, 계산, 소리), 고쳐서 이제 볼 수 없는 고장, 문장만으로 충분한 대목, 앞
+  대목의 캡처에서 이미 보이는 화면.
+- 이름은 titleScreen처럼 커밋 메시지가 쓴 말로만 적습니다. 대목마다 채우려고 억지로 화면을 고르지 않습니다.
+
 ## shortWorthy
 이 글과 함께 30–50초 세로 영상(쇼츠)을 만들 만한 날이면 true. 영상은 실제 사이트 화면
 녹화가 중심이고, 한 편마다 목소리·그림에 비용이 듭니다. 이 프로젝트를 처음 보는 사람이
@@ -304,7 +316,7 @@ false인 날: 켜지는 시간·속도·용량처럼 숫자만 달라지고 화�
 이야기이거나 확실하지 않으면 null — 잘못 이은 링크는 링크가 없는 것보다 나쁩니다.
 
 반드시 아래 JSON 하나만 출력합니다 (코드펜스 없이):
-{"title": "한국어 제목 (…했습니다 체)", "titleEn": "English title", "summary": "한국어 요약 한 문장", "summaryEn": "English summary sentence", "ko": "한국어 마크다운", "en": "English markdown", "failStory": false, "shortWorthy": false, "continues": null, "news": [["abc1234", "def5678"]], "stories": [["0a1b2c3"], ["4d5e6f7"]], "titleScreen": ""}`;
+{"title": "한국어 제목 (…했습니다 체)", "titleEn": "English title", "summary": "한국어 요약 한 문장", "summaryEn": "English summary sentence", "ko": "한국어 마크다운", "en": "English markdown", "failStory": false, "shortWorthy": false, "continues": null, "news": [["abc1234", "def5678"]], "stories": [["0a1b2c3"], ["4d5e6f7"]], "titleScreen": "", "bodyScreens": [["소제목", "화면 이름 또는 빈 문자열"]]}`;
 
 /** 글 재료 중 생성에 쓰는 부분 — 지난 글을 다시 써 보는 미리보기도 같은 꼴로 만든다 */
 export type DevlogMaterial = Pick<
@@ -423,6 +435,7 @@ export function parseJson(text: string, ctx?: PostContext): GeneratedDevlog {
   parsed.news = hashLists(parsed.news);
   parsed.stories = hashLists(parsed.stories);
   parsed.titleScreen = typeof parsed.titleScreen === "string" ? parsed.titleScreen.replace(/\s+/g, " ").trim().slice(0, 60) : "";
+  parsed.bodyScreens = cleanBodyScreens(parsed.bodyScreens);
   return parsed as GeneratedDevlog;
 }
 

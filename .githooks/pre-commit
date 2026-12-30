@@ -38,7 +38,7 @@ story_files=$(git diff --cached --name-only --diff-filter=AM | grep -E '^content
 if [ -n "$story_files" ]; then
   npx --no-install tsx scripts/check-stories.ts $story_files || exit 1
 fi
-# 제목이 가리키는 화면의 캡처가 글에 있는지 본다 (scripts/title-shot.ts, 12/28)
+# 제목이 가리키는 화면(12/28)과 본문 대목이 말하는 화면(12/30)의 캡처가 글에 있는지 본다 (scripts/title-shot.ts)
 if [ -n "$story_files" ]; then
   npx --no-install tsx scripts/title-shot.ts $story_files || exit 1
 fi

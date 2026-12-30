@@ -27,7 +27,7 @@ import {
 } from "./generate";
 import { generateFigures } from "./figures";
 import { choosePhotos, collectShots, fmtPhotos, MAX_PER_NIGHT, MAX_PER_POST } from "./photos";
-import { titleShotMissing } from "./title-shot";
+import { bodyBlocks, bodyShotsMissing, titleShotMissing } from "./title-shot";
 import { cleanPhotos, cleanVideos } from "../lib/post-video";
 import { fmtTally, sumTally, takeUsage } from "./usage";
 import { runChannelLogs } from "./channel-log";
@@ -434,7 +434,7 @@ let photosTonight = 0;
 async function writePhotos(
   octokit: Octokit,
   date: string,
-  d: { title: string; ko: string; en: string; stories?: string[][]; titleScreen?: string },
+  d: { title: string; ko: string; en: string; stories?: string[][]; titleScreen?: string; bodyScreens?: string[][] },
   a: RepoActivity,
   runLines: RunLine[],
 ): Promise<string[]> {
@@ -455,7 +455,7 @@ async function writePhotos(
       },
       // 비공개 레포는 사진 설명도 글처럼 커밋 메시지보다 구체적인지 본다
       ...(a.private ? { ground: (ko: string) => reviewGrounding(a, { title: "", titleEn: "", ko, en: "" } as Parameters<typeof reviewGrounding>[1]) } : {}),
-    }, d.titleScreen);
+    }, d.titleScreen, bodyBlocks(d.ko, d.bodyScreens).filter((b) => b.screen));
     next = r.photos;
     const gone = old.map((p) => p.src).filter((src) => !next.some((p) => p.src === src));
     if (!r.found) return gone;
@@ -482,6 +482,9 @@ async function writePhotos(
     // 화면 이름은 적지 않는다 — 실행 기록은 공개다. 빠진 캡처는 아침 세션이 찍어 넣는다 (scripts/title-shot.ts list)
     if (titleShotMissing(devlogPath(a.repo, date)))
       runLines.push({ text: `photos   · ${id} 제목에 나온 화면의 캡처가 없습니다`, textEn: `photos   · ${id} no capture of the screen in the title`, kind: "fail" });
+    const bare = bodyShotsMissing(devlogPath(a.repo, date));
+    if (bare)
+      runLines.push({ text: `photos   · ${id} 본문이 말하는 화면 ${bare}곳에 캡처가 없습니다`, textEn: `photos   · ${id} ${bare} screen${bare === 1 ? "" : "s"} in the body without a capture`, kind: "fail" });
   }
 }
 
@@ -548,6 +551,7 @@ async function writeDevlog(
     continues?: string | null;
     news?: string[][];
     titleScreen?: string;
+    bodyScreens?: string[][];
   },
   a: RepoActivity,
 ): Promise<void> {
@@ -667,6 +671,7 @@ async function writeDevlog(
     `failStory: ${d.failStory === true}`,
     ...(typeof d.shortWorthy === "boolean" ? [`shortWorthy: ${d.shortWorthy}`] : []),
     ...(typeof d.titleScreen === "string" ? [`titleScreen: ${JSON.stringify(d.titleScreen)}`] : []),
+    ...(d.bodyScreens?.length ? [`bodyScreens: ${JSON.stringify(d.bodyScreens)}`] : []),
     ...(d.continues ? [`continues: "${d.continues}"`] : []),
     ...(pullRows.length > 0 ? [`pulls: ${JSON.stringify(pullRows)}`] : []),
     `shas: ${JSON.stringify(shas)}`,
