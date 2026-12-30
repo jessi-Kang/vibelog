@@ -107,6 +107,25 @@ export function HomeStats({
     };
   }, []);
 
+  // 채널 작업 — 게시물이 나오지 않은 날에도 한 일이 잔디에 보이게 커밋처럼 더한다 (12/30, lib/channel-work.ts)
+  const [works, setWorks] = useState<PostMark[]>([]);
+  useEffect(() => {
+    let dead = false;
+    const load = () =>
+      fetch("/api/channel-work")
+        .then((r) => (r.ok ? (r.json() as Promise<{ times?: string[] }>) : null))
+        .then((d) => {
+          if (!dead && Array.isArray(d?.times)) setWorks(d.times.map((at) => ({ at })));
+        })
+        .catch(() => {});
+    void load();
+    const id = setInterval(() => void load(), 5 * 60_000);
+    return () => {
+      dead = true;
+      clearInterval(id);
+    };
+  }, []);
+
   // 폴백(저장값)
   const storedWeek = sources.reduce((n, s) => n + (s.weekCommits ?? 0), 0);
 
@@ -205,7 +224,7 @@ export function HomeStats({
         </div>
       </div>
       <div className="md:w-[56%] md:flex-none lg:w-[552px]">
-        <CommitHeatmap rows={grid.rows} days={HEATMAP_DAYS} posts={heatPosts} notes={heatNotes} logs={heatLogs} />
+        <CommitHeatmap rows={grid.rows} days={HEATMAP_DAYS} posts={heatPosts} notes={heatNotes} works={works} logs={heatLogs} />
       </div>
     </div>
   );
