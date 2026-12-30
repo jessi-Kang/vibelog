@@ -29,6 +29,7 @@ import { StageScene, type StageBlock } from "./Stage";
 import { BoardScene, type BoardEvent } from "./Board";
 import { Enter, enterEffects } from "./Enter";
 import { TapPhone } from "./TapPhone";
+import { CaptureTrack, type CaptureShot } from "./Capture";
 import {
   ArtCard,
   Background,
@@ -65,6 +66,8 @@ export type ShipItProps = {
   boardMotion?: "camera" | "expand";
   /** 레포가 고른 테마 이름 (vibelog.json "theme") — 없으면 terminal */
   theme?: string | null;
+  /** 문장마다 보여 줄 캡처 — 있으면 훅과 끝 카드 말고는 캡처가 화면을 맡는다 (Capture.tsx) */
+  captures?: CaptureShot[] | null;
   /** 화면별 녹화 구간 (readyAt 기준 초) — 문장의 screen과 매칭. 없으면 시간순 */
   segments?:
     | {
@@ -533,6 +536,7 @@ export const ShipIt: React.FC<ShipItProps> = ({
   boardMotion,
   theme = null,
   segments = null,
+  captures = null,
 }) => {
   const th = getTheme(theme);
   const frame = useCurrentFrame();
@@ -622,6 +626,9 @@ export const ShipIt: React.FC<ShipItProps> = ({
     script.day ?? 0,
   );
 
+  // 캡처로 가는 편은 마지막 문장까지 화면을 보여 주고, 말이 끝난 뒤 끝 카드로 넘어간다
+  const endAt = timing.duration + offset + 0.2;
+
   // 헤더 크기 — 42px로 키웠다가 예전 30px로 되돌렸다 (10/11 결정).
   // 데스크톱 카드에서 작게 보일 때의 뭉개짐은 작게 줄인 썸네일·영상 사본이 맡는다
   const EB = { fs: 30, ls: "0.08em" };
@@ -635,8 +642,9 @@ export const ShipIt: React.FC<ShipItProps> = ({
         const effect = seg.from > 0 ? effects[i] : "none";
         const opacity = effect === "none" ? opacityOf(seg) : fadeOutOf(seg);
         if (opacity <= 0 || t < seg.from) return null;
+        if (captures && seg.kind !== "cold" && seg.kind !== "hook") return null;
         return (
-          <AbsoluteFill key={i} style={{ opacity }}>
+          <AbsoluteFill key={i} style={{ opacity, ...(captures && seg.kind === "hook" ? { top: -430 } : {}) }}>
             <Enter effect={effect} local={t - seg.from} fps={fps} th={th}>
             {seg.kind === "cold" && cold && (
               <ColdOpen
@@ -784,6 +792,13 @@ export const ShipIt: React.FC<ShipItProps> = ({
           </AbsoluteFill>
         );
       })}
+
+      {captures && (
+        <>
+          <CaptureTrack shots={captures} timing={timing} offset={offset} end={endAt} hookY={660} th={th} />
+          {t >= endAt && <EndCard script={script} th={th} sceneStartSec={endAt} />}
+        </>
+      )}
 
       {/* eyebrow — VIBELOG · DAY NN / 템플릿 배지. 프로젝트 이름·아이콘으로 바꿨다가 되돌렸다:
           42px로 키우자 이름·DAY·배지가 한 줄에 빽빽했고 긴 이름은 잘렸다 (10/11) */}
