@@ -76,5 +76,5 @@ export function captureNeeds(start: number, word: number | undefined, marks: num
   return Math.max(start + P.settle, (word ?? 0) - 0.1) + P.stagger * Math.max(0, marks - 1) + P.lift + P.read;
 }
 
-/** 캡처가 영상에서 차지하는 자리 */
-export const CAPTURE_AREA = { x: 80, y: 190, w: 920, h: 1220 };
+/** 캡처가 영상에서 차지하는 자리 — 세로 가운데(880)는 무대와 같고, 자막이 한 줄이면 조금 내린다 (Captions.tsx pictureShift) */
+export const CAPTURE_AREA = { x: 80, y: 270, w: 920, h: 1220 };

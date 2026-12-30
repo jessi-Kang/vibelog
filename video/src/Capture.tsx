@@ -13,6 +13,7 @@ import { Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig }
 import { CAPTURE_AREA, CAPTURE_PACE, type CaptureFrame } from "../../scripts/capture-types";
 import { wordIndex } from "../../scripts/stage-plan";
 import type { ShortsScript, ShortsTiming } from "../../scripts/shorts-types";
+import { pictureShift } from "./Captions";
 import type { ShortsTheme } from "./theme";
 
 /** 캡처가 있는 문장들. 훅에는 캡처를 두지 않는다 */
@@ -76,6 +77,11 @@ export const CaptureTrack: React.FC<{
   const k = Math.min(A.w / f.w, A.h / f.h);
   const W = f.w * k;
   const H = f.h * k;
+  // 같은 그림을 이어 쓰는 문장들은 한 자리에 둔다
+  let [a, b] = [i, i];
+  while (list[a].held) a--;
+  while (list[b].kept) b++;
+  const shift = pictureShift(script, timing, list.slice(a, b + 1).map((x) => x.line), lang, th);
   const enter = s.held ? 1 : interpolate(t, [s.from, s.from + FADE], [0, 1], { ...clamp, easing: out });
   const leave = s.kept ? 1 : interpolate(t, [s.till - 0.25, s.till], [1, 0], clamp);
   const show = (j: number) => (same ? 1 : interpolate(t, [s.on + j * STAGGER, s.on + j * STAGGER + LIFT], [0, 1], { ...clamp, easing: out }));
@@ -121,7 +127,7 @@ export const CaptureTrack: React.FC<{
       style={{
         position: "absolute",
         left: A.x + (A.w - W) / 2,
-        top: A.y + (A.h - H) / 2 + RISE * (1 - enter),
+        top: A.y + (A.h - H) / 2 + shift + RISE * (1 - enter),
         width: W,
         height: H,
         opacity: enter * leave,

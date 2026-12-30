@@ -36,6 +36,7 @@ import {
   type StageItem,
   type StagePlan,
 } from "../../scripts/stage-plan";
+import { pictureShift } from "./Captions";
 import { FONT_SANS, type ShortsTheme } from "./theme";
 
 const c01 = (p: number) => Math.min(1, Math.max(0, p));
@@ -476,8 +477,9 @@ export const StageScene: React.FC<{
   const plan = React.useMemo(() => stagePlanFor(script, timing, lang, block), [script, timing, lang, block]);
   const t = frame / fps - offset;
   const links = linksAt(plan, t);
+  const shift = React.useMemo(() => pictureShift(script, timing, block.lines, lang, th), [script, timing, lang, th, block]);
   return (
-    <div style={{ position: "absolute", inset: 0 }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: shift, height: 1920 }}>
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         {links.map((l, i) => (
           <g key={i} opacity={l.o} fill="none" stroke={th.muted} strokeWidth={LINE} strokeLinecap="round" strokeLinejoin="round">
