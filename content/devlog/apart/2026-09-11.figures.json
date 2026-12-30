@@ -450,8 +450,8 @@
   }
  },
  {
-  "section": "next",
-  "after": 0,
+  "section": "why",
+  "after": 1,
   "alt": "지금은 기기가 보낸 기록을 그대로 믿지만, 다음에는 서버가 기록을 확인한 뒤에 랭킹에 올립니다.",
   "altEn": "Right now records from the device are taken on trust; next, the server checks them before they reach a leaderboard.",
   "caption": "랭킹 앞에 서버 확인을 한 단계 넣을 계획이에요",
