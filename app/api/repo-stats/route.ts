@@ -9,6 +9,7 @@
 import { HEATMAP_DAYS, addDays, todayKst } from "@/lib/commit-hours";
 import { getProject } from "@/lib/content";
 import { hasDb } from "@/lib/db";
+import { kept, keptCache, wantsFresh } from "@/lib/kept";
 import { viewer } from "@/lib/session";
 import { humanTimesSince, humanTotal, repoOf } from "@/lib/github-server";
 
@@ -17,7 +18,17 @@ export interface RepoStats {
   week: number;
   /** 이번 주의 마지막 사람 커밋 시각 (ISO). 없으면 비우고, 화면은 저장된 날짜를 쓴다 (lib/last-work.ts) */
   latest?: string;
+  /** 5분 넘게 전에 읽어 둔 값 — 브라우저가 한 번 더 받는다 (lib/kept.ts) */
+  stale?: boolean;
 }
+
+const readKept = kept("repo-stats", 300, async (repo: string, branch: string): Promise<RepoStats> => {
+  // "이번 주"는 홈 통계·잔디와 같은 창 — 오늘 포함 7일, KST 자정 기준
+  const weekStart = `${addDays(todayKst(), -(HEATMAP_DAYS - 1))}T00:00:00+09:00`;
+  // 커밋 수는 사람 커밋만 — 홈 통계와 같은 기준 (lib/bot-commit.ts)
+  const [week, total] = await Promise.all([humanTimesSince(repo, weekStart, branch || undefined), humanTotal(repo, branch || undefined)]);
+  return { total, week: week.length, latest: [...week].sort().at(-1) };
+});
 
 export async function GET(req: Request) {
   const slug = new URL(req.url).searchParams.get("slug") ?? "";
@@ -32,22 +43,12 @@ export async function GET(req: Request) {
   if (!repo) return Response.json({ error: "unknown project" }, { status: 404 });
 
   try {
-    // "이번 주"는 홈 통계·잔디와 같은 창 — 오늘 포함 7일, KST 자정 기준
-    const weekStart = `${addDays(todayKst(), -(HEATMAP_DAYS - 1))}T00:00:00+09:00`;
-    // 커밋 수는 사람 커밋만 — 홈 통계와 같은 기준 (lib/bot-commit.ts)
-    const [week, total] = await Promise.all([
-      humanTimesSince(repo, weekStart, project?.branch),
-      humanTotal(repo, project?.branch),
-    ]);
-    const body: RepoStats = {
-      total,
-      week: week.length,
-      latest: [...week].sort().at(-1),
-    };
+    const { value, stale } = await readKept([repo, project?.branch ?? ""], wantsFresh(req));
+    const body: RepoStats = { ...value, stale };
     // 5분 — 홈 /api/commits와 같은 간격. 방문자 수와 무관하게 GitHub 요청이 일정하다
     return Response.json(body, {
       headers: {
-        "cache-control": privateOnly ? "private, no-store" : "public, s-maxage=300, stale-while-revalidate=600",
+        "cache-control": privateOnly ? "private, no-store" : keptCache(stale, 300),
       },
     });
   } catch (e) {
