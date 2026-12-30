@@ -156,11 +156,11 @@ export function SourcePeek({ label, groups, en, onAll }: { label: string; groups
         target: "sources", onGo: onAll }}
     >
       {groups.map((g, gi) => (
-        <section key={g.key} className={`py-2.5 text-sm font-normal leading-snug ${gi > 0 ? "border-t border-line" : ""}`}>
+        <section key={g.key} className={`py-[16px] text-sm font-normal leading-snug ${gi > 0 ? "border-t border-line" : ""}`}>
           <p className="m-0 text-xs font-bold text-ink">
             {g.name} <span className="font-normal tabular-nums text-muted">{g.rows.length}</span>
           </p>
-          <ul className={`m-0 mt-1.5 list-none gap-y-1.5 p-0 ${GRID}`}>
+          <ul className={`m-0 mt-[10px] list-none p-0 ${g.rows[0]?.metric ? "gap-y-[14px]" : "gap-y-[10px]"} ${GRID}`}>
             {g.rows.slice(0, PEEK_ROWS).map((r) =>
               r.metric ? (
                 <li key={r.id} className={GRID_ROW}>

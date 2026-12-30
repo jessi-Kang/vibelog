@@ -20,6 +20,7 @@ import type { VisibilityKind } from "@/lib/visibility";
 import { cachedNotes, fetchNotes } from "./notify-bell";
 import { useLang } from "./lang";
 import { setLiveHidden } from "./live-hidden";
+import { SMALL_BTN } from "./ui";
 
 const PENDING_MS = 20 * 60 * 1000;
 const keyOf = (kind: VisibilityKind, id: string) => `vibelog:visibility:${kind}:${id}`;
@@ -173,7 +174,7 @@ export function VisibilityToggle({
         disabled={busy || pending !== null}
         aria-label={label}
         title={label}
-        className={text ? "h-[44px] cursor-pointer whitespace-nowrap rounded-md border border-line-strong px-4 font-sans text-md font-semibold leading-none text-ink transition-colors duration-150 hover:bg-line disabled:cursor-default disabled:text-muted" : `hit relative grid cursor-pointer place-items-center transition-colors duration-150 disabled:cursor-default ${
+        className={text ? `${SMALL_BTN} border border-line-strong text-ink hover:bg-line disabled:cursor-default disabled:text-muted` : `hit relative grid cursor-pointer place-items-center transition-colors duration-150 disabled:cursor-default ${
           size === "lg" ? "h-9 w-9 rounded-md border bg-panel/95 md:h-13 md:w-13 md:rounded-lg" : size === "sm" ? "h-[22px] w-[22px] rounded-md" : "h-[30px] w-[30px] rounded-lg"
         } ${
           // 팝업(lg)은 영상·사진 위에 떠서 판이 있어야 보인다. 나머지 자리는 테두리 없이 아이콘만 둔다 (12/18)
@@ -204,17 +205,17 @@ export function VisibilityToggle({
         onKeyDown={(e) => e.stopPropagation()}
         className="m-auto w-[min(400px,calc(100vw-32px))] rounded-xl border border-line-strong bg-panel p-0 text-left text-ink shadow-none backdrop:bg-black/60"
       >
-        <div className="flex flex-col gap-3 p-5">
+        <div className="p-[24px]">
           <h2 id={`vis-q-${kind}-${id}`} className="m-0 font-sans text-lg font-bold">
             {question}
           </h2>
-          {shownName && <p className="m-0 line-clamp-2 font-sans text-md font-medium text-ink">{shownName}</p>}
-          <p className="m-0 font-sans text-sm leading-relaxed text-ink-soft">{effect}</p>
-          <div className="mt-2 flex justify-end gap-2">
+          {shownName && <p className="m-0 mt-[16px] line-clamp-2 font-sans text-md font-medium text-ink">{shownName}</p>}
+          <p className={`m-0 font-sans text-sm leading-normal text-ink-soft ${shownName ? "mt-[6px]" : "mt-[12px]"}`}>{effect}</p>
+          <div className="mt-[24px] flex justify-end gap-[12px]">
             <button
               type="button"
               onClick={close}
-              className="hit h-11 cursor-pointer rounded-lg border border-line-strong px-4 font-sans text-sm font-bold text-ink hover:bg-panel2"
+              className={`${SMALL_BTN} border border-line-strong text-ink hover:bg-panel2`}
             >
               {en ? "Cancel" : "취소"}
             </button>
@@ -224,7 +225,7 @@ export function VisibilityToggle({
                 close();
                 void toggle();
               }}
-              className={`hit h-11 cursor-pointer rounded-lg px-4 font-sans text-sm font-bold text-bg ${target ? "bg-warn hover:bg-warn/90" : "bg-accent hover:bg-accent/90"}`}
+              className={`${SMALL_BTN} text-bg ${target ? "bg-warn hover:bg-warn/90" : "bg-accent hover:bg-accent/90"}`}
             >
               {target ? (en ? "Hide" : "숨기기") : en ? "Make public" : "공개하기"}
             </button>

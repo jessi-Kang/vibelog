@@ -28,7 +28,7 @@ import { ShareButton, useOpenParam } from "./share";
 import { codeParts, labeledSections, paragraphs, type SectionTone } from "@/lib/paragraphs";
 import { CaptureViewer } from "./capture-viewer";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
-import { Arrow, ChevronDown, ChevronRight, EmptyState } from "./ui";
+import { Arrow, ChevronDown, ChevronRight, EmptyState, SMALL_BTN } from "./ui";
 import { byOrder, useSourceView } from "./source-view";
 import { sharedFetch } from "@/lib/shared-fetch";
 import { postPath } from "@/lib/post-id";
@@ -760,7 +760,7 @@ export function WorklogList({
         <button
           type="button"
           onClick={() => setLimit((l) => l + PAGE)}
-          className="hit relative mt-8 min-h-11 cursor-pointer self-center rounded-md border border-line px-4 font-sans text-sm text-ink-soft transition-colors duration-150 hover:border-line-strong hover:text-ink"
+          className={`${SMALL_BTN} mt-8 self-center border border-line text-ink-soft hover:border-line-strong hover:text-ink`}
         >
           {en
             ? `Show ${shown.length - limit} more`

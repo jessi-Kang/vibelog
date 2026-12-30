@@ -556,6 +556,37 @@ export function InfoNote({ children, divided = false, className = "" }: { childr
   );
 }
 
+/** 읽지 못했거나 실패한 것을 알리는 원 안 느낌표 — 댓글의 실패 안내와 같은 모양 */
+export function AlertIcon({ size = 16, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden className={`block flex-none ${className}`} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v4M12 16h.01" />
+    </svg>
+  );
+}
+
+/**
+ * 칸 밖에 홀로 놓이는 알림 한 줄 (12/30) — 앞에 아이콘이 없으면 바로 위아래 칸의 설명인지 따로 알리는 말인지 구분되지 않는다.
+ * 글이 두 줄이 되어도 아이콘은 첫 줄에 맞춘다. 색은 쓰는 곳에서 더한다
+ */
+export function AlertNote({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={`flex items-start gap-[8px] text-md leading-[22px] ${className}`}>
+      {/* 그림 양옆이 1.3px씩 비어 있어 원의 왼쪽 끝을 위아래 칸 테두리에 맞추고, 높이는 글자 가운데에 맞춘다 */}
+      <AlertIcon className="-ml-[1.3px] mt-[3.5px]" />
+      <span className="min-w-0">{children}</span>
+    </div>
+  );
+}
+
+/**
+ * 팝업과 목록 끝의 작은 버튼 (12/30) — 보이는 크기는 32px, 누르는 영역은 `.hit`이 44px로 넓힌다.
+ * 버튼 자체를 44px로 그리면 옆의 12–15px 글보다 버튼이 먼저 보였다. 나란히 둘 때는 12px 띄워 넓힌 영역이 겹치지 않게 한다.
+ * 색과 테두리는 쓰는 곳에서 더한다
+ */
+export const SMALL_BTN = "hit inline-flex h-[32px] flex-none cursor-pointer items-center justify-center whitespace-nowrap rounded-md px-[12px] font-sans text-xs font-semibold leading-none transition-colors duration-150";
+
 /**
  * 탭 안의 하위 고르기 줄 (12/21) — 성과 탭의 기간 버튼과 디자인 가이드의 문서 고르기가 같은 짜임을 쓴다.
  * 왼쪽에 고르기 버튼 묶음, 오른쪽에 안내 줄(기준일·버전)과 공유·눈 아이콘.

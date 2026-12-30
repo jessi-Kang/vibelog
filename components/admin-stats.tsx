@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { DayRow, PageDetail, PageRow, Stats, StatRange } from "@/lib/stats";
 import { fmtNum } from "@/lib/format";
-import { Arrow, ChevronDown, ChevronRight, InfoIcon, SEG_WRAP, XMark, segBtn } from "./ui";
+import { AlertNote, Arrow, ChevronDown, ChevronRight, InfoIcon, SEG_WRAP, XMark, segBtn } from "./ui";
 
 const RANGES: StatRange[] = [7, 30, 90, 0];
 const MIN_READ = 20; // 읽은 문장을 쓰는 최소 방문 수
@@ -719,7 +719,7 @@ function PageDetailView({ row, days, titleId, onClose }: { row: PageRow; days: S
         </dl>
       </div>
       {failed ? (
-        <p className="m-0 text-sm text-muted">기록을 불러오지 못했습니다.</p>
+        <AlertNote className="text-muted">기록을 불러오지 못했습니다.</AlertNote>
       ) : !cur ? (
         <p className="m-0 min-h-[480px] text-sm text-muted">불러오는 중</p>
       ) : (
@@ -1130,7 +1130,9 @@ export function AdminStats() {
         {state === "loading" ? "불러오는 중" : state === "ok" ? days === 0 ? "전체 기록" : `최근 ${days}일 기록` : ""}
       </div>
 
-      {state === "error" && <Empty fill>기록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</Empty>}
+      {state === "error" && <Empty fill>
+          <AlertNote className="text-left">기록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</AlertNote>
+        </Empty>}
       {state === "nodb" && <Empty fill>방문 기록을 쌓을 DB가 연결되어 있지 않습니다.</Empty>}
       {state === "loading" && !data && <Empty fill>불러오는 중</Empty>}
 

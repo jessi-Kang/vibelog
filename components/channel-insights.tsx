@@ -26,7 +26,7 @@ import { useLiveHidden } from "./live-hidden";
 import { LiveNow } from "./channel-live-now";
 import type { ChannelPostRef } from "@/lib/content";
 import { usePrivate } from "./private-data";
-import { InfoNote, SEG_WRAP, SubBar, segBtn } from "./ui";
+import { InfoNote, SEG_WRAP, SMALL_BTN, SubBar, segBtn } from "./ui";
 import { HighlightText } from "@/components/highlight-text";
 import { HIGHLIGHT_RE } from "@/lib/term-marker";
 import { insightNotes, type InsightNote, type InsightNoteKind } from "@/lib/channel-insight-notes";
@@ -1180,7 +1180,7 @@ function PostTable({ posts: all, tone, en, onOpen, rates = true }: { posts: Insi
         <button
           type="button"
           onClick={() => setMore(true)}
-          className="hit relative min-h-11 cursor-pointer self-center rounded-md border border-line bg-transparent px-4 font-sans text-sm text-ink-soft transition-colors duration-150 hover:border-line-strong hover:text-ink"
+          className={`${SMALL_BTN} self-center border border-line text-ink-soft hover:border-line-strong hover:text-ink`}
         >
           {en ? `Show ${left} more` : `${left}개 더 보기`}
         </button>

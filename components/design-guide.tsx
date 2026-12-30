@@ -11,7 +11,7 @@ import remarkGfm from "remark-gfm";
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { MediaLightbox, type LightboxMedia } from "@/components/lightbox";
 import { T, useLang } from "@/components/lang";
-import { ChevronDown, SEG_WRAP, SubBar, segBtn } from "@/components/ui";
+import { AlertNote, ChevronDown, SEG_WRAP, SubBar, segBtn } from "@/components/ui";
 import type { DesignDoc, DocImage } from "@/lib/design-docs";
 import { FIGURE_WIDTHS } from "@/lib/design-figure-widths";
 
@@ -620,7 +620,7 @@ export function DesignGuide({
     // clip은 스크롤 칸을 만들지 않아 안쪽 sticky·fixed(표 머리 복제본)는 그대로 움직인다
     <div ref={ref} className="flex min-h-[200px] flex-1 flex-col [overflow-x:clip]">
       {!docs && !failed && <p className="m-0 text-sm text-muted"><T ko="문서를 불러오는 중" en="Loading" /></p>}
-      {failed && <p className="m-0 text-sm text-muted"><T ko="문서를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요." en="Couldn't load the documents. Try again shortly." /></p>}
+      {failed && <AlertNote className="text-muted"><T ko="문서를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요." en="Couldn't load the documents. Try again shortly." /></AlertNote>}
       {docs && doc && (
         <>
           <SubBar

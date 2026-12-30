@@ -217,15 +217,15 @@ export async function getAutomation(now = Date.now()): Promise<AutomationNow> {
   const today = kstDay(now);
   const isToday = (at?: string) => Boolean(at) && Date.parse(at!) >= today;
   const log: AutomationNow["log"] = [];
-  const add = (at: string | undefined, text: string, more: { claude?: boolean; bad?: boolean } = {}) => {
-    if (isToday(at)) log.push({ at: at!, text, claude: more.claude ?? false, ...(more.bad ? { bad: true } : {}) });
+  const add = (at: string | undefined, text: string, more: { name?: string; claude?: boolean; bad?: boolean } = {}) => {
+    if (isToday(at)) log.push({ at: at!, text, claude: more.claude ?? false, ...(more.name ? { name: more.name } : {}), ...(more.bad ? { bad: true } : {}) });
   };
   add(hour?.updated_at, "작업 기록과 새 프로젝트 확인");
   if (settled && run) add(run.at, wrote.length ? `데브로그 ${wrote.length}편 발행` : "글감이 없어 데브로그를 쓰지 않음");
   add(saved.ig, "인스타그램 성과 새 값 저장");
   add(saved.yt, "유튜브 성과 새 값 저장");
   add(saved.gs, "구글 검색 성과 새 값 저장");
-  for (const c of claude) add(c.at, `${CLAUDE_TASKS.find((t) => t.id === c.task)?.name ?? c.task}: ${c.text}`, { claude: true, bad: !c.ok });
+  for (const c of claude) add(c.at, c.text, { name: CLAUDE_TASKS.find((t) => t.id === c.task)?.name ?? c.task, claude: true, bad: !c.ok });
   for (const id of Object.keys(steps)) if (step(id).state === "bad" && !CLAUDE_TASKS.some((t) => t.step === id)) add(step(id).at, `${nameOf.get(id)} 실패`, { bad: true });
   // 뒤에 다시 돌아 성공한 실행은 실패로 남기지 않는다
   for (const [f, name] of Object.entries(WATCH)) {

@@ -17,7 +17,7 @@ const MAX = 6;
 const EDGE = 16;
 const GAP = 8;
 /** 말풍선 안쪽 여백 + 테두리 — 글 시작을 숫자 첫 글자에 맞출 때 이만큼 왼쪽으로 뺀다 */
-const INSET = 15;
+const INSET = 21;
 
 const typeCls = (t: string) => (t === "feat" ? "text-accent" : t === "fix" ? "text-warn" : "text-muted");
 
@@ -130,7 +130,7 @@ export function Peek({
             onPointerEnter={hover(true)}
             onPointerLeave={hover(false)}
             style={{ left: pos?.left ?? 0, top: pos?.top ?? 0, visibility: pos ? "visible" : "hidden" }}
-            className="fixed z-40 w-[min(400px,calc(100vw-32px))] rounded-md border border-line-strong bg-panel2 px-3.5 pb-2.5 pt-1 font-sans shadow-[0_8px_20px_rgba(5,8,12,.5)] [overflow-wrap:anywhere] [word-break:keep-all]"
+            className="fixed z-40 w-[min(400px,calc(100vw-32px))] rounded-md border border-line-strong bg-panel2 px-[16px] pb-[14px] pt-[6px] font-sans md:px-[20px] shadow-[0_8px_20px_rgba(5,8,12,.5)] [overflow-wrap:anywhere] [word-break:keep-all]"
           >
             {children}
             {footer && (
@@ -142,7 +142,7 @@ export function Peek({
                   // 접힌 묶음을 펼친 뒤의 자리로 가게 한 프레임 뒤에
                   requestAnimationFrame(() => document.getElementById(footer.target)?.scrollIntoView({ behavior: "smooth", block: "start" }));
                 }}
-                className="hit relative mt-1 flex w-full cursor-pointer items-center gap-1 border-t border-line pt-2.5 text-left text-xs text-accent transition-opacity duration-150 hover:opacity-85"
+                className="hit relative flex w-full cursor-pointer items-center gap-1 border-t border-line pt-[14px] text-left text-xs text-accent transition-opacity duration-150 hover:opacity-85"
               >
                 {footer.text}
                 <ChevronDown size={14} />
@@ -200,7 +200,7 @@ export function CommitPeek({
         {shown.map((r, i) => (
           <li
             key={r.kind === "commit" ? r.sha : `pr-${r.pull.number}`}
-            className={`flex items-baseline gap-2.5 py-[9px] text-sm font-normal not-italic leading-snug ${i < shown.length - 1 ? "border-b border-line" : ""}`}
+            className={`flex items-baseline gap-2.5 py-[12px] text-sm font-normal not-italic leading-snug ${i < shown.length - 1 ? "border-b border-line" : ""}`}
           >
             {r.kind === "commit" ? (
               line(msgOf(r.sha, r.msg, r.msgEn))
