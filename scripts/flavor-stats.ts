@@ -10,7 +10,7 @@
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { headingProblems } from "./flavor-rule";
+import { headingProblems, openingProblems } from "./flavor-rule";
 
 type Ending = "hamnida" | "haeyo" | "other";
 type Stat = {
@@ -26,6 +26,8 @@ type Stat = {
   shortShare: number;
   lenStdev: number;
   headingEcho: number;
+  /** 짧은 단정이나 "처음에는"으로 연 섹션 (openingProblems) */
+  openings: number;
   maxRunInParagraph: number;
   beforeNow: number;
 };
@@ -132,6 +134,7 @@ export function flavorStat(file: string): Stat | null {
     shortShare: lens.filter((l) => l <= 15).length / lens.length,
     lenStdev: Math.round(sd),
     headingEcho: headingProblems(body).length,
+    openings: openingProblems(body).length,
     maxRunInParagraph: maxRunInParagraphOf(paragraphs),
     beforeNow: beforeNowOf(ss),
   };
@@ -151,12 +154,12 @@ if (process.argv[1]?.endsWith("flavor-stats.ts")) {
     const pct = (n: number) => `${Math.round(n * 100)}%`;
     for (const s of stats)
       console.log(
-        `${s.file}  문장 ${s.sentences} · 습니다 ${pct(s.hamnida / s.sentences)} · 해요 ${pct(s.haeyo / s.sentences)} · 질문 ${s.questions} · 같은 끝맺음 최장 ${s.maxRun} · 말투 바뀜 ${pct(s.switches / Math.max(1, s.pairs))}(번갈아 최장 ${s.maxZigzag}) · 짧은 문장 ${pct(s.shortShare)} · 길이 편차 ${s.lenStdev} · 소제목 되풀이 ${s.headingEcho} · 문단 안 같은 끝맺음 최장 ${s.maxRunInParagraph} · 전에는/지금은 ${s.beforeNow}`,
+        `${s.file}  문장 ${s.sentences} · 습니다 ${pct(s.hamnida / s.sentences)} · 해요 ${pct(s.haeyo / s.sentences)} · 질문 ${s.questions} · 같은 끝맺음 최장 ${s.maxRun} · 말투 바뀜 ${pct(s.switches / Math.max(1, s.pairs))}(번갈아 최장 ${s.maxZigzag}) · 짧은 문장 ${pct(s.shortShare)} · 길이 편차 ${s.lenStdev} · 소제목 되풀이 ${s.headingEcho} · 틀로 연 섹션 ${s.openings} · 문단 안 같은 끝맺음 최장 ${s.maxRunInParagraph} · 전에는/지금은 ${s.beforeNow}`,
       );
     const all = stats.reduce((a, s) => a + s.sentences, 0);
     const sum = (k: "hamnida" | "haeyo" | "questions" | "pairs" | "switches") => stats.reduce((a, s) => a + s[k], 0);
     console.log(
-      `\n합계 ${stats.length}편 · 문장 ${all} · 습니다 ${pct(sum("hamnida") / all)} · 해요 ${pct(sum("haeyo") / all)} · 질문 ${sum("questions")} · 같은 끝맺음 4문장 넘게 이은 글 ${stats.filter((s) => s.maxRun > 3).length}편 · 말투 바뀜 ${pct(sum("switches") / sum("pairs"))} · 한 문단에서 다섯 문장 넘게 번갈아 쓴 글 ${stats.filter((s) => s.maxZigzag > 5).length}편 · 소제목 되풀이 ${stats.reduce((a, s) => a + s.headingEcho, 0)}곳 · 한 문단에서 같은 끝맺음 4문장 넘게 이은 글 ${stats.filter((s) => s.maxRunInParagraph > 3).length}편 · 전에는/지금은 3문장 넘게 쓴 글 ${stats.filter((s) => s.beforeNow > 2).length}편`,
+      `\n합계 ${stats.length}편 · 문장 ${all} · 습니다 ${pct(sum("hamnida") / all)} · 해요 ${pct(sum("haeyo") / all)} · 질문 ${sum("questions")} · 같은 끝맺음 4문장 넘게 이은 글 ${stats.filter((s) => s.maxRun > 3).length}편 · 말투 바뀜 ${pct(sum("switches") / sum("pairs"))} · 한 문단에서 다섯 문장 넘게 번갈아 쓴 글 ${stats.filter((s) => s.maxZigzag > 5).length}편 · 소제목 되풀이 ${stats.reduce((a, s) => a + s.headingEcho, 0)}곳 · 틀로 연 섹션 ${stats.reduce((a, s) => a + s.openings, 0)}곳 · 한 문단에서 같은 끝맺음 4문장 넘게 이은 글 ${stats.filter((s) => s.maxRunInParagraph > 3).length}편 · 전에는/지금은 3문장 넘게 쓴 글 ${stats.filter((s) => s.beforeNow > 2).length}편`,
     );
   }
 }

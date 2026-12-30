@@ -15,7 +15,7 @@ import { englishRulesForPrompt } from "./english-style";
 import { plainExamples, plainReviewItems, plainWriteRules } from "./plain-meaning";
 import { recentDevlogShapes, REPEAT_TAG, repeatReviewBlock, repeatWriteBlock } from "./recent-shapes";
 import { titleWriteBlock } from "./post-shape";
-import { ALL_COMMITS_RULE, FLAVOR_RULE, newsTooLong, headingProblems, SIDE_STORIES_RULE, storyProblems } from "./flavor-rule";
+import { ALL_COMMITS_RULE, FLAVOR_RULE, newsTooLong, headingProblems, openingProblems, SIDE_STORIES_RULE, storyProblems } from "./flavor-rule";
 
 export type { Readability, Unclear };
 import { MAX_PRS, type RepoActivity } from "./collect";
@@ -587,8 +587,8 @@ export async function generateDevlog(
   if (newsWhy) reviewed.unshift({ sentence: "## 그 밖의 소식", why: newsWhy });
   // 본문에 더한 이야기의 개수, 길이, 한·영 짝도 같은 한 번의 다시 쓰기에서 맞춘다
   reviewed.unshift(...storyProblems(draft.ko, draft.en));
-  // 소제목과 본문이 같은 말을 두 번 하는 곳 (12/30)
-  reviewed.unshift(...headingProblems(draft.ko));
+  // 소제목과 본문이 같은 말을 두 번 하는 곳, 섹션 첫 문장이 되풀이하는 틀 (12/30)
+  reviewed.unshift(...headingProblems(draft.ko), ...openingProblems(draft.ko));
   const unclear = mergeUnclear(grounded ?? [], mergeUnclear(reviewed, styleUnclear(`${draft.title}\n${draft.summary ?? ""}\n${plainTerms(draft.ko)}`)));
   // 표현 목록에만 걸린 글은 모델로 다시 쓰지 않는다 — 다시 쓰기는 Opus 비용이 든다. 걸린 채로 두면
   // run.ts가 글을 숨긴 채 쓰고 세션이 고쳐 공개한다(scripts/style-hold.ts). 다른 이유로 다시 쓸 때는 같이 고친다

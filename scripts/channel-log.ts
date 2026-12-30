@@ -41,7 +41,7 @@ import { titleWriteBlock } from "./post-shape";
 import { checkSafety, SafetyBlockError } from "./safety";
 import { holdLine, holdPost, publishHits } from "./style-hold";
 import { fmtTally, noteUsage, takeUsage } from "./usage";
-import { headingProblems, FLAVOR_RULE } from "./flavor-rule";
+import { headingProblems, openingProblems, FLAVOR_RULE } from "./flavor-rule";
 
 const CHANNEL_DIR = path.join(process.cwd(), "content", "channel");
 export const STATE_FILE = path.join(process.cwd(), "content", "channel-state.json");
@@ -386,7 +386,7 @@ export async function writeChannelPost(name: string, platform: string, records: 
   const firstText = textOf(first.content);
   const draft = parseJson(firstText);
   // 소제목과 본문이 같은 말을 두 번 하는 곳도 같은 한 번의 다시 쓰기에서 고친다 (12/30)
-  const reviewed = [...headingProblems(draft.ko), ...(await reviewReadability(draft, shapes).catch(() => []))];
+  const reviewed = [...headingProblems(draft.ko), ...openingProblems(draft.ko), ...(await reviewReadability(draft, shapes).catch(() => []))];
   const unclear = mergeUnclear(reviewed, styleUnclear(`${draft.title}\n${draft.summary ?? ""}\n${plainTerms(draft.ko)}`));
   // 표현 목록에만 걸린 글은 모델로 다시 쓰지 않는다 — 다시 쓰기는 Opus 비용이 든다. 걸린 채로 두면
   // run.ts가 글을 숨긴 채 쓰고 세션이 고쳐 공개한다(scripts/style-hold.ts). 다른 이유로 다시 쓸 때는 같이 고친다
