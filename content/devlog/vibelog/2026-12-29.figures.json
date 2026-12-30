@@ -2,8 +2,8 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "고치기 전에는 10번 점의 선이 11번 원의 숫자 위를 지나가고, 고친 뒤에는 선 없이 두 원만 그려진 그림",
-  "altEn": "Before the fix, point 10's line crosses the number in circle 11; after the fix, the two circles are drawn with no line.",
+  "alt": "고치기 전에는 B 점의 선이 A 점 위를 지나가고, 고친 뒤에는 선 없이 두 점만 그려진 그림",
+  "altEn": "Before the fix, dot B's line crosses dot A; after the fix, the two dots are drawn with no line.",
   "caption": "",
   "captionEn": "",
   "node": {
@@ -16,7 +16,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "10번 점의 선이 11번 숫자를 가리던 모습과, 선을 긋지 않은 뒤의 모습"
+     "text": "B 점의 선이 A 점을 가리던 모습과, 선을 뺀 뒤의 모습"
     },
     {
      "tag": "text",
@@ -74,7 +74,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "11"
+     "text": "A"
     },
     {
      "tag": "line",
@@ -109,7 +109,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "10"
+     "text": "B"
     },
     {
      "tag": "text",
@@ -121,7 +121,7 @@
       "font-size": "15",
       "fill": "var(--color-warn)"
      },
-     "text": "선이 11 위로"
+     "text": "선이 A 위로"
     },
     {
      "tag": "circle",
@@ -144,7 +144,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "11"
+     "text": "A"
     },
     {
      "tag": "circle",
@@ -167,7 +167,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "10"
+     "text": "B"
     },
     {
      "tag": "text",
@@ -193,7 +193,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "Point 10's line covering the number 11, and the same points after the line was dropped"
+     "text": "Dot B's line drawn over dot A, and the same dots after the line was taken out"
     },
     {
      "tag": "text",
@@ -251,7 +251,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "11"
+     "text": "A"
     },
     {
      "tag": "line",
@@ -286,7 +286,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "10"
+     "text": "B"
     },
     {
      "tag": "text",
@@ -298,7 +298,7 @@
       "font-size": "15",
       "fill": "var(--color-warn)"
      },
-     "text": "Line over 11"
+     "text": "Line over A"
     },
     {
      "tag": "circle",
@@ -321,7 +321,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "11"
+     "text": "A"
     },
     {
      "tag": "circle",
@@ -344,7 +344,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "10"
+     "text": "B"
     },
     {
      "tag": "text",
