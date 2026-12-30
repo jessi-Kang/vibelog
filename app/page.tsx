@@ -11,7 +11,6 @@ import {
   getCommitHours,
   getChannelList,
   getLabList,
-  getChannelPostTimes,
   getDevlogs,
   getAllProjects,
   getLatestLogs,
@@ -34,8 +33,6 @@ export default function Home() {
   const devlogs = getDevlogs();
   const run = getRunLog();
   const commitHours = getCommitHours();
-  // 채널 게시물 — 잔디의 그 시간 칸 아래 밑줄 (공개한 채널만)
-  const channelPosts = getChannelPostTimes().map((at) => ({ at }));
 
   // 오늘·이번 주 커밋은 방문자 브라우저가 GitHub API로 실시간으로 센다
   // (HomeStats) — 낮 커밋도 바로 오른다. 실패 시 저장값 폴백.
@@ -179,7 +176,6 @@ export default function Home() {
           records={getRecordTimes()}
           hours={commitHours}
           buildDate={todayKST()}
-          posts={channelPosts}
         />
       </section>
 

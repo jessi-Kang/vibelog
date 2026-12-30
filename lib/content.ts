@@ -1067,28 +1067,6 @@ function kstDate(iso: string): string {
   return new Date(new Date(iso).getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
-/**
- * 공개한 채널의 게시물 시각 — 홈 잔디의 밑줄. 채널로그 글에 든 게시물에 더해, 아직 글이 되지 않은
- * 게시물은 밤 실행이 적어 두는 content/channel-activity.json에서 읽는다 (scripts/channel-log.ts)
- */
-export function getChannelPostTimes(opts: ContentOpts = {}): string[] {
-  const times = new Set<string>();
-  for (const d of getDevlogs(undefined, opts)) for (const p of d.channel?.posts ?? []) times.add(p.postedAt);
-  const file = path.join(CONTENT_DIR, "channel-activity.json");
-  if (fs.existsSync(file)) {
-    try {
-      const j = JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, unknown>;
-      for (const [slug, list] of Object.entries(j)) {
-        if (!channelVisible(slug, opts.all) || !Array.isArray(list)) continue;
-        for (const t of list) if (typeof t === "string" && !Number.isNaN(new Date(t).getTime())) times.add(t);
-      }
-    } catch {
-      // 깨진 파일은 무시 — 글에 든 게시물만 그린다
-    }
-  }
-  return [...times].sort();
-}
-
 export function getChannelCards(opts: ContentOpts = {}): ChannelCard[] {
   const logs = getDevlogs(undefined, opts).filter((d) => d.channel);
   const times = channelPostTimesBySlug(opts);
@@ -1160,9 +1138,10 @@ function labNoteTimes(slug: string, all?: boolean): string[] {
 
 /**
  * 홈 통계 칸의 재료 — 메뉴의 갈래(프로젝트·채널·실험실)마다 원료와 글의 날짜·시각 (12/13).
+ * 채널의 원료인 작업 기록은 브라우저가 /api/channel-work로 받는다 (12/30).
  * 숫자는 브라우저가 방문한 날 기준 최근 7일로 센다(정적 빌드라 날짜가 굳지 않게). 방문자에게 공개된 것만 —
  * 숨긴 글·채널·주제·메모는 빠지고, 관리자 화면은 components/home-stats.tsx가 숨긴 것을 더한다.
- * 실험실 소스는 공개된 랩로그가 쓴 것만 레포에 있다. 채널 게시물은 받는 즉시 공개라 브라우저가 새 게시물을 더 받는다
+ * 실험실 소스는 공개된 랩로그가 쓴 것만 레포에 있다.
  */
 export interface RecordTimes {
   /** 글 날짜(KST) — 갈래별 */
@@ -1170,11 +1149,10 @@ export interface RecordTimes {
   channelLogs: string[];
   labLogs: string[];
   /** 원료 시각(ISO) */
-  posts: string[];
   notes: string[];
   /** 글이 나온 시각(ISO) — 데브로그·채널로그·랩로그 모두. 잔디가 그 칸을 흰 계열로 칠한다 */
   published: string[];
-  /** 새 게시물을 받아 올 공개 채널 */
+  /** 공개 채널 — 관리자 화면에서 숨긴 글이 채널로그인지 구분할 때 쓴다 */
   channels: string[];
 }
 
@@ -1191,7 +1169,6 @@ export function getRecordTimes(): RecordTimes {
     devlogs: logs.filter((d) => !d.channel && !d.lab).map((d) => d.date),
     channelLogs: logs.filter((d) => d.channel).map((d) => d.date),
     labLogs: logs.filter((d) => d.lab).map((d) => d.date),
-    posts: getChannelPostTimes().filter(recent),
     notes: notes.filter(recent),
     published: logs.flatMap((d) => (d.publishedAt && recent(d.publishedAt) ? [d.publishedAt] : [])),
     channels: allChannels()

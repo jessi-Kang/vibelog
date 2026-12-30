@@ -110,13 +110,13 @@ export function hourRows(
   return { rows, total, peak };
 }
 
-/** 채널 게시물 한 개 — 잔디의 그 시간 칸 아래에 흰 밑줄을 긋는다 (12/12) */
+/** 잔디에 더하는 기록 하나 — 작업 기록, 메모, 글 */
 export interface PostMark {
-  /** 올린 시각 (ISO) */
+  /** 남긴 시각 (ISO) */
   at: string;
 }
 
-/** 게시물·메모 → "날짜(KST)|시" 칸별 목록. 잔디가 칸 색(커밋과의 합)과 게시물 밑줄에 쓴다 */
+/** 기록 → "날짜(KST)|시" 칸별 목록. 잔디가 칸 색(커밋과의 합)에 쓴다 */
 export function postCells(posts: PostMark[]): Map<string, PostMark[]> {
   const out = new Map<string, PostMark[]>();
   for (const p of posts) {
