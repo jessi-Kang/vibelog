@@ -10,6 +10,9 @@
     "altEn": "The naming form in Korean: a table explaining the task and the points, with a button at the bottom to save your record and start",
     "width": 1680,
     "height": 1050,
-    "titleShot": true
+    "titleShot": true,
+    "marks": [
+      { "x": 0.445, "y": 0.885, "w": 0.42, "h": 0.06 }
+    ]
   }
 ]

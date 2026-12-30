@@ -11,6 +11,9 @@
     "altEn": "A search popup over the home page. Below a box with \"shorts\" typed in are four posts with titles and summaries, the matched word in mint",
     "width": 1680,
     "height": 1050,
-    "titleShot": true
+    "titleShot": true,
+    "marks": [
+      { "x": 0.167, "y": 0.12, "w": 0.655, "h": 0.072 }
+    ]
   }
 ]

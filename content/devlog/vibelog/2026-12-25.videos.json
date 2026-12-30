@@ -11,6 +11,12 @@
     "altEn": "A Duskgate post with the subheading \"The lamp keeper hit level 10 by wave 6\" and a capture; the same subheading is indented under its section in the contents on the right",
     "width": 1680,
     "height": 1050,
-    "titleShot": true
+    "titleShot": true,
+    "marks": [
+      { "x": 0.655, "y": 0.125, "w": 0.28, "h": 0.385 }
+    ],
+    "marksEn": [
+      { "x": 0.655, "y": 0.125, "w": 0.295, "h": 0.385 }
+    ]
   }
 ]

@@ -88,7 +88,7 @@ vibelog/
 │   ├─ run.ts --rewrite          # 재료가 빠진 지난 글을 그날 커밋 전부로 다시 쓰기 (발행함, `rewrite` 입력 — 쇼츠는 대본부터)
 │   ├─ figures.ts · figure-types.ts  # 글 삽화 생성·검증 (허용 목록 파서) · check-figures.ts 검사기
 │   ├─ photos.ts                 # 레포의 devlog-shots/ 캡처를 골라 글에 넣기 · check-photos.ts 검사기 (모델을 부르지 않는다)
-│   ├─ title-shot.ts             # 제목과 본문 대목이 말하는 화면의 캡처가 글에 있는지 검사 (`list`로 빠진 글 보기)
+│   ├─ title-shot.ts             # 제목과 본문 대목이 말하는 화면의 캡처가 글에 있는지, 캡처마다 글이 말하는 자리를 표시했는지 검사 (`list`로 빠진 글 보기)
 │   ├─ figures-backfill.ts        # 지난 글에 삽화만 붙인다 (Run workflow `figures` 입력)
 │   ├─ script.ts                 # 데브로그 → 쇼츠 대본 (템플릿·다이어그램 선택)
 │   ├─ audio.ts                  # TTS + 발음 교정 + 단어 타이밍

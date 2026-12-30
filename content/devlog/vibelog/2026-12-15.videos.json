@@ -3,14 +3,18 @@
     "kind": "image",
     "section": "did",
     "after": 2,
-    "src": "/media/vibelog/2026-12-15-youtube-insights.webp",
-    "srcEn": "/media/vibelog/2026-12-15-youtube-insights-en.webp",
+    "src": "/media/vibelog/2026-12-15-youtube-insights-v2.webp",
+    "srcEn": "/media/vibelog/2026-12-15-youtube-insights-v2-en.webp",
     "caption": "유튜브 채널의 성과 탭, 12월 28일 값",
     "captionEn": "The YouTube insights tab on Dec 28",
     "alt": "유튜브 채널의 성과 탭. 최근 7일이 골라져 있고 조회, 시청 시간, 구독 증감, 반응, 구독자 숫자 칸이 있다",
     "altEn": "The insights tab of the YouTube channel with \"Last 7 days\" selected and boxes for views, watch time, subscriber change, reactions and subscribers",
-    "width": 1380,
+    "width": 1354,
     "height": 860,
-    "titleShot": true
+    "titleShot": true,
+    "marks": [
+      { "x": 0.01, "y": 0.21, "w": 0.32, "h": 0.28 },
+      { "x": 0.68, "y": 0.21, "w": 0.31, "h": 0.28 }
+    ]
   }
 ]

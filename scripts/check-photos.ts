@@ -11,7 +11,7 @@ import sharp from "sharp";
 import { cleanPhotos, cleanVideos } from "../lib/post-video";
 import type { RepoCommit } from "./collect";
 import { choosePhotos, collectShots, fmtPhotos, isShotPath, parsePhotoReply, toWebp, type PhotoDeps, type PhotoResult } from "./photos";
-import { bodyBlocks, bodyShotProblems, cleanBodyScreens, titleShotProblem } from "./title-shot";
+import { bodyBlocks, bodyShotProblems, cleanBodyScreens, markProblems, titleShotProblem } from "./title-shot";
 
 let fail = 0;
 const say = (ok: boolean, msg: string) => {
@@ -190,12 +190,18 @@ async function main() {
   await choosePhotos("제목", SEC, [], { collect: async () => ({ shots: [{ bytes: red, commit: "feat: 화면" }], found: 1, dropped: {} }), ask: async (p) => ((bodyPrompt = p), "[]") }, "", bodyBlocks(KO, rows).filter((b) => b.screen));
   say(bodyPrompt.includes("did 문단 3–3: 검색 팝업"), "대목의 화면과 문단 범위를 모델에 넘긴다");
 
+  console.log("캡처에서 글이 말하는 자리");
+  const box = [{ x: 0.1, y: 0.1, w: 0.2, h: 0.2 }];
+  const cap = { kind: "image" as const, caption: "목록" };
+  eq([markProblems([cap]).length, markProblems([{ ...cap, marks: box }]).length, markProblems([{ ...cap, whole: true }]).length, markProblems([{ caption: "영상" }]).length], [1, 0, 0, 0], "표시도 whole도 없는 캡처만 걸리고 영상은 지나간다");
+
   console.log("읽는 쪽");
   const one = r.photos[0];
   eq([cleanPhotos([{ ...one, src: "https://evil.example/a.webp" }]).length, cleanPhotos([{ ...one, src: "/media/a.png" }]).length, cleanPhotos([{ ...one, kind: undefined }]).length], [0, 0, 0], "photos.json은 우리 Blob의 사진만");
   eq(cleanVideos([one]).length, 0, "videos.json은 Blob 주소를 받지 않는다");
   const local = { ...one, src: "/media/a.webp" };
   eq([cleanVideos([{ ...local, srcEn: "/media/a-en.webp" }])[0]?.srcEn, cleanVideos([{ ...local, srcEn: "https://evil.example/a.webp" }]).length], ["/media/a-en.webp", 0], "영어 화면의 사진도 이 사이트 파일만 받는다");
+  eq([cleanVideos([{ ...local, marksEn: box }])[0]?.marksEn, cleanVideos([{ ...local, marksEn: [{ x: 2, y: 0, w: 1, h: 1 }] }])[0]?.marksEn], [box, undefined], "영어 캡처의 자리도 그림 안의 비율만 받는다");
   for (const dir of fs.readdirSync("content/devlog"))
     for (const n of fs.readdirSync(path.join("content/devlog", dir)).filter((x) => x.endsWith(".photos.json"))) {
       const v = JSON.parse(fs.readFileSync(path.join("content/devlog", dir, n), "utf8"));

@@ -10,7 +10,8 @@
     "alt": "노을 진 절벽 위 왼쪽에는 붉은 망토를 두르고 등불을 든 등불지기, 오른쪽에는 돌계단 끝의 큰 돌문, 가운데에는 DUSKGATE 제목과 시작, 도감, 조작법, 설정 버튼이 있는 도트 게임의 메인 화면",
     "altEn": "Pixel-art title screen at sunset: the lantern keeper in a red cloak holding up a lantern on the left cliff, a great stone gate at the top of a stone stairway on the right, and the DUSKGATE title above Start, Book, How to Play and Settings buttons",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "whole": true
   },
   {
     "kind": "image",
@@ -23,6 +24,9 @@
     "alt": "나무 발판과 계단이 세 층으로 이어진 협곡 맵에서 싸우는 장면. 맨 위층에서 서리 수정이 줄지어 오는 적을 얼리고, 등불지기는 오른쪽 계단 아래에서 내려오는 적을 막는다. 층마다 화로, 붉은 지붕의 활 탑, 병영, 박격포가 서 있고 오른쪽 아래에 큰 등불이 있다",
     "altEn": "A fight on the canyon map, three tiers of wooden platforms joined by stairs. A frost crystal freezes a line of enemies on the top tier while the lantern keeper holds back the ones coming down the stairs on the right. A brazier, red-roofed archer towers, a barracks and a mortar stand across the tiers, and the big lantern is at the lower right",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "marks": [
+      { "x": 0.902, "y": 0.57, "w": 0.07, "h": 0.27 }
+    ]
   }
 ]

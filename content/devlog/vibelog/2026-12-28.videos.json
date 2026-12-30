@@ -11,6 +11,18 @@
     "altEn": "Four cards on the home page. Vibelog and Duskgate are labeled Project in the top-right corner, the two StudyNote cards below are labeled Channel, and each bottom row shows status and last date",
     "width": 1078,
     "height": 842,
-    "titleShot": true
+    "titleShot": true,
+    "marks": [
+      { "x": 0.367, "y": 0.17, "w": 0.082, "h": 0.038 },
+      { "x": 0.86, "y": 0.17, "w": 0.082, "h": 0.038 },
+      { "x": 0.406, "y": 0.616, "w": 0.043, "h": 0.038 },
+      { "x": 0.903, "y": 0.616, "w": 0.039, "h": 0.038 }
+    ],
+    "marksEn": [
+      { "x": 0.374, "y": 0.076, "w": 0.074, "h": 0.038 },
+      { "x": 0.867, "y": 0.076, "w": 0.076, "h": 0.038 },
+      { "x": 0.361, "y": 0.58, "w": 0.087, "h": 0.038 },
+      { "x": 0.855, "y": 0.58, "w": 0.088, "h": 0.038 }
+    ]
   }
 ]

@@ -11,6 +11,7 @@
     "altEn": "The home page at phone width: the headline, last-7-day numbers and activity grid all fit inside the screen, with the menu at the bottom",
     "width": 780,
     "height": 940,
-    "titleShot": true
+    "titleShot": true,
+    "whole": true
   }
 ]

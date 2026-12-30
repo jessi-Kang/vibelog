@@ -9,7 +9,10 @@
  * 말하는 화면을 `bodyScreens: [["소제목", "화면 이름"], …]`에 적고, 화면이 있는 대목에는 캡처를 넣는다. 장수로 정하지
  * 않는다 — 화면에 보이지 않는 일을 말하는 대목은 ""로 둔다. 캡처가 그 대목의 문단 뒤에 있으면 채운 것으로 본다.
  *
- *   npx tsx scripts/title-shot.ts list           캡처가 빠진 글 — 아침 세션이 찍어 넣는다
+ * 캡처만 있으면 그 안의 어디를 말하는지 읽는 사람이 찾아야 한다 (12/31). 그림마다 글이 말하는 자리를 `marks`로 적고(영어 캡처에서
+ * 자리가 다르면 `marksEn`), 캡처 전체를 말하는 그림에는 `whole: true`를 적는다. 자리는 그림을 열어 보고 정한다.
+ *
+ *   npx tsx scripts/title-shot.ts list           캡처나 표시가 빠진 글 — 아침 세션이 채운다
  *   npx tsx scripts/title-shot.ts <글.md> …       pre-commit 검사
  *
  * 넣을 수 없는 화면이면 이유를 적는다. 제목은 frontmatter `noTitleShot`, 본문은 그 대목의 셋째 칸:
@@ -20,7 +23,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import { parseHeadings, parseSections } from "../lib/content";
-import { cleanPhotos, cleanVideos } from "../lib/post-video";
+import { cleanPhotos, cleanVideos, type PostVideo } from "../lib/post-video";
 import { splitParas, type FigSection } from "./figure-types";
 
 const DIR = "content/devlog";
@@ -96,11 +99,20 @@ export function bodyShotProblems(date: string, data: Record<string, unknown>, ko
   });
 }
 
+/** 글이 말하는 자리를 표시하지 않은 캡처. 영상은 보지 않는다. 순수 함수 */
+export function markProblems(pics: Pick<PostVideo, "kind" | "caption" | "alt" | "marks" | "whole">[]): string[] {
+  return pics.flatMap((p) =>
+    p.kind !== "image" || p.marks?.length || p.whole === true
+      ? []
+      : [`"${p.caption || p.alt || "설명 없는 캡처"}" 캡처에 표시가 없습니다 — 그림을 보고 글이 말하는 자리를 marks로(영어 캡처에서 자리가 다르면 marksEn도), 캡처 전체를 말하면 whole: true를 적습니다`],
+  );
+}
+
 function readList(file: string): unknown {
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : [];
 }
 
-function problemsOf(file: string): { title: string | null; body: string[] } {
+function problemsOf(file: string): { title: string | null; body: string[]; marks: string[] } {
   const base = file.replace(/\.md$/, "");
   const pics = [...cleanVideos(readList(`${base}.videos.json`)), ...cleanPhotos(readList(`${base}.photos.json`))];
   const { data, content } = matter(fs.readFileSync(file, "utf8"));
@@ -108,6 +120,7 @@ function problemsOf(file: string): { title: string | null; body: string[] } {
   return {
     title: titleShotProblem(date, data, pics.some((p) => p.titleShot === true)),
     body: bodyShotProblems(date, data, content.split("<!-- en -->")[0], pics),
+    marks: markProblems(pics),
   };
 }
 
@@ -138,8 +151,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     });
   const listing = args[0] === "list";
   const bad = (listing ? all() : args.filter((f) => fs.existsSync(f))).flatMap((f) => {
-    const { title, body } = problemsOf(f);
-    return [...(title ? [title] : []), ...body].map((why) => `${f}: ${why}`);
+    const { title, body, marks } = problemsOf(f);
+    return [...(title ? [title] : []), ...body, ...marks].map((why) => `${f}: ${why}`);
   });
   bad.forEach((l) => (listing ? console.log(l) : console.error(l)));
   if (listing && !bad.length) console.log("빠진 글이 없습니다");

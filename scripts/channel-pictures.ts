@@ -4,9 +4,10 @@
  *
  * 그림은 두 가지다. 글.json에 함께 적으면 `channel-source.ts post`가 검사해 글과 같이 쓴다.
  *  - images: 작업 기록·게시물에 딸린 캡처. 화면으로 보이는 일(모눈이 어긋난 자리, 붙은 간격)을 테두리(marks)로 짚는다.
- *    [{from: 기록 열쇠, pic?: 몇 번째 그림(1부터), section, after, caption, captionEn, width, height, marks?}]
+ *    [{from: 기록 열쇠, pic?: 몇 번째 그림(1부터), section, after, caption, captionEn, width, height, marks 또는 whole: true}]
  *    from은 이 글에 넣는 게시물·작업 기록 열쇠여야 하고, 그 기록에 실제로 있는 그림만 쓴다 — 남의 주소를 걸지 않는다.
  *    marks는 그림을 보고 정한다(그림 크기에 대한 비율 x·y·w·h). 짐작해서 적으면 엉뚱한 곳이 강조되어 나간다.
+ *    둘 중 하나는 꼭 적는다 — 캡처 전체를 말해 짚을 한 곳이 없을 때만 whole: true.
  *    split: 장 여러 개를 세로로 이어 붙인 캡처는 같은 높이로 n조각(2–4) 잘라 옆으로 나란히 둔 그림을 새로 만들어 올린다
  *    (splitStacked). 세로로 긴 그림을 그대로 넣으면 넓은 화면에서 칸 가운데 좁은 띠로만 보였다. 이때 width·height·marks는
  *    나란히 둔 새 그림 기준이다 — 먼저 `split` 명령으로 새 그림을 만들어 보고 marks를 정한다.
@@ -23,7 +24,7 @@ import { captionEchoesBody, FigError, pictureSpot, splitParas, toFigure, type Po
 const PIC_SECTIONS = ["did", "why", "next"] as const;
 type PicSection = (typeof PIC_SECTIONS)[number];
 
-export type DraftImage = { split?: unknown; from?: unknown; pic?: unknown; section?: unknown; after?: unknown; caption?: unknown; captionEn?: unknown; width?: unknown; height?: unknown; marks?: unknown };
+export type DraftImage = { split?: unknown; from?: unknown; pic?: unknown; section?: unknown; after?: unknown; caption?: unknown; captionEn?: unknown; width?: unknown; height?: unknown; marks?: unknown; whole?: unknown };
 export type DraftFigure = { section?: unknown; after?: unknown; alt?: unknown; altEn?: unknown; svg?: unknown; svgEn?: unknown; caption?: unknown; captionEn?: unknown };
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -121,7 +122,8 @@ export async function channelImages(draft: unknown, records: { key: string; imag
     }
     if (!(Number.isInteger(width) && width > 0 && Number.isInteger(height) && height > 0)) throw new Error(`${what}: width·height는 그림의 실제 픽셀 크기다`);
     const marks = cleanMarksStrict(x.marks, what);
-    out.push({ section: key, after, src: url, caption, captionEn, width, height, kind: "image" as const, ...(marks ? { marks } : {}) } as PostVideo);
+    if (!marks && x.whole !== true) throw new Error(`${what}: 글이 말하는 자리를 marks로 짚는다 — 캡처 전체를 말하면 whole: true`);
+    out.push({ section: key, after, src: url, caption, captionEn, width, height, kind: "image" as const, ...(marks ? { marks } : { whole: true }) } as PostVideo);
   }
   return out;
 }
