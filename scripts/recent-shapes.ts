@@ -14,9 +14,11 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { plainTerms } from "../lib/term-marker";
-import { bodyStories } from "./flavor-rule";
+import { bodyStories, sectionOrder } from "./flavor-rule";
 
 const CONTENT = path.join(process.cwd(), "content");
+const SECTION_LABEL: Record<string, string> = { did: "뭘 했나", why: "왜", fail: "삽질 포인트", reaction: "반응", next: "다음 할 것" };
+
 const DATE_FILE = /^(\d{4}-\d{2}-\d{2})\.(md|json)$/;
 
 function sentences(text: string): string[] {
@@ -74,7 +76,9 @@ export function recentDevlogShapes(before: string, n = 8): string[] {
         (s, i, a): s is string => Boolean(s) && a.indexOf(s) === i,
       );
       if (picks.length === 0) continue;
-      out.push([`- 제목: ${String(data.title ?? "")}`, ...picks.map((s) => `  ${s}`)].join("\n"));
+      // 섹션 순서도 넘긴다 — 순서를 글마다 고르게 한 뒤로(12/31) 같은 순서가 이어지는지 모델이 알 길이 없다
+      const order = sectionOrder(ko).flatMap((k) => SECTION_LABEL[k] ?? []).join(", ");
+      out.push([`- 제목: ${String(data.title ?? "")}`, `  (섹션 순서: ${order})`, ...picks.map((s) => `  ${s}`)].join("\n"));
     } catch {
       // 깨진 글은 건너뛴다 — 이 목록이 없어도 글은 쓴다
     }

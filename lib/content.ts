@@ -67,7 +67,7 @@ export interface Project {
   href?: string;
 }
 
-/** 데브로그 본문의 고정 구조 — "뭘 했다 / 왜 / 삽질 포인트 / 다음 할 것" */
+/** 데브로그 본문의 섹션 — 섹션 이름은 역할 표지이고, 순서와 있고 없음은 글마다 다르다 (12/31) */
 /** frontmatter `pulls: [[번호, 제목, 영어 제목, [이 글의 sha…], [[원래 커밋 sha, 메시지, 영어]…]]]` */
 function readPulls(v: unknown): PostPull[] {
   if (!Array.isArray(v)) return [];
@@ -556,6 +556,7 @@ export function splitHeading(line: string): { key?: keyof DevlogSections; title?
 
 export type SectionHeadings = Partial<Record<keyof DevlogSections, string>>;
 
+/** 키의 순서가 글에 나온 순서다 — 글 화면이 이 순서대로 섹션과 목차를 그린다 (components/post-client.tsx) */
 export function parseSections(markdown: string): DevlogSections {
   const sections: DevlogSections = {};
   const parts = markdown.split(/^##\s+/m).slice(1);

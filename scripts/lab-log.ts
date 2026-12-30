@@ -42,7 +42,7 @@ import { titleWriteBlock } from "./post-shape";
 import { checkSafety, SafetyBlockError } from "./safety";
 import { publishHits } from "./style-hold";
 import { fmtTally, noteUsage, takeUsage } from "./usage";
-import { headingProblems, openingProblems, CAPTION_FLAVOR_RULE, FLAVOR_RULE } from "./flavor-rule";
+import { headingProblems, openingProblems, CAPTION_FLAVOR_RULE, FLAVOR_RULE, STRUCTURE_RULE } from "./flavor-rule";
 
 /** 한 글에 들어갈 소스의 최소 — 쓸지 말지는 개수가 아니라 맥락으로 정한다 (12/14, scripts/lab-source.ts post) */
 export const MIN_LAB_NOTES = 2;
@@ -254,7 +254,7 @@ const SYSTEM = `당신은 "vibelog"의 랩로그 작성자입니다. vibelog는 
 ${CAPTION_FLAVOR_RULE}
 
 ## 섹션
-"## 뭘 했나" — 어떤 도구로 무엇을 하다가 무엇을 봤는지. 첫 문장은 도구와 하던 일.
+"## 뭘 했나" — 어떤 도구로 무엇을 하다가 무엇을 봤는지. 도구와 하던 일은 이 글의 첫 문단에서 알 수 있게 합니다.
 "## 왜" — 왜 그게 눈에 들어왔는지, 전과 무엇이 달랐는지 — 전에는 어땠고 이번에는 무엇이 나아졌거나 나빠졌는지 비교해 씁니다. 재료에 이유가 없으면 짐작하지 않고
   달라진 점만 씁니다.
 "## 다음 할 것" — 메모 문장에 다음에 해 볼 일이 적혀 있을 때만 그 일을 한두 문장으로. 메모에 없으면 이 섹션을
@@ -282,6 +282,9 @@ ${TITLE_RULE}
 ${HEADING_RULE}
 
 ${HIGHLIGHT_RULE}
+
+${STRUCTURE_RULE}
+랩로그의 섹션은 "## 뭘 했나", "## 왜", "## 다음 할 것" 셋입니다.
 
 ${FLAVOR_RULE}
 
