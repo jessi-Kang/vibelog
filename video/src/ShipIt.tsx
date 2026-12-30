@@ -66,7 +66,7 @@ export type ShipItProps = {
   boardMotion?: "camera" | "expand";
   /** 레포가 고른 테마 이름 (vibelog.json "theme") — 없으면 terminal */
   theme?: string | null;
-  /** 문장마다 보여 줄 캡처 — 있으면 훅과 끝 카드 말고는 캡처가 화면을 맡는다 (Capture.tsx) */
+  /** 문장마다 보여 줄 캡처 (Capture.tsx) — 캡처가 있는 문장은 캡처, 없는 문장은 무대가 화면을 맡는다 */
   captures?: CaptureShot[] | null;
   /** 화면별 녹화 구간 (readyAt 기준 초) — 문장의 screen과 매칭. 없으면 시간순 */
   segments?:
@@ -642,9 +642,9 @@ export const ShipIt: React.FC<ShipItProps> = ({
         const effect = seg.from > 0 ? effects[i] : "none";
         const opacity = effect === "none" ? opacityOf(seg) : fadeOutOf(seg);
         if (opacity <= 0 || t < seg.from) return null;
-        if (captures && seg.kind !== "cold" && seg.kind !== "hook") return null;
+        if (captures && !["cold", "hook", "stage"].includes(seg.kind)) return null;
         return (
-          <AbsoluteFill key={i} style={{ opacity, ...(captures && seg.kind === "hook" ? { top: -430 } : {}) }}>
+          <AbsoluteFill key={i} style={{ opacity }}>
             <Enter effect={effect} local={t - seg.from} fps={fps} th={th}>
             {seg.kind === "cold" && cold && (
               <ColdOpen
@@ -795,7 +795,7 @@ export const ShipIt: React.FC<ShipItProps> = ({
 
       {captures && (
         <>
-          <CaptureTrack shots={captures} timing={timing} offset={offset} end={endAt} hookY={660} th={th} />
+          <CaptureTrack shots={captures} timing={timing} offset={offset} end={endAt} lang={lang} th={th} />
           {t >= endAt && <EndCard script={script} th={th} sceneStartSec={endAt} />}
         </>
       )}

@@ -32,7 +32,18 @@ export const STAGE_KINDS = [
   "code", // 코드 창
   "card", // 글자 카드 — label을 크게 쓴다
 ] as const;
-export type StageKind = (typeof STAGE_KINDS)[number];
+/** shot은 실제 화면에서 오려 낸 조각이다 — 캡처를 찍은 쪽이 자리를 넣으므로 대본이 고르는 목록(STAGE_KINDS)에는 없다 */
+export type StageKind = (typeof STAGE_KINDS)[number] | "shot";
+
+/** 캡처에서 오려 낼 자리 — 단위는 캡처의 화면 폭(iw) 기준 px */
+export interface StageCrop {
+  img: string;
+  iw: number;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
 
 export const STAGE_ACTIONS = [
   "enter", // 들어온다 (다른 부품은 비켜서 묶음이 가운데에 다시 선다)
@@ -58,6 +69,8 @@ export interface StageItem {
   /** 부품 아래(card는 안) 짧은 글자 — 6자 안팎. count면 #이 숫자 자리 ("#분") */
   label?: string;
   labelEn?: string;
+  /** kind가 shot일 때 그릴 조각 */
+  crop?: StageCrop;
   /** 처음부터 이 부품 안에 담겨 있다 — 그 부품이 들어올 때 같이 들어온다 */
   in?: string;
 }
@@ -110,6 +123,7 @@ export const BASE: Record<StageKind, { w: number; h: number }> = {
   chart: { w: 360, h: 270 },
   code: { w: 420, h: 300 },
   card: { w: 360, h: 150 },
+  shot: { w: 640, h: 280 },
 };
 export const LABEL_H = 48;
 export const LABEL_GAP = 22;
@@ -192,6 +206,7 @@ export const CARD_FONT = 0.34;
 export const CARD_PAD = 0.5;
 export function baseOf(it: StageItem, lang: "ko" | "en", value?: number): { w: number; h: number } {
   const b = BASE[it.kind];
+  if (it.kind === "shot" && it.crop) return { w: b.w, h: (b.w * it.crop.h) / it.crop.w };
   if (it.kind !== "card") return b;
   const raw = itemLabel(it, lang) ?? "";
   // 숫자가 올라가는 카드는 끝 값의 자릿수로 잰다 — 올라가는 동안 폭이 바뀌지 않는다
@@ -457,7 +472,7 @@ export function planStage(
       const old = items.get(it.id);
       const now = { ...old, ...it };
       items.set(it.id, now);
-      if (old && order.includes(it.id) && (itemLabel(old, lang) !== itemLabel(now, lang) || old.kind !== now.kind)) relabeled = true;
+      if (old && order.includes(it.id) && (itemLabel(old, lang) !== itemLabel(now, lang) || old.kind !== now.kind || old.crop !== now.crop)) relabeled = true;
     }
     const beats = (stage.beats ?? [])
       .filter((b) => items.has(b.item) && (!NEEDS_TO.has(b.do) || (b.to && items.has(b.to))))

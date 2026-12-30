@@ -7,7 +7,7 @@
  *   - 색은 테마 토큰만 (bg·panel·panel2·line·muted·ink·accent·accentInk), 모서리는 테마 radius를 따른다
  */
 import React from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { ShortsScript, ShortsTiming } from "../../scripts/shorts-types";
 export type { StageBlock } from "../../scripts/stage-plan";
 import {
@@ -410,6 +410,14 @@ const Card: React.FC<PartProps> = ({ th, r, it, t, plan }) => {
   );
 };
 
+/** 실제 화면에서 오려 낸 조각 */
+const Shot: React.FC<PartProps> = ({ r, it }) => {
+  const c = it.crop;
+  if (!c) return null;
+  const k = r.w / c.w;
+  return <Img src={staticFile(c.img)} style={{ position: "absolute", left: -c.x * k, top: -c.y * k, width: c.iw * k, maxWidth: "none" }} />;
+};
+
 const PARTS: Record<StageItem["kind"], React.FC<PartProps>> = {
   doc: Doc,
   browser: Browser,
@@ -424,6 +432,7 @@ const PARTS: Record<StageItem["kind"], React.FC<PartProps>> = {
   chart: Chart,
   code: Code,
   card: Card,
+  shot: Shot,
 };
 /** 테두리 상자를 따로 그리지 않는 부품 (svg가 제 모양을 그린다) */
 const BARE = new Set<StageItem["kind"]>(["clock", "question", "user"]);
