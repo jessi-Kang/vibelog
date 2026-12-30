@@ -108,7 +108,8 @@ export function HomeStats({
   }, []);
 
   // 채널 작업 — 게시물이 나오지 않은 날에도 한 일이 잔디에 보이게 커밋처럼 더한다 (12/30, lib/channel-work.ts)
-  const [works, setWorks] = useState<PostMark[]>([]);
+  // 받기 전이나 못 받았을 때는 null — 통계 칸이 0이라고 말하지 않게
+  const [works, setWorks] = useState<PostMark[] | null>(null);
   useEffect(() => {
     let dead = false;
     const load = () =>
@@ -155,15 +156,12 @@ export function HomeStats({
 
   /**
    * 무엇을 세는가 (12/13): 메뉴의 갈래마다 원료 하나와 그 원료로 쓴 글 하나 — 프로젝트는 커밋·데브로그,
-   * 채널은 게시물·채널로그, 실험실은 메모(리서치 포함)·랩로그. 윗줄이 원료, 아랫줄이 글이고 열은 메뉴 순서다.
+   * 채널은 작업 기록·채널로그(12/30 — 커밋처럼 만드는 과정을 센다. 게시물은 다 만든 결과라 뺐다), 실험실은 메모(리서치 포함)·랩로그. 윗줄이 원료, 아랫줄이 글이고 열은 메뉴 순서다.
    * 모두 잔디와 같은 최근 7일(오늘 포함, KST). 갈래가 늘면 열을 하나 더한다
    */
   const from = addDays(today, -6);
   const kst = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
   const inWeek = (d: string) => d >= from && d <= today;
-  const countTimes = (list: string[]) =>
-    new Set(list.filter((t) => !Number.isNaN(new Date(t).getTime())).map((t) => new Date(t).toISOString())).size;
-  const weekTimes = (list: string[]) => countTimes(list.filter((t) => inWeek(kst(t))));
 
   const chanSlugs = new Set([...records.channels, ...(priv?.channels ?? []).map((c) => c.slug)]);
   const labSlugs = new Set((priv?.lab ?? []).map((t) => t.slug));
@@ -197,7 +195,7 @@ export function HomeStats({
       ? [["w", "—", <T key="w" ko="첫 실행 대기" en="waiting for first run" />]]
       : [
           ["k", fresh?.week ?? storedWeek, <T key="k" ko="커밋" en="commits" />],
-          ["p", weekTimes(postTimes), <T key="p" ko="게시물" en="posts" />],
+          ["p", works ? works.filter((w) => inWeek(kst(w.at))).length : "—", <T key="p" ko="작업 기록" en="work log" />],
           ["n", noteTimes.filter((t) => !Number.isNaN(new Date(t).getTime()) && inWeek(kst(t))).length, <T key="n" ko="메모" en="notes" />],
           ["d", records.devlogs.filter(inWeek).length + hiddenOf("devlog"), <T key="d" ko="데브로그" en="devlogs" />],
           ["c", records.channelLogs.filter(inWeek).length + hiddenOf("channel"), <T key="c" ko="채널로그" en="channel logs" />],
@@ -224,7 +222,7 @@ export function HomeStats({
         </div>
       </div>
       <div className="md:w-[56%] md:flex-none lg:w-[552px]">
-        <CommitHeatmap rows={grid.rows} days={HEATMAP_DAYS} posts={heatPosts} notes={heatNotes} works={works} logs={heatLogs} />
+        <CommitHeatmap rows={grid.rows} days={HEATMAP_DAYS} posts={heatPosts} notes={heatNotes} works={works ?? []} logs={heatLogs} />
       </div>
     </div>
   );
