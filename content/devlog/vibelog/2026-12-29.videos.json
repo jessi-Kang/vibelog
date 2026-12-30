@@ -1,8 +1,8 @@
 [
   {
     "kind": "image",
-    "section": "did",
-    "after": 0,
+    "section": "fail",
+    "after": 2,
     "src": "/media/vibelog/2026-12-29-watch-scatter.webp",
     "srcEn": "/media/vibelog/2026-12-29-watch-scatter-en.webp",
     "caption": "폰에서 본 유튜브 성과 탭. 평소 시청 시간은 날마다 바뀌어서 이 캡처에는 66.9초로 나옵니다",
@@ -11,7 +11,6 @@
     "altEn": "Scatter plot of swipe-away rate against average watch time. The 14 numbered dots don't cover each other, and the label usual 66.9s sits above the baseline where there are no dots",
     "width": 730,
     "height": 716,
-    "titleShot": true,
     "marks": [
       { "x": 0.76, "y": 0.38, "w": 0.06, "h": 0.065 }
     ]
