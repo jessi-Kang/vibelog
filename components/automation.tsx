@@ -1,6 +1,6 @@
 "use client";
 /**
- * 자동화 화면 (12/30, 시안 v2) — 관리자만 본다. 값은 /api/private/automation(lib/automation-server.ts), 흐름 정의는 lib/automation.ts.
+ * 자동화 화면 (12/30, 시안 v4) — 관리자만 본다. 값은 /api/private/automation(lib/automation-server.ts), 흐름 정의는 lib/automation.ts.
  *
  * 넓은 화면(1140부터)은 한 장의 흐름도, 그보다 좁으면 갈래마다 접고 펴는 칸이다.
  * 선은 가로와 세로만 쓰고 꺾는 곳은 모두 반지름 12의 1/4 원, 세로는 도착 단계 30px 앞 한 줄에 둔다 — 자유 곡선으로
@@ -17,17 +17,18 @@ const REFRESH = 60_000;
 
 // ── 그림의 치수 ────────────────────────────────────────
 const COL = 108;
-const LEFT = 230;
-const TOP = 32;
-const ROW = 118; // 이름과 시각 아래에서 다음 줄 칸까지 28 — 칸과 이름 사이(8)의 3배가 넘어야 어느 칸의 이름인지 헷갈리지 않는다
-const BLOCK = 90;
+const PAD = 24; // 화면의 모든 칸이 같은 안쪽 여백을 쓴다 — 칸마다 글자 시작선이 달랐다
+const LEFT = 236;
+const TOP = PAD;
+const ROW = 112; // 한 갈래 안의 줄 사이. 갈래 사이(위아래 24와 24)가 이것의 1.5배를 넘어야 갈래끼리 묶인다
+const BLOCK = 86;
 const HALF = 22; // 단계 칸 한 변 44의 절반
 const HALF_ME = 24; // 내가 하는 단계는 지름 48의 원
 const BEND = 12;
 const STOP = 34;
 const GAP = 5; // 선 끝과 칸 테두리 사이
-const WIDTH = 1054;
-const DEPLOY_X = 992;
+const WIDTH = 1062;
+const DEPLOY_X = 1002; // 이름의 오른쪽 끝에서 테두리까지도 24
 const POP = 320;
 
 type At = { x: number; y: number };
@@ -117,7 +118,8 @@ const label = (s: StepNow, now: number) => (s.state === "done" && s.at ? whenTex
 
 function Icon({ name }: { name: StepIcon }) {
   return (
-    <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="block flex-none">
+    // 공책은 책갈피가 아래로 나와 그려진 모양이 0.8px 낮다 — 다른 아이콘은 가운데와 0.5px 안이다(재생은 무게 가운데로 맞춰져 있다)
+    <svg viewBox={name === "notebook" ? "0 1 24 24" : "0 0 24 24"} width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="block flex-none">
       {STEP_ICONS[name].map((d) => (
         <path key={d} d={d} />
       ))}
@@ -141,7 +143,7 @@ function Meta({ who, state, children }: { who: StepDef["who"]; state: StepState;
     <span className={`inline-flex items-center whitespace-nowrap text-xs leading-[18px] tabular-nums ${TONE[state]}`}>
       {who !== "auto" && (
         <>
-          <span className="text-ink-soft">{WHO[who]}</span>
+          <span className="text-muted">{WHO[who]}</span>
           <span aria-hidden className="mx-1.5 h-2.5 w-px bg-line-strong" />
         </>
       )}
@@ -199,7 +201,7 @@ function Canvas({ data, now }: { data: AutomationNow; now: number }) {
     <div ref={root} className="relative hidden rounded-lg border border-line bg-bg-deep min-[1140px]:block [--mark-ring:var(--color-bg-deep)]" style={{ height: PLACE.height + 2 }}>
       <svg width={WIDTH} height={PLACE.height} aria-hidden className="absolute left-0 top-0">
         {PLACE.rules.map((y) => (
-          <path key={y} d={`M18 ${y}H${DEPLOY_X - HALF - STOP - 18}`} stroke="var(--color-panel2)" />
+          <path key={y} d={`M${PAD} ${y}H${DEPLOY_X - HALF - STOP - PAD}`} stroke="var(--color-panel2)" />
         ))}
         {edges.map((e) => (
           <g
@@ -217,10 +219,10 @@ function Canvas({ data, now }: { data: AutomationNow; now: number }) {
       </svg>
       {LANES.map((l, i) => (
         <section key={l.id} aria-label={l.name}>
-          <div className="absolute left-5 w-[144px]" style={{ top: PLACE.heads[i] - 5 }}>
-            <h3 className="m-0 text-md font-semibold leading-[1.4] text-ink">{l.name}</h3>
-            <p className="m-0 mt-0.5 text-xs leading-normal text-muted">{l.when}</p>
-            <p className="m-0 mt-2 text-xs leading-normal text-ink-soft">{data.lanes[l.id]}</p>
+          <div className="absolute w-[150px]" style={{ left: PAD, top: PLACE.heads[i] - 5 }}>
+            <h3 className="m-0 text-lg font-bold leading-[1.4] text-ink">{l.name}</h3>
+            <p className="m-0 text-xs leading-[18px] text-muted">{l.when}</p>
+            <p className="m-0 mt-[8px] text-md leading-[1.4] text-ink-soft">{data.lanes[l.id]}</p>
           </div>
           {l.steps.map((s) => {
             const n = data.steps[s.id];
@@ -241,7 +243,7 @@ function Canvas({ data, now }: { data: AutomationNow; now: number }) {
                   style={{ left: p.x - 54, top: p.y - HALF }}
                 >
                   <Box def={s} state={n.state} className={`transition-colors duration-150 ${dim || n.state === "done" ? "group-hover:border-ink group-hover:text-ink" : ""} ${open === s.id && (dim || n.state === "done") ? "!border-ink !text-ink" : ""}`} />
-                  <span className={`mt-2 whitespace-nowrap text-md leading-[1.35] ${dim ? "text-muted" : "font-semibold text-ink"}`}>{s.name}</span>
+                  <span className={`mt-2 whitespace-nowrap text-md leading-[1.35] ${dim ? "text-muted" : "font-medium text-ink"}`}>{s.name}</span>
                   <Meta who={s.who} state={n.state}>
                     {label(n, now)}
                   </Meta>
@@ -258,7 +260,7 @@ function Canvas({ data, now }: { data: AutomationNow; now: number }) {
         >
           <Icon name="world" />
         </span>
-        <span className="mt-2 whitespace-nowrap text-md font-semibold leading-[1.35] text-ink">사이트 배포</span>
+        <span className="mt-2 whitespace-nowrap text-md font-medium leading-[1.35] text-ink">사이트 배포</span>
         <span className={`whitespace-nowrap text-xs leading-[18px] tabular-nums ${TONE[data.deploy.state]}`}>{label({ ...data.deploy, text: "" }, now)}</span>
       </div>
     </div>
@@ -309,12 +311,12 @@ function Lane({ lane, data, now, startOpen }: { lane: LaneDef; data: AutomationN
   const rest = lane.steps.filter((s) => !src.includes(s));
   const st = (s: StepDef) => data.steps[s.id].state;
   return (
-    <section className={`rounded-lg border bg-panel ${ask ? "border-warn" : "border-line"}`}>
+    <section className={`break-inside-avoid rounded-lg border bg-panel ${ask ? "border-warn" : "border-line"}`}>
       <h3 className="m-0">
-        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex w-full cursor-pointer items-center gap-3 rounded-lg p-4 text-left">
+        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-[16px] py-[12px] text-left md:px-[24px] md:py-[20px]">
           <span className="min-w-0 flex-1">
             <span className="flex flex-wrap items-baseline gap-x-2">
-              <span className="text-md font-semibold leading-[1.4] text-ink">{lane.name}</span>
+              <span className="text-lg font-bold leading-[1.4] text-ink">{lane.name}</span>
               <span className="text-xs font-normal leading-normal text-muted">{lane.when}</span>
             </span>
             <span className={`mt-1 block text-md font-normal leading-normal ${ask ? "text-warn" : "text-ink-soft"}`}>{data.lanes[lane.id]}</span>
@@ -323,7 +325,7 @@ function Lane({ lane, data, now, startOpen }: { lane: LaneDef; data: AutomationN
         </button>
       </h3>
       {open && (
-        <ol className="m-0 flex list-none flex-col border-t border-line p-4 [--mark-ring:var(--color-panel)]">
+        <ol className="m-0 flex list-none flex-col border-t border-line p-[16px] md:p-[24px] [--mark-ring:var(--color-panel)]">
           {[...src, ...rest].map((s, i, all) => {
             const n = data.steps[s.id];
             const inSrc = src.includes(s);
@@ -350,7 +352,7 @@ function Lane({ lane, data, now, startOpen }: { lane: LaneDef; data: AutomationN
                 <Box def={s} state={n.state} className="z-[2]" />
                 <div className="min-w-0 flex-1 pt-px">
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className={`min-w-0 text-md leading-[1.35] ${dim ? "text-muted" : "font-semibold text-ink"}`}>{s.name}</span>
+                    <span className={`min-w-0 text-md leading-[1.35] ${dim ? "text-muted" : "font-medium text-ink"}`}>{s.name}</span>
                     <Meta who={s.who} state={n.state}>
                       {label(n, now)}
                     </Meta>
@@ -374,7 +376,7 @@ function Lane({ lane, data, now, startOpen }: { lane: LaneDef; data: AutomationN
 // ── 위쪽 숫자와 아래 두 칸 ───────────────────────────────
 function Kpi({ name, count, tone, what }: { name: string; count: number; tone: string; what?: string }) {
   return (
-    <div className="border-line px-3 py-3 [&:not(:first-child)]:border-l md:px-5 md:py-4">
+    <div className="border-line px-[16px] py-[12px] [&:not(:first-child)]:border-l md:px-[24px] md:py-[20px]">
       <div className="text-xs leading-normal text-muted">{name}</div>
       <div className="flex items-baseline gap-2">
         <span className={`text-xl leading-[1.35] tabular-nums ${count ? `font-bold ${tone}` : "text-muted"}`}>{count}</span>
@@ -386,14 +388,14 @@ function Kpi({ name, count, tone, what }: { name: string; count: number; tone: s
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-lg border border-line bg-panel px-4 pb-1 pt-4 md:px-5 md:pb-2 md:pt-5">
-      <h2 className="m-0 mb-1 text-md font-semibold leading-[1.4] text-ink">{title}</h2>
+    <section className="rounded-lg border border-line bg-panel px-[16px] pb-[2px] pt-[12px] md:px-[24px] md:pb-[8px] md:pt-[20px]">
+      <h2 className="m-0 mb-[4px] text-lg font-bold leading-[1.4] text-ink">{title}</h2>
       {children}
     </section>
   );
 }
 
-const ROW_CLASS = "flex items-baseline gap-3 border-t border-line py-3 text-md leading-normal text-ink-soft first:border-0";
+const ROW_CLASS = "flex items-baseline gap-3 border-t border-line py-[12px] text-md leading-normal text-ink-soft first:border-0";
 
 function Body({ data }: { data: AutomationNow }) {
   const now = Date.parse(data.now);
@@ -407,44 +409,44 @@ function Body({ data }: { data: AutomationNow }) {
   const opened = busy.length ? busy : [LANES[0]];
   return (
     <>
-      <div className="grid grid-cols-3 rounded-lg border border-line bg-panel min-[1140px]:grid-cols-[1fr_1fr_1fr_1.5fr]">
-        <Kpi name="내 확인 대기" count={ask.length} tone="text-warn" what={ask[0] && `${laneOf(ask[0]).name} ${ask[0].name}`} />
-        <Kpi name="도는 중" count={run.length} tone="text-preview" what={run[0]?.name} />
-        <Kpi name="오늘 실패" count={bad.length} tone="text-danger" />
-        <div className="col-span-3 border-t border-line px-3 py-3 md:px-5 md:py-4 min-[1140px]:col-span-1 min-[1140px]:border-l min-[1140px]:border-t-0">
-          <div className="text-xs leading-normal text-muted">다음 실행</div>
-          <div className="flex flex-wrap items-baseline gap-x-2">
-            <span className="text-xl font-bold leading-[1.35] tabular-nums text-ink">{whenText(data.next.at, now, true)}</span>
-            <span className="min-w-0 text-md leading-normal text-ink-soft">{data.next.name}</span>
+      <div>
+        <div className="grid grid-cols-3 rounded-lg border border-line bg-panel min-[1140px]:grid-cols-[1fr_1fr_1fr_1.5fr]">
+          <Kpi name="내 확인 대기" count={ask.length} tone="text-warn" what={ask[0] && `${laneOf(ask[0]).name} ${ask[0].name}`} />
+          <Kpi name="도는 중" count={run.length} tone="text-preview" what={run[0]?.name} />
+          <Kpi name="오늘 실패" count={bad.length} tone="text-danger" />
+          <div className="col-span-3 border-t border-line px-[16px] py-[12px] md:px-[24px] md:py-[20px] min-[1140px]:col-span-1 min-[1140px]:border-l min-[1140px]:border-t-0">
+            <div className="text-xs leading-normal text-muted">다음 실행</div>
+            <div className="flex flex-wrap items-baseline gap-x-2">
+              <span className="text-xl font-bold leading-[1.35] tabular-nums text-ink">{whenText(data.next.at, now, true)}</span>
+              <span className="min-w-0 text-md leading-normal text-ink-soft">{data.next.name}</span>
+            </div>
           </div>
         </div>
+        {data.missing.length > 0 && <p className="m-0 mt-[12px] text-md text-warn">읽지 못한 것: {data.missing.join(", ")}</p>}
       </div>
 
-      {data.missing.length > 0 && <p className="m-0 text-md text-warn">읽지 못한 것: {data.missing.join(", ")}</p>}
-
       <section aria-labelledby="flow">
-        <div className="mb-3 flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-4">
-          <h2 id="flow" className="m-0 text-md font-semibold leading-[1.4] text-ink">
-            흐름
-          </h2>
-          <ul className="m-0 grid list-none grid-cols-[repeat(3,auto)] justify-start gap-x-5 gap-y-1 p-0 md:flex md:flex-wrap md:gap-x-4">
-            {LEGEND.map(([t, c]) => (
-              <li key={t} className="flex items-center gap-1.5 text-xs leading-[18px] text-muted">
-                {c}
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <h2 id="flow" className="sr-only">
+          흐름
+        </h2>
         <Canvas data={data} now={now} />
-        <div className="grid items-start gap-3 md:grid-cols-2 min-[1140px]:hidden">
+        {/* 칸마다 높이가 달라 격자로 짝지으면 짧은 칸 아래가 빈다 — 두 단으로 이어 채운다 */}
+        <div className="flex flex-col gap-[16px] md:block md:columns-2 md:gap-[24px] md:[&>*+*]:mt-[24px] min-[1140px]:hidden">
           {LANES.map((l) => (
             <Lane key={l.id} lane={l} data={data} now={now} startOpen={opened.includes(l)} />
           ))}
         </div>
+        <ul className="m-0 mt-[12px] grid list-none grid-cols-[repeat(3,auto)] justify-start gap-x-[20px] gap-y-[4px] p-0 md:flex md:flex-wrap md:gap-x-[16px] min-[1140px]:justify-end">
+          {LEGEND.map(([t, c]) => (
+            <li key={t} className="flex items-center gap-[6px] text-xs leading-[18px] text-muted">
+              {c}
+              {t}
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid gap-[16px] md:grid-cols-2 md:gap-[24px]">
         <Panel title="오늘 기록">
           <ol className="m-0 list-none p-0">
             {data.log.length === 0 && <li className={ROW_CLASS}>아직 없습니다.</li>}
@@ -512,7 +514,7 @@ export function Automation() {
   }, [load]);
 
   return (
-    <div className="flex flex-col gap-6 md:gap-8">
+    <div className="flex flex-col gap-[24px] md:gap-[32px]">
       <div className="flex flex-col gap-4">
         <h1 className="m-0 text-xl font-bold leading-[1.35] text-ink">자동화</h1>
         <div role="status" className={failed || !data ? "text-md text-ink-soft" : "sr-only"}>
