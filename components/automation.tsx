@@ -10,7 +10,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { CLAUDE_TASKS, LANES, whenText, type AutomationNow, type LaneDef, type StepDef, type StepNow, type StepState } from "@/lib/automation";
 import { STEP_ICONS, type StepIcon } from "@/lib/automation-icons";
-import { ChevronDown, SMALL_BTN } from "./ui";
+import { AlertNote, ChevronDown, SMALL_BTN } from "./ui";
 import { VisibilityToggle } from "./visibility-toggle";
 
 const REFRESH = 60_000;
@@ -415,11 +415,14 @@ function Body({ data }: { data: AutomationNow }) {
   return (
     <>
       <div>
-        <div className="grid grid-cols-3 rounded-lg border border-line bg-panel min-[1140px]:grid-cols-[1fr_1fr_1fr_1.5fr]">
-          <Kpi name="내 확인 대기" count={ask.length} tone="text-warn" what={ask[0] && `${laneOf(ask[0]).name} ${ask[0].name}`} />
-          <Kpi name="도는 중" count={run.length} tone="text-preview" what={run[0]?.name} />
-          <Kpi name="오늘 실패" count={bad.length} tone="text-danger" />
-          <div className="col-span-3 border-t border-line px-[16px] py-[12px] md:px-[24px] md:py-[20px] min-[1140px]:col-span-1 min-[1140px]:border-l min-[1140px]:border-t-0">
+        {/* 아래 줄을 격자 밖에 둔다 — 세 칸을 합친 폭은 반올림으로 모자라 구분선이 오른쪽 테두리에 1px 못 미쳤다 */}
+        <div className="rounded-lg border border-line bg-panel min-[1140px]:flex">
+          <div className="grid grid-cols-3 min-[1140px]:flex-[3]">
+            <Kpi name="내 확인 대기" count={ask.length} tone="text-warn" what={ask[0] && `${laneOf(ask[0]).name} ${ask[0].name}`} />
+            <Kpi name="도는 중" count={run.length} tone="text-preview" what={run[0]?.name} />
+            <Kpi name="오늘 실패" count={bad.length} tone="text-danger" />
+          </div>
+          <div className="border-t border-line px-[16px] py-[12px] md:px-[24px] md:py-[20px] min-[1140px]:flex-[1.5] min-[1140px]:border-l min-[1140px]:border-t-0">
             <div className="text-xs leading-normal text-muted">다음 실행</div>
             <div className="mt-[4px] flex flex-wrap items-baseline gap-x-2">
               <span className="text-xl font-bold leading-[1.35] tabular-nums text-ink">{whenText(data.next.at, now, true)}</span>
@@ -427,7 +430,7 @@ function Body({ data }: { data: AutomationNow }) {
             </div>
           </div>
         </div>
-        {data.missing.length > 0 && <p className="m-0 mt-[12px] text-md text-warn">{withObject(data.missing.join(", "))} 읽지 못했습니다.</p>}
+        {data.missing.length > 0 && <AlertNote className="mt-[12px] text-warn">{withObject(data.missing.join(", "))} 읽지 못했습니다.</AlertNote>}
       </div>
 
       <section aria-labelledby="flow">
@@ -527,7 +530,13 @@ export function Automation() {
       <div className="flex flex-col gap-4">
         <h1 className="m-0 text-xl font-bold leading-[1.35] text-ink">자동화</h1>
         <div role="status" className={failed || !data ? "text-md text-ink-soft" : "sr-only"}>
-          {failed ? (data ? "새 값을 받지 못했습니다. 아래는 마지막으로 받은 값입니다." : "불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.") : data ? "" : "불러오는 중"}
+          {failed ? (
+            <AlertNote className="text-warn">{data ? "새 값을 받지 못했습니다. 아래는 마지막으로 받은 값입니다." : "불러오지 못했습니다. 잠시 뒤 다시 열어 주세요."}</AlertNote>
+          ) : data ? (
+            ""
+          ) : (
+            "불러오는 중"
+          )}
         </div>
       </div>
       {data && <Body data={data} />}
