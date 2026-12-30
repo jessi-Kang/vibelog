@@ -680,8 +680,8 @@
   }
  },
  {
-  "section": "next",
-  "after": 0,
+  "section": "did",
+  "after": 1,
   "alt": "진짜 이름 15,837개와 지어낸 이름 504개의 막대 길이가 크게 차이 나는 그림",
   "altEn": "A long bar for 15,837 real names beside a tiny bar for 504 invented ones",
   "caption": "지어낸 이름 쪽이 너무 짧아요",

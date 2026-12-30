@@ -434,8 +434,8 @@
   }
  },
  {
-  "section": "next",
-  "after": 0,
+  "section": "did",
+  "after": 1,
   "alt": "첫 학습이 5분 안에 끝나는지는 자동 검사로 잴 수 없고 사람이 써 봐야 안다",
   "altEn": "Whether the first lesson fits in 5 minutes cannot be measured by a machine, only by a person using it",
   "caption": "5분 기준은 사람이 직접 써 봐야 잴 수 있어요",
