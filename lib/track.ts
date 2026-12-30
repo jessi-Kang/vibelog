@@ -20,10 +20,39 @@ const QUEUE: Queued[] = [];
 let timer: ReturnType<typeof setTimeout> | null = null;
 let sidCache: string | null = null;
 
+const OWN = "vl-own";
+
+/** 관리자로 로그인한 적이 있는 브라우저인가 */
+export function ownBrowser(): boolean {
+  try {
+    return localStorage.getItem(OWN) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 관리자로 확인되면 부른다 (components/notify-bell.tsx) — 이 브라우저에 표시를 남겨 로그아웃한 뒤에도 세지 않는다 (12/30).
+ * 서버는 로그인한 요청만 뺐기 때문에 로그인이 풀린 채 둘러본 것이 방문으로 쌓였다. 표시는 관리자의 브라우저에만 남고
+ * 방문자에게는 아무것도 남기지 않는다. 이 탭의 방문 번호도 한 번 보내 로그인 전에 쌓인 줄을 뺀다.
+ */
+export function markOwn(): void {
+  try {
+    localStorage.setItem(OWN, "1");
+    QUEUE.length = 0;
+    if (sessionStorage.getItem("vl-own-sent")) return;
+    sessionStorage.setItem("vl-own-sent", "1");
+    fetch("/api/track", { method: "POST", body: JSON.stringify({ s: sessionId(), e: [] }), keepalive: true, headers: { "content-type": "text/plain" } }).catch(() => {});
+  } catch {
+    // 저장소를 못 쓰는 브라우저 — 로그인한 동안은 서버가 거른다
+  }
+}
+
 function disabled(): boolean {
   if (typeof window === "undefined") return true;
   // 녹화기(Playwright)·자동 브라우저는 세지 않는다 — 쇼츠 화면 녹화가 사이트를 돈다
   if (navigator.webdriver) return true;
+  if (ownBrowser()) return true;
   const path = location.pathname;
   return path === "/private" || path.startsWith("/private/");
 }
