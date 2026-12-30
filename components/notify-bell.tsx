@@ -7,6 +7,7 @@
  * 페이지를 열 때, 그리고 탭을 보고 있는 동안 2분마다 새로 센다.
  * 크기는 옆 KO/EN 묶음과 같은 30px (라이브에서 잰 높이).
  */
+import { markOwn } from "@/lib/track";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { useRouter } from "next/navigation";
 import { useLang } from "./lang";
@@ -44,6 +45,7 @@ export function fetchNotes(fresh = false) {
     .then((d) => {
       // 받은 값만 남긴다 — 연결이 끊긴 실패로 남은 값을 지우면 다음 새로 고침이 다시 방문자 화면부터 그린다
       if (d) writeCache("notes", d);
+      if (d?.admin) markOwn();
       return d;
     })
     .catch(() => null)

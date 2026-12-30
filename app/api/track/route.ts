@@ -7,7 +7,7 @@
  */
 import { hasDb } from "@/lib/db";
 import { viewer } from "@/lib/session";
-import { insertEvents, pruneEvents, type EventRow } from "@/lib/track-db";
+import { insertEvents, pruneEvents, skipVisit, type EventRow } from "@/lib/track-db";
 import { EVENT_NAMES } from "@/lib/track-events";
 
 export const dynamic = "force-dynamic";
@@ -56,9 +56,13 @@ export async function POST(req: Request) {
   const sid = typeof body.s === "string" && /^[a-z0-9]{12}$/.test(body.s) ? body.s : null;
   if (!sid || !Array.isArray(body.e)) return done.clone();
 
-  // 관리자 방문은 세지 않는다 — 화면을 고치며 여는 횟수가 방문자 수보다 많다
+  // 관리자 방문은 세지 않는다 — 화면을 고치며 여는 횟수가 방문자 수보다 많다. 로그인하기 전에 같은 탭에서 쌓인
+  // 줄도 빠지게 방문 번호를 적어 둔다 (12/30)
   const me = await viewer().catch(() => null);
-  if (me?.isAdmin) return done.clone();
+  if (me?.isAdmin) {
+    await skipVisit(sid).catch((e) => console.error("track: 관리자 방문을 빼지 못함", e instanceof Error ? e.message.slice(0, 200) : "unknown"));
+    return done.clone();
+  }
 
   const now = Date.now();
   const rows: EventRow[] = [];

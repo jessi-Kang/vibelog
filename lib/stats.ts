@@ -1,15 +1,17 @@
 /**
  * 방문 기록 집계 (12/19) — 관리자 화면 /private/stats가 쓴다. 서버에서만 부른다.
  *
- * events 표(lib/track-db.ts)를 그 자리에서 묶어 센다. 날짜·요일·시각은 모두 한국 시간이다.
+ * counted_events(lib/track-db.ts — events에서 만든 사람의 방문을 뺀 것)를 그 자리에서 묶어 센다. 날짜·요일·시각은 모두 한국 시간이다.
  * 방문은 탭 하나의 번호(sid)로 구분한다 — 같은 사람이 탭을 새로 열면 새 방문이 된다.
  * 머문 시간은 페이지마다 화면을 보고 있던 초를 30분에서 자른다(탭을 켜 둔 채 자리를 비운 것을 빼려고).
  */
-import { db, hasDb } from "@/lib/db";
+import { hasDb } from "@/lib/db";
+import { trackDb } from "@/lib/track-db";
 import { getDevlogs } from "@/lib/content";
 import { postPath } from "@/lib/post-id";
 import { projectName } from "@/lib/project-name";
 import { channelOf } from "@/lib/channels";
+import channels from "@/content/channels.json";
 import { labTopicOf } from "@/lib/lab";
 import { fmtShort } from "@/lib/format";
 
@@ -130,11 +132,19 @@ function sourceLabel(src: string): string {
 
 const KIND_WORD = { project: "데브로그", channel: "채널로그", lab: "랩로그" } as const;
 
+/** 채널 이름 — 인스타그램과 유튜브에 같은 이름의 채널이 있으면 어느 쪽인지 붙인다 */
+function channelName(slug: string): string {
+  const c = channelOf(slug);
+  if (!c) return slug;
+  const twin = channels.some((x) => x.slug !== slug && x.name === c.name);
+  return twin ? `${c.name} ${c.platform === "youtube" ? "유튜브" : "인스타그램"}` : c.name;
+}
+
 /** 주소 → 사람이 읽는 이름. 모르는 주소는 주소 그대로 */
 function labeler(): (path: string) => string {
   const posts = new Map<string, string>();
   for (const d of getDevlogs(undefined, { all: true })) {
-    const name = d.channel ? (channelOf(d.repo)?.name ?? d.repo) : d.lab ? (labTopicOf(d.repo)?.name ?? d.repo) : projectName(d.repo);
+    const name = d.channel ? channelName(d.repo) : d.lab ? (labTopicOf(d.repo)?.name ?? d.repo) : projectName(d.repo);
     const word = d.channel ? KIND_WORD.channel : d.lab ? KIND_WORD.lab : d.intro ? "소개 글" : KIND_WORD.project;
     posts.set(postPath(d), `${fmtShort(d.date)} ${name} ${word}`);
   }
@@ -155,12 +165,12 @@ function labeler(): (path: string) => string {
     if (posts.has(path)) return posts.get(path)!;
     const m = path.match(/^\/(projects|channels|lab)\/([^/]+)(?:\/([^/]+))?/);
     if (m) {
-      const name = m[1] === "projects" ? projectName(m[2]) : m[1] === "channels" ? (channelOf(m[2])?.name ?? m[2]) : (labTopicOf(m[2])?.name ?? m[2]);
-      const tab: Record<string, string> = { shorts: "쇼츠", posts: "게시물", insights: "성과", worklog: "작업 기록", notes: "메모", research: "리서치", r: "리서치" };
+      const name = m[1] === "projects" ? projectName(m[2]) : m[1] === "channels" ? channelName(m[2]) : (labTopicOf(m[2])?.name ?? m[2]);
+      const tab: Record<string, string> = { shorts: "쇼츠", posts: "게시물", insights: "성과", worklog: "작업 기록", notes: "메모", research: "리서치", r: "리서치", design: "디자인 가이드" };
       return m[3] ? `${name} ${tab[m[3]] ?? m[3]}` : name;
     }
     const s = path.match(/^\/s\/c\/([^/]+)\//);
-    if (s) return `${channelOf(s[1])?.name ?? s[1]} 게시물`;
+    if (s) return `${channelName(s[1])} 게시물`;
     return path;
   };
 }
@@ -196,12 +206,12 @@ export function isStatRange(v: unknown): v is StatRange {
 
 export async function getStats(range: StatRange): Promise<Stats | null> {
   if (!hasDb()) return null;
-  const s = await db();
+  const s = await trackDb();
   const to = kstDate(0);
   // 전체는 첫 기록 날부터 센다. 비교할 앞 기간이 없으므로 앞 기간은 비운다
   let days: number = range;
   if (range === 0) {
-    const [first] = await s`select (min(at) at time zone ${TZ})::date::text d from events`.catch(() => [] as { d?: string }[]);
+    const [first] = await s`select (min(at) at time zone ${TZ})::date::text d from counted_events`;
     const d = first?.d as string | undefined;
     days = d ? Math.min(ALL_CAP, Math.max(1, Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${d}T00:00:00Z`)) / 86_400_000) + 1)) : 1;
   }
@@ -209,8 +219,6 @@ export async function getStats(range: StatRange): Promise<Stats | null> {
   const pfrom = range === 0 ? from : kstDate(days * 2 - 1);
   const start = kstStart(from);
   const pstart = kstStart(pfrom);
-  // 표가 아직 없으면(첫 기록 전) 빈 화면을 보여 준다
-  const [exists] = await s`select to_regclass('public.events') is not null as ok`;
   const label = labeler();
   const pubs = publishDays();
   const dayList = (a: string, count: number) =>
@@ -233,93 +241,92 @@ export async function getStats(range: StatRange): Promise<Stats | null> {
     search: { open: 0, picked: 0 },
     lang: { switched: 0, startEn: 0, sessions: 0 },
   };
-  if (!exists?.ok) return empty;
 
   const [visitDays, viewDays, leaveDays, readDays, sources, funnel, ctr, heat, pages, media, misc] = await Promise.all([
     s`
-      with v as (select sid, min(at) f, count(*) c from events where name = 'view' and at >= ${pstart} group by sid)
+      with v as (select sid, min(at) f, count(*) c from counted_events where name = 'view' and at >= ${pstart} group by sid)
       select (f at time zone ${TZ})::date::text d, count(*)::int visits, count(*) filter (where c = 1)::int single
       from v group by 1`,
-    s`select (at at time zone ${TZ})::date::text d, count(*)::int views from events where name = 'view' and at >= ${pstart} group by 1`,
+    s`select (at at time zone ${TZ})::date::text d, count(*)::int views from counted_events where name = 'view' and at >= ${pstart} group by 1`,
     s`
       select (at at time zone ${TZ})::date::text d,
         coalesce(sum(least(greatest((props->>'sec')::numeric, 0), ${SEC_CAP})), 0)::float sec, count(*)::int leaves
-      from events where name = 'leave' and at >= ${pstart} and props ? 'sec' group by 1`,
+      from counted_events where name = 'leave' and at >= ${pstart} and props ? 'sec' group by 1`,
     s`
       with pv as (
-        select distinct sid, path, (at at time zone ${TZ})::date::text d from events
+        select distinct sid, path, (at at time zone ${TZ})::date::text d from counted_events
         where name = 'view' and path like '/p/%' and at >= ${pstart}),
       pe as (
-        select distinct sid, path from events
+        select distinct sid, path from counted_events
         where name = 'depth' and props->>'pct' = '100' and path like '/p/%' and at >= ${pstart})
       select pv.d, count(*)::int post_views, count(pe.sid)::int post_ends from pv left join pe using (sid, path) group by pv.d`,
     s`
       with ss as (
         select distinct on (sid) sid, coalesce(nullif(props->>'utm_source', ''), props->>'ref', '') src
-        from events where name = 'session' and at >= ${start} order by sid, at),
-      v as (select sid, count(*) c from events where name = 'view' and at >= ${start} group by sid),
+        from counted_events where name = 'session' and at >= ${start} order by sid, at),
+      v as (select sid, count(*) c from counted_events where name = 'view' and at >= ${start} group by sid),
       l as (
         select sid, sum(least(greatest((props->>'sec')::numeric, 0), ${SEC_CAP}))::float sec, count(*) c
-        from events where name = 'leave' and at >= ${start} and props ? 'sec' group by sid)
+        from counted_events where name = 'leave' and at >= ${start} and props ? 'sec' group by sid)
       select ss.src, count(*)::int visits, sum(v.c)::int views, count(*) filter (where v.c = 1)::int single,
         coalesce(sum(l.sec), 0)::float sec, coalesce(sum(l.c), 0)::int leaves
       from ss join v using (sid) left join l using (sid) group by ss.src`,
     s`
-      with v as (select sid, count(*) c from events where name = 'view' and at >= ${start} group by sid),
+      with v as (select sid, count(*) c from counted_events where name = 'view' and at >= ${start} group by sid),
       p as (
         select sid, bool_or(name = 'view') opened,
           bool_or(name = 'depth' and (props->>'pct')::numeric >= 50) half,
           bool_or(name = 'depth' and props->>'pct' = '100') ended
-        from events where path like '/p/%' and name in ('view', 'depth') and at >= ${start} group by sid)
+        from counted_events where path like '/p/%' and name in ('view', 'depth') and at >= ${start} group by sid)
       select count(*)::int visits, count(*) filter (where v.c >= 2)::int multi,
         count(*) filter (where p.opened)::int post, count(*) filter (where p.opened and p.half)::int half,
         count(*) filter (where p.opened and p.ended)::int ended
       from v left join p using (sid)`,
     s`
       select props->>'at' as place, count(*) filter (where name = 'imp')::int imp, count(*) filter (where name = 'click')::int click
-      from events where name in ('imp', 'click') and at >= ${start} and props->>'at' <> 'tab' group by 1`,
+      from counted_events where name in ('imp', 'click') and at >= ${start} and props->>'at' <> 'tab' group by 1`,
     s`
-      with v as (select sid, min(at) f from events where name = 'view' and at >= ${start} group by sid)
+      with v as (select sid, min(at) f from counted_events where name = 'view' and at >= ${start} group by sid)
       select extract(isodow from f at time zone ${TZ})::int dow, extract(hour from f at time zone ${TZ})::int hr, count(*)::int c
       from v group by 1, 2`,
     s`
       with pv as (
-        select path, count(*)::int views, count(distinct sid)::int people from events
+        select path, count(*)::int views, count(distinct sid)::int people from counted_events
         where name = 'view' and at >= ${start} group by path order by views desc limit 12),
       lv as (
         select path, sum(least(greatest((props->>'sec')::numeric, 0), ${SEC_CAP}))::float sec, count(*)::int c
-        from events where name = 'leave' and at >= ${start} and props ? 'sec' and path in (select path from pv) group by path),
+        from counted_events where name = 'leave' and at >= ${start} and props ? 'sec' and path in (select path from pv) group by path),
       dv as (
-        select path, count(distinct sid)::int ends from events
+        select path, count(distinct sid)::int ends from counted_events
         where name = 'depth' and props->>'pct' = '100' and at >= ${start} and path in (select path from pv) group by path)
       select pv.path, pv.views, pv.people, coalesce(lv.sec, 0)::float sec, coalesce(lv.c, 0)::int leaves, coalesce(dv.ends, 0)::int ends
       from pv left join lv using (path) left join dv using (path) order by pv.views desc`,
     s`
       with o as (
-        select props->>'kind' kind, props->>'id' id, count(distinct sid)::int opens from events
+        select props->>'kind' kind, props->>'id' id, count(distinct sid)::int opens from counted_events
         where name = 'media_open' and props->>'kind' in ('short', 'youtube') and at >= ${start}
         group by 1, 2 order by opens desc limit 5),
       p as (
-        select props->>'id' id, (props->>'pct')::int pct, count(distinct sid)::int c from events
+        select props->>'id' id, (props->>'pct')::int pct, count(distinct sid)::int c from counted_events
         where name = 'media_progress' and at >= ${start} and props->>'id' in (select id from o) group by 1, 2)
       select o.kind, o.id, o.opens,
         coalesce(max(p.c) filter (where p.pct = 25), 0)::int p25, coalesce(max(p.c) filter (where p.pct = 50), 0)::int p50,
         coalesce(max(p.c) filter (where p.pct = 75), 0)::int p75, coalesce(max(p.c) filter (where p.pct = 100), 0)::int p100
       from o left join p using (id) group by o.kind, o.id, o.opens order by o.opens desc`,
     s`
-      select 'tab' g, props->>'id' k, count(*)::int c from events where name = 'click' and props->>'at' = 'tab' and at >= ${start} group by 2
+      select 'tab' g, props->>'id' k, count(*)::int c from counted_events where name = 'click' and props->>'at' = 'tab' and at >= ${start} group by 2
       union all
-      select 'share', props->>'kind', count(*)::int from events where name = 'share' and at >= ${start} group by 2
+      select 'share', props->>'kind', count(*)::int from counted_events where name = 'share' and at >= ${start} group by 2
       union all
-      select 'search_open', '', count(*)::int from events where name = 'search_open' and at >= ${start}
+      select 'search_open', '', count(*)::int from counted_events where name = 'search_open' and at >= ${start}
       union all
-      select 'search_pick', '', count(distinct sid)::int from events where name = 'search_pick' and at >= ${start}
+      select 'search_pick', '', count(distinct sid)::int from counted_events where name = 'search_pick' and at >= ${start}
       union all
-      select 'lang', '', count(*)::int from events where name = 'lang' and props->>'to' = 'en' and at >= ${start}
+      select 'lang', '', count(*)::int from counted_events where name = 'lang' and props->>'to' = 'en' and at >= ${start}
       union all
-      select 'start_en', '', count(*)::int from events where name = 'session' and props->>'lang' = 'en' and at >= ${start}
+      select 'start_en', '', count(*)::int from counted_events where name = 'session' and props->>'lang' = 'en' and at >= ${start}
       union all
-      select 'sessions', '', count(*)::int from events where name = 'session' and at >= ${start}`,
+      select 'sessions', '', count(*)::int from counted_events where name = 'session' and at >= ${start}`,
   ]);
 
   const byDay = new Map<string, DayRow>();
