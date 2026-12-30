@@ -1,7 +1,7 @@
 [
  {
   "section": "fail",
-  "after": 1,
+  "after": 2,
   "alt": "제가 남긴 커밋은 9일 전이고 그 뒤로 자동 수집 커밋만 올라와서, 마지막 푸시 기준으로는 오늘, 제 커밋 기준으로는 9일 전이 되는 시간선",
   "altEn": "A timeline where my last commit was 9 days ago and only automatic data commits came after, so the last push says today while my commit says 9 days ago",
   "caption": "",
@@ -351,8 +351,8 @@
   }
  },
  {
-  "section": "fail",
-  "after": 5,
+  "section": "did",
+  "after": 6,
   "alt": "제목이 가리키는 화면 이름으로 사진을 먼저 찾고, 없으면 밤 자동 실행은 실행 기록에 적은 뒤 글을 올리고 세션에서 쓴 글은 커밋에서 막히는 흐름",
   "altEn": "A flow where photo selection first looks for the screen named by the title; if it's missing, the nightly run notes it in the run log and still publishes, while session posts are blocked at commit",
   "caption": "",
