@@ -189,7 +189,8 @@ export interface AutomationNow {
   lanes: Record<string, string>;
   deploy: { state: StepState; at?: string };
   next: { name: string; at: string };
-  log: { at: string; text: string; claude: boolean; bad?: boolean }[];
+  /** name은 Claude 작업의 이름 — 결과와 한 줄에 콜론으로 잇지 않고 따로 그린다 */
+  log: { at: string; name?: string; text: string; claude: boolean; bad?: boolean }[];
   checks: { id: string; last?: string; text?: string; ok?: boolean; next: string }[];
   /** 읽지 못한 곳 */
   missing: string[];

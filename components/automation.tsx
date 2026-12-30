@@ -88,30 +88,30 @@ const TONE: Record<StepState, string> = { done: "text-muted", run: "text-preview
 const WORD: Record<StepState, string> = { done: "끝남", run: "도는 중", ask: "확인 대기", bad: "실패", skip: "건너뜀", wait: "대기" };
 const WHO = { auto: "자동", claude: "Claude", me: "나" } as const;
 
-/** 칸 모서리의 상태 표시 — 색을 구분하지 못해도 모양으로 읽는다. 건너뜀과 대기는 흐린 칸이 말하므로 붙이지 않는다 */
-const MARK: Partial<Record<StepState, { d: string; tone: string }>> = {
-  done: { d: "M4.6 8.2l2.3 2.3l4.5-4.8", tone: "bg-line-strong !text-ink" },
-  run: { d: "M6.6 5.2l4 2.8l-4 2.8z", tone: "bg-preview" },
-  ask: { d: "M8 4.4v4.2M8 11.4v.01", tone: "bg-warn" },
-  bad: { d: "M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8", tone: "bg-danger" },
+/** 칸 모서리의 상태 표시 — 색을 구분하지 못해도 모양으로 읽는다. 원과 안쪽 모양을 한 그림에 그려 서로 밀리지 않는다(원을 h-4로 따로 두면 rem이 14px이라 14px이 되어, 16px 모양이 오른쪽 아래로 1px 밀렸다). 건너뜀과 대기는 흐린 칸이 말하므로 붙이지 않는다 */
+const MARK: Partial<Record<StepState, { d: string; fill: string; ink?: string }>> = {
+  done: { d: "M4.6 8l2.3 2.3l4.5-4.8", fill: "var(--color-line-strong)", ink: "var(--color-ink)" },
+  run: { d: "M6.6 5.2l4 2.8l-4 2.8z", fill: "var(--color-preview)" },
+  ask: { d: "M8 4.7v4.2M8 11.7v.01", fill: "var(--color-warn)" },
+  bad: { d: "M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8", fill: "var(--color-danger)" },
 };
 
-function Mark({ state, className = "" }: { state: StepState; className?: string }) {
+function Mark({ state, ring = false, className = "" }: { state: StepState; ring?: boolean; className?: string }) {
   const m = MARK[state];
   if (!m) return null;
   return (
-    <span aria-hidden className={`block h-4 w-4 flex-none rounded-full text-bg-deep ${m.tone} ${className}`}>
-      <svg viewBox="0 0 16 16" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="block">
-        <path d={m.d} />
-      </svg>
-    </span>
+    <svg aria-hidden viewBox="0 0 16 16" width={16} height={16} fill="none" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className={`block h-[16px] w-[16px] flex-none overflow-visible ${className}`}>
+      {ring && <circle cx={8} cy={8} r={10.5} fill="var(--mark-ring)" />}
+      <circle cx={8} cy={8} r={8} fill={m.fill} />
+      <path d={m.d} stroke={m.ink ?? "var(--color-bg-deep)"} fill={state === "run" ? "var(--color-bg-deep)" : "none"} />
+    </svg>
   );
 }
 
 const LEGEND: [string, ReactNode][] = [
   ...(["done", "run", "ask", "bad"] as const).map((s): [string, ReactNode] => [s === "ask" ? "내 확인 대기" : WORD[s], <Mark key={s} state={s} />]),
-  ["건너뜀", <span key="skip" aria-hidden className="h-3.5 w-3.5 flex-none rounded-[4px] border-[1.5px] border-dashed border-muted" />],
-  ["내가 하는 단계", <span key="me" aria-hidden className="h-3.5 w-3.5 flex-none rounded-full border-[1.5px] border-ink-soft" />],
+  ["건너뜀", <span key="skip" aria-hidden className="h-[14px] w-[14px] flex-none rounded-[4px] border-[1.5px] border-dashed border-muted" />],
+  ["내가 하는 단계", <span key="me" aria-hidden className="h-[14px] w-[14px] flex-none rounded-full border-[1.5px] border-ink-soft" />],
 ];
 
 const label = (s: StepNow, now: number) => (s.state === "done" && s.at ? whenText(s.at, now) : WORD[s.state]);
@@ -132,7 +132,7 @@ function Box({ def, state, className = "" }: { def: { icon: StepIcon; who: StepD
   return (
     <span className={`relative grid flex-none place-items-center border-[1.5px] ${me ? "-m-[2px] h-[48px] w-[48px] rounded-full" : "h-[44px] w-[44px] rounded-[10px]"} ${BOX[state]} ${className}`}>
       <Icon name={def.icon} />
-      <Mark state={state} className={`absolute shadow-[0_0_0_2.5px_var(--mark-ring)] ${me ? "-bottom-px -right-px" : "-bottom-1 -right-1"}`} />
+      <Mark state={state} ring className={`absolute ${me ? "-bottom-px -right-px" : "-bottom-[4px] -right-[4px]"}`} />
     </span>
   );
 }
@@ -397,6 +397,9 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
 
 const ROW_CLASS = "flex items-baseline gap-3 border-t border-line py-[12px] text-md leading-normal text-ink-soft first:border-0";
 
+/** 끝 글자의 받침에 맞춰 "을"이나 "를"을 붙인다 */
+const withObject = (s: string) => `${s}${(s.charCodeAt(s.length - 1) - 0xac00) % 28 ? "을" : "를"}`;
+
 function Body({ data }: { data: AutomationNow }) {
   const now = Date.parse(data.now);
   const by = (state: StepState) => STEPS.filter((s) => data.steps[s.id].state === state);
@@ -422,7 +425,7 @@ function Body({ data }: { data: AutomationNow }) {
             </div>
           </div>
         </div>
-        {data.missing.length > 0 && <p className="m-0 mt-[12px] text-md text-warn">읽지 못한 것: {data.missing.join(", ")}</p>}
+        {data.missing.length > 0 && <p className="m-0 mt-[12px] text-md text-warn">{withObject(data.missing.join(", "))} 읽지 못했습니다.</p>}
       </div>
 
       <section aria-labelledby="flow">
@@ -451,11 +454,14 @@ function Body({ data }: { data: AutomationNow }) {
           <ol className="m-0 list-none p-0">
             {data.log.length === 0 && <li className={ROW_CLASS}>아직 없습니다.</li>}
             {data.log.map((l) => (
-              <li key={`${l.at}${l.text}`} className={ROW_CLASS}>
+              <li key={`${l.at}${l.name ?? ""}${l.text}`} className={ROW_CLASS}>
                 <time dateTime={l.at} className="w-9 flex-none text-xs tabular-nums text-muted">
                   {whenText(l.at, now)}
                 </time>
-                <span className={`min-w-0 flex-1 [overflow-wrap:anywhere] ${l.bad ? "text-danger" : ""}`}>{l.text}</span>
+                <span className={`min-w-0 flex-1 [overflow-wrap:anywhere] ${l.bad ? "text-danger" : ""}`}>
+                  {l.name && <span className={`block ${l.bad ? "" : "text-ink"}`}>{l.name}</span>}
+                  {l.text}
+                </span>
                 {l.claude && <span className="flex-none text-xs text-muted">Claude</span>}
               </li>
             ))}
