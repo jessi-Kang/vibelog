@@ -1,0 +1,23 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 5,
+    "src": "/media/vibelog/2026-12-30-home-grass.webp",
+    "srcEn": "/media/vibelog/2026-12-30-home-grass-en.webp",
+    "caption": "작업 기록을 더한 뒤의 홈 통계 칸과 잔디",
+    "captionEn": "Home stats and grass after adding the work log",
+    "alt": "홈의 최근 7일 통계와 시간대 잔디. 통계 칸에 작업 기록 153이 있고, 잔디의 12월 29일과 30일 오후 칸이 민트색으로 칠해져 있다",
+    "altEn": "Last 7 days of stats and the hourly grass on home. The stats show 153 work log entries, and the afternoon cells of December 29 and 30 are filled in mint",
+    "width": 1281,
+    "height": 738,
+    "marks": [
+      { "x": 0.353, "y": 0.152, "w": 0.201, "h": 0.085 },
+      { "x": 0.504, "y": 0.683, "w": 0.459, "h": 0.123 }
+    ],
+    "marksEn": [
+      { "x": 0.353, "y": 0.152, "w": 0.214, "h": 0.085 },
+      { "x": 0.504, "y": 0.683, "w": 0.459, "h": 0.123 }
+    ]
+  }
+]
