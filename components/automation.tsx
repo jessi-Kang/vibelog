@@ -10,7 +10,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { CLAUDE_TASKS, LANES, whenText, type AutomationNow, type LaneDef, type StepDef, type StepNow, type StepState } from "@/lib/automation";
 import { STEP_ICONS, type StepIcon } from "@/lib/automation-icons";
-import { ChevronDown } from "./ui";
+import { ChevronDown, SMALL_BTN } from "./ui";
 import { VisibilityToggle } from "./visibility-toggle";
 
 const REFRESH = 60_000;
@@ -29,7 +29,7 @@ const STOP = 34;
 const GAP = 5; // 선 끝과 칸 테두리 사이
 const WIDTH = 1062;
 const DEPLOY_X = 1002; // 이름의 오른쪽 끝에서 테두리까지도 24
-const POP = 320;
+const POP = 280;
 
 type At = { x: number; y: number };
 const PLACE = (() => {
@@ -86,6 +86,12 @@ const BOX: Record<StepState, string> = {
 };
 const TONE: Record<StepState, string> = { done: "text-muted", run: "text-preview", ask: "text-warn", bad: "text-danger", skip: "text-muted", wait: "text-muted" };
 const WORD: Record<StepState, string> = { done: "끝남", run: "도는 중", ask: "확인 대기", bad: "실패", skip: "건너뜀", wait: "대기" };
+/** 결과가 비었거나 상태를 그대로 적은 것("도는 중")이면 바로 옆 글자와 같다 — 언제 시작했는지, 무엇을 기다리는지로 바꾼다 */
+const IDLE: Partial<Record<StepState, string>> = { wait: "앞 단계를 기다림", skip: "이번에는 하지 않음" };
+const resultOf = (n: StepNow, now: number) => {
+  if (n.text && n.text !== WORD[n.state]) return n.text;
+  return n.state === "run" && n.at ? `${whenText(n.at, now)}에 시작` : IDLE[n.state] ?? WORD[n.state];
+};
 const WHO = { auto: "자동", claude: "Claude", me: "나" } as const;
 
 /** 칸 모서리의 상태 표시 — 색을 구분하지 못해도 모양으로 읽는다. 원과 안쪽 모양을 한 그림에 그려 서로 밀리지 않는다(원을 h-4로 따로 두면 rem이 14px이라 14px이 되어, 16px 모양이 오른쪽 아래로 1px 밀렸다). 건너뜀과 대기는 흐린 칸이 말하므로 붙이지 않는다 */
@@ -155,10 +161,11 @@ function Meta({ who, state, children }: { who: StepDef["who"]; state: StepState;
 function ReviewButtons({ step }: { step: StepNow }) {
   if (!step.review) return null;
   return (
-    <div className="flex flex-wrap gap-2">
+    // 넓힌 누르는 영역이 서로 겹치지 않게 12px 띄운다
+    <div className="flex flex-wrap gap-[12px]">
       <Link
         href={step.review.href}
-        className="flex h-[44px] items-center whitespace-nowrap rounded-md bg-warn px-4 text-md font-semibold leading-none text-bg-deep transition-colors duration-150 hover:bg-warn/90"
+        className={`${SMALL_BTN} bg-warn text-bg-deep hover:bg-warn/90`}
       >
         글 보기
       </Link>
@@ -221,8 +228,8 @@ function Canvas({ data, now }: { data: AutomationNow; now: number }) {
         <section key={l.id} aria-label={l.name}>
           <div className="absolute w-[150px]" style={{ left: PAD, top: PLACE.heads[i] - 5 }}>
             <h3 className="m-0 text-lg font-bold leading-[1.4] text-ink">{l.name}</h3>
-            <p className="m-0 text-xs leading-[18px] text-muted">{l.when}</p>
-            <p className="m-0 mt-[8px] text-md leading-[1.4] text-ink-soft">{data.lanes[l.id]}</p>
+            <p className="m-0 mt-[2px] text-xs leading-[18px] text-muted">{l.when}</p>
+            <p className="m-0 mt-[12px] text-md leading-[1.4] text-ink-soft">{data.lanes[l.id]}</p>
           </div>
           {l.steps.map((s) => {
             const n = data.steps[s.id];
@@ -267,38 +274,33 @@ function Canvas({ data, now }: { data: AutomationNow; now: number }) {
   );
 }
 
-/** 단계 아래 말풍선 — 그림 밖으로 나가지 않게 옆으로 밀고, 꼬리는 단계 가운데를 가리킨다 */
+/**
+ * 단계 아래 말풍선 — 단계 이름, 담당, 상태는 바로 위에 보이므로 되풀이하지 않고 결과와 다음에 일어날 일만 적는다.
+ * 폭은 내용에 맞춘다. 가장 바깥 단계에서도 그림 밖으로 나가지 않는 폭(POP)까지만 넓어진다
+ */
 function Pop({ def, n, now, at }: { def: StepDef; n: StepNow; now: number; at: At }) {
-  const left = Math.min(Math.max(at.x - POP / 2, 8), WIDTH - POP - 8);
-  const style: CSSProperties = { left, top: at.y + HALF + 8 + 20 + 18 + 14, width: POP };
+  const head = n.review?.title ?? resultOf(n, now);
+  const more = [
+    n.review ? n.text : "",
+    n.state === "bad" && n.at ? `${whenText(n.at, now)}에 실패` : "",
+    n.next ? `다음 실행은 ${whenText(n.next, now, true)}` : "",
+  ].filter(Boolean);
+  const style: CSSProperties = { left: at.x, top: at.y + HALF + 8 + 20 + 18 + 14, maxWidth: POP };
   return (
-    <div data-pop role="group" aria-label={def.name} className="absolute z-[3] rounded-lg border border-line-strong bg-panel2 p-4 text-left" style={style}>
-      <span aria-hidden className="absolute -top-[7px] h-3 w-3 rotate-45 border-l border-t border-line-strong bg-panel2" style={{ left: at.x - left - 7 }} />
-      <h4 className="m-0 text-md font-semibold leading-[1.4] text-ink">{n.review?.title ?? def.name}</h4>
-      <dl className="m-0 mt-3 grid grid-cols-[56px_1fr] gap-x-2 gap-y-1 text-xs leading-[18px] tabular-nums">
-        <Row k="담당">{WHO[def.who]}</Row>
-        <Row k="상태">
-          <span className={n.state === "done" ? "" : TONE[n.state]}>{WORD[n.state]}</span>
-          {n.at && (n.state === "done" || n.state === "bad") ? ` ${whenText(n.at, now)}` : ""}
-        </Row>
-        {n.text && <Row k={n.state === "ask" ? "다음" : "결과"}>{n.text}</Row>}
-        {n.next && <Row k="다음">{whenText(n.next, now, true)}</Row>}
-      </dl>
+    <div data-pop role="group" aria-label={def.name} className="absolute z-[3] w-max min-w-[144px] -translate-x-1/2 rounded-lg border border-line-strong bg-panel2 p-[20px] text-left" style={style}>
+      <span aria-hidden className="absolute -top-[7px] left-1/2 -ml-[6px] h-[12px] w-[12px] rotate-45 border-l border-t border-line-strong bg-panel2" />
+      <p className={`m-0 text-md leading-[1.45] text-ink [overflow-wrap:anywhere] ${n.review ? "font-semibold" : ""}`}>{head}</p>
+      {more.map((m) => (
+        <p key={m} className="m-0 mt-[6px] text-xs leading-[18px] tabular-nums text-ink-soft">
+          {m}
+        </p>
+      ))}
       {n.review && (
-        <div className="mt-4">
+        <div className="mt-[20px]">
           <ReviewButtons step={n} />
         </div>
       )}
     </div>
-  );
-}
-
-function Row({ k, children }: { k: string; children: ReactNode }) {
-  return (
-    <>
-      <dt className="text-muted">{k}</dt>
-      <dd className="m-0 min-w-0 text-ink [overflow-wrap:anywhere]">{children}</dd>
-    </>
   );
 }
 
@@ -357,9 +359,9 @@ function Lane({ lane, data, now, startOpen }: { lane: LaneDef; data: AutomationN
                       {label(n, now)}
                     </Meta>
                   </div>
-                  <div className={`text-md leading-[1.45] ${dim ? "text-muted" : "text-ink-soft"}`}>{n.text}</div>
+                  <div className={`mt-[2px] text-md leading-[1.45] ${dim ? "text-muted" : "text-ink-soft"}`}>{resultOf(n, now)}</div>
                   {n.review && (
-                    <div className="mt-3">
+                    <div className="mt-[16px]">
                       <ReviewButtons step={n} />
                     </div>
                   )}
@@ -378,7 +380,7 @@ function Kpi({ name, count, tone, what }: { name: string; count: number; tone: s
   return (
     <div className="border-line px-[16px] py-[12px] [&:not(:first-child)]:border-l md:px-[24px] md:py-[20px]">
       <div className="text-xs leading-normal text-muted">{name}</div>
-      <div className="flex items-baseline gap-2">
+      <div className="mt-[4px] flex items-baseline gap-2">
         <span className={`text-xl leading-[1.35] tabular-nums ${count ? `font-bold ${tone}` : "text-muted"}`}>{count}</span>
         {count > 0 && what && <span className={`hidden min-w-0 text-md leading-normal min-[1140px]:inline ${tone}`}>{what}</span>}
       </div>
@@ -388,14 +390,14 @@ function Kpi({ name, count, tone, what }: { name: string; count: number; tone: s
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-lg border border-line bg-panel px-[16px] pb-[2px] pt-[12px] md:px-[24px] md:pb-[8px] md:pt-[20px]">
-      <h2 className="m-0 mb-[4px] text-lg font-bold leading-[1.4] text-ink">{title}</h2>
+    <section className="rounded-lg border border-line bg-panel px-[16px] pt-[12px] md:px-[24px] md:pb-[4px] md:pt-[20px]">
+      <h2 className="m-0 text-lg font-bold leading-[1.4] text-ink">{title}</h2>
       {children}
     </section>
   );
 }
 
-const ROW_CLASS = "flex items-baseline gap-3 border-t border-line py-[12px] text-md leading-normal text-ink-soft first:border-0";
+const ROW_CLASS = "flex items-baseline gap-3 border-t border-line py-[16px] text-md leading-normal text-ink-soft first:border-0";
 
 /** 끝 글자의 받침에 맞춰 "을"이나 "를"을 붙인다 */
 const withObject = (s: string) => `${s}${(s.charCodeAt(s.length - 1) - 0xac00) % 28 ? "을" : "를"}`;
@@ -419,7 +421,7 @@ function Body({ data }: { data: AutomationNow }) {
           <Kpi name="오늘 실패" count={bad.length} tone="text-danger" />
           <div className="col-span-3 border-t border-line px-[16px] py-[12px] md:px-[24px] md:py-[20px] min-[1140px]:col-span-1 min-[1140px]:border-l min-[1140px]:border-t-0">
             <div className="text-xs leading-normal text-muted">다음 실행</div>
-            <div className="flex flex-wrap items-baseline gap-x-2">
+            <div className="mt-[4px] flex flex-wrap items-baseline gap-x-2">
               <span className="text-xl font-bold leading-[1.35] tabular-nums text-ink">{whenText(data.next.at, now, true)}</span>
               <span className="min-w-0 text-md leading-normal text-ink-soft">{data.next.name}</span>
             </div>
@@ -459,7 +461,7 @@ function Body({ data }: { data: AutomationNow }) {
                   {whenText(l.at, now)}
                 </time>
                 <span className={`min-w-0 flex-1 [overflow-wrap:anywhere] ${l.bad ? "text-danger" : ""}`}>
-                  {l.name && <span className={`block ${l.bad ? "" : "text-ink"}`}>{l.name}</span>}
+                  {l.name && <span className={`mb-[4px] block ${l.bad ? "" : "text-ink"}`}>{l.name}</span>}
                   {l.text}
                 </span>
                 {l.claude && <span className="flex-none text-xs text-muted">Claude</span>}
@@ -473,12 +475,13 @@ function Body({ data }: { data: AutomationNow }) {
               const t = CLAUDE_TASKS.find((x) => x.id === c.id)!;
               return (
                 <li key={c.id} className={ROW_CLASS}>
-                  <div className="grid min-w-0 flex-1 grid-cols-[1fr_auto] items-baseline gap-x-3">
-                    <span className="text-ink">{t.name}</span>
-                    <span className="text-right text-xs tabular-nums text-ink-soft">다음 {whenText(c.next, now, true)}</span>
-                    <span className="text-xs leading-normal text-muted">{t.when}</span>
-                    <span className="text-right text-xs leading-normal tabular-nums text-muted">{c.last ? `지난 실행 ${whenText(c.last, now)}` : "지난 기록 없음"}</span>
-                    {c.text && <span className={`col-span-2 mt-1 ${c.ok ? "" : "text-danger"}`}>{c.text}</span>}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span className="min-w-0 text-ink">{t.name}</span>
+                      {/* 다음 시각 하나에 언제 도는지가 들어 있다 — 주기와 지난 실행까지 적으면 같은 시각이 한 줄에 세 번 나온다 */}
+                      <span className="flex-none text-xs tabular-nums text-muted">다음 {whenText(c.next, now, true)}</span>
+                    </div>
+                    <p className={`m-0 mt-[4px] [overflow-wrap:anywhere] ${c.last ? (c.ok ? "" : "text-danger") : "text-muted"}`}>{c.text || (c.last ? "끝남" : "아직 기록이 없습니다")}</p>
                   </div>
                 </li>
               );

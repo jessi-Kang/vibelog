@@ -557,6 +557,13 @@ export function InfoNote({ children, divided = false, className = "" }: { childr
 }
 
 /**
+ * 팝업과 목록 끝의 작은 버튼 (12/30) — 보이는 크기는 32px, 누르는 영역은 `.hit`이 44px로 넓힌다.
+ * 버튼 자체를 44px로 그리면 옆의 12–15px 글보다 버튼이 먼저 보였다. 나란히 둘 때는 12px 띄워 넓힌 영역이 겹치지 않게 한다.
+ * 색과 테두리는 쓰는 곳에서 더한다
+ */
+export const SMALL_BTN = "hit inline-flex h-[32px] flex-none cursor-pointer items-center justify-center whitespace-nowrap rounded-md px-[12px] font-sans text-xs font-semibold leading-none transition-colors duration-150";
+
+/**
  * 탭 안의 하위 고르기 줄 (12/21) — 성과 탭의 기간 버튼과 디자인 가이드의 문서 고르기가 같은 짜임을 쓴다.
  * 왼쪽에 고르기 버튼 묶음, 오른쪽에 안내 줄(기준일·버전)과 공유·눈 아이콘.
  * 1024 미만은 고르기와 아이콘이 첫 줄, 안내 줄은 그 아래 줄. 넓은 화면은 한 줄이고 안내 줄과 아이콘이 오른쪽에 붙는다

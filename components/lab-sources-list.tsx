@@ -21,7 +21,7 @@ import { EyeOff, VisibilityToggle } from "./visibility-toggle";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { useLang } from "./lang";
 import { byOrder, useSourceView } from "./source-view";
-import { Arrow } from "./ui";
+import { Arrow, SMALL_BTN } from "./ui";
 import { ShareButton, useOpenParam } from "./share";
 import { useFocusTrap } from "@/lib/use-focus-trap";
 import type { LabResearchCard } from "@/lib/lab-sources";
@@ -43,7 +43,7 @@ function MoreButton({ left, onClick }: { left: number; onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="hit relative mt-4 min-h-11 cursor-pointer self-center rounded-md border border-line px-4 font-sans text-sm text-ink-soft transition-colors duration-150 hover:border-line-strong hover:text-ink"
+      className={`${SMALL_BTN} mt-4 self-center border border-line text-ink-soft hover:border-line-strong hover:text-ink`}
     >
       {lang === "en" ? `Show ${left} more` : `${left}개 더 보기`}
     </button>
