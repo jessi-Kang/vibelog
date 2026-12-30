@@ -89,7 +89,7 @@ export function LabNoteCard({
           type="button"
           onClick={() => onOpen(n.image!, text)}
           aria-label={n.imageCredit ? (en ? "View image" : "그림 크게 보기") : en ? "View screenshot" : "캡처 크게 보기"}
-          className="relative block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-sm bg-panel2 p-0"
+          className="relative block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-sm bg-panel2 p-0 ring-1 ring-line-strong"
         >
           <Image src={n.image} alt="" fill sizes="(min-width: 1024px) 320px, 100vw" className="object-cover object-top" />
         </button>

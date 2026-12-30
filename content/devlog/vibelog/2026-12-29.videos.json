@@ -11,6 +11,9 @@
     "altEn": "Scatter plot of swipe-away rate against average watch time. The 14 numbered dots don't cover each other, and the label usual 66.9s sits above the baseline where there are no dots",
     "width": 730,
     "height": 716,
-    "titleShot": true
+    "titleShot": true,
+    "marks": [
+      { "x": 0.76, "y": 0.38, "w": 0.06, "h": 0.065 }
+    ]
   }
 ]

@@ -11,6 +11,7 @@
     "altEn": "The vibelog home page: a headline, last-7-day numbers, an hourly activity grid, project cards and a list of recent logs",
     "width": 1680,
     "height": 960,
-    "titleShot": true
+    "titleShot": true,
+    "whole": true
   }
 ]

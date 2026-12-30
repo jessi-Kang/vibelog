@@ -379,7 +379,7 @@ export function PostClient({
   // 글마다 쓴 소제목이 있으면 그것을 그린다 — 정해 둔 말이 글마다 똑같이 붙어 딱딱했다 (12/12)
   const headings = { ...fixedHeadings, ...(en ? post.headingsEn : post.headings) };
   // 오른쪽 차례에서 지금 읽는 곳 — 화면 위쪽 3분의 1을 지난 마지막 소제목
-  const [activeSec, setActiveSec] = useState<string>("did");
+  const [activeSec, setActiveSec] = useState<string>(Object.keys(post.sections)[0] ?? "did");
   useEffect(() => {
     const onScroll = () => {
       const els = [...document.querySelectorAll<HTMLElement>("h2[id^='s-'], h3[id^='s-']")];
@@ -642,19 +642,20 @@ export function PostClient({
     </section>
   );
 
+  // 섹션 순서는 글에 적힌 순서다 (12/31) — 글마다 "뭘 했나 → 왜 → 삽질 → 다음"으로 그리면 가장 재미있는 일이 셋째 칸에 묻혔다.
+  // 키의 순서가 곧 글의 순서다 (lib/content.ts parseSections). 소식만 git log 바로 위 맨 끝에 둔다
+  const order = (Object.keys(s) as (keyof typeof s)[]).filter((k) => k !== "news" && s[k] && (k !== "reaction" || post.channel));
+  // 판정 카드만 있고 본문이 없는 채널로그 — "다음 할 것" 앞에 둔다
+  if (post.channel?.reactions?.length && !order.includes("reaction")) {
+    const at = order.indexOf("next");
+    order.splice(at === -1 ? order.length : at, 0, "reaction");
+  }
+  if (!post.intro && s.news) order.push("news");
+
   const tocItems = parsed
-    ? ([
-        ["did", s.did],
-        ["why", s.why],
-        ["built", post.intro && s.built],
-        ["fail", !post.intro && !post.channel && !post.lab],
-        ["reaction", post.channel && (s.reaction || post.channel.reactions?.length)],
-        ["next", s.next],
-        ["news", !post.intro && s.news],
-      ] as const)
-        .filter(([, on]) => Boolean(on))
+    ? order
         // 본문에 더한 이야기도 차례에 넣는다 — 삽질 섹션 끝에 놓인 이야기는 섹션 이름만으로는 있는지 알 수 없다 (12/25)
-        .flatMap(([k]) => [
+        .flatMap((k) => [
           { key: k as string, label: (headings as Record<string, string>)[k], sub: false },
           ...storyHeadings((s as Record<string, string | undefined>)[k]).map((label, i) => ({ key: `${k}-${i + 1}`, label, sub: true })),
         ])
@@ -717,64 +718,38 @@ export function PostClient({
           {parsed ? (
             // lang — 영어 본문은 하이픈으로 끊는다 (app/globals.css의 .post-body)
             <section lang={en ? "en" : "ko"} className="flex flex-col gap-13">
-              {s.did && (
-                <div>
-                  <H id="did">{headings.did}</H>
-                  <Body md={s.did} sec="did" figures={figsOf("did")} videos={videosOf("did")} en={en} />
-                </div>
-              )}
-              {s.why && (
-                <div>
-                  <H id="why">{headings.why}</H>
-                  <Body md={s.why} sec="why" figures={figsOf("why")} videos={videosOf("why")} en={en} />
-                </div>
-              )}
-              {post.intro && s.built && (
-                <div>
-                  <H id="built">{headings.built}</H>
-                  <Body md={s.built} sec="built" figures={figsOf("built")} videos={videosOf("built")} en={en} />
-                </div>
-              )}
-              {!post.intro && !post.channel && !post.lab && (
-              <div>
-                <H warn id="fail">{headings.fail}</H>
-                {noFail ? (
-                  <p className="m-0 text-md leading-[1.75] text-muted">
-                    {en ? "None today." : "오늘은 없었습니다."}
-                    {post.commits
-                      ? en
-                        ? ` ${post.commits} commits landed in one go.`
-                        : ` 커밋 ${post.commits}개가 한 번에 붙었습니다.`
-                      : ""}
-                  </p>
-                ) : (
-                  <Body
-                    sec="fail"
-                    md={s.fail as string}
-                    figures={figsOf("fail")}
-                    videos={videosOf("fail")}
-                    en={en}
-                  />
-                )}
-              </div>
-              )}
-              {/* 채널로그 반응 — 올린 뒤 7일 값으로 코드가 판정한 것. 본문은 글 모델이 판정을 옮긴 문장(형광펜),
-                  아래 카드는 frontmatter의 숫자 그대로다. 7일 값이 확정된 게시물이 없는 글에는 이 섹션이 없다 */}
-              {post.channel && Boolean(s.reaction || post.channel.reactions?.length) && (
-                <div>
-                  <H id="reaction">{headings.reaction ?? (en ? "Reactions" : "반응")}</H>
-                  {/* 판정 색은 잘됨·빗나감이 있는 글에서만 — 값만 적은 반응 섹션은 다른 섹션처럼 읽을 곳을 칠한다 */}
-                  {s.reaction && <Body md={s.reaction} sec="reaction" figures={[]} en={en} highlight={hasVerdict} />}
-                  {post.channel.reactions && <ReactionCards items={post.channel.reactions} en={en} />}
-                </div>
-              )}
-              {s.next && (
-                <div>
-                  <H id="next">{headings.next}</H>
-                  <Body md={s.next} sec="next" figures={figsOf("next")} videos={videosOf("next")} en={en} />
-                </div>
-              )}
-              {/* 그 밖의 소식 — 이야기 하나에 못 담은 큰 작업 (docs/post-other-work.html A안). 본문 이야기(뭘 했나→왜→삽질→다음)가 끝난 뒤, git log 바로 위에 둔다 —
+              {order.map((k) => {
+                if (k === "news") return null; // 아래에서 따로 그린다
+                // 채널로그 반응 — 올린 뒤 7일 값으로 코드가 판정한 것. 본문은 글 모델이 판정을 옮긴 문장(형광펜),
+                // 아래 카드는 frontmatter의 숫자 그대로다. 7일 값이 확정된 게시물이 없는 글에는 이 섹션이 없다
+                if (k === "reaction")
+                  return (
+                    <div key={k}>
+                      <H id="reaction">{headings.reaction ?? (en ? "Reactions" : "반응")}</H>
+                      {/* 판정 색은 잘됨·빗나감이 있는 글에서만 — 값만 적은 반응 섹션은 다른 섹션처럼 읽을 곳을 칠한다 */}
+                      {s.reaction && <Body md={s.reaction} sec="reaction" figures={[]} en={en} highlight={hasVerdict} />}
+                      {post.channel?.reactions && <ReactionCards items={post.channel.reactions} en={en} />}
+                    </div>
+                  );
+                return (
+                  <div key={k}>
+                    <H warn={k === "fail"} id={k}>{headings[k] ?? ""}</H>
+                    {k === "fail" && noFail ? (
+                      <p className="m-0 text-md leading-[1.75] text-muted">
+                        {en ? "None today." : "오늘은 없었습니다."}
+                        {post.commits
+                          ? en
+                            ? ` ${post.commits} commits landed in one go.`
+                            : ` 커밋 ${post.commits}개가 한 번에 붙었습니다.`
+                          : ""}
+                      </p>
+                    ) : (
+                      <Body md={s[k] as string} sec={k} figures={figsOf(k)} videos={videosOf(k)} en={en} />
+                    )}
+                  </div>
+                );
+              })}
+              {/* 그 밖의 소식 — 이야기 하나에 못 담은 큰 작업 (docs/post-other-work.html A안). 본문 이야기가 끝난 뒤, git log 바로 위에 둔다 —
                   "왜" 위에 두었더니 이야기가 끊겼다. 소식마다
                   굵은 첫 문장이 무엇이 생겼나, 끝의 기울임(_커밋 25개_)이 든 커밋 수다 — 기울임은 이
                   섹션에서만 작은 회색 글자로 그린다. 한글이 섞여 고정폭 폰트를 쓰지 않는다 */}

@@ -10,7 +10,10 @@
     "alt": "어두운 헛간 안으로 빛기둥이 비스듬히 들어온다. 맨 아래층 가운데의 활 망루가 볕 속에서 붉게 달아올라 있고, 위층의 활 망루 둘과 서리 수정은 제 색이다. 화면 아래에는 등불지기, 지원군, 차양 버튼이 있다",
     "altEn": "Slanted shafts of light enter a dark barn. The archer tower at the center of the bottom floor glows red in the sun, while two archer towers and a frost crystal above keep their normal colors. Buttons for the keeper, reinforcements and the awning sit below",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "marks": [
+      { "x": 0.43, "y": 0.63, "w": 0.075, "h": 0.205 }
+    ]
   },
   {
     "kind": "image",
@@ -23,7 +26,12 @@
     "alt": "붉은 모래 동굴 안에 푸른 유리 기둥 세 개가 층마다 하나씩 서 있고, 기둥에 꺾인 볕이 바닥을 따라 뻗는다. 맨 아래층으로 유리 병사들이 줄지어 오고 등불지기는 오른쪽 계단 위에서 싸운다",
     "altEn": "Inside a red sand cavern, one blue glass pillar stands on each of three tiers and bends the sunlight along the floor. Glass soldiers march along the bottom while the lamp keeper fights at the top of the stairs on the right",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "marks": [
+      { "x": 0.53, "y": 0.185, "w": 0.03, "h": 0.165 },
+      { "x": 0.63, "y": 0.42, "w": 0.035, "h": 0.16 },
+      { "x": 0.428, "y": 0.665, "w": 0.032, "h": 0.16 }
+    ]
   },
   {
     "kind": "image",
@@ -35,7 +43,8 @@
     "alt": "달빛이 드는 밤의 숲에서 보라색 망토를 두른 등불지기가 무릎을 꿇고 작은 주황색 여우에게 손을 내밀고 있다",
     "altEn": "In a moonlit forest the lamp keeper, in a purple cloak, kneels and reaches out to a small orange fox",
     "width": 1280,
-    "height": 636
+    "height": 636,
+    "whole": true
   },
   {
     "kind": "image",
@@ -47,7 +56,8 @@
     "alt": "두 맵을 위아래로 놓은 그림. 위쪽 언덕은 맨 위층에 셋, 가운데층에 둘, 아래층에 셋이 있고, 아래쪽 종 없는 탑은 맨 위층에 둘이 멀리 떨어져 있고 가운데층과 아래층에 셋씩 있다",
     "altEn": "Two maps stacked. The hill above has three spots on top, two in the middle and three below. The tower without a bell has two far apart on top and three on each of the lower levels",
     "width": 1280,
-    "height": 980
+    "height": 980,
+    "whole": true
   },
   {
     "kind": "image",
@@ -59,6 +69,22 @@
     "alt": "서리 수정 여섯 개가 두 줄로 놓여 있다. 윗줄은 청록색 얼음 기둥이 단계마다 커지고, 아랫줄은 파란 유리 랜턴 안에 수정이 들어 있다가 3단계에서 뚜껑이 벗겨져 옆에 기대 있다",
     "altEn": "Six frost crystals in two rows. In the top row teal ice pillars grow with each level. In the bottom row a crystal sits in a blue glass lantern, and at level 3 the lid is off and leaning at the side",
     "width": 860,
-    "height": 576
+    "height": 576,
+    "marks": [
+      { "x": 0.677, "y": 0.54, "w": 0.311, "h": 0.43 }
+    ]
+  },
+  {
+    "kind": "image",
+    "section": "fail",
+    "after": 1,
+    "src": "/media/duskgate/2026-12-24-light-shafts.webp",
+    "caption": "한 점에서 퍼져 내려오는 헛간의 빛",
+    "captionEn": "Barn light fanning out from a single point",
+    "alt": "어두운 헛간 안의 전투 장면. 지붕에서 들어온 빛줄기가 비스듬히 퍼지며 세 층의 타워 위로 내려오고 바닥으로 갈수록 옅어진다",
+    "altEn": "A battle inside the dark barn. Shafts of light from the roof spread at an angle over towers on three floors and fade toward the ground",
+    "width": 1280,
+    "height": 720,
+    "whole": true
   }
 ]

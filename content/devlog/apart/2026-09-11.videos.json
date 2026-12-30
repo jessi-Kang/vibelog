@@ -10,6 +10,9 @@
     "altEn": "The endless mode screen in Korean: one apartment name in large type with \"real\" and \"fake\" buttons below it",
     "width": 1680,
     "height": 1050,
-    "titleShot": true
+    "titleShot": true,
+    "marks": [
+      { "x": 0.446, "y": 0.276, "w": 0.03, "h": 0.034 }
+    ]
   }
 ]

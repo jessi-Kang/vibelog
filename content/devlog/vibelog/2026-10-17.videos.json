@@ -11,6 +11,9 @@
     "altEn": "The \"Resting\" list on the home page. Below the named rows are rows that show only a lock icon and \"Private A\" or \"Private C\"",
     "width": 1080,
     "height": 720,
-    "titleShot": true
+    "titleShot": true,
+    "marks": [
+      { "x": 0.03, "y": 0.632, "w": 0.93, "h": 0.353 }
+    ]
   }
 ]

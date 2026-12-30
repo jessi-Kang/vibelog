@@ -11,7 +11,7 @@ import sharp from "sharp";
 import { cleanPhotos, cleanVideos } from "../lib/post-video";
 import type { RepoCommit } from "./collect";
 import { choosePhotos, collectShots, fmtPhotos, isShotPath, parsePhotoReply, toWebp, type PhotoDeps, type PhotoResult } from "./photos";
-import { titleShotProblem } from "./title-shot";
+import { bodyBlocks, bodyShotProblems, cleanBodyScreens, markProblems, titleShotProblem } from "./title-shot";
 
 let fail = 0;
 const say = (ok: boolean, msg: string) => {
@@ -177,12 +177,31 @@ async function main() {
   eq([miss({}), miss({}, false, "2026-12-27"), miss({ intro: true })], [true, false, false], "칸이 없는 새 글은 걸리고, 지난 글과 소개 글은 지나간다");
   eq([miss({ titleScreen: "목록 화면", noTitleShot: "private" }), miss({ titleScreen: "목록 화면", noTitleShot: "없음" })], [false, true], "넣지 못하는 이유는 정해 둔 것만 받는다");
 
+  console.log("본문 대목이 말하는 화면");
+  const KO = "## 뭘 했나 | 새 목록\n\n첫 문단\n\n둘째 문단\n\n### 팝업을 닫는 버튼\n\n셋째 문단\n\n## 왜 | 찾기 어려웠습니다\n\n이유\n\n## 삽질 포인트\n\n특별한 삽질은 없었습니다.\n\n## 다음 할 것 | 확인\n\n확인합니다.";
+  const rows = [["새 목록", "목록 화면"], ["팝업을 닫는 버튼", "검색 팝업"], ["찾기 어려웠습니다", ""]];
+  eq(bodyBlocks(KO, rows).map((b) => [b.section, b.from, b.to, b.screen]), [["did", 0, 1, "목록 화면"], ["did", 3, 3, "검색 팝업"], ["why", 0, 0, ""]], "섹션과 이야기를 대목으로 나누고, 삽질이 없는 섹션과 다음 할 것은 보지 않는다");
+  const bare = (data: Record<string, unknown>, afters: number[], date = "2026-12-30") => bodyShotProblems(date, data, KO, afters.map((after) => ({ section: "did", after }))).length;
+  eq([bare({ bodyScreens: rows }, [1, 3]), bare({ bodyScreens: rows }, [0, 1]), bare({ bodyScreens: rows }, [])], [0, 1, 2], "화면이 있는 대목마다 그 대목 안에 캡처가 있어야 한다");
+  eq([bare({}, [1, 3]), bare({ bodyScreens: rows.slice(0, 2) }, [1, 3]), bare({}, [], "2026-12-29"), bare({ intro: true }, [])], [3, 1, 0, 0], "적지 않은 대목은 걸리고, 지난 글과 소개 글은 지나간다");
+  eq([bare({ bodyScreens: [["새 목록", "목록 화면", "gone"], ...rows.slice(1)] }, [3]), bare({ bodyScreens: [["새 목록", "목록 화면", "없음"], ...rows.slice(1)] }, [3])], [0, 1], "본문도 넣지 못하는 이유는 정해 둔 것만 받는다");
+  eq(cleanBodyScreens([["가", " 나  다 "], ["가"], "라", ["", "마"], ["바", ""]]), [["가", "나 다"], ["바", ""]], "모델 답에서 글자 쌍만 남긴다");
+  let bodyPrompt = "";
+  await choosePhotos("제목", SEC, [], { collect: async () => ({ shots: [{ bytes: red, commit: "feat: 화면" }], found: 1, dropped: {} }), ask: async (p) => ((bodyPrompt = p), "[]") }, "", bodyBlocks(KO, rows).filter((b) => b.screen));
+  say(bodyPrompt.includes("did 문단 3–3: 검색 팝업"), "대목의 화면과 문단 범위를 모델에 넘긴다");
+
+  console.log("캡처에서 글이 말하는 자리");
+  const box = [{ x: 0.1, y: 0.1, w: 0.2, h: 0.2 }];
+  const cap = { kind: "image" as const, caption: "목록" };
+  eq([markProblems([cap]).length, markProblems([{ ...cap, marks: box }]).length, markProblems([{ ...cap, whole: true }]).length, markProblems([{ caption: "영상" }]).length], [1, 0, 0, 0], "표시도 whole도 없는 캡처만 걸리고 영상은 지나간다");
+
   console.log("읽는 쪽");
   const one = r.photos[0];
   eq([cleanPhotos([{ ...one, src: "https://evil.example/a.webp" }]).length, cleanPhotos([{ ...one, src: "/media/a.png" }]).length, cleanPhotos([{ ...one, kind: undefined }]).length], [0, 0, 0], "photos.json은 우리 Blob의 사진만");
   eq(cleanVideos([one]).length, 0, "videos.json은 Blob 주소를 받지 않는다");
   const local = { ...one, src: "/media/a.webp" };
   eq([cleanVideos([{ ...local, srcEn: "/media/a-en.webp" }])[0]?.srcEn, cleanVideos([{ ...local, srcEn: "https://evil.example/a.webp" }]).length], ["/media/a-en.webp", 0], "영어 화면의 사진도 이 사이트 파일만 받는다");
+  eq([cleanVideos([{ ...local, marksEn: box }])[0]?.marksEn, cleanVideos([{ ...local, marksEn: [{ x: 2, y: 0, w: 1, h: 1 }] }])[0]?.marksEn], [box, undefined], "영어 캡처의 자리도 그림 안의 비율만 받는다");
   for (const dir of fs.readdirSync("content/devlog"))
     for (const n of fs.readdirSync(path.join("content/devlog", dir)).filter((x) => x.endsWith(".photos.json"))) {
       const v = JSON.parse(fs.readFileSync(path.join("content/devlog", dir, n), "utf8"));

@@ -11,6 +11,12 @@
     "altEn": "The \"Other news\" section at the end of a post. Each item has a bold first sentence, a line of explanation and a small gray commit count",
     "width": 1460,
     "height": 940,
-    "titleShot": true
+    "titleShot": true,
+    "marks": [
+      { "x": 0.037, "y": 0.09, "w": 0.923, "h": 0.685 }
+    ],
+    "marksEn": [
+      { "x": 0.037, "y": 0.085, "w": 0.923, "h": 0.795 }
+    ]
   }
 ]

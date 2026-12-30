@@ -25,6 +25,7 @@ import { CAPTION_FLAVOR_RULE, STORY_PICTURE_RULE } from "./flavor-rule";
 import { streamMessage } from "./models";
 import { plainExamples, plainWriteRules } from "./plain-meaning";
 import { checkSafety, SAFETY_KINDS, SAFETY_KO, withoutTrailers, type SafetyKind } from "./safety";
+import type { BodyBlock } from "./title-shot";
 import { noteUsage } from "./usage";
 
 export const SHOTS_DIR = "devlog-shots";
@@ -259,6 +260,12 @@ ${STORY_PICTURE_RULE}
   뒤에 놓고 titleShot을 true로 합니다. 글 한 편에 한 장만입니다.
 - 그 화면이 보이지 않는 사진에는 titleShot을 false로 둡니다. 비슷한 화면으로 대신하지 않습니다.
 
+## 본문 대목이 말하는 화면
+
+- 재료에 "본문 대목이 말하는 화면"이 있으면 제목 화면 다음으로 이 화면들을 찾습니다. 보이는 사진이 있으면 적힌 문단
+  범위 안에서, 그 화면을 말하는 문단 뒤에 놓습니다. 한 대목에 한 장이면 됩니다.
+- 그 화면이 보이는 사진이 없는 대목은 비워 둡니다. 비슷한 화면으로 대신하지 않습니다.
+
 ## alt와 caption
 
 - alt: 사진을 볼 수 없는 사람에게 무엇이 보이는지 말하는 한 문장. 반드시 씁니다.
@@ -282,12 +289,13 @@ section은 did/why/fail/next, after는 본문에 적힌 문단 번호이고 사�
 
 const slot = (section: string, after: number) => `${section}:${after}`;
 
-function buildPrompt(title: string, s: FigureSections, shots: ReadyShot[], taken: Set<string>, titleScreen: string): string {
+function buildPrompt(title: string, s: FigureSections, shots: ReadyShot[], taken: Set<string>, titleScreen: string, body: BodyBlock[]): string {
   const paras = (o: FigureSections["ko"]) =>
     FIG_SECTIONS.flatMap((k) => (o[k] ? [`### ${k}`, ...splitParas(o[k] ?? "").map((p, i) => `[${i}] ${p}`)] : [])).join("\n");
   return [
     `# ${title}`,
     ...(titleScreen ? [`\n## 제목이 가리키는 화면\n${titleScreen}`] : []),
+    ...(body.length ? ["\n## 본문 대목이 말하는 화면", ...body.map((b) => `- ${b.section} 문단 ${b.from}–${b.to}: ${b.screen}`)] : []),
     "\n## 한국어 본문 (문단 번호 = after 값)",
     paras(s.ko),
     "\n## 영어 본문 (같은 문단 번호)",
@@ -421,7 +429,7 @@ async function uploadPhoto(webp: Buffer): Promise<string> {
   return url;
 }
 
-export async function choosePhotos(title: string, sections: FigureSections, taken: { section: string; after: number }[], deps: PhotoDeps, titleScreen = ""): Promise<PhotoResult> {
+export async function choosePhotos(title: string, sections: FigureSections, taken: { section: string; after: number }[], deps: PhotoDeps, titleScreen = "", body: BodyBlock[] = []): Promise<PhotoResult> {
   const { shots, found, dropped } = await deps.collect();
   const ready: ReadyShot[] = [];
   for (const s of shots) {
@@ -434,7 +442,7 @@ export async function choosePhotos(title: string, sections: FigureSections, take
   const plain = (o: FigureSections["ko"]) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v && plainTerms(v)])) as FigureSections["ko"];
   const s = { ko: plain(sections.ko), en: plain(sections.en) };
   const busy = new Set(taken.map((t) => slot(t.section, t.after)));
-  const reply = await (deps.ask ?? askModel)(buildPrompt(title, s, ready, busy, titleScreen), ready);
+  const reply = await (deps.ask ?? askModel)(buildPrompt(title, s, ready, busy, titleScreen, body), ready);
   const parsed = parsePhotoReply(reply, ready.length, s, busy);
   for (const [k, n] of Object.entries(parsed.dropped)) add(dropped, k as DropKind, n);
 

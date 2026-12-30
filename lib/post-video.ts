@@ -26,6 +26,10 @@ export interface PostVideo {
   height: number;
   /** 글이 가리키는 자리 — 그림 크기에 대한 비율(0–1). 영상은 from–to초 사이에만 (components/marked-media.tsx) */
   marks?: PostMark[];
+  /** 영어 캡처(srcEn)에서 그 자리가 다를 때 — 글자 폭이 달라 같은 버튼도 옆으로 밀린다. 없으면 marks를 그린다 */
+  marksEn?: PostMark[];
+  /** 글이 캡처 전체를 말해 가리킬 한 곳이 없다 — 화면에는 쓰지 않고 표시가 빠졌는지 검사할 때만 본다 (scripts/title-shot.ts) */
+  whole?: boolean;
   /** 웹에서 찾아 넣은 그림의 출처 — 캡션 끝에 "출처 이름"으로 링크한다. 내 캡처에는 없다 */
   credit?: PostCredit;
   /** 글 제목이 가리키는 화면의 캡처 — 화면에는 쓰지 않고 빠졌는지 검사할 때만 본다 (scripts/title-shot.ts) */
@@ -116,11 +120,13 @@ export function cleanVideos(v: unknown, opts: { blob?: boolean } = {}): PostVide
     )
     .map((x) => {
       const marks = cleanMarks(x.marks);
+      const marksEn = cleanMarks(x.marksEn);
       const credit = cleanCredit(x.credit);
-      const { marks: _drop, credit: _dropC, ...rest } = x;
+      const { marks: _drop, marksEn: _dropEn, credit: _dropC, ...rest } = x;
       void _drop;
+      void _dropEn;
       void _dropC;
-      return { ...rest, ...(marks ? { marks } : {}), ...(credit ? { credit } : {}) };
+      return { ...rest, ...(marks ? { marks } : {}), ...(marksEn ? { marksEn } : {}), ...(credit ? { credit } : {}) };
     });
 }
 

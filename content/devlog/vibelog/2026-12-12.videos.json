@@ -11,6 +11,31 @@
     "altEn": "The StudyNote channel page: an info card on the left, and a channel log tab on the right listing posts by date with their cover images",
     "width": 1680,
     "height": 1050,
-    "titleShot": true
+    "titleShot": true,
+    "marks": [
+      { "x": 0.399, "y": 0.18, "w": 0.063, "h": 0.045 }
+    ],
+    "marksEn": [
+      { "x": 0.399, "y": 0.18, "w": 0.091, "h": 0.045 }
+    ]
+  },
+  {
+    "kind": "image",
+    "section": "why",
+    "after": 1,
+    "src": "/media/vibelog/2026-12-12-channels.webp",
+    "srcEn": "/media/vibelog/2026-12-12-channels-en.webp",
+    "caption": "12월 말의 채널 메뉴. 그 뒤로 실험실도 생겼습니다",
+    "captionEn": "The Channels menu in late December, after Lab was added",
+    "alt": "채널 목록 페이지. 위쪽 메뉴에 홈, 프로젝트, 채널, 실험실, 소개가 있고 아래에 스터디노트 유튜브와 인스타그램 카드가 최근 채널로그 제목과 함께 놓여 있다",
+    "altEn": "The channel list page. The top menu has Home, Projects, Channels, Lab and About, and below are the StudyNote YouTube and Instagram cards with their latest channel log titles",
+    "width": 1600,
+    "height": 750,
+    "marks": [
+      { "x": 0.583, "y": 0.025, "w": 0.267, "h": 0.057 }
+    ],
+    "marksEn": [
+      { "x": 0.518, "y": 0.025, "w": 0.332, "h": 0.057 }
+    ]
   }
 ]

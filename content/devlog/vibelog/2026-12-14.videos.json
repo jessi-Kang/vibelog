@@ -3,14 +3,38 @@
     "kind": "image",
     "section": "did",
     "after": 1,
-    "src": "/media/vibelog/2026-12-14-post-table.webp",
-    "srcEn": "/media/vibelog/2026-12-14-post-table-en.webp",
+    "src": "/media/vibelog/2026-12-14-post-table-v2.webp",
+    "srcEn": "/media/vibelog/2026-12-14-post-table-v2-en.webp",
     "caption": "최근 7일 값만 고른 표",
     "captionEn": "The table, narrowed to the last 7 days",
     "alt": "게시물별 값 표. 릴스 5개가 한 줄씩 있고 재생, 도달, 저장, 공유, 좋아요, 댓글 칸이 세로선으로 나뉘어 있다",
     "altEn": "A table with one row for each of five reels and columns for plays, reach, saves, shares, likes and comments, separated by vertical lines",
-    "width": 1380,
-    "height": 680,
-    "titleShot": true
+    "width": 1330,
+    "height": 672,
+    "titleShot": true,
+    "marks": [
+      { "x": 0.028, "y": 0.175, "w": 0.945, "h": 0.053 }
+    ]
+  },
+  {
+    "kind": "image",
+    "section": "why",
+    "after": 1,
+    "src": "/media/vibelog/2026-12-14-scatter.webp",
+    "srcEn": "/media/vibelog/2026-12-14-scatter-en.webp",
+    "caption": "12월 30일의 성과 탭. 왼쪽 목록에서 점 번호를 찾아요",
+    "captionEn": "The insights tab on Dec 30, with the dot numbers listed on the left",
+    "alt": "성과 탭의 산점도. 네 칸에 좋음, 훅 약함, 전개 약함, 둘 다 약함이 적혀 있고 번호가 적힌 점 14개가 찍혀 있다. 왼쪽에는 채널 소개 카드가 있고 그 아래로 번호별 게시물 목록이 시작된다",
+    "altEn": "A scatter plot split into four areas labeled Strong, Weak hook, Weak middle and Both weak, with 14 numbered dots. The channel card is on the left, with the list of posts by number starting below it",
+    "width": 1600,
+    "height": 1092,
+    "marks": [
+      { "x": 0.012, "y": 0.635, "w": 0.298, "h": 0.35 },
+      { "x": 0.787, "y": 0.415, "w": 0.086, "h": 0.09 }
+    ],
+    "marksEn": [
+      { "x": 0.012, "y": 0.67, "w": 0.298, "h": 0.315 },
+      { "x": 0.787, "y": 0.415, "w": 0.086, "h": 0.09 }
+    ]
   }
 ]

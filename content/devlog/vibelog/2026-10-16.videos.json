@@ -11,6 +11,7 @@
     "altEn": "The \"Recent logs\" box at the end of a post, holding one Vibelog post and one Duskgate post with their dates",
     "width": 1460,
     "height": 420,
-    "titleShot": true
+    "titleShot": true,
+    "whole": true
   }
 ]
