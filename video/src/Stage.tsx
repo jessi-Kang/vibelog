@@ -12,6 +12,7 @@ import type { ShortsScript, ShortsTiming } from "../../scripts/shorts-types";
 export type { StageBlock } from "../../scripts/stage-plan";
 import {
   actionAt,
+  arrivalAt,
   along,
   COUNT_SEC,
   cropOf,
@@ -109,6 +110,8 @@ interface PartProps {
   t: number;
   plan: StagePlan;
   lang: "ko" | "en";
+  /** 화면 조각 안의 표시가 켜진 정도 0→1 */
+  spot?: number;
 }
 
 const bar = (th: ShortsTheme, w: number | string, h: number, color = th.line): React.CSSProperties => ({
@@ -412,11 +415,30 @@ const Card: React.FC<PartProps> = ({ th, r, it, t, plan }) => {
 };
 
 /** 실제 화면에서 오려 낸 조각 */
-const Shot: React.FC<PartProps> = ({ r, it, plan }) => {
+const Shot: React.FC<PartProps> = ({ r, it, plan, th, spot = 0 }) => {
   const c = cropOf(it, plan.lang);
   if (!c) return null;
   const k = r.w / c.w;
-  return <Img src={staticFile(c.img)} style={{ position: "absolute", left: -c.x * k, top: -c.y * k, width: c.iw * k, maxWidth: "none" }} />;
+  const m = c.spot;
+  const at = (q: "x" | "y" | "w" | "h") => (m![q] + ((m!.to ?? m!)[q] - m![q]) * spot) * k;
+  /** 표시 안 그림의 배율 */
+  const g = m ? at("w") / m.w : k;
+  const pad = (m?.pad ?? 1) - 1;
+  return (
+    <>
+      <Img src={staticFile(c.img)} style={{ position: "absolute", left: -c.x * k, top: -c.y * k, width: c.iw * k, maxWidth: "none" }} />
+      {/* 조각 안에서 말하는 곳 — 테두리를 두르고 나머지를 어둡게 덮는다 */}
+      {m && spot > 0 && (
+        <div style={{ position: "absolute", left: at("x"), top: at("y"), width: at("w"), height: at("h"), borderRadius: 12, opacity: Math.min(1, spot * 2), background: m.bg, boxShadow: `0 0 0 ${BORDER}px ${th.accent}, 0 0 0 4000px ${th.bg}80` }}>
+          {m.bg && (
+            <div style={{ position: "absolute", inset: pad * g, overflow: "hidden" }}>
+              <Img src={staticFile(c.img)} style={{ position: "absolute", left: -(c.x + m.x + pad) * g, top: -(c.y + m.y + pad) * g, width: c.iw * g, maxWidth: "none", filter: "brightness(1.4)" }} />
+            </div>
+          )}
+        </div>
+      )}
+    </>
+  );
 };
 
 const PARTS: Record<StageItem["kind"], React.FC<PartProps>> = {
@@ -486,6 +508,9 @@ export const StageScene: React.FC<{
         const refused = plan.events.some(
           (e) => e.beat.do === "reject" && e.beat.to === it.id && t >= e.t + TOKEN_DELAY + TRAVEL_SEC && t < e.t + TOKEN_DELAY + TRAVEL_SEC + REJECT_HOLD + REJECT_BACK && inLine(plan, e, t) > 0.5,
         );
+        // 표시할 자리가 있는 조각은 바깥 테두리 대신 그 자리를 켠다 — 바뀐 글자가 어디인지 바로 보이게
+        const spot = c?.spot;
+        const spotIn = !spot ? 0 : spot.row ? c01(o * 2 - 1) : Math.max(actionAt(plan, it.id, "mark", t, 0.3), arrivalAt(plan, it.id, t));
         const shown = it.kind === "card" ? undefined : labelAt(plan, it.id, t);
         const rise = plan.heldIn.has(it.id) ? 0 : (1 - o) * 30;
         return (
@@ -499,12 +524,12 @@ export const StageScene: React.FC<{
                 height: r.h,
                 opacity: o,
                 borderRadius: BARE.has(it.kind) ? 0 : rad(th, r),
-                border: BARE.has(it.kind) ? undefined : `${BORDER}px solid ${refused ? th.refuse : lit ? th.accent : edge(th)}`,
+                border: BARE.has(it.kind) ? undefined : `${BORDER}px solid ${refused ? th.refuse : lit && !spot ? th.accent : edge(th)}`,
                 boxSizing: "border-box",
                 overflow: BARE.has(it.kind) ? "visible" : "hidden",
               }}
             >
-              <Part th={th} r={{ ...r, w: r.w - (BARE.has(it.kind) ? 0 : 2 * BORDER), h: r.h - (BARE.has(it.kind) ? 0 : 2 * BORDER) }} it={it} t={t} plan={plan} lang={lang} />
+              <Part th={th} r={{ ...r, w: r.w - (BARE.has(it.kind) ? 0 : 2 * BORDER), h: r.h - (BARE.has(it.kind) ? 0 : 2 * BORDER) }} it={it} t={t} plan={plan} lang={lang} spot={spotIn} />
               {gone && <div style={{ position: "absolute", left: "10%", top: "50%", width: `${80 * gone.strike}%`, height: BORDER, marginTop: -BORDER / 2, borderRadius: 99, background: th.refuse }} />}
             </div>
             {shown && (

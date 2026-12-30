@@ -5,7 +5,7 @@
  * 겹침이 문장별 검사를 지나 발행됐다). 모델·음성·렌더를 쓰지 않아 비용이 들지 않는다.
  */
 import type { ShortsLine, ShortsTiming } from "./shorts-types";
-import { dropBadStages, labelAt, opacityAt, previewStageProblems, rectAt, renderStageProblems, stageBlocks, stagePlanFor, validStage, type ShortsStage } from "./stage-plan";
+import { arrivalAt, dropBadStages, labelAt, opacityAt, previewStageProblems, rectAt, renderStageProblems, stageBlocks, stagePlanFor, validStage, type ShortsStage, type StageItem } from "./stage-plan";
 
 let fail = 0;
 const say = (ok: boolean, msg: string) => {
@@ -58,6 +58,27 @@ console.log("나갔다가 다시 들어올 때");
   const at = p.spans.get("boss")![1][0];
   const a = rectAt(p, "boss", at)!, b = rectAt(p, "boss", 14)!;
   say(Math.abs(a.x - b.x) + Math.abs(a.y - b.y) < 1, "앞서 있던 자리에서 미끄러져 오지 않고 새 자리에서 나타난다");
+}
+
+console.log("보내는 쪽과 받는 쪽");
+{
+  const shot = { id: "card", kind: "shot", label: "카드" } as StageItem;
+  const commit = { id: "commit", kind: "doc", label: "커밋" } as StageItem;
+  const repo = { id: "repo", kind: "browser", label: "레포" } as StageItem;
+  const p = planOf([line("커밋이 레포에 들어가면 카드가 바뀝니다", { layout: "column", items: [shot, repo, commit], beats: [{ at: "레포에", do: "send", item: "commit", to: "repo" }, { at: "카드가", do: "send", item: "repo", to: "card" }] })]);
+  const [a, b, c] = ["commit", "repo", "card"].map((id) => rectAt(p, id, 4)!);
+  say(a.y < b.y && b.y < c.y, "대본이 거꾸로 적어도 원인이 위, 결과가 아래에 놓인다");
+  say(c.w > b.w, "실제 화면 조각이 옆 부품보다 크게 나온다");
+  const [sent] = p.events.filter((e) => e.beat.to === "card");
+  const end = p.lineStarts.find((x) => x > sent.t) ?? p.to;
+  const room = { ...p, to: sent.t + 6 }, tight = { ...p, to: sent.t + 1.6 };
+  say(arrivalAt(room, "card", sent.t + 3) === 1 && end > sent.t, "문서가 닿으면 카드 안 글자가 켜진다");
+  say([1.3, 1.5, 1.7, 2].every((d) => arrivalAt(tight, "card", sent.t + d) === 0), "닿자마자 문장이 끝나면 켜지 않는다");
+  const q = planOf([
+    line("카드와 레포가 있습니다", { layout: "column", items: [shot, repo] }),
+    line("레포가 카드를 바꿉니다", { layout: "column", items: [shot, repo], beats: [{ at: "바꿉니다", do: "send", item: "repo", to: "card" }] }),
+  ]);
+  say(rectAt(q, "card", 4)!.y < rectAt(q, "repo", 4)!.y === rectAt(q, "card", 9.5)!.y < rectAt(q, "repo", 9.5)!.y, "이미 놓인 두 부품은 자리를 바꾸지 않는다");
 }
 
 console.log("확대한 뒤");

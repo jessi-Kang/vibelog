@@ -17,8 +17,9 @@ const card = (name: string, kind: string, day: string) =>
   `<a class="card" href="#"><b>${name}</b><i>${kind}</i><p>${name}에 대한 설명 문장이 두 줄쯤 이어집니다. 이 문장은 칸을 채웁니다.</p><small>${day}</small></a>`;
 const PAGE = `<!doctype html><html><body><nav><a href="/">채널</a></nav><h2>만들고 있는 것</h2>
 ${card("바이브 로그", "프로젝트", "오늘")}${card("스터디노트", "채널", "어제")}${card("더스크게이트", "프로젝트", "3일 전")}
+<ul class="list"><li class="row"><b>쉬는 하나</b><i>8일 전</i></li><li class="row"><b>쉬는 둘</b><i>9일 전</i></li><li class="row"><b>쉬는 셋</b><i>2주 전</i></li></ul>
 <div style="height:1600px"></div>${card("맨 아래 카드", "실험실", "9주 전")}
-<style>body{margin:0;padding:16px;font:15px/1.6 sans-serif;background:#0b0e13;color:#fff}.card{display:block;margin:0 0 14px;padding:18px;border:1px solid #333;border-radius:12px;background:#151a22;color:#fff}i{float:right}</style></body></html>`;
+<style>body{margin:0;padding:16px;font:15px/1.6 sans-serif;background:#0b0e13;color:#fff}.card{display:block;margin:0 0 14px;padding:18px;border:1px solid #333;border-radius:12px;background:#151a22;color:#fff}i{float:right}.list{margin:0;padding:0;list-style:none;border:1px solid #333;border-radius:12px;background:#151a22}.row{display:block;padding:12px 18px;border-top:1px solid #333}</style></body></html>`;
 
 const line = (scene: ShortsLine["scene"], extra: Partial<ShortsLine> = {}): ShortsLine =>
   ({ scene, ko: "문장", en: "line", keywords: [], keywordsEn: [], ...extra }) as ShortsLine;
@@ -43,7 +44,7 @@ async function main() {
   const cap = (marks: object[], p = "/") => validCapture({ path: p, marks }, to);
   try {
     const list = await cam.outline(base, "/", "ko", 20);
-    ok("화면 목록에 카드가 나온다", list.filter((x) => x.startsWith("[카드]")).length === 4, list);
+    ok("화면 목록에 카드가 나온다", list.filter((x) => x.startsWith("[카드]")).length === 5, list);
     ok("메뉴는 목록에서 빠진다", !list.some((x) => x === "채널"), list);
 
     const lines = [
@@ -53,7 +54,7 @@ async function main() {
       line("build", { capture: cap([{ find: "프로젝트" }]) }),
       line("build", { capture: cap([{ find: "바이브 로그", box: true }, { find: "맨 아래 카드", box: true }]) }),
       line("build", { capture: cap([{ find: "오늘" }], "/none") }),
-      line("build", { stage: { items: [{ id: "a", kind: "shot", label: "가", src: { path: "/", find: "더스크게이트" } }, { id: "b", kind: "shot", label: "나", src: { path: "/", find: "없는 카드" } }], beats: [] } }),
+      line("build", { stage: { items: [{ id: "a", kind: "shot", label: "가", src: { path: "/", find: "더스크게이트" } }, { id: "b", kind: "shot", label: "나", src: { path: "/", find: "없는 카드" } }, { id: "c", kind: "shot", label: "다", src: { path: "/", find: "쉬는 둘" } }, { id: "d", kind: "shot", label: "라", src: { path: "/", find: "스터디노트", mark: "어제" } }], beats: [] } }),
     ];
     const bad = await shootLines(cam, lines, base, dir);
     const [a, b] = [lines[0].capture?.shot?.ko, lines[1].capture?.shot?.ko];
@@ -74,6 +75,16 @@ async function main() {
     ok("열리지 않는 화면은 못 찍는다", !!bad.get(5)?.length, bad.get(5));
     const items = lines[6].stage!.items;
     ok("무대 조각을 오려 낸다", !!items[0].crop && !!items[0].cropEn, items[0]);
+    const { crop: list3 } = items[2], { crop: day } = items[3];
+    ok("목록의 한 줄은 목록째 오린다", !!list3?.spot?.row && list3.h > list3.spot.h * 2.5, list3);
+    ok("고른 줄은 목록의 가운데 줄이다", !!list3?.spot && Math.abs(list3.spot.y + list3.spot.h / 2 - list3.h / 2) < 4, list3);
+    ok("카드 안에서 켤 글자의 자리를 잰다", !!day?.spot && !day.spot.row && day.spot.w < day.w / 2, day);
+    const to2 = day?.spot?.to;
+    ok("커진 글자가 카드 테두리에 닿지 않는다", !!day && !!to2 && to2.x >= 7 && to2.y >= 7 && to2.x + to2.w <= day.w - 7 && to2.y + to2.h <= day.h - 7, day);
+    const two = [line("build", { capture: cap([{ find: "오늘" }, { find: "어제" }]) })];
+    await shootLines(cam, two, base, dir);
+    const pair = two[0].capture?.shot?.ko?.marks ?? [];
+    ok("한 화면의 글자는 같은 배율로 커진다", pair.length === 2 && Math.abs(pair[0].to.w / pair[0].w - pair[1].to.w / pair[1].w) < 0.02, pair);
     ok("못 오린 조각은 글자 카드가 된다", items[1].kind === "card" && !items[1].src, items[1]);
   } finally {
     await cam.close();

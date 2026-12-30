@@ -83,6 +83,37 @@
     }
     return row || el;
   };
+  /**
+   * 글자가 실제로 칠해진 자리. 줄 상자로 테두리를 두르면 한글이 상자 아래쪽에 앉아 위 여백만 넓었다 (12/31).
+   * 줄 상자의 윗선과 폰트의 윗선이 같으므로, 거기서 기준선을 구해 글자 모양의 위아래와 양옆을 잰다
+   */
+  const inkOf = (el, text, box) => {
+    const s = getComputedStyle(el);
+    const g = document.createElement("canvas").getContext("2d");
+    // 잰 값이 정수로 떨어지므로 크게 재서 나눈다 — 확대하면 1px 차이도 눈에 띈다
+    const Z = 16;
+    g.font = `${s.fontStyle} ${s.fontWeight} ${parseFloat(s.fontSize) * Z}px ${s.fontFamily}`;
+    if (s.letterSpacing !== "normal") g.letterSpacing = `${parseFloat(s.letterSpacing) * Z}px`;
+    const big = g.measureText(s.textTransform === "uppercase" ? text.toUpperCase() : text);
+    const m = {};
+    for (const key of ["width", "fontBoundingBoxAscent", "fontBoundingBoxDescent", "actualBoundingBoxAscent", "actualBoundingBoxDescent", "actualBoundingBoxLeft", "actualBoundingBoxRight"]) m[key] = big[key] / Z;
+    const tall = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
+    // 여러 줄이거나 잰 폭이 화면과 다르면 줄 상자를 그대로 쓴다
+    if (!tall || box.h > tall * 1.5 || Math.abs(m.width - box.w) > 3) return box;
+    // 브라우저는 폰트의 위아래 높이를 정수로 맞춰 줄을 놓는다
+    const base = box.y + Math.round(m.fontBoundingBoxAscent);
+    const x = box.x - m.actualBoundingBoxLeft;
+    return { x, y: base - m.actualBoundingBoxAscent, w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent };
+  };
+  /** 글자와 테두리 사이 — 네 면이 같다. 이 자리에는 화면 대신 바탕색을 칠한다. 바로 옆 가운뎃점이 여백에 걸쳤다 */
+  const TEXT_PAD = 5;
+  const backOf = (el) => {
+    for (let e = el; e; e = e.parentElement) {
+      const c = getComputedStyle(e).backgroundColor;
+      if (!clear(c) && !/(,|\/) ?0?\.\d+\)$/.test(c)) return c;
+    }
+    return undefined;
+  };
   /** 대본이 적은 글자를 화면에서 찾는다. 하나로 정해지지 않으면 이유를 돌려준다 */
   const locate = (m, all) => {
     const want = norm(m.find);
@@ -118,7 +149,7 @@
     if (hit.length > 1 && m.box && new Set(hit.map((t) => boxOf(t.el))).size === 1) hit = hit.slice(0, 1);
     if (hit.length !== 1) return { problem: `"${m.find}"이 여러 곳(${hit.length})에 있음 — in으로 어느 카드인지 적어야 함` };
     const t = hit[0];
-    if (t.text === want || t.lines.length > 1) return { el: t.el, rect: t.rect };
+    if (t.text === want || t.lines.length > 1) return { el: t.el, rect: t.rect, ink: t.lines.length > 1 ? t.rect : inkOf(t.el, t.text, t.rect) };
     // 긴 글자 속 한 토막 — 그 토막만 잰다
     const raw = t.node.textContent;
     const at = raw.indexOf(want);
@@ -126,12 +157,13 @@
     const g = document.createRange();
     g.setStart(t.node, at);
     g.setEnd(t.node, at + want.length);
-    return { el: t.el, rect: rectOf(g.getBoundingClientRect()) };
+    const part = rectOf(g.getBoundingClientRect());
+    return { el: t.el, rect: part, ink: inkOf(t.el, want, part) };
   };
 
   /**
    * 담을 자리를 정한다.
-   * opts: { ratioMin, ratioMax, margin, growMax, crop } — ratio는 높이 ÷ 폭의 아래와 위 한도, crop은 이웃 없이 오리기
+   * opts: { ratioMin, ratioMax, margin, growMax, crop, cropMax } — ratio는 높이 ÷ 폭의 아래와 위 한도, crop은 이웃 없이 오리기
    */
   const frame = (marks, opts) => {
     const all = texts();
@@ -140,6 +172,8 @@
     for (const m of marks) {
       const f = locate(m, all);
       if (f.problem) {
+        // 조각 안에서 표시할 글자를 못 찾으면 표시만 뺀다
+        if (opts.crop && found.length) continue;
         problems.push(f.problem);
         continue;
       }
@@ -157,17 +191,53 @@
         rect = rectOf(home.getBoundingClientRect());
         radius = parseFloat(getComputedStyle(home).borderTopLeftRadius) || 8;
       }
-      found.push({ rect, radius, text, label: f.rect, home: rectOf(home.getBoundingClientRect()) });
+      found.push({ el: f.el, ink: f.ink || f.rect, rect, radius, text, label: f.rect, home: rectOf(home.getBoundingClientRect()) });
     }
     if (problems.length) return { problems };
 
+    // 가리킨 글자를 키울 자리를 찾는 함수 — clip은 그림에 담기는 자리
+    const grower = (clip) => {
+      // 카드 테두리에 닿지 않는 거리 — 무대 조각은 카드 끝에 굵은 테두리가 한 겹 더 있다
+      const gap = opts.crop ? 8 : 5;
+      // 가리킨 글자를 키울 자리 — 옆 글자와 그림을 덮지 않고 제 카드 밖으로 나가지 않는 데까지
+      const lines = all.flatMap((t) => t.lines).concat(
+        [...document.querySelectorAll("svg,img,canvas,video")].filter(seen).map((e) => rectOf(e.getBoundingClientRect())).filter((r) => r.w < 200 && r.h < 200),
+      );
+      return (f, max) => {
+        const base = { x: f.ink.x - TEXT_PAD, y: f.ink.y - TEXT_PAD, w: f.ink.w + 2 * TEXT_PAD, h: f.ink.h + 2 * TEXT_PAD };
+        const others = lines.filter((r) => !hits(r, { x: f.rect.x + 1, y: f.rect.y + 1, w: f.rect.w - 2, h: f.rect.h - 2 }) && hits(r, clip));
+        // 바로 붙어 있는 글자는 처음부터 조금 걸친다 — 그보다 더 덮지만 않으면 된다
+        const cover = (r, o) => Math.max(0, Math.min(right(r), right(o)) - Math.max(r.x, o.x)) * (hits(r, o) ? 1 : 0);
+        const limit = inside(f.rect, f.home) && f.home.h > base.h + 12 ? f.home : clip;
+        for (let g = max; g > 1.001; g -= 0.05) {
+          for (const ay of [0.5, 1, 0, 0.75, 0.25]) {
+            for (const ax of [0.5, 0, 1, 0.75, 0.25]) {
+              const r = { x: base.x - base.w * (g - 1) * ax, y: base.y - base.h * (g - 1) * ay, w: base.w * g, h: base.h * g };
+              if (inside(r, { x: limit.x + gap, y: limit.y + gap, w: limit.w - 2 * gap, h: limit.h - 2 * gap }, 0) && inside(r, clip, 0) && !others.some((o) => cover(r, o) > cover(base, o) + 0.5)) return { base, to: r, g };
+            }
+          }
+        }
+        return { base, to: base, g: 1 };
+      };
+    };
+
     if (opts.crop) {
-      // 무대에 놓는 조각 — 가리킨 것만 딱 맞게 오린다. 글자가 섞이면 끝이 닿지 않게 여백을 둔다
-      const u = union(found.map((f) => f.rect));
-      const m = found.some((f) => f.text) ? 10 : 0;
-      const x = Math.max(0, u.x - m);
-      const y = Math.max(0, u.y - m);
-      return { clip: { x, y, w: Math.min(innerWidth, right(u) + m) - x, h: bottom(u) + m - y }, marks: [] };
+      // 무대에 놓는 조각 — 첫째가 오릴 카드이고 둘째부터는 그 안에서 표시할 글자다.
+      // 목록의 한 줄만 오리면 제목도 옆 줄도 없는 납작한 띠가 되어 잘못 찍힌 화면으로 보였다 (12/31).
+      // 줄을 가리키면 그 줄이 든 목록을 통째로 오리고, 어느 줄인지는 표시로 알린다
+      const row = boxOf(found[0].el);
+      let card = row;
+      while (card && card !== document.body && !isCard(card)) card = card.parentElement;
+      if (!card || card === document.body) return { problems: ["카드나 목록 안에 있지 않아 조각으로 오릴 수 없음"] };
+      const c = rectOf(card.getBoundingClientRect());
+      if (c.h > c.w * opts.cropMax) return { problems: ["그 카드나 목록이 길어 한 조각으로 오리면 글자가 작아짐"] };
+      const x = Math.max(0, c.x);
+      const clip = { x, y: Math.max(0, c.y), w: Math.min(innerWidth, right(c)) - x, h: c.h };
+      const grow = grower(clip);
+      const near = (r, p) => ({ x: round(r.x - clip.x - p), y: round(r.y - clip.y - p), w: round(r.w + 2 * p), h: round(r.h + 2 * p) });
+      const spots = found.slice(1).filter((f) => inside(f.rect, c)).map((f) => ({ ...near(f.ink, TEXT_PAD), to: near(grow(f, opts.growMax).to, 0), r: 6, text: true, pad: TEXT_PAD, bg: backOf(f.el) }));
+      if (!spots.length && row !== card) spots.push({ ...near(rectOf(row.getBoundingClientRect()), -4), r: 8, text: false });
+      return { clip, marks: spots.map((s) => ({ to: { x: s.x, y: s.y, w: s.w, h: s.h }, ...s })) };
     }
     const maxH = innerWidth * opts.ratioMax;
     const parts = atoms(maxH);
@@ -220,33 +290,15 @@
     const y = Math.max(0, u.y - mTop);
     const clip = { x, y, w: Math.min(innerWidth, right(u) + opts.margin) - x, h: bottom(u) + mBot - y };
 
-    // 가리킨 글자를 키울 자리 — 옆 글자와 그림을 덮지 않고 제 카드 밖으로 나가지 않는 데까지
-    const lines = all.flatMap((t) => t.lines).concat(
-      [...document.querySelectorAll("svg,img,canvas,video")].filter(seen).map((e) => rectOf(e.getBoundingClientRect())).filter((r) => r.w < 200 && r.h < 200),
-    );
-    const grow = (f) => {
-      const pad = { x: 3, y: 3 };
-      const base = { x: f.rect.x - pad.x, y: f.rect.y - pad.y, w: f.rect.w + 2 * pad.x, h: f.rect.h + 2 * pad.y };
-      const others = lines.filter((r) => !hits(r, { x: f.rect.x + 1, y: f.rect.y + 1, w: f.rect.w - 2, h: f.rect.h - 2 }) && hits(r, clip));
-      // 바로 붙어 있는 글자는 처음부터 조금 걸친다 — 그보다 더 덮지만 않으면 된다
-      const cover = (r, o) => Math.max(0, Math.min(right(r), right(o)) - Math.max(r.x, o.x)) * (hits(r, o) ? 1 : 0);
-      const limit = inside(f.rect, f.home) && f.home.h > base.h + 12 ? f.home : clip;
-      for (let g = opts.growMax; g > 1.001; g -= 0.05) {
-        for (const ay of [0.5, 1, 0, 0.75, 0.25]) {
-          for (const ax of [0.5, 0, 1, 0.75, 0.25]) {
-            const r = { x: base.x - base.w * (g - 1) * ax, y: base.y - base.h * (g - 1) * ay, w: base.w * g, h: base.h * g };
-            if (inside(r, { x: limit.x + 2, y: limit.y + 2, w: limit.w - 4, h: limit.h - 4 }, 0) && inside(r, clip, 0) && !others.some((o) => cover(r, o) > cover(base, o) + 0.5)) return { base, to: r };
-          }
-        }
-      }
-      return { base, to: base };
-    };
+    const grow = grower(clip);
+    // 한 화면에서 글자마다 키운 배율이 다르면 들쭉날쭉해 보인다 — 가장 덜 커지는 것에 맞춘다
+    const same = Math.min(opts.growMax, ...found.filter((f) => f.text).map((f) => grow(f, opts.growMax).g));
     const rel = (r) => ({ x: round(r.x - clip.x), y: round(r.y - clip.y), w: round(r.w), h: round(r.h) });
     return {
       clip,
       marks: found.map((f) => {
-        const g = f.text ? grow(f) : { base: f.rect, to: f.rect };
-        return { ...rel(g.base), to: rel(g.to), r: f.radius, text: f.text };
+        const g = f.text ? grow(f, same) : { base: f.rect, to: f.rect };
+        return { ...rel(g.base), to: rel(g.to), r: f.radius, text: f.text, ...(f.text ? { pad: TEXT_PAD, bg: backOf(f.el) } : {}) };
       }),
     };
   };
