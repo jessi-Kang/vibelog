@@ -141,7 +141,7 @@ export function TermTip({ note, children }: { note: string; children?: ReactNode
           }
         }}
         className={`cursor-pointer underline decoration-dotted decoration-1 underline-offset-[3px] transition-colors duration-150 ${
-          open ? "text-accent decoration-accent" : "text-ink decoration-muted hover:decoration-ink"
+          open ? "text-accent decoration-accent" : "text-inherit decoration-muted hover:text-ink hover:decoration-ink"
         }`}
       >
         {children}

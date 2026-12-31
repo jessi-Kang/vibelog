@@ -11,7 +11,7 @@ import remarkGfm from "remark-gfm";
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { MediaLightbox, type LightboxMedia } from "@/components/lightbox";
 import { T, useLang } from "@/components/lang";
-import { AlertNote, ChevronDown, SEG_WRAP, SubBar, segBtn } from "@/components/ui";
+import { AlertNote, ChevronDown, PROSE_LINK, SEG_WRAP, SubBar, segBtn } from "@/components/ui";
 import type { DesignDoc, DocImage } from "@/lib/design-docs";
 import { FIGURE_WIDTHS } from "@/lib/design-figure-widths";
 
@@ -355,7 +355,7 @@ function mdComponents(strips: DocImage[][], figures: Record<string, DocImage>, p
     strong: ({ children }) => <strong className="font-bold text-ink">{children}</strong>,
     a: ({ href, children }) =>
       href && /^https:\/\//.test(href) ? (
-        <a href={href} target="_blank" rel="noopener nofollow" className="text-accent underline decoration-line-strong underline-offset-2 [overflow-wrap:anywhere]">
+        <a href={href} target="_blank" rel="noopener nofollow" className={`${PROSE_LINK} [overflow-wrap:anywhere]`}>
           {children}
         </a>
       ) : (
