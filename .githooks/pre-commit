@@ -21,10 +21,15 @@ fi
 # 다른 글을 언급한 자리에 링크가 빠졌거나 없는 글로 가는 것을 막는다 (scripts/post-links.ts, 12/31)
 link_files=$(git diff --cached --name-only --diff-filter=AM | grep -E '^content/(devlog|channel|lab)/.*\.md$')
 if [ -n "$link_files" ]; then
+  # 한국에서 인사를 나누는 날의 글에 인사가 있는지 본다 (scripts/greeting.ts)
+  npx --no-install tsx scripts/greeting.ts $link_files || exit 1
   npx --no-install tsx scripts/post-links.ts $link_files || exit 1
 fi
 if git diff --cached --name-only --diff-filter=AM | grep -qE '^(scripts|lib)/post-links\.ts$'; then
   npx --no-install tsx scripts/post-links.ts --test || exit 1
+fi
+if git diff --cached --name-only --diff-filter=AM | grep -qE '^scripts/greeting\.ts$'; then
+  npx --no-install tsx scripts/greeting.ts --test || exit 1
 fi
 # 글마다 되풀이되는 첫 문단(채널 소개, "~에 ~를 올렸습니다"로 시작하기, 지난 글과 같은 문장)을 막는다 (scripts/repeat-intro.ts, 12/28)
 repeat_files=$(git diff --cached --name-only --diff-filter=AM | grep -E '^content/(devlog|channel|lab)/.*\.md$')

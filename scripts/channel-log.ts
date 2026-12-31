@@ -38,6 +38,7 @@ import { mergeUnclear, styleUnclear } from "./readability";
 import { recentDevlogShapes, repeatWriteBlock } from "./recent-shapes";
 import { recentOpenings } from "./repeat-intro";
 import { titleWriteBlock } from "./post-shape";
+import { withGreeting } from "./greeting";
 import { linkBlock, POST_LINK_RULE } from "./post-links";
 import { checkSafety, SafetyBlockError } from "./safety";
 import { holdLine, holdPost, publishHits } from "./style-hold";
@@ -252,7 +253,7 @@ AI로 콘텐츠를 만들고 올리는 일을 기록합니다.
   비슷함과 판정 없는 값에는 판정 표시를 하지 않습니다.
 "## 다음 할 것" — 의도나 기록에서 다음에 해 볼 것이 보이면 한두 문장. 없으면 섹션을 뺍니다.
   비교할 게시물이 아직 적으면 숫자만 적고 끝내지 않고, 판단하기 이르다는 것과 그동안 무엇을 해 볼지를 솔직하게 말합니다.
-  글을 올리는 날이 명절이나 기념일이고 게시물도 그날 이야기면 마지막에 짧은 인사를 한 번 해도 됩니다(이때만 느낌표를 씁니다).
+  명절이나 연말연시 인사는 글을 저장할 때 끝에 저절로 붙으므로 따로 쓰지 않아도 됩니다(scripts/greeting.ts).
   소제목은 대상의 이름만, 할 일은 본문에서 한 번만 씁니다.
 영어(en)는 "## What I did", "## Why", "## Reactions", "## Next up". 영어판도 같은 자리에 같은 표시를 씁니다.
 
@@ -550,7 +551,9 @@ export function channelPostText(slug: string, date: string, name: string, platfo
       : []),
     "---",
   ].join("\n");
-  return `${fm}\n\n${d.ko.trim()}\n\n<!-- en -->\n\n${d.en.trim()}\n`;
+  // 인사를 나누는 날이면 글 끝에 그날 인사를 붙인다 (scripts/greeting.ts)
+  const body = withGreeting(d, date, slug);
+  return `${fm}\n\n${body.ko.trim()}\n\n<!-- en -->\n\n${body.en.trim()}\n`;
 }
 
 function saveFile(slug: string, date: string, name: string, platform: string, d: GeneratedDevlog, records: StoredChannelRecord[], captionsEn: string[], reactions: ReactionItem[], reactionCaptionsEn: string[], worklog: StoredChannelRecord[], worklogEn: string[]): void {
