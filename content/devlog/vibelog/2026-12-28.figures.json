@@ -2,8 +2,8 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "제가 남긴 커밋은 9일 전이고 그 뒤로 자동 수집 커밋만 올라와서, 마지막 푸시 기준으로는 오늘, 제 커밋 기준으로는 9일 전이 되는 시간선",
-  "altEn": "A timeline where my last commit was 9 days ago and only automatic data commits came after, so the last push says today while my commit says 9 days ago",
+  "alt": "제가 작업한 것은 9일 전이고 그 뒤로는 자동으로 모은 데이터만 올라와서, 마지막으로 올라온 날로 계산하면 오늘, 제가 작업한 날로 계산하면 9일 전이 되는 시간선",
+  "altEn": "A timeline where I last worked 9 days ago and only automatic data arrived after that, so the last upload says today while my last work says 9 days ago",
   "caption": "",
   "captionEn": "",
   "node": {
@@ -16,7 +16,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "마지막 푸시와 제가 남긴 마지막 커밋이 가리키는 날짜가 다릅니다"
+     "text": "마지막으로 데이터가 올라온 날과 제가 작업한 날이 다릅니다"
     },
     {
      "tag": "text",
@@ -27,7 +27,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "제 커밋"
+     "text": "제 작업"
     },
     {
      "tag": "text",
@@ -39,7 +39,7 @@
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "자동 수집 커밋"
+     "text": "자동으로 올라온 데이터"
     },
     {
      "tag": "line",
@@ -152,7 +152,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "마지막 푸시: 오늘"
+     "text": "마지막으로 올라온 날: 오늘"
     },
     {
      "tag": "text",
@@ -174,7 +174,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "제 커밋: 9일 전"
+     "text": "제가 작업한 날: 9일 전"
     }
    ]
   },
@@ -188,7 +188,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "The last push and my last commit point to different dates"
+     "text": "The last upload and my last work point to different dates"
     },
     {
      "tag": "text",
@@ -199,7 +199,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "my commit"
+     "text": "my work"
     },
     {
      "tag": "text",
@@ -211,7 +211,7 @@
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "auto data commits"
+     "text": "automatic data"
     },
     {
      "tag": "line",
@@ -323,7 +323,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "last push: today"
+     "text": "last upload: today"
     },
     {
      "tag": "text",
@@ -345,397 +345,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "my commit: 9 days ago"
-    }
-   ]
-  }
- },
- {
-  "section": "did",
-  "after": 6,
-  "alt": "제목이 가리키는 화면 이름으로 사진을 먼저 찾고, 없으면 밤 자동 실행은 실행 기록에 적은 뒤 글을 올리고 세션에서 쓴 글은 커밋에서 막히는 흐름",
-  "altEn": "A flow where photo selection first looks for the screen named by the title; if it's missing, the nightly run notes it in the run log and still publishes, while session posts are blocked at commit",
-  "caption": "",
-  "captionEn": "",
-  "node": {
-   "tag": "svg",
-   "attrs": {
-    "viewBox": "0 0 390 280",
-    "role": "img"
-   },
-   "children": [
-    {
-     "tag": "title",
-     "attrs": {},
-     "text": "제목이 가리키는 화면을 못 찾았을 때 밤 실행과 세션 글이 다르게 처리됩니다"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "20",
-      "y": "20",
-      "width": "350",
-      "height": "36",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)",
-      "stroke-width": "1"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "195",
-      "y": "43",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "제목이 가리키는 화면 이름"
-    },
-    {
-     "tag": "path",
-     "attrs": {
-      "d": "M195 58 L195 81 M189 75 L195 81 L201 75",
-      "fill": "none",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "1.5",
-      "stroke-linecap": "round"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "20",
-      "y": "84",
-      "width": "350",
-      "height": "36",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-accent)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "195",
-      "y": "107",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "사진 고를 때 그 화면부터 찾기"
-    },
-    {
-     "tag": "path",
-     "attrs": {
-      "d": "M195 120 L195 146 M102 146 L288 146 M102 146 L102 161 M96 155 L102 161 L108 155 M288 146 L288 161 M282 155 L288 161 L294 155",
-      "fill": "none",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "1.5",
-      "stroke-linecap": "round"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "205",
-      "y": "140",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "없으면"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "20",
-      "y": "164",
-      "width": "165",
-      "height": "60",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)",
-      "stroke-width": "1"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "102",
-      "y": "188",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "밤 자동 실행"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "102",
-      "y": "210",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "실행 기록에 적기"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "205",
-      "y": "164",
-      "width": "165",
-      "height": "60",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-warn)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "288",
-      "y": "188",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "세션에서 쓴 글"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "288",
-      "y": "210",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-warn)"
-     },
-     "text": "커밋에서 막힘"
-    },
-    {
-     "tag": "path",
-     "attrs": {
-      "d": "M102 226 L102 245 M96 239 L102 245 L108 239",
-      "fill": "none",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "1.5",
-      "stroke-linecap": "round"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "102",
-      "y": "266",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "글은 올라감"
-    }
-   ]
-  },
-  "nodeEn": {
-   "tag": "svg",
-   "attrs": {
-    "viewBox": "0 0 390 280",
-    "role": "img"
-   },
-   "children": [
-    {
-     "tag": "title",
-     "attrs": {},
-     "text": "When the screen named by the title is missing, the nightly run and session posts are handled differently"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "20",
-      "y": "20",
-      "width": "350",
-      "height": "36",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)",
-      "stroke-width": "1"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "195",
-      "y": "43",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "screen named by the title"
-    },
-    {
-     "tag": "path",
-     "attrs": {
-      "d": "M195 58 L195 81 M189 75 L195 81 L201 75",
-      "fill": "none",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "1.5",
-      "stroke-linecap": "round"
-     }
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "20",
-      "y": "84",
-      "width": "350",
-      "height": "36",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-accent)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "195",
-      "y": "107",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "photo step looks for it first"
-    },
-    {
-     "tag": "path",
-     "attrs": {
-      "d": "M195 120 L195 146 M102 146 L288 146 M102 146 L102 161 M96 155 L102 161 L108 155 M288 146 L288 161 M282 155 L288 161 L294 155",
-      "fill": "none",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "1.5",
-      "stroke-linecap": "round"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "205",
-      "y": "140",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "if missing"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "20",
-      "y": "164",
-      "width": "165",
-      "height": "60",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-line-strong)",
-      "stroke-width": "1"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "102",
-      "y": "188",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "nightly run"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "102",
-      "y": "210",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "noted in run log"
-    },
-    {
-     "tag": "rect",
-     "attrs": {
-      "x": "205",
-      "y": "164",
-      "width": "165",
-      "height": "60",
-      "rx": "6",
-      "fill": "var(--color-panel)",
-      "stroke": "var(--color-warn)",
-      "stroke-width": "1.5"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "288",
-      "y": "188",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-muted)"
-     },
-     "text": "session posts"
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "288",
-      "y": "210",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-warn)"
-     },
-     "text": "blocked at commit"
-    },
-    {
-     "tag": "path",
-     "attrs": {
-      "d": "M102 226 L102 245 M96 239 L102 245 L108 239",
-      "fill": "none",
-      "stroke": "var(--color-muted)",
-      "stroke-width": "1.5",
-      "stroke-linecap": "round"
-     }
-    },
-    {
-     "tag": "text",
-     "attrs": {
-      "x": "102",
-      "y": "266",
-      "text-anchor": "middle",
-      "font-family": "var(--font-sans)",
-      "font-size": "15",
-      "fill": "var(--color-ink-soft)"
-     },
-     "text": "post still goes up"
+     "text": "my work: 9 days ago"
     }
    ]
   }
