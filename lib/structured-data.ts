@@ -9,7 +9,7 @@
 import type { DevlogEntry } from "./content";
 import { postPath } from "./post-id";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
-import { plainTerms } from "./term-marker";
+import { termsOnly } from "./term-marker";
 
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -57,7 +57,7 @@ export function postGraph(d: DevlogEntry, parentName: string) {
   const url = `${SITE_URL}${postPath(d)}`;
   const parent = parentOf(d, parentName);
   const section = d.channel ? "채널로그" : d.lab ? "랩로그" : "데브로그";
-  const summary = d.summary ? plainTerms(d.summary) : undefined;
+  const summary = d.summary ? termsOnly(d.summary) : undefined;
   return {
     "@context": "https://schema.org",
     "@graph": [

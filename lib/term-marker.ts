@@ -7,8 +7,9 @@
  * "열었고(로그인 없이도 낼 수 있습니다)"처럼 용어 설명이 아닌 괄호가 많다. 그래서 글 모델이
  * 용어 설명만 이 표시로 쓰고, 화면은 이 표시만 말풍선으로 그린다.
  *
- * 말풍선을 못 띄우는 자리(글 목록 요약·RSS·링크 미리보기 카드·쇼츠 대본·삽화의 재료·
- * 읽기 검사)는 `plainTerms`로 괄호 표기로 되돌려 쓴다.
+ * 요약과 설명(글 목록·RSS·링크 미리보기 카드·구조화 데이터·프로젝트 설명)은 `termsOnly`로 용어만 남긴다 —
+ * 한 문장에 괄호 설명이 끼면 길어져 읽히지 않는다. 모델에 넘기는 재료(쇼츠 대본·삽화·읽기 검사)는
+ * `plainTerms`로 괄호 표기로 되돌려 쓴다.
  */
 
 import { stripPostLinks } from "./post-links";
@@ -48,7 +49,7 @@ export function plainTerms(s: string): string {
   });
 }
 
-/** 표시를 지우고 용어만 남긴다 — 제목처럼 괄호도 넣기 어려운 자리 */
+/** 표시를 지우고 용어만 남긴다 — 제목, 요약, 설명처럼 짧게 읽히는 자리 */
 export function termsOnly(s: string): string {
   return stripHighlights(stripPostLinks(s)).replace(TERM_RE, (_, term: string) => term.trim());
 }
