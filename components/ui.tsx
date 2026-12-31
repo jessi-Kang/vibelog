@@ -580,6 +580,10 @@ export function AlertNote({ children, className = "" }: { children: ReactNode; c
   );
 }
 
+/** 줄글 속 링크 (12/31, 시안 A안) — 글자색은 본문 그대로 두고 민트 밑줄로만 알린다. 글자색까지 바꾸면
+ *  한 문단에서 링크, 용어, 형광펜이 저마다 다른 색이 되어 형광펜이 묻혔다. 글 본문(.post-body)도 같은 모양이다 */
+export const PROSE_LINK = "text-inherit underline decoration-accent decoration-1 underline-offset-4 transition-colors duration-150 hover:text-ink";
+
 /**
  * 팝업과 목록 끝의 작은 버튼 (12/30) — 보이는 크기는 32px, 누르는 영역은 `.hit`이 44px로 넓힌다.
  * 버튼 자체를 44px로 그리면 옆의 12–15px 글보다 버튼이 먼저 보였다. 나란히 둘 때는 12px 띄워 넓힌 영역이 겹치지 않게 한다.

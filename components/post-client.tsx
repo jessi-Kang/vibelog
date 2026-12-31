@@ -231,7 +231,7 @@ function Md({ children, highlight = false, em, h3Id }: { children: string; highl
     [em, h3Id],
   );
   return (
-    <div className="post-body text-md leading-[1.75] text-ink-soft [&_h3]:m-0 [&_h3]:pt-6 [&_h3]:text-md [&_h3]:font-bold [&_h3]:text-ink [&_a]:text-accent [&_a]:underline [&_a]:decoration-accent/40 [&_a]:underline-offset-4 [&_a:hover]:decoration-accent [&_code]:rounded-sm [&_code]:bg-panel2 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[.9em] [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5">
+    <div className="post-body text-md leading-[1.75] text-ink-soft [&_h3]:m-0 [&_h3]:pt-6 [&_h3]:text-md [&_h3]:font-bold [&_h3]:text-ink [&_a]:text-inherit [&_a]:underline [&_a]:decoration-accent [&_a]:decoration-1 [&_a]:underline-offset-4 [&_a]:transition-colors [&_a]:duration-150 [&_a:hover]:text-ink [&_code]:rounded-sm [&_code]:bg-panel2 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[.9em] [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5">
       <ReactMarkdown
         remarkPlugins={plugins}
         components={comps}

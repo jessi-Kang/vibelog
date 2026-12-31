@@ -12,7 +12,7 @@ import type { AnchorHTMLAttributes } from "react";
 import { DocLayout } from "@/components/doc-layout";
 import { PageContainer } from "@/components/page-container";
 import { T } from "@/components/lang";
-import { Arrow } from "@/components/ui";
+import { Arrow, PROSE_LINK } from "@/components/ui";
 import { PublishAt } from "@/components/private-data";
 import { VisibilityToggle } from "@/components/visibility-toggle";
 import { ShareButton } from "@/components/share";
@@ -31,7 +31,7 @@ const kstDay = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000)
 const md = {
   a: ({ node: _node, href, children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { node?: unknown }) =>
     allowedPostLink(href) ? (
-      <a {...rest} href={href} className="text-accent underline decoration-line-strong underline-offset-2">
+      <a {...rest} href={href} className={PROSE_LINK}>
         {children}
       </a>
     ) : (
