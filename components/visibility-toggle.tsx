@@ -240,16 +240,15 @@ export function VisibilityToggle({
 }
 
 /**
- * 숨김 상태 표시 — 글자 줄에 서는 감은 눈 (12/31). 누르는 버튼이 아닌 자리는 모두 이것을 쓴다.
- * 기준은 옆 글자의 잉크 가운데(기준선에서 0.35em 위)다. 아이콘을 글자처럼 같은 줄에 앉히고 그 높이에 가운데를 맞춘다.
- * 줄 상자 가운데에 맞추거나 기준선에 그냥 올려 두면 아이콘이 옆 글자보다 떠 보였다.
+ * 숨김 상태 표시 — 글자 줄에 놓는 감은 눈 (12/31). 누르는 버튼이 아닌 자리는 모두 이것을 쓴다.
+ * 기준은 옆 글자의 실제 높이 가운데(한글과 숫자 모두 기준선에서 0.385em 위)다.
+ * 눈을 그림(svg)이 아니라 한 글자짜리 폰트로 그린다 — 브라우저가 글자와 그림의 세로 위치를 따로 반올림해서,
+ * 그림으로 두면 같은 코드라도 줄마다 위아래로 0.5px씩 다르게 어긋났다. 크기도 옆 글자를 따른다(1.1em).
  */
-export function HiddenMark({ label, size = 14, children, className = "" }: { label: string; size?: number; children?: ReactNode; className?: string }) {
+export function HiddenMark({ label, children, className = "" }: { label: string; children?: ReactNode; className?: string }) {
   return (
     <span role="img" aria-label={label} title={label} className={`shrink-0 whitespace-nowrap text-danger ${className}`}>
-      <span className="inline-block" style={{ verticalAlign: `calc(0.35em - ${size / 2}px)`, height: size, width: size }}>
-        <EyeOff size={size} />
-      </span>
+      <span aria-hidden="true" className="font-normal not-italic leading-[0] tracking-normal [font-family:vl-eye]">{"\uE000"}</span>
       {children}
     </span>
   );

@@ -4,6 +4,12 @@
    JetBrains Mono(OFL)의 라틴 파일을 그대로 두고, 영문 대소문자와 숫자에만 쓰이게 범위를 좁혔다.
    띄어쓰기·문장부호·한글은 다음 폰트인 Noto Sans KR이 그린다.
    사이트 전체에 쓰니 눈이 피로해 통계 자리에만 남겼다 */
+/* 감은 눈 한 글자 (숨김 표시, components/visibility-toggle.tsx HiddenMark) — scripts/eye-off-font.py가 만든다 */
+@font-face {
+  font-family: "vl-eye";
+  src: url("data:font/woff2;base64,d09GMgABAAAAAAIsAAoAAAAAA7AAAAHjAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAqCWIIyATYCJAMGCwYABCAFXQcqG8wCCB4D7sYrCK6oiUquMMnzjYf+7/+358y8/ye7VGBpywvwaf4VDi1P8FqJ3Z/WfW//wUqCZvYENlGNSGJFoxIAzG70VFtrCtJ4QbBUkJ2Pmz6ewGzm5/pG3yf0wZ9uU5WiJxhU2JDunitoq7LsiEoYKY1sgU/3gF4v3/4LyX+/BHeWaEgcpcBR6VBK0BuGHuoCAtI65fBL/ybKBepBiZ/Gr76+oAGskjqeFLRRXV1+rXYrrufFtdy92+uMxfgE1xfwnZJkbX99fXNLQwNfyR1gamAqQceoLp/7yKm2t3cHNFt8S6YnKYexmLGW2yy3I7dj0sVUsiU3IHeyZ/Hu4nSBUAMf4q1jyg//wXFccftvXG8hsbGqkqur89+Mjs3N7U3dihUn2MVZk1Wegp42WV6WB0QB1/24hHjHZ8JU12Qgcycz10LJMRLTstNeRvjjYivLWKTlqRfLwJifX4mBZjMbTcPAaD0BnlR1OQd7CfFmDRnkojFE4fT2loQIAIHg577xxo9N75U+qe7g74aLxobbsJAP+QwgNWl2Q0m9UIh3jAA8CACs0uYLdURjTeVRgDBm1dxMjKUoBghLK0lq1u6Olg/JCHmY9QyQKpq8VxlCuAgRJkW0AIkoVGi+11VCMkIAAA==") format("woff2");
+  font-display: block;
+}
 @font-face {
   font-family: "VL Mono Alnum";
   src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
