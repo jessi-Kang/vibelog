@@ -10,14 +10,14 @@ import { publicResearch } from "@/lib/lab-sources";
 import { postPath } from "@/lib/post-id";
 import { projectName } from "@/lib/project-name";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
-import { plainTerms } from "@/lib/term-marker";
+import { termsOnly } from "@/lib/term-marker";
 
 export const dynamic = "force-static";
 
 // 한 줄에 들어갈 값 — 줄바꿈·제어문자를 지운다 (모델이 쓴 제목·요약이 들어온다)
 // eslint-disable-next-line no-control-regex
 const line = (s: string) =>
-  plainTerms(s)
+  termsOnly(s)
     .replace(/[\u0000-\u001F\u007F\u2028\u2029]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();

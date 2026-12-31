@@ -554,9 +554,10 @@ export function PostClient({
       )}
       {/* 공유·눈 아이콘은 제목 첫 줄 오른쪽에만 자리를 차지한다 — 옆 칸으로 두던 때는 제목이 세 줄로
           꺾이면 아이콘이 없는 아래 줄까지 아이콘 칸 폭만큼 좁아져 오른쪽이 비었다 (12/18).
-          float 칸 높이를 제목 한 줄(1lh)로 두고 아이콘을 그 줄의 세로 가운데에 놓는다 */}
+          float 칸 높이를 제목 한 줄(1lh)로 두고 아이콘을 그 줄 글자의 가운데에 놓는다
+          — 글자는 줄 상자 가운데보다 0.086em 아래에 앉아 그만큼 내린다 (12/31) */}
       <div className="flow-root text-xl leading-[1.3]">
-        {titleAside && <div className="float-right -mr-[7px] ml-3 flex h-[1lh] items-center">{titleAside}</div>}
+        {titleAside && <div className="relative top-[0.086em] float-right -mr-[7px] ml-3 flex h-[1lh] items-center">{titleAside}</div>}
         <h1 className="m-0 font-bold tracking-[-.01em]">
           {en && post.titleEn ? post.titleEn : post.title}
         </h1>
@@ -1040,7 +1041,8 @@ export function PostClient({
                 const { type, text } = splitType(msg);
                 return (
                   <div className={`flex items-baseline gap-2.5 text-sm leading-normal ${kid ? "py-1" : ""}`}>
-                    <span className={`w-[6ch] flex-none font-mono text-xs ${typeCls(type)}`}>{type}</span>
+                    {/* 타입 규칙 전의 커밋과 병합 커밋은 타입이 없다 — 빈 칸을 두지 않고 제목을 줄 맨 앞에서 시작한다 */}
+                    {type && <span className={`w-[6ch] flex-none font-mono text-xs ${typeCls(type)}`}>{type}</span>}
                     <span className="min-w-0 text-ink-soft">
                       {text}
                       {tail(tailText, sha)}

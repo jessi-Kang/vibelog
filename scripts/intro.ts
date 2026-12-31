@@ -41,7 +41,7 @@ import { holdLine, holdPost, publishHits } from "./style-hold";
 import { generateFigures } from "./figures";
 import { getOwner, githubClient } from "./collect";
 import { parseSections, includeHiddenProjects } from "../lib/content";
-import { plainTerms } from "../lib/term-marker";
+import { plainTerms, termsOnly } from "../lib/term-marker";
 import { pickIcon } from "./icons";
 import type { ProjectIcon } from "../lib/project-icon";
 import { firstSentence } from "../lib/project-name";
@@ -298,7 +298,7 @@ ${FLAVOR_RULE}
 아래에 붙어서, "아파트 감별사는 …"으로 시작하면 이름이 두 번 나옵니다 (10/17 5개를 고쳤습니다).
   ✗ "아파트 감별사는 진짜 아파트 이름과 AI가 지은 이름을 가려내는 데일리 퀴즈입니다."
   ○ "진짜 아파트 이름과 AI가 지은 이름을 가려내는 데일리 퀴즈입니다."
-영어(aboutEn)도 이름 없이 "A daily quiz where …"처럼 씁니다. 60자 안팎. 위 "공개하지 않는 것"을 똑같이 지킵니다. 용어 설명 표시는 쓰지 않습니다.
+영어(aboutEn)도 이름 없이 "A daily quiz where …"처럼 씁니다. 60자 안팎. 위 "공개하지 않는 것"을 똑같이 지킵니다. 용어 설명 표시도, 괄호로 푼 설명도 쓰지 않습니다.
 
 ## 한 줄 (line)
 글 제목 아래 상자에 두는, 폰에서 한 줄에 다 들어가는 짧은 설명입니다. about과 같은 내용을 명사로 맺습니다
@@ -524,7 +524,7 @@ function writeOneLine(repo: string, it: Intro): void {
   const projects: { slug: string; aboutFromRepo?: boolean }[] = JSON.parse(fs.readFileSync(PROJECTS_FILE, "utf8"));
   if (projects.find((p) => p.slug === repo)?.aboutFromRepo) return;
   const lines = JSON.parse(fs.readFileSync(ONE_LINES_FILE, "utf8"));
-  lines[repo] = { of: firstSentence(plainTerms(it.about)), ko: plainTerms(it.line.ko), en: plainTerms(it.line.en) };
+  lines[repo] = { of: firstSentence(termsOnly(it.about)), ko: termsOnly(it.line.ko), en: termsOnly(it.line.en) };
   fs.writeFileSync(ONE_LINES_FILE, JSON.stringify(lines, null, 2) + "\n");
 }
 
@@ -571,8 +571,8 @@ export function saveIntroMeta(repo: string, it: Intro): void {
   // 설명 한 줄은 글 제목 아래에 그냥 글자로 붙는다 — 표시가 섞였으면 괄호 표기로
   // 만든 사람이 고친 GitHub 설명을 쓰는 프로젝트는 그대로 둔다 (lib/project-about.ts)
   if (!p.aboutFromRepo) {
-    p.about = plainTerms(it.about);
-    p.aboutEn = plainTerms(it.aboutEn);
+    p.about = termsOnly(it.about);
+    p.aboutEn = termsOnly(it.aboutEn);
   }
   if (it.icon) p.icon = it.icon;
   fs.writeFileSync(PROJECTS_FILE, JSON.stringify(list, null, 2) + "\n");

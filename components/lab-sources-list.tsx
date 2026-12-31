@@ -17,7 +17,7 @@ import { useShownNotes, type LabNote } from "./lab-note-card";
 import { MarkBoxes } from "./mark-boxes";
 import { ResearchMark } from "./lab-research-card";
 import { PublishAt, usePrivate } from "./private-data";
-import { EyeOff, VisibilityToggle } from "./visibility-toggle";
+import { HiddenMark, VisibilityToggle } from "./visibility-toggle";
 import { MediaLightbox, type LightboxMedia } from "./lightbox";
 import { useLang } from "./lang";
 import { byOrder, useSourceView } from "./source-view";
@@ -206,12 +206,11 @@ export function LabNotesList({ topic, notes: publicNotes }: { topic: string; not
             >
               <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted">
                 {showTool && n.tool && <span className="font-sans text-xs font-bold text-ink-soft">{n.tool}</span>}
-                <span className="font-mono text-2xs tabular-nums">{day(n.at)}</span>
-                {n.hidden && (
-                  <span role="img" aria-label={en ? "Hidden note" : "숨긴 메모"}>
-                    <EyeOff size={14} />
-                  </span>
-                )}
+                {/* 눈은 날짜와 한 덩어리 — 따로 두면 좁은 카드에서 눈만 다음 줄로 떨어진다 */}
+                <span className="whitespace-nowrap text-2xs">
+                  <span className="font-mono tabular-nums">{day(n.at)}</span>
+                  {n.hidden && <HiddenMark label={en ? "hidden note" : "숨긴 메모"} className="ml-2" />}
+                </span>
                 {n.hidden && n.until && <PublishAt at={n.until} />}
               </span>
               <span className="line-clamp-4 font-sans text-sm leading-relaxed text-ink-soft transition-colors duration-150 group-hover:text-ink">

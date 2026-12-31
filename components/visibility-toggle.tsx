@@ -1,7 +1,7 @@
 "use client";
 /**
  * 관리자에게만 보이는 숨김·공개 눈 아이콘 — 프로젝트·채널 이름 옆, 글 제목 줄 끝 (lib/visibility.ts, 시안 B안 12/12).
- * 공개면 눈, 숨김이면 감은 눈(주황). 누르면 반대로 바꾼다.
+ * 공개면 눈, 숨김이면 감은 눈(빨강, 12/31 — 회색과 주황은 공개 상태의 눈이나 삽질 표시와 섞여 바로 눈에 띄지 않았다). 누르면 반대로 바꾼다.
  * 방문자에게는 아무것도 그리지 않는다. 관리자인지는 헤더 종이 이미 묻는 /api/notifications로 안다.
  *
  * 누르면 바로 바뀌지 않는다 — 방문자 페이지는 미리 만들어 두므로, 고친 설정이 커밋되고 배포가 끝나야
@@ -15,7 +15,7 @@
  * 누르면 먼저 확인 창을 띄운다 (12/13) — 눈 아이콘 하나만 보고는 무엇을 숨기거나 공개하는지 알기 어렵고,
  * 잘못 누르면 바로 방문자 화면이 바뀐다. 창에는 대상 이름(`name`)과 방문자 화면에서 달라지는 것 한 가지만 쓴다.
  */
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { VisibilityKind } from "@/lib/visibility";
 import { cachedNotes, fetchNotes } from "./notify-bell";
 import { useLang } from "./lang";
@@ -179,8 +179,8 @@ export function VisibilityToggle({
         } ${
           // 팝업(lg)은 영상·사진 위에 떠서 판이 있어야 보인다. 나머지 자리는 테두리 없이 아이콘만 둔다 (12/18)
           size === "lg"
-            ? shownHidden ? "border-warn/50 text-warn hover:bg-warn-soft" : "border-line-strong text-muted hover:bg-panel2 hover:text-ink"
-            : shownHidden ? "text-warn hover:text-warn/80" : "text-muted hover:text-ink"
+            ? shownHidden ? "border-danger/50 text-danger hover:bg-danger-soft" : "border-line-strong text-muted hover:bg-panel2 hover:text-ink"
+            : shownHidden ? "text-danger hover:text-danger/80" : "text-muted hover:text-ink"
         } ${pending !== null || busy ? "opacity-50" : ""}`}
       >
         {text ? (pending !== null ? (en ? "Publishing" : "공개하는 중") : text) : shownHidden ? <EyeOff size={size === "lg" ? 20 : size === "sm" ? 13 : 16} /> : <Eye size={size === "lg" ? 20 : size === "sm" ? 13 : 16} />}
@@ -239,6 +239,22 @@ export function VisibilityToggle({
   );
 }
 
+/**
+ * 숨김 상태 표시 — 글자 줄에 서는 감은 눈 (12/31). 누르는 버튼이 아닌 자리는 모두 이것을 쓴다.
+ * 기준은 옆 글자의 잉크 가운데(기준선에서 0.35em 위)다. 아이콘을 글자처럼 같은 줄에 앉히고 그 높이에 가운데를 맞춘다.
+ * 줄 상자 가운데에 맞추거나 기준선에 그냥 올려 두면 아이콘이 옆 글자보다 떠 보였다.
+ */
+export function HiddenMark({ label, size = 14, children, className = "" }: { label: string; size?: number; children?: ReactNode; className?: string }) {
+  return (
+    <span role="img" aria-label={label} title={label} className={`shrink-0 whitespace-nowrap text-danger ${className}`}>
+      <span className="inline-block" style={{ verticalAlign: `calc(0.35em - ${size / 2}px)`, height: size, width: size }}>
+        <EyeOff size={size} />
+      </span>
+      {children}
+    </span>
+  );
+}
+
 /** Tabler eye / eye-off (선) */
 function Eye({ size = 16 }: { size?: number }) {
   return (
@@ -248,7 +264,7 @@ function Eye({ size = 16 }: { size?: number }) {
     </svg>
   );
 }
-export function EyeOff({ size = 16 }: { size?: number }) {
+function EyeOff({ size = 16 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" />

@@ -105,7 +105,8 @@ export function CardTitle({
       <h3 className={`m-0 flex min-w-0 items-start gap-2 text-lg ${anon ? "font-medium text-ink-soft" : "font-semibold text-ink"}`}>
         <ProjectIcon icon={anon ? LOCK : icon} size={20} className={`mt-1 flex-none ${anon ? "text-muted" : ""}`} style={anon ? undefined : { color }} />
         <span className="min-w-0 py-0.5 leading-6">{name}</span>
-        {chip}
+        {/* 이름 첫 줄과 같은 줄 높이 — 숨김 표시가 이름 글자 가운데에 선다 */}
+        {chip && <span className="flex-none py-0.5 leading-6">{chip}</span>}
       </h3>
       {kind && <span className="flex-none whitespace-nowrap py-0.5 font-sans text-xs leading-6 text-muted">{kind}</span>}
     </div>
@@ -156,36 +157,48 @@ export type RestItem = {
   track: [string, string];
 };
 
-/** 쉬는 것 목록 — 홈과 메뉴별 목록 페이지가 같이 쓴다. 이름과 마지막 날짜만 두고, 홈에서는 그 사이에 종류를 적는다 */
+/** 쉬는 것 목록 — 홈과 메뉴별 목록 페이지가 같이 쓴다. 이름과 마지막 날짜만 두고, 홈에서는 그 사이에 종류를 적는다.
+ * 넓은 화면(1024부터)은 두 칸이다 (12/31) — 한 줄에 하나씩이면 이름과 날짜 사이가 비고 세로로 길었다. 순서는 카드와 같이 왼쪽,
+ * 오른쪽, 다음 줄이고, 홀수면 마지막 오른쪽 칸을 비운다. 하나뿐이면 줄 전체를 쓴다. 목록 폭이 672px보다 좁은 자리(홈의 왼쪽 칸
+ * 514px)는 넓은 화면에서도 한 칸이다 — 나누면 이름이 두 줄로 꺾여 오히려 길어졌다 */
 export function RestList({ title, items, below }: { title: string; items: RestItem[]; below: boolean }) {
+  const two = items.length > 1;
   return (
-    <Card className={below ? "mt-1.5 p-0" : "p-0"}>
+    <Card className={`@container p-0 ${below ? "mt-1.5" : ""}`}>
       <div className="border-b border-line px-[18px] py-2.5 font-sans text-xs text-muted">{title}</div>
-      {items.map((x, i) => {
-        const row = `flex items-center gap-3 px-[18px] py-3 font-sans text-xs tabular-nums text-muted ${i < items.length - 1 ? "border-b border-line" : ""}`;
-        const body = (
-          <>
-            <span className="flex min-w-0 flex-1 items-center gap-2 font-sans text-base font-medium text-ink-soft">
-              <ProjectIcon icon={x.href ? x.icon : LOCK} size={16} className="flex-none self-center" style={x.href ? { color: x.color } : undefined} />
-              {/* 좁은 화면에서도 자르지 않고 두 줄로 — 말줄임하면 미공개 A와 C가 같은 이름으로 보였다 (12/28) */}
-              <span className="min-w-0 leading-snug">{x.href ? x.name : glueTail(x.name)}</span>
-              {x.chip}
-            </span>
-            {x.kind && <span className="flex-none whitespace-nowrap">{x.kind}</span>}
-            {/* 종류가 있으면 날짜 칸 폭을 정해 두어 종류가 줄마다 같은 자리에서 끝난다 */}
-            <span className={`flex-none whitespace-nowrap text-right ${x.kind ? "min-w-[5.5em]" : ""}`}>{x.when}</span>
-          </>
-        );
-        return x.href ? (
-          <Link key={x.key} href={x.href} {...ev(...x.track)} className={`${row} transition-colors duration-150 hover:bg-panel2`}>
-            {body}
-          </Link>
-        ) : (
-          <div key={x.key} className={row}>
-            {body}
-          </div>
-        );
-      })}
+      <div className={two ? "lg:@2xl:grid lg:@2xl:grid-cols-2" : ""}>
+        {items.map((x, i) => {
+          // 아래 선은 마지막 줄만 빼고 긋는다 — 두 칸이고 짝수면 마지막 줄에 둘이 있다. 세로선은 왼쪽 칸이 맡는다
+          const line = [
+            i < items.length - 1 ? "border-b" : "",
+            two && items.length % 2 === 0 && i === items.length - 2 ? "lg:@2xl:border-b-0" : "",
+            two && i % 2 === 0 ? "lg:@2xl:border-r" : "",
+          ].join(" ");
+          const row = `flex min-w-0 items-center gap-3 border-line px-[18px] py-3 font-sans text-xs tabular-nums text-muted ${line}`;
+          const body = (
+            <>
+              <span className="flex min-w-0 flex-1 items-center gap-2 font-sans text-base font-medium text-ink-soft">
+                <ProjectIcon icon={x.href ? x.icon : LOCK} size={16} className="flex-none self-center" style={x.href ? { color: x.color } : undefined} />
+                {/* 좁은 화면에서도 자르지 않고 두 줄로 — 말줄임하면 미공개 A와 C가 같은 이름으로 보였다 (12/28) */}
+                <span className="min-w-0 leading-snug">{x.href ? x.name : glueTail(x.name)}</span>
+                {x.chip}
+              </span>
+              {x.kind && <span className="flex-none whitespace-nowrap">{x.kind}</span>}
+              {/* 종류가 있으면 날짜 칸 폭을 정해 두어 종류가 줄마다 같은 자리에서 끝난다 */}
+              <span className={`flex-none whitespace-nowrap text-right ${x.kind ? "min-w-[5.5em]" : ""}`}>{x.when}</span>
+            </>
+          );
+          return x.href ? (
+            <Link key={x.key} href={x.href} {...ev(...x.track)} className={`${row} transition-colors duration-150 hover:bg-panel2`}>
+              {body}
+            </Link>
+          ) : (
+            <div key={x.key} className={row}>
+              {body}
+            </div>
+          );
+        })}
+      </div>
     </Card>
   );
 }

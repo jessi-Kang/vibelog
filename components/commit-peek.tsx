@@ -185,7 +185,8 @@ export function CommitPeek({
     const { type, text } = splitType(msg);
     return (
       <>
-        <span className={`w-[6ch] flex-none font-mono text-xs ${typeCls(type)}`}>{type}</span>
+        {/* 타입 규칙 전의 커밋과 병합 커밋은 타입이 없다 — 빈 칸을 두지 않고 제목을 줄 맨 앞에서 시작한다 */}
+        {type && <span className={`w-[6ch] flex-none font-mono text-xs ${typeCls(type)}`}>{type}</span>}
         <span className="min-w-0 text-ink-soft">{text}</span>
       </>
     );

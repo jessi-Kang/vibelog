@@ -171,11 +171,11 @@ function NameMenu({ name, items, label }: { name: ReactNode; items: MenuItem[]; 
 /* ---------- 작은 조각 ---------- */
 
 /** 한글 작은 표시 — 한글 폰트, 높이 19px, 가운데 */
-function Pill({ children, tone }: { children: ReactNode; tone: "accent" | "muted" }) {
+function Pill({ children, tone }: { children: ReactNode; tone: "accent" | "muted" | "danger" }) {
   return (
     <span
       className={`ink-center inline-flex h-[19px] flex-none items-center rounded-xs border px-[7px] [--ink-en:1.5px] text-2xs font-bold leading-none ${
-        tone === "accent" ? "border-accent text-accent" : "border-line-strong text-muted"
+        tone === "accent" ? "border-accent text-accent" : tone === "danger" ? "border-danger/50 text-danger" : "border-line-strong text-muted"
       }`}
     >
       {children}
@@ -257,7 +257,8 @@ function Who({
         <span className={`text-sm font-bold ${c.author.anon ? "font-normal text-muted" : "text-ink"}`}>{name}</span>
       )}
       {c.author.admin && <Pill tone="accent">{en ? "Maker" : "만든 사람"}</Pill>}
-      {c.hidden && <Pill tone="muted">{en ? "Hidden comment" : "숨긴 댓글"}</Pill>}
+      {/* 관리자에게는 다른 숨김 표시와 같은 빨강, 댓글을 쓴 방문자에게는 회색 그대로 */}
+      {c.hidden && <Pill tone={me?.isAdmin ? "danger" : "muted"}>{en ? "Hidden comment" : "숨긴 댓글"}</Pill>}
       <time dateTime={c.createdAt} className="ml-auto flex-none font-mono text-2xs text-muted">
         {kst(c.createdAt)}
       </time>
