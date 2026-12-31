@@ -8,6 +8,7 @@
  *                                          # 바뀌었을 때만 projects.json을 다시 쓴다.
  *                                          # 글·쇼츠·state는 건드리지 않는다 (짧은 주기 배치용)
  */
+import { withGreeting } from "./greeting";
 import { lastWork } from "../lib/last-work";
 import { publishedAt } from "./published-at";
 import { checkDevlogs } from "./check-markdown";
@@ -663,6 +664,8 @@ async function writeDevlog(
       : [],
   ]);
 
+  // 인사를 나누는 날이면 글 끝에 그날 인사를 붙인다 (scripts/greeting.ts)
+  const body = withGreeting({ ko: aligned.ko, en: aligned.en }, date, repo);
   const frontmatter = [
     "---",
     `title: ${JSON.stringify(d.title)}`,
@@ -686,7 +689,7 @@ async function writeDevlog(
   ].join("\n");
   fs.writeFileSync(
     file,
-    `${frontmatter}\n\n${aligned.ko.trim()}\n\n<!-- en -->\n\n${aligned.en.trim()}\n`,
+    `${frontmatter}\n\n${body.ko.trim()}\n\n<!-- en -->\n\n${body.en.trim()}\n`,
   );
 }
 

@@ -39,6 +39,7 @@ import { plainExamples, plainWriteRules } from "./plain-meaning";
 import { mergeUnclear, styleUnclear } from "./readability";
 import { recentDevlogShapes, repeatWriteBlock } from "./recent-shapes";
 import { titleWriteBlock } from "./post-shape";
+import { withGreeting } from "./greeting";
 import { linkBlock, POST_LINK_RULE } from "./post-links";
 import { checkSafety, SafetyBlockError } from "./safety";
 import { publishHits } from "./style-hold";
@@ -520,7 +521,9 @@ export function labPostText(slug: string, date: string, d: GeneratedLab, notes: 
     ...(images.length ? [`images: ${JSON.stringify(images)}`] : []),
     "---",
   ].join("\n");
-  return `${fm}\n\n${d.ko.trim()}\n\n<!-- en -->\n\n${d.en.trim()}\n`;
+  // 인사를 나누는 날이면 글 끝에 그날 인사를 붙인다 (scripts/greeting.ts)
+  const body = withGreeting(d, date, slug);
+  return `${fm}\n\n${body.ko.trim()}\n\n<!-- en -->\n\n${body.en.trim()}\n`;
 }
 
 function isManual(file: string): boolean {
