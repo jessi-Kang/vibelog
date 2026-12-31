@@ -326,8 +326,8 @@
  {
   "section": "fail",
   "after": 2,
-  "alt": "버튼의 보이는 크기는 같지만 누르는 범위가 40픽셀에서 44픽셀로 커진 비교.",
-  "altEn": "The button looks the same size, but its tap area grows from 40 pixels to 44.",
+  "alt": "버튼의 보이는 크기는 같지만 누르는 범위가 더 넓어진 비교.",
+  "altEn": "The button looks the same size, but its tap area is wider.",
   "caption": "",
   "captionEn": "",
   "node": {
@@ -340,7 +340,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "누르는 범위가 40픽셀에서 44픽셀로 커진 비교"
+     "text": "누르는 범위가 넓어진 비교"
     },
     {
      "tag": "text",
@@ -428,7 +428,7 @@
       "font-size": "17",
       "fill": "var(--color-warn)"
      },
-     "text": "40픽셀"
+     "text": "좁음"
     },
     {
      "tag": "text",
@@ -440,7 +440,7 @@
       "font-size": "17",
       "fill": "var(--color-accent)"
      },
-     "text": "44픽셀"
+     "text": "넓음"
     },
     {
      "tag": "text",
@@ -466,7 +466,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "Tap area growing from 40 pixels to 44 pixels"
+     "text": "Tap area getting wider"
     },
     {
      "tag": "text",
@@ -554,7 +554,7 @@
       "font-size": "17",
       "fill": "var(--color-warn)"
      },
-     "text": "40 px"
+     "text": "small"
     },
     {
      "tag": "text",
@@ -566,7 +566,7 @@
       "font-size": "17",
       "fill": "var(--color-accent)"
      },
-     "text": "44 px"
+     "text": "wide"
     },
     {
      "tag": "text",
