@@ -32,6 +32,24 @@ export function splitType(msg: string): { type: string; text: string } {
   return m ? { type: m[1], text: msg.slice(m[0].length) } : { type: "", text: msg };
 }
 
+const MERGE_RE = /^(병합|merge):\s*/i;
+
+/**
+ * 줄 왼쪽 칸의 단어와 제목 (2027-01-01 시안 B안) — 타입이 없으면 병합 커밋은 merge, 나머지는 commit.
+ * 칸을 비우면 제목 앞에 빈칸이 남고, 그 줄만 당기면 섞인 목록에서 제목 시작 자리가 어긋난다.
+ */
+export function rowLabel(msg: string): { label: string; text: string } {
+  const merge = msg.match(MERGE_RE);
+  if (merge) return { label: "merge", text: msg.slice(merge[0].length) };
+  const { type, text } = splitType(msg);
+  return { label: type || "commit", text };
+}
+
+/** 목록에 타입·병합·PR 줄이 하나라도 있나 — 없으면(타입 규칙 전 글) 왼쪽 칸을 두지 않고 제목을 당긴다 */
+export function hasLabels(rows: GitLogRow[], msgOf: (sha: string, msg: string, msgEn?: string) => string): boolean {
+  return rows.some((r) => r.kind === "pull" || rowLabel(msgOf(r.sha, r.msg, r.msgEn)).label !== "commit");
+}
+
 /** 스쿼시 커밋 제목 끝의 "(#65)"를 떼어 번호로 */
 export function splitPrTail(msg: string): { text: string; pr?: number } {
   const m = msg.match(PR_TAIL);

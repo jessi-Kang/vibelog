@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { track } from "@/lib/track";
-import { splitType, type GitLogRow } from "@/lib/git-log-rows";
+import { hasLabels, rowLabel, splitType, type GitLogRow } from "@/lib/git-log-rows";
 import { ChevronDown, TailSpace } from "./ui";
 
 const MAX = 6;
@@ -181,12 +181,12 @@ export function CommitPeek({
   footer?: boolean;
 }) {
   const shown = rows.slice(0, MAX);
+  const labeled = hasLabels(rows, msgOf);
   const line = (msg: string) => {
-    const { type, text } = splitType(msg);
+    const { label, text } = rowLabel(msg);
     return (
       <>
-        {/* 타입 규칙 전의 커밋과 병합 커밋은 타입이 없다 — 빈 칸을 두지 않고 제목을 줄 맨 앞에서 시작한다 */}
-        {type && <span className={`w-[6ch] flex-none font-mono text-xs ${typeCls(type)}`}>{type}</span>}
+        {labeled && <span className={`w-[6ch] flex-none font-mono text-xs ${typeCls(label)}`}>{label}</span>}
         <span className="min-w-0 text-ink-soft">{text}</span>
       </>
     );
