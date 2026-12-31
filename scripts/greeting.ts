@@ -97,8 +97,8 @@ export function withGreeting<T extends { ko: string; en: string }>(d: T, date: s
   };
 }
 
-/** 이 규칙을 정한 날. 그 전 글은 고쳐 올려도 인사를 요구하지 않는다 */
-const SINCE = "2026-12-31";
+/** 첫 글이 올라온 달. 지난 글도 그 날짜의 인사를 넣어 두어서, 고쳐 올릴 때 빠지면 막는다 */
+const SINCE = "2026-09-01";
 
 function missing(file: string): boolean {
   const date = /(\d{4}-\d{2}-\d{2})\.md$/.exec(file)?.[1];

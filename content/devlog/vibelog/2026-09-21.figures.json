@@ -2,8 +2,8 @@
  {
   "section": "did",
   "after": 0,
-  "alt": "고치기 전에는 카드가 화면 밖으로 310픽셀 삐져나왔고, 고친 뒤에는 320픽셀 화면 안에 292픽셀로 들어왔다.",
-  "altEn": "Before the fix a card spilled 310 pixels past the screen; after, it fits in 292 pixels on a 320-pixel screen.",
+  "alt": "고치기 전에는 카드가 화면 밖으로 나갔고, 고친 뒤에는 화면 안에 들어왔다.",
+  "altEn": "Before the fix a card stuck out past the screen; after, it fits inside the screen.",
   "caption": "화면 밖으로 나가던 카드가 화면 안에 들어와요",
   "captionEn": "The card that ran off the screen fits inside it",
   "node": {
@@ -89,7 +89,7 @@
       "font-size": "15",
       "fill": "var(--color-warn)"
      },
-     "text": "310px 밖으로"
+     "text": "화면 밖으로"
     },
     {
      "tag": "text",
@@ -134,7 +134,7 @@
       "font-size": "15",
       "fill": "var(--color-accent)"
      },
-     "text": "292px"
+     "text": "카드"
     },
     {
      "tag": "text",
@@ -145,7 +145,7 @@
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "320px 화면 안"
+     "text": "화면 안"
     }
    ]
   },
@@ -232,7 +232,7 @@
       "font-size": "15",
       "fill": "var(--color-warn)"
      },
-     "text": "310px past edge"
+     "text": "past the edge"
     },
     {
      "tag": "text",
@@ -277,7 +277,7 @@
       "font-size": "15",
       "fill": "var(--color-accent)"
      },
-     "text": "292px"
+     "text": "card"
     },
     {
      "tag": "text",
@@ -288,7 +288,7 @@
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "on 320px screen"
+     "text": "on screen"
     }
    ]
   }
@@ -296,8 +296,8 @@
  {
   "section": "fail",
   "after": 0,
-  "alt": "도구 8개가 적힌 긴 줄이 600픽셀을 넘어 카드를 늘였고, 카드 폭을 화면에 묶자 줄이 말줄임표로 잘렸다.",
-  "altEn": "A line listing 8 tools ran past 600 pixels and stretched the card; capping the card width cut the line with an ellipsis.",
+  "alt": "도구 8개가 적힌 긴 줄이 화면을 넘어 카드를 늘였고, 카드 폭을 화면에 묶자 줄이 말줄임표로 잘렸다.",
+  "altEn": "A line listing 8 tools ran past the screen and stretched the card; capping the card width cut the line with an ellipsis.",
   "caption": "긴 줄이 카드를 늘였고, 폭을 묶으니 줄이 잘렸어요",
   "captionEn": "The long line stretched the card, and capping the width cut it off",
   "node": {
@@ -365,7 +365,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "도구 8개 줄 → 600px 넘음"
+     "text": "도구 8개 줄 → 화면보다 길다"
     },
     {
      "tag": "text",
@@ -467,7 +467,7 @@
       "font-size": "15",
       "fill": "var(--color-ink-soft)"
      },
-     "text": "8 tools → past 600px"
+     "text": "8 tools → past the edge"
     },
     {
      "tag": "text",
