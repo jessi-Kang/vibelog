@@ -105,7 +105,8 @@ export function CardTitle({
       <h3 className={`m-0 flex min-w-0 items-start gap-2 text-lg ${anon ? "font-medium text-ink-soft" : "font-semibold text-ink"}`}>
         <ProjectIcon icon={anon ? LOCK : icon} size={20} className={`mt-1 flex-none ${anon ? "text-muted" : ""}`} style={anon ? undefined : { color }} />
         <span className="min-w-0 py-0.5 leading-6">{name}</span>
-        {chip}
+        {/* 이름 첫 줄과 같은 줄 높이 — 숨김 표시가 이름 글자 가운데에 선다 */}
+        {chip && <span className="flex-none py-0.5 leading-6">{chip}</span>}
       </h3>
       {kind && <span className="flex-none whitespace-nowrap py-0.5 font-sans text-xs leading-6 text-muted">{kind}</span>}
     </div>
