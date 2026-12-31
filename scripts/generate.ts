@@ -16,6 +16,7 @@ import { englishRulesForPrompt } from "./english-style";
 import { plainExamples, plainReviewItems, plainWriteRules } from "./plain-meaning";
 import { recentDevlogShapes, REPEAT_TAG, repeatReviewBlock, repeatWriteBlock } from "./recent-shapes";
 import { titleWriteBlock } from "./post-shape";
+import { linkBlock, POST_LINK_RULE } from "./post-links";
 import { ALL_COMMITS_RULE, FLAVOR_RULE, newsTooLong, headingProblems, openingProblems, SIDE_STORIES_RULE, storyProblems, STRUCTURE_RULE, structureProblems } from "./flavor-rule";
 
 export type { Readability, Unclear };
@@ -267,6 +268,8 @@ ${HEADING_RULE}
 
 ${HIGHLIGHT_RULE}
 
+${POST_LINK_RULE}
+
 ## summary
 글 목록에서 제목 바로 아래 붙는 한 문장(25–45자, "~습니다"나 해요체)입니다. 제목을 다시 말하지
 않습니다 — 제목이 무엇이 달라졌는지 말하니, 요약은 제목이 말하지 않은 것 하나를 씁니다:
@@ -340,11 +343,13 @@ export interface PostContext {
   shapes?: string[];
   /** 모든 갈래의 최근 제목과 많이 쓴 끝맺음 — 발행 전 제목 꼴 검사(scripts/post-shape.ts)에 걸리지 않게 미리 알려 준다 */
   titles?: string;
+  /** 본문에서 언급하면 링크할 수 있는 공개된 글 (scripts/post-links.ts) */
+  links?: string;
 }
 
 /** 글을 쓸 때 넘기는 재료 — 같은 레포의 지난 글 + 모든 프로젝트의 최근 글 첫·끝 문장 */
-export function postContext(recent: PostContext["recent"], date: string): PostContext {
-  return { recent, shapes: recentDevlogShapes(date), titles: titleWriteBlock(date) };
+export function postContext(recent: PostContext["recent"], date: string, repo: string): PostContext {
+  return { recent, shapes: recentDevlogShapes(date), titles: titleWriteBlock(date), links: linkBlock(date, repo) };
 }
 
 function buildUserPrompt(
@@ -371,6 +376,7 @@ function buildUserPrompt(
   }
   if (ctx?.shapes?.length) parts.push(repeatWriteBlock(ctx.shapes, "글"));
   if (ctx?.titles) parts.push(ctx.titles);
+  if (ctx?.links) parts.push(ctx.links);
   if (a.devlogFiles.length > 0) {
     parts.push(
       "## 세션 요약 (devlog/*.md — 가장 신뢰할 만한 재료)",

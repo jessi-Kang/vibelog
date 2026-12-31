@@ -38,6 +38,7 @@ import { mergeUnclear, styleUnclear } from "./readability";
 import { recentDevlogShapes, repeatWriteBlock } from "./recent-shapes";
 import { recentOpenings } from "./repeat-intro";
 import { titleWriteBlock } from "./post-shape";
+import { linkBlock, POST_LINK_RULE } from "./post-links";
 import { checkSafety, SafetyBlockError } from "./safety";
 import { holdLine, holdPost, publishHits } from "./style-hold";
 import { fmtTally, noteUsage, takeUsage } from "./usage";
@@ -278,6 +279,8 @@ ${HIGHLIGHT_RULE}
 - "## 반응" 섹션은 이 형광펜 대신 위 판정 표시(==잘됨==·!!빗나감!!)만 씁니다. 잘됨·빗나감 판정이 하나도 없는 반응 섹션은
   다른 섹션처럼 읽을 곳 하나를 ==구절==로 칠합니다.
 
+${POST_LINK_RULE}
+
 ${STRUCTURE_RULE}
 채널로그의 섹션은 "## 뭘 했나", "## 왜", "## 반응", "## 다음 할 것" 넷입니다. 반응 숫자가 이번 게시물을 바꾼 이유면 "## 반응"이나 "## 왜"가 먼저 올 수 있습니다.
 
@@ -352,6 +355,8 @@ export function buildChannelPrompt(name: string, platform: string, records: Stor
   if (shapes.length) parts.push(repeatWriteBlock(shapes, "글"));
   const titles = titleWriteBlock(date);
   if (titles) parts.push(titles);
+  const links = linkBlock(date, records[0]?.channel ?? "");
+  if (links) parts.push(links);
   records.forEach((r, i) => {
     // 유튜브는 쇼츠·영상, 인스타는 릴스·사진 — 글이 그 플랫폼에서 부르는 이름을 쓰게 한다
     const kind =

@@ -27,6 +27,7 @@ import {
 } from "./generate";
 import { generateFigures } from "./figures";
 import { choosePhotos, collectShots, fmtPhotos, MAX_PER_NIGHT, MAX_PER_POST } from "./photos";
+import { fileLinkProblems } from "./post-links";
 import { bodyBlocks, bodyShotsMissing, titleShotMissing } from "./title-shot";
 import { cleanPhotos, cleanVideos } from "../lib/post-video";
 import { fmtTally, sumTally, takeUsage } from "./usage";
@@ -482,6 +483,10 @@ async function writePhotos(
     // 화면 이름은 적지 않는다 — 실행 기록은 공개다. 빠진 캡처는 아침 세션이 찍어 넣는다 (scripts/title-shot.ts list)
     if (titleShotMissing(devlogPath(a.repo, date)))
       runLines.push({ text: `photos   · ${id} 제목에 나온 화면의 캡처가 없습니다`, textEn: `photos   · ${id} no capture of the screen in the title`, kind: "fail" });
+    // 다른 글을 언급한 자리의 링크 — 문장은 적지 않고 수만 남긴다. 아침 세션이 단다 (scripts/post-links.ts)
+    const links = fileLinkProblems(devlogPath(a.repo, date)).length;
+    if (links)
+      runLines.push({ text: `links    · ${id} 다른 글을 가리키는 링크를 확인할 곳이 ${links}곳 있습니다`, textEn: `links    · ${id} ${links} link${links === 1 ? "" : "s"} to other posts to check`, kind: "fail" });
     const bare = bodyShotsMissing(devlogPath(a.repo, date));
     if (bare)
       runLines.push({ text: `photos   · ${id} 본문이 말하는 화면 ${bare}곳에 캡처가 없습니다`, textEn: `photos   · ${id} ${bare} screen${bare === 1 ? "" : "s"} in the body without a capture`, kind: "fail" });
@@ -808,7 +813,7 @@ async function rewritePosts(arg: string): Promise<void> {
       const input = await screenInput(a);
       console.log(input.line.text);
       if (!input.material) throw new Error("안전 검사로 빼고 나니 글을 쓸 커밋이 모자라다");
-      const devlog = await generateDevlog(input.material, date, postContext(recentPosts(repo, date), date));
+      const devlog = await generateDevlog(input.material, date, postContext(recentPosts(repo, date), date, repo));
       const out = await checkSafety([devlog.title, devlog.titleEn, devlog.summary ?? "", devlog.summaryEn ?? "", devlog.ko, devlog.en].join("\n\n"));
       if (out.flags.length > 0) throw new SafetyBlockError("글", out.flags);
       if (meta.private && devlog.grounding.before !== 0 && devlog.grounding.after !== 0) {
@@ -1122,7 +1127,7 @@ async function main(): Promise<void> {
         runLines.push(input.line);
         if (!input.material) continue; // 걸러 내고 나니 글을 쓸 만큼 안 남았다 — 다음 밤에 다시 본다
         await step.begin("write");
-        const devlog = await generateDevlog(input.material, date, postContext(recentPosts(a.repo, date), date));
+        const devlog = await generateDevlog(input.material, date, postContext(recentPosts(a.repo, date), date, a.repo));
         // 안전 검사 ② — 완성된 글을 발행하기 전에 본다. 걸리면 그날 글을 올리지 않는다
         const out = await checkSafety([devlog.title, devlog.titleEn, devlog.summary ?? "", devlog.summaryEn ?? "", devlog.ko, devlog.en].join("\n\n"));
         if (out.flags.length > 0) throw new SafetyBlockError("글", out.flags);

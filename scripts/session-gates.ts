@@ -7,6 +7,7 @@ import { findEnglishHits } from "./english-style";
 import { headingProblems } from "./flavor-rule";
 import { postShapeHits } from "./post-shape";
 import { repeatIntroHits } from "./repeat-intro";
+import { postLinkProblems } from "./post-links";
 import { highlightGaps, highlightProblems } from "./highlight-gap";
 
 /** 한국어 문체 목록의 "강" 규칙에 걸리면 올리지 않는다 — 세션이 쓴 메모·리서치·글도 밤 실행 글과 같은 검사를 거친다.
@@ -40,4 +41,10 @@ export function highlightGate(what: string, ko: string, en?: string) {
   if (problems.length) throw new Error(`${what}: ${problems.join(", ")} — 강조할 내용을 찾아 칠하고 다시 올린다`);
   const gaps = highlightGaps(ko);
   if (gaps.length) console.log(`${what}에서 형광펜이 없는 긴 섹션: ${gaps.join(", ")} — 강조할 내용이 있는지 다시 읽어 본다 (없으면 그대로 둔다)`);
+}
+
+/** 다른 글을 언급한 자리의 링크(scripts/post-links.ts) — 빠졌거나 없는 글로 가면 올리지 않는다 (12/31) */
+export function postLinkGate(what: string, self: string, ko: string, en?: string) {
+  const problems = postLinkProblems(self, ko, en);
+  if (problems.length) throw new Error(`${what}의 글 링크를 고쳐서 다시 올린다 (목록: npx tsx scripts/post-links.ts list)\n${problems.join("\n")}`);
 }

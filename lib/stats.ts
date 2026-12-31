@@ -100,6 +100,7 @@ const AT_LABEL: Record<string, string> = {
   "post-end-project": "글 끝 프로젝트 링크",
   "post-end-next": "글 끝 최근 데브로그",
   "post-same-source": "글 옆 같은 출처의 다른 날",
+  "post-mention": "글 본문에서 언급한 글",
   "post-about": "글 머리 프로젝트 설명",
   "post-meta-source": "글 머리 출처 이름",
   "post-research": "랩로그 옆 리서치",

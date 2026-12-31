@@ -6,7 +6,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { getDevlogs, inReview, parseDevlogRaw, type DevlogEntry, type LabNoteRef } from "./content";
+import { getDevlogs, inReview, parseDevlogRaw, withPostLinks, type DevlogEntry, type LabNoteRef } from "./content";
 import { hasBlob } from "./channel-store";
 import { LAB_PENDING, listLab, parsePendingPath, readBlobText, readPending, readReviewLogs } from "./lab-blob";
 import { loadResearch, parseResearch, readMinutes, RESEARCH_ID_RE, type LabResearch } from "./lab-research";
@@ -127,7 +127,7 @@ export function forcedPublicNotes(topic: string): LabNoteRef[] {
 /** 검수 중인 랩로그 — Blob에 있는 것. 레포에 reviewUntil이 남은 글(12/13 전 방식)도 같이 센다 */
 export async function reviewLogs(read: () => ReturnType<typeof readReviewLogs> = readReviewLogs): Promise<DevlogEntry[]> {
   const fromBlob = hasBlob()
-    ? (await read().catch(() => [])).map((x) => parseDevlogRaw(x.text, x.topic, `${x.date}.md`, { dayNo: 0, blob: true })).filter((e) => e.lab && e.date)
+    ? (await read().catch(() => [])).map((x) => withPostLinks(parseDevlogRaw(x.text, x.topic, `${x.date}.md`, { dayNo: 0, blob: true }))).filter((e) => e.lab && e.date)
     : [];
   const fromRepo = getDevlogs(undefined, { all: true }).filter((d) => d.lab && inReview(d));
   return [...fromBlob, ...fromRepo.filter((d) => !fromBlob.some((b) => b.repo === d.repo && b.date === d.date))];
