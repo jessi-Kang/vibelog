@@ -4,8 +4,8 @@
   "after": 2,
   "alt": "고치기 전에는 카드가 위, 레포가 아래에 놓여 화살표가 카드에서 레포로 향했고, 고친 뒤에는 레포가 위에서 아래의 카드로 화살표를 보냅니다",
   "altEn": "Before the fix the card sat on top and the arrow ran from the card down to the repo, and after the fix the repo sits on top and sends the arrow down to the card",
-  "caption": "",
-  "captionEn": "",
+  "caption": "홈 카드의 날짜가 어디서 나오는지 말하는 장면이에요",
+  "captionEn": "The scene explaining where a home card's date comes from",
   "node": {
    "tag": "svg",
    "attrs": {
