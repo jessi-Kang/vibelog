@@ -760,17 +760,17 @@ export function parseDevlogRaw(raw: string, r: string, f: string, opts: { dir?: 
       // 채워져 27편 전부에 붙었다. 값이 없는 글은 안 붙인다.
       hasFail: data.failStory === true,
       ...(typeof data.publishedAt === "string" && !Number.isNaN(new Date(data.publishedAt).getTime()) ? { publishedAt: data.publishedAt } : {}),
-      // 요약은 목록·RSS·링크 미리보기 카드에 쓰여 말풍선을 못 띄운다 — 괄호 표기로
+      // 요약은 목록·RSS·링크 미리보기 카드에 쓰여 말풍선을 못 띄운다 — 설명은 빼고 용어만 (괄호로 풀면 한 문장이 길어져 읽히지 않는다)
       // 글 모델이 따로 쓴 요약(frontmatter summary)이 먼저다 — 제목이 말하지 않은 것을
       // 말하라고 시킨 한 문장이다. 없는 글은 "뭘 했나"에서 제목과 다른 첫 문장을 쓴다
       summary:
         typeof data.summary === "string" && data.summary
-          ? plainTerms(data.summary)
-          : firstSentence(sections.did && plainTerms(sections.did), String(data.title ?? "")),
+          ? termsOnly(data.summary)
+          : firstSentence(sections.did && termsOnly(sections.did), String(data.title ?? "")),
       ...(typeof data.summaryEn === "string" && data.summaryEn
-        ? { summaryEn: plainTerms(data.summaryEn) }
+        ? { summaryEn: termsOnly(data.summaryEn) }
         : sectionsEn.did
-          ? { summaryEn: firstSentence(plainTerms(sectionsEn.did), data.titleEn ? String(data.titleEn) : undefined) }
+          ? { summaryEn: firstSentence(termsOnly(sectionsEn.did), data.titleEn ? String(data.titleEn) : undefined) }
           : {}),
       ...(typeof data.commits === "number" ? { commits: data.commits } : {}),
       ...(pulls.length ? { pulls } : {}),

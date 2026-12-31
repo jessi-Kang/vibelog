@@ -15,7 +15,7 @@ import Link from "@/components/intent-link";
 import { captionTitle } from "@/lib/caption-title";
 import { metricLabel } from "@/lib/channel-insights";
 import type { ChannelReaction } from "@/lib/content";
-import { plainTerms, stripHighlights } from "@/lib/term-marker";
+import { termsOnly } from "@/lib/term-marker";
 import { ev, track } from "@/lib/track";
 import { WORKLOG_TYPE_LABEL, type WorklogItem } from "@/lib/worklog";
 import { Peek } from "./commit-peek";
@@ -50,7 +50,7 @@ const md = (at: string) => {
   return Number.isNaN(d.getTime()) ? "" : `${d.getUTCMonth() + 1}/${d.getUTCDate()}`;
 };
 /** 첫 문장 — 작업 기록과 메모는 커밋 제목 같은 한 줄이 따로 없다 */
-const firstSentence = (s: string) => stripHighlights(plainTerms(s)).split(/(?<=[.?!])\s/)[0].trim();
+const firstSentence = (s: string) => termsOnly(s).split(/(?<=[.?!])\s/)[0].trim();
 
 export function sourceGroups({
   en,
