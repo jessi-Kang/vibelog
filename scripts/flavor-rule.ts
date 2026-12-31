@@ -168,6 +168,8 @@ export const FLAVOR_RULE = `## 말투 — 옆 사람에게 말하듯 담백하�
 - 한 일 앞에는 무엇을 위해 했는지를 붙입니다("충분히 설명할 수 있도록 ~"). 중간 행동에서 끊지 않고 그래서 무엇을 하는지까지
   말합니다("문서도 같이 읽고 쓰도록 했습니다").
 - 고친 방법을 늘어놓는 대신 왜 그렇게 정했는지를 말합니다. 다른 방법이 있었는데 고르지 않았으면 그 이유도 말합니다.
+- 앞서 고쳤는데 다시 고친 일은 먼저 고친 것이 어디까지였고 무엇을 그대로 두었는지를 말합니다. 두세 문장이면 충분합니다.
+  고쳤다고만 하면 왜 또 고쳤는지 알 수 없습니다.
 - 이유는 읽거나 쓰는 사람이 겪는 일로 말합니다(이해하기 어려웠다, 읽을 수 없었다).
   결과가 이상하게 나온 일은 무엇처럼 보였다고 빗대지 않고, 무엇을 하다가 그렇게 됐는지를 말합니다("고해상도 그림을 픽셀
   그림으로 바꾸면서 애매하게 해상도가 낮은 그림으로 변환되었거든요"). 재료에 원인이 없으면 겪은 불편만 말합니다.
@@ -367,9 +369,9 @@ export function openingProblems(md: string): { sentence: string; why: string }[]
 export const NEWS_MAX_ITEMS = 5;
 export const NEWS_MAX_SHARE = 1 / 3;
 
-/** 한국어 본문(`<!-- en -->` 앞)을 "그 밖의 소식"과 나머지로 나눠 글자 수와 소식 개수를 센다 */
+/** 한국어 본문(`<!-- en -->` 앞)을 "그 밖의 소식"과 나머지로 나눠 글자 수와 소식 개수를 센다. 용어 설명은 눌러야 보이므로 빼고 센다 */
 export function newsShape(ko: string): { news: number; body: number; items: number } {
-  const text = ko.split("<!-- en -->")[0];
+  const text = ko.split("<!-- en -->")[0].replace(/\[\[([^|\]]*)\|[^\]]*\]\]/g, "$1");
   const m = text.match(/\n## 그 밖의 소식[^\n]*\n/);
   if (!m || m.index === undefined) return { news: 0, body: text.replace(/\s+/g, "").length, items: 0 };
   const before = text.slice(0, m.index);
