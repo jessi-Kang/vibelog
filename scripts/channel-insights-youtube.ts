@@ -184,6 +184,18 @@ async function liveVideos(token: string, tracked: { id: string; at: Date; reel: 
   return out;
 }
 
+/** 공개 상태인 영상 id — 상태를 못 읽으면 빈 목록이라 그 회차는 아무 영상도 적지 않는다 */
+async function publicVideoIds(token: string, ids: string[]): Promise<Set<string>> {
+  if (!ids.length) return new Set();
+  const body = await get(`${DATA}/videos`, { part: "status", id: ids.slice(0, 50).join(","), maxResults: "50" }, token);
+  const out = new Set<string>();
+  for (const it of ((body?.items as Json[]) ?? [])) {
+    const st = it.status as Json | undefined;
+    if (typeof it.id === "string" && st?.privacyStatus === "public") out.add(it.id);
+  }
+  return out;
+}
+
 async function collectChannel(token: string, ch: Json, store: ChannelInsights, day: string, now: Date): Promise<LiveVideo[]> {
   store.platform = "youtube";
   const stats = ch.statistics as Json | undefined;
@@ -207,11 +219,17 @@ async function collectChannel(token: string, ch: Json, store: ChannelInsights, d
   if (typeof uploads !== "string") return [];
   const tracked: { id: string; at: Date; reel: boolean }[] = [];
   const list = await get(`${DATA}/playlistItems`, { part: "contentDetails", playlistId: uploads, maxResults: "50" }, token);
-  for (const it of ((list?.items as Json[]) ?? [])) {
+  const items = (list?.items as Json[]) ?? [];
+  // 채널 주인 토큰으로 읽는 업로드 목록에는 비공개·일부 공개·예약 영상도 들어 있다 — 공개 영상만 적는다.
+  // 영상 id가 성과 파일과 지금 값(공개 주소)에 실리면 일부 공개 영상은 id만으로 열린다
+  const ids = items.map((it) => (it.contentDetails as Json | undefined)?.videoId).filter((v): v is string => typeof v === "string");
+  const publicIds = await publicVideoIds(token, ids);
+  for (const it of items) {
     const cd = it.contentDetails as Json | undefined;
     const id = typeof cd?.videoId === "string" ? cd.videoId : undefined;
     const at = typeof cd?.videoPublishedAt === "string" ? new Date(cd.videoPublishedAt) : undefined;
     if (!id || !at || Number.isNaN(at.getTime())) continue;
+    if (!publicIds.has(id)) continue;
     const recent = now.getTime() - at.getTime() <= TRACK_DAYS * 86400_000;
     if (!recent && store.posts[id]) continue;
     const prev = store.posts[id];
