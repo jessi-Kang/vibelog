@@ -5,6 +5,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import type { PostFigure } from "../scripts/figure-types";
 import { cleanCredit, cleanPhotos, cleanVideos, isBlobMedia, type PostCredit, type PostMark, type PostVideo } from "./post-video";
+import { resolvePostLinks } from "./post-links";
 import { firstTermsOnly, plainTerms, termsOnly } from "./term-marker";
 import { aliasName, anonName, hiddenSlugs, isHiddenProject } from "./hidden-projects";
 import { allChannels, platformUrl } from "./channels";
@@ -808,6 +809,28 @@ function withoutHiddenItems(e: DevlogEntry): DevlogEntry {
   return out;
 }
 
+/** 방문자가 열 수 있는 글인가 — 스크립트와 관리자 화면에서도 방문자 기준으로 본다 */
+export function isPublicPost(repo: string, date: string): boolean {
+  if (isHiddenPost(repo, date)) return false;
+  const kinds: [string, (slug: string) => boolean][] = [["devlog", isHiddenProject], ["channel", isHiddenChannel], ["lab", isHiddenLabTopic]];
+  return kinds.some(([dir, hidden]) => {
+    if (!fs.existsSync(path.join(CONTENT_DIR, dir, repo, `${date}.md`)) || hidden(repo)) return false;
+    return repoDevlogs(path.join(CONTENT_DIR, dir), repo).some((e) => e.date === date && !inReview(e));
+  });
+}
+
+/** 본문에서 다른 글을 언급한 링크를 주소로 바꾼다 — 숨긴 글이면 글자만 남긴다 (lib/post-links.ts) */
+export function withPostLinks(e: DevlogEntry): DevlogEntry {
+  if (!e.body.includes("](post:") && !e.bodyEn?.includes("](post:")) return e;
+  const href = (key: string) => {
+    const [repo, date] = key.split("/");
+    return isPublicPost(repo, date) ? postPath({ repo, date }) : undefined;
+  };
+  const text = (s: string) => resolvePostLinks(s, href);
+  const all = (s: DevlogSections): DevlogSections => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, v && text(v)]));
+  return { ...e, body: text(e.body), ...(e.bodyEn ? { bodyEn: text(e.bodyEn) } : {}), sections: all(e.sections), sectionsEn: all(e.sectionsEn ?? {}) };
+}
+
 export function getDevlogs(repo?: string, opts: ContentOpts = {}): DevlogEntry[] {
   // 채널로그(content/channel/<slug>/)도 같은 목록에 섞는다 — 홈·피드·글 주소·댓글·RSS가 그대로 쓴다
   // 랩로그(content/lab/<주제>/)도 같다 — 주제 이름이 레포 이름 자리에 들어간다
@@ -825,7 +848,8 @@ export function getDevlogs(repo?: string, opts: ContentOpts = {}): DevlogEntry[]
     names(dir).flatMap((r) =>
       repoDevlogs(dir, r)
         .filter((e) => showHidden || opts.all === true || (!isHiddenPost(e.repo, e.date) && !inReview(e)))
-        .map((e) => (showHidden || opts.all === true ? { ...e } : withoutHiddenItems(e))),
+        .map((e) => (showHidden || opts.all === true ? { ...e } : withoutHiddenItems(e)))
+        .map(withPostLinks),
     ),
   );
   const sorted = entries.sort(

@@ -11,6 +11,8 @@
  * 읽기 검사)는 `plainTerms`로 괄호 표기로 되돌려 쓴다.
  */
 
+import { stripPostLinks } from "./post-links";
+
 /** 용어 40자, 설명 120자 안 — 줄바꿈·대괄호·세로선이 없는 것만 표시로 친다 */
 export const TERM_RE = /\[\[([^\[\]|\n]{1,40})\|([^\[\]|\n]{1,120})\]\]/g;
 
@@ -37,7 +39,7 @@ export function limitHighlights(s: string, max = 1): string {
 
 /** 표시를 괄호 표기로 — 한국어 "빌드(배포 전…)", 영어 "build (the step…)" */
 export function plainTerms(s: string): string {
-  return stripHighlights(s).replace(TERM_RE, (_, term: string, note: string) => {
+  return stripHighlights(stripPostLinks(s)).replace(TERM_RE, (_, term: string, note: string) => {
     const t = term.trim();
     const n = note.trim();
     // 영어 단어 뒤에 영어 설명이면 띄어 쓴다. 한국어는 붙여 쓴다
@@ -48,7 +50,7 @@ export function plainTerms(s: string): string {
 
 /** 표시를 지우고 용어만 남긴다 — 제목처럼 괄호도 넣기 어려운 자리 */
 export function termsOnly(s: string): string {
-  return stripHighlights(s).replace(TERM_RE, (_, term: string) => term.trim());
+  return stripHighlights(stripPostLinks(s)).replace(TERM_RE, (_, term: string) => term.trim());
 }
 
 /**
