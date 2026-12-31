@@ -11,7 +11,7 @@ import Link from "@/components/intent-link";
 import Image from "next/image";
 import { projectColor, withAlpha } from "@/lib/project-color";
 import { hasRealFail } from "@/lib/has-fail";
-import { gitLogRows, splitPrTail, splitType, type PostPull } from "@/lib/git-log-rows";
+import { gitLogRows, hasLabels, rowLabel, splitPrTail, splitType, type PostPull } from "@/lib/git-log-rows";
 import { createContext, useContext, useEffect, useMemo, useState, type AnchorHTMLAttributes } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import { keepBackslashes } from "@/lib/md-backslash";
@@ -364,6 +364,7 @@ export function PostClient({
   /** 커밋 메시지를 지금 언어로 — 말풍선(components/commit-peek.tsx)이 쓴다 */
   const msgOf = (sha: string, msg: string, msgEn?: string) =>
     en ? (msgEn ?? splitPrTail(post.shasEn?.find(([x]) => x === sha)?.[1] ?? msg).text) : msg;
+  const labeled = hasLabels(logRows, msgOf);
   const s = en ? post.sectionsEn : post.sections;
   const figsOf = (k: FigSection): PostFigure[] =>
     (post.figures ?? []).filter((f) => f.section === k);
@@ -1014,8 +1015,6 @@ export function PostClient({
                 대부분의 글이 이 경우다. */}
             {(showAllShas ? logRows : logRows.slice(0, 10)).map((row, i, visible) => {
               const line = i < visible.length - 1 || shasTruncated ? "border-b border-line" : "";
-              const msgOf = (sha: string, msg: string) =>
-                en ? splitPrTail(post.shasEn?.find(([x]) => x === sha)?.[1] ?? msg).text : msg;
               // 왼쪽 칸은 커밋 타입 — 쇼츠 커밋 그래프와 같은 색(feat 강조색, fix 경고색, 나머지 회색).
               // 해시와 PR 번호는 글 끝에 작게 붙여 폰에서도 글이 칸 폭을 다 쓴다 (12/13 시안 B안)
               const typeCls = (t: string) => (t === "feat" ? "text-accent" : t === "fix" ? "text-warn" : "text-muted");
@@ -1038,11 +1037,10 @@ export function PostClient({
                 );
               };
               const line1 = (msg: string, tailText: string, kid = false, sha?: string) => {
-                const { type, text } = splitType(msg);
+                const { label, text } = rowLabel(msg);
                 return (
                   <div className={`flex items-baseline gap-2.5 text-sm leading-normal ${kid ? "py-1" : ""}`}>
-                    {/* 타입 규칙 전의 커밋과 병합 커밋은 타입이 없다 — 빈 칸을 두지 않고 제목을 줄 맨 앞에서 시작한다 */}
-                    {type && <span className={`w-[6ch] flex-none font-mono text-xs ${typeCls(type)}`}>{type}</span>}
+                    {labeled && <span className={`w-[6ch] flex-none font-mono text-xs ${typeCls(label)}`}>{label}</span>}
                     <span className="min-w-0 text-ink-soft">
                       {text}
                       {tail(tailText, sha)}
