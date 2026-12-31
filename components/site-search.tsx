@@ -14,7 +14,7 @@ import { cpostDoc, wlogDoc, type LiveChannel } from "@/lib/search-docs";
 import type { ChannelPostRef } from "@/lib/content";
 import type { WorklogItem } from "@/lib/worklog";
 import { fetchNotes } from "./notify-bell";
-import { EyeOff } from "./visibility-toggle";
+import { HiddenMark } from "./visibility-toggle";
 import { useFocusTrap } from "@/lib/use-focus-trap";
 import { fmtShort } from "@/lib/format";
 import { Arrow, XMark } from "./ui";
@@ -127,11 +127,7 @@ export function ResultRow({ hit, ts, en, onGo, rank, qlen }: { hit: Hit; ts: str
       >
         <span className="flex min-w-0 flex-1 flex-col gap-1">
           <span className="flex min-w-0 items-center gap-1.5 font-sans text-xs text-muted">
-            {d.h && (
-              <span role="img" aria-label={en ? "Hidden from visitors" : "방문자에게 숨긴 것"} title={en ? "Hidden from visitors" : "방문자에게 숨긴 것"} className="inline-flex flex-none">
-                <EyeOff size={14} />
-              </span>
-            )}
+            {d.h && <HiddenMark label={en ? "Hidden from visitors" : "방문자에게 숨긴 것"} />}
             <span className="truncate">{meta}</span>
           </span>
           <span className="line-clamp-2 text-md font-medium text-ink [word-break:keep-all]">

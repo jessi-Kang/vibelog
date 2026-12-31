@@ -14,7 +14,7 @@ import { ownBrowser } from "@/lib/track";
 import { fetchNotes } from "./notify-bell";
 import { readCache, writeCache } from "@/lib/session-cache";
 import { useLang } from "./lang";
-import { EyeOff } from "./visibility-toggle";
+import { HiddenMark } from "./visibility-toggle";
 
 export interface PrivateDevlog {
   repo: string;
@@ -156,16 +156,14 @@ export function HiddenChip({ by, until }: { by: HiddenBy; until?: string }) {
   const { lang } = useLang();
   const l = HIDDEN_LABEL[by];
   const label = lang === "en" ? l.en : l.ko;
-  const icon = (
-    <span role="img" aria-label={label} title={label} className="inline-flex shrink-0 items-center self-center text-muted">
-      <EyeOff size={14} />
-    </span>
-  );
+  const icon = <HiddenMark label={label} />;
   if (!until) return icon;
   return (
-    <span className="inline-flex shrink-0 items-center gap-1.5">
+    <span className="shrink-0 whitespace-nowrap">
       {icon}
-      <PublishAt at={until} />
+      <span className="ml-1.5">
+        <PublishAt at={until} />
+      </span>
     </span>
   );
 }
@@ -176,9 +174,8 @@ export function HiddenCount({ n }: { n: number }) {
   if (!n) return null;
   const label = lang === "en" ? `${n} hidden` : `숨긴 글 ${n}`;
   return (
-    <span role="img" aria-label={label} title={label} className="ml-1.5 inline-flex items-center gap-0.5 align-[-2px] text-muted">
-      <EyeOff size={13} />
-      <span aria-hidden="true">{n}</span>
-    </span>
+    <HiddenMark label={label} size={13} className="ml-1.5">
+      <span aria-hidden="true" className="ml-0.5">{n}</span>
+    </HiddenMark>
   );
 }
