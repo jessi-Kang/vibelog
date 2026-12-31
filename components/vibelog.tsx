@@ -104,9 +104,8 @@ export function CardTitle({
     <div className="flex items-start justify-between gap-3">
       <h3 className={`m-0 flex min-w-0 items-start gap-2 text-lg ${anon ? "font-medium text-ink-soft" : "font-semibold text-ink"}`}>
         <ProjectIcon icon={anon ? LOCK : icon} size={20} className={`mt-1 flex-none ${anon ? "text-muted" : ""}`} style={anon ? undefined : { color }} />
-        <span className="min-w-0 py-0.5 leading-6">{name}</span>
-        {/* 이름 첫 줄과 같은 줄 높이 — 숨김 표시가 이름 글자 가운데에 선다 */}
-        {chip && <span className="flex-none py-0.5 leading-6">{chip}</span>}
+        {/* 숨김 표시는 이름과 같은 글줄에 둔다 — 칸을 따로 두면 두 칸의 기준선이 따로 반올림돼 눈이 이름과 어긋난다 */}
+        <span className="min-w-0 py-0.5 leading-6">{name}{chip && <span className="ml-2 whitespace-nowrap">{chip}</span>}</span>
       </h3>
       {kind && <span className="flex-none whitespace-nowrap py-0.5 font-sans text-xs leading-6 text-muted">{kind}</span>}
     </div>
@@ -180,8 +179,7 @@ export function RestList({ title, items, below }: { title: string; items: RestIt
               <span className="flex min-w-0 flex-1 items-center gap-2 font-sans text-base font-medium text-ink-soft">
                 <ProjectIcon icon={x.href ? x.icon : LOCK} size={16} className="flex-none self-center" style={x.href ? { color: x.color } : undefined} />
                 {/* 좁은 화면에서도 자르지 않고 두 줄로 — 말줄임하면 미공개 A와 C가 같은 이름으로 보였다 (12/28) */}
-                <span className="min-w-0 leading-snug">{x.href ? x.name : glueTail(x.name)}</span>
-                {x.chip}
+                <span className="min-w-0 leading-snug">{x.href ? x.name : glueTail(x.name)}{x.chip && <span className="ml-2 whitespace-nowrap">{x.chip}</span>}</span>
               </span>
               {x.kind && <span className="flex-none whitespace-nowrap">{x.kind}</span>}
               {/* 종류가 있으면 날짜 칸 폭을 정해 두어 종류가 줄마다 같은 자리에서 끝난다 */}

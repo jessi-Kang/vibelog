@@ -174,7 +174,7 @@ export function HiddenCount({ n }: { n: number }) {
   if (!n) return null;
   const label = lang === "en" ? `${n} hidden` : `숨긴 글 ${n}`;
   return (
-    <HiddenMark label={label} size={13} className="ml-1.5">
+    <HiddenMark label={label} className="ml-1.5">
       <span aria-hidden="true" className="ml-0.5">{n}</span>
     </HiddenMark>
   );
