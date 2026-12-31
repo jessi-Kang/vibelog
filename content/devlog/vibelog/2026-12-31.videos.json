@@ -1,0 +1,41 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 0,
+    "src": "/media/vibelog/2026-12-31-post-link.webp",
+    "srcEn": "/media/vibelog/2026-12-31-post-link-en.webp",
+    "caption": "12/28 글에 단 링크. 밑줄이 있는 부분을 누르면 더스크게이트 글이 열립니다",
+    "captionEn": "A link in the 12/28 post. Tapping the underlined words opens the Duskgate post",
+    "alt": "Vibelog 12/28 글의 본문 한 문단. 첫머리의 12/25에 등록한 더스크게이트 글이라는 글자에 민트색 밑줄이 있다",
+    "altEn": "A paragraph from the 12/28 Vibelog post. The words Duskgate post from 12/25 near the start have a mint underline",
+    "width": 1424,
+    "height": 364,
+    "titleShot": true,
+    "marks": [
+      {"x": 0.022, "y": 0.255, "w": 0.298, "h": 0.126}
+    ],
+    "marksEn": [
+      {"x": 0.064, "y": 0.252, "w": 0.25, "h": 0.126}
+    ]
+  },
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 3,
+    "src": "/media/vibelog/2026-12-31-channel-latest.webp",
+    "srcEn": "/media/vibelog/2026-12-31-channel-latest-en.webp",
+    "caption": "채널 목록 아래에 생긴 최근 채널로그 6편",
+    "captionEn": "The 6 latest channel logs, now under the channel list",
+    "alt": "채널 목록 화면. 위에는 유튜브와 인스타그램 채널 카드가 있고, 아래에는 최근 채널로그 6편이 두 칸으로 나뉘어 제목, 요약, 게시물 커버와 함께 있다",
+    "altEn": "The channel list. YouTube and Instagram channel cards are at the top, and below them 6 recent channel logs sit in two columns with titles, summaries and post covers",
+    "width": 1720,
+    "height": 2276,
+    "marks": [
+      {"x": 0.024, "y": 0.281, "w": 0.935, "h": 0.684}
+    ],
+    "marksEn": [
+      {"x": 0.024, "y": 0.281, "w": 0.935, "h": 0.705}
+    ]
+  }
+]
