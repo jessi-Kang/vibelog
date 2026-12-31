@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T22:02:52.702Z",
+  "updatedAt": "2026-12-31T00:18:20.949Z",
   "account": {
     "days": {
       "2026-12-07": {
@@ -94,14 +94,14 @@
         "followers": 59
       },
       "2026-12-31": {
-        "reach": 2,
+        "reach": 19,
         "followers": 59
       }
     },
     "followers": 59,
     "week": {
-      "views": 269,
-      "reach": 223,
+      "views": 287,
+      "reach": 239,
       "interactions": 8,
       "engaged": 4,
       "likes": 7,
@@ -263,8 +263,8 @@
         "saves": 0
       },
       "2026-12-31": {
-        "views": 269,
-        "reach": 223,
+        "views": 287,
+        "reach": 239,
         "interactions": 8,
         "engaged": 4,
         "likes": 7,
@@ -273,8 +273,8 @@
       }
     },
     "month": {
-      "views": 7330,
-      "reach": 5494,
+      "views": 7348,
+      "reach": 5500,
       "interactions": 224,
       "engaged": 155,
       "likes": 105,
@@ -2913,6 +2913,23 @@
           "avgWatch": 3.8,
           "skipRate": 87.9,
           "at": "2026-12-30T22:02:52.702Z"
+        }
+      }
+    },
+    "Dhks-OLC7Gg": {
+      "type": "reel",
+      "postedAt": "2026-12-30T23:00:00.000Z",
+      "snaps": {
+        "2026-12-31": {
+          "views": 19,
+          "reach": 17,
+          "saved": 0,
+          "shares": 0,
+          "likes": 0,
+          "comments": 0,
+          "avgWatch": 2.3,
+          "skipRate": 66.7,
+          "at": "2026-12-31T00:18:20.949Z"
         }
       }
     }
