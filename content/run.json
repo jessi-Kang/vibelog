@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T19:10:01.722Z",
+  "at": "2026-12-31T19:09:25.574Z",
   "lines": [
     {
       "text": "npx tsx scripts/run.ts",
@@ -41,39 +41,51 @@
       "log": "devlog"
     },
     {
-      "text": "safety   · vibelog 재료 127개 통과 · Jev 토큰 112,897",
-      "textEn": "safety   · vibelog 127 inputs passed · Jev tokens 112,897",
+      "text": "safety   · vibelog 재료 52개 통과 · Jev 토큰 47,489",
+      "textEn": "safety   · vibelog 52 inputs passed · Jev tokens 47,489",
       "log": "devlog"
     },
     {
-      "text": "generate · vibelog/2026-12-30.md (ko, en) · 토큰 in 92,407 · out 33,958 · cache 47,647",
-      "textEn": "generate · vibelog/2026-12-30.md (ko, en) · tokens in 92,407 · out 33,958 · cache 47,647",
+      "text": "generate · vibelog/2026-12-31.md (ko, en) · 토큰 in 59,571 · out 25,952 · cache 49,250",
+      "textEn": "generate · vibelog/2026-12-31.md (ko, en) · tokens in 59,571 · out 25,952 · cache 49,250",
       "log": "devlog"
     },
     {
-      "text": "review   · vibelog/2026-12-30 막힌 문장 6개, 다시 쓴 뒤 남은 것 6개 · 토큰 in 20,979 · out 4,395",
-      "textEn": "review   · vibelog/2026-12-30 6 unclear, after rewrite 6 left · tokens in 20,979 · out 4,395",
+      "text": "review   · vibelog/2026-12-31 막힌 문장 6개, 다시 쓴 뒤 남은 것 6개 · 토큰 in 20,805 · out 7,128",
+      "textEn": "review   · vibelog/2026-12-31 6 unclear, after rewrite 6 left · tokens in 20,805 · out 7,128",
       "log": "devlog"
     },
     {
-      "text": "ground   · vibelog/2026-12-30 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 31,026 · out 753",
-      "textEn": "ground   · vibelog/2026-12-30 nothing beyond the commits · tokens in 31,026 · out 753",
+      "text": "ground   · vibelog/2026-12-31 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 13,669 · out 776",
+      "textEn": "ground   · vibelog/2026-12-31 nothing beyond the commits · tokens in 13,669 · out 776",
       "log": "devlog"
     },
     {
-      "text": "figures  · vibelog/2026-12-30 3장 · 토큰 in 4,755 · out 9,953",
-      "textEn": "figures  · vibelog/2026-12-30 3 figures · tokens in 4,755 · out 9,953",
+      "text": "figures  · vibelog/2026-12-31 2장 · 토큰 in 4,299 · out 5,581",
+      "textEn": "figures  · vibelog/2026-12-31 2 figures · tokens in 4,299 · out 5,581",
       "log": "devlog"
     },
     {
-      "text": "photos   · vibelog/2026-12-30 본문이 말하는 화면 1곳에 캡처가 없습니다",
-      "textEn": "photos   · vibelog/2026-12-30 1 screen in the body without a capture",
+      "text": "photos   · vibelog/2026-12-31 제목에 나온 화면의 캡처가 없습니다",
+      "textEn": "photos   · vibelog/2026-12-31 no capture of the screen in the title",
       "kind": "fail",
       "log": "devlog"
     },
     {
-      "text": "skip     · vibelog 오늘 일은 화면에서 달라진 것이 없어 쇼츠를 만들지 않습니다",
-      "textEn": "skip     · vibelog no short — nothing a viewer can see changed today",
+      "text": "links    · vibelog/2026-12-31 다른 글을 가리키는 링크를 확인할 곳이 1곳 있습니다",
+      "textEn": "links    · vibelog/2026-12-31 1 link to other posts to check",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "photos   · vibelog/2026-12-31 본문이 말하는 화면 2곳에 캡처가 없습니다",
+      "textEn": "photos   · vibelog/2026-12-31 2 screens in the body without a capture",
+      "kind": "fail",
+      "log": "devlog"
+    },
+    {
+      "text": "skip     · vibelog 앞 쇼츠(2026-12-28)에서 3일밖에 안 지나 만들지 않습니다 — 7일에 한 편",
+      "textEn": "skip     · vibelog no short — last one was 3 day(s) ago (2026-12-28), one per 7 days",
       "log": "devlog"
     },
     {
@@ -82,18 +94,18 @@
       "log": "devlog"
     },
     {
-      "text": "collect  · 채널 2개, 글이 안 된 게시물 3개",
-      "textEn": "collect  · 2 channels, 3 posts not yet in a log",
+      "text": "collect  · 채널 2개, 글이 안 된 게시물 5개",
+      "textEn": "collect  · 2 channels, 5 posts not yet in a log",
       "log": "channel"
     },
     {
-      "text": "wait     · jessi-studynote-yt 글이 안 된 게시물 2개, 작업 기록 177개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
-      "textEn": "wait     · jessi-studynote-yt 2 posts not yet in a log — a session writes one once they share a thread",
+      "text": "wait     · jessi-studynote-yt 글이 안 된 게시물 3개, 작업 기록 190개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
+      "textEn": "wait     · jessi-studynote-yt 3 posts not yet in a log — a session writes one once they share a thread",
       "log": "channel"
     },
     {
-      "text": "wait     · jessi-studynote 글이 안 된 게시물 1개, 작업 기록 139개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
-      "textEn": "wait     · jessi-studynote 1 post not yet in a log — a session writes one once they share a thread",
+      "text": "wait     · jessi-studynote 글이 안 된 게시물 2개, 작업 기록 173개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
+      "textEn": "wait     · jessi-studynote 2 posts not yet in a log — a session writes one once they share a thread",
       "log": "channel"
     },
     {
@@ -103,8 +115,8 @@
     }
   ],
   "sections": {
-    "devlog": "2026-12-30T19:10:01.722Z",
-    "channel": "2026-12-30T19:10:01.722Z",
+    "devlog": "2026-12-31T19:09:25.574Z",
+    "channel": "2026-12-31T19:09:25.574Z",
     "lab": "2026-12-14T15:11:20.560Z"
   }
 }

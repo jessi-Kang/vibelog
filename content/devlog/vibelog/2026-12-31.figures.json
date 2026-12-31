@@ -1,0 +1,538 @@
+[
+ {
+  "section": "why",
+  "after": 1,
+  "alt": "글 파일에는 프로젝트와 날짜만 적혀 있고, 화면에 표시할 때 글이 있으면 링크가 되고 숨겼거나 없으면 글자만 나오는 흐름",
+  "altEn": "The post file holds only the project and date; when the page is shown it becomes a link if the post exists, or plain text if it is hidden or missing.",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 240",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "글 파일의 프로젝트와 날짜가 화면에 표시할 때 링크나 글자로 바뀌는 갈래"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "20",
+      "width": "350",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "47",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "글 파일엔 프로젝트와 날짜만"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M195 66 V86 M189 80 L195 86 L201 80",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "92",
+      "width": "350",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "119",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "화면에 표시할 때"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M195 138 V156 M105 156 H285 M105 156 V176 M99 170 L105 176 L111 170 M285 156 V176 M279 170 L285 176 L291 170",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "180",
+      "width": "170",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-accent-soft)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "105",
+      "y": "207",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink)"
+     },
+     "text": "글이 있으면 링크"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "200",
+      "y": "180",
+      "width": "170",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "285",
+      "y": "207",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "숨김, 없음은 글자만"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 240",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "The project and date in the post file become a link or plain text when the page is shown"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "20",
+      "width": "350",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "47",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Post file: project and date only"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M195 66 V86 M189 80 L195 86 L201 80",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "92",
+      "width": "350",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "119",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "When the page is shown"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M195 138 V156 M105 156 H285 M105 156 V176 M99 170 L105 176 L111 170 M285 156 V176 M279 170 L285 176 L291 170",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "180",
+      "width": "170",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-accent-soft)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "105",
+      "y": "207",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink)"
+     },
+     "text": "Post exists: link"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "200",
+      "y": "180",
+      "width": "170",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "285",
+      "y": "207",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Hidden or gone: text"
+    }
+   ]
+  }
+ },
+ {
+  "section": "did",
+  "after": 10,
+  "alt": "AI가 인사를 쓰면 커밋 검사에 걸릴 수 있고, 코드가 붙이면 글 파일을 저장할 때 글 끝에 들어가는 두 갈래",
+  "altEn": "If the AI writes the greeting the commit check may flag it; if the code adds it, it goes at the end when the post file is saved.",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 180",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "인사를 AI가 쓸 때와 코드가 붙일 때의 차이"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "30",
+      "width": "130",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "85",
+      "y": "57",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "AI가 인사를 씀"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M154 52 H174 M168 46 L174 52 L168 58",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "180",
+      "y": "30",
+      "width": "190",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "275",
+      "y": "57",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "검사에 걸릴 수 있음"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "110",
+      "width": "130",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "85",
+      "y": "137",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "코드가 붙임"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M154 132 H174 M168 126 L174 132 L168 138",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "180",
+      "y": "110",
+      "width": "190",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-accent-soft)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "275",
+      "y": "137",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink)"
+     },
+     "text": "저장할 때 글 끝에"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 180",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "The difference between the AI writing the greeting and the code adding it"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "30",
+      "width": "130",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "85",
+      "y": "57",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "AI writes it"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M154 52 H174 M168 46 L174 52 L168 58",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "180",
+      "y": "30",
+      "width": "190",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "275",
+      "y": "57",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Check may flag it"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "110",
+      "width": "130",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "85",
+      "y": "137",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Code adds it"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M154 132 H174 M168 126 L174 132 L168 138",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "180",
+      "y": "110",
+      "width": "190",
+      "height": "44",
+      "rx": "8",
+      "fill": "var(--color-accent-soft)",
+      "stroke": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "275",
+      "y": "137",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink)"
+     },
+     "text": "On save, at the end"
+    }
+   ]
+  }
+ }
+]

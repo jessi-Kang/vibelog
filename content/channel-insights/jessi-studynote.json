@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T02:07:05.081Z",
+  "updatedAt": "2026-12-31T19:09:27.864Z",
   "account": {
     "days": {
       "2026-12-07": {
@@ -94,17 +94,20 @@
         "followers": 59
       },
       "2026-12-31": {
-        "reach": 25,
-        "followers": 59
+        "reach": 59,
+        "followers": 60
+      },
+      "2027-01-01": {
+        "reach": 14
       }
     },
-    "followers": 59,
+    "followers": 60,
     "week": {
-      "views": 293,
-      "reach": 245,
-      "interactions": 8,
+      "views": 270,
+      "reach": 215,
+      "interactions": 9,
       "engaged": 4,
-      "likes": 7,
+      "likes": 8,
       "shares": 0,
       "saves": 0
     },
@@ -263,21 +266,21 @@
         "saves": 0
       },
       "2026-12-31": {
-        "views": 293,
-        "reach": 245,
-        "interactions": 8,
+        "views": 270,
+        "reach": 215,
+        "interactions": 9,
         "engaged": 4,
-        "likes": 7,
+        "likes": 8,
         "shares": 0,
         "saves": 0
       }
     },
     "month": {
-      "views": 7354,
-      "reach": 5500,
-      "interactions": 224,
+      "views": 7408,
+      "reach": 5548,
+      "interactions": 226,
       "engaged": 155,
-      "likes": 105,
+      "likes": 107,
       "shares": 4,
       "saves": 104
     }
@@ -1160,14 +1163,14 @@
         },
         "2026-12-31": {
           "views": 2930,
-          "reach": 2390,
+          "reach": 2391,
           "saved": 65,
           "shares": 2,
           "likes": 38,
           "comments": 0,
           "avgWatch": 27.3,
           "skipRate": 59.4,
-          "at": "2026-12-30T22:02:52.702Z"
+          "at": "2026-12-31T19:09:27.864Z"
         }
       }
     },
@@ -2921,15 +2924,15 @@
       "postedAt": "2026-12-30T23:00:00.000Z",
       "snaps": {
         "2026-12-31": {
-          "views": 26,
-          "reach": 23,
+          "views": 79,
+          "reach": 70,
           "saved": 0,
           "shares": 0,
-          "likes": 0,
+          "likes": 2,
           "comments": 0,
-          "avgWatch": 3,
-          "skipRate": 64,
-          "at": "2026-12-31T02:07:05.081Z"
+          "avgWatch": 4.1,
+          "skipRate": 81.7,
+          "at": "2026-12-31T19:09:27.864Z"
         }
       }
     }
