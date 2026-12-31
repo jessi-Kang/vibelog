@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { LatestPosts } from "@/components/latest-posts";
 import { PageContainer } from "@/components/page-container";
 import { HomeProjects } from "@/components/home-projects";
 import { getLatestLogs, getProjectCards } from "@/lib/content";
+import { latestPosts } from "@/lib/latest-posts";
 
 export const metadata: Metadata = {
   title: "프로젝트",
@@ -16,9 +18,11 @@ function todayKST(): string {
 
 /** 메뉴 "프로젝트" — 홈의 프로젝트 칸과 같은 카드 목록. 카드를 누르면 프로젝트 페이지(데브로그·쇼츠 탭)로 간다 */
 export default function ProjectsPage() {
+  const items = getProjectCards();
   return (
     <PageContainer>
-      <HomeProjects projects={getProjectCards()} buildDate={todayKST()} latest={getLatestLogs()} />
+      <HomeProjects projects={items} buildDate={todayKST()} latest={getLatestLogs()} />
+      <LatestPosts group="project" items={latestPosts("project")} slugs={items.map((x) => x.slug)} />
     </PageContainer>
   );
 }

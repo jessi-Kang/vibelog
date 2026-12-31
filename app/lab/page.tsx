@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { LatestPosts } from "@/components/latest-posts";
 import { PageContainer } from "@/components/page-container";
 import { HomeLab } from "@/components/home-lab";
 import { getLabList } from "@/lib/content";
+import { latestPosts } from "@/lib/latest-posts";
 
 export const metadata: Metadata = {
   title: "실험실",
@@ -16,9 +18,11 @@ function todayKST(): string {
 }
 
 export default function LabPage() {
+  const items = getLabList();
   return (
     <PageContainer>
-      <HomeLab topics={getLabList()} buildDate={todayKST()} />
+      <HomeLab topics={items} buildDate={todayKST()} />
+      <LatestPosts group="lab" items={latestPosts("lab")} slugs={items.map((x) => x.slug)} />
     </PageContainer>
   );
 }

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { LatestPosts } from "@/components/latest-posts";
 import { PageContainer } from "@/components/page-container";
 import { HomeChannels } from "@/components/home-channels";
 import { getChannelList } from "@/lib/content";
+import { latestPosts } from "@/lib/latest-posts";
 
 export const metadata: Metadata = {
   title: "채널",
@@ -16,9 +18,11 @@ function todayKST(): string {
 
 /** 메뉴 "채널" — 홈의 채널 칸과 같은 목록. 누르면 채널 페이지(채널로그·게시물 탭)로 간다 */
 export default function ChannelsPage() {
+  const items = getChannelList();
   return (
     <PageContainer>
-      <HomeChannels channels={getChannelList()} buildDate={todayKST()} />
+      <HomeChannels channels={items} buildDate={todayKST()} />
+      <LatestPosts group="channel" items={latestPosts("channel")} slugs={items.map((x) => x.slug)} />
     </PageContainer>
   );
 }
