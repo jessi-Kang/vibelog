@@ -518,8 +518,8 @@
  {
   "section": "fail",
   "after": 2,
-  "alt": "390px 화면에서 옆으로 미는 표가 고치기 전 62개, 고친 뒤 14개인 막대 비교",
-  "altEn": "Bar comparison of tables you have to swipe on a 390px screen: 62 before, 14 after",
+  "alt": "폰에서 옆으로 미는 표가 고치기 전 62개, 고친 뒤 14개인 막대 비교",
+  "altEn": "Bar comparison of tables you have to swipe on a phone: 62 before, 14 after",
   "caption": "",
   "captionEn": "",
   "node": {
@@ -532,7 +532,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "390px 화면에서 옆으로 미는 표가 62개에서 14개로 줄어든 비교"
+     "text": "폰에서 옆으로 미는 표가 62개에서 14개로 줄어든 비교"
     },
     {
      "tag": "text",
@@ -543,7 +543,7 @@
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "390px 화면에서 옆으로 미는 표"
+     "text": "폰에서 옆으로 미는 표"
     },
     {
      "tag": "text",
@@ -623,7 +623,7 @@
     {
      "tag": "title",
      "attrs": {},
-     "text": "Tables you have to swipe on a 390px screen dropped from 62 to 14"
+     "text": "Tables you have to swipe on a phone dropped from 62 to 14"
     },
     {
      "tag": "text",
@@ -634,7 +634,7 @@
       "font-size": "15",
       "fill": "var(--color-muted)"
      },
-     "text": "Tables to swipe at 390px"
+     "text": "Tables to swipe on a phone"
     },
     {
      "tag": "text",
