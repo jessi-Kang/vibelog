@@ -73,7 +73,7 @@ async function main() {
           devlogFiles: [],
         },
         date,
-        postContext(recent, date),
+        postContext(recent, date, repo),
       );
       const r = next.readability;
       const gen = fmtTally(takeUsage("generate"));

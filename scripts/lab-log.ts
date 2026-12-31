@@ -39,6 +39,7 @@ import { plainExamples, plainWriteRules } from "./plain-meaning";
 import { mergeUnclear, styleUnclear } from "./readability";
 import { recentDevlogShapes, repeatWriteBlock } from "./recent-shapes";
 import { titleWriteBlock } from "./post-shape";
+import { linkBlock, POST_LINK_RULE } from "./post-links";
 import { checkSafety, SafetyBlockError } from "./safety";
 import { publishHits } from "./style-hold";
 import { fmtTally, noteUsage, takeUsage } from "./usage";
@@ -283,6 +284,8 @@ ${HEADING_RULE}
 
 ${HIGHLIGHT_RULE}
 
+${POST_LINK_RULE}
+
 ${STRUCTURE_RULE}
 랩로그의 섹션은 "## 뭘 했나", "## 왜", "## 다음 할 것" 셋입니다.
 
@@ -371,6 +374,8 @@ export function buildLabPrompt(topic: Topic, notes: LabNote[], date: string, rec
   if (shapes.length) parts.push(repeatWriteBlock(shapes, "글"));
   const titles = titleWriteBlock(date);
   if (titles) parts.push(titles);
+  const links = linkBlock(date, topic.slug);
+  if (links) parts.push(links);
   notes.forEach((n, i) => {
     if (n.research) {
       const lines = [`## 메모 ${i + 1} (리서치) — ${n.at}`, `제목: ${n.research.title}`];
