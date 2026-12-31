@@ -44,53 +44,134 @@
         "Home has cards for projects,",
         "social channels, and labs."
       ],
-      "stage": {
-        "items": [
-          {
-            "id": "proj",
-            "kind": "box",
-            "label": "프로젝트",
-            "labelEn": "Projects"
-          },
-          {
-            "id": "chan",
-            "kind": "box",
-            "label": "채널",
-            "labelEn": "Channels"
-          },
-          {
-            "id": "lab",
-            "kind": "box",
-            "label": "실험실",
-            "labelEn": "Labs"
-          }
-        ],
-        "beats": [
-          {
-            "at": "프로젝트,",
-            "do": "enter",
-            "item": "proj",
-            "atEn": "projects,"
-          },
-          {
-            "at": "채널,",
-            "do": "enter",
-            "item": "chan",
-            "atEn": "channels,"
-          },
-          {
-            "at": "실험실",
-            "do": "enter",
-            "item": "lab",
-            "atEn": "labs."
-          }
-        ]
-      },
       "icon": {
         "name": "tabler:layout-cards",
         "paths": [
           {
             "d": "M4 6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm10 0a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"
+          }
+        ]
+      },
+      "stage": {
+        "layout": "column",
+        "items": [
+          {
+            "id": "p",
+            "kind": "shot",
+            "crop": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/3fc1776c1cf8.png",
+              "iw": 340,
+              "x": 0,
+              "y": 0,
+              "w": 340,
+              "h": 145.25
+            },
+            "cropEn": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/e0c6e719c40f.png",
+              "iw": 340,
+              "x": 0,
+              "y": 0,
+              "w": 340,
+              "h": 168.5
+            }
+          },
+          {
+            "id": "c",
+            "kind": "shot",
+            "crop": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/0615e17a3a77.png",
+              "iw": 340,
+              "x": 0,
+              "y": 0,
+              "w": 340,
+              "h": 145.25
+            },
+            "cropEn": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/ffa0d35d4924.png",
+              "iw": 340,
+              "x": 0,
+              "y": 0,
+              "w": 340,
+              "h": 168.5
+            }
+          },
+          {
+            "id": "l",
+            "kind": "shot",
+            "crop": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/e677fa577d8c.png",
+              "iw": 340,
+              "x": 0,
+              "y": 0,
+              "w": 340,
+              "h": 333.875,
+              "spot": {
+                "to": {
+                  "x": 5,
+                  "y": 124.8,
+                  "w": 330,
+                  "h": 34.6
+                },
+                "x": 5,
+                "y": 124.8,
+                "w": 330,
+                "h": 34.6,
+                "row": true
+              }
+            },
+            "cropEn": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/ce0d5e3f7b75.png",
+              "iw": 340,
+              "x": 0,
+              "y": 0,
+              "w": 340,
+              "h": 354.5,
+              "spot": {
+                "to": {
+                  "x": 5,
+                  "y": 145.4,
+                  "w": 330,
+                  "h": 34.6
+                },
+                "x": 5,
+                "y": 145.4,
+                "w": 330,
+                "h": 34.6,
+                "row": true
+              }
+            }
+          }
+        ],
+        "beats": [
+          {
+            "at": "프로젝트",
+            "atEn": "projects",
+            "do": "enter",
+            "item": "p"
+          },
+          {
+            "at": "채널",
+            "atEn": "channels",
+            "do": "enter",
+            "item": "c"
+          },
+          {
+            "at": "실험실",
+            "atEn": "labs",
+            "do": "exit",
+            "item": "p"
+          },
+          {
+            "at": "실험실",
+            "atEn": "labs",
+            "do": "exit",
+            "item": "c"
+          },
+          {
+            "at": "실험실",
+            "atEn": "labs",
+            "do": "enter",
+            "item": "l"
           }
         ]
       }
@@ -113,42 +194,6 @@
         "Before, each kind",
         "had its own section."
       ],
-      "stage": {
-        "items": [
-          {
-            "id": "proj",
-            "kind": "box",
-            "label": "프로젝트",
-            "labelEn": "Projects"
-          },
-          {
-            "id": "chan",
-            "kind": "box",
-            "label": "채널",
-            "labelEn": "Channels"
-          },
-          {
-            "id": "lab",
-            "kind": "box",
-            "label": "실험실",
-            "labelEn": "Labs"
-          }
-        ],
-        "beats": [
-          {
-            "at": "종류마다",
-            "do": "mark",
-            "item": "chan",
-            "atEn": "kind"
-          },
-          {
-            "at": "따로",
-            "do": "mark",
-            "item": "lab",
-            "atEn": "own"
-          }
-        ]
-      },
       "icon": {
         "name": "tabler:layout-columns",
         "paths": [
@@ -156,6 +201,72 @@
             "d": "M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm8-2v16"
           }
         ]
+      },
+      "stage": {
+        "layout": "column",
+        "items": [
+          {
+            "id": "op",
+            "kind": "shot",
+            "crop": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/a4e37a4ba22a.png",
+              "iw": 360,
+              "x": 0,
+              "y": 0,
+              "w": 360,
+              "h": 200
+            },
+            "cropEn": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/392176aba48f.png",
+              "iw": 360,
+              "x": 0,
+              "y": 0,
+              "w": 360,
+              "h": 223.25
+            }
+          },
+          {
+            "id": "oc",
+            "kind": "shot",
+            "crop": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/f1da7ec2fd34.png",
+              "iw": 360,
+              "x": 0,
+              "y": 0,
+              "w": 360,
+              "h": 199
+            },
+            "cropEn": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/3a0a5cb85a7b.png",
+              "iw": 360,
+              "x": 0,
+              "y": 0,
+              "w": 360,
+              "h": 222.25
+            }
+          },
+          {
+            "id": "ol",
+            "kind": "shot",
+            "crop": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/983923463871.png",
+              "iw": 359,
+              "x": 0,
+              "y": 0,
+              "w": 359,
+              "h": 133.75
+            },
+            "cropEn": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/1a5bb17c6268.png",
+              "iw": 359,
+              "x": 0,
+              "y": 0,
+              "w": 359,
+              "h": 133.75
+            }
+          }
+        ],
+        "beats": []
       }
     },
     {
@@ -178,43 +289,6 @@
         "So a channel that posted",
         "yesterday could sit lower."
       ],
-      "stage": {
-        "items": [
-          {
-            "id": "chan",
-            "kind": "box",
-            "label": "채널",
-            "labelEn": "Channels"
-          },
-          {
-            "id": "post",
-            "kind": "doc",
-            "label": "어제 게시물",
-            "labelEn": "Yesterday's post"
-          }
-        ],
-        "beats": [
-          {
-            "at": "어제",
-            "do": "enter",
-            "item": "post",
-            "atEn": "channel"
-          },
-          {
-            "at": "게시물을",
-            "do": "send",
-            "item": "post",
-            "atEn": "posted",
-            "to": "chan"
-          },
-          {
-            "at": "아래",
-            "do": "mark",
-            "item": "chan",
-            "atEn": "lower."
-          }
-        ]
-      },
       "icon": {
         "name": "tabler:arrow-down",
         "paths": [
@@ -222,6 +296,64 @@
             "d": "M12 5v14m6-6l-6 6m-6-6l6 6"
           }
         ]
+      },
+      "capture": {
+        "path": "/",
+        "marks": [
+          {
+            "find": "스터디노트",
+            "findEn": "StudyNote",
+            "box": true,
+            "nth": 0
+          }
+        ],
+        "wide": false,
+        "at": "아래",
+        "atEn": "lower",
+        "shot": {
+          "ko": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/3f95fc1a0b2e.png",
+            "w": 360,
+            "h": 445.25,
+            "marks": [
+              {
+                "x": 10,
+                "y": 292,
+                "w": 340,
+                "h": 144.3,
+                "to": {
+                  "x": 10,
+                  "y": 292,
+                  "w": 340,
+                  "h": 144.3
+                },
+                "r": 8,
+                "text": false
+              }
+            ]
+          },
+          "en": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/f8b085fdb633.png",
+            "w": 360,
+            "h": 468.5,
+            "marks": [
+              {
+                "x": 10,
+                "y": 292,
+                "w": 340,
+                "h": 167.5,
+                "to": {
+                  "x": 10,
+                  "y": 292,
+                  "w": 340,
+                  "h": 167.5
+                },
+                "r": 8,
+                "text": false
+              }
+            ]
+          }
+        }
       }
     },
     {
@@ -242,42 +374,6 @@
         "Above it sat a project",
         "idle for weeks."
       ],
-      "stage": {
-        "items": [
-          {
-            "id": "chan",
-            "kind": "box",
-            "label": "채널",
-            "labelEn": "Channels"
-          },
-          {
-            "id": "proj",
-            "kind": "box",
-            "label": "프로젝트",
-            "labelEn": "Projects"
-          }
-        ],
-        "beats": [
-          {
-            "at": "동안",
-            "do": "enter",
-            "item": "proj",
-            "atEn": "project"
-          },
-          {
-            "at": "멈춘",
-            "do": "mark",
-            "item": "proj",
-            "atEn": "idle"
-          },
-          {
-            "at": "놓여",
-            "do": "focus",
-            "item": "proj",
-            "atEn": "weeks."
-          }
-        ]
-      },
       "icon": {
         "name": "tabler:arrow-up",
         "paths": [
@@ -285,6 +381,63 @@
             "d": "M12 5v14m6-8l-6-6m-6 6l6-6"
           }
         ]
+      },
+      "capture": {
+        "path": "/",
+        "marks": [
+          {
+            "find": "거짓말 탐정",
+            "findEn": "Lie Detective",
+            "box": true
+          }
+        ],
+        "wide": false,
+        "at": "멈춘",
+        "atEn": "project",
+        "shot": {
+          "ko": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/3f95fc1a0b2e.png",
+            "w": 360,
+            "h": 445.25,
+            "marks": [
+              {
+                "x": 11,
+                "y": 88.8,
+                "w": 338,
+                "h": 44.5,
+                "to": {
+                  "x": 11,
+                  "y": 88.8,
+                  "w": 338,
+                  "h": 44.5
+                },
+                "r": 8,
+                "text": false
+              }
+            ]
+          },
+          "en": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/f8b085fdb633.png",
+            "w": 360,
+            "h": 468.5,
+            "marks": [
+              {
+                "x": 11,
+                "y": 88.8,
+                "w": 338,
+                "h": 44.5,
+                "to": {
+                  "x": 11,
+                  "y": 88.8,
+                  "w": 338,
+                  "h": 44.5
+                },
+                "r": 8,
+                "text": false
+              }
+            ]
+          }
+        }
       }
     },
     {
@@ -307,43 +460,6 @@
       ],
       "screen": "/",
       "shot": "whole",
-      "stage": {
-        "items": [
-          {
-            "id": "chan",
-            "kind": "box",
-            "label": "채널",
-            "labelEn": "Channels"
-          },
-          {
-            "id": "home",
-            "kind": "table",
-            "label": "한 칸",
-            "labelEn": "One section"
-          }
-        ],
-        "beats": [
-          {
-            "at": "세",
-            "do": "enter",
-            "item": "home",
-            "atEn": "three"
-          },
-          {
-            "at": "섞어",
-            "do": "send",
-            "item": "chan",
-            "atEn": "share",
-            "to": "home"
-          },
-          {
-            "at": "바꿨어요.",
-            "do": "fill",
-            "item": "home",
-            "atEn": "section."
-          }
-        ]
-      },
       "icon": {
         "name": "tabler:layout-grid",
         "paths": [
@@ -351,6 +467,105 @@
             "d": "M4 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zm10 0a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM4 15a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zm10 0a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"
           }
         ]
+      },
+      "capture": {
+        "path": "/",
+        "marks": [
+          {
+            "find": "프로젝트",
+            "findEn": "Project",
+            "in": "더스크게이트",
+            "inEn": "Duskgate"
+          },
+          {
+            "find": "채널",
+            "findEn": "Channel",
+            "nth": 0
+          }
+        ],
+        "wide": false,
+        "at": "한",
+        "atEn": "share",
+        "shot": {
+          "ko": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/86764e34ac48.png",
+            "w": 360,
+            "h": 326.5,
+            "marks": [
+              {
+                "x": 282.9,
+                "y": 31.05,
+                "w": 53,
+                "h": 20.9,
+                "to": {
+                  "x": 227.2,
+                  "y": 14.4,
+                  "w": 108.6,
+                  "h": 42.8
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              },
+              {
+                "x": 304.9,
+                "y": 194.05,
+                "w": 30.5,
+                "h": 20.9,
+                "to": {
+                  "x": 272.9,
+                  "y": 177.6,
+                  "w": 62.5,
+                  "h": 42.8
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            ]
+          },
+          "en": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/e705e6d23e39.png",
+            "w": 360,
+            "h": 349.75,
+            "marks": [
+              {
+                "x": 287.9,
+                "y": 31.725,
+                "w": 48.4,
+                "h": 22.3,
+                "to": {
+                  "x": 239.5,
+                  "y": 14.8,
+                  "w": 96.9,
+                  "h": 44.5
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              },
+              {
+                "x": 280.8,
+                "y": 194.35,
+                "w": 55.2,
+                "h": 19.8,
+                "to": {
+                  "x": 225.5,
+                  "y": 184.6,
+                  "w": 110.5,
+                  "h": 39.5
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            ]
+          }
+        }
       }
     },
     {
@@ -373,36 +588,6 @@
       ],
       "screen": "/projects",
       "shot": "whole",
-      "stage": {
-        "items": [
-          {
-            "id": "home",
-            "kind": "table",
-            "label": "한 칸",
-            "labelEn": "One section"
-          },
-          {
-            "id": "wide",
-            "kind": "card",
-            "label": "최근 카드",
-            "labelEn": "Latest card"
-          }
-        ],
-        "beats": [
-          {
-            "at": "카드는",
-            "do": "enter",
-            "item": "wide",
-            "atEn": "card"
-          },
-          {
-            "at": "두",
-            "do": "focus",
-            "item": "wide",
-            "atEn": "both"
-          }
-        ]
-      },
       "icon": {
         "name": "tabler:layout-cards",
         "paths": [
@@ -410,10 +595,68 @@
             "d": "M4 6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm10 0a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"
           }
         ]
+      },
+      "capture": {
+        "path": "/",
+        "marks": [
+          {
+            "find": "스터디노트",
+            "findEn": "StudyNote",
+            "box": true,
+            "nth": 0
+          }
+        ],
+        "wide": true,
+        "at": "첫",
+        "atEn": "spans",
+        "shot": {
+          "ko": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/aed00709fa0a.png",
+            "w": 683,
+            "h": 547.5,
+            "marks": [
+              {
+                "x": 10,
+                "y": 44.8,
+                "w": 663,
+                "h": 144.3,
+                "to": {
+                  "x": 10,
+                  "y": 44.8,
+                  "w": 663,
+                  "h": 144.3
+                },
+                "r": 8,
+                "text": false
+              }
+            ]
+          },
+          "en": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/373c678b5e15.png",
+            "w": 683,
+            "h": 616.25,
+            "marks": [
+              {
+                "x": 10,
+                "y": 44.8,
+                "w": 663,
+                "h": 167.5,
+                "to": {
+                  "x": 10,
+                  "y": 44.8,
+                  "w": 663,
+                  "h": 167.5
+                },
+                "r": 8,
+                "text": false
+              }
+            ]
+          }
+        }
       }
     },
     {
-      "scene": "fail",
+      "scene": "build",
       "ko": "그런데 아파트 감별사 프로젝트는 제가 9일 동안 손대지 않았어요.",
       "en": "But my Apartment Authenticator project sat idle for 9 days.",
       "keywords": [
@@ -433,39 +676,78 @@
       "stat": "9일",
       "statEn": "9 days",
       "stage": {
+        "layout": "column",
         "items": [
+          {
+            "id": "apt",
+            "kind": "shot",
+            "crop": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/738b2dbf6c01.png",
+              "iw": 340,
+              "x": 0,
+              "y": 0,
+              "w": 340,
+              "h": 145.25,
+              "spot": {
+                "to": {
+                  "x": 144.7,
+                  "y": 78.6,
+                  "w": 74.2,
+                  "h": 49.5
+                },
+                "x": 144.7,
+                "y": 108.075,
+                "w": 30.9,
+                "h": 20.6,
+                "row": false,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            },
+            "cropEn": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/33e2f01ad3a4.png",
+              "iw": 340,
+              "x": 0,
+              "y": 0,
+              "w": 340,
+              "h": 145.25,
+              "spot": {
+                "to": {
+                  "x": 146.5,
+                  "y": 101,
+                  "w": 66.5,
+                  "h": 35.8
+                },
+                "x": 146.5,
+                "y": 107.8,
+                "w": 41.6,
+                "h": 22.4,
+                "row": false,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            }
+          },
           {
             "id": "idle",
             "kind": "clock",
             "label": "#일",
             "labelEn": "# days"
-          },
-          {
-            "id": "apt",
-            "kind": "card",
-            "label": "아파트 감별사",
-            "labelEn": "Apt. Authenticator"
           }
         ],
         "beats": [
           {
-            "at": "아파트",
+            "at": "9일",
+            "atEn": "9",
             "do": "enter",
-            "item": "apt",
-            "atEn": "Apartment"
+            "item": "idle"
           },
           {
             "at": "9일",
+            "atEn": "9",
             "do": "count",
             "item": "idle",
-            "atEn": "9",
             "value": 9
-          },
-          {
-            "at": "손대지",
-            "do": "mark",
-            "item": "apt",
-            "atEn": "idle"
           }
         ]
       }
@@ -488,39 +770,71 @@
         "Even so, its card on home",
         "showed the date as today."
       ],
-      "stage": {
-        "items": [
+      "capture": {
+        "path": "/",
+        "marks": [
           {
-            "id": "apt",
-            "kind": "card",
-            "label": "아파트 감별사",
-            "labelEn": "Apt. Authenticator"
-          },
-          {
-            "id": "today",
-            "kind": "card",
-            "label": "오늘",
-            "labelEn": "Today"
+            "find": "오늘",
+            "findEn": "today",
+            "in": "아파트 감별사",
+            "inEn": "Apartment Authenticator"
           }
         ],
-        "beats": [
-          {
-            "at": "날짜가",
-            "do": "enter",
-            "item": "today",
-            "atEn": "date"
+        "wide": false,
+        "at": "오늘로",
+        "atEn": "today",
+        "shot": {
+          "ko": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/7c4332a2ddfc.png",
+            "w": 360,
+            "h": 326.5,
+            "marks": [
+              {
+                "x": 154.7,
+                "y": 280.325,
+                "w": 30.9,
+                "h": 20.6,
+                "to": {
+                  "x": 154.7,
+                  "y": 250.8,
+                  "w": 74.2,
+                  "h": 49.5
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            ]
           },
-          {
-            "at": "오늘로",
-            "do": "mark",
-            "item": "today",
-            "atEn": "today."
+          "en": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/58aa9c6e2155.png",
+            "w": 360,
+            "h": 349.75,
+            "marks": [
+              {
+                "x": 156.5,
+                "y": 303.3,
+                "w": 41.6,
+                "h": 22.4,
+                "to": {
+                  "x": 156.5,
+                  "y": 293.1,
+                  "w": 79,
+                  "h": 42.5
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            ]
           }
-        ]
+        }
       }
     },
     {
-      "scene": "fail",
+      "scene": "build",
       "ko": "카드 날짜는 레포에 마지막으로 푸시된 시각이었습니다.",
       "en": "The card date came from the repo's most recent push.",
       "keywords": [
@@ -538,45 +852,91 @@
         "repo's most recent push."
       ],
       "stage": {
+        "layout": "column",
         "items": [
           {
             "id": "apt",
-            "kind": "card",
-            "label": "아파트 감별사",
-            "labelEn": "Apt. Authenticator"
+            "kind": "shot",
+            "crop": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/738b2dbf6c01.png",
+              "iw": 340,
+              "x": 0,
+              "y": 0,
+              "w": 340,
+              "h": 145.25,
+              "spot": {
+                "to": {
+                  "x": 144.7,
+                  "y": 78.6,
+                  "w": 74.2,
+                  "h": 49.5
+                },
+                "x": 144.7,
+                "y": 108.075,
+                "w": 30.9,
+                "h": 20.6,
+                "row": false,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            },
+            "cropEn": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/33e2f01ad3a4.png",
+              "iw": 340,
+              "x": 0,
+              "y": 0,
+              "w": 340,
+              "h": 145.25,
+              "spot": {
+                "to": {
+                  "x": 146.5,
+                  "y": 101,
+                  "w": 66.5,
+                  "h": 35.8
+                },
+                "x": 146.5,
+                "y": 107.8,
+                "w": 41.6,
+                "h": 22.4,
+                "row": false,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            }
           },
           {
             "id": "repo",
-            "kind": "box",
+            "kind": "code",
             "label": "레포",
             "labelEn": "Repo"
+          },
+          {
+            "id": "push",
+            "kind": "doc",
+            "label": "커밋",
+            "labelEn": "Commit"
           }
         ],
         "beats": [
           {
-            "at": "날짜는",
-            "do": "mark",
-            "item": "apt",
-            "atEn": "date"
-          },
-          {
-            "at": "레포에",
-            "do": "enter",
-            "item": "repo",
-            "atEn": "repo's"
-          },
-          {
             "at": "푸시된",
+            "atEn": "repo's",
+            "do": "send",
+            "item": "push",
+            "to": "repo"
+          },
+          {
+            "at": "시각이었습니다",
+            "atEn": "push",
             "do": "send",
             "item": "repo",
-            "atEn": "push.",
             "to": "apt"
           }
         ]
       }
     },
     {
-      "scene": "fail",
+      "scene": "build",
       "ko": "그래서 데이터를 자동으로 모으는 커밋에도 날짜가 오늘이 됐습니다.",
       "en": "So commits that collect data automatically set it to today.",
       "keywords": [
@@ -596,51 +956,91 @@
         "automatically set it to today."
       ],
       "stage": {
+        "layout": "column",
         "items": [
           {
+            "id": "bot",
+            "kind": "server",
+            "label": "자동 수집 커밋",
+            "labelEn": "Automatic commits"
+          },
+          {
             "id": "repo",
-            "kind": "box",
+            "kind": "code",
             "label": "레포",
             "labelEn": "Repo"
           },
           {
-            "id": "bot",
-            "kind": "doc",
-            "label": "자동 커밋",
-            "labelEn": "Auto commit"
-          },
-          {
             "id": "apt",
-            "kind": "card",
-            "label": "아파트 감별사",
-            "labelEn": "Apt. Authenticator"
+            "kind": "shot",
+            "crop": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/738b2dbf6c01.png",
+              "iw": 340,
+              "x": 0,
+              "y": 0,
+              "w": 340,
+              "h": 145.25,
+              "spot": {
+                "to": {
+                  "x": 144.7,
+                  "y": 78.6,
+                  "w": 74.2,
+                  "h": 49.5
+                },
+                "x": 144.7,
+                "y": 108.075,
+                "w": 30.9,
+                "h": 20.6,
+                "row": false,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            },
+            "cropEn": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/33e2f01ad3a4.png",
+              "iw": 340,
+              "x": 0,
+              "y": 0,
+              "w": 340,
+              "h": 145.25,
+              "spot": {
+                "to": {
+                  "x": 146.5,
+                  "y": 101,
+                  "w": 66.5,
+                  "h": 35.8
+                },
+                "x": 146.5,
+                "y": 107.8,
+                "w": 41.6,
+                "h": 22.4,
+                "row": false,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            }
           }
         ],
         "beats": [
           {
-            "at": "데이터를",
-            "do": "enter",
-            "item": "bot",
-            "atEn": "commits"
-          },
-          {
-            "at": "커밋에도",
+            "at": "모으는",
+            "atEn": "collect",
             "do": "send",
             "item": "bot",
-            "atEn": "automatically",
             "to": "repo"
           },
           {
-            "at": "오늘이",
-            "do": "mark",
-            "item": "apt",
-            "atEn": "today."
+            "at": "날짜가",
+            "atEn": "set",
+            "do": "send",
+            "item": "repo",
+            "to": "apt"
           }
         ]
       }
     },
     {
-      "scene": "next",
+      "scene": "build",
       "ko": "카드 날짜는 제가 직접 남긴 마지막 커밋 시각으로 바꿨습니다.",
       "en": "The card date now comes from the last commit I made myself.",
       "keywords": [
@@ -657,42 +1057,87 @@
         "The card date now comes from",
         "the last commit I made myself."
       ],
-      "stage": {
-        "items": [
-          {
-            "id": "apt",
-            "kind": "card",
-            "label": "아파트 감별사",
-            "labelEn": "Apt. Authenticator"
-          },
-          {
-            "id": "mine",
-            "kind": "doc",
-            "label": "제 커밋",
-            "labelEn": "My commit"
-          }
-        ],
-        "beats": [
-          {
-            "at": "직접",
-            "do": "enter",
-            "item": "mine",
-            "atEn": "commit"
-          },
-          {
-            "at": "바꿨습니다.",
-            "do": "send",
-            "item": "mine",
-            "atEn": "myself.",
-            "to": "apt"
-          }
-        ]
-      },
       "icon": {
         "name": "tabler:user-check",
         "paths": [
           {
             "d": "M8 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0M6 21v-2a4 4 0 0 1 4-4h4m1 4l2 2l4-4"
+          }
+        ]
+      },
+      "stage": {
+        "layout": "column",
+        "items": [
+          {
+            "id": "list",
+            "kind": "shot",
+            "crop": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/e677fa577d8c.png",
+              "iw": 340,
+              "x": 0,
+              "y": 0,
+              "w": 340,
+              "h": 333.875,
+              "spot": {
+                "to": {
+                  "x": 279.4,
+                  "y": 86.4,
+                  "w": 49.7,
+                  "h": 25.9
+                },
+                "x": 284.4,
+                "y": 88.85,
+                "w": 39.8,
+                "h": 20.8,
+                "row": false,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            },
+            "cropEn": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/ce0d5e3f7b75.png",
+              "iw": 340,
+              "x": 0,
+              "y": 0,
+              "w": 340,
+              "h": 354.5,
+              "spot": {
+                "to": {
+                  "x": 244.7,
+                  "y": 91.2,
+                  "w": 80.7,
+                  "h": 39.5
+                },
+                "x": 279.3,
+                "y": 99.575,
+                "w": 46.1,
+                "h": 22.6,
+                "row": false,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            }
+          },
+          {
+            "id": "me",
+            "kind": "user",
+            "label": "내 커밋",
+            "labelEn": "My commits"
+          }
+        ],
+        "beats": [
+          {
+            "at": "직접",
+            "atEn": "commit",
+            "do": "enter",
+            "item": "me"
+          },
+          {
+            "at": "커밋",
+            "atEn": "myself",
+            "do": "send",
+            "item": "me",
+            "to": "list"
           }
         ]
       }
@@ -715,43 +1160,6 @@
         "Card order on home",
         "follows that time too."
       ],
-      "stage": {
-        "items": [
-          {
-            "id": "mine",
-            "kind": "doc",
-            "label": "제 커밋",
-            "labelEn": "My commit"
-          },
-          {
-            "id": "order",
-            "kind": "table",
-            "label": "카드 순서",
-            "labelEn": "Card order"
-          }
-        ],
-        "beats": [
-          {
-            "at": "순서도",
-            "do": "enter",
-            "item": "order",
-            "atEn": "order"
-          },
-          {
-            "at": "시각으로",
-            "do": "send",
-            "item": "mine",
-            "atEn": "follows",
-            "to": "order"
-          },
-          {
-            "at": "정해요.",
-            "do": "fill",
-            "item": "order",
-            "atEn": "too."
-          }
-        ]
-      },
       "icon": {
         "name": "tabler:sort-descending",
         "paths": [
@@ -759,10 +1167,109 @@
             "d": "M4 6h9m-9 6h7m-7 6h7m4-3l3 3l3-3m-3-9v12"
           }
         ]
+      },
+      "capture": {
+        "path": "/",
+        "marks": [
+          {
+            "find": "오늘",
+            "findEn": "today",
+            "in": "더스크게이트",
+            "inEn": "Duskgate"
+          },
+          {
+            "find": "어제",
+            "findEn": "yesterday",
+            "nth": 0
+          }
+        ],
+        "wide": false,
+        "at": "순서도",
+        "atEn": "order",
+        "shot": {
+          "ko": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/86764e34ac48.png",
+            "w": 360,
+            "h": 326.5,
+            "marks": [
+              {
+                "x": 185.2,
+                "y": 116.325,
+                "w": 30.9,
+                "h": 20.6,
+                "to": {
+                  "x": 185.2,
+                  "y": 107.2,
+                  "w": 58.7,
+                  "h": 39.2
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              },
+              {
+                "x": 134.4,
+                "y": 280.05,
+                "w": 30.1,
+                "h": 20.9,
+                "to": {
+                  "x": 134.4,
+                  "y": 270.1,
+                  "w": 57.2,
+                  "h": 39.8
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            ]
+          },
+          "en": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/e705e6d23e39.png",
+            "w": 360,
+            "h": 349.75,
+            "marks": [
+              {
+                "x": 187,
+                "y": 116.3,
+                "w": 41.6,
+                "h": 22.4,
+                "to": {
+                  "x": 187,
+                  "y": 106.6,
+                  "w": 79,
+                  "h": 42.5
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              },
+              {
+                "x": 147.9,
+                "y": 303.3,
+                "w": 63.8,
+                "h": 22.4,
+                "to": {
+                  "x": 147.9,
+                  "y": 293.1,
+                  "w": 121.2,
+                  "h": 42.5
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            ]
+          }
+        }
       }
     },
     {
-      "scene": "next",
+      "scene": "build",
       "ko": "제가 남긴 커밋 시각은 오늘 밤 자동 실행부터 기록돼요.",
       "en": "Starting tonight, the nightly run records my commit times.",
       "keywords": [
@@ -779,54 +1286,58 @@
         "Starting tonight, the nightly",
         "run records my commit times."
       ],
-      "stage": {
-        "items": [
-          {
-            "id": "mine",
-            "kind": "doc",
-            "label": "제 커밋",
-            "labelEn": "My commit"
-          },
-          {
-            "id": "night",
-            "kind": "clock",
-            "label": "오늘 밤",
-            "labelEn": "Tonight"
-          },
-          {
-            "id": "run",
-            "kind": "box",
-            "label": "자동 실행",
-            "labelEn": "Nightly run"
-          }
-        ],
-        "beats": [
-          {
-            "at": "밤",
-            "do": "enter",
-            "item": "night",
-            "atEn": "tonight,"
-          },
-          {
-            "at": "자동",
-            "do": "enter",
-            "item": "run",
-            "atEn": "run"
-          },
-          {
-            "at": "기록돼요.",
-            "do": "store",
-            "item": "mine",
-            "atEn": "times.",
-            "to": "run"
-          }
-        ]
-      },
       "icon": {
         "name": "tabler:moon",
         "paths": [
           {
             "d": "M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z"
+          }
+        ]
+      },
+      "stage": {
+        "layout": "column",
+        "items": [
+          {
+            "id": "run",
+            "kind": "clock",
+            "label": "밤 자동 실행",
+            "labelEn": "Nightly run"
+          },
+          {
+            "id": "log",
+            "kind": "shot",
+            "label": "실행 기록",
+            "labelEn": "Run log",
+            "crop": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/66621eaa3b86.png",
+              "iw": 340,
+              "x": 0,
+              "y": 0,
+              "w": 340,
+              "h": 297.671875
+            },
+            "cropEn": {
+              "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/4fdfa35db09c.png",
+              "iw": 340,
+              "x": 0,
+              "y": 0,
+              "w": 340,
+              "h": 297.671875
+            }
+          }
+        ],
+        "beats": [
+          {
+            "at": "자동",
+            "atEn": "records",
+            "do": "enter",
+            "item": "log"
+          },
+          {
+            "at": "기록돼요",
+            "atEn": "commit",
+            "do": "mark",
+            "item": "log"
           }
         ]
       }
@@ -849,42 +1360,6 @@
         "After the run, I'll check",
         "that the wide card is right."
       ],
-      "stage": {
-        "items": [
-          {
-            "id": "run",
-            "kind": "box",
-            "label": "자동 실행",
-            "labelEn": "Nightly run"
-          },
-          {
-            "id": "wide",
-            "kind": "card",
-            "label": "넓은 카드",
-            "labelEn": "Wide card"
-          }
-        ],
-        "beats": [
-          {
-            "at": "끝나면",
-            "do": "exit",
-            "item": "run",
-            "atEn": "run,"
-          },
-          {
-            "at": "넓은",
-            "do": "enter",
-            "item": "wide",
-            "atEn": "wide"
-          },
-          {
-            "at": "확인할게요.",
-            "do": "mark",
-            "item": "wide",
-            "atEn": "right."
-          }
-        ]
-      },
       "icon": {
         "name": "tabler:checklist",
         "paths": [
@@ -893,7 +1368,65 @@
           }
         ]
       },
-      "motif": "watch"
+      "motif": "watch",
+      "capture": {
+        "path": "/",
+        "marks": [
+          {
+            "find": "스터디노트",
+            "findEn": "StudyNote",
+            "box": true,
+            "nth": 0
+          }
+        ],
+        "wide": true,
+        "at": "넓은",
+        "atEn": "wide",
+        "shot": {
+          "ko": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/aed00709fa0a.png",
+            "w": 683,
+            "h": 547.5,
+            "marks": [
+              {
+                "x": 10,
+                "y": 44.8,
+                "w": 663,
+                "h": 144.3,
+                "to": {
+                  "x": 10,
+                  "y": 44.8,
+                  "w": 663,
+                  "h": 144.3
+                },
+                "r": 8,
+                "text": false
+              }
+            ]
+          },
+          "en": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/373c678b5e15.png",
+            "w": 683,
+            "h": 616.25,
+            "marks": [
+              {
+                "x": 10,
+                "y": 44.8,
+                "w": 663,
+                "h": 167.5,
+                "to": {
+                  "x": 10,
+                  "y": 44.8,
+                  "w": 663,
+                  "h": 167.5
+                },
+                "r": 8,
+                "text": false
+              }
+            ]
+          }
+        }
+      }
     },
     {
       "scene": "end",
@@ -912,7 +1445,106 @@
       "enLines": [
         "Each card names its kind",
         "in the top-right corner."
-      ]
+      ],
+      "capture": {
+        "path": "/",
+        "marks": [
+          {
+            "find": "프로젝트",
+            "findEn": "Project",
+            "in": "더스크게이트",
+            "inEn": "Duskgate"
+          },
+          {
+            "find": "채널",
+            "findEn": "Channel",
+            "nth": 0
+          }
+        ],
+        "wide": false,
+        "at": "오른쪽",
+        "atEn": "names",
+        "shot": {
+          "ko": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/86764e34ac48.png",
+            "w": 360,
+            "h": 326.5,
+            "marks": [
+              {
+                "x": 282.9,
+                "y": 31.05,
+                "w": 53,
+                "h": 20.9,
+                "to": {
+                  "x": 227.2,
+                  "y": 14.4,
+                  "w": 108.6,
+                  "h": 42.8
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              },
+              {
+                "x": 304.9,
+                "y": 194.05,
+                "w": 30.5,
+                "h": 20.9,
+                "to": {
+                  "x": 272.9,
+                  "y": 177.6,
+                  "w": 62.5,
+                  "h": 42.8
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            ]
+          },
+          "en": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/e705e6d23e39.png",
+            "w": 360,
+            "h": 349.75,
+            "marks": [
+              {
+                "x": 287.9,
+                "y": 31.725,
+                "w": 48.4,
+                "h": 22.3,
+                "to": {
+                  "x": 239.5,
+                  "y": 14.8,
+                  "w": 96.9,
+                  "h": 44.5
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              },
+              {
+                "x": 280.8,
+                "y": 194.35,
+                "w": 55.2,
+                "h": 19.8,
+                "to": {
+                  "x": 225.5,
+                  "y": 184.6,
+                  "w": 110.5,
+                  "h": 39.5
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            ]
+          }
+        }
+      }
     },
     {
       "scene": "end",
@@ -931,7 +1563,105 @@
       "enLines": [
         "Instagram and YouTube account",
         "cards say channel."
-      ]
+      ],
+      "capture": {
+        "path": "/",
+        "marks": [
+          {
+            "find": "채널",
+            "findEn": "Channel",
+            "nth": 0
+          },
+          {
+            "find": "채널",
+            "findEn": "Channel",
+            "nth": 1
+          }
+        ],
+        "wide": false,
+        "at": "카드에는",
+        "atEn": "account",
+        "shot": {
+          "ko": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/3f5543349955.png",
+            "w": 360,
+            "h": 326.25,
+            "marks": [
+              {
+                "x": 304.9,
+                "y": 30.8,
+                "w": 30.5,
+                "h": 20.9,
+                "to": {
+                  "x": 272.9,
+                  "y": 14.4,
+                  "w": 62.5,
+                  "h": 42.8
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              },
+              {
+                "x": 304.9,
+                "y": 193.8,
+                "w": 30.5,
+                "h": 20.9,
+                "to": {
+                  "x": 272.9,
+                  "y": 177.6,
+                  "w": 62.5,
+                  "h": 42.8
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            ]
+          },
+          "en": {
+            "img": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/captures/vibelog-2026-12-28/e1dde2d24d49.png",
+            "w": 360,
+            "h": 372.75,
+            "marks": [
+              {
+                "x": 280.8,
+                "y": 31.099999999999998,
+                "w": 55.2,
+                "h": 19.8,
+                "to": {
+                  "x": 217.3,
+                  "y": 14.2,
+                  "w": 118.8,
+                  "h": 42.5
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              },
+              {
+                "x": 280.8,
+                "y": 217.1,
+                "w": 55.2,
+                "h": 19.8,
+                "to": {
+                  "x": 217.3,
+                  "y": 200.7,
+                  "w": 118.8,
+                  "h": 42.5
+                },
+                "r": 6,
+                "text": true,
+                "pad": 5,
+                "bg": "rgb(20, 27, 36)"
+              }
+            ]
+          }
+        }
+      }
     }
   ],
   "demo": {
@@ -1262,11 +1992,11 @@
     "#buildinpublic"
   ],
   "media": {
-    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.my7nup1o.poster.jpg?v=my7nxmvi",
-    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.my7nup1o.ko.mp4?v=my7nxp78",
-    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.my7nup1o.ko.sm.mp4?v=my7nxzhd",
-    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.my7nup1o.en.poster.jpg?v=my7o0gw5",
-    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.my7nup1o.en.mp4?v=my7o0jz2",
-    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.my7nup1o.en.sm.mp4?v=my7o0tqv"
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.myb2w04j.en.poster.jpg?v=myb2wkoj",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.myb2w04j.en.mp4?v=myb2wn2z",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.myb2w04j.en.sm.mp4?v=myb2wlzu",
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.myb2w04j.poster.jpg?v=myb2wkkw",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.myb2w04j.ko.mp4?v=myb2wn40",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/vibelog/2026-12-28.myb2w04j.ko.sm.mp4?v=myb2wm0e"
   }
 }
