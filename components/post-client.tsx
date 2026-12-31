@@ -196,7 +196,7 @@ function PostRefChip({ i, children }: { i: number; children?: React.ReactNode })
       type="button"
       onClick={() => refs.open(i)}
       aria-label={refs.label(i)}
-      className="hit relative mr-px inline-flex cursor-pointer items-center gap-1 rounded-full border border-line bg-panel2 px-1.5 py-0 align-[1px] font-mono text-[.82em] leading-[1.5] text-ink transition-colors duration-150 hover:border-accent hover:text-accent"
+      className={`hit relative mr-px inline-flex cursor-pointer items-center gap-1 rounded-full border border-line bg-panel2 px-1.5 py-0 align-[1px] ${String(children).includes("번") ? "font-sans" : "font-mono"} text-[.82em] leading-[1.5] text-ink transition-colors duration-150 hover:border-accent hover:text-accent`}
     >
       {children}
     </button>
