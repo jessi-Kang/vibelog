@@ -1,0 +1,44 @@
+[
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 0,
+    "src": "/media/vibelog/2027-01-01-channel-two-columns.webp",
+    "srcEn": "/media/vibelog/2027-01-01-channel-two-columns-en.webp",
+    "caption": "태블릿 폭에서 본 채널 목록. 글 제목은 카드 아래 목록에만 있어요",
+    "captionEn": "The channel list at tablet width. Post titles now appear only in the list below the cards",
+    "alt": "채널 목록 화면. 인스타그램과 유튜브 스터디노트 카드가 한 줄에 나란히 있고, 카드에는 이름과 설명, 상태만 있다. 그 아래에 최근 채널로그 목록이 있다",
+    "altEn": "The channel list. The Instagram and YouTube StudyNote cards sit side by side with only a name, description and status, and the latest channel logs are listed below",
+    "width": 1750,
+    "height": 1200,
+    "titleShot": true,
+    "marks": [
+      {
+        "x": 0.019,
+        "y": 0.085,
+        "w": 0.469,
+        "h": 0.239
+      },
+      {
+        "x": 0.511,
+        "y": 0.085,
+        "w": 0.469,
+        "h": 0.239
+      }
+    ]
+  },
+  {
+    "kind": "image",
+    "section": "why",
+    "after": 2,
+    "src": "/media/vibelog/2027-01-01-link-underline.webp",
+    "srcEn": "/media/vibelog/2027-01-01-link-underline-en.webp",
+    "caption": "12/30 글의 첫 문단. 12/28은 링크, 쇼츠는 용어이고 색을 칠한 곳은 형광펜뿐입니다",
+    "captionEn": "The first paragraph of the 12/30 post: 12/28 is a link, short is a term, and only the highlighter adds color",
+    "alt": "글 본문 한 문단. 12/28에는 민트색 실선 밑줄, 쇼츠에는 회색 점선 밑줄이 있고 두 단어의 글자색은 주변과 같다. 셋째 줄의 한 구절에는 어두운 민트색 형광펜이 칠해져 있다",
+    "altEn": "A paragraph from a post. 12/28 has a solid mint underline and short a dotted gray one, both in the same text color as the words around them. One phrase is highlighted in dark mint",
+    "width": 1416,
+    "height": 372,
+    "whole": true
+  }
+]
