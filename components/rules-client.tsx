@@ -239,7 +239,7 @@ export function RulesClient({
           <p className="m-0 text-sm leading-relaxed text-muted">
             {/* 코드로 가는 링크를 두던 자리 — 레포가 비공개가 되어 방문자에게 404로 열렸다 (10/23) */}
             {lang === "ko"
-              ? "이 레포에서는 커밋할 때마다 이 규칙을 기계로 검사합니다."
+              ? "이 레포에서는 커밋할 때마다 이 규칙을 지켰는지 자동으로 확인합니다."
               : "In this repo, every commit is checked against this rule automatically."}
           </p>
         </div>
@@ -343,7 +343,7 @@ export function RulesClient({
           </ol>
           <p className="m-0 text-sm leading-relaxed text-muted">
             {lang === "ko"
-              ? "1시간 안에 프로젝트 인식이 topic을 읽고, 그 레포의 다음 쇼츠부터 새 테마로 나옵니다. 이미 만든 쇼츠는 그대로입니다."
+              ? "붙인 topic은 1시간 안에 확인하고, 그 레포의 다음 쇼츠부터 새 테마로 만듭니다. 이미 만든 쇼츠는 바뀌지 않습니다."
               : "Within an hour the project scan picks up the topic, and the repo's next Short uses the new theme. Shorts already made stay as they are."}
           </p>
         </div>

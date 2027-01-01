@@ -28,7 +28,7 @@ const GLOSSARY: Record<string, Record<Lang, Entry>> = {
   commit: {
     ko: {
       term: "커밋",
-      note: '작업을 한 덩어리 끝낼 때마다 남기는 저장 기록입니다. 많은 날은 하루에 백 번 넘게 남깁니다. 홈의 "오늘 커밋 21"은 오늘 21번 저장했다는 뜻이고, 그 아래 격자는 저장한 시각을 시간대별 칸에 나눠 보여 줍니다.',
+      note: '작업을 한 덩어리 끝낼 때마다 남기는 저장 기록입니다. 많은 날은 하루에 100번 넘게 남깁니다. 홈의 "오늘 커밋 21"은 오늘 21번 저장했다는 뜻이고, 그 아래 격자는 저장한 시각을 시간대별 칸에 나눠 보여 줍니다.',
     },
     en: {
       term: "commits",
@@ -68,17 +68,17 @@ const GLOSSARY: Record<string, Record<Lang, Entry>> = {
   lablog: {
     ko: {
       term: "랩로그",
-      note: "프로젝트도 채널도 아닌 기록을 주제별로 모아 쓰는 글입니다. 쓰던 도구와 하던 일을 붙인 짧은 메모가 한 주제에 쌓이다가 같은 도구, 같은 일로 이야기가 묶이면 글 한 편으로 씁니다.",
+      note: "프로젝트도 채널도 아닌 기록을 주제별로 모아 쓰는 글입니다. 짧은 메모를 주제마다 모아 두었다가, 같은 도구를 쓰거나 같은 일을 하면서 겪은 이야기로 묶이면 글 하나로 씁니다.",
     },
     en: {
       term: "lab logs",
-      note: "Posts written from records that are neither a project nor a channel, sorted by topic. Short notes, each tagged with the tool and the task, pile up in a topic, and once they share one tool or one task they become one post.",
+      note: "Posts written from records that are neither a project nor a channel, sorted by topic. I keep short notes under each topic, and once several are about the same tool or the same task, they become one post.",
     },
   },
   channellog: {
     ko: {
       term: "채널로그",
-      note: "GitHub 없이 운영하는 SNS 채널의 제작기입니다. 게시물을 올릴 때마다 캡션과 형식, 만들 때 하려던 것을 기록으로 받아 두었다가, 게시물과 작업 기록이 한 이야기로 묶이면 글 한 편으로 씁니다.",
+      note: "GitHub 없이 운영하는 SNS 채널의 제작기입니다. 게시물을 올릴 때마다 캡션과 형식, 만들 때 하려던 것을 기록으로 받아 두었다가, 게시물과 작업 기록이 한 이야기로 묶이면 글 하나로 씁니다.",
     },
     en: {
       term: "channel logs",
@@ -88,17 +88,17 @@ const GLOSSARY: Record<string, Record<Lang, Entry>> = {
   shorts: {
     ko: {
       term: "쇼츠",
-      note: "1분 안쪽의 세로 영상입니다. 화면에서 달라진 것이 있는 날, 그날 데브로그를 대본으로 줄이고 제 목소리를 입혀 실제 사이트 화면과 함께 만듭니다.",
+      note: "1분 안쪽의 세로 영상입니다. 화면에서 달라진 것이 있는 날, 그날 데브로그를 대본으로 줄이고 제 목소리로 만든 AI 보이스와 실제 사이트 화면을 넣어 만듭니다.",
     },
     en: {
       term: "short",
-      note: "A vertical video, usually under a minute. On days when something changed on screen, that day's devlog becomes a script, gets my voice, and is cut together with recordings of the real site.",
+      note: "A vertical video, usually under a minute. On days when something changed on screen, that day's devlog becomes a script, read by an AI version of my voice over screens from the real site.",
     },
   },
   repo: {
     ko: {
       term: "레포",
-      note: "프로젝트 하나가 통째로 들어 있는 저장소(repository)입니다. 만든 파일과 그동안 남긴 커밋이 모두 여기 있습니다.",
+      note: "프로젝트 하나에 필요한 파일이 모두 들어 있는 저장소(repository)입니다. 그동안 남긴 커밋도 여기에 같이 있습니다.",
     },
     en: {
       term: "repo",
