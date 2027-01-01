@@ -3,6 +3,7 @@
 import type { StatRange } from "@/lib/stats";
 import { studynoteDays, type StudynoteDay, type StudynoteStats } from "@/lib/studynote-stats";
 import { fmtNum } from "@/lib/format";
+import { HitColumns } from "./hover-tip";
 import { Bar, Empty, Legend, Measured, Panel, Raw } from "./stats-parts";
 
 /** 들어온 곳 이름 — 그 사이트의 통계 화면과 같은 말을 쓴다 */
@@ -68,6 +69,11 @@ function Columns({ rows, w }: { rows: StudynoteDay[]; w: number }) {
           </g>
         );
       })}
+      <HitColumns
+        top={pt - 8}
+        bottom={h - pb}
+        items={rows.map((r, i) => ({ x: pl + slot * (i + 0.5), w: slot, tip: `${md(r.date)} 방문 ${fmtNum(r.visits)}, 다운로드 누름 ${fmtNum(r.clicks)}` }))}
+      />
     </svg>
   );
 }
@@ -101,12 +107,18 @@ export function StudynoteStatsView({ data, range }: { data: StudynoteStats; rang
       <Panel title="학습지별 다운로드" guide="PDF 버튼을 누른 횟수와 비율입니다">
         {clicks ? (
           <div className={GRID}>
-            {sheets.map((s) => (
-              <div key={s.id} className="contents">
-                <div className="truncate text-ink">{s.name}</div>
-                <Bar pct={(s.n / mxSheet) * 100} color="var(--color-post-1)" label={`${fmtNum(s.n)} (${Math.round((s.n / clicks) * 100)}%)`} inside />
-              </div>
-            ))}
+            {sheets.map((s) => {
+              const pct = `${Math.round((s.n / clicks) * 100)}%`;
+              const tip = `${s.name} 다운로드 누름 ${fmtNum(s.n)}, 전체 ${fmtNum(clicks)}의 ${pct}`;
+              return (
+                <div key={s.id} className="contents">
+                  <div data-tip={tip} className="truncate text-ink">{s.name}</div>
+                  <div data-tip={tip} className="min-w-0">
+                    <Bar pct={(s.n / mxSheet) * 100} color="var(--color-post-1)" label={`${fmtNum(s.n)} (${pct})`} inside />
+                  </div>
+                </div>
+              );
+            })}
           </div>
         ) : (
           <Empty />
@@ -120,10 +132,12 @@ export function StudynoteStatsView({ data, range }: { data: StudynoteStats; rang
         {!src.length && <Empty />}
         {src.length > 0 && <Legend items={LEGEND} />}
         <div className={`${GRID} !gap-y-4`}>
-          {src.map(([k, v]) => (
+          {src.map(([k, v]) => {
+            const tip = `${srcName(k)} 방문 ${fmtNum(v.visit)}, 다운로드 누름 ${fmtNum(v.click)}`;
+            return (
             <div key={k} className="contents">
-              <div className="truncate text-ink">{srcName(k)}</div>
-              <div className="min-w-0">
+              <div data-tip={tip} className="truncate text-ink">{srcName(k)}</div>
+              <div data-tip={tip} className="min-w-0">
                 <Bar pct={(v.visit / mxSrc) * 100} color="var(--color-accent)" label={fmtNum(v.visit)} inside />
                 <div className="relative mt-[3px] h-2">
                   <div className="absolute inset-y-0 left-0 rounded" style={{ width: `${(v.click / mxSrc) * 100}%`, background: "var(--color-post-1)" }} />
@@ -133,7 +147,8 @@ export function StudynoteStatsView({ data, range }: { data: StudynoteStats; rang
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
         <Raw head={["들어온 곳", "방문", "누름"]} rows={src.map(([k, v]) => [srcName(k), v.visit, v.click])} />
       </Panel>
