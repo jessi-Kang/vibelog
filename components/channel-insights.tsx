@@ -1265,7 +1265,7 @@ function PostKey({ posts, en, onOpen, hot }: { posts: InsightPostView[]; en: boo
       <div ref={boxRef} className="relative">
         <ul ref={listRef} className="m-0 flex max-h-[calc(100vh-520px)] min-h-[180px] list-none flex-col overflow-y-auto overflow-x-hidden p-0">
           {posts.map((p) => (
-            <li key={p.code} data-key={p.code} className={`flex items-center gap-2.5 rounded-sm border-b border-line px-1.5 py-2 transition-colors last:border-b-0 ${hot === p.code ? "bg-panel2" : ""}`}>
+            <li key={p.code} data-key={p.code} className={`flex items-center gap-2.5 border-b border-line px-1.5 py-2 transition-colors last:border-b-0 ${hot === p.code ? "bg-panel2" : ""}`}>
               {row(p, true)}
             </li>
           ))}

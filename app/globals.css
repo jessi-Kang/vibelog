@@ -259,10 +259,11 @@ html {
   margin: 0.6em 0;
 }
 /* 채널로그 반응 섹션의 형광펜 (lib/remark-highlight.ts) — 판정 문장만 칠한다. 민트 = 잘됨, 주황 = 빗나감.
-   줄이 꺾여도 줄마다 칠이 이어지게 box-decoration-break를 쓴다 */
+   줄이 꺾여도 줄마다 칠이 이어지게 box-decoration-break를 쓴다.
+   아래 선은 안쪽 그림자라 모서리 둥글기를 따라 휜다 — 아래 두 모서리를 각지게 두어 선 양끝을 일자로 끝낸다 */
 .post-body mark {
   color: var(--color-ink);
-  border-radius: 3px;
+  border-radius: 3px 3px 0 0;
   padding: 0 2px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
