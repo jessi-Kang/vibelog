@@ -1,28 +1,28 @@
 {
-  "updatedAt": "2026-12-31T00:18:47.612Z",
+  "updatedAt": "2027-01-01T00:00:18.243Z",
   "property": "sc-creator-profile:youtube.com/channel/kmrahprihqwjwg_csrko0w",
   "window": {
-    "from": "2026-12-02",
-    "to": "2026-12-29",
-    "clicks": 1,
-    "impressions": 916,
-    "position": 12.2
+    "from": "2026-12-03",
+    "to": "2026-12-30",
+    "clicks": 2,
+    "impressions": 1303,
+    "position": 11.8
   },
   "types": {
     "web": {
-      "clicks": 1,
-      "impressions": 916,
-      "position": 12.2
+      "clicks": 2,
+      "impressions": 1303,
+      "position": 11.8
     },
     "image": {
       "clicks": 0,
-      "impressions": 9,
-      "position": 30.2
+      "impressions": 25,
+      "position": 24.3
     },
     "video": {
       "clicks": 0,
-      "impressions": 13,
-      "position": 9.6
+      "impressions": 24,
+      "position": 10.6
     }
   },
   "days": [
@@ -114,26 +114,26 @@
       "clicks": 1,
       "impressions": 261,
       "position": 11.1
+    },
+    {
+      "date": "2026-12-30",
+      "clicks": 1,
+      "impressions": 387,
+      "position": 10.9
     }
   ],
   "queries": [
     {
       "query": "無理 韓国語",
       "clicks": 0,
-      "impressions": 150,
-      "position": 9.9
-    },
-    {
-      "query": "良いお年を 韓国語",
-      "clicks": 0,
-      "impressions": 65,
-      "position": 10.4
+      "impressions": 157,
+      "position": 9.8
     },
     {
       "query": "無理韓国語",
       "clicks": 0,
-      "impressions": 34,
-      "position": 8.8
+      "impressions": 36,
+      "position": 8.7
     },
     {
       "query": "ポゴシプタ 韓国語",
@@ -142,28 +142,22 @@
       "position": 9.2
     },
     {
+      "query": "よいお年を 韓国語",
+      "clicks": 0,
+      "impressions": 20,
+      "position": 10.8
+    },
+    {
       "query": "マシッソヨ 韓国語",
       "clicks": 0,
       "impressions": 18,
       "position": 10.4
     },
     {
-      "query": "よいお年を 韓国語",
-      "clicks": 0,
-      "impressions": 13,
-      "position": 11
-    },
-    {
       "query": "無理です 韓国語",
       "clicks": 0,
-      "impressions": 10,
-      "position": 8.3
-    },
-    {
-      "query": "良いお年を韓国語",
-      "clicks": 0,
-      "impressions": 9,
-      "position": 10.9
+      "impressions": 13,
+      "position": 8
     },
     {
       "query": "ポゴシポヨ 意味",
@@ -190,6 +184,18 @@
       "position": 8.7
     },
     {
+      "query": "良いお年を 韓国",
+      "clicks": 0,
+      "impressions": 5,
+      "position": 9.6
+    },
+    {
+      "query": "スゴヘッソ 意味",
+      "clicks": 0,
+      "impressions": 4,
+      "position": 6.5
+    },
+    {
       "query": "ポゴシポ",
       "clicks": 0,
       "impressions": 4,
@@ -200,6 +206,12 @@
       "clicks": 0,
       "impressions": 4,
       "position": 8.5
+    },
+    {
+      "query": "よいお年を韓国語",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 11.3
     },
     {
       "query": "ポゴシッポ 意味",
@@ -214,15 +226,9 @@
       "position": 8
     },
     {
-      "query": "良いお年を 韓国語で",
+      "query": "無理だよ 韓国語",
       "clicks": 0,
       "impressions": 3,
-      "position": 8.3
-    },
-    {
-      "query": "よいお年を韓国語",
-      "clicks": 0,
-      "impressions": 2,
       "position": 11
     },
     {
@@ -232,26 +238,26 @@
       "position": 10
     },
     {
-      "query": "スゴヘッソ 意味",
+      "query": "今年 韓国 語",
       "clicks": 0,
       "impressions": 2,
-      "position": 6.5
+      "position": 54.5
     }
   ],
   "pages": [
     {
+      "url": "https://www.youtube.com/shorts/0w0AGmZo12Y",
+      "code": "0w0AGmZo12Y",
+      "clicks": 2,
+      "impressions": 587,
+      "position": 10.7
+    },
+    {
       "url": "https://www.youtube.com/shorts/h3lMLwPTNlE",
       "code": "h3lMLwPTNlE",
       "clicks": 0,
-      "impressions": 386,
-      "position": 9.6
-    },
-    {
-      "url": "https://www.youtube.com/shorts/0w0AGmZo12Y",
-      "code": "0w0AGmZo12Y",
-      "clicks": 1,
-      "impressions": 235,
-      "position": 10.7
+      "impressions": 410,
+      "position": 9.5
     },
     {
       "url": "https://www.youtube.com/shorts/3--2lqq5pMw",
@@ -271,8 +277,15 @@
       "url": "https://www.youtube.com/shorts/b0Qpl6c4tUQ",
       "code": "b0Qpl6c4tUQ",
       "clicks": 0,
-      "impressions": 20,
+      "impressions": 21,
       "position": 10
+    },
+    {
+      "url": "https://www.youtube.com/shorts/em8QTVBjLbU",
+      "code": "em8QTVBjLbU",
+      "clicks": 0,
+      "impressions": 18,
+      "position": 34.1
     },
     {
       "url": "https://www.youtube.com/shorts/QsSrwdl4y7k",
@@ -289,25 +302,18 @@
       "position": 50.2
     },
     {
+      "url": "https://www.youtube.com/shorts/VGhi8UHYg6E",
+      "code": "VGhi8UHYg6E",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 14.4
+    },
+    {
       "url": "https://www.youtube.com/shorts/E35FyLdw7p4",
       "code": "E35FyLdw7p4",
       "clicks": 0,
       "impressions": 10,
       "position": 6.1
-    },
-    {
-      "url": "https://www.youtube.com/shorts/VGhi8UHYg6E",
-      "code": "VGhi8UHYg6E",
-      "clicks": 0,
-      "impressions": 10,
-      "position": 14.8
-    },
-    {
-      "url": "https://www.youtube.com/shorts/em8QTVBjLbU",
-      "code": "em8QTVBjLbU",
-      "clicks": 0,
-      "impressions": 10,
-      "position": 38.8
     },
     {
       "url": "https://m.youtube.com/shorts/YzuP1V2etLo",
@@ -340,8 +346,8 @@
       "url": "https://www.youtube.com/watch?v=mz8C4tG20tk",
       "code": "mz8C4tG20tk",
       "clicks": 0,
-      "impressions": 3,
-      "position": 27.3
+      "impressions": 4,
+      "position": 38.8
     },
     {
       "url": "https://m.youtube.com/channel/UCKMRAHPRihQWjWG_CSrko0w/videos",

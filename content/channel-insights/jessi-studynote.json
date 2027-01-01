@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T22:02:17.540Z",
+  "updatedAt": "2026-12-31T23:59:49.808Z",
   "account": {
     "days": {
       "2026-12-07": {
@@ -98,14 +98,14 @@
         "followers": 60
       },
       "2027-01-01": {
-        "reach": 14,
+        "reach": 35,
         "followers": 60
       }
     },
     "followers": 60,
     "week": {
-      "views": 270,
-      "reach": 215,
+      "views": 297,
+      "reach": 240,
       "interactions": 9,
       "engaged": 4,
       "likes": 8,
@@ -276,8 +276,8 @@
         "saves": 0
       },
       "2027-01-01": {
-        "views": 270,
-        "reach": 215,
+        "views": 297,
+        "reach": 240,
         "interactions": 9,
         "engaged": 4,
         "likes": 8,
@@ -286,8 +286,8 @@
       }
     },
     "month": {
-      "views": 7408,
-      "reach": 5548,
+      "views": 7435,
+      "reach": 5582,
       "interactions": 226,
       "engaged": 155,
       "likes": 107,
@@ -3130,6 +3130,23 @@
           "avgWatch": 4.1,
           "skipRate": 81.7,
           "at": "2026-12-31T22:02:17.540Z"
+        }
+      }
+    },
+    "DhnFVYOxydk": {
+      "type": "reel",
+      "postedAt": "2026-12-31T23:00:09.000Z",
+      "snaps": {
+        "2027-01-01": {
+          "views": 27,
+          "reach": 21,
+          "saved": 0,
+          "shares": 0,
+          "likes": 0,
+          "comments": 0,
+          "avgWatch": 4.9,
+          "skipRate": 61.5,
+          "at": "2026-12-31T23:59:49.808Z"
         }
       }
     }
