@@ -11,6 +11,7 @@ import type { DayRow, PageDetail, PageRow, Stats, StatRange } from "@/lib/stats"
 import { fmtNum } from "@/lib/format";
 import { studynoteDays, type StudynoteStats } from "@/lib/studynote-stats";
 import { Bar, Empty, Legend, Measured, Panel, Raw } from "./stats-parts";
+import { HitColumns, TipArea } from "./hover-tip";
 import { StudynoteStatsView } from "./studynote-stats";
 import { AlertNote, Arrow, ChevronRight, SEG_WRAP, XMark, segBtn } from "./ui";
 
@@ -61,7 +62,7 @@ function sum(rows: DayRow[]) {
   return t;
 }
 
-type Kpi = { name: string; value: string; delta: string | null; good: boolean; series: number[] };
+type Kpi = { name: string; value: string; delta: string | null; good: boolean; series: number[]; tips: string[] };
 
 function kpis(s: Stats): Kpi[] {
   const c = sum(s.daily);
@@ -70,12 +71,13 @@ function kpis(s: Stats): Kpi[] {
   const rel = (a: number, b: number) => (b > 0 ? Math.round(((a - b) / b) * 100) : 0);
   const sign = (v: number, unit = "") => `${v > 0 ? "+" : v < 0 ? "−" : "±"}${Math.abs(v)}${unit}`;
   const prevWord = `앞 ${s.days}일보다 `;
-  const mk = (name: string, value: string, diff: number, unit: string, higherIsGood: boolean, series: number[], first = false): Kpi => ({
+  const mk = (name: string, value: string, diff: number, unit: string, higherIsGood: boolean, show: (v: number) => string, series: number[], first = false): Kpi => ({
     name,
     value,
     delta: hasPrev ? `${first ? prevWord : ""}${sign(diff, unit)}` : null,
     good: higherIsGood ? diff >= 0 : diff <= 0,
     series,
+    tips: series.map((v, i) => `${md(s.daily[i].date)} ${show(v)}`),
   });
   const ppv = ratio(c.views, c.visits);
   const pppv = ratio(p.views, p.visits);
@@ -86,12 +88,12 @@ function kpis(s: Stats): Kpi[] {
   const read = ratio(c.postEnds, c.postViews);
   const pread = ratio(p.postEnds, p.postViews);
   return [
-    mk("방문", fmtNum(c.visits), rel(c.visits, p.visits), "%", true, s.daily.map((d) => d.visits), true),
-    mk("페이지 열기", fmtNum(c.views), rel(c.views, p.views), "%", true, s.daily.map((d) => d.views)),
-    mk("방문당 페이지", ppv.toFixed(1), Math.round((ppv - pppv) * 10) / 10, "", true, s.daily.map((d) => ratio(d.views, d.visits))),
-    mk("평균 본 시간", duration(avg), Math.round(avg - pavg), "초", true, s.daily.map((d) => ratio(d.sec, d.leaves))),
-    mk("한 페이지만 보고 나감", pctText(bounce), Math.round((bounce - pbounce) * 100), "%p", false, s.daily.map((d) => ratio(d.single, d.visits))),
-    mk("글 끝까지 읽음", pctText(read), Math.round((read - pread) * 100), "%p", true, s.daily.map((d) => ratio(d.postEnds, d.postViews))),
+    mk("방문", fmtNum(c.visits), rel(c.visits, p.visits), "%", true, fmtNum, s.daily.map((d) => d.visits), true),
+    mk("페이지 열기", fmtNum(c.views), rel(c.views, p.views), "%", true, fmtNum, s.daily.map((d) => d.views)),
+    mk("방문당 페이지", ppv.toFixed(1), Math.round((ppv - pppv) * 10) / 10, "", true, (v) => v.toFixed(1), s.daily.map((d) => ratio(d.views, d.visits))),
+    mk("평균 본 시간", duration(avg), Math.round(avg - pavg), "초", true, duration, s.daily.map((d) => ratio(d.sec, d.leaves))),
+    mk("한 페이지만 보고 나감", pctText(bounce), Math.round((bounce - pbounce) * 100), "%p", false, pctText, s.daily.map((d) => ratio(d.single, d.visits))),
+    mk("글 끝까지 읽음", pctText(read), Math.round((read - pread) * 100), "%p", true, pctText, s.daily.map((d) => ratio(d.postEnds, d.postViews))),
   ];
 }
 
@@ -113,7 +115,7 @@ const AX = { fontSize: 11, fill: "var(--color-muted)" } as const;
 
 // ── 맨 위 숫자 ────────────────────────────────────────
 
-function Spark({ data, w, color }: { data: number[]; w: number; color: string }) {
+function Spark({ data, tips, w, color }: { data: number[]; tips: string[]; w: number; color: string }) {
   const h = 30;
   // 값이 없어도 선이 그려질 자리를 비우지 않는다 — 빈 칸은 오류로 보였다
   if (data.length < 2 || data.every((v) => v === 0))
@@ -132,6 +134,7 @@ function Spark({ data, w, color }: { data: number[]; w: number; color: string })
     <svg width={w} height={h} aria-hidden className="block">
       <path d={d} fill="none" stroke={color} strokeWidth={1.5} strokeLinejoin="round" />
       <circle cx={last[0]} cy={last[1]} r={2.5} fill={color} />
+      <HitColumns top={0} bottom={h} items={pts.map((p, i) => ({ x: p[0], w: sx, tip: tips[i], dots: [{ y: p[1], color }] }))} />
     </svg>
   );
 }
@@ -148,7 +151,7 @@ function KpiRow({ items, all }: { items: Kpi[]; all?: string }) {
           <b className="mt-1 block text-xl font-bold tabular-nums text-ink">{k.value}</b>
           <span className={`block text-xs ${k.delta == null ? "text-muted" : k.good ? "text-accent" : "text-warn"}`}>{k.delta ?? all ?? "앞 기간 기록 없음"}</span>
           <div className="mt-2">
-            <Measured minH={30}>{(w) => <Spark data={k.series} w={w} color={k.good || k.delta == null ? "var(--color-accent)" : "var(--color-warn)"} />}</Measured>
+            <Measured minH={30}>{(w) => <Spark data={k.series} tips={k.tips} w={w} color={k.good || k.delta == null ? "var(--color-accent)" : "var(--color-warn)"} />}</Measured>
           </div>
         </div>
       ))}
@@ -198,9 +201,7 @@ function DailyChart({ rows, w }: { rows: DayRow[]; w: number }) {
       <path d={path(visits)} fill="none" stroke="var(--color-accent)" strokeWidth={2.5} strokeLinejoin="round" />
       {rows.map((r, i) =>
         r.post ? (
-          <circle key={r.date} cx={x(i)} cy={y(r.visits)} r={4.5} fill="var(--color-warn)" stroke="var(--color-panel)" strokeWidth={2}>
-            <title>{`${md(r.date)} 글이 나온 날`}</title>
-          </circle>
+          <circle key={r.date} cx={x(i)} cy={y(r.visits)} r={4.5} fill="var(--color-warn)" stroke="var(--color-panel)" strokeWidth={2} />
         ) : null,
       )}
       {visits[pk] > 0 && (
@@ -214,6 +215,19 @@ function DailyChart({ rows, w }: { rows: DayRow[]; w: number }) {
       <text x={w - pr + 6} y={y(visits[n - 1]) + (Math.abs(y(visits[n - 1]) - y(views[n - 1])) < 12 ? 16 : 4)} fontSize={12} fill="var(--color-accent)">
         {visits[n - 1]}
       </text>
+      <HitColumns
+        top={pt - 8}
+        bottom={h - pb}
+        items={rows.map((r, i) => ({
+          x: x(i),
+          w: n > 1 ? x(1) - x(0) : w - pl - pr,
+          tip: `${md(r.date)} 방문 ${fmtNum(r.visits)}, 페이지 열기 ${fmtNum(r.views)}${r.post ? ", 글이 나온 날" : ""}`,
+          dots: [
+            { y: y(r.views), color: "var(--color-post-1)" },
+            { y: y(r.visits), color: "var(--color-accent)" },
+          ],
+        }))}
+      />
     </svg>
   );
 }
@@ -286,10 +300,11 @@ function Sources({ s }: { s: Stats }) {
       <div className="grid grid-cols-[minmax(80px,36%)_1fr] items-center gap-x-2.5 gap-y-2 text-sm md:grid-cols-[minmax(96px,34%)_1fr]">
         {top.map((r) => {
           const pp = ratio(r.views, r.visits);
+          const tip = `${r.label} 방문 ${fmtNum(r.visits)} (${pctText(r.visits / total)}), 방문당 페이지 ${pp.toFixed(1)} (평균 ${avg.toFixed(1)})`;
           return (
             <div key={r.label} className="contents">
-              <div className="truncate text-ink">{r.label}</div>
-              <div className="min-w-0">
+              <div data-tip={tip} className="truncate text-ink">{r.label}</div>
+              <div data-tip={tip} className="min-w-0">
                 <Bar pct={(r.visits / mx) * 100} color="var(--color-accent)" label={`${fmtNum(r.visits)} · ${pctText(r.visits / total)}`} inside />
                 <div className="relative mt-[3px] h-2">
                   <div className="absolute inset-y-0 left-0 rounded" style={{ width: `${(pp / pmx) * 100}%`, background: "var(--color-post-1)" }} />
@@ -357,7 +372,10 @@ function Funnel({ s }: { s: Stats }) {
                   {pctText(drop)} 빠짐
                 </div>
               )}
-              <div className="grid grid-cols-[minmax(0,min(36%,140px))_1fr] items-center gap-2.5 text-sm">
+              <div
+                data-tip={`${name} ${fmtNum(n)}${i ? `, 앞 단계의 ${pctText(1 - drop)}, 처음의 ${pctText(ratio(n, f.visits))}` : ""}`}
+                className="grid grid-cols-[minmax(0,min(36%,140px))_1fr] items-center gap-2.5 text-sm"
+              >
                 <span className="text-ink">{name}</span>
                 <div className="min-w-0">
                   <div
@@ -407,13 +425,14 @@ function Ctr({ s }: { s: Stats }) {
       <div className="grid grid-cols-[minmax(80px,36%)_1fr] items-center gap-x-2.5 gap-y-2.5 text-sm md:grid-cols-[minmax(96px,34%)_1fr]">
         {rows.map((r) => {
           const p = ratio(r.click, r.imp);
+          const tip = `${r.label} 노출 ${fmtNum(r.imp)} 중 ${fmtNum(r.click)}번 누름 (${(p * 100).toFixed(1)}%), 평균 ${(avg * 100).toFixed(1)}%`;
           return (
             <div key={r.at} className="contents">
-              <div className="min-w-0">
+              <div data-tip={tip} className="min-w-0">
                 <div className="truncate text-ink">{r.label}</div>
                 <div className="text-2xs text-muted">노출 {fmtNum(r.imp)}</div>
               </div>
-              <div className="relative min-w-0">
+              <div data-tip={tip} className="relative min-w-0">
                 <Bar pct={(p / mx) * 100} color={p >= avg ? "var(--color-accent)" : "var(--color-warn)"} label={`${(p * 100).toFixed(1)}%`} />
                 <div className="absolute -inset-y-[3px] border-l border-dashed border-ink-soft" style={{ left: `${(avg / mx) * 100}%` }} />
               </div>
@@ -467,7 +486,7 @@ function Heat({ s }: { s: Stats }) {
                 key={h}
                 className="aspect-square rounded-[2px]"
                 style={v ? { background: "var(--color-accent)", opacity: 0.12 + (0.88 * v) / mx } : { background: "var(--color-panel2)" }}
-                title={`${WD[d]} ${h}시 ${v}`}
+                data-tip={`${WD[d]}요일 ${h}시 방문 ${fmtNum(v)}`}
               />
             ))}
           </div>
@@ -714,10 +733,9 @@ function PagesScatter({ s }: { s: Stats }) {
                 const cx = Math.min(w - pr - r, Math.max(pl + r, x(p.avg)));
                 const cy = Math.min(h - pb - r, Math.max(pt + r, y(p.read)));
                 return (
-                  <g key={p.path} onPointerEnter={() => setHot(i)} onPointerLeave={() => setHot(null)} onClick={() => show(p.path)} className="cursor-pointer">
-                    <circle cx={cx} cy={cy} r={r} fill={SERIES[i]} opacity={hot === i ? 1 : 0.88} stroke={hot === i ? "var(--color-ink)" : undefined} strokeWidth={hot === i ? 1.5 : undefined}>
-                      <title>{p.title ?? p.label}</title>
-                    </circle>
+                  <g key={p.path} onPointerEnter={() => setHot(i)} onPointerLeave={() => setHot(null)} data-tip-hover onClick={() => show(p.path)} className="cursor-pointer">
+                    <desc>{`${p.title ?? p.label} 방문 ${fmtNum(p.people)}, 평균 ${duration(p.avg)}, 끝까지 ${pctText(p.read)}`}</desc>
+                    <circle cx={cx} cy={cy} r={r} fill={SERIES[i]} opacity={hot === i ? 1 : 0.88} stroke={hot === i ? "var(--color-ink)" : undefined} strokeWidth={hot === i ? 1.5 : undefined} />
                     <text x={cx} y={cy + 4} fontSize={w < 520 ? 10 : 11} fontWeight={700} fill="var(--color-bg)" textAnchor="middle">
                       {i + 1}
                     </text>
@@ -830,9 +848,7 @@ function Retention({ s }: { s: Stats }) {
                     <path d={d} fill="none" stroke={SERIES[i]} strokeWidth={2.5} strokeLinejoin="round" />
                     {c.map((p, j) =>
                       j ? (
-                        <circle key={j} cx={x(xs[j])} cy={y(p)} r={3} fill={SERIES[i]}>
-                          <title>{`${v.label} ${xs[j]}% 지점 ${pctText(p)}`}</title>
-                        </circle>
+                        <circle key={j} cx={x(xs[j])} cy={y(p)} r={3} fill={SERIES[i]} />
                       ) : null,
                     )}
                     <circle cx={x(100) + 20} cy={y(c[4])} r={9} fill={SERIES[i]} />
@@ -842,6 +858,15 @@ function Retention({ s }: { s: Stats }) {
                   </g>
                 );
               })}
+              <HitColumns
+                top={pt}
+                bottom={h - pb}
+                items={xs.slice(1).map((t, j) => ({
+                  x: x(t),
+                  w: (w - pl - pr) / 4,
+                  tip: `${t}% 지점까지 본 비율: ${vids.map((v, i) => `${i + 1}번 ${pctText(curve(v)[j + 1])}`).join(", ")}`,
+                }))}
+              />
             </svg>
           );
         }}
@@ -891,7 +916,7 @@ function Stack({ title, total, parts }: { title: string; total: number; parts: P
                   key={p.label}
                   className={`flex min-w-0 items-center justify-center overflow-hidden whitespace-nowrap text-2xs font-bold ${p.dim ? "text-ink-soft" : "text-bg"}`}
                   style={{ flex: p.n, background: p.color }}
-                  title={`${p.label} ${p.n}`}
+                  data-tip={`${p.label} ${fmtNum(p.n)} (${pctText(p.n / sumParts)})`}
                 >
                   {p.n / sumParts > 0.2 ? `${p.label} ${fmtNum(p.n)}` : ""}
                 </span>
@@ -1051,7 +1076,7 @@ export function AdminStats() {
   const busy = site === "vibelog" ? state === "loading" : snState === "loading";
 
   return (
-    <div className="flex flex-1 flex-col gap-4">
+    <TipArea className="flex flex-1 flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="m-0 text-2xl font-bold text-ink">방문 기록</h1>
         <div role="group" aria-label="기간" className={SEG_WRAP}>
@@ -1142,6 +1167,6 @@ export function AdminStats() {
           </div>
         </div>
       )}
-    </div>
+    </TipArea>
   );
 }

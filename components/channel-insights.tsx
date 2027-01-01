@@ -8,11 +8,10 @@
  * 산점도는 릴스 5개부터, 요일·시간 칸은 7일 값이 있는 게시물 20개부터, 팔로워 선은 7일 치부터.
  * 식별색은 최근 게시물 4개에만 주고(--color-post-1..4), 그보다 오래된 게시물은 회색이다 — 색을 돌려 쓰지 않는다.
  */
-import { fitBubble, onFontsLoaded } from "@/lib/fit-bubble";
 import { captionTitle } from "@/lib/caption-title";
 import { PhraseText } from "./phrase-text";
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { useDismiss } from "@/components/use-dismiss";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { HoverBubble, useHoverTip } from "@/components/hover-tip";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useLang } from "./lang";
@@ -1281,85 +1280,6 @@ function PostKey({ posts, en, onOpen, hot }: { posts: InsightPostView[]; en: boo
         )}
       </div>
     </section>
-  );
-}
-
-// ---- 마우스를 올리면 뜨는 설명 ----
-//
-// 그래프의 막대·점은 <desc>에, 값 이름(숫자 칸·표 머리)은 data-tip에 설명을 둔다. 탭 칸 하나가 마우스 올림을 받아
-// 그 요소 위에 말풍선을 띄운다 — 폰은 누르면 뜬다. 브라우저 기본 title 말풍선은 1초 넘게 늦게 뜨고 폰에선 안 떠서
-// 그래프에 무엇이 그려졌는지 알 길이 없었다 (12/14).
-
-interface Tip {
-  text: string;
-  x: number;
-  y: number;
-  below: boolean;
-}
-
-function tipOf(el: Element | null, root: Element): { text: string; el: Element } | undefined {
-  for (let n = el; n && n !== root; n = n.parentElement) {
-    const data = n.getAttribute("data-tip");
-    if (data) return { text: data, el: n };
-    const desc = n.querySelector(":scope > desc");
-    if (desc?.textContent) return { text: desc.textContent, el: n };
-  }
-  return undefined;
-}
-
-function useHoverTip() {
-  const [tip, setTip] = useState<Tip | null>(null);
-  const cur = useRef<Element | null>(null);
-  const show = useCallback((e: React.PointerEvent<HTMLElement>) => {
-    const hit = tipOf(e.target as Element, e.currentTarget);
-    if (!hit) {
-      cur.current = null;
-      setTip(null);
-      return;
-    }
-    if (hit.el === cur.current) return;
-    cur.current = hit.el;
-    const r = hit.el.getBoundingClientRect();
-    const below = r.top < 140;
-    setTip({ text: hit.text, x: r.left + r.width / 2, y: below ? r.bottom : r.top, below });
-  }, []);
-  const hide = useCallback(() => {
-    cur.current = null;
-    setTip(null);
-  }, []);
-  // 설명이 달린 곳 밖을 누르거나 스크롤하거나 Esc면 닫는다 (12/15) — 그래프 칸 밖을 눌러도 말풍선이 남아 있었다
-  const onTip = useCallback((t: Element) => !!tipOf(t, document.body), []);
-  useDismiss(!!tip, hide, onTip);
-  // 손가락은 떼는 순간 pointerleave가 와서 말풍선이 바로 닫힌다 — 터치는 다음 누르기·스크롤로 닫는다
-  const leave = useCallback((e: React.PointerEvent<HTMLElement>) => e.pointerType === "mouse" && hide(), [hide]);
-  return { tip, handlers: { onPointerOver: show, onPointerDown: show, onPointerLeave: leave } };
-}
-
-function HoverBubble({ tip }: { tip: Tip | null }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [left, setLeft] = useState<number | null>(null);
-  useEffect(() => {
-    if (!tip || !ref.current) return setLeft(null);
-    const place = () => {
-      if (!ref.current) return;
-      fitBubble(ref.current);
-      const w = ref.current.offsetWidth;
-      setLeft(Math.min(Math.max(16, tip.x - w / 2), window.innerWidth - 16 - w));
-    };
-    place();
-    return onFontsLoaded(place);
-  }, [tip]);
-  if (!tip || typeof document === "undefined") return null;
-  return createPortal(
-    <div
-      ref={ref}
-      role="tooltip"
-      className="pointer-events-none fixed z-50 w-max max-w-[min(360px,calc(100vw-32px))] rounded-md border border-line-strong bg-panel2 px-3 py-2 font-sans text-xs leading-[1.6] text-ink shadow-lg"
-      style={{ left: left ?? tip.x, top: tip.y, transform: tip.below ? "translateY(8px)" : "translateY(calc(-100% - 8px))", visibility: left === null ? "hidden" : "visible" }}
-    >
-      {tip.text}
-    </div>,
-    document.body,
   );
 }
 
