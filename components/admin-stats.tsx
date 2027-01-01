@@ -3,12 +3,16 @@
  * 방문 기록 화면 (12/19, 시안 2) — 관리자만 본다. 집계는 /api/private/stats(lib/stats.ts).
  *
  * 칸마다 그래프 하나 + 그래프에서 읽은 한 줄 + 펼쳐 보는 원데이터 표. 그래프는 칸 폭을 재서 그린다.
+ * 맨 위에 바이브로그와 스터디노트 학습지 사이트의 숫자 카드를 나란히 두고, 누른 사이트의 칸을 아래에 편다 (2027-01-01).
  * 읽은 문장은 값이 적을 때(방문 20 미만 등) 쓰지 않는다 — 적은 값으로 단정하지 않으려고.
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { DayRow, PageDetail, PageRow, Stats, StatRange } from "@/lib/stats";
 import { fmtNum } from "@/lib/format";
-import { AlertNote, Arrow, ChevronDown, ChevronRight, InfoIcon, SEG_WRAP, XMark, segBtn } from "./ui";
+import { studynoteDays, type StudynoteStats } from "@/lib/studynote-stats";
+import { Bar, Empty, Legend, Measured, Panel, Raw } from "./stats-parts";
+import { StudynoteStatsView } from "./studynote-stats";
+import { AlertNote, Arrow, ChevronRight, SEG_WRAP, XMark, segBtn } from "./ui";
 
 const RANGES: StatRange[] = [7, 30, 90, 0];
 const MIN_READ = 20; // 읽은 문장을 쓰는 최소 방문 수
@@ -93,127 +97,8 @@ function kpis(s: Stats): Kpi[] {
 
 // ── 바탕 부품 ─────────────────────────────────────────
 
-function useWidth<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [w, setW] = useState(0);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => setW(Math.floor(e.contentRect.width)));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  return [ref, w] as const;
-}
-
-function Measured({ minH, children }: { minH: number; children: (w: number) => ReactNode }) {
-  const [ref, w] = useWidth<HTMLDivElement>();
-  return (
-    <div ref={ref} className="min-w-0" style={{ minHeight: w ? undefined : minH }}>
-      {w > 0 && children(w)}
-    </div>
-  );
-}
-
-function Panel({ title, guide, full, children }: { title: string; guide?: string; full?: boolean; children: ReactNode }) {
-  return (
-    <section className={`flex min-w-0 flex-col rounded-[10px] border border-line bg-panel px-4 pb-4 pt-[18px] md:px-[18px] md:pb-[18px] ${full ? "lg:col-span-2" : ""}`}>
-      <h2 className="m-0 text-base font-semibold text-ink">{title}</h2>
-      {guide && (
-        <p className="m-0 mb-4 mt-1 flex items-start gap-1.5 text-xs leading-[1.6] text-muted">
-          <InfoIcon size={14} className="mt-[2px]" />
-          <span className="min-w-0">{guide}</span>
-        </p>
-      )}
-      {!guide && <div className="mb-4" />}
-      {children}
-    </section>
-  );
-}
-
 function Read({ children }: { children: ReactNode }) {
   return <p className="m-0 mt-4 rounded-lg bg-panel2 px-3 py-2.5 text-sm leading-[1.6] text-ink-soft [&_b]:font-semibold [&_b]:text-ink">{children}</p>;
-}
-
-/**
- * 기록이 없을 때의 칸 — 칸 제목과 안내는 그대로 두고 그래프 자리만 이 상자가 채운다. 칸째 빼고 상자 하나만
- * 남기던 때는 무엇이 나올 화면인지 알 수 없어 오류처럼 보였다 (12/19). 상자는 그래프가 설 높이만큼 늘리고
- * 글은 가로·세로 가운데에 둔다 — 탭 빈 화면(components/ui.tsx EmptyState fill)과 같은 기준.
- * 칸 아래 여백은 칸 좌우 여백과 같다(Panel pb).
- * `fill`은 칸 없이 페이지 전체가 빈 때(불러오는 중·오류)로, 브라우저 화면 아래까지 늘린다.
- */
-function Empty({ children = "이 기간에 쌓인 기록이 없습니다.", fill }: { children?: ReactNode; fill?: boolean }) {
-  return (
-    <p
-      role="status"
-      className={`m-0 flex flex-1 items-center justify-center rounded-lg border border-dashed border-line px-3 py-6 text-center text-sm text-muted ${
-        fill ? "" : "min-h-[160px]"
-      }`}
-    >
-      {children}
-    </p>
-  );
-}
-
-function Raw({ head, rows, hideXs = [] }: { head: string[]; rows: (string | number)[][]; hideXs?: number[] }) {
-  return (
-    // 칸 아래 줄: 칸이 옆 칸 높이로 늘어나도 맨 아래에 붙고, 위 구분선과 칸 아래 끝 사이 가운데에 글자가 온다
-    <div className="-mb-4 mt-auto pt-4 md:-mb-[18px]">
-    <details className="group border-t border-line">
-      <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-1.5 rounded text-sm text-ink-soft hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
-        원데이터 보기
-        <ChevronDown size={16} className="transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
-      </summary>
-      <div className="overflow-x-auto pb-4 md:pb-[18px]">
-        <table className="w-full border-collapse text-xs md:text-sm">
-          <thead>
-            <tr>
-              {head.map((h, i) => (
-                <th
-                  key={h}
-                  scope="col"
-                  className={`whitespace-nowrap border-b border-line px-1 py-2 font-medium text-muted md:px-1.5 ${i ? "text-right" : "text-left"} ${hideXs.includes(i) ? "max-[520px]:hidden" : ""}`}
-                >
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r, ri) => (
-              <tr key={ri} className="[&:last-child>td]:border-b-0">
-                {r.map((c, i) => (
-                  <td
-                    key={i}
-                    className={`border-b border-line px-1 py-2 tabular-nums md:px-1.5 ${i ? "text-right text-ink-soft" : "text-left text-ink"} ${hideXs.includes(i) ? "max-[520px]:hidden" : ""}`}
-                  >
-                    {typeof c === "number" ? fmtNum(c) : c}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </details>
-    </div>
-  );
-}
-
-function Legend({ items }: { items: { label: string; color: string; line?: boolean; dot?: boolean }[] }) {
-  return (
-    <div className="mb-2 flex flex-wrap gap-x-3.5 gap-y-1 text-xs text-ink-soft">
-      {items.map((it) => (
-        <span key={it.label} className="inline-flex items-center gap-1.5">
-          <i
-            className={`inline-block ${it.line ? "h-[3px] w-3.5 rounded-sm" : it.dot ? "size-2.5 rounded-full" : "size-2.5 rounded-sm"}`}
-            style={{ background: it.color }}
-          />
-          {it.label}
-        </span>
-      ))}
-    </div>
-  );
 }
 
 function NumBadge({ n, color }: { n: number; color: string }) {
@@ -370,22 +255,6 @@ function dailyRead(rows: DayRow[], total: number): ReactNode {
 }
 
 // ── 가로 막대 ─────────────────────────────────────────
-
-function Bar({ pct, color, label, inside }: { pct: number; color: string; label: string; inside?: boolean }) {
-  const w = Math.max(0, Math.min(100, pct));
-  const showIn = inside && w > 45;
-  return (
-    <div className="relative h-[22px] rounded bg-panel2">
-      <div className="absolute inset-y-0 left-0 rounded" style={{ width: `${w}%`, background: color }} />
-      <span
-        className={`absolute inset-y-0 flex items-center whitespace-nowrap text-xs tabular-nums ${showIn ? "font-bold text-bg" : "text-ink"}`}
-        style={showIn ? { left: 6 } : { left: `calc(${w}% + 6px)` }}
-      >
-        {label}
-      </span>
-    </div>
-  );
-}
 
 function Sources({ s }: { s: Stats }) {
   const total = s.sources.reduce((a, r) => a + r.visits, 0);
@@ -1082,10 +951,82 @@ function Etc({ s }: { s: Stats }) {
 
 // ── 화면 ──────────────────────────────────────────────
 
+type Site = "vibelog" | "studynote";
+type SnState = "loading" | "ok" | "nokey" | "key" | "down";
+
+/** 두 사이트의 숫자 카드 (2027-01-01, 시안 B안) — 누르면 아래 칸들이 그 사이트 것으로 바뀐다. 못 받은 숫자는 0 대신 줄표로 둔다 */
+function SiteCard({ on, name, cells, onClick }: { on: boolean; name: string; cells: [string, string | null][]; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={onClick}
+      className={`flex min-w-0 cursor-pointer flex-col gap-4 rounded-[10px] border border-line p-3 text-left font-sans transition-colors duration-150 hover:bg-panel2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent motion-reduce:transition-none md:p-[18px] ${on ? "bg-panel2" : "bg-panel"}`}
+    >
+      <span className={`block text-base font-semibold ${on ? "text-accent" : "text-ink"}`}>{name}</span>
+      <span className="grid w-full grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
+        {cells.map(([k, v]) => (
+          <span key={k} className="min-w-0">
+            <span className="block text-xs text-ink-soft">{k}</span>
+            <b className={`mt-0.5 block text-lg font-bold tabular-nums sm:text-xl ${v === null ? "text-muted" : "text-ink"}`}>{v ?? "–"}</b>
+          </span>
+        ))}
+      </span>
+    </button>
+  );
+}
+
+function vibelogCells(s: Stats | null): [string, string | null][] {
+  const t = s && sum(s.daily);
+  return [
+    ["방문", t && fmtNum(t.visits)],
+    ["페이지 열기", t && fmtNum(t.views)],
+    ["방문당 열기", t && ratio(t.views, t.visits).toFixed(1)],
+    ["오늘 방문", s && fmtNum(s.daily[s.daily.length - 1]?.visits ?? 0)],
+  ];
+}
+
+function studynoteCells(d: StudynoteStats | null, days: StatRange): [string, string | null][] {
+  const rows = d && studynoteDays(d, days);
+  const v = rows && rows.reduce((a, r) => a + r.visits, 0);
+  const c = rows && rows.reduce((a, r) => a + r.clicks, 0);
+  return [
+    ["방문", v === null ? null : fmtNum(v)],
+    ["다운로드", c === null ? null : fmtNum(c)],
+    ["방문당 누름", v === null || c === null ? null : ratio(c, v).toFixed(1)],
+    ["오늘 방문", rows && fmtNum(rows[rows.length - 1].visits)],
+  ];
+}
+
+const SN_FAIL: Record<"nokey" | "key" | "down", string> = {
+  nokey: "Vercel에 STATS_KEY를 넣고 다시 배포하면 숫자가 나옵니다.",
+  key: "STATS_KEY가 스터디노트에 넣은 값과 다릅니다.",
+  down: "스터디노트 기록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.",
+};
+
 export function AdminStats() {
   const [days, setDays] = useState<StatRange>(30);
+  const [site, setSite] = useState<Site>("vibelog");
   const [data, setData] = useState<Stats | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "nodb" | "error">("loading");
+  const [sn, setSn] = useState<StudynoteStats | null>(null);
+  const [snState, setSnState] = useState<SnState>("loading");
+
+  // 기간을 바꿔도 다시 받지 않는다 — 날짜별 값이 한 번에 온다
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/private/studynote", { cache: "no-store" })
+      .then(async (r) => {
+        const j = (await r.json()) as StudynoteStats & { error?: SnState };
+        if (!alive) return;
+        if (r.ok) setSn(j);
+        setSnState(r.ok ? "ok" : j.error === "nokey" || j.error === "key" ? j.error : "down");
+      })
+      .catch(() => alive && setSnState("down"));
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -1106,6 +1047,8 @@ export function AdminStats() {
 
   const k = useMemo(() => (data ? kpis(data) : []), [data]);
   const total = data ? sum(data.daily).visits : 0;
+  const shown = data && state !== "error" && state !== "nodb" ? data : null;
+  const busy = site === "vibelog" ? state === "loading" : snState === "loading";
 
   return (
     <div className="flex flex-1 flex-col gap-4">
@@ -1126,58 +1069,77 @@ export function AdminStats() {
         </div>
       </div>
 
-      <div aria-live="polite" className="sr-only">
-        {state === "loading" ? "불러오는 중" : state === "ok" ? days === 0 ? "전체 기록" : `최근 ${days}일 기록` : ""}
+      <div role="group" aria-label="사이트" className="grid grid-cols-2 gap-3 md:gap-4">
+        <SiteCard on={site === "vibelog"} onClick={() => setSite("vibelog")} name="바이브로그" cells={vibelogCells(shown)} />
+        <SiteCard on={site === "studynote"} onClick={() => setSite("studynote")} name="스터디노트" cells={studynoteCells(sn, days)} />
       </div>
 
-      {state === "error" && <Empty fill>
-          <AlertNote className="text-left">기록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</AlertNote>
-        </Empty>}
-      {state === "nodb" && <Empty fill>방문 기록을 쌓을 DB가 연결되어 있지 않습니다.</Empty>}
-      {state === "loading" && !data && <Empty fill>불러오는 중</Empty>}
+      <div aria-live="polite" className="sr-only">
+        {busy ? "불러오는 중" : `${site === "vibelog" ? "바이브로그" : "스터디노트"} ${days === 0 ? "전체 기록" : `최근 ${days}일 기록`}`}
+      </div>
 
-      {data && state !== "error" && state !== "nodb" && (
+      {site === "studynote" && (
+        <>
+          {sn && <StudynoteStatsView data={sn} range={days} />}
+          {!sn && snState === "loading" && <Empty fill>불러오는 중</Empty>}
+          {!sn && snState !== "loading" && snState !== "ok" && (
+            <Empty fill>
+              <AlertNote className="text-left">{SN_FAIL[snState]}</AlertNote>
+            </Empty>
+          )}
+        </>
+      )}
+
+      {site === "vibelog" && state === "error" && (
+        <Empty fill>
+          <AlertNote className="text-left">기록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</AlertNote>
+        </Empty>
+      )}
+      {site === "vibelog" && state === "nodb" && <Empty fill>방문 기록을 쌓을 DB가 연결되어 있지 않습니다.</Empty>}
+      {site === "vibelog" && state === "loading" && !data && <Empty fill>불러오는 중</Empty>}
+
+      {site === "vibelog" && data && shown && (
         <div className={`flex flex-col gap-4 transition-opacity duration-150 motion-reduce:transition-none ${state === "loading" ? "opacity-60" : ""}`}>
           <KpiRow items={k} all={data.days === 0 ? `${md(data.from)}부터` : undefined} />
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              <Panel title="날짜별 방문" guide="선 위 점은 글이 나온 날입니다" full>
-                <Legend
-                  items={[
-                    { label: "방문", color: "var(--color-accent)", line: true },
-                    { label: "페이지 열기", color: "var(--color-post-1)", line: true },
-                    { label: "글이 나온 날", color: "var(--color-warn)", dot: true },
-                  ]}
-                />
-                <Measured minH={170}>{(w) => <DailyChart rows={data.daily} w={w} />}</Measured>
-                {dailyRead(data.daily, total)}
-                <Raw
-                  head={["날짜", "방문", "페이지 열기", "평균 시간", "글"]}
-                  rows={[...data.daily].reverse().map((d) => [md(d.date), d.visits, d.views, mmss(ratio(d.sec, d.leaves)), d.post ? "나옴" : ""])}
-                  hideXs={[3]}
-                />
-              </Panel>
-              <Panel title="유입 경로" guide="막대는 방문 수, 점선은 전체 평균 방문당 페이지입니다">
-                <Sources s={data} />
-              </Panel>
-              <Panel title="방문 흐름" guide="들어온 방문이 어디까지 가는지">
-                <Funnel s={data} />
-              </Panel>
-              <Panel title="자리별 클릭률" guide="화면에 보인 횟수 중 누른 비율, 점선은 전체 평균입니다">
-                <Ctr s={data} />
-              </Panel>
-              <Panel title="요일·시간대별 방문" guide="진할수록 방문이 많습니다">
-                <Heat s={data} />
-              </Panel>
-              <Panel title="페이지별 머문 시간과 끝까지 읽은 비율" guide="점 크기는 열린 횟수, 가운데 선은 보인 페이지들의 평균입니다" full>
-                <PagesScatter s={data} />
-              </Panel>
-              <Panel title="쇼츠·게시물 시청" guide="팝업을 연 사람 중 그 지점까지 본 비율">
-                <Retention s={data} />
-              </Panel>
-              <Panel title="그 밖의 행동" guide="탭 누르기, 공유, 검색, 언어 바꾸기를 몇 번 했는지">
-                <Etc s={data} />
-              </Panel>
-            </div>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <Panel title="날짜별 방문" guide="선 위 점은 글이 나온 날입니다" full>
+              <Legend
+                items={[
+                  { label: "방문", color: "var(--color-accent)", line: true },
+                  { label: "페이지 열기", color: "var(--color-post-1)", line: true },
+                  { label: "글이 나온 날", color: "var(--color-warn)", dot: true },
+                ]}
+              />
+              <Measured minH={170}>{(w) => <DailyChart rows={data.daily} w={w} />}</Measured>
+              {dailyRead(data.daily, total)}
+              <Raw
+                head={["날짜", "방문", "페이지 열기", "평균 시간", "글"]}
+                rows={[...data.daily].reverse().map((d) => [md(d.date), d.visits, d.views, mmss(ratio(d.sec, d.leaves)), d.post ? "나옴" : ""])}
+                hideXs={[3]}
+              />
+            </Panel>
+            <Panel title="유입 경로" guide="막대는 방문 수, 점선은 전체 평균 방문당 페이지입니다">
+              <Sources s={data} />
+            </Panel>
+            <Panel title="방문 흐름" guide="들어온 방문이 어디까지 가는지">
+              <Funnel s={data} />
+            </Panel>
+            <Panel title="자리별 클릭률" guide="화면에 보인 횟수 중 누른 비율, 점선은 전체 평균입니다">
+              <Ctr s={data} />
+            </Panel>
+            <Panel title="요일·시간대별 방문" guide="진할수록 방문이 많습니다">
+              <Heat s={data} />
+            </Panel>
+            <Panel title="페이지별 머문 시간과 끝까지 읽은 비율" guide="점 크기는 열린 횟수, 가운데 선은 보인 페이지들의 평균입니다" full>
+              <PagesScatter s={data} />
+            </Panel>
+            <Panel title="쇼츠·게시물 시청" guide="팝업을 연 사람 중 그 지점까지 본 비율">
+              <Retention s={data} />
+            </Panel>
+            <Panel title="그 밖의 행동" guide="탭 누르기, 공유, 검색, 언어 바꾸기를 몇 번 했는지">
+              <Etc s={data} />
+            </Panel>
+          </div>
         </div>
       )}
     </div>
