@@ -64,9 +64,10 @@ export function Empty({ children = "이 기간에 쌓인 기록이 없습니다.
 
 export function Raw({ head, rows, hideXs = [] }: { head: string[]; rows: (string | number)[][]; hideXs?: number[] }) {
   return (
-    // 칸 아래 줄: 칸이 옆 칸 높이로 늘어나도 맨 아래에 붙고, 위 구분선과 칸 아래 끝 사이 가운데에 글자가 온다
-    <div className="-mb-4 mt-auto pt-4 md:-mb-[18px]">
-    <details className="group border-t border-line">
+    // 칸 아래 줄: 칸이 옆 칸 높이로 늘어나도 맨 아래에 붙는다. 구분선을 두면 그래프의 가로축과 나란한 줄이
+    // 둘이 되어 헷갈려서, 선 없이 칸 폭을 채운 띠로 구분한다 (2027-01-01, 시안 C안)
+    <div className="-mx-4 -mb-4 mt-auto pt-4 md:-mx-[18px] md:-mb-[18px]">
+    <details className="group rounded-b-[9px] bg-panel2 px-4 md:px-[18px]">
       <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-1.5 rounded text-sm text-ink-soft hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
         원데이터 보기
         <ChevronDown size={16} className="transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
