@@ -12,6 +12,7 @@ import { fmtNum } from "@/lib/format";
 import { studynoteDays, type StudynoteStats } from "@/lib/studynote-stats";
 import { Bar, Empty, Legend, Measured, Panel, Raw } from "./stats-parts";
 import { HitColumns, TipArea } from "./hover-tip";
+import { GridLine, XAxis } from "./chart-axis";
 import { StudynoteStatsView } from "./studynote-stats";
 import { AlertNote, Arrow, ChevronRight, SEG_WRAP, XMark, segBtn } from "./ui";
 
@@ -183,7 +184,7 @@ function DailyChart({ rows, w }: { rows: DayRow[]; w: number }) {
     <svg width={w} height={h} role="img" aria-label="날짜별 방문과 페이지 열기" className="block">
       {ticks.map((t) => (
         <g key={t}>
-          <line x1={pl} x2={w - pr} y1={y(t)} y2={y(t)} stroke="var(--color-line)" />
+          {t > 0 && <GridLine x1={pl} x2={w - pr} y={y(t)} />}
           <text x={pl - 6} y={y(t) + 4} textAnchor="end" {...AX}>
             {t}
           </text>
@@ -199,6 +200,7 @@ function DailyChart({ rows, w }: { rows: DayRow[]; w: number }) {
       <path d={`${path(visits)} L${x(n - 1)} ${y(0)} L${x(0)} ${y(0)}Z`} fill="var(--color-accent)" opacity={0.12} />
       <path d={path(views)} fill="none" stroke="var(--color-post-1)" strokeWidth={2} strokeLinejoin="round" />
       <path d={path(visits)} fill="none" stroke="var(--color-accent)" strokeWidth={2.5} strokeLinejoin="round" />
+      <XAxis x1={pl} x2={w - pr} y={y(0)} ticks={rows.flatMap((_, i) => (i % labelEvery === 0 || i === n - 1 ? [x(i)] : []))} />
       {rows.map((r, i) =>
         r.post ? (
           <circle key={r.date} cx={x(i)} cy={y(r.visits)} r={4.5} fill="var(--color-warn)" stroke="var(--color-panel)" strokeWidth={2} />
@@ -711,6 +713,7 @@ function PagesScatter({ s }: { s: Stats }) {
               ))}
               <line x1={x(ax)} x2={x(ax)} y1={pt} y2={h - pb} stroke="var(--color-ink-soft)" strokeDasharray="3 3" />
               <line x1={pl} x2={w - pr} y1={y(ay)} y2={y(ay)} stroke="var(--color-ink-soft)" strokeDasharray="3 3" />
+              <XAxis x1={pl} x2={w - pr} y={h - pb} ticks={xTicks.map(x)} />
               {yTicks.map((t) => (
                 <text key={t} x={pl - 6} y={y(t) + 4} textAnchor="end" {...AX}>
                   {Math.round(t * 100)}%
@@ -829,7 +832,7 @@ function Retention({ s }: { s: Stats }) {
             <svg width={w} height={h} role="img" aria-label="영상별 시청 유지 곡선" className="block">
               {[0, 0.5, 1].map((t) => (
                 <g key={t}>
-                  <line x1={pl} x2={w - pr} y1={y(t)} y2={y(t)} stroke="var(--color-line)" />
+                  {t > 0 && <GridLine x1={pl} x2={w - pr} y={y(t)} />}
                   <text x={pl - 6} y={y(t) + 4} textAnchor="end" {...AX}>
                     {t * 100}%
                   </text>
@@ -840,6 +843,7 @@ function Retention({ s }: { s: Stats }) {
                   {t === 0 ? "시작" : `${t}%`}
                 </text>
               ))}
+              <XAxis x1={pl} x2={w - pr} y={y(0)} ticks={xs.map(x)} />
               {vids.map((v, i) => {
                 const c = curve(v);
                 const d = c.map((p, j) => `${j ? "L" : "M"}${x(xs[j]).toFixed(1)} ${y(p).toFixed(1)}`).join("");

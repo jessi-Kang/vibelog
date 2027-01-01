@@ -4,6 +4,7 @@ import type { StatRange } from "@/lib/stats";
 import { studynoteDays, type StudynoteDay, type StudynoteStats } from "@/lib/studynote-stats";
 import { fmtNum } from "@/lib/format";
 import { HitColumns } from "./hover-tip";
+import { GridLine, XAxis } from "./chart-axis";
 import { Bar, Empty, Legend, Measured, Panel, Raw } from "./stats-parts";
 
 /** 들어온 곳 이름 — 그 사이트의 통계 화면과 같은 말을 쓴다 */
@@ -39,7 +40,7 @@ function Columns({ rows, w }: { rows: StudynoteDay[]; w: number }) {
     <svg width={w} height={h} role="img" aria-label="날짜별 학습지 방문과 다운로드 누름" className="block">
       {Array.from({ length: Math.round(mx / step) + 1 }, (_, i) => i * step).map((t) => (
         <g key={t}>
-          <line x1={pl} x2={w} y1={y(t)} y2={y(t)} stroke="var(--color-line)" />
+          {t > 0 && <GridLine x1={pl} x2={w} y={y(t)} />}
           <text x={pl - 6} y={y(t) + 4} textAnchor="end" {...AX}>
             {t}
           </text>
@@ -69,6 +70,7 @@ function Columns({ rows, w }: { rows: StudynoteDay[]; w: number }) {
           </g>
         );
       })}
+      <XAxis x1={pl} x2={w} y={y(0)} ticks={rows.flatMap((_, i) => ((rows.length - 1 - i) % every === 0 ? [pl + slot * (i + 0.5)] : []))} />
       <HitColumns
         top={pt - 8}
         bottom={h - pb}

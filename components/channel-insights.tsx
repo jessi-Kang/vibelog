@@ -12,6 +12,7 @@ import { captionTitle } from "@/lib/caption-title";
 import { PhraseText } from "./phrase-text";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { HoverBubble, useHoverTip } from "@/components/hover-tip";
+import { GridLine, XAxis } from "@/components/chart-axis";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useLang } from "./lang";
@@ -302,7 +303,7 @@ function ReachColumns({ days, posts, en, onOpen }: { days: InsightsView["days"];
             >
               {[0, 0.25, 0.5, 0.75, 1].map((f) => (
                 <g key={f}>
-                  <line x1={L} x2={W - R} y1={y(max * f)} y2={y(max * f)} stroke={GRID} />
+                  {f > 0 && <GridLine x1={L} x2={W - R} y={y(max * f)} />}
                   <Txt num x={L - 8} y={y(max * f) + 4} textAnchor="end" className="fill-muted">
                     {fmtNum(Math.round(max * f))}
                   </Txt>
@@ -346,6 +347,7 @@ function ReachColumns({ days, posts, en, onOpen }: { days: InsightsView["days"];
                   </g>
                 );
               })}
+              <XAxis x1={L} x2={W - R} y={base} ticks={shown.flatMap((d, i) => (label[i] && !byDay.get(d.date)?.length ? [cxOf(i)] : []))} />
               {threshold && (
                 <g>
                   <line x1={L} x2={W - R} y1={yF(100)} y2={yF(100)} stroke="var(--color-ink-soft)" strokeDasharray="4 4" />
@@ -436,9 +438,11 @@ function ReactionMultiples({ posts, en }: { posts: InsightPostView[]; en: boolea
               const gap = (W - bw * n) / (n + 1);
               // 막대 사이가 좁으면 소수점 값이 옆 값과 겹쳤다("14.614.5") — 좁을 때는 정수로 줄인다 (12/14)
               const tight = bw + gap < 36;
+              // 두 자리 번호가 옆 번호와 겹쳤다 — 최근 게시물부터 겹치지 않는 간격으로만 적는다 (2027-01-01)
+              const every = Math.ceil(28 / (bw + gap));
+              const named = (i: number) => (n - 1 - i) % every === 0;
               return (
                 <Svg w={W} h={H} label={`${en ? `${enName} per 1,000 ${t.yt ? "views" : "plays"}` : `1,000 ${plays}당 ${ko}`}: ${posts.map((p, i) => `#${p.n} ${vals[mi][i] ?? "—"}`).join(", ")}`}>
-                  <line x1={0} x2={W} y1={H - B} y2={H - B} stroke={AXIS} />
                   {posts.map((p, i) => {
                     const v = vals[mi][i];
                     const x0 = gap + i * (bw + gap);
@@ -454,10 +458,11 @@ function ReactionMultiples({ posts, en }: { posts: InsightPostView[]; en: boolea
                           {v === undefined ? "—" : tight ? Math.round(v) : v}
                           {tight && v !== undefined && <desc>{String(v)}</desc>}
                         </Txt>
-                        <Txt x={x0 + bw / 2} y={H - 6} textAnchor="middle">{`#${p.n}`}</Txt>
+                        {named(i) && <Txt x={x0 + bw / 2} y={H - 6} textAnchor="middle">{`#${p.n}`}</Txt>}
                       </g>
                     );
                   })}
+                  <XAxis x1={0} x2={W} y={H - B} ticks={every > 1 ? posts.flatMap((_, i) => (named(i) ? [gap + i * (bw + gap) + bw / 2] : [])) : []} />
                 </Svg>
               );
             }}
@@ -592,7 +597,7 @@ function CumulativeViews({ posts, en }: { posts: InsightPostView[]; en: boolean 
           <Svg w={W} h={H} label={`${en ? `Cumulative ${t.yt ? "views" : "plays"} by days since posting` : `올린 뒤 며칠째 누적 ${tw(t.plays, false)}`}: ${lines.map((p) => `#${p.n} ${p.series.map((s) => `${s.age}${en ? "d" : "일째"} ${s.views ?? "—"}`).join(" ")}`).join(", ")}`}>
             {ticks.map((n) => (
               <g key={n}>
-                <line x1={L} x2={W - R} y1={y(n)} y2={y(n)} stroke={GRID} />
+                {n > 0 && <GridLine x1={L} x2={W - R} y={y(n)} />}
                 <Txt num x={L - 8} y={y(n) + 4} textAnchor="end" className="fill-muted">
                   {compact(n)}
                 </Txt>
@@ -607,6 +612,7 @@ function CumulativeViews({ posts, en }: { posts: InsightPostView[]; en: boolean 
                 </Txt>
               </g>
             ))}
+            <XAxis x1={L} x2={W - R} y={y(0)} ticks={Array.from({ length: Math.floor(maxAge / step) + 1 }, (_, i) => x(i * step))} />
             {lines.map((p) => {
               const pts = p.series.filter((s) => s.views !== undefined);
               return (
@@ -791,14 +797,14 @@ function SkipWatchScatter({ reels, en, onOpen, notes }: { reels: InsightPostView
               })}
               {[0, y1 / 2, y1].map((v) => (
                 <g key={v}>
-                  <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={GRID} strokeOpacity={0.6} />
+                  {v > 0 && <GridLine x1={L} x2={W - R} y={y(v)} />}
                   <Txt num x={L - 6} y={y(v) + 4} textAnchor="end" className="fill-muted">{`${v}${sec}`}</Txt>
                 </g>
               ))}
               {xt.map((v) => (
                 <Txt key={v} num x={Math.min(x(v), W - 1 - `${v}%`.length * 3.7)} y={H - B + 16} textAnchor="middle" className="fill-muted">{`${v}%`}</Txt>
               ))}
-              <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={AXIS} />
+              <XAxis x1={L} x2={W - R} y={H - B} ticks={xt.map(x)} />
               {/* 기준선 — 값을 선 끝에 적는다 */}
               <line x1={bx} x2={bx} y1={T} y2={H - B} stroke="var(--color-line-strong)" strokeDasharray="4 4" />
               <line x1={L} x2={W - R} y1={by} y2={by} stroke="var(--color-line-strong)" strokeDasharray="4 4" />
@@ -1436,7 +1442,7 @@ function SearchDays({ days, en }: { days: SearchDay[]; en: boolean }) {
           <Svg w={W} h={H} label={`${en ? "Search impressions by day" : "날짜별 검색 노출"}: ${last.map((d) => `${d.date} ${d.impressions}`).join(", ")}`}>
             {ticks.map((n) => (
               <g key={n}>
-                <line x1={L} x2={W - R} y1={y(n)} y2={y(n)} stroke={GRID} />
+                {n > 0 && <GridLine x1={L} x2={W - R} y={y(n)} />}
                 <Txt num x={L - 8} y={y(n) + 4} textAnchor="end" className="fill-muted">
                   {fmtNum(n)}
                 </Txt>
@@ -1461,6 +1467,7 @@ function SearchDays({ days, en }: { days: SearchDay[]; en: boolean }) {
                 </g>
               );
             })}
+            <XAxis x1={L} x2={W - R} y={y(0)} ticks={last.flatMap((_, i) => ((last.length - 1 - i) % every === 0 ? [L + bw * i + bw / 2] : []))} />
           </Svg>
         );
       }}
