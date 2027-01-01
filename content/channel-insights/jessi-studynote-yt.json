@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T19:08:58.101Z",
+  "updatedAt": "2027-01-01T19:33:05.759Z",
   "account": {
     "days": {
       "2026-12-15": {
@@ -1960,6 +1960,8 @@
           "shares": 0,
           "follows": 0,
           "engaged": 8,
+          "avgWatch": 172,
+          "avgPct": 95.7,
           "skipRate": 42.9
         },
         "2026-12-20": {
@@ -1969,6 +1971,8 @@
           "shares": 0,
           "follows": 0,
           "engaged": 10,
+          "avgWatch": 168.7,
+          "avgPct": 93.9,
           "skipRate": 54.5
         },
         "2026-12-21": {
@@ -1978,6 +1982,8 @@
           "shares": 0,
           "follows": 0,
           "engaged": 10,
+          "avgWatch": 148.5,
+          "avgPct": 82.6,
           "skipRate": 60
         },
         "2026-12-22": {
@@ -1987,6 +1993,8 @@
           "shares": 0,
           "follows": 0,
           "engaged": 10,
+          "avgWatch": 148.5,
+          "avgPct": 82.6,
           "skipRate": 60
         },
         "2026-12-23": {
@@ -1996,6 +2004,8 @@
           "shares": 0,
           "follows": 0,
           "engaged": 10,
+          "avgWatch": 142.8,
+          "avgPct": 79.4,
           "skipRate": 61.5
         },
         "2026-12-24": {
@@ -2005,6 +2015,8 @@
           "shares": 0,
           "follows": 0,
           "engaged": 10,
+          "avgWatch": 142.8,
+          "avgPct": 79.4,
           "skipRate": 61.5
         },
         "2026-12-25": {
@@ -2014,6 +2026,8 @@
           "shares": 0,
           "follows": 0,
           "engaged": 10,
+          "avgWatch": 142.8,
+          "avgPct": 79.4,
           "skipRate": 61.5
         },
         "2026-12-26": {
@@ -2023,6 +2037,8 @@
           "shares": 0,
           "follows": 0,
           "engaged": 10,
+          "avgWatch": 142.8,
+          "avgPct": 79.4,
           "skipRate": 61.5
         },
         "2026-12-27": {
@@ -2032,6 +2048,8 @@
           "shares": 0,
           "follows": 0,
           "engaged": 10,
+          "avgWatch": 142.8,
+          "avgPct": 79.4,
           "skipRate": 61.5
         },
         "2026-12-28": {
@@ -2041,6 +2059,8 @@
           "shares": 0,
           "follows": 0,
           "engaged": 11,
+          "avgWatch": 137.7,
+          "avgPct": 76.6,
           "skipRate": 59.3
         },
         "2026-12-29": {
@@ -2050,6 +2070,8 @@
           "shares": 0,
           "follows": 0,
           "engaged": 12,
+          "avgWatch": 138.9,
+          "avgPct": 77.3,
           "skipRate": 57.1
         },
         "2026-12-30": {
@@ -2059,6 +2081,8 @@
           "shares": 0,
           "follows": 0,
           "engaged": 12,
+          "avgWatch": 138.9,
+          "avgPct": 77.3,
           "skipRate": 57.1
         }
       }
