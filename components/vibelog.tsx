@@ -23,62 +23,11 @@ import { HiddenChip, usePrivate } from "./private-data";
  * 활동만. 누를 수 없다(상세 페이지 없음). 점선 테두리에 바탕 없이 한 단계 물러나 보이게 한다
  * (시안 docs/project-status-and-private.html)
  */
-/** 프로젝트 목록 페이지의 넓은 카드 오른쪽 칸 — 그 프로젝트의 최근 글 (12/12) */
-export type ProjectLatest = { href: string; date: string; dateEn?: string; title: string; titleEn?: string };
-
 /**
- * 카드 오른쪽에 최근 글 칸을 두는 폭 — 목록 페이지의 한 줄 카드는 넓은 화면(lg), 홀수라 한 줄을 다 쓰는
- * 첫 카드는 두 열이 되는 폭(md)부터, 홈의 첫 카드는 태블릿만(tablet — 넓은 화면에서는 홈이 반쪽 칸이다)
+ * 카드가 홀수일 때 첫 카드가 두 열을 다 쓴다 — 홈과 메뉴별 목록 페이지가 같이 쓴다.
+ * 카드에는 최근 글을 두지 않는다 (2027-01-01) — 바로 아래 최근 글 목록과 같은 제목이 두 번 나왔다
  */
-export type CardPanel = "lg" | "md" | "tablet";
-export const PANEL_GRID: Record<CardPanel, string> = {
-  lg: "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-8",
-  md: "md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-x-8",
-  tablet: "md:max-lg:grid md:max-lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:max-lg:gap-x-8",
-};
-const PANEL_SHOW: Record<CardPanel, string> = { lg: "hidden lg:flex", md: "hidden md:flex", tablet: "hidden md:max-lg:flex" };
-
-/** 카드가 홀수일 때 첫 카드가 두 열을 다 쓴다. 넓은 화면에서 한 열이 되는 목록은 태블릿에서만 */
-export const LEAD_SPAN = {
-  always: "md:[&>*:first-child:nth-last-child(odd)]:col-span-2",
-  tablet: "md:max-lg:[&>*:first-child:nth-last-child(odd)]:col-span-2",
-};
-
-/** 이 카드에 오른쪽 칸을 둘지 — 홈과 메뉴별 목록 페이지가 같이 쓴다 */
-export function cardPanel({ lead, home, oneColumn }: { lead: boolean; home?: boolean; oneColumn?: boolean }): CardPanel | undefined {
-  if (lead) return home ? "tablet" : "md";
-  return oneColumn ? "lg" : undefined;
-}
-
-/**
- * 넓은 카드의 오른쪽 칸. 1280에서 설명 한 줄짜리 카드가 1,064px로 늘어나 오른쪽 절반이
- * 비어 있었다 (12/12). 카드 링크(스트레치) 위로 올려 글 링크를 따로 누를 수 있게 한다
- */
-export function LatestPanel({ at, latest, anon, label }: { at: CardPanel; latest?: ProjectLatest; anon?: boolean; label?: { ko: string; en: string } }) {
-  const { lang } = useLang();
-  const en = lang === "en";
-  return (
-    <div className={`${PANEL_SHOW[at]} min-w-0 flex-col justify-center gap-1.5 border-l border-line pl-7`}>
-      <span className="font-sans text-xs tabular-nums text-muted">
-        {label ? label[en ? "en" : "ko"] : en ? "Latest log" : "최근 로그"}
-        {latest ? ` · ${en ? (latest.dateEn ?? latest.date) : latest.date}` : ""}
-      </span>
-      {latest ? (
-        <Link
-          href={latest.href}
-          {...ev("latest-log", latest.href)}
-          className="relative z-[1] line-clamp-2 font-sans text-md font-semibold leading-snug text-ink transition-colors duration-150 hover:text-accent"
-        >
-          {en ? (latest.titleEn ?? latest.title) : latest.title}
-        </Link>
-      ) : (
-        <span className="font-sans text-md leading-snug text-muted">
-          {anon ? (en ? "Logs stay hidden until launch." : "공개 전이라 글은 숨겨 둡니다.") : en ? "No logs yet." : "아직 글이 없습니다."}
-        </span>
-      )}
-    </div>
-  );
-}
+export const LEAD_SPAN = "md:[&>*:first-child:nth-last-child(odd)]:col-span-2";
 
 /**
  * 카드 이름 줄 — 프로젝트·채널·실험실 카드와 미공개 카드가 같이 쓴다 (12/28). 세 가지를 섞어 두는 홈에서는
@@ -116,18 +65,15 @@ export function CardTitle({
  * 숨긴 대상의 익명 카드 — 프로젝트·채널·실험실 주제가 같이 쓴다 (12/12). 이름 대신 "미공개 A",
  * 점선 테두리, 누를 수 없음. 이름 줄과 맨 아래 줄(meta)은 공개 카드와 같은 것을 같은 자리에 둔다 (12/28)
  */
-export function AnonCard({ name, meta, panel, kind, label }: { name: string; meta: ReactNode; panel?: CardPanel; kind?: string; label?: { ko: string; en: string } }) {
+export function AnonCard({ name, meta, kind }: { name: string; meta: ReactNode; kind?: string }) {
   return (
     <div
-      className={`h-full rounded-lg border border-dashed border-line px-5 py-[18px] ${
-        panel ? PANEL_GRID[panel] : ""
-      }`}
+      className={`h-full rounded-lg border border-dashed border-line px-5 py-[18px]`}
     >
       <div className="flex h-full flex-col gap-2.5">
         <CardTitle name={glueTail(name)} kind={kind} anon />
         <CardFoot>{meta}</CardFoot>
       </div>
-      {panel && <LatestPanel at={panel} anon label={label} />}
     </div>
   );
 }
@@ -222,11 +168,10 @@ export function CardMeta({ lead, date }: { lead?: string; date?: string }) {
   );
 }
 
-export function AnonProjectCard({ project, panel, kind }: { project: Project; panel?: CardPanel; kind?: string }) {
+export function AnonProjectCard({ project, kind }: { project: Project; kind?: string }) {
   const { lang } = useLang();
   return (
     <AnonCard
-      panel={panel}
       kind={kind}
       name={lang === "en" ? (project.nameEn ?? project.name) : project.name}
       meta={
@@ -241,24 +186,17 @@ export function AnonProjectCard({ project, panel, kind }: { project: Project; pa
 
 export function ProjectCard({
   project,
-  panel,
-  latest,
   kind,
 }: {
   project: Project;
-  /** 오른쪽 칸에 최근 글을 두는 폭. 없으면 두지 않는다 */
-  panel?: CardPanel;
-  latest?: ProjectLatest;
   /** 종류를 섞어 두는 홈에서만 적는다 */
   kind?: string;
 }) {
   const { lang } = useLang();
-  if (project.anon) return <AnonProjectCard project={project} panel={panel} kind={kind} />;
+  if (project.anon) return <AnonProjectCard project={project} kind={kind} />;
   return (
     <Card
-      className={`relative h-full px-5 py-[18px] transition-colors duration-150 hover:border-line-strong ${
-        panel ? PANEL_GRID[panel] : ""
-      }`}
+      className={`relative h-full px-5 py-[18px] transition-colors duration-150 hover:border-line-strong`}
     >
       <div className="flex h-full flex-col gap-2.5">
       {/* 카드 전체 = 상세 링크(스트레치). "열기 ↗"만 그 위로 떠서 실제 외부 링크.
@@ -303,7 +241,6 @@ export function ProjectCard({
         )}
       </CardFoot>
       </div>
-      {panel && <LatestPanel at={panel} latest={latest} />}
     </Card>
   );
 }

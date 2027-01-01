@@ -13,7 +13,7 @@ import { LabCardView, labRest, useLabCards } from "./home-lab";
 import { projectRest, useProjectCards } from "./home-projects";
 import { useLang } from "./lang";
 import { SectionHeader, recentAside } from "./ui";
-import { LEAD_SPAN, ProjectCard, RestList, cardPanel, type CardPanel, type ProjectLatest, type RestItem } from "./vibelog";
+import { LEAD_SPAN, ProjectCard, RestList, type RestItem } from "./vibelog";
 
 interface Item {
   /** 마지막 활동 날짜(KST) — 카드에 적히는 날짜라 순서도 이것이 먼저다 */
@@ -21,21 +21,18 @@ interface Item {
   /** 마지막 작업 시각 — 같은 날끼리의 순서. 비어 있으면 그날의 맨 뒤로 간다 */
   at?: string;
   rest: RestItem;
-  card: (panel?: CardPanel) => ReactNode;
+  card: () => ReactNode;
 }
 
 export function HomeMixed({
   projects: publicProjects,
   channels: publicChannels,
   topics: publicTopics,
-  latest,
   buildDate,
 }: {
   projects: Project[];
   channels: ChannelCard[];
   topics: LabCard[];
-  /** 프로젝트마다 최근 글 — 태블릿에서 한 줄을 다 쓰는 첫 카드의 오른쪽 칸 */
-  latest: Record<string, ProjectLatest>;
   /** 빌드한 날(KST) — 첫 화면은 이 날짜로 갈라 서버·브라우저가 같게 그린다 */
   buildDate: string;
 }) {
@@ -53,19 +50,19 @@ export function HomeMixed({
       date: p.lastActivity,
       at: p.lastWorkAt,
       rest: { ...projectRest(p, lang), kind: kind.project },
-      card: (panel?: CardPanel) => <ProjectCard project={p} panel={panel} latest={latest[p.slug]} kind={kind.project} />,
+      card: () => <ProjectCard project={p} kind={kind.project} />,
     })),
     ...channels.map((c) => ({
       date: c.lastPost,
       at: c.lastAt,
       rest: { ...channelRest(c, lang), kind: kind.channel },
-      card: (panel?: CardPanel) => <ChannelCardView channel={c} panel={panel} kind={kind.channel} />,
+      card: () => <ChannelCardView channel={c} kind={kind.channel} />,
     })),
     ...topics.map((t) => ({
       date: t.lastNote,
       at: t.lastAt,
       rest: { ...labRest(t, lang), kind: kind.lab },
-      card: (panel?: CardPanel) => <LabCardView topic={t} panel={panel} kind={kind.lab} />,
+      card: () => <LabCardView topic={t} kind={kind.lab} />,
     })),
   ].sort((a, b) => b.date.localeCompare(a.date) || (b.at ?? "").localeCompare(a.at ?? ""));
 
@@ -74,10 +71,10 @@ export function HomeMixed({
   return (
     <section className="flex flex-col gap-3.5">
       <SectionHeader title={en ? "In the making" : "만들고 있는 것"} aside={recentAside(items.length, en)} />
-      <div className={`grid grid-cols-1 gap-[18px] empty:hidden md:grid-cols-2 ${LEAD_SPAN.always}`}>
-        {shown.map((x, i) => (
+      <div className={`grid grid-cols-1 gap-[18px] empty:hidden md:grid-cols-2 ${LEAD_SPAN}`}>
+        {shown.map((x) => (
           <div key={x.rest.key} className="min-w-0">
-            {x.card(cardPanel({ lead: i === 0 && shown.length % 2 === 1, home: true }))}
+            {x.card()}
           </div>
         ))}
       </div>

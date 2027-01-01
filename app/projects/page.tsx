@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LatestPosts } from "@/components/latest-posts";
 import { PageContainer } from "@/components/page-container";
 import { HomeProjects } from "@/components/home-projects";
-import { getLatestLogs, getProjectCards } from "@/lib/content";
+import { getProjectCards } from "@/lib/content";
 import { latestPosts } from "@/lib/latest-posts";
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export default function ProjectsPage() {
   const items = getProjectCards();
   return (
     <PageContainer>
-      <HomeProjects projects={items} buildDate={todayKST()} latest={getLatestLogs()} />
+      <HomeProjects projects={items} buildDate={todayKST()} />
       <LatestPosts group="project" items={latestPosts("project")} slugs={items.map((x) => x.slug)} />
     </PageContainer>
   );

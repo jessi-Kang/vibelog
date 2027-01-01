@@ -16,7 +16,7 @@ import type { Project } from "@/lib/content";
 import { humanizeLastActive } from "@/lib/format";
 import { useLang } from "./lang";
 import { SectionHeader, EmptyState, recentAside } from "./ui";
-import { LEAD_SPAN, ProjectCard, RestList, cardPanel, type ProjectLatest, type RestItem } from "./vibelog";
+import { LEAD_SPAN, ProjectCard, RestList, type RestItem } from "./vibelog";
 import { projectColor } from "@/lib/project-color";
 import { HiddenChip, usePrivate } from "./private-data";
 
@@ -45,11 +45,8 @@ export function projectRest(p: Project, lang: "ko" | "en"): RestItem {
 export function HomeProjects({
   projects: publicProjects,
   buildDate,
-  latest,
 }: {
   projects: Project[];
-  /** 한 줄을 다 쓰는 카드의 오른쪽 칸에 두는 최근 글 */
-  latest?: Record<string, ProjectLatest>;
   /** 빌드한 날(KST) — 첫 화면은 이 날짜로 갈라 서버·브라우저가 같게 그린다 */
   buildDate: string;
 }) {
@@ -61,7 +58,6 @@ export function HomeProjects({
   useEffect(() => setToday(todayKst()), []);
   const { shown: active, rest, collapse } = splitResting(projects, (p) => p.lastActivity, today);
   const shown = leadFirst(active, (p) => p.lastWorkAt);
-  const oneColumn = projects.length <= 6;
 
   return (
     <section className="flex flex-col gap-3.5">
@@ -85,12 +81,10 @@ export function HomeProjects({
         // 스택 여덟 개가 들어오자 320px 화면에서 카드가 616px로 벌어져 홈이
         // 가로로 300px 넘쳤다 (9/20 실측). minmax(0,1fr)이 폭을 화면에 묶는다.
         <div
-          className={`grid grid-cols-1 gap-[18px] empty:hidden md:grid-cols-2 ${
-            oneColumn ? `lg:grid-cols-1 ${LEAD_SPAN.tablet}` : LEAD_SPAN.always
-          }`}
+          className={`grid grid-cols-1 gap-[18px] empty:hidden md:grid-cols-2 ${LEAD_SPAN}`}
         >
-          {shown.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} panel={cardPanel({ lead: i === 0 && shown.length % 2 === 1, oneColumn })} latest={latest?.[p.slug]} />
+          {shown.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
           ))}
         </div>
       )}
