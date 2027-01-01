@@ -17,7 +17,7 @@ import { projectColor } from "@/lib/project-color";
 import { useLang } from "./lang";
 import { Card, EmptyState, SectionHeader, StatusBadge, recentAside } from "./ui";
 import { firstSentence } from "@/lib/project-name";
-import { AnonCard, CardFoot, CardMeta, CardTitle, LEAD_SPAN, LatestPanel, PANEL_GRID, RestList, cardPanel, type CardPanel, type RestItem } from "./vibelog";
+import { AnonCard, CardFoot, CardMeta, CardTitle, LEAD_SPAN, RestList, type RestItem } from "./vibelog";
 import { HiddenChip, HiddenCount, usePrivate } from "./private-data";
 
 type Topic = LabCard & { hiddenTopic?: boolean };
@@ -49,9 +49,7 @@ export function labRest(t: Topic, lang: "ko" | "en"): RestItem {
   };
 }
 
-const LATEST = { ko: "최근 랩로그", en: "Latest lab log" };
-
-export function LabCardView({ topic: t, panel, kind }: { topic: Topic; panel?: CardPanel; kind?: string }) {
+export function LabCardView({ topic: t, kind }: { topic: Topic; kind?: string }) {
   const { lang } = useLang();
   const en = lang === "en";
   const name = nameOf(t, en);
@@ -68,12 +66,10 @@ export function LabCardView({ topic: t, panel, kind }: { topic: Topic; panel?: C
       {hiddenLogs > 0 && <HiddenCount n={hiddenLogs} />}
     </>
   );
-  if (t.anon) return <AnonCard panel={panel} name={name} kind={kind} meta={meta} label={LATEST} />;
+  if (t.anon) return <AnonCard name={name} kind={kind} meta={meta} />;
   return (
     <Card
-      className={`relative h-full px-5 py-[18px] transition-colors duration-150 hover:border-line-strong ${
-        panel ? PANEL_GRID[panel] : ""
-      }`}
+      className={`relative h-full px-5 py-[18px] transition-colors duration-150 hover:border-line-strong`}
     >
       <div className="flex h-full flex-col gap-2.5">
         <Link href={hrefOf(t)} {...ev("lab-card", t.slug)} aria-label={`${name} ${en ? "topic" : "주제 보기"}`} className="absolute inset-0 z-0 rounded-lg" />
@@ -81,7 +77,6 @@ export function LabCardView({ topic: t, panel, kind }: { topic: Topic; panel?: C
         {about && <p className="m-0 text-base leading-[1.55] text-muted">{firstSentence(about)}</p>}
         <CardFoot>{meta}</CardFoot>
       </div>
-      {panel && <LatestPanel at={panel} latest={t.latest} label={LATEST} />}
     </Card>
   );
 }
@@ -110,10 +105,10 @@ export function HomeLab({
           body={en ? "Records that are neither a project nor a channel gather here by topic." : "프로젝트도 채널도 아닌 기록이 주제별로 여기 모입니다."}
         />
       )}
-      <div className={`grid grid-cols-1 gap-[18px] empty:hidden md:grid-cols-2 lg:grid-cols-1 ${LEAD_SPAN.tablet}`}>
+      <div className={`grid grid-cols-1 gap-[18px] empty:hidden md:grid-cols-2 ${LEAD_SPAN}`}>
         {/* 홀수면 맨 앞(가장 최근) 카드가 두 열을 다 쓴다. 순서는 이미 최근 것부터다 */}
-        {shown.map((t, i) => (
-          <LabCardView key={t.slug} topic={t} panel={cardPanel({ lead: i === 0 && shown.length % 2 === 1, oneColumn: true })} />
+        {shown.map((t) => (
+          <LabCardView key={t.slug} topic={t} />
         ))}
       </div>
       {collapse && (

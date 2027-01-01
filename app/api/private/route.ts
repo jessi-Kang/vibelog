@@ -120,31 +120,20 @@ export async function GET(req: Request) {
   const publicCards = new Map(getChannelCards().map((c) => [c.slug, c] as const));
   const channels = getChannelCards(all)
     .filter((c) => isHiddenChannel(c.slug) || publicCards.get(c.slug)?.logs !== c.logs)
-    .map((c) => {
-      // 최근 채널로그가 방문자에게 안 보이는 글이면(채널째 숨김, 또는 그 글만 숨김) 관리자 주소로 잇는다
-      const pub = publicCards.get(c.slug)?.latest;
-      const latest = c.latest && pub?.href !== c.latest.href ? { ...c.latest, href: `/private${c.latest.href}` } : c.latest;
-      return {
-        ...c,
-        ...(latest ? { latest } : {}),
-        ...(isHiddenChannel(c.slug) ? { hiddenChannel: true, alias: channelAlias[c.slug] } : {}),
-        visibleLogs: publicCards.get(c.slug)?.logs ?? 0,
-      };
-    });
+    .map((c) => ({
+      ...c,
+      ...(isHiddenChannel(c.slug) ? { hiddenChannel: true, alias: channelAlias[c.slug] } : {}),
+      visibleLogs: publicCards.get(c.slug)?.logs ?? 0,
+    }));
   // 홈·실험실 목록의 실험실 칸 — 채널 칸과 같다: 숨긴 주제와, 글을 숨겨 방문자 칸 수가 달라진 공개 주제
   const publicLab = new Map(getLabCards().map((t) => [t.slug, t] as const));
   const lab = getLabCards(all)
     .filter((t) => isHiddenLabTopic(t.slug) || publicLab.get(t.slug)?.logs !== t.logs)
-    .map((t) => {
-      const pub = publicLab.get(t.slug)?.latest;
-      const latest = t.latest && pub?.href !== t.latest.href ? { ...t.latest, href: `/private${t.latest.href}` } : t.latest;
-      return {
-        ...t,
-        ...(latest ? { latest } : {}),
-        ...(isHiddenLabTopic(t.slug) ? { hiddenTopic: true, alias: labAlias[t.slug] } : {}),
-        visibleLogs: publicLab.get(t.slug)?.logs ?? 0,
-      };
-    });
+    .map((t) => ({
+      ...t,
+      ...(isHiddenLabTopic(t.slug) ? { hiddenTopic: true, alias: labAlias[t.slug] } : {}),
+      visibleLogs: publicLab.get(t.slug)?.logs ?? 0,
+    }));
   // 하나씩 숨긴 채널 게시물 — 공개한 글에 든 것과 아직 글이 안 된 것. 숨긴 글·채널의 것은 위 devlogs가 이미 준다
   const hiddenChannelPosts: (ChannelPostRef & { repo: string; logHref?: string })[] = getDevlogs(undefined, all)
     .filter((d) => d.channel && !hiddenPost(d))

@@ -13,7 +13,6 @@ import {
   getLabList,
   getDevlogs,
   getAllProjects,
-  getLatestLogs,
   getProjectCards,
   getRecordTimes,
   getRunLog,
@@ -196,7 +195,6 @@ export default async function Home() {
           projects={projects}
           channels={getChannelList()}
           topics={getLabList()}
-          latest={getLatestLogs()}
           buildDate={todayKST()}
         />
         {/* md:items-start는 md 2열 그리드용 — lg 세로 flex에서는 stretch로 되돌려야 카드 폭이 열에 맞는다 */}

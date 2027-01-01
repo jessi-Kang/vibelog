@@ -17,7 +17,6 @@ import { shortcode } from "./channel-insights";
 import { isWorklogType, WORKLOG_KEY, type WorklogItem } from "./worklog";
 import type { RunLog } from "./run-log";
 import { postPath } from "./post-id";
-import { fmtShort as fmtShortDate } from "./format";
 import type { ReactionMetric } from "./channel-insights";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
@@ -494,17 +493,6 @@ export function getProjectCards(): Project[] {
       };
     });
   return [...shown, ...anon].sort((a, b) => b.lastActivity.localeCompare(a.lastActivity));
-}
-
-/** 프로젝트마다 가장 최근 글 하나 — 넓은 카드 오른쪽 칸. 소개 글은 그날 한 일이 아니라 뺀다 */
-export function getLatestLogs(): Record<string, { href: string; date: string; dateEn: string; title: string; titleEn?: string }> {
-  const latest: ReturnType<typeof getLatestLogs> = {};
-  // 목록은 최신순이라 처음 만난 것이 최근이다
-  for (const d of getDevlogs()) {
-    if (d.intro || d.channel || d.lab || latest[d.repo]) continue;
-    latest[d.repo] = { href: postPath(d), date: fmtDate(d.date), dateEn: fmtDate(d.date, "en"), title: d.title, titleEn: d.titleEn };
-  }
-  return latest;
 }
 
 export function getProject(slug: string, opts: ContentOpts = {}): Project | undefined {
@@ -1055,8 +1043,6 @@ export interface ChannelCard {
   lastAt?: string;
   about?: string;
   aboutEn?: string;
-  /** 가장 최근 채널로그 — 목록 페이지 오른쪽 칸 */
-  latest?: { href: string; date: string; title: string; titleEn?: string };
   /** 숨긴 채널의 별칭 글자 — 방문자 익명 카드와 관리자 카드가 이 글자로 짝을 맞춘다 (lib/hidden-aliases.ts) */
   alias?: string;
   /** 방문자용 익명 카드 — 이름·설명·주소가 없고 누를 수 없다 (getChannelList) */
@@ -1116,7 +1102,6 @@ export function getChannelCards(opts: ContentOpts = {}): ChannelCard[] {
         ...(lastAt ? { lastAt: new Date(lastAt).toISOString() } : {}),
         ...(c.about ? { about: c.about } : {}),
         ...(c.aboutEn ? { aboutEn: c.aboutEn } : {}),
-        ...(last ? { latest: { href: postPath(last), date: fmtShortDate(last.date), title: last.title, ...(last.titleEn ? { titleEn: last.titleEn } : {}) } } : {}),
       };
     })
     // 같은 날이면 나중에 올린 채널이 앞이다
@@ -1140,8 +1125,6 @@ export interface LabCard {
   lastAt?: string;
   /** 글을 숨겨 방문자에게 안 보이는 랩로그를 뺀 수 — 관리자 칸에서 숨긴 글 수를 따로 적을 때만 (app/api/private) */
   visibleLogs?: number;
-  /** 가장 최근 랩로그 — 실험실 목록 카드의 오른쪽 칸 (채널 목록과 같은 짜임) */
-  latest?: { href: string; date: string; title: string; titleEn?: string };
   /** 숨긴 주제의 별칭 글자 (lib/hidden-aliases.ts) */
   alias?: string;
   /** 방문자용 익명 카드 (getLabList) */
@@ -1223,7 +1206,6 @@ export function getLabCards(opts: ContentOpts = {}): LabCard[] {
         lastDate,
         lastNote: [noted.at(-1) ?? "", lastDate].sort().at(-1) ?? "",
         ...(lastAt ? { lastAt: new Date(lastAt).toISOString() } : {}),
-        ...(mine[0] ? { latest: { href: postPath(mine[0]), date: fmtShortDate(mine[0].date), title: mine[0].title, ...(mine[0].titleEn ? { titleEn: mine[0].titleEn } : {}) } } : {}),
       };
     })
     .sort((a, b) => {
@@ -1234,7 +1216,7 @@ export function getLabCards(opts: ContentOpts = {}): LabCard[] {
 
 /**
  * 홈·채널 목록의 채널 칸과 메뉴 수 — 보이는 채널 + 숨긴 채널의 익명 카드 "미공개 A" (프로젝트의
- * getProjectCards와 같다, 12/12). 익명 카드에는 플랫폼·게시물 날짜·수만 남기고 이름·설명·주소·최근 글을
+ * getProjectCards와 같다, 12/12). 익명 카드에는 플랫폼·게시물 날짜·수만 남기고 이름·설명·주소를
  * 비운다 — 이 값은 페이지 데이터로 브라우저에 그대로 실린다
  */
 export function getChannelList(): ChannelCard[] {
