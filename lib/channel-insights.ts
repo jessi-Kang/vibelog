@@ -320,13 +320,29 @@ export interface ReactionItem {
   type: "reel" | "post";
   postedAt: string;
   caption: string;
+  /** 게시물 기록에 적힌 의도 원문 — 글 재료로만 쓰고 글 파일과 화면에는 내지 않는다 */
   intent?: string;
-  /** 세션이 옮긴 영어판 — 없으면 영어 화면 카드에서 그 줄을 비운다 */
-  intentEn?: string;
+  /** 반응 카드의 세 줄 — 세션이 의도 원문을 읽고 쓴다 (scripts/channel-source.ts reactionTested) */
+  tested?: ReactionTested;
+  testedEn?: ReactionTested;
   metrics: ReactionMetric[];
   /** 비교에 쓴 같은 형식 게시물 수 — MIN_BASE보다 적으면 판정 없이 값만 */
   baseCount: number;
 }
+
+/**
+ * 반응 카드에 적는 올릴 때의 생각 (2027-01-02) — 이유, 한 것, 볼 것을 한 문장씩.
+ * 의도 원문을 그대로 두던 때는 [근거]·[가설] 표기와 파일 이름이 든 긴 문단이 카드에 나왔다.
+ * 원문에 이유나 볼 것이 없으면 지어내지 않고 그 줄을 뺀다.
+ */
+export interface ReactionTested {
+  why?: string;
+  did: string;
+  watch?: string;
+}
+export const TESTED_KEYS = ["why", "did", "watch"] as const;
+/** 줄 하나의 글자 수 — 화면에서 자르지 않고 올릴 때 막는다 */
+export const TESTED_MAX = { ko: 80, en: 170 } as const;
 
 export interface ReactionRef {
   code: string;

@@ -8,13 +8,20 @@ import { captionTitle } from "@/lib/caption-title";
 import { PhraseText } from "./phrase-text";
 import { InfoNote } from "./ui";
 import type { ChannelReaction } from "@/lib/content";
-import { metricLabel, METRIC_NAME, verdictWord, type ReactionMetric } from "@/lib/channel-insights";
+import { metricLabel, METRIC_NAME, TESTED_KEYS, verdictWord, type ReactionMetric } from "@/lib/channel-insights";
 import { fmtNum } from "@/lib/format";
 
 const VERDICT_CLS = {
   good: "bg-accent-soft text-accent",
   same: "bg-line-strong/70 text-ink-soft",
   bad: "bg-warn-soft text-warn",
+} as const;
+
+/** 올릴 때의 생각 세 줄 (2027-01-02 시안 B안) — 아래 숫자 칸은 올린 뒤 7일의 결과다 */
+const TESTED_LABEL = {
+  why: { ko: "이유", en: "Why" },
+  did: { ko: "한 것", en: "Did" },
+  watch: { ko: "볼 것", en: "Check" },
 } as const;
 
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -36,7 +43,7 @@ export function ReactionCards({ items, en }: { items: ChannelReaction[]; en: boo
   return (
     <ul className="m-0 mt-5 flex list-none flex-col gap-3 p-0">
       {items.map((r, i) => {
-        const intent = en ? r.intentEn : r.intent;
+        const tested = en ? r.testedEn : r.tested;
         return (
         <li key={i} className="rounded-lg border border-line bg-panel p-3 md:p-5">
           <p className="m-0 flex flex-wrap items-baseline gap-x-2 text-sm">
@@ -46,12 +53,18 @@ export function ReactionCards({ items, en }: { items: ChannelReaction[]; en: boo
               <PhraseText text={captionTitle((en && r.captionEn) || r.caption)} />
             </span>
           </p>
-          {/* 영어판(intentEn)이 없는 지난 기록은 영어 화면에서 비운다 — 한국어를 그대로 내지 않는다 */}
-          {intent && (
-            <p className="m-0 mt-2 text-sm leading-relaxed text-ink-soft [overflow-wrap:anywhere]">
-              <span className="mr-1.5 text-muted">{en ? "Tested" : "시험한 것"}</span>
-              {intent}
-            </p>
+          {/* 영어판이 없으면 영어 화면에서 비운다 — 한국어를 그대로 내지 않는다 */}
+          {tested && (
+            <dl className="m-0 mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm leading-relaxed">
+              {TESTED_KEYS.map((k) =>
+                tested[k] ? (
+                  <div key={k} className="contents">
+                    <dt className="whitespace-nowrap text-muted">{TESTED_LABEL[k][en ? "en" : "ko"]}</dt>
+                    <dd className="m-0 min-w-0 text-ink-soft [overflow-wrap:anywhere] [word-break:keep-all]">{tested[k]}</dd>
+                  </div>
+                ) : null,
+              )}
+            </dl>
           )}
           <dl className="m-0 mt-3 grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-3">
             {r.metrics.map((m) => {

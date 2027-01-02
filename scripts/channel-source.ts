@@ -15,7 +15,9 @@
  *   npx tsx scripts/channel-source.ts post <채널> <글.json>
  *     글.json: {posts: [게시물 열쇠…], worklog?: [작업 기록 열쇠…], title, titleEn, summary, summaryEn, ko, en,
  *       captionsEn: [posts와 같은 순서의 캡션 첫 줄 영어], reactionCaptionsEn?: [반응 판정 순서의 캡션 영어],
- *       reactionIntentsEn?: [반응 판정 순서의 "하려던 것" 영어 — 하려던 것이 없는 게시물은 ""],
+ *       reactionTested?: [반응 판정 순서의 카드 세 줄 — {ko: {why?, did, watch?}, en: {why?, did, watch?}}, 하려던 것이 없는 게시물은 null].
+ *         재료의 "하려던 것"을 읽고 이유, 한 것, 볼 것을 한 문장씩 쉬운 말로 쓴다. [근거]·[가설] 표기와 파일 이름을 옮기지 않고,
+ *         원문에 없는 이유나 볼 것은 지어내지 않고 뺀다. 한 줄은 한국어 80자, 영어 170자까지,
  *       worklogEn?: {열쇠: {textEn, whyEn?}} (보낸 쪽 영어판이 없는 작업 기록만),
  *       images?: [캡처 — 기록에 딸린 그림에 테두리], figures?: [다이어그램] (꼴과 기준은 scripts/channel-pictures.ts)}
  *     세션이 쓰므로 번역도 세션이 한다 — 이 명령은 모델을 부르지 않는다.
@@ -53,6 +55,7 @@ import {
   STATE_FILE,
   type ChannelState,
 } from "./channel-log";
+import { TESTED_KEYS, TESTED_MAX, type ReactionTested } from "../lib/channel-insights";
 import { recentDevlogShapes } from "./recent-shapes";
 import { recentOpenings } from "./repeat-intro";
 import { headingsOf, postShapeHits, titlesBefore } from "./post-shape";
@@ -63,6 +66,28 @@ import { channelFigures, channelImages, splitStacked } from "./channel-pictures"
 
 /** 맥락 기준의 최소 — 게시물과 작업 기록을 합친 수. 반응 판정은 세지 않는다 */
 export const MIN_CHANNEL_SOURCES = 2;
+
+/** 반응 카드의 세 줄을 확인한다 — 한국어와 영어가 같은 줄을 가져야 하고, 길거나 작업 메모 표기가 든 줄은 거절한다 (2027-01-02) */
+function readTested(v: unknown, at: number): { ko: ReactionTested; en: ReactionTested } {
+  const both = (v ?? {}) as { ko?: Record<string, unknown>; en?: Record<string, unknown> };
+  const read = (lang: "ko" | "en"): ReactionTested => {
+    const o = both[lang] ?? {};
+    const out: Partial<ReactionTested> = {};
+    for (const k of TESTED_KEYS) {
+      const s = typeof o[k] === "string" ? (o[k] as string).trim() : "";
+      if (!s) continue;
+      const where = `reactionTested ${at + 1}번 ${lang}.${k}`;
+      if (s.length > TESTED_MAX[lang]) throw new Error(`${where}가 ${s.length}자입니다 — ${TESTED_MAX[lang]}자까지, 한 문장으로 줄인다`);
+      if (/\[[^\]]*\]|\b[\w-]+\.(md|json|ts|js|py|csv)\b/.test(s)) throw new Error(`${where}에 [근거] 같은 표기나 파일 이름이 있습니다 — 쉬운 말로 푼다`);
+      out[k] = s;
+    }
+    if (!out.did) throw new Error(`reactionTested ${at + 1}번에 ${lang}.did가 없습니다`);
+    return out as ReactionTested;
+  };
+  const r = { ko: read("ko"), en: read("en") };
+  if (TESTED_KEYS.some((k) => Boolean(r.ko[k]) !== Boolean(r.en[k]))) throw new Error(`reactionTested ${at + 1}번은 한국어와 영어의 줄이 다릅니다`);
+  return r;
+}
 
 const todayKST = () => new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
 
@@ -107,7 +132,7 @@ async function pending(only?: string) {
       console.log("\n그림 (글.json images의 from·pic):");
       pics.forEach((r) => r.images.forEach((u, i) => console.log(`  ${r.key}  pic ${i + 1}  ${u}`)));
     }
-    if (m.reactions.length) console.log(`  반응 판정 ${m.reactions.length}개는 이 글에 함께 실린다 — "## 반응" 섹션과 reactionCaptionsEn(${m.reactions.length}개)이 필요하다`);
+    if (m.reactions.length) console.log(`  반응 판정 ${m.reactions.length}개는 이 글에 함께 실린다 — "## 반응" 섹션과 reactionCaptionsEn(${m.reactions.length}개), 카드 세 줄 reactionTested(${m.reactions.length}개)가 필요하다`);
     console.log("\n---------- 재료 ----------");
     console.log(buildChannelPrompt(m.name, m.platform, m.picked, date, recentChannelPosts(m.slug, date), [...recentDevlogShapes(date), ...recentOpenings(m.slug, date)], m.reactions, m.worklog));
   }
@@ -121,7 +146,7 @@ async function post(slug: string, file: string) {
     worklog?: unknown;
     captionsEn?: unknown;
     reactionCaptionsEn?: unknown;
-    reactionIntentsEn?: unknown;
+    reactionTested?: unknown;
     worklogEn?: Record<string, { textEn?: string; whyEn?: string }>;
     images?: unknown;
     figures?: unknown;
@@ -155,11 +180,16 @@ async function post(slug: string, file: string) {
     if (reactionCaptionsEn.length !== m.reactions.length) throw new Error(`반응 판정 ${m.reactions.length}개가 함께 실린다 — reactionCaptionsEn도 ${m.reactions.length}개여야 한다`);
     if (!/^##\s*반응/m.test(draft.ko!) || !/^##\s*Reactions/m.test(draft.en!)) throw new Error("반응 판정이 실리는 글이다 — 한국어 \"## 반응\", 영어 \"## Reactions\" 섹션을 쓴다");
   }
-  // 반응 카드의 "시험한 것" — 영어판이 없으면 영어 화면에서 그 줄이 비어 숫자만 남는다 (12/22)
-  const reactionIntentsEn = strings(draft.reactionIntentsEn);
-  if (m.reactions.some((r) => r.intent) && (reactionIntentsEn.length !== m.reactions.length || m.reactions.some((r, i) => r.intent && !reactionIntentsEn[i].trim())))
-    throw new Error(`reactionIntentsEn은 반응 판정과 같은 순서로 ${m.reactions.length}개여야 한다 — 하려던 것이 없는 게시물은 ""로 둔다`);
-  const reactions = m.reactions.map((r, i) => (r.intent ? { ...r, intentEn: reactionIntentsEn[i].trim() } : r));
+  // 반응 카드의 이유, 한 것, 볼 것 — 빠지면 카드에 숫자만 나온다
+  const testedIn = Array.isArray(draft.reactionTested) ? draft.reactionTested : [];
+  if (m.reactions.some((r) => r.intent) && testedIn.length !== m.reactions.length)
+    throw new Error(`reactionTested는 반응 판정과 같은 순서로 ${m.reactions.length}개여야 한다 — 하려던 것이 없는 게시물은 null로 둔다`);
+  const reactions = m.reactions.map((r, i) => {
+    if (!r.intent) return r;
+    const t = readTested(testedIn[i], i);
+    return { ...r, tested: t.ko, testedEn: t.en };
+  });
+  const testedTexts = reactions.flatMap((r) => [r.tested, r.testedEn].flatMap((t) => TESTED_KEYS.map((k) => t?.[k] ?? ""))).filter(Boolean);
   const wEn = draft.worklogEn ?? {};
   const worklogEn = worklog.flatMap((r) => {
     const given = wEn[r.key];
@@ -174,13 +204,13 @@ async function post(slug: string, file: string) {
   const images = await channelImages(draft.images, [...posts, ...worklog], d.ko, d.en, slug);
   const figures = channelFigures(draft.figures, d.ko, d.en);
   const picTexts = [...images.flatMap((x) => [x.caption, x.captionEn ?? ""]), ...figures.flatMap((f) => [f.caption, f.captionEn, f.alt, f.altEn])].filter(Boolean);
-  styleGate("채널로그", d.title, d.summary, d.ko, d.titleEn, d.summaryEn, d.en, ...captionsEn, ...reactionCaptionsEn, ...reactionIntentsEn, ...worklogEn, ...picTexts);
+  styleGate("채널로그", d.title, d.summary, d.ko, d.titleEn, d.summaryEn, d.en, ...captionsEn, ...reactionCaptionsEn, ...testedTexts, ...worklogEn, ...picTexts);
   highlightGate("채널로그", d.ko, d.en);
   postLinkGate("채널로그", `${slug}/${date}`, d.ko, d.en);
   repeatGate("채널로그", "channel", slug, date, d.ko, d.en);
   headingGate("채널로그", d.ko);
   shapeGate("채널로그", postShapeHits({ title: d.title, titleEn: d.titleEn, headings: headingsOf(d.ko) }, titlesBefore(date), titlesBefore(date, { en: true })));
-  const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...captionsEn, ...m.reactions.map((r) => r.intent ?? ""), ...reactionCaptionsEn, ...reactionIntentsEn, ...worklogEn, ...picTexts].join("\n\n"));
+  const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...captionsEn, ...reactionCaptionsEn, ...testedTexts, ...worklogEn, ...picTexts].join("\n\n"));
   if (out.flags.length) throw new Error(`안전 검사에 걸렸습니다: ${out.flags.join(", ")} — 고쳐서 다시 올린다`);
 
   const target = postFile(slug, date);
