@@ -179,7 +179,7 @@ export default async function Home() {
           records={getRecordTimes()}
           hours={commitHours}
           buildDate={todayKST()}
-          workTimes={await workSnapshot()}
+          workHours={await workSnapshot()}
         />
       </section>
 

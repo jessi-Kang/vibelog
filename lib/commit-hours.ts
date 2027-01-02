@@ -5,7 +5,7 @@
  * 여기 순수 함수 하나로 모으고, 재료는 home-stats가 한 번만 받아 온다.
  */
 
-/** 세로 — 최근 며칠. 모바일 한 화면을 안 잡아먹는 길이 */
+/** 방문할 때마다 새로 세는 기간 — 그보다 앞은 밤에 저장한 값과 하루에 한 번 읽은 값을 쓴다 */
 export const HEATMAP_DAYS = 7;
 
 /** 날짜(KST) → 0~23시 커밋 수 */
@@ -22,10 +22,17 @@ export interface LiveCounts {
 }
 
 export interface HourCell {
+  /** 줄의 첫 날짜 */
   date: string;
+  /** 이 칸이 묶은 날짜들 — 7일이면 하루 */
+  dates: string[];
   hour: number;
   count: number;
 }
+
+/** 홈 통계와 잔디의 기간 — 3개월은 13주(91일)라 요일마다 같은 수의 날이 든다 */
+export const HOME_PERIODS = [7, 30, 91] as const;
+export type HomePeriod = (typeof HOME_PERIODS)[number];
 
 /** 파이프라인(run.ts todayKST)과 같은 식 — 시계만 방문자 것 */
 export function todayKst(): string {
@@ -83,34 +90,41 @@ export function hourHistogram(times: string[]): number[] {
   return row;
 }
 
+/** 월요일이 0 */
+export const weekdayOf = (date: string): number => (new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7;
+
 /**
- * 최근 HEATMAP_DAYS일치 격자.
- * 오늘 줄만 실시간 값이 이긴다 — 저장값은 밤에 정산된 것이라 낮엔 옛것이다.
+ * 잔디의 줄마다 묶을 날짜 — 7일은 하루씩, 30일과 3개월은 요일마다 합친다(월–일).
+ * 날짜 순서로 여러 날씩 묶는 안은 쉰 기간이 빈 줄로 나오고 기간마다 칸 높이가 달라져 쓰지 않았다
  */
-export function hourRows(
-  hours: CommitHours,
-  today: string,
-  liveToday: number[] | null,
-): { rows: HourCell[][]; total: number; peak: number } {
-  const rows: HourCell[][] = [];
-  let total = 0;
-  let peak = 0;
-  for (let i = HEATMAP_DAYS - 1; i >= 0; i--) {
-    const date = addDays(today, -i);
-    const day = (i === 0 ? liveToday : null) ?? hours[date] ?? [];
-    rows.push(
-      Array.from({ length: 24 }, (_, hour) => {
-        const count = day[hour] ?? 0;
-        total += count;
-        if (count > peak) peak = count;
-        return { date, hour, count };
-      }),
-    );
-  }
-  return { rows, total, peak };
+export function periodRows(today: string, period: HomePeriod): string[][] {
+  const days = Array.from({ length: period }, (_, i) => addDays(today, i - period + 1));
+  if (period === 7) return days.map((d) => [d]);
+  return Array.from({ length: 7 }, (_, w) => days.filter((d) => weekdayOf(d) === w));
 }
 
-/** 잔디에 더하는 기록 하나 — 작업 기록, 메모, 글 */
+/** ISO 시각들 → 날짜(KST)별 0~23시 개수 */
+export function hoursByDate(times: string[]): CommitHours {
+  const out: CommitHours = {};
+  for (const iso of times) {
+    const t = new Date(new Date(iso).getTime() + 9 * 3600_000);
+    if (Number.isNaN(t.getTime())) continue;
+    (out[t.toISOString().slice(0, 10)] ??= new Array<number>(24).fill(0))[t.getUTCHours()] += 1;
+  }
+  return out;
+}
+
+/**
+ * 고른 기간의 격자. 오늘만 실시간 값이 이긴다 — 저장값은 밤에 정산된 것이라 낮엔 옛것이다.
+ */
+export function hourRows(hours: CommitHours, today: string, liveToday: number[] | null, groups: string[][]): HourCell[][] {
+  const day = (d: string) => (d === today ? liveToday : null) ?? hours[d] ?? [];
+  return groups.map((dates) =>
+    Array.from({ length: 24 }, (_, hour) => ({ date: dates[0], dates, hour, count: dates.reduce((n, d) => n + (day(d)[hour] ?? 0), 0) })),
+  );
+}
+
+/** 잔디에 더하는 기록 하나 — 메모, 글 */
 export interface PostMark {
   /** 남긴 시각 (ISO) */
   at: string;

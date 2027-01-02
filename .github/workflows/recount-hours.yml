@@ -1,0 +1,52 @@
+name: recount-hours
+
+# 홈 잔디의 지난 커밋 수를 처음부터 다시 센다 — 손으로만 띄운다 (scripts/recount-hours.ts).
+# GitHub 커밋 목록만 읽어 비용이 없다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 인식 배치와 같은 파일(content/commit-hours.json)을 고치므로 겹쳐 돌지 않게 같은 그룹에 둔다
+concurrency:
+  group: projects
+  cancel-in-progress: false
+
+jobs:
+  recount:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Recount commit hours
+        run: npx tsx scripts/recount-hours.ts
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit
+        run: |
+          git config user.name "vibelog-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/commit-hours.json
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          git commit -m "chore: 잔디 커밋 수 다시 셈"
+          # 다른 실행과 부딪히면 다시 받아 와 세 번까지 올린다 (projects.yml과 같다)
+          ok=0
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}" && git push; then ok=1; break; fi
+            sleep $((i * 5))
+          done
+          [ "$ok" = 1 ]

@@ -1147,7 +1147,7 @@ function labNoteTimes(slug: string, all?: boolean): string[] {
 /**
  * 홈 통계 칸의 재료 — 메뉴의 갈래(프로젝트·채널·실험실)마다 원료와 글의 날짜·시각 (12/13).
  * 채널의 원료인 작업 기록은 브라우저가 /api/channel-work로 받는다 (12/30).
- * 숫자는 브라우저가 방문한 날 기준 최근 7일로 센다(정적 빌드라 날짜가 굳지 않게). 방문자에게 공개된 것만 —
+ * 숫자는 브라우저가 방문한 날 기준 고른 기간(7일, 30일, 3개월)으로 센다(정적 빌드라 날짜가 굳지 않게). 방문자에게 공개된 것만 —
  * 숨긴 글·채널·주제·메모는 빠지고, 관리자 화면은 components/home-stats.tsx가 숨긴 것을 더한다.
  * 실험실 소스는 공개된 랩로그가 쓴 것만 레포에 있다.
  */
@@ -1165,7 +1165,7 @@ export interface RecordTimes {
 }
 
 export function getRecordTimes(): RecordTimes {
-  const since = kstDate(new Date(Date.now() - 9 * 86400_000).toISOString());
+  const since = kstDate(new Date(Date.now() - 93 * 86400_000).toISOString());
   const logs = getDevlogs().filter((d) => d.date >= since);
   const notes: string[] = [];
   for (const t of allLabTopics()) {
