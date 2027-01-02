@@ -173,7 +173,7 @@ export async function getOwner(octokit: Octokit): Promise<string> {
   return data.login;
 }
 
-async function getVibelogJson(
+export async function getVibelogJson(
   octokit: Octokit,
   owner: string,
   repo: string,
@@ -261,9 +261,9 @@ export async function getCommits(
  * HOURS_DAYS일의 진짜 밀도를 보여 줘야 하므로 여기서 따로, 파일 목록 없이
  * 시각만 모두 받는다 (페이지당 100개, 최대 HOURS_PAGES장).
  */
-// 봇 커밋도 페이지를 차지하므로 넉넉히 받는다 — vibelog는 2주에 1,000개가 넘는다
-const HOURS_PAGES = 15;
-/** 잔디가 다시 채우는 기간 — 매 실행이 이 기간을 통째로 새로 계산해 덮는다 */
+// 봇 커밋도 페이지를 차지하므로 넉넉히 받는다 — vibelog는 2주에 1,300개쯤이다
+const HOURS_PAGES = 30;
+/** 잔디가 다시 채우는 기간 — 매 실행이 이 기간을 새로 센다 (scripts/commit-hours-file.ts) */
 export const HOURS_DAYS = 14;
 export async function getCommitTimes(
   octokit: Octokit,
@@ -271,9 +271,10 @@ export async function getCommitTimes(
   repo: string,
   since: string,
   branch?: string,
+  pages = HOURS_PAGES,
 ): Promise<string[]> {
   const out: string[] = [];
-  for (let page = 1; page <= HOURS_PAGES; page++) {
+  for (let page = 1; page <= pages; page++) {
     const { data } = await octokit.rest.repos.listCommits({
       owner,
       repo,
@@ -422,7 +423,7 @@ async function getDevlogFiles(
  * PAT에서 불완전해서 "topic을 달았는데 안 잡히는" 사고가 난다 (apart 레포가
  * 실제로 그랬다). 인증 사용자의 레포를 직접 나열하고 topics로 거른다.
  */
-async function listVibelogRepos(octokit: Octokit, owner: string) {
+export async function listVibelogRepos(octokit: Octokit, owner: string) {
   const channelRepoNames = new Set(channelRepos().map((c) => c.repo));
   try {
     // GH_PAT 경로 — private 포함 내 레포 전부, topic이 달리는 즉시 보인다
