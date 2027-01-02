@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T01:10:17.444Z",
+  "updatedAt": "2027-01-02T02:24:54.102Z",
   "account": {
     "days": {
       "2026-12-07": {
@@ -102,19 +102,19 @@
         "followers": 60
       },
       "2027-01-02": {
-        "reach": 93,
+        "reach": 106,
         "followers": 60
       }
     },
     "followers": 60,
     "week": {
-      "views": 415,
-      "reach": 355,
-      "interactions": 14,
-      "engaged": 7,
+      "views": 432,
+      "reach": 372,
+      "interactions": 15,
+      "engaged": 8,
       "likes": 12,
       "shares": 0,
-      "saves": 1
+      "saves": 2
     },
     "weeks": {
       "2026-12-14": {
@@ -289,23 +289,23 @@
         "saves": 0
       },
       "2027-01-02": {
-        "views": 415,
-        "reach": 355,
-        "interactions": 14,
-        "engaged": 7,
+        "views": 432,
+        "reach": 372,
+        "interactions": 15,
+        "engaged": 8,
         "likes": 12,
         "shares": 0,
-        "saves": 1
+        "saves": 2
       }
     },
     "month": {
-      "views": 7576,
-      "reach": 5637,
-      "interactions": 231,
+      "views": 7593,
+      "reach": 5657,
+      "interactions": 232,
       "engaged": 158,
       "likes": 111,
       "shares": 4,
-      "saves": 105
+      "saves": 106
     }
   },
   "posts": {
@@ -3366,15 +3366,15 @@
       "postedAt": "2027-01-01T23:00:01.000Z",
       "snaps": {
         "2027-01-02": {
-          "views": 87,
-          "reach": 79,
-          "saved": 1,
+          "views": 104,
+          "reach": 96,
+          "saved": 2,
           "shares": 0,
           "likes": 1,
           "comments": 0,
-          "avgWatch": 4.9,
-          "skipRate": 77.5,
-          "at": "2027-01-02T01:10:17.444Z"
+          "avgWatch": 4.6,
+          "skipRate": 79.4,
+          "at": "2027-01-02T02:24:54.102Z"
         }
       }
     }
