@@ -1,0 +1,39 @@
+[
+ {
+  "kind": "image",
+  "section": "did",
+  "after": 0,
+  "src": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/devlog-photos/b82ba9c60b5bbb69d7e0ba2b.webp",
+  "alt": "석양 속 성문과 등불을 든 주인공 그림 위로 DUSKGATE 제목과 CONTINUE 버튼, 그 아래 맵 선택과 설정 버튼들이 있는 타이틀 화면입니다.",
+  "altEn": "The title screen shows the DUSKGATE logo over a sunset castle gate and a hero holding a lantern, with a CONTINUE button and map, book, how-to-play and settings buttons below.",
+  "caption": "CONTINUE 바로 위 줄에 얼어붙은 호수, 노멀, 4웨이브부터라고 적혀 있어요",
+  "captionEn": "The line above CONTINUE reads Frozen Lake, Normal, from wave 4",
+  "width": 1688,
+  "height": 780,
+  "titleShot": true
+ },
+ {
+  "kind": "image",
+  "section": "did",
+  "after": 1,
+  "src": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/devlog-photos/56378f11a9ce7247763de84d.webp",
+  "alt": "어두운 협곡 전장 위에 '등불이 꺼졌다' 제목과 등딱지 벌레 그림, 약점 설명, 얻은 경험치, 다시 하기와 맵 선택으로 버튼이 뜬 패배 화면입니다.",
+  "altEn": "A defeat screen over a dark gorge battlefield shows the title 'The light is out', a shellback portrait with its weakness, the XP earned, and Play Again and Back to the Maps buttons.",
+  "caption": "가운데 칸 오른쪽에 4번 놓쳐 생명 8을 잃었다고 나와요",
+  "captionEn": "The right side of the middle box says it got by 4 times and cost 8 lives",
+  "width": 1688,
+  "height": 780
+ },
+ {
+  "kind": "image",
+  "section": "did",
+  "after": 7,
+  "src": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/devlog-photos/3668e87453cc28999cbd9047.webp",
+  "alt": "얼어붙은 난파선 전장에서 타워 자리 위에 70과 90이 적힌 짓는 메뉴가 떠 있고, 생명 1과 웨이브 0/4가 위쪽에 보이는 시련 전투 화면입니다.",
+  "altEn": "An ordeal battle on a frozen shipwreck map shows a build menu with two options priced 70 and 90 above a tower spot, with 1 life and wave 0/4 at the top.",
+  "caption": "가운데 메뉴에 지을 수 있는 타워가 2개뿐이고, 왼쪽 위 생명은 1이에요",
+  "captionEn": "The menu in the middle offers only 2 towers, and the top left shows 1 life",
+  "width": 1688,
+  "height": 780
+ }
+]

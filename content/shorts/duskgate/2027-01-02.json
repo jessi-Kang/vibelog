@@ -1,0 +1,2162 @@
+{
+  "template": "ship-it",
+  "music": "ship-it",
+  "theme": "signal",
+  "repo": "duskgate",
+  "date": "2027-01-02",
+  "day": 4,
+  "lines": [
+    {
+      "scene": "hook",
+      "ko": "앱이 꺼져도 하던 전투를 이어서 해요.",
+      "en": "Your battle picks up even if the app closes.",
+      "keywords": [
+        "이어서"
+      ],
+      "keywordsEn": [
+        "picks up"
+      ],
+      "koLines": [
+        "앱이 꺼져도",
+        "하던 전투를",
+        "이어서 해요."
+      ],
+      "enLines": [
+        "Your battle",
+        "picks up even if",
+        "the app closes."
+      ]
+    },
+    {
+      "scene": "build",
+      "ko": "맵 하나를 끝까지 막는 데 15분에서 30분이 걸립니다.",
+      "en": "Clearing one map takes 15 to 30 minutes.",
+      "keywords": [
+        "15분에서 30분이"
+      ],
+      "keywordsEn": [
+        "15 to 30 minutes."
+      ],
+      "koLines": [
+        "맵 하나를 끝까지 막는 데",
+        "15분에서 30분이 걸립니다."
+      ],
+      "enLines": [
+        "Clearing one map takes",
+        "15 to 30 minutes."
+      ],
+      "stat": "30분",
+      "statEn": "30 minutes",
+      "stage": {
+        "items": [
+          {
+            "id": "clock",
+            "kind": "clock",
+            "label": "#분",
+            "labelEn": "# min"
+          }
+        ],
+        "beats": [
+          {
+            "at": "맵",
+            "do": "enter",
+            "item": "clock",
+            "atEn": "Clearing"
+          },
+          {
+            "at": "30분이",
+            "do": "count",
+            "item": "clock",
+            "atEn": "30",
+            "value": 30
+          },
+          {
+            "at": "걸립니다.",
+            "do": "mark",
+            "item": "clock",
+            "atEn": "minutes."
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:clock",
+        "paths": [
+          {
+            "d": "M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"
+          },
+          {
+            "d": "M12 7v5l3 3"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "그런데 전화가 와서 앱이 닫히면 처음부터 다시 해야 했습니다.",
+      "en": "But if a call closed the app, you had to start over.",
+      "keywords": [
+        "처음부터"
+      ],
+      "keywordsEn": [
+        "start over."
+      ],
+      "koLines": [
+        "그런데 전화가 와서 앱이 닫히면",
+        "처음부터 다시 해야 했습니다."
+      ],
+      "enLines": [
+        "But if a call closed the app,",
+        "you had to start over."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "clock",
+            "kind": "clock",
+            "label": "#분",
+            "labelEn": "# min"
+          },
+          {
+            "id": "phone",
+            "kind": "phone",
+            "label": "휴대폰",
+            "labelEn": "phone"
+          }
+        ],
+        "beats": [
+          {
+            "at": "전화가",
+            "do": "enter",
+            "item": "phone",
+            "atEn": "call"
+          },
+          {
+            "at": "닫히면",
+            "do": "exit",
+            "item": "phone",
+            "atEn": "closed"
+          },
+          {
+            "at": "처음부터",
+            "do": "mark",
+            "item": "clock",
+            "atEn": "over."
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:phone-call",
+        "paths": [
+          {
+            "d": "M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2m10 3a2 2 0 0 1 2 2m-2-6a6 6 0 0 1 6 6"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "build",
+      "ko": "그래서 웨이브를 막아 적이 다 사라지면 전투를 저장하도록 했어요.",
+      "en": "So the game saves every time you clear a wave of enemies.",
+      "keywords": [
+        "다 사라지면",
+        "저장하도록"
+      ],
+      "keywordsEn": [
+        "saves",
+        "clear a wave"
+      ],
+      "koLines": [
+        "그래서 웨이브를 막아 적이 다",
+        "사라지면 전투를 저장하도록 했어요."
+      ],
+      "enLines": [
+        "So the game saves every time",
+        "you clear a wave of enemies."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "clock",
+            "kind": "clock",
+            "label": "#분",
+            "labelEn": "# min"
+          },
+          {
+            "id": "record",
+            "kind": "doc",
+            "label": "전투",
+            "labelEn": "battle"
+          },
+          {
+            "id": "device",
+            "kind": "box",
+            "label": "기기",
+            "labelEn": "device"
+          }
+        ],
+        "beats": [
+          {
+            "at": "막아",
+            "do": "exit",
+            "item": "clock",
+            "atEn": "game"
+          },
+          {
+            "at": "전투를",
+            "do": "enter",
+            "item": "record",
+            "atEn": "every"
+          },
+          {
+            "at": "사라지면",
+            "do": "enter",
+            "item": "device",
+            "atEn": "time"
+          },
+          {
+            "at": "저장하도록",
+            "do": "store",
+            "item": "record",
+            "atEn": "enemies.",
+            "to": "device"
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:device-floppy",
+        "paths": [
+          {
+            "d": "M6 4h10l4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2"
+          },
+          {
+            "d": "M10 14a2 2 0 1 0 4 0a2 2 0 1 0-4 0m4-10v4H8V4"
+          }
+        ]
+      },
+      "motif": "stack"
+    },
+    {
+      "scene": "build",
+      "ko": "싸우는 도중에는 적마다 저장할 값이 너무 많았거든요.",
+      "en": "Mid-fight, each enemy has too many values to save.",
+      "keywords": [
+        "도중에는",
+        "너무 많았거든요."
+      ],
+      "keywordsEn": [
+        "Mid-fight,",
+        "too many values"
+      ],
+      "koLines": [
+        "싸우는 도중에는 적마다",
+        "저장할 값이 너무 많았거든요."
+      ],
+      "enLines": [
+        "Mid-fight, each enemy has",
+        "too many values to save."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "device",
+            "kind": "box",
+            "label": "기기",
+            "labelEn": "device"
+          },
+          {
+            "id": "record",
+            "kind": "doc",
+            "label": "전투",
+            "labelEn": "battle",
+            "in": "device"
+          },
+          {
+            "id": "enemy",
+            "kind": "card",
+            "label": "적",
+            "labelEn": "enemy"
+          },
+          {
+            "id": "values",
+            "kind": "table",
+            "label": "값",
+            "labelEn": "values"
+          }
+        ],
+        "beats": [
+          {
+            "at": "적마다",
+            "do": "enter",
+            "item": "enemy",
+            "atEn": "enemy"
+          },
+          {
+            "at": "값이",
+            "do": "enter",
+            "item": "values",
+            "atEn": "values"
+          },
+          {
+            "at": "많았거든요.",
+            "do": "fill",
+            "item": "values",
+            "atEn": "save."
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:list-details",
+        "paths": [
+          {
+            "d": "M13 5h8m-8 4h5m-5 6h8m-8 4h5M3 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm0 10a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"
+          }
+        ]
+      },
+      "motif": "limit"
+    },
+    {
+      "scene": "demo",
+      "ko": "이어할 전투가 있으면 타이틀 버튼이 '이어하기'로 바뀌어요.",
+      "en": "A saved battle changes the title button to 'Continue'.",
+      "keywords": [
+        "'이어하기'로"
+      ],
+      "keywordsEn": [
+        "'Continue'."
+      ],
+      "koLines": [
+        "이어할 전투가 있으면",
+        "타이틀 버튼이 '이어하기'로 바뀌어요."
+      ],
+      "enLines": [
+        "A saved battle changes",
+        "the title button to 'Continue'."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "device",
+            "kind": "box",
+            "label": "기기",
+            "labelEn": "device"
+          },
+          {
+            "id": "record",
+            "kind": "doc",
+            "label": "전투",
+            "labelEn": "battle",
+            "in": "device"
+          },
+          {
+            "id": "button",
+            "kind": "card",
+            "label": "이어하기",
+            "labelEn": "Continue"
+          }
+        ],
+        "beats": [
+          {
+            "at": "타이틀",
+            "do": "exit",
+            "item": "device",
+            "atEn": "title"
+          },
+          {
+            "at": "버튼이",
+            "do": "enter",
+            "item": "button",
+            "atEn": "button"
+          },
+          {
+            "at": "바뀌어요.",
+            "do": "mark",
+            "item": "button",
+            "atEn": "'Continue'."
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:player-play",
+        "paths": [
+          {
+            "d": "M7 4v16l13-8z"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "demo",
+      "ko": "누르면 마지막으로 막은 웨이브 다음부터 다시 싸웁니다.",
+      "en": "Tap it, and the fight resumes after the last wave you beat.",
+      "keywords": [
+        "다음부터"
+      ],
+      "keywordsEn": [
+        "after the last wave"
+      ],
+      "koLines": [
+        "누르면 마지막으로 막은",
+        "웨이브 다음부터 다시 싸웁니다."
+      ],
+      "enLines": [
+        "Tap it, and the fight resumes",
+        "after the last wave you beat."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "button",
+            "kind": "card",
+            "label": "이어하기",
+            "labelEn": "Continue"
+          },
+          {
+            "id": "last",
+            "kind": "card",
+            "label": "막은 웨이브",
+            "labelEn": "wave beaten"
+          },
+          {
+            "id": "next",
+            "kind": "card",
+            "label": "다음 웨이브",
+            "labelEn": "next wave"
+          }
+        ],
+        "beats": [
+          {
+            "at": "누르면",
+            "do": "mark",
+            "item": "button",
+            "atEn": "Tap"
+          },
+          {
+            "at": "막은",
+            "do": "enter",
+            "item": "last",
+            "atEn": "resumes"
+          },
+          {
+            "at": "다음부터",
+            "do": "enter",
+            "item": "next",
+            "atEn": "after"
+          },
+          {
+            "at": "싸웁니다.",
+            "do": "exit",
+            "item": "button",
+            "atEn": "beat."
+          }
+        ]
+      },
+      "diagram": {
+        "kind": "pipeline",
+        "labels": [
+          "마지막으로 막은 웨이브",
+          "이어하기",
+          "다음 웨이브부터"
+        ],
+        "labelsEn": [
+          "Last wave beaten",
+          "Continue",
+          "Next wave"
+        ],
+        "icons": [
+          {
+            "name": "tabler:shield-check",
+            "paths": [
+              {
+                "d": "M11.46 20.846A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3a12 12 0 0 0 8.5 3a12 12 0 0 1-.09 7.06M15 19l2 2l4-4"
+              }
+            ]
+          },
+          {
+            "name": "tabler:player-play",
+            "paths": [
+              {
+                "d": "M7 4v16l13-8z"
+              }
+            ]
+          },
+          {
+            "name": "tabler:swords",
+            "paths": [
+              {
+                "d": "M21 3v5l-11 9l-4 4l-3-3l4-4l9-11zM5 13l6 6m3.32-1.68L18 21l3-3l-3.365-3.365M10 5.5L8 3H3v5l3 2.5"
+              }
+            ]
+          }
+        ]
+      },
+      "icon": {
+        "name": "tabler:player-skip-forward",
+        "paths": [
+          {
+            "d": "M4 5v14l12-7zm16 0v14"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "그런데 처음에는 웨이브를 막은 그 순간에만 저장했습니다.",
+      "en": "At first, the game only saved right when you cleared a wave.",
+      "keywords": [
+        "그 순간에만"
+      ],
+      "keywordsEn": [
+        "right when"
+      ],
+      "koLines": [
+        "그런데 처음에는 웨이브를 막은",
+        "그 순간에만 저장했습니다."
+      ],
+      "enLines": [
+        "At first, the game only saved",
+        "right when you cleared a wave."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "next",
+            "kind": "card",
+            "label": "다음 웨이브",
+            "labelEn": "next wave"
+          },
+          {
+            "id": "record",
+            "kind": "doc",
+            "label": "전투",
+            "labelEn": "battle"
+          },
+          {
+            "id": "device",
+            "kind": "box",
+            "label": "기기",
+            "labelEn": "device"
+          }
+        ],
+        "beats": [
+          {
+            "at": "처음에는",
+            "do": "exit",
+            "item": "next",
+            "atEn": "first,"
+          },
+          {
+            "at": "웨이브를",
+            "do": "enter",
+            "item": "record",
+            "atEn": "game"
+          },
+          {
+            "at": "순간에만",
+            "do": "enter",
+            "item": "device",
+            "atEn": "right"
+          },
+          {
+            "at": "저장했습니다.",
+            "do": "store",
+            "item": "record",
+            "atEn": "wave.",
+            "to": "device"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "웨이브 사이에 지은 타워가 이어 보면 사라지더라고요.",
+      "en": "So towers built between waves vanished when you continued.",
+      "keywords": [
+        "사라지더라고요."
+      ],
+      "keywordsEn": [
+        "vanished"
+      ],
+      "koLines": [
+        "웨이브 사이에 지은 타워가",
+        "이어 보면 사라지더라고요."
+      ],
+      "enLines": [
+        "So towers built between waves",
+        "vanished when you continued."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "device",
+            "kind": "box",
+            "label": "기기",
+            "labelEn": "device"
+          },
+          {
+            "id": "record",
+            "kind": "doc",
+            "label": "전투",
+            "labelEn": "battle",
+            "in": "device"
+          },
+          {
+            "id": "tower",
+            "kind": "card",
+            "label": "타워",
+            "labelEn": "tower"
+          }
+        ],
+        "beats": [
+          {
+            "at": "지은",
+            "do": "enter",
+            "item": "tower",
+            "atEn": "built"
+          },
+          {
+            "at": "이어",
+            "do": "mark",
+            "item": "record",
+            "atEn": "vanished"
+          },
+          {
+            "at": "사라지더라고요.",
+            "do": "exit",
+            "item": "tower",
+            "atEn": "continued."
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "타워를 지으면 골드가 바뀌니까 그때도 저장하도록 바꿨어요.",
+      "en": "Building a tower changes gold, so the game saves then too.",
+      "keywords": [
+        "골드가 바뀌니까",
+        "그때도"
+      ],
+      "keywordsEn": [
+        "changes gold,",
+        "saves then too."
+      ],
+      "koLines": [
+        "타워를 지으면 골드가 바뀌니까",
+        "그때도 저장하도록 바꿨어요."
+      ],
+      "enLines": [
+        "Building a tower changes gold,",
+        "so the game saves then too."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "device",
+            "kind": "box",
+            "label": "기기",
+            "labelEn": "device"
+          },
+          {
+            "id": "record",
+            "kind": "doc",
+            "label": "전투",
+            "labelEn": "battle",
+            "in": "device"
+          },
+          {
+            "id": "tower",
+            "kind": "card",
+            "label": "타워",
+            "labelEn": "tower"
+          },
+          {
+            "id": "gold",
+            "kind": "card",
+            "label": "골드",
+            "labelEn": "gold"
+          }
+        ],
+        "beats": [
+          {
+            "at": "타워를",
+            "do": "enter",
+            "item": "tower",
+            "atEn": "Building"
+          },
+          {
+            "at": "골드가",
+            "do": "enter",
+            "item": "gold",
+            "atEn": "gold,"
+          },
+          {
+            "at": "저장하도록",
+            "do": "mark",
+            "item": "record",
+            "atEn": "saves"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "fail",
+      "ko": "또 일시정지 버튼을 누를 때도 전투를 저장합니다.",
+      "en": "The game also saves when you pause.",
+      "keywords": [
+        "일시정지"
+      ],
+      "keywordsEn": [
+        "pause."
+      ],
+      "koLines": [
+        "또 일시정지 버튼을 누를 때도",
+        "전투를 저장합니다."
+      ],
+      "enLines": [
+        "The game also saves",
+        "when you pause."
+      ],
+      "stage": {
+        "items": [
+          {
+            "id": "device",
+            "kind": "box",
+            "label": "기기",
+            "labelEn": "device"
+          },
+          {
+            "id": "record",
+            "kind": "doc",
+            "label": "전투",
+            "labelEn": "battle",
+            "in": "device"
+          },
+          {
+            "id": "pause",
+            "kind": "card",
+            "label": "일시정지",
+            "labelEn": "pause"
+          }
+        ],
+        "beats": [
+          {
+            "at": "일시정지",
+            "do": "enter",
+            "item": "pause",
+            "atEn": "when"
+          },
+          {
+            "at": "누를",
+            "do": "mark",
+            "item": "pause",
+            "atEn": "pause."
+          },
+          {
+            "at": "저장합니다.",
+            "do": "mark",
+            "item": "record",
+            "atEn": "saves"
+          }
+        ]
+      }
+    },
+    {
+      "scene": "end",
+      "ko": "이어하기를 누르면 적이 오기 전의 쉬는 시간부터 시작합니다.",
+      "en": "Continue puts you in the break before enemies come.",
+      "keywords": [
+        "쉬는 시간부터"
+      ],
+      "keywordsEn": [
+        "the break"
+      ],
+      "koLines": [
+        "이어하기를 누르면 적이 오기",
+        "전의 쉬는 시간부터 시작합니다."
+      ],
+      "enLines": [
+        "Continue puts you in",
+        "the break before enemies come."
+      ]
+    },
+    {
+      "scene": "end",
+      "ko": "쉬는 동안 전장을 다시 살펴볼 수 있어요.",
+      "en": "You can look over the field during the break.",
+      "keywords": [
+        "다시 살펴볼"
+      ],
+      "keywordsEn": [
+        "look over the field"
+      ],
+      "koLines": [
+        "쉬는 동안 전장을",
+        "다시 살펴볼 수 있어요."
+      ],
+      "enLines": [
+        "You can look over the field",
+        "during the break."
+      ]
+    }
+  ],
+  "demo": {
+    "url": "",
+    "steps": []
+  },
+  "failCard": {
+    "title": "지은 타워가 사라졌다",
+    "titleEn": "Built towers vanished",
+    "before": "웨이브를 막은 직후에만 전투를 적었어요",
+    "after": "골드가 바뀔 때와 일시정지할 때도 적어요",
+    "beforeEn": "The battle was saved only right after a wave",
+    "afterEn": "It also saves when gold changes and on pause"
+  },
+  "commits": [
+    [
+      "b059774",
+      "병합: fix: 계단에 뿌린 불씨 비가 디딤판을 따라 떨어지게 함"
+    ],
+    [
+      "4fbd844",
+      "fix: 계단에 뿌린 불씨 비가 디딤판을 따라 떨어지게 함"
+    ],
+    [
+      "12ed88c",
+      "병합: design: 여우의 털 결을 또렷하게 해 등불새와 잉어만큼 선명하게 함"
+    ],
+    [
+      "a06593e",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "7287ccc",
+      "design: 여우의 털 결을 또렷하게 해 등불새와 잉어만큼 선명하게 함"
+    ],
+    [
+      "26cf23f",
+      "병합: 1.96.0 묶음 빌드"
+    ],
+    [
+      "9085e43",
+      "asset: 1.96.0 묶음 빌드"
+    ],
+    [
+      "87b8d2f",
+      "병합: fix: 1.95.0에서 모든 효과음이 나지 않던 문제를 고침"
+    ],
+    [
+      "1c486cb",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "e5c41fe",
+      "fix: 1.95.0에서 모든 효과음이 나지 않던 문제를 고침"
+    ],
+    [
+      "98cdccc",
+      "병합: feat: 무한 모드의 첫 우두머리를 4~6웨이브로 앞당기고 남은 웨이브를 보여 줌"
+    ],
+    [
+      "4498168",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "500f247",
+      "feat: 무한 모드의 첫 우두머리를 4~6웨이브로 앞당기고 남은 웨이브를 보여 줌"
+    ],
+    [
+      "cf1cd7c",
+      "병합: fix: 펫 선택 화면의 여우와 잉어가 찢어지듯 움직이던 문제를 고침"
+    ],
+    [
+      "1464d85",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "a916cc5",
+      "fix: 펫 선택 화면의 여우와 잉어가 찢어지듯 움직이던 문제를 고침"
+    ],
+    [
+      "4af2b41",
+      "병합: fix: 안내 판이 설명하는 종을 가리던 문제를 고침"
+    ],
+    [
+      "1ed353e",
+      "fix: 안내 판이 설명하는 종을 가리던 문제를 고침"
+    ],
+    [
+      "6c064bc",
+      "병합: design: 펫 선택 화면의 이펙트를 빼고 여우를 온몸으로 움직이게 함"
+    ],
+    [
+      "05cf19e",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "1b1e50f",
+      "design: 가만히 선 여우가 온몸으로 살아 움직이게 함"
+    ],
+    [
+      "2bb2f36",
+      "design: 펫 선택 화면에서 스킬 이펙트를 뺌"
+    ],
+    [
+      "841b4e0",
+      "병합: design: 저장과 불러오기 화면의 버튼에도 아이콘을 넣음"
+    ],
+    [
+      "730bf9d",
+      "design: 저장과 불러오기 화면의 버튼에도 아이콘을 넣음"
+    ],
+    [
+      "223803b",
+      "병합: design: 궁수 초소의 1단계와 2단계를 낮춰 단계마다 키가 자라게 함"
+    ],
+    [
+      "843ab78",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "249fe59",
+      "design: 궁수 초소의 1단계와 2단계를 낮춰 단계마다 키가 자라게 함"
+    ],
+    [
+      "460d34a",
+      "병합: design: 설정 화면의 버튼마다 아이콘을 넣음"
+    ],
+    [
+      "ffd66ac",
+      "design: 설정 화면의 버튼마다 아이콘을 넣음"
+    ],
+    [
+      "8b70dde",
+      "병합: 정오의 넓은 소매를 좁은 소매와 금빛 장갑으로 바꿈"
+    ],
+    [
+      "ced9f88",
+      "design: 정오의 넓은 소매를 좁은 소매와 금빛 장갑으로 바꿈"
+    ],
+    [
+      "480af47",
+      "병합: feat: 하드로 깬 맵에 타워 두 종류와 생명 1로 막는 시련을 더함"
+    ],
+    [
+      "78f7024",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "9d98f52",
+      "병합: 1.95.0 묶음 빌드"
+    ],
+    [
+      "f8b7616",
+      "asset: 1.95.0 묶음 빌드"
+    ],
+    [
+      "80300ce",
+      "asset: 시련에서 짓는 메뉴의 영문판 캡처를 더함"
+    ],
+    [
+      "cf8a4f2",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "5554437",
+      "feat: 시련을 고르는 화면과 등불 보상을 넣음"
+    ],
+    [
+      "ba038cb",
+      "feat: 맵마다 타워 두 종류와 생명 1로 막는 시련의 규칙을 더함"
+    ],
+    [
+      "316bd15",
+      "병합: 정오의 소매를 한 장으로 잇고, 정오와 촌장의 고개에 버릇을 줌"
+    ],
+    [
+      "d7b1f95",
+      "design: 정오의 소매를 한 장으로 흘러내리게 하고 팔꿈치의 덩어리를 없앰"
+    ],
+    [
+      "f2aa53d",
+      "design: 정오와 촌장이 걸을 때의 고개에 저마다의 버릇을 줌"
+    ],
+    [
+      "7f2ea9d",
+      "병합: design: 종을 멘 거인의 목을 어깨에서 이어지는 돌로 다시 그림"
+    ],
+    [
+      "7ef1cbf",
+      "design: 종을 멘 거인의 목을 어깨에서 이어지는 돌로 다시 그림"
+    ],
+    [
+      "0cb7763",
+      "병합: feat: 맵이 시작할 때의 안내에 맵 위에서 벌어지는 예시를 더함"
+    ],
+    [
+      "6605de5",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "630478c",
+      "병합: 정오의 팔을 가늘게 꺾고 넓은 소맷자락은 늘어지게 함"
+    ],
+    [
+      "0dc163f",
+      "병합: feat: 우두머리의 갈라진 틈과 걸을 때의 고개를 다시 만듦"
+    ],
+    [
+      "34fe2ad",
+      "design: 정오의 팔을 가늘게 꺾고 넓은 소맷자락은 손목에서 늘어지게 함"
+    ],
+    [
+      "8a9f146",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "dd8d4b0",
+      "feat: 우두머리의 갈라진 틈을 다시 그리고, 걸을 때의 고개를 저마다 다르게 함"
+    ],
+    [
+      "4177032",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "96f379d",
+      "feat: 맵이 시작할 때의 안내에 맵 위에서 벌어지는 예시를 더함"
+    ],
+    [
+      "aa5a8ca",
+      "병합: design: 타워 진화 화면에서 겹치는 안내와 안 바뀌는 수치를 뺌"
+    ],
+    [
+      "5344b43",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "0206612",
+      "design: 타워 진화 화면에서 겹치는 안내와 안 바뀌는 수치를 뺌"
+    ],
+    [
+      "e85a279",
+      "병합: feat: 우두머리마다 말과 버릇으로 성격이 드러나게 함"
+    ],
+    [
+      "00fbca4",
+      "feat: 우두머리마다 말과 버릇으로 성격이 드러나게 함"
+    ],
+    [
+      "4f44038",
+      "병합: 걸을 때 까딱이던 우두머리의 고개, 꼬리에서 잘려 보이던 물고기를 고침"
+    ],
+    [
+      "60001d7",
+      "병합: 차양의 수명 막대에 청동 테두리를 두르고 기둥을 밝게 함"
+    ],
+    [
+      "b4e0562",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "971352d",
+      "design: 차양의 수명 막대에 청동 테두리를 두르고 기둥을 밝게 함"
+    ],
+    [
+      "bdcd84e",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "aa05eb4",
+      "fix: 걸을 때 까딱이던 우두머리의 고개, 꼬리에서 잘려 보이던 물고기를 고침"
+    ],
+    [
+      "cb4564b",
+      "병합: 정오와 촌장의 관절을 이어 휘게 하고, 정오에게 금이 간 가면을 씌움"
+    ],
+    [
+      "e356afa",
+      "병합: 차양의 검은 윤곽선을 걷어 내고 불 지피기를 풀무질로 바꿈"
+    ],
+    [
+      "124fd31",
+      "design: 스킬 이름 \"불 지피기\"를 \"풀무질\"로 바꿈"
+    ],
+    [
+      "d48714d",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "a9a4182",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "1338ecf",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "48b4f32",
+      "design: 차양의 기둥과 수명 막대에서 검은 윤곽선을 걷어 냄"
+    ],
+    [
+      "5034019",
+      "병합: 진화한 타워가 전 단계보다 약해지지 않고, 쪼개진 포탄이 나는 적도 맞힘"
+    ],
+    [
+      "5b35fa1",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "fb69d05",
+      "design: 한 종류만 지어도 이기던 투창과 꿰뚫는 살을 낮춤"
+    ],
+    [
+      "197806b",
+      "병합: 차양 버튼의 검은 윤곽선을 걷어 내고 빛과 색으로 가장자리를 나눔"
+    ],
+    [
+      "187541b",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "ad8e648",
+      "design: 차양 버튼의 검은 윤곽선을 걷어 내고 빛과 색으로 가장자리를 나눔"
+    ],
+    [
+      "c5e5cef",
+      "병합: 조작법을 네 장으로 나누고 고른 탭에 금빛 테두리를 두름"
+    ],
+    [
+      "f7cc229",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "36a5fce",
+      "design: 고른 탭을 금빛 테두리와 어두운 안쪽 선으로 확정함"
+    ],
+    [
+      "aa8878d",
+      "병합: 우두머리의 목과 몸통, 매단 물건에 무게를 줌"
+    ],
+    [
+      "2fed3ea",
+      "design: 정오의 얼굴을 금이 간 눈 없는 가면으로 바꾸고 어깨를 한 덩어리로 이음"
+    ],
+    [
+      "5ef4a70",
+      "design: 촌장의 팔꿈치, 허리, 목이 꺾이지 않고 이어져 휘게 함"
+    ],
+    [
+      "ddb8a65",
+      "병합: 차양 버튼의 그림을 옆 버튼과 같은 밀도로 다시 그림"
+    ],
+    [
+      "ba256dd",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "598ae59",
+      "design: 차양 버튼의 그림을 옆 버튼과 같은 밀도로 다시 그림"
+    ],
+    [
+      "d1ae17a",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "f4c1460",
+      "feat: 우두머리의 목과 몸통, 매단 물건에 무게를 줌"
+    ],
+    [
+      "e1c1964",
+      "병합: 새로 생기거나 바뀐 규칙을 맵이 시작할 때 알려 줌"
+    ],
+    [
+      "5226f26",
+      "feat: 낮 맵에서 불 대신 물을 붓는 것을 맵이 시작할 때 알려 줌"
+    ],
+    [
+      "8ce8685",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "10d148c",
+      "병합: 낮 맵에서는 불 지피기 대신 물로 타워를 식힘"
+    ],
+    [
+      "2bfe2ca",
+      "병합: 호수의 주인의 머리와 목, 물속의 몸을 한 줄로 흐르게 다시 그림"
+    ],
+    [
+      "e09f9bd",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "31c9d6a",
+      "feat: 낮 맵에서는 불 지피기 대신 물로 타워를 식힘"
+    ],
+    [
+      "04fd38b",
+      "병합: 두 그림자 몹의 길이를 우두머리보다 짧게 줄임"
+    ],
+    [
+      "cbb90ec",
+      "design: 두 그림자 몹의 길이를 우두머리보다 짧게 줄임"
+    ],
+    [
+      "780fdae",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "7884f4f",
+      "feat: 새로 생기거나 바뀐 규칙을 맵이 시작할 때 알려 줌"
+    ],
+    [
+      "3766820",
+      "design: 고른 탭에 금빛 선 대신 네 모서리 표시만 두름"
+    ],
+    [
+      "5965eba",
+      "design: 호수의 주인의 입꼬리를 입술과 볼주름으로 둥글게 이음"
+    ],
+    [
+      "c50d902",
+      "병합: 우두머리의 관절을 한 몸으로 잇고 옷자락을 따로 흔들리게 함"
+    ],
+    [
+      "3944624",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "0e978a3",
+      "design: 우두머리의 팔다리와 몸통을 한 몸으로 이어 관절에서 휘게 함"
+    ],
+    [
+      "cde8a85",
+      "병합: 주인 잃은 긴 그림자의 외투와 꼬리를 한 장으로 이음"
+    ],
+    [
+      "a6d05ef",
+      "design: 주인 잃은 긴 그림자의 외투와 꼬리를 한 장으로 이음"
+    ],
+    [
+      "9b82c23",
+      "design: 고른 탭의 밝은 안쪽 선을 어두운 나무색으로 바꿈"
+    ],
+    [
+      "58bfa7f",
+      "design: 고른 탭의 금빛 테두리를 나무판 앞면에 맞춤"
+    ],
+    [
+      "7fc21f2",
+      "병합: 두 긴 그림자를 이름만큼 길게 늘리고 팔의 이음새를 없앰"
+    ],
+    [
+      "49bc65c",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "6e8c9e3",
+      "design: 두 긴 그림자를 이름만큼 길게 늘리고 팔의 이음새를 없앰"
+    ],
+    [
+      "9f15872",
+      "feat: 잉걸 대포의 쪼개진 포탄이 나는 적도 맞힘"
+    ],
+    [
+      "0a838f8",
+      "fix: 진화하거나 스페셜을 붙인 타워가 전 단계보다 약해지지 않음"
+    ],
+    [
+      "886c2bc",
+      "병합: fix: 몹과 등불지기가 몰려 있어도 타워가 한 번에 선택됨"
+    ],
+    [
+      "62c63f6",
+      "design: 호수의 주인의 머리와 목, 물속의 몸을 한 줄로 흐르게 다시 그림"
+    ],
+    [
+      "3f5c366",
+      "fix: 몹과 등불지기가 몰려 있어도 타워가 한 번에 선택됨"
+    ],
+    [
+      "2e01b52",
+      "병합: 정오의 얼굴을 비우고, 정오와 촌장의 옷을 천처럼 움직이게 함"
+    ],
+    [
+      "ee5e76b",
+      "feat: 조작법을 타워, 등불지기, 전투, 규칙 네 장으로 나누고 고른 탭에 금빛 테두리를 두름"
+    ],
+    [
+      "6b5cfc0",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "fda3afa",
+      "design: 정오의 얼굴을 비우고 옷자락을 천처럼 움직이게 함"
+    ],
+    [
+      "2d1fecd",
+      "design: 촌장의 긴 옷이 몸보다 늦게 따라오고 주름마다 따로 흔들림"
+    ],
+    [
+      "7033d2d",
+      "병합: feat: 조작법의 강화와 철거를 두 칸으로 나누고 누른 뒤의 모습까지 보여 줌"
+    ],
+    [
+      "7ca884a",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "13426b3",
+      "feat: 조작법의 강화와 철거를 두 칸으로 나누고 누른 뒤의 모습까지 보여 줌"
+    ],
+    [
+      "b736dfa",
+      "병합: 차양을 여러 장 세우고 남은 시간은 차양마다 보여 줌"
+    ],
+    [
+      "b87c4b6",
+      "feat: 차양을 여러 장 세우고 남은 시간은 차양마다 보여 줌"
+    ],
+    [
+      "0191a3a",
+      "병합: 1.94.0 묶음 빌드"
+    ],
+    [
+      "ead81e1",
+      "asset: 1.94.0 묶음 빌드"
+    ],
+    [
+      "e7ae131",
+      "병합: 맵 선택 오른쪽 위의 네 버튼을 나무 판 하나로 모음"
+    ],
+    [
+      "3a7cf46",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "682239f",
+      "병합: 궁수 지원군도 길을 막고 쏘게 함"
+    ],
+    [
+      "6e1bdf6",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "825b358",
+      "feat: 궁수 지원군도 길을 막고 쏘게 함"
+    ],
+    [
+      "f8aaeca",
+      "병합: 다시 친 차양이 타던 그대로 나오던 것을 새 차양으로 바꿈"
+    ],
+    [
+      "60a7f23",
+      "fix: 다시 친 차양이 타던 그대로 나오던 것을 새 차양으로 바꿈"
+    ],
+    [
+      "90b5214",
+      "design: 맵 선택 오른쪽 위의 네 버튼을 나무 판 하나로 모음"
+    ],
+    [
+      "9f9337e",
+      "병합: 후반에 몰려 있던 몹을 앞 웨이브까지 고르게 나눔"
+    ],
+    [
+      "33c4402",
+      "feat: 후반에 몰려 있던 몹을 앞 웨이브까지 고르게 나눔"
+    ],
+    [
+      "1789b96",
+      "병합: 1.93.2 묶음 빌드"
+    ],
+    [
+      "428da86",
+      "asset: 1.93.2 묶음 빌드"
+    ],
+    [
+      "a17f6ab",
+      "병합: 번지는 빛의 계산을 줄여 휴대폰 발열을 낮춤"
+    ],
+    [
+      "ccb3969",
+      "feat: 번지는 빛의 계산을 절반으로 줄여 휴대폰 발열을 낮춤"
+    ],
+    [
+      "f1565e3",
+      "fix: 자동 플레이가 적이 오는 도중에 멈추던 것을 고침"
+    ],
+    [
+      "bef6557",
+      "병합: 1.93.1 묶음 빌드"
+    ],
+    [
+      "00ac34f",
+      "asset: 1.93.1 묶음 빌드"
+    ],
+    [
+      "0a6e739",
+      "병합: fix: 전투와 도감의 작은 칸에서 숫자와 그림이 한쪽으로 쏠리던 것을 고침"
+    ],
+    [
+      "4a4c728",
+      "chore: main의 최신 변경을 작업 브랜치에 합침"
+    ],
+    [
+      "6b7eae5",
+      "fix: 전투와 도감의 작은 칸에서 숫자와 그림이 한쪽으로 쏠리던 것을 고침"
+    ],
+    [
+      "364cff7",
+      "병합: 전투에서 펫을 처음 고를 때 펫이 멈춰 있던 것을 고침"
+    ],
+    [
+      "0cbe180",
+      "fix: 전투에서 펫을 처음 고를 때 펫과 숲이 멈춰 있던 것을 고침"
+    ],
+    [
+      "6d3a8ca",
+      "병합: fix: 조작법 규칙 칸의 등불과 코인이 판 아래로 쏠리던 것을 고침"
+    ],
+    [
+      "2878b81",
+      "fix: 조작법 규칙 칸의 등불과 코인이 판 아래로 쏠리던 것을 고침"
+    ],
+    [
+      "d932280",
+      "병합: 1.93.0 묶음 빌드"
+    ],
+    [
+      "ffcd71a",
+      "asset: 1.93.0 묶음 빌드"
+    ],
+    [
+      "4e57f45",
+      "병합: feat: 레벨 11~15의 갈림길"
+    ],
+    [
+      "c45c665",
+      "feat: 둘 중 하나를 고르는 갈림길 화면"
+    ],
+    [
+      "5794276",
+      "feat: 레벨 11부터 15까지 싸우는 방식을 고르는 전투 규칙"
+    ],
+    [
+      "463e777",
+      "병합: feat: 하던 전투 이어하기와 패배 화면의 진 이유"
+    ],
+    [
+      "af19253",
+      "feat: 패배 화면에 진 이유와 얻은 경험치를 보여 줌"
+    ],
+    [
+      "976abcc",
+      "feat: 타이틀에서 하던 전투를 이어하기"
+    ],
+    [
+      "f8c921f",
+      "feat: 웨이브 사이의 전투를 적고 똑같이 되살리는 규칙"
+    ],
+    [
+      "f105cd9",
+      "병합: 캡처를 넣는 화면에 시작 화면과 로딩 화면을 더함"
+    ],
+    [
+      "27f452b",
+      "docs: 캡처를 넣는 화면에 시작 화면과 로딩 화면을 더함"
+    ],
+    [
+      "8d369b4",
+      "병합: README에 대화 목소리와 그림 카드 조작법을 적음"
+    ],
+    [
+      "4bc7b56",
+      "docs: README에 대화 목소리와 그림 카드 조작법을 적음"
+    ]
+  ],
+  "commitsEn": [
+    [
+      "b059774",
+      "Merge: fix: make ember rain sprinkled on stairs fall along the steps"
+    ],
+    [
+      "4fbd844",
+      "fix: make ember rain sprinkled on stairs fall along the steps"
+    ],
+    [
+      "12ed88c",
+      "Merge: design: sharpen fox fur texture to match lantern bird and koi"
+    ],
+    [
+      "a06593e",
+      "chore: merge latest main changes into work branch"
+    ],
+    [
+      "7287ccc",
+      "design: sharpen fox fur texture to match lantern bird and koi"
+    ],
+    [
+      "26cf23f",
+      "Merge: 1.96.0 bundle build"
+    ],
+    [
+      "9085e43",
+      "asset: 1.96.0 bundle build"
+    ],
+    [
+      "87b8d2f",
+      "Merge: fix: resolve issue where no sound effects played in 1.95.0"
+    ],
+    [
+      "1c486cb",
+      "chore: merge latest main changes into work branch"
+    ],
+    [
+      "e5c41fe",
+      "fix: resolve issue where no sound effects played in 1.95.0"
+    ],
+    [
+      "98cdccc",
+      "Merge: feat: move endless mode's first boss to waves 4-6 and show remaining waves"
+    ],
+    [
+      "4498168",
+      "chore: merge latest main changes into work branch"
+    ],
+    [
+      "500f247",
+      "feat: move endless mode's first boss to waves 4-6 and show remaining waves"
+    ],
+    [
+      "cf1cd7c",
+      "Merge: fix: resolve fox and koi on pet select screen moving erratically"
+    ],
+    [
+      "1464d85",
+      "chore: merge latest main changes into work branch"
+    ],
+    [
+      "a916cc5",
+      "fix: resolve fox and koi on pet select screen moving erratically"
+    ],
+    [
+      "4af2b41",
+      "Merge: fix: resolve guide sign covering the species it describes"
+    ],
+    [
+      "1ed353e",
+      "fix: resolve guide sign covering the species it describes"
+    ],
+    [
+      "6c064bc",
+      "Merge: design: remove effects on pet select screen and make fox move with its whole body"
+    ],
+    [
+      "05cf19e",
+      "chore: merge latest main changes into work branch"
+    ],
+    [
+      "1b1e50f",
+      "design: make the standing fox come alive with full-body motion"
+    ],
+    [
+      "2bb2f36",
+      "design: remove skill effects from pet select screen"
+    ],
+    [
+      "841b4e0",
+      "Merge: design: add icons to save and load screen buttons"
+    ],
+    [
+      "730bf9d",
+      "design: add icons to save and load screen buttons"
+    ],
+    [
+      "223803b",
+      "Merge: design: lower archer outpost levels 1 and 2 so height grows with each level"
+    ],
+    [
+      "843ab78",
+      "chore: merge latest main changes into work branch"
+    ],
+    [
+      "249fe59",
+      "design: lower archer outpost levels 1 and 2 so height grows with each level"
+    ],
+    [
+      "460d34a",
+      "Merge: design: add icons to each button on settings screen"
+    ],
+    [
+      "ffd66ac",
+      "design: add icons to each button on settings screen"
+    ],
+    [
+      "8b70dde",
+      "Merge: replace Noon's wide sleeves with narrow sleeves and golden gloves"
+    ],
+    [
+      "ced9f88",
+      "design: replace Noon's wide sleeves with narrow sleeves and golden gloves"
+    ],
+    [
+      "480af47",
+      "Merge: feat: add trial on maps cleared on hard with two tower types and 1 life"
+    ],
+    [
+      "78f7024",
+      "chore: merge latest main changes into work branch"
+    ],
+    [
+      "9d98f52",
+      "Merge: 1.95.0 bundle build"
+    ],
+    [
+      "f8b7616",
+      "asset: 1.95.0 bundle build"
+    ],
+    [
+      "80300ce",
+      "asset: add English captures of the build menu in trials"
+    ],
+    [
+      "cf8a4f2",
+      "chore: merge latest main changes into work branch"
+    ],
+    [
+      "5554437",
+      "feat: add trial selection screen and lantern rewards"
+    ],
+    [
+      "ba038cb",
+      "feat: add trial rules per map with two tower types and 1 life"
+    ],
+    [
+      "316bd15",
+      "Merge: join Noon's sleeves into one piece and give Noon and the Village Chief's heads a habitual tilt"
+    ],
+    [
+      "d7b1f95",
+      "design: Let Noon's sleeve hang as one piece and remove the lump at the elbow"
+    ],
+    [
+      "f2aa53d",
+      "design: Give Noon and the village chief distinct head bobs when walking"
+    ],
+    [
+      "7f2ea9d",
+      "Merge: design: Redraw the giant carrying the bell with a neck flowing into the shoulder stone"
+    ],
+    [
+      "7ef1cbf",
+      "design: Redraw the giant carrying the bell with a neck flowing into the shoulder stone"
+    ],
+    [
+      "0cb7763",
+      "Merge: feat: Add an in-map example to the start-of-map guide"
+    ],
+    [
+      "6605de5",
+      "chore: Merge latest main changes into the working branch"
+    ],
+    [
+      "630478c",
+      "Merge: Bend Noon's arm thinner and let the wide sleeve hang loose"
+    ],
+    [
+      "0dc163f",
+      "Merge: feat: Remake the boss's cracked seam and head bob when walking"
+    ],
+    [
+      "34fe2ad",
+      "design: Bend Noon's arm thinner and let the wide sleeve hang from the wrist"
+    ],
+    [
+      "8a9f146",
+      "chore: Merge latest main changes into the working branch"
+    ],
+    [
+      "dd8d4b0",
+      "feat: Redraw the boss's cracked seam and give each a distinct head bob when walking"
+    ],
+    [
+      "4177032",
+      "chore: Merge latest main changes into the working branch"
+    ],
+    [
+      "96f379d",
+      "feat: Add an in-map example to the start-of-map guide"
+    ],
+    [
+      "aa5a8ca",
+      "Merge: design: Remove overlapping guidance and unchanging stats from the tower evolution screen"
+    ],
+    [
+      "5344b43",
+      "chore: Merge latest main changes into the working branch"
+    ],
+    [
+      "0206612",
+      "design: Remove overlapping guidance and unchanging stats from the tower evolution screen"
+    ],
+    [
+      "e85a279",
+      "Merge: feat: Give each boss a personality through speech and habits"
+    ],
+    [
+      "00fbca4",
+      "feat: Give each boss a personality through speech and habits"
+    ],
+    [
+      "4f44038",
+      "Merge: Fix the boss's head bobbing while walking and the fish cut off at the tail"
+    ],
+    [
+      "60001d7",
+      "Merge: Add a bronze border to the awning's lifespan bar and brighten the pillar"
+    ],
+    [
+      "b4e0562",
+      "chore: Merge latest main changes into the working branch"
+    ],
+    [
+      "971352d",
+      "design: Add a bronze border to the awning's lifespan bar and brighten the pillar"
+    ],
+    [
+      "bdcd84e",
+      "chore: Merge latest main changes into the working branch"
+    ],
+    [
+      "aa05eb4",
+      "fix: Fix the boss's head bobbing while walking and the fish cut off at the tail"
+    ],
+    [
+      "cb4564b",
+      "Merge: Connect and bend Noon's and the chief's joints, and put a cracked mask on Noon"
+    ],
+    [
+      "e356afa",
+      "Merge: Remove the awning's black outlines and change the fire-starting skill to bellows"
+    ],
+    [
+      "124fd31",
+      "design: Rename the skill \"Light Fire\" to \"Bellows\""
+    ],
+    [
+      "d48714d",
+      "chore: Merge latest main changes into the working branch"
+    ],
+    [
+      "a9a4182",
+      "chore: Merge latest main changes into the working branch"
+    ],
+    [
+      "1338ecf",
+      "chore: Merge latest main changes into the working branch"
+    ],
+    [
+      "48b4f32",
+      "design: Remove black outlines from the awning's pillar and lifespan bar"
+    ],
+    [
+      "5034019",
+      "Merge: Evolved towers no longer weaken from the previous stage and also hit flying enemies with split shells"
+    ],
+    [
+      "5b35fa1",
+      "chore: Merge latest main changes into the working branch"
+    ],
+    [
+      "fb69d05",
+      "design: Lower the damage of the javelin and piercing arrow, which won on single-type builds"
+    ],
+    [
+      "197806b",
+      "Merge: Remove the black outline from the awning button and separate edges with light and color"
+    ],
+    [
+      "187541b",
+      "chore: Merge latest main changes into the working branch"
+    ],
+    [
+      "ad8e648",
+      "design: Remove the black outline from the awning button and separate edges with light and color"
+    ],
+    [
+      "c5e5cef",
+      "Merge: Split the controls into four pages and add a gold border to the selected tab"
+    ],
+    [
+      "f7cc229",
+      "chore: Merge latest main changes into the working branch"
+    ],
+    [
+      "36a5fce",
+      "design: Finalize the selected tab with a gold border and dark inner line"
+    ],
+    [
+      "aa8878d",
+      "Merge: add weight to the boss's neck, body, and hanging object"
+    ],
+    [
+      "2fed3ea",
+      "design: replace Noon's face with a cracked, eyeless mask and join the shoulders into one piece"
+    ],
+    [
+      "5ef4a70",
+      "design: join the village chief's elbow, waist, and neck so they bend instead of snapping"
+    ],
+    [
+      "ddb8a65",
+      "Merge: redraw the awning button icon at the same density as the neighboring buttons"
+    ],
+    [
+      "ba256dd",
+      "chore: merge latest main changes into the working branch"
+    ],
+    [
+      "598ae59",
+      "design: redraw the awning button icon at the same density as the neighboring buttons"
+    ],
+    [
+      "d1ae17a",
+      "chore: merge latest main changes into the working branch"
+    ],
+    [
+      "f4c1460",
+      "feat: add weight to the boss's neck, body, and hanging object"
+    ],
+    [
+      "e1c1964",
+      "Merge: tell the map newly added or changed rules when it starts"
+    ],
+    [
+      "5226f26",
+      "feat: tell the day map at startup that water replaces fire for towers"
+    ],
+    [
+      "8ce8685",
+      "chore: merge latest main changes into the working branch"
+    ],
+    [
+      "10d148c",
+      "Merge: on day maps, cool towers with water instead of stoking fire"
+    ],
+    [
+      "2bfe2ca",
+      "Merge: redraw the lake lord's head, neck, and underwater body to flow as one line"
+    ],
+    [
+      "e09f9bd",
+      "chore: merge latest main changes into the working branch"
+    ],
+    [
+      "31c9d6a",
+      "feat: on day maps, cool towers with water instead of stoking fire"
+    ],
+    [
+      "04fd38b",
+      "Merge: shorten the two shadow mobs so they are shorter than the boss"
+    ],
+    [
+      "cbb90ec",
+      "design: shorten the two shadow mobs so they are shorter than the boss"
+    ],
+    [
+      "780fdae",
+      "chore: merge latest main changes into the working branch"
+    ],
+    [
+      "7884f4f",
+      "feat: tell the map newly added or changed rules when it starts"
+    ],
+    [
+      "3766820",
+      "design: show only four corner markers on the selected tab instead of a gold line"
+    ],
+    [
+      "5965eba",
+      "design: round the lake lord's mouth corners by joining lips and cheek creases"
+    ],
+    [
+      "c50d902",
+      "Merge: join the boss's joints into one body and let the hems sway separately"
+    ],
+    [
+      "3944624",
+      "chore: merge latest main changes into the working branch"
+    ],
+    [
+      "0e978a3",
+      "design: join the boss's limbs and torso into one body so it bends at the joints"
+    ],
+    [
+      "cde8a85",
+      "Merge: join the lost long shadow's cloak and tail into one piece"
+    ],
+    [
+      "a6d05ef",
+      "design: join the lost long shadow's cloak and tail into one piece"
+    ],
+    [
+      "9b82c23",
+      "design: change the selected tab's bright inner line to a dark wood tone"
+    ],
+    [
+      "58bfa7f",
+      "design: align the selected tab's gold border to the wooden plate's front face"
+    ],
+    [
+      "7fc21f2",
+      "Merge: stretch the two long shadows as long as their names and remove the arm seams"
+    ],
+    [
+      "49bc65c",
+      "chore: merge latest main changes into the working branch"
+    ],
+    [
+      "6e8c9e3",
+      "design: stretch the two long shadows as long as their names and remove the arm seams"
+    ],
+    [
+      "9f15872",
+      "feat: the cracked shell of the ember cannon also hits flying enemies"
+    ],
+    [
+      "0a838f8",
+      "fix: evolved or special-upgraded towers no longer become weaker than their previous tier"
+    ],
+    [
+      "886c2bc",
+      "Merge: fix: towers select once even when mobs and lantern keepers are crowded together"
+    ],
+    [
+      "62c63f6",
+      "design: redraw the lake lord's head, neck, and underwater body to flow as one line"
+    ],
+    [
+      "3f5c366",
+      "fix: towers select once even when mobs and lantern keepers are crowded together"
+    ],
+    [
+      "2e01b52",
+      "Merge: empty Noon's face and make Noon's and the village chief's clothes move like cloth"
+    ],
+    [
+      "ee5e76b",
+      "feat: split controls into four sheets (towers, lantern keeper, combat, rules) and add a gold border to the selected tab"
+    ],
+    [
+      "6b5cfc0",
+      "chore: merge latest main changes into the working branch"
+    ],
+    [
+      "fda3afa",
+      "design: empty Noon's face and make the hems move like cloth"
+    ],
+    [
+      "2d1fecd",
+      "design: Long robe on the village chief trails behind his body and sways separately at each fold"
+    ],
+    [
+      "7033d2d",
+      "Merge: feat: Split upgrade and demolish controls into two slots and show the pressed state"
+    ],
+    [
+      "7ca884a",
+      "chore: Merge latest main changes into work branch"
+    ],
+    [
+      "13426b3",
+      "feat: Split upgrade and demolish controls into two slots and show the pressed state"
+    ],
+    [
+      "b736dfa",
+      "Merge: Raise multiple awnings and show remaining time on each awning"
+    ],
+    [
+      "b87c4b6",
+      "feat: Raise multiple awnings and show remaining time on each awning"
+    ],
+    [
+      "0191a3a",
+      "Merge: 1.94.0 bundle build"
+    ],
+    [
+      "ead81e1",
+      "asset: 1.94.0 bundle build"
+    ],
+    [
+      "e7ae131",
+      "Merge: Gather the four buttons at the top right of map select into one wooden board"
+    ],
+    [
+      "3a7cf46",
+      "chore: Merge latest main changes into work branch"
+    ],
+    [
+      "682239f",
+      "Merge: Archer reinforcements also block the path and shoot"
+    ],
+    [
+      "6e1bdf6",
+      "chore: Merge latest main changes into work branch"
+    ],
+    [
+      "825b358",
+      "feat: Archer reinforcements also block the path and shoot"
+    ],
+    [
+      "f8aaeca",
+      "Merge: Re-placed awnings now appear as the new awning instead of the old one"
+    ],
+    [
+      "60a7f23",
+      "fix: Re-placed awnings now appear as the new awning instead of the old one"
+    ],
+    [
+      "90b5214",
+      "design: Gather the four buttons at the top right of map select into one wooden board"
+    ],
+    [
+      "9f9337e",
+      "Merge: Spread out enemies bunched in late waves across earlier waves"
+    ],
+    [
+      "33c4402",
+      "feat: Spread out enemies bunched in late waves across earlier waves"
+    ],
+    [
+      "1789b96",
+      "Merge: 1.93.2 bundle build"
+    ],
+    [
+      "428da86",
+      "asset: 1.93.2 bundle build"
+    ],
+    [
+      "a17f6ab",
+      "Merge: Halve glow light calculations to reduce phone heat"
+    ],
+    [
+      "ccb3969",
+      "feat: Halve glow light calculations to reduce phone heat"
+    ],
+    [
+      "f1565e3",
+      "fix: Fix auto-play pausing while enemies are approaching"
+    ],
+    [
+      "bef6557",
+      "Merge: 1.93.1 bundle build"
+    ],
+    [
+      "00ac34f",
+      "asset: 1.93.1 bundle build"
+    ],
+    [
+      "0a6e739",
+      "Merge: fix: Fix numbers and images skewing to one side in small battle and codex cells"
+    ],
+    [
+      "4a4c728",
+      "chore: Merge latest main changes into work branch"
+    ],
+    [
+      "6b7eae5",
+      "fix: Fix numbers and images skewing to one side in small battle and codex cells"
+    ],
+    [
+      "364cff7",
+      "Merge: Fix pet freezing when first selecting a pet in battle"
+    ],
+    [
+      "0cbe180",
+      "fix: Fix pet and forest freezing when first selecting a pet in battle"
+    ],
+    [
+      "6d3a8ca",
+      "Merge: fix: Fix lantern and coins in the controls rules panel skewing toward the bottom of the board"
+    ],
+    [
+      "2878b81",
+      "fix: Fix lantern and coins in the controls rules panel skewing toward the bottom of the board"
+    ],
+    [
+      "d932280",
+      "Merge: 1.93.0 bundle build"
+    ],
+    [
+      "ffcd71a",
+      "asset: 1.93.0 bundle build"
+    ],
+    [
+      "4e57f45",
+      "Merge: feat: Forks at levels 11–15"
+    ],
+    [
+      "c45c665",
+      "feat: Fork screen to choose between two options"
+    ],
+    [
+      "5794276",
+      "feat: Battle rules for choosing how to fight from levels 11 through 15"
+    ],
+    [
+      "463e777",
+      "Merge: feat: Resume in-progress battle and defeat screen reason for loss"
+    ],
+    [
+      "af19253",
+      "feat: Show reason for defeat and experience gained on the defeat screen"
+    ],
+    [
+      "976abcc",
+      "feat: Resume an in-progress battle from the title screen"
+    ],
+    [
+      "f8c921f",
+      "feat: record and revive the same battles between waves"
+    ],
+    [
+      "f105cd9",
+      "Merge: add start and loading screens to the capture screen"
+    ],
+    [
+      "27f452b",
+      "docs: add start and loading screens to the capture screen"
+    ],
+    [
+      "8d369b4",
+      "Merge: document dialogue voices and picture card controls in README"
+    ],
+    [
+      "4bc7b56",
+      "docs: document dialogue voices and picture card controls in README"
+    ]
+  ],
+  "commitCount": 165,
+  "handle": "duskgate",
+  "captions": {
+    "ko": "전화가 와서 앱이 닫혀도 타이틀의 '이어하기' 버튼으로 마지막으로 막은 웨이브의 다음부터 다시 싸울 수 있어요. 웨이브 사이마다 전투를 기기에 적어 둡니다.",
+    "en": "If a call closes the app, the 'Continue' button on the title screen picks up from the wave after the last one you held. The battle is saved to the device between waves."
+  },
+  "hashtags": [
+    "#duskgate",
+    "#인디게임",
+    "#타워디펜스",
+    "#게임개발",
+    "#gamedev",
+    "#towerdefense",
+    "#indiedev",
+    "#devlog"
+  ],
+  "media": {
+    "poster": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2027-01-02.myet4wcx.poster.jpg?v=myet6w1k",
+    "ko": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2027-01-02.myet4wcx.ko.mp4?v=myet6xrr",
+    "koSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2027-01-02.myet4wcx.ko.sm.mp4?v=myet75r2",
+    "posterEn": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2027-01-02.myet4wcx.en.poster.jpg?v=myet8stu",
+    "en": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2027-01-02.myet4wcx.en.mp4?v=myet8vu2",
+    "enSm": "https://h8u1vv414tvr8zxq.public.blob.vercel-storage.com/shorts/duskgate/2027-01-02.myet4wcx.en.sm.mp4?v=myet92t4"
+  }
+}

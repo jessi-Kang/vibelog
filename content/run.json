@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T19:08:42.297Z",
+  "at": "2027-01-02T19:24:30.383Z",
   "lines": [
     {
       "text": "npx tsx scripts/run.ts",
@@ -7,12 +7,7 @@
       "log": "devlog"
     },
     {
-      "text": "collect  · 7 repos, 1 active",
-      "log": "devlog"
-    },
-    {
-      "text": "skip     · duskgate 본문을 쓴 커밋이 아직 4개 (전체 4개) — 5개가 모이면 글을 씁니다",
-      "textEn": "skip     · duskgate only 4 of 4 commits have a body — a post comes at 5",
+      "text": "collect  · 7 repos, 2 active",
       "log": "devlog"
     },
     {
@@ -41,51 +36,91 @@
       "log": "devlog"
     },
     {
-      "text": "safety   · vibelog 재료 23개 통과 · Jev 토큰 20,634",
-      "textEn": "safety   · vibelog 23 inputs passed · Jev tokens 20,634",
+      "text": "safety   · vibelog 재료 23개 통과 · Jev 토큰 21,927",
+      "textEn": "safety   · vibelog 23 inputs passed · Jev tokens 21,927",
       "log": "devlog"
     },
     {
-      "text": "generate · vibelog/2027-01-01.md (ko, en) · 토큰 in 42,627 · out 19,421 · cache 49,250",
-      "textEn": "generate · vibelog/2027-01-01.md (ko, en) · tokens in 42,627 · out 19,421 · cache 49,250",
+      "text": "generate · vibelog/2027-01-02.md (ko, en) · 토큰 in 45,632 · out 18,724 · cache 49,811",
+      "textEn": "generate · vibelog/2027-01-02.md (ko, en) · tokens in 45,632 · out 18,724 · cache 49,811",
       "log": "devlog"
     },
     {
-      "text": "review   · vibelog/2027-01-01 막힌 문장 8개, 다시 쓴 뒤 남은 것 6개 · 토큰 in 18,900 · out 4,601",
-      "textEn": "review   · vibelog/2027-01-01 8 unclear, after rewrite 6 left · tokens in 18,900 · out 4,601",
+      "text": "review   · vibelog/2027-01-02 막힌 문장 7개, 다시 쓴 뒤 남은 것 5개 · 토큰 in 19,284 · out 6,401",
+      "textEn": "review   · vibelog/2027-01-02 7 unclear, after rewrite 5 left · tokens in 19,284 · out 6,401",
       "log": "devlog"
     },
     {
-      "text": "ground   · vibelog/2027-01-01 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 7,418 · out 531",
-      "textEn": "ground   · vibelog/2027-01-01 nothing beyond the commits · tokens in 7,418 · out 531",
+      "text": "ground   · vibelog/2027-01-02 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 7,801 · out 4",
+      "textEn": "ground   · vibelog/2027-01-02 nothing beyond the commits · tokens in 7,801 · out 4",
       "log": "devlog"
     },
     {
-      "text": "figures  · vibelog/2027-01-01 0장 · 토큰 in 1,642 · out 634",
-      "textEn": "figures  · vibelog/2027-01-01 0 figures · tokens in 1,642 · out 634",
+      "text": "figures  · vibelog/2027-01-02 3장 · 토큰 in 2,802 · out 12,377",
+      "textEn": "figures  · vibelog/2027-01-02 3 figures · tokens in 2,802 · out 12,377",
       "log": "devlog"
     },
     {
-      "text": "photos   · vibelog/2027-01-01 제목에 나온 화면의 캡처가 없습니다",
-      "textEn": "photos   · vibelog/2027-01-01 no capture of the screen in the title",
+      "text": "photos   · vibelog/2027-01-02 제목에 나온 화면의 캡처가 없습니다",
+      "textEn": "photos   · vibelog/2027-01-02 no capture of the screen in the title",
       "kind": "fail",
       "log": "devlog"
     },
     {
-      "text": "links    · vibelog/2027-01-01 다른 글을 가리키는 링크를 확인할 곳이 1곳 있습니다",
-      "textEn": "links    · vibelog/2027-01-01 1 link to other posts to check",
+      "text": "photos   · vibelog/2027-01-02 본문이 말하는 화면 4곳에 캡처가 없습니다",
+      "textEn": "photos   · vibelog/2027-01-02 4 screens in the body without a capture",
       "kind": "fail",
       "log": "devlog"
     },
     {
-      "text": "photos   · vibelog/2027-01-01 본문이 말하는 화면 3곳에 캡처가 없습니다",
-      "textEn": "photos   · vibelog/2027-01-01 3 screens in the body without a capture",
+      "text": "safety   · duskgate 재료 185개 통과 · Jev 토큰 141,097",
+      "textEn": "safety   · duskgate 185 inputs passed · Jev tokens 141,097",
+      "log": "devlog"
+    },
+    {
+      "text": "generate · duskgate/2027-01-02.md (ko, en) · 토큰 in 156,368 · out 35,628 · cache 99,622",
+      "textEn": "generate · duskgate/2027-01-02.md (ko, en) · tokens in 156,368 · out 35,628 · cache 99,622",
+      "log": "devlog"
+    },
+    {
+      "text": "review   · duskgate/2027-01-02 막힌 문장 6개, 다시 쓴 뒤 남은 것 6개 · 토큰 in 21,788 · out 4,690",
+      "textEn": "review   · duskgate/2027-01-02 6 unclear, after rewrite 6 left · tokens in 21,788 · out 4,690",
+      "log": "devlog"
+    },
+    {
+      "text": "ground   · duskgate/2027-01-02 커밋 메시지보다 구체적인 문장 없음 · 토큰 in 54,254 · out 819",
+      "textEn": "ground   · duskgate/2027-01-02 nothing beyond the commits · tokens in 54,254 · out 819",
+      "log": "devlog"
+    },
+    {
+      "text": "figures  · duskgate/2027-01-02 3장 · 토큰 in 4,376 · out 10,802",
+      "textEn": "figures  · duskgate/2027-01-02 3 figures · tokens in 4,376 · out 10,802",
+      "log": "devlog"
+    },
+    {
+      "text": "photos   · duskgate/2027-01-02 3장 · 뺀 것: 장수 상한 100, 맞는 문단 없음 2, 커밋 메시지가 밝히지 않은 내용 3 · 토큰 in 69,274 · out 4,674",
+      "textEn": "photos   · duskgate/2027-01-02 3 photos · left out: over the limit 100, no matching paragraph 2, not disclosed in the commits 3 · tokens in 69,274 · out 4,674",
+      "log": "devlog"
+    },
+    {
+      "text": "photos   · duskgate/2027-01-02 본문이 말하는 화면 4곳에 캡처가 없습니다",
+      "textEn": "photos   · duskgate/2027-01-02 4 screens in the body without a capture",
       "kind": "fail",
       "log": "devlog"
     },
     {
-      "text": "skip     · vibelog 오늘 일은 화면에서 달라진 것이 없어 쇼츠를 만들지 않습니다",
-      "textEn": "skip     · vibelog no short — nothing a viewer can see changed today",
+      "text": "skip     · vibelog 앞 쇼츠(2026-12-28)에서 5일밖에 안 지나 만들지 않습니다 — 7일에 한 편",
+      "textEn": "skip     · vibelog no short — last one was 5 day(s) ago (2026-12-28), one per 7 days",
+      "log": "devlog"
+    },
+    {
+      "text": "shorts   · duskgate/2027-01-02 (ko, en) · 대본 토큰 in 19,643 · out 25,531 · cache 39,926",
+      "textEn": "shorts   · duskgate/2027-01-02 (ko, en) · script tokens in 19,643 · out 25,531 · cache 39,926",
+      "log": "devlog"
+    },
+    {
+      "text": "listen   · duskgate/2027-01-02 막힌 문장 4개, 다시 쓴 뒤 남은 것 2개 · 토큰 in 8,761 · out 1,975",
+      "textEn": "listen   · duskgate/2027-01-02 4 unclear, after rewrite 2 left · tokens in 8,761 · out 1,975",
       "log": "devlog"
     },
     {
@@ -94,18 +129,18 @@
       "log": "devlog"
     },
     {
-      "text": "collect  · 채널 2개, 글이 안 된 게시물 4개",
-      "textEn": "collect  · 2 channels, 4 posts not yet in a log",
+      "text": "collect  · 채널 2개, 글이 안 된 게시물 7개",
+      "textEn": "collect  · 2 channels, 7 posts not yet in a log",
       "log": "channel"
     },
     {
-      "text": "wait     · jessi-studynote-yt 글이 안 된 게시물 3개, 작업 기록 196개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
-      "textEn": "wait     · jessi-studynote-yt 3 posts not yet in a log — a session writes one once they share a thread",
+      "text": "wait     · jessi-studynote-yt 글이 안 된 게시물 5개, 작업 기록 196개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
+      "textEn": "wait     · jessi-studynote-yt 5 posts not yet in a log — a session writes one once they share a thread",
       "log": "channel"
     },
     {
-      "text": "wait     · jessi-studynote 글이 안 된 게시물 1개, 작업 기록 203개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
-      "textEn": "wait     · jessi-studynote 1 post not yet in a log — a session writes one once they share a thread",
+      "text": "wait     · jessi-studynote 글이 안 된 게시물 2개, 작업 기록 217개 — 맥락이 묶이면 세션이 채널로그를 씁니다",
+      "textEn": "wait     · jessi-studynote 2 posts not yet in a log — a session writes one once they share a thread",
       "log": "channel"
     },
     {
@@ -115,8 +150,8 @@
     }
   ],
   "sections": {
-    "devlog": "2027-01-01T19:08:42.297Z",
-    "channel": "2027-01-01T19:08:42.297Z",
+    "devlog": "2027-01-02T19:24:30.383Z",
+    "channel": "2027-01-02T19:24:30.383Z",
     "lab": "2026-12-14T15:11:20.560Z"
   }
 }

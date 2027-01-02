@@ -1,0 +1,1114 @@
+[
+ {
+  "section": "why",
+  "after": 0,
+  "alt": "웨이브 3개가 이어진 막대에서, 웨이브 안에서는 전투를 적지 않고 웨이브 사이 빈칸에서만 저장하는 모습",
+  "altEn": "A row of three waves where the battle is not saved during a wave and is saved only in the gaps between waves",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 230",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "웨이브 안에서는 전투를 적지 않고, 적이 모두 사라진 웨이브 사이에서만 저장합니다"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "50",
+      "width": "100",
+      "height": "40",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "145",
+      "y": "50",
+      "width": "100",
+      "height": "40",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "270",
+      "y": "50",
+      "width": "100",
+      "height": "40",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "70",
+      "y": "75",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "웨이브"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "75",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "웨이브"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "320",
+      "y": "75",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "웨이브"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "132.5",
+      "y1": "76",
+      "x2": "132.5",
+      "y2": "112",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5",
+      "stroke-dasharray": "3 3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "257.5",
+      "y1": "76",
+      "x2": "257.5",
+      "y2": "112",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5",
+      "stroke-dasharray": "3 3"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "132.5",
+      "cy": "70",
+      "r": "6",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "257.5",
+      "cy": "70",
+      "r": "6",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "132.5",
+      "y": "132",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "저장"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "257.5",
+      "y": "132",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "저장"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "165",
+      "width": "16",
+      "height": "16",
+      "rx": "2",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "46",
+      "y": "178",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "적이 움직이는 동안은 적지 않음"
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "28",
+      "cy": "205",
+      "r": "6",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "46",
+      "y": "210",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "적이 모두 사라졌을 때 저장"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 230",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "The battle is not saved during a wave, only in the gaps between waves when every enemy is gone"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "50",
+      "width": "100",
+      "height": "40",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "145",
+      "y": "50",
+      "width": "100",
+      "height": "40",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "270",
+      "y": "50",
+      "width": "100",
+      "height": "40",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "70",
+      "y": "75",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Wave"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "75",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Wave"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "320",
+      "y": "75",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Wave"
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "132.5",
+      "y1": "76",
+      "x2": "132.5",
+      "y2": "112",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5",
+      "stroke-dasharray": "3 3"
+     }
+    },
+    {
+     "tag": "line",
+     "attrs": {
+      "x1": "257.5",
+      "y1": "76",
+      "x2": "257.5",
+      "y2": "112",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5",
+      "stroke-dasharray": "3 3"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "132.5",
+      "cy": "70",
+      "r": "6",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "257.5",
+      "cy": "70",
+      "r": "6",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "132.5",
+      "y": "132",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Save"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "257.5",
+      "y": "132",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Save"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "165",
+      "width": "16",
+      "height": "16",
+      "rx": "2",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "46",
+      "y": "178",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Not saved while enemies move"
+    },
+    {
+     "tag": "circle",
+     "attrs": {
+      "cx": "28",
+      "cy": "205",
+      "r": "6",
+      "fill": "var(--color-accent)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "46",
+      "y": "210",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Saved once every enemy is gone"
+    }
+   ]
+  }
+ },
+ {
+  "section": "why",
+  "after": 1,
+  "alt": "한 번도 끊지 않은 전투와 저장 후 되살려 한 웨이브를 더 돌린 전투를 같은 지점에서 비교해, 맵 12곳에서 다른 곳이 없었음을 보여 주는 그림",
+  "altEn": "A battle never interrupted and a battle saved, reloaded and run one more wave are compared at the same point, with no difference on all 12 maps",
+  "caption": "",
+  "captionEn": "",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 230",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "끊지 않은 전투와 저장 후 되살린 전투를 같은 웨이브에서 비교합니다"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "32",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "끊지 않은 전투"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "42",
+      "width": "240",
+      "height": "24",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "140",
+      "y": "59",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "같은 웨이브까지"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "102",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "저장 후 되살린 전투"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "112",
+      "width": "128",
+      "height": "24",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M150 140 L156 108 M156 140 L162 108",
+      "fill": "none",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "164",
+      "y": "112",
+      "width": "96",
+      "height": "24",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "212",
+      "y": "129",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "한 웨이브 더"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "156",
+      "y": "160",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "저장 후 되살림"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M264 54 H276 V124 H264",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M276 89 H290 M285 84 L290 89 L285 94",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "296",
+      "y": "94",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "값 비교"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "205",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "맵 12곳에서 다른 곳 없음"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 230",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "A battle never interrupted and a saved and reloaded battle are compared at the same wave"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "32",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Never interrupted"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "42",
+      "width": "240",
+      "height": "24",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "140",
+      "y": "59",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "To the same wave"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "102",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Saved and reloaded"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "112",
+      "width": "128",
+      "height": "24",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M150 140 L156 108 M156 140 L162 108",
+      "fill": "none",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "164",
+      "y": "112",
+      "width": "96",
+      "height": "24",
+      "rx": "4",
+      "fill": "var(--color-panel2)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "212",
+      "y": "129",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Next wave"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "156",
+      "y": "160",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Save, then load"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M264 54 H276 V124 H264",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M276 89 H290 M285 84 L290 89 L285 94",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "296",
+      "y": "94",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Compare"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "20",
+      "y": "205",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-accent)"
+     },
+     "text": "No difference on all 12 maps"
+    }
+   ]
+  }
+ },
+ {
+  "section": "did",
+  "after": 11,
+  "alt": "효과음 호출이 겹친 이름 때문에 소리 내기로 가지 못하고 이야기 기록 확인으로 가서 아무 소리 없이 끝나는 흐름",
+  "altEn": "A sound effect call goes through a clashing name to the story record check instead of playing sound, and ends with no sound",
+  "caption": "점선이 원래 가야 했던 길이에요",
+  "captionEn": "The dashed line is where the call should have gone",
+  "node": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 290",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "효과음 호출이 겹친 이름 때문에 이야기 기록 확인으로 가서 소리 없이 끝났습니다"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "95",
+      "y": "20",
+      "width": "200",
+      "height": "40",
+      "rx": "4",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "45",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "효과음 호출"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M195 60 V84 M190 78 L195 84 L200 78",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "95",
+      "y": "84",
+      "width": "200",
+      "height": "40",
+      "rx": "4",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "109",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "겹친 이름"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M195 124 V142 H102 V160 M97 154 L102 160 L107 154",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M195 142 H287 V160",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-dasharray": "4 4"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "160",
+      "width": "165",
+      "height": "40",
+      "rx": "4",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "102.5",
+      "y": "185",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "이야기 기록 확인"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "205",
+      "y": "160",
+      "width": "165",
+      "height": "40",
+      "rx": "4",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-dasharray": "4 4"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "287.5",
+      "y": "185",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "소리 내기"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M102 200 V224 M97 218 L102 224 L107 218",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "224",
+      "width": "165",
+      "height": "40",
+      "rx": "4",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "102.5",
+      "y": "249",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "아무 소리 없음"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "287.5",
+      "y": "249",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "닿지 않음"
+    }
+   ]
+  },
+  "nodeEn": {
+   "tag": "svg",
+   "attrs": {
+    "viewBox": "0 0 390 290",
+    "role": "img"
+   },
+   "children": [
+    {
+     "tag": "title",
+     "attrs": {},
+     "text": "A sound effect call went to the story record check because of a clashing name and ended with no sound"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "95",
+      "y": "20",
+      "width": "200",
+      "height": "40",
+      "rx": "4",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "45",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Sound effect call"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M195 60 V84 M190 78 L195 84 L200 78",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "95",
+      "y": "84",
+      "width": "200",
+      "height": "40",
+      "rx": "4",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-warn)",
+      "stroke-width": "1.5"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "195",
+      "y": "109",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-warn)"
+     },
+     "text": "Clashing name"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M195 124 V142 H102 V160 M97 154 L102 160 L107 154",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M195 142 H287 V160",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-dasharray": "4 4"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "160",
+      "width": "165",
+      "height": "40",
+      "rx": "4",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "102.5",
+      "y": "185",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "Story record check"
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "205",
+      "y": "160",
+      "width": "165",
+      "height": "40",
+      "rx": "4",
+      "fill": "none",
+      "stroke": "var(--color-line-strong)",
+      "stroke-dasharray": "4 4"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "287.5",
+      "y": "185",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Play sound"
+    },
+    {
+     "tag": "path",
+     "attrs": {
+      "d": "M102 200 V224 M97 218 L102 224 L107 218",
+      "fill": "none",
+      "stroke": "var(--color-muted)",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round"
+     }
+    },
+    {
+     "tag": "rect",
+     "attrs": {
+      "x": "20",
+      "y": "224",
+      "width": "165",
+      "height": "40",
+      "rx": "4",
+      "fill": "var(--color-panel)",
+      "stroke": "var(--color-line-strong)"
+     }
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "102.5",
+      "y": "249",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-ink-soft)"
+     },
+     "text": "No sound"
+    },
+    {
+     "tag": "text",
+     "attrs": {
+      "x": "287.5",
+      "y": "249",
+      "text-anchor": "middle",
+      "font-family": "var(--font-sans)",
+      "font-size": "15",
+      "fill": "var(--color-muted)"
+     },
+     "text": "Never reached"
+    }
+   ]
+  }
+ }
+]
