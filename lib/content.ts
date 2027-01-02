@@ -299,6 +299,10 @@ function parseWorklog(v: unknown): WorklogItem[] {
 const METRIC_KEYS = new Set(["skipRate", "avgWatch", "saves1k", "reach", "profileVisits", "subs1k", "views", "avgPct"]);
 const VERDICTS = new Set(["good", "same", "bad"]);
 
+/** 반응 카드의 "시험한 것" 글자 수 — 받을 때 한도(LIMITS.intent 1,000자)보다 짧게 자르면 문장 가운데서 끊긴다 (2027-01-02, 400자이던 때 "캡션"에서 끊겼다). 영어는 두 배 넘게 길다 */
+const INTENT_MAX = 1000;
+const INTENT_EN_MAX = 3000;
+
 function parseReactions(v: unknown): ChannelReaction[] {
   if (!Array.isArray(v)) return [];
   return v
@@ -311,8 +315,8 @@ function parseReactions(v: unknown): ChannelReaction[] {
       type: r.type as "reel" | "post",
       caption: String(r.caption ?? "").slice(0, 200),
       ...(typeof r.captionEn === "string" && r.captionEn.trim() ? { captionEn: r.captionEn.slice(0, 300) } : {}),
-      ...(typeof r.intent === "string" && r.intent.trim() ? { intent: r.intent.slice(0, 400) } : {}),
-      ...(typeof r.intentEn === "string" && r.intentEn.trim() ? { intentEn: r.intentEn.slice(0, 900) } : {}),
+      ...(typeof r.intent === "string" && r.intent.trim() ? { intent: r.intent.slice(0, INTENT_MAX) } : {}),
+      ...(typeof r.intentEn === "string" && r.intentEn.trim() ? { intentEn: r.intentEn.slice(0, INTENT_EN_MAX) } : {}),
       baseCount: typeof r.baseCount === "number" ? r.baseCount : 0,
       metrics: (Array.isArray(r.metrics) ? r.metrics : [])
         .filter((m): m is Record<string, unknown> => Boolean(m) && typeof m === "object" && METRIC_KEYS.has(String(m.key)) && typeof m.value === "number")
