@@ -30,7 +30,7 @@ import {
 import { generateFigures } from "./figures";
 import { choosePhotos, collectShots, fmtPhotos, MAX_PER_NIGHT, MAX_PER_POST } from "./photos";
 import { fileLinkProblems } from "./post-links";
-import { bodyBlocks, bodyShotsMissing, titleShotMissing } from "./title-shot";
+import { bodyBlocks, bodyShotsMissing, titleShotMissing, type BodyRow } from "./title-shot";
 import { cleanPhotos, cleanVideos } from "../lib/post-video";
 import { fmtTally, sumTally, takeUsage } from "./usage";
 import { runChannelLogs } from "./channel-log";
@@ -436,7 +436,7 @@ let photosTonight = 0;
 async function writePhotos(
   octokit: Octokit,
   date: string,
-  d: { title: string; ko: string; en: string; stories?: string[][]; titleScreen?: string; bodyScreens?: string[][] },
+  d: { title: string; ko: string; en: string; stories?: string[][]; titleScreen?: string; bodyScreens?: BodyRow[] },
   a: RepoActivity,
   runLines: RunLine[],
 ): Promise<string[]> {
@@ -557,7 +557,7 @@ async function writeDevlog(
     continues?: string | null;
     news?: string[][];
     titleScreen?: string;
-    bodyScreens?: string[][];
+    bodyScreens?: BodyRow[];
   },
   a: RepoActivity,
 ): Promise<void> {

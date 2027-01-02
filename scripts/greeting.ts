@@ -26,6 +26,9 @@ const XMAS: Greeting["has"] = [/메리 크리스마스/, /merry christmas/i];
 const SEOLLAL: Greeting["has"] = [/새해 복|설 연휴|즐거운 설/, /happy (lunar new year|seollal)/i];
 const CHUSEOK: Greeting["has"] = [/한가위|추석 (보내|잘)/, /happy chuseok/i];
 
+/** 인사 문장을 알아보는 꼴 — scripts/title-shot.ts가 인사 문단에 캡처를 찾지 않게 한다 */
+export const GREETING_HAS = [NEW_YEAR[0], XMAS[0], SEOLLAL[0], CHUSEOK[0]];
+
 const DAYS: Record<string, Greeting> = {
   "12-24": {
     has: XMAS,

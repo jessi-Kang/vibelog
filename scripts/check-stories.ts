@@ -9,7 +9,7 @@
  *   npx tsx scripts/check-stories.ts content/devlog/<repo>/<date>.md …
  */
 import { existsSync, readFileSync } from "node:fs";
-import { newsTooLong, storyProblems } from "./flavor-rule";
+import { newsOtherLog, newsTooLong, storyProblems } from "./flavor-rule";
 import { pictureSpot, splitParas } from "./figure-types";
 import { parseSections } from "../lib/content";
 
@@ -23,6 +23,7 @@ for (const file of process.argv.slice(2)) {
     console.error(`${file}: ${msg}`);
   };
   for (const p of storyProblems(ko, en)) fail(`${p.sentence} — ${p.why}`);
+  for (const p of newsOtherLog(ko)) fail(`${p.sentence} — ${p.why}`);
   // 규칙이 생기기 전 글도 고칠 때 지나가므로, 소식 분량은 이야기를 더한 글에서만 본다
   if (/^### /m.test(ko)) {
     const news = newsTooLong(ko);
