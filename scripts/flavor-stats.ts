@@ -7,6 +7,7 @@
  *
  * 사용: npx tsx scripts/flavor-stats.ts [--since YYYY-MM-DD] [--json]
  * 한국어 본문(frontmatter 뒤, `<!-- en -->` 앞)만 본다. 목록·표·제목 줄과 "그 밖의 소식"은 뺀다.
+ * 소식은 "~거든요"로 끝낸 이유 문장만 따로 센다 (2027-01-02, 소식이 있는 글 72편 중 39편에서 나왔다).
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -156,10 +157,13 @@ if (process.argv[1]?.endsWith("flavor-stats.ts")) {
       console.log(
         `${s.file}  문장 ${s.sentences} · 습니다 ${pct(s.hamnida / s.sentences)} · 해요 ${pct(s.haeyo / s.sentences)} · 질문 ${s.questions} · 같은 끝맺음 최장 ${s.maxRun} · 말투 바뀜 ${pct(s.switches / Math.max(1, s.pairs))}(번갈아 최장 ${s.maxZigzag}) · 짧은 문장 ${pct(s.shortShare)} · 길이 편차 ${s.lenStdev} · 소제목 되풀이 ${s.headingEcho} · 틀로 연 섹션 ${s.openings} · 문단 안 같은 끝맺음 최장 ${s.maxRunInParagraph} · 전에는/지금은 ${s.beforeNow}`,
       );
+    const newsGeodeun = stats
+      .map((s) => readFileSync(s.file, "utf8").split("<!-- en -->")[0].split(/\n## 그 밖의 소식[^\n]*\n/)[1] ?? "")
+      .reduce((a, news) => a + (news.match(/거든요/g)?.length ?? 0), 0);
     const all = stats.reduce((a, s) => a + s.sentences, 0);
     const sum = (k: "hamnida" | "haeyo" | "questions" | "pairs" | "switches") => stats.reduce((a, s) => a + s[k], 0);
     console.log(
-      `\n합계 ${stats.length}편 · 문장 ${all} · 습니다 ${pct(sum("hamnida") / all)} · 해요 ${pct(sum("haeyo") / all)} · 질문 ${sum("questions")} · 같은 끝맺음 4문장 넘게 이은 글 ${stats.filter((s) => s.maxRun > 3).length}편 · 말투 바뀜 ${pct(sum("switches") / sum("pairs"))} · 한 문단에서 다섯 문장 넘게 번갈아 쓴 글 ${stats.filter((s) => s.maxZigzag > 5).length}편 · 소제목 되풀이 ${stats.reduce((a, s) => a + s.headingEcho, 0)}곳 · 틀로 연 섹션 ${stats.reduce((a, s) => a + s.openings, 0)}곳 · 한 문단에서 같은 끝맺음 4문장 넘게 이은 글 ${stats.filter((s) => s.maxRunInParagraph > 3).length}편 · 전에는/지금은 3문장 넘게 쓴 글 ${stats.filter((s) => s.beforeNow > 2).length}편`,
+      `\n합계 ${stats.length}편 · 문장 ${all} · 습니다 ${pct(sum("hamnida") / all)} · 해요 ${pct(sum("haeyo") / all)} · 질문 ${sum("questions")} · 같은 끝맺음 4문장 넘게 이은 글 ${stats.filter((s) => s.maxRun > 3).length}편 · 말투 바뀜 ${pct(sum("switches") / sum("pairs"))} · 한 문단에서 다섯 문장 넘게 번갈아 쓴 글 ${stats.filter((s) => s.maxZigzag > 5).length}편 · 소제목 되풀이 ${stats.reduce((a, s) => a + s.headingEcho, 0)}곳 · 틀로 연 섹션 ${stats.reduce((a, s) => a + s.openings, 0)}곳 · 한 문단에서 같은 끝맺음 4문장 넘게 이은 글 ${stats.filter((s) => s.maxRunInParagraph > 3).length}편 · 전에는/지금은 3문장 넘게 쓴 글 ${stats.filter((s) => s.beforeNow > 2).length}편 · 소식의 "~거든요" ${newsGeodeun}번`,
     );
   }
 }
