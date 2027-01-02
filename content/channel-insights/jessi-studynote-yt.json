@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T23:05:05.481Z",
+  "updatedAt": "2027-01-02T02:04:50.219Z",
   "account": {
     "days": {
       "2026-12-15": {
@@ -2487,8 +2487,8 @@
           "shares": 0,
           "follows": 0,
           "engaged": 27,
-          "avgWatch": 111.5,
-          "avgPct": 86.8,
+          "avgWatch": 116,
+          "avgPct": 90,
           "skipRate": 57.8
         },
         "2026-12-30": {
@@ -2498,8 +2498,8 @@
           "shares": 0,
           "follows": 0,
           "engaged": 30,
-          "avgWatch": 106.2,
-          "avgPct": 82.7,
+          "avgWatch": 110.3,
+          "avgPct": 85.7,
           "skipRate": 57.1
         }
       }
