@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T22:03:37.028Z",
+  "updatedAt": "2027-01-02T00:27:27.764Z",
   "account": {
     "days": {
       "2026-12-07": {
@@ -102,17 +102,17 @@
         "followers": 60
       },
       "2027-01-02": {
-        "reach": 14,
+        "reach": 75,
         "followers": 60
       }
     },
     "followers": 60,
     "week": {
-      "views": 330,
-      "reach": 283,
-      "interactions": 12,
-      "engaged": 5,
-      "likes": 11,
+      "views": 397,
+      "reach": 338,
+      "interactions": 13,
+      "engaged": 6,
+      "likes": 12,
       "shares": 0,
       "saves": 0
     },
@@ -289,21 +289,21 @@
         "saves": 0
       },
       "2027-01-02": {
-        "views": 330,
-        "reach": 283,
-        "interactions": 12,
-        "engaged": 5,
-        "likes": 11,
+        "views": 397,
+        "reach": 338,
+        "interactions": 13,
+        "engaged": 6,
+        "likes": 12,
         "shares": 0,
         "saves": 0
       }
     },
     "month": {
-      "views": 7491,
-      "reach": 5600,
-      "interactions": 229,
-      "engaged": 156,
-      "likes": 110,
+      "views": 7558,
+      "reach": 5621,
+      "interactions": 230,
+      "engaged": 157,
+      "likes": 111,
       "shares": 4,
       "saves": 104
     }
@@ -3358,6 +3358,23 @@
           "avgWatch": 4.4,
           "skipRate": 82.4,
           "at": "2027-01-01T22:03:37.028Z"
+        }
+      }
+    },
+    "DhqLMkOh9Wa": {
+      "type": "reel",
+      "postedAt": "2027-01-01T23:00:01.000Z",
+      "snaps": {
+        "2027-01-02": {
+          "views": 78,
+          "reach": 61,
+          "saved": 1,
+          "shares": 0,
+          "likes": 1,
+          "comments": 0,
+          "avgWatch": 5.2,
+          "skipRate": 67.6,
+          "at": "2027-01-02T00:27:27.764Z"
         }
       }
     }

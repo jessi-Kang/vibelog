@@ -1,23 +1,23 @@
 {
-  "updatedAt": "2027-01-01T00:00:15.085Z",
+  "updatedAt": "2027-01-02T00:27:50.690Z",
   "property": "sc-creator-profile:instagram.com/jessi_studynote",
   "window": {
-    "from": "2026-12-03",
-    "to": "2026-12-30",
+    "from": "2026-12-04",
+    "to": "2026-12-31",
     "clicks": 0,
-    "impressions": 126,
-    "position": 10.9
+    "impressions": 134,
+    "position": 10.8
   },
   "types": {
     "web": {
       "clicks": 0,
-      "impressions": 126,
-      "position": 10.9
+      "impressions": 134,
+      "position": 10.8
     },
     "image": {
       "clicks": 0,
-      "impressions": 4,
-      "position": 7.8
+      "impressions": 6,
+      "position": 9.7
     },
     "video": {
       "clicks": 0,
@@ -133,6 +133,12 @@
       "clicks": 0,
       "impressions": 1,
       "position": 23
+    },
+    {
+      "date": "2026-12-31",
+      "clicks": 0,
+      "impressions": 8,
+      "position": 8.5
     }
   ],
   "queries": [
@@ -262,7 +268,7 @@
       "url": "https://www.instagram.com/p/DgxwfGZCM1T/",
       "code": "DgxwfGZCM1T",
       "clicks": 0,
-      "impressions": 26,
+      "impressions": 28,
       "position": 9.3
     },
     {
@@ -308,6 +314,13 @@
       "position": 10.5
     },
     {
+      "url": "https://www.instagram.com/reel/Dhe615gAh_1/",
+      "code": "Dhe615gAh_1",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 7.5
+    },
+    {
       "url": "https://www.instagram.com/reel/Dg2hiQiBs2A/",
       "code": "Dg2hiQiBs2A",
       "clicks": 0,
@@ -335,6 +348,13 @@
       "position": 4.3
     },
     {
+      "url": "https://www.instagram.com/reel/Dg5ZFS4hYyB/",
+      "code": "Dg5ZFS4hYyB",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 10.5
+    },
+    {
       "url": "https://www.instagram.com/reel/Dgxpkq-R8A4/",
       "code": "Dgxpkq-R8A4",
       "clicks": 0,
@@ -349,13 +369,6 @@
       "position": 10.5
     },
     {
-      "url": "https://www.instagram.com/reel/Dg5ZFS4hYyB/",
-      "code": "Dg5ZFS4hYyB",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 9
-    },
-    {
       "url": "https://www.instagram.com/reel/DhUn7Sihvq9/",
       "code": "DhUn7Sihvq9",
       "clicks": 0,
@@ -368,13 +381,6 @@
       "clicks": 0,
       "impressions": 1,
       "position": 8
-    },
-    {
-      "url": "https://www.instagram.com/reel/Dhe615gAh_1/",
-      "code": "Dhe615gAh_1",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 5
     }
   ]
 }
