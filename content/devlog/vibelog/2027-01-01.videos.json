@@ -29,6 +29,75 @@
   },
   {
     "kind": "image",
+    "section": "did",
+    "after": 1,
+    "src": "/media/vibelog/2027-01-01-home-two-columns.webp",
+    "srcEn": "/media/vibelog/2027-01-01-home-two-columns-en.webp",
+    "caption": "태블릿 폭에서 본 홈. 첫 카드도 다른 카드와 같은 모양이에요",
+    "captionEn": "The home page at tablet width. The first card now looks like the rest",
+    "alt": "홈 화면. 바이브 로그, 스터디노트 2개, 더스크게이트 카드가 한 줄에 2개씩 있고 카드마다 이름, 설명, 상태만 있다",
+    "altEn": "The home page. Vibelog, two StudyNote cards and Duskgate sit two to a row, each with a name, description and status",
+    "width": 1750,
+    "height": 712,
+    "whole": true
+  },
+  {
+    "kind": "image",
+    "section": "did",
+    "after": 1,
+    "src": "/media/vibelog/2027-01-01-project-two-columns.webp",
+    "srcEn": "/media/vibelog/2027-01-01-project-two-columns-en.webp",
+    "caption": "프로젝트 목록도 한 줄에 카드를 2개씩 표시해요",
+    "captionEn": "The project list shows two cards per row as well",
+    "alt": "프로젝트 목록. 바이브 로그와 더스크게이트 카드가 한 줄에 나란히 있다",
+    "altEn": "The project list. The Vibelog and Duskgate cards sit side by side",
+    "width": 1750,
+    "height": 436,
+    "whole": true
+  },
+  {
+    "kind": "image",
+    "section": "why",
+    "after": 0,
+    "src": "/media/vibelog/2027-01-01-card-numbers-draft.webp",
+    "srcEn": "/media/vibelog/2027-01-01-card-numbers-draft-en.webp",
+    "caption": "쓰지 않은 시안. 테두리 친 곳에 글 수와 게시물 수를 적어 봤어요",
+    "captionEn": "The draft I left out, with log and upload counts in the boxed areas",
+    "alt": "채널 목록 시안. 스터디노트 카드 2개의 오른쪽 칸에 채널로그 수, 게시물 수, 마지막 글 날짜가 크게 적혀 있다",
+    "altEn": "A draft of the channel list. The right side of both StudyNote cards shows log count, upload count and the date of the latest log",
+    "width": 2172,
+    "height": 636,
+    "marks": [
+      {
+        "x": 0.517,
+        "y": 0.264,
+        "w": 0.391,
+        "h": 0.17
+      },
+      {
+        "x": 0.517,
+        "y": 0.701,
+        "w": 0.391,
+        "h": 0.17
+      }
+    ],
+    "marksEn": [
+      {
+        "x": 0.528,
+        "y": 0.173,
+        "w": 0.379,
+        "h": 0.17
+      },
+      {
+        "x": 0.528,
+        "y": 0.686,
+        "w": 0.379,
+        "h": 0.17
+      }
+    ]
+  },
+  {
+    "kind": "image",
     "section": "why",
     "after": 2,
     "src": "/media/vibelog/2027-01-01-link-underline.webp",
@@ -40,5 +109,37 @@
     "width": 1416,
     "height": 372,
     "whole": true
+  },
+  {
+    "kind": "image",
+    "section": "why",
+    "after": 4,
+    "src": "/media/vibelog/2027-01-01-two-sites.webp",
+    "caption": "숫자는 예시로 넣은 값이에요. 테두리 친 곳이 사이트별 숫자 카드, 값 말풍선, 가로축입니다",
+    "captionEn": "The numbers are made up. The boxes mark the two site cards, the value pop-up and the x-axis (the page is in Korean only)",
+    "alt": "관리자 방문 기록 화면. 맨 위에 바이브로그와 스터디노트의 숫자 카드가 나란히 있고, 아래 막대그래프의 12/31 위에 값 말풍선이 떠 있다. 가로축은 진한 실선, 나머지 눈금선은 옅은 점선이다",
+    "altEn": "The admin visit log. Vibelog and StudyNote number cards sit side by side above a bar chart with a value pop-up over 12/31. The x-axis is a strong solid line and the other grid lines are faint dots",
+    "width": 1740,
+    "height": 1310,
+    "marks": [
+      {
+        "x": 0.015,
+        "y": 0.108,
+        "w": 0.969,
+        "h": 0.278
+      },
+      {
+        "x": 0.659,
+        "y": 0.518,
+        "w": 0.226,
+        "h": 0.053
+      },
+      {
+        "x": 0.076,
+        "y": 0.85,
+        "w": 0.887,
+        "h": 0.046
+      }
+    ]
   }
 ]
