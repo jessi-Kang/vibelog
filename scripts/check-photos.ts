@@ -185,6 +185,12 @@ async function main() {
   eq([bare({ bodyScreens: rows }, [1, 3]), bare({ bodyScreens: rows }, [0, 1]), bare({ bodyScreens: rows }, [])], [0, 1, 2], "화면이 있는 대목마다 그 대목 안에 캡처가 있어야 한다");
   eq([bare({}, [1, 3]), bare({ bodyScreens: rows.slice(0, 2) }, [1, 3]), bare({}, [], "2026-12-29"), bare({ intro: true }, [])], [3, 1, 0, 0], "적지 않은 대목은 걸리고, 지난 글과 소개 글은 지나간다");
   eq([bare({ bodyScreens: [["새 목록", "목록 화면", "gone"], ...rows.slice(1)] }, [3]), bare({ bodyScreens: [["새 목록", "목록 화면", "없음"], ...rows.slice(1)] }, [3])], [0, 1], "본문도 넣지 못하는 이유는 정해 둔 것만 받는다");
+  const para = (screens: unknown, afters: number[], ko = KO) => bodyShotProblems("2027-01-01", { bodyScreens: screens }, ko, afters.map((after) => ({ section: "did", after }))).length;
+  const each = [["새 목록", ["목록 화면", "홈"]], ["팝업을 닫는 버튼", ["검색 팝업"]], ["찾기 어려웠습니다", [""]]];
+  eq([para(each, [0, 1, 3]), para(each, [1, 3]), para([["새 목록", ["목록 화면", ""]], ...each.slice(1)], [0, 3])], [0, 1, 0], "새 글은 화면을 말하는 문단마다 캡처가 있어야 한다");
+  eq([para(rows, [0, 1, 3]), para([["새 목록", ["목록 화면"]], ...each.slice(1)], [0, 1, 3])], [3, 1], "새 글에서 문단마다 적지 않았거나 빠뜨린 문단은 걸린다");
+  eq(para(each, [0, 1, 3], KO.replace("이유\n", "이유\n\n모두 새해 복 많이 받으세요!\n")), 0, "그날 인사 문단은 세지 않는다");
+  eq(cleanBodyScreens([["가", ["나", 3, " 다 "]]]), [["가", ["나", "", "다"]]], "문단마다 적은 화면은 자리를 지킨다");
   eq(cleanBodyScreens([["가", " 나  다 "], ["가"], "라", ["", "마"], ["바", ""]]), [["가", "나 다"], ["바", ""]], "모델 답에서 글자 쌍만 남긴다");
   let bodyPrompt = "";
   await choosePhotos("제목", SEC, [], { collect: async () => ({ shots: [{ bytes: red, commit: "feat: 화면" }], found: 1, dropped: {} }), ask: async (p) => ((bodyPrompt = p), "[]") }, "", bodyBlocks(KO, rows).filter((b) => b.screen));
