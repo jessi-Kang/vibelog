@@ -1,6 +1,6 @@
 "use client";
 /**
- * 홈 통계 칸 + 잔디 — 한 덩어리다. 통계는 메뉴 갈래마다 원료·글의 최근 7일 수, 잔디는 그 7일의 커밋.
+ * 홈 통계 칸 + 잔디 — 한 덩어리다. 통계는 메뉴 갈래마다 원료·글의 수, 잔디는 그 기간의 기록. 기간(7일, 30일, 3개월)은 한 버튼이 함께 바꾼다 (2027-01-02).
  *
  * 수치는 방문 시점 실시간이다. 낮에 커밋해도 숫자가 올라야 한다. 페이지는 정적 빌드라 서버 값이 굳으므로 숫자만 따로 받아 온다.
  *
@@ -22,17 +22,18 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   addDays,
-  HEATMAP_DAYS,
   hourRows,
+  periodRows,
+  type HomePeriod,
   todayKst,
   type CommitHours,
   type LiveCounts,
-  type PostMark,
 } from "@/lib/commit-hours";
 import { freshAfter } from "@/lib/fresh-fetch";
 import { fmtNum } from "@/lib/format";
 import { CommitHeatmap } from "./commit-heatmap";
 import { T } from "./lang";
+import { PeriodMenu } from "./period-menu";
 import { usePrivate } from "./private-data";
 import type { RecordTimes } from "@/lib/content";
 
@@ -68,18 +69,20 @@ export function HomeStats({
   hours,
   buildDate,
   records,
-  workTimes,
+  workHours,
 }: {
   sources: FactSource[];
-  /** 갈래별 원료·글의 날짜 — 최근 7일로 센다 (lib/content.ts getRecordTimes) */
+  /** 갈래별 원료·글의 날짜 — 고른 기간으로 센다 (lib/content.ts getRecordTimes) */
   records: RecordTimes;
   hours: CommitHours;
   /** 빌드 시점의 오늘(KST) — 마운트 전 첫 렌더용 (홈은 정적 빌드다) */
   buildDate: string;
-  /** 페이지를 그릴 때 읽은 작업 기록의 시각 — 못 읽었으면 없다 (lib/channel-snapshot.ts) */
-  workTimes?: string[];
+  /** 페이지를 그릴 때 읽은 작업 기록의 날짜별 시간대 수 — 못 읽었으면 없다 (lib/channel-snapshot.ts) */
+  workHours?: CommitHours;
 }) {
   const [today, setToday] = useState(buildDate);
+  // 처음은 30일 — 7일로 열던 때는 한 주만 쉬어도 숫자와 잔디가 비어 오래 멈춘 것처럼 보였다 (2027-01-02)
+  const [period, setPeriod] = useState<HomePeriod>(30);
   const [live, setLive] = useState<LiveCounts | null>(null);
 
   useEffect(() => setToday(todayKst()), []);
@@ -113,17 +116,17 @@ export function HomeStats({
 
   // 채널 작업 기록 — 게시물이 나오지 않은 날에도 한 일이 잔디에 보이게 커밋처럼 더한다 (12/30, lib/channel-work.ts)
   // 받기 전이나 못 받았을 때는 null — 통계 칸이 0이라고 말하지 않게
-  const [works, setWorks] = useState<PostMark[] | null>(() => workTimes?.map((at) => ({ at })) ?? null);
+  const [works, setWorks] = useState<CommitHours | null>(workHours ?? null);
   useEffect(() => {
     let dead = false;
     const load = () =>
       freshAfter(
         (fresh) =>
           fetch(`/api/channel-work${fresh ? "?fresh=1" : ""}`)
-            .then((r) => (r.ok ? (r.json() as Promise<{ times?: string[]; stale?: boolean }>) : null))
+            .then((r) => (r.ok ? (r.json() as Promise<{ hours?: CommitHours; stale?: boolean }>) : null))
             .catch(() => null),
         (d) => {
-          if (!dead && Array.isArray(d.times)) setWorks(d.times.map((at) => ({ at })));
+          if (!dead && d.hours) setWorks(d.hours);
         },
       );
     void load();
@@ -142,8 +145,8 @@ export function HomeStats({
   const fresh = live && live.date === today ? live : null;
 
   const grid = useMemo(
-    () => hourRows(hours, today, fresh?.row ?? null),
-    [hours, today, fresh],
+    () => hourRows(hours, today, fresh?.row ?? null, periodRows(today, period)),
+    [hours, today, fresh, period],
   );
 
   // 관리자 화면은 숨긴 것까지 센다 — 숨긴 글, 하나씩 숨긴 메모, 아직 공개된 랩로그에 들어가지 않은 메모·리서치
@@ -152,9 +155,9 @@ export function HomeStats({
   /**
    * 무엇을 세는가 (12/13): 메뉴의 갈래마다 원료 하나와 그 원료로 쓴 글 하나 — 프로젝트는 커밋·데브로그,
    * 채널은 작업 기록·채널로그(12/30 — 커밋처럼 만드는 과정을 센다. 게시물은 다 만든 결과라 뺐다), 실험실은 메모(리서치 포함)·랩로그. 윗줄이 원료, 아랫줄이 글이고 열은 메뉴 순서다.
-   * 모두 잔디와 같은 최근 7일(오늘 포함, KST). 갈래가 늘면 열을 하나 더한다
+   * 모두 잔디와 같은 기간(오늘 포함, KST). 갈래가 늘면 열을 하나 더한다
    */
-  const from = addDays(today, -6);
+  const from = addDays(today, 1 - period);
   const kst = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
   const inWeek = (d: string) => d >= from && d <= today;
 
@@ -182,8 +185,8 @@ export function HomeStats({
     sources.length === 0
       ? [["w", "—", <T key="w" ko="첫 실행 대기" en="waiting for first run" />]]
       : [
-          ["k", fresh?.week ?? storedWeek, <T key="k" ko="커밋" en="commits" />],
-          ["p", works ? works.filter((w) => inWeek(kst(w.at))).length : "—", <T key="p" ko="작업 기록" en="work log" />],
+          ["k", period === 7 ? (fresh?.week ?? storedWeek) : grid.flat().reduce((n, c) => n + c.count, 0), <T key="k" ko="커밋" en="commits" />],
+          ["p", works ? Object.entries(works).reduce((n, [d, row]) => n + (inWeek(d) ? row.reduce((a, b) => a + b, 0) : 0), 0) : "—", <T key="p" ko="작업 기록" en="work log" />],
           ["n", noteTimes.filter((t) => !Number.isNaN(new Date(t).getTime()) && inWeek(kst(t))).length, <T key="n" ko="메모" en="notes" />],
           ["d", records.devlogs.filter(inWeek).length + hiddenOf("devlog"), <T key="d" ko="데브로그" en="devlogs" />],
           ["c", records.channelLogs.filter(inWeek).length + hiddenOf("channel"), <T key="c" ko="채널로그" en="channel logs" />],
@@ -193,24 +196,22 @@ export function HomeStats({
   return (
     /* 위아래 여백을 같게 — 위 14 / 아래 49로 블록이 위로 치우쳐 있었다
        */
-    <div className="flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between md:gap-8">
+        <div className="flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between md:gap-8">
       {/* 좁은 화면에서도 2단 격자 — 한 줄로 흘리면 "3 + 1"로 애매하게 끊긴다
           */}
-      {/* 데스크톱은 잔디 옆에 나란히 두고 위아래 끝을 잔디 칸 덩어리에 맞춘다 (12/14) — "최근 7일"은 잔디 첫 줄
+      {/* 데스크톱은 잔디 옆에 나란히 두고 위아래 끝을 잔디 칸 덩어리에 맞춘다 (12/14) — 기간 버튼은 잔디 첫 줄
           높이에, 숫자 아랫줄은 잔디 마지막 줄에. 세로 가운데로 맞추던 때는 헤더가 잔디 위로 떠 보였다.
           아래 18px은 잔디 밑 시각 눈금 줄(12px + 간격 6px, commit-heatmap.tsx에서 못 박음)이다 */}
-      <div className="flex flex-col gap-3 md:max-w-[440px] md:flex-1 md:self-stretch md:justify-between md:gap-4 md:pb-[18px] lg:max-w-[480px] lg:gap-5">
-        <h2 className="m-0 font-alnum text-xs font-normal text-muted md:text-2xs lg:text-sm">
-          <T ko="최근 7일" en="Last 7 days" />
-        </h2>
-        <div className="grid grid-cols-3 gap-x-5 gap-y-3.5 font-mono text-xs leading-snug text-muted md:gap-x-6 md:gap-y-4 lg:gap-y-5">
+      <div className="flex flex-col gap-4 md:max-w-[440px] md:flex-1 md:self-stretch md:justify-between md:gap-3 md:pb-[18px] lg:gap-4">
+        <PeriodMenu period={period} onPick={setPeriod} />
+        <div className="grid grid-cols-3 gap-x-5 gap-y-3.5 font-mono text-xs leading-snug text-muted max-[359px]:grid-cols-[auto_auto_auto] max-[359px]:justify-between max-[359px]:gap-x-2 md:gap-x-6 md:gap-y-3 lg:gap-y-4">
           {facts.map(([k, n, l]) => (
             <Fact key={k} n={n} label={l} />
           ))}
         </div>
       </div>
-      <div className="md:w-[56%] md:flex-none lg:w-[552px]">
-        <CommitHeatmap rows={grid.rows} days={HEATMAP_DAYS} notes={heatNotes} works={works ?? []} logs={heatLogs} />
+      <div className="md:w-[56%] md:flex-none lg:w-[576px]">
+        <CommitHeatmap rows={grid} days={period} notes={heatNotes} works={works ?? {}} logs={heatLogs} />
       </div>
     </div>
   );

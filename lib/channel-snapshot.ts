@@ -8,9 +8,8 @@
 import { unstable_cache } from "next/cache";
 import { pendingChannelPosts } from "./channel-pending";
 import { hasBlob } from "./channel-store";
-import { channelWorkTimes } from "./channel-work";
+import { channelWorkHours } from "./channel-work";
 import { channelOf } from "./channels";
-import { HEATMAP_DAYS, addDays, todayKst } from "./commit-hours";
 import type { ChannelPostRef } from "./content";
 import { worklogSlug } from "./worklog";
 import { pendingWorklog } from "./worklog-pending";
@@ -33,10 +32,7 @@ const readChannel = unstable_cache(
   { revalidate: 300 },
 );
 
-const readWork = unstable_cache(async (_minute: string) => channelWorkTimes(weekStart()), ["work-snapshot"], { revalidate: 300 });
-
-/** 홈 잔디와 같은 창 — 오늘 포함 7일, KST 자정부터 */
-export const weekStart = () => `${addDays(todayKst(), -(HEATMAP_DAYS - 1))}T00:00:00+09:00`;
+const readWork = unstable_cache(async (_minute: string) => channelWorkHours(), ["work-snapshot"], { revalidate: 300 });
 
 /** 못 읽거나 오래 걸리면 없이 그린다 — 그때는 브라우저가 받은 값이 처음 값이다 */
 async function orNothing<T>(what: string, read: () => Promise<T>): Promise<T | undefined> {
@@ -54,5 +50,5 @@ async function orNothing<T>(what: string, read: () => Promise<T>): Promise<T | u
 
 export const channelSnapshot = (slug: string) => orNothing("채널", () => readChannel(slug, minute()));
 
-/** 최근 7일 작업 기록의 시각 — 홈 통계 줄과 잔디 */
+/** 최근 3개월 작업 기록의 시간별 수 — 홈 통계 줄과 잔디 */
 export const workSnapshot = () => orNothing("작업 기록", () => readWork(minute()));

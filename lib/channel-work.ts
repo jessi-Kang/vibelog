@@ -8,9 +8,11 @@
  * 숨긴 채널과 숨긴 기록도 센다. 숨긴 프로젝트의 커밋처럼 시각만 나가고 이름과 문장은 나가지 않는다.
  */
 import { list } from "@vercel/blob";
+import { unstable_cache } from "next/cache";
 import { readBlobJson } from "./blob-json";
 import type { StoredChannelRecord } from "./channel-record";
 import { allChannels, channelOf } from "./channels";
+import { HEATMAP_DAYS, HOME_PERIODS, addDays, hoursByDate, todayKst, type CommitHours } from "./commit-hours";
 import { worklogSlug } from "./worklog";
 
 type WorkRecord = Pick<StoredChannelRecord, "key" | "postedAt" | "caption">;
@@ -53,4 +55,27 @@ export async function channelWorkTimes(since: string): Promise<string[]> {
     }),
   );
   return workTimes(records.flat().filter((r): r is WorkRecord => typeof r?.key === "string"), since);
+}
+
+const kstStart = (date: string) => `${date}T00:00:00+09:00`;
+
+/**
+ * 오래된 기록은 바뀔 일이 드물어 하루에 한 번만 읽는다 — 3개월치를 5분마다 다시 읽으면 저장소 읽기 비용이 든다.
+ * 열쇠가 날짜라 자정이 지나면 새로 읽는다
+ */
+const readOlder = unstable_cache(
+  async (from: string, until: string): Promise<CommitHours> => {
+    const end = Date.parse(kstStart(until));
+    return hoursByDate((await channelWorkTimes(kstStart(from))).filter((t) => Date.parse(t) < end));
+  },
+  ["channel-work-older"],
+  { revalidate: 86_400 },
+);
+
+/** 홈이 보여 주는 가장 긴 기간의 날짜별 시간대 작업 기록 수. 최근 7일만 부를 때마다 새로 센다 */
+export async function channelWorkHours(): Promise<CommitHours> {
+  const today = todayKst();
+  const week = addDays(today, 1 - HEATMAP_DAYS);
+  const [older, recent] = await Promise.all([readOlder(addDays(today, 1 - Math.max(...HOME_PERIODS)), week), channelWorkTimes(kstStart(week))]);
+  return { ...older, ...hoursByDate(recent) };
 }
