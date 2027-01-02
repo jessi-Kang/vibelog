@@ -527,8 +527,9 @@ export function channelPostText(slug: string, date: string, name: string, platfo
               type: r.type,
               caption: r.caption,
               ...(reactionCaptionsEn[i] ? { captionEn: reactionCaptionsEn[i] } : {}),
-              ...(r.intent ? { intent: r.intent } : {}),
-              ...(r.intentEn ? { intentEn: r.intentEn } : {}),
+              // 의도 원문(intent)은 적지 않는다 — 카드는 세션이 쓴 세 줄만 그린다 (2027-01-02)
+              ...(r.tested ? { tested: r.tested } : {}),
+              ...(r.testedEn ? { testedEn: r.testedEn } : {}),
               baseCount: r.baseCount,
               metrics: r.metrics,
             })),
@@ -678,7 +679,7 @@ export async function runChannelLogs(date: string, runLines: RunLine[], opts: { 
       });
       const captionsEn = await translateChannelLines(picked.map(captionLine), "caption");
       const reactionCaptionsEn = reactions.length ? await translateChannelLines(reactions.map((r) => r.caption), "caption") : [];
-      const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...captionsEn, ...reactions.map((r) => r.intent ?? ""), ...reactionCaptionsEn].join("\n\n"));
+      const out = await checkSafety([d.title, d.titleEn, d.summary ?? "", d.summaryEn ?? "", d.ko, d.en, ...captionsEn, ...reactionCaptionsEn].join("\n\n"));
       if (out.flags.length > 0) throw new SafetyBlockError("채널로그", out.flags);
       saveFile(slug, date, name, platform, d, picked, captionsEn, reactions, reactionCaptionsEn, worklog, worklogEn);
       // 표현 검사("강")에 걸린 채널로그는 숨긴 채 두고 세션이 고쳐 공개한다 (scripts/style-hold.ts)

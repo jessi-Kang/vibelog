@@ -17,7 +17,7 @@ import { shortcode } from "./channel-insights";
 import { isWorklogType, WORKLOG_KEY, type WorklogItem } from "./worklog";
 import type { RunLog } from "./run-log";
 import { postPath } from "./post-id";
-import type { ReactionMetric } from "./channel-insights";
+import type { ReactionMetric, ReactionTested } from "./channel-insights";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -255,8 +255,9 @@ export interface ChannelReaction {
   type: "reel" | "post";
   caption: string;
   captionEn?: string;
-  intent?: string;
-  intentEn?: string;
+  /** 올릴 때의 이유, 한 것, 볼 것 (한 문장씩) */
+  tested?: ReactionTested;
+  testedEn?: ReactionTested;
   /** 비교에 쓴 같은 형식 앞 게시물 수 — 5개가 안 되면 판정 없이 값만 */
   baseCount: number;
   metrics: ReactionMetric[];
@@ -299,9 +300,14 @@ function parseWorklog(v: unknown): WorklogItem[] {
 const METRIC_KEYS = new Set(["skipRate", "avgWatch", "saves1k", "reach", "profileVisits", "subs1k", "views", "avgPct"]);
 const VERDICTS = new Set(["good", "same", "bad"]);
 
-/** 반응 카드의 "시험한 것" 글자 수 — 받을 때 한도(LIMITS.intent 1,000자)보다 짧게 자르면 문장 가운데서 끊긴다 (2027-01-02, 400자이던 때 "캡션"에서 끊겼다). 영어는 두 배 넘게 길다 */
-const INTENT_MAX = 1000;
-const INTENT_EN_MAX = 3000;
+/** 반응 카드의 세 줄 — "한 것"이 없으면 그리지 않는다. 길이는 올릴 때 막으므로 여기서 자르지 않는다 */
+function parseTested(v: unknown): ReactionTested | undefined {
+  if (!v || typeof v !== "object") return undefined;
+  const o = v as Record<string, unknown>;
+  const str = (x: unknown) => (typeof x === "string" && x.trim() ? x.trim() : undefined);
+  const [why, did, watch] = [str(o.why), str(o.did), str(o.watch)];
+  return did ? { ...(why ? { why } : {}), did, ...(watch ? { watch } : {}) } : undefined;
+}
 
 function parseReactions(v: unknown): ChannelReaction[] {
   if (!Array.isArray(v)) return [];
@@ -315,8 +321,8 @@ function parseReactions(v: unknown): ChannelReaction[] {
       type: r.type as "reel" | "post",
       caption: String(r.caption ?? "").slice(0, 200),
       ...(typeof r.captionEn === "string" && r.captionEn.trim() ? { captionEn: r.captionEn.slice(0, 300) } : {}),
-      ...(typeof r.intent === "string" && r.intent.trim() ? { intent: r.intent.slice(0, INTENT_MAX) } : {}),
-      ...(typeof r.intentEn === "string" && r.intentEn.trim() ? { intentEn: r.intentEn.slice(0, INTENT_EN_MAX) } : {}),
+      tested: parseTested(r.tested),
+      testedEn: parseTested(r.testedEn),
       baseCount: typeof r.baseCount === "number" ? r.baseCount : 0,
       metrics: (Array.isArray(r.metrics) ? r.metrics : [])
         .filter((m): m is Record<string, unknown> => Boolean(m) && typeof m === "object" && METRIC_KEYS.has(String(m.key)) && typeof m.value === "number")
